@@ -1,0 +1,74 @@
+[
+  {
+    "id": "c-post-money",
+    "lecture": "l11",
+    "front": "Formula: Funding round: post-money and stake",
+    "back": "Post = Pre + Invested; new investors' share = Invested/Post\n\nUse: Valuation and ownership after a venture-capital round.\nTrap: Divide by the post-money value, not the pre-money value.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-round-price",
+    "lecture": "l11",
+    "front": "Formula: Funding round: price and new shares",
+    "back": "Price = Pre-money/old shares; new shares = Invested/Price\n\nUse: How many shares the new investors receive in a round.\nTrap: Use the shares outstanding before the round.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-auction",
+    "lecture": "l11",
+    "front": "Formula: Auction IPO price",
+    "back": "Offer price = highest price at which cumulative demand ≥ shares offered\n\nUse: Offer price of an auction IPO: sort bids from the highest price down and add up the shares.\nTrap: All winners pay the same clearing price, not their own bid.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-first-day",
+    "lecture": "l11",
+    "front": "Formula: First-day return (underpricing)",
+    "back": "R = P_close/P_offer − 1\n\nUse: How much an IPO was underpriced; money left on the table = shares × (P_close − P_offer).\nTrap: Underpricing is deliberate (winner's curse), not a mistake.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-terp",
+    "lecture": "l11",
+    "front": "Formula: Rights issue: TERP and value of a right",
+    "back": "TERP = (N × P0 + n × S)/(N + n); right = P0 − TERP\n\nUse: Share price after a rights issue (theoretical ex-rights price) and value of the right per existing share.\nTrap: Weight by the numbers of old and new shares; do not just average the prices.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-conversion",
+    "lecture": "l11",
+    "front": "Formula: Conversion price of a convertible bond",
+    "back": "Conversion price = Face value/Conversion ratio\n\nUse: Share price at which converting a convertible bond pays off.\nTrap: Convertible: option for the investor → higher price, lower yield than a plain bond.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-l11-ipo-pro-con",
+    "lecture": "l11",
+    "front": "IPO: advantages and disadvantages",
+    "back": "Advantages: liquidity for early investors (diversify), access to much larger capital.\nDisadvantages: dispersed shareholders → hard to monitor managers; cost of public-company rules (filings, Sarbanes-Oxley); ≈ 7% fees."
+  },
+  {
+    "id": "c-l11-puzzles",
+    "lecture": "l11",
+    "front": "The four IPO puzzles",
+    "back": "1. Underpricing (first day ≈ +17% on average) – winner's curse.\n2. Hot and cold markets (waves).\n3. High costs (≈ 7% of proceeds).\n4. Long-run underperformance (3–5 years)."
+  },
+  {
+    "id": "c-l11-cash-rights",
+    "lecture": "l11",
+    "front": "SEO: cash offer vs rights offer",
+    "back": "Cash offer: new shares to all investors – a low price moves wealth from old to new shareholders.\nRights offer: new shares only to existing shareholders – value stays with them whatever the price.\nAnnouncement: price drops ≈ 3–5% (adverse selection)."
+  },
+  {
+    "id": "c-l11-seniority",
+    "lecture": "l11",
+    "front": "Seniority: who is paid first in default?",
+    "back": "1. Secured debt (mortgage, asset-backed)\n2. Senior unsecured\n3. Subordinated (junior)\n4. Shareholders\n\nLower in line → higher interest rate."
+  },
+  {
+    "id": "c-l11-bond-options",
+    "lecture": "l11",
+    "front": "Bonds with options: price and yield",
+    "back": "Callable (issuer's option): lower price, higher yield.\nPuttable (investor's option): higher price, lower yield.\nConvertible (investor's option, a warrant): higher price, lower yield."
+  },
+  {
+    "id": "c-l11-vc",
+    "lecture": "l11",
+    "front": "Venture capital: '2 and 20' and liquidation preference",
+    "back": "LPs pay the GPs ≈ 2% a year on committed capital + 20% carried interest on positive returns.\nVCs buy convertible preferred shares: paid back first if the firm is sold cheaply, converted to ordinary shares if it is sold at a high price."
+  }
+]

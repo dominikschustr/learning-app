@@ -463,7 +463,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "A project is valued with the equity beta of a comparable firm that has a lot of debt, without unlevering it. What is the consequence? (replaces a question on corporate taxes)",
+    "prompt": "A project is valued with the equity beta of a comparable firm that has a lot of debt, without unlevering it. What is the consequence?",
     "options": [
       {
         "id": "a",
@@ -485,7 +485,8 @@
     "correct": [
       "a"
     ],
-    "explanation": "The levered equity beta is higher than the asset beta (debt takes the safer part of the cash flows). Unlever first."
+    "explanation": "The levered equity beta is higher than the asset beta (debt takes the safer part of the cash flows). Unlever first.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -502,7 +503,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "Which of the following indices is a (gross) total return index, i.e. reinvests dividends? (replaces a question on payout policy)",
+    "prompt": "Which of the following indices is a (gross) total return index, i.e. reinvests dividends?",
     "options": [
       {
         "id": "a",
@@ -524,7 +525,8 @@
     "correct": [
       "c"
     ],
-    "explanation": "The DAX 40 reinvests dividends; the S&P 500, CAC 40 and Dow Jones are price indices."
+    "explanation": "The DAX 40 reinvests dividends; the S&P 500, CAC 40 and Dow Jones are price indices.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -541,7 +543,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "Which of the following is NOT one of the patterns (anomalies) that earned a positive alpha relative to the CAPM? (replaces a question on raising equity)",
+    "prompt": "Which of the following is NOT one of the patterns (anomalies) that earned a positive alpha relative to the CAPM?",
     "options": [
       {
         "id": "a",
@@ -563,7 +565,8 @@
     "correct": [
       "d"
     ],
-    "explanation": "Size, value and momentum are the three classic anomalies (Fama–French–Carhart factors)."
+    "explanation": "Size, value and momentum are the three classic anomalies (Fama–French–Carhart factors).",
+    "extra": true
   },
   {
     "type": "mc",
@@ -1108,7 +1111,8 @@
     "pitfalls": [
       "Averaging the equity betas – the firms have very different leverage.",
       "Using D/(D + E) instead of E/(D + E) as the multiplier."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1150,7 +1154,8 @@
     ],
     "pitfalls": [
       "Using D/V = 0.5 in place of D/E = 1 (gives 0.766)."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1217,7 +1222,8 @@
     ],
     "pitfalls": [
       "Using Zeta's share price (EUR 22) for Omicron."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1241,7 +1247,8 @@
       "Borrowing at the firm's rate, short sales, no frictions"
     ],
     "case": "p2-zeta",
-    "paperOnly": true
+    "paperOnly": true,
+    "extra": true
   },
   {
     "type": "short",
@@ -1310,5 +1317,301 @@
     "pitfalls": [
       "Starting MM II from the old r_E (15%) instead of r_U (12%)."
     ]
+  },
+  {
+    "type": "mc",
+    "id": "cf-p2-mc12-o",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2022/23",
+        "ref": "Question 12 – taxes and firm value"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "MM2: debt, tax, and firm value · Folien 23–28"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Select the option below that correctly completes the dots in the following sentence: “With corporate taxes and without bankruptcy costs, the value of a company . . . as the debt-to-equity ratio increases.”",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  increases"
+      },
+      {
+        "id": "b",
+        "text": "B  decreases"
+      },
+      {
+        "id": "c",
+        "text": "C  remains constant"
+      },
+      {
+        "id": "d",
+        "text": "D  None of the suggested options is correct."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "With corporate taxes, V_L = V_U + PV(interest tax shield): every euro of permanent debt adds τ_C to firm value. Without bankruptcy (distress) costs nothing offsets this, so value rises with D/E."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p2-mc13-o",
+    "lecture": "l10",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2022/23",
+        "ref": "Question 13 – uses of free cash flow"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L10",
+        "ref": "Uses of free cash flow · Folien 16–17"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "What options does a firm have to spend its free cash flow (after it has satisfied all interest obligations)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  Use it to repurchase shares."
+      },
+      {
+        "id": "b",
+        "text": "B  Use it to pay dividends."
+      },
+      {
+        "id": "c",
+        "text": "C  Use it to make investments."
+      },
+      {
+        "id": "d",
+        "text": "D  All of the suggested possibilities."
+      },
+      {
+        "id": "e",
+        "text": "E  None of the suggested possibilities."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Free cash flow can be retained – invested in new projects or added to cash reserves – or paid out, as dividends or share repurchases. All three uses are possible."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p2-mc14-o",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2022/23",
+        "ref": "Question 14 – sources of equity"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Sources of funding · Folien 13–16"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "What is the most important source for public companies to raise equity capital?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  Angel investors."
+      },
+      {
+        "id": "b",
+        "text": "B  Bond investors."
+      },
+      {
+        "id": "c",
+        "text": "C  Institutional investors."
+      },
+      {
+        "id": "d",
+        "text": "D  Venture capitalists."
+      },
+      {
+        "id": "e",
+        "text": "E  None of the above."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Institutional investors (pension funds, insurers, mutual funds, endowments) buy most of the shares in IPOs and SEOs. Angels and VCs finance private firms, and bond investors provide debt, not equity."
+  },
+  {
+    "type": "short",
+    "id": "cf-p2-05a-o",
+    "lecture": "l9",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2022/23",
+        "ref": "Exercise 5a – Pernod Ricard"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "MM2 and the value of the interest tax shield · Folien 26–28"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Everything else being equal, and assuming that the risk of the tax shield is the same as that of the loan, what is the impact of the new loan on the firm's value?",
+    "modelAnswer": "Permanent debt, shield as risky as the debt: PV(tax shield) = τ_C × r_D × D / r_D = τ_C × D = 30% × 5bn = EUR 1.5 billion. The loan increases firm value by EUR 1.5 billion (the 2% rate drops out).",
+    "keyPoints": [
+      "Increase in firm value (EUR bn): 1.5 bn"
+    ],
+    "results": [
+      {
+        "label": "Increase in firm value (EUR bn)",
+        "value": 1.5,
+        "unit": "bn",
+        "tol": 0.01
+      }
+    ],
+    "case": "p2-pernod",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Yearly tax shield",
+        "lines": [
+          "Interest = 2% × 5bn = 0.1bn",
+          "Shield = 30% × 0.1bn = 0.03bn per year"
+        ]
+      },
+      {
+        "title": "Present value",
+        "lines": [
+          "0.03 / 2% = 1.5bn = τ_C × D"
+        ],
+        "result": "+EUR 1.5bn"
+      }
+    ],
+    "pitfalls": [
+      "Adding the PV of all interest payments (5bn)."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p2-05b-o",
+    "lecture": "l9",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2022/23",
+        "ref": "Exercise 5b – limits of the tax benefit"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "Limits to the tax benefit of debt · Folien 55–61"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "(b) Briefly discuss a practical limitation of the tax benefit of debt.",
+    "modelAnswer": "Firms can use interest to reduce the tax payable only if they generate sufficient earnings: the tax benefit of interest is limited by EBIT (and by legal caps such as 30% of EBITDA). Other limits: costs of financial distress / bankruptcy, agency costs, and personal taxes on interest income, which reduce the effective tax advantage to τ*.",
+    "keyPoints": [
+      "Interest saves tax only up to EBIT / taxable income (and legal caps)",
+      "Also accepted: financial distress costs, agency costs, personal taxes (τ*)"
+    ],
+    "case": "p2-pernod",
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "cf-p2-06a-o",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2022/23",
+        "ref": "Exercise 6a – Air France-KLM"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Rights offer · Folien 42–43"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Assuming perfect capital markets, what will the share price be after the rights issue?",
+    "modelAnswer": "Three new shares at 1.17 for each old share at 4.296:\nP_after = (1 × 4.296 + 3 × 1.17) / 4 = (4.296 + 3.51) / 4 = EUR 1.9515.",
+    "keyPoints": [
+      "Share price after the rights issue (EUR): 1.9515 EUR"
+    ],
+    "results": [
+      {
+        "label": "Share price after the rights issue (EUR)",
+        "value": 1.9515,
+        "unit": "EUR",
+        "tol": 0.001
+      }
+    ],
+    "case": "p2-airfrance",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Theoretical ex-rights price",
+        "why": "Old value plus money raised, spread over all shares: per block of 1 old + 3 new shares.",
+        "lines": [
+          "P = (1 × 4.296 + 3 × 1.17) / 4",
+          "= 7.806 / 4"
+        ],
+        "result": "EUR 1.9515"
+      }
+    ],
+    "pitfalls": [
+      "Using 3 old shares for 1 new one – here each existing share gives the right to buy three new shares."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p2-06b-o",
+    "lecture": "l11",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2022/23",
+        "ref": "Exercise 6b – SEO"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The Seasoned Equity Offering · Folien 39–43"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "(b) Define a seasoned equity offering (SEO) in one sentence and briefly describe two types of SEOs.",
+    "modelAnswer": "An SEO is an issue of new shares by a firm that is already publicly traded. Two types: (1) cash offer – the new shares are offered to all investors; (2) rights offer – the new shares are offered only to existing shareholders (protecting them from underpricing and wealth transfers).",
+    "keyPoints": [
+      "SEO: a public firm issues new shares",
+      "Cash offer: to all investors",
+      "Rights offer: only to existing shareholders"
+    ],
+    "case": "p2-airfrance",
+    "paperOnly": true
   }
 ]

@@ -1,0 +1,239 @@
+[
+  {
+    "type": "mc",
+    "id": "cf-m23-mc12",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 12 – value of the tax shield"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "MM2 and the value of the interest tax shield · Folien 23–28"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Select the option below that correctly completes the dots in the following sentence: “The amount by which the value of a levered firm exceeds the value of an unlevered firm with the same assets is equal to the . . . .”",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  value of its debt"
+      },
+      {
+        "id": "b",
+        "text": "B  present value of the growth opportunities"
+      },
+      {
+        "id": "c",
+        "text": "C  present value of its interest payments"
+      },
+      {
+        "id": "d",
+        "text": "D  present value of its tax liabilities"
+      },
+      {
+        "id": "e",
+        "text": "E  present value of its interest tax shield"
+      }
+    ],
+    "correct": [
+      "e"
+    ],
+    "explanation": "MM with taxes: V_L = V_U + PV(interest tax shield). Only the tax saved on interest adds value – not the debt itself and not all interest payments.",
+    "extra": true
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc13",
+    "lecture": "l10",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 13 – dividend signal"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L10",
+        "ref": "Signalling with payout policy · Folien 61–63"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Explain why an increase in the dividend payment can be interpreted as a signal of good news.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  By increasing dividends managers signal that they have cash to pay out, which is good news."
+      },
+      {
+        "id": "b",
+        "text": "B  By increasing dividends managers signal higher future growth prospects, which is good news."
+      },
+      {
+        "id": "c",
+        "text": "C  Raising dividends gives investors more cash, so the stock price increases, which is good news."
+      },
+      {
+        "id": "d",
+        "text": "D  By increasing dividends managers signal that they believe that future earnings will be high enough to maintain the new dividend payment."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Firms smooth dividends and are reluctant to cut them. A higher dividend therefore signals managers' confidence that future earnings can sustain it. Paying cash does not create value by itself (C), and a high payout can even mean fewer growth opportunities (B).",
+    "extra": true
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc14",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 14 – covenants"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Bond covenants · Folie 57"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Explain why bond issuers might voluntarily choose to put restrictive covenants into a new bond issue.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  Bond issuers benefit from placing restricting covenants because by doing so they can obtain a higher interest rate."
+      },
+      {
+        "id": "b",
+        "text": "B  Bondholders benefit from restricting covenants because they can obtain a lower interest rate."
+      },
+      {
+        "id": "c",
+        "text": "C  Bondholders benefit from restricting covenants because they can obtain a higher interest rate."
+      },
+      {
+        "id": "d",
+        "text": "D  Bond issuers benefit from placing restricting covenants because by doing so they can obtain a lower interest rate."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Covenants protect bondholders by limiting actions that could hurt their chance of being repaid. In return they accept a lower interest rate – that is the issuer's benefit.",
+    "extra": true
+  },
+  {
+    "type": "short",
+    "id": "cf-m23-06a",
+    "lecture": "l10",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Exercise 6a – Schneider Industries"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L10",
+        "ref": "Price reaction when a stock goes ex-dividend · Folien 25–26"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) If the board went ahead with this plan, what would happen to Schneider's share price upon the announcement of the change in policy? What would happen to the share price and to the value of Schneider on the ex-dividend date of the one-time dividend?",
+    "modelAnswer": "Perfect markets: the announcement changes nothing about the firm's assets and cash flows → the price stays at 500/50 = USD 10.\nOne-time dividend = 100 / 50 = USD 2 per share → on the ex-dividend date the price falls to USD 8 and the firm's value from 500 to USD 400 million (the T-bills are gone).",
+    "keyPoints": [
+      "Price at the announcement (USD): 10 USD",
+      "Price on the ex-dividend date (USD): 8 USD",
+      "Firm value after the dividend (USD m): 400 m"
+    ],
+    "results": [
+      {
+        "label": "Price at the announcement (USD)",
+        "value": 10,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Price on the ex-dividend date (USD)",
+        "value": 8,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Firm value after the dividend (USD m)",
+        "value": 400,
+        "unit": "m",
+        "tol": 0.5
+      }
+    ],
+    "case": "m23-schneider",
+    "paperOnly": true,
+    "extra": true,
+    "steps": [
+      {
+        "title": "Announcement",
+        "why": "In perfect markets a change in payout policy does not change firm value (MM).",
+        "result": "Price stays at USD 10"
+      },
+      {
+        "title": "Ex-dividend date",
+        "lines": [
+          "Div = 100 / 50 = 2",
+          "P_ex = 10 − 2 = 8",
+          "Value = 500 − 100 = 400"
+        ],
+        "result": "USD 8 per share, USD 400m"
+      }
+    ],
+    "pitfalls": [
+      "Letting the price rise at the announcement – in perfect markets only information about value moves it."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-m23-06b",
+    "lecture": "l10",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Exercise 6b – Schneider Industries"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L10",
+        "ref": "Modigliani-Miller and payout policy · Folien 49–51, 57–58"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "(b) Given your answer in the previous question, does this decision benefit investors? Discuss briefly.",
+    "modelAnswer": "No – in perfect markets it neither benefits nor harms them. Shareholders hold USD 8 of stock plus USD 2 of cash = USD 10, the same as before, and they could replicate either policy themselves (sell shares or reinvest the dividend: homemade dividends). Paying out or retaining excess cash invested in financial securities does not change firm value (MM payout irrelevance). With corporate taxes, paying out would help slightly, because interest earned inside the firm is taxed.",
+    "keyPoints": [
+      "No benefit and no harm: 8 + 2 = 10",
+      "Shareholders can replicate any policy (homemade dividends)",
+      "MM payout irrelevance",
+      "With corporate taxes on interest, paying out helps slightly"
+    ],
+    "case": "m23-schneider",
+    "paperOnly": true,
+    "extra": true
+  }
+]

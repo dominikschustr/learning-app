@@ -120,7 +120,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "Which of the following statements is FALSE? (replaces a question on the interest tax shield, which is not part of lectures 1–8)",
+    "prompt": "Which of the following statements is FALSE?",
     "options": [
       {
         "id": "a",
@@ -142,7 +142,8 @@
     "correct": [
       "c"
     ],
-    "explanation": "Leverage raises the expected return on equity only because it raises equity risk; the higher return compensates the higher risk, so the share price is unchanged in a perfect market (MM I and II)."
+    "explanation": "Leverage raises the expected return on equity only because it raises equity risk; the higher return compensates the higher risk, so the share price is unchanged in a perfect market (MM I and II).",
+    "extra": true
   },
   {
     "type": "mc",
@@ -159,7 +160,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "Which statement on the efficiency of the market portfolio is CORRECT? (replaces a question on IPOs, which are not part of lectures 1–8)",
+    "prompt": "Which statement on the efficiency of the market portfolio is CORRECT?",
     "options": [
       {
         "id": "a",
@@ -181,7 +182,8 @@
     "correct": [
       "a"
     ],
-    "explanation": "Market portfolio efficient ⇔ all securities on the SML (alpha = 0). Investors buying positive-alpha stocks push prices up until alpha disappears; uninformed investors can earn a fair return by holding the market. Anomalies such as size and momentum suggest the market proxy may NOT be efficient."
+    "explanation": "Market portfolio efficient ⇔ all securities on the SML (alpha = 0). Investors buying positive-alpha stocks push prices up until alpha disappears; uninformed investors can earn a fair return by holding the market. Anomalies such as size and momentum suggest the market proxy may NOT be efficient.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -198,7 +200,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "How is a stock's beta typically estimated from historical data? (replaces a question on share buybacks, which are not part of lectures 1–8)",
+    "prompt": "How is a stock's beta typically estimated from historical data?",
     "options": [
       {
         "id": "a",
@@ -220,7 +222,8 @@
     "correct": [
       "a"
     ],
-    "explanation": "Beta = slope of the regression (security characteristic line); the intercept is the stock's alpha. Volatility ratios ignore correlation, and betas of levered firms are estimated just the same (they are equity betas)."
+    "explanation": "Beta = slope of the regression (security characteristic line); the intercept is the stock's alpha. Volatility ratios ignore correlation, and betas of levered firms are estimated just the same (they are equity betas).",
+    "extra": true
   },
   {
     "type": "mc",
@@ -237,7 +240,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "An all-equity firm has an equity cost of capital of 10%. It borrows at the risk-free rate of 4% and repurchases shares until its debt-equity ratio is 0.5. Assuming perfect capital markets, what is its new equity cost of capital? (replaces a question on options, which are not part of lectures 1–8)",
+    "prompt": "An all-equity firm has an equity cost of capital of 10%. It borrows at the risk-free rate of 4% and repurchases shares until its debt-equity ratio is 0.5. Assuming perfect capital markets, what is its new equity cost of capital? (replaces a question on options, which are not part of lectures 1–11)",
     "options": [
       {
         "id": "a",
@@ -722,7 +725,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "(a) What is the value of Blüthner as an all-equity firm? (replaces a question on the interest tax shield)",
+    "prompt": "(a) What is the value of Blüthner as an all-equity firm?",
     "modelAnswer": "Growing perpetuity: V = FCF1 / (r − g) = 15 / (7% − 5%) = EUR 750 million.",
     "keyPoints": [
       "Growing perpetuity",
@@ -749,7 +752,8 @@
     ],
     "pitfalls": [
       "Growing the first cash flow once more (15 × 1.05) – FCF₁ is already next year's cash flow."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -818,7 +822,8 @@
     ],
     "pitfalls": [
       "Discounting the cash flows again at a different rate – with no taxes, firm value stays 750."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -895,7 +900,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "(b) BB-rated debt has an average annual default rate of 2%, and investors lose 60% of the value in default. Estimate Alpha's debt cost of capital. (replaces a question on bond covenants)",
+    "prompt": "(b) BB-rated debt has an average annual default rate of 2%, and investors lose 60% of the value in default. Estimate Alpha's debt cost of capital.",
     "modelAnswer": "Expected return = yield − probability of default × expected loss rate = 5% − 2% × 60% = 3.8%. It lies between the risk-free rate (1%) and the promised yield (5%).",
     "keyPoints": [
       "rD = y − p × L",
@@ -933,7 +938,8 @@
     ],
     "pitfalls": [
       "Subtracting the full 2% default rate instead of 2% × 60%."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -948,7 +954,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "Which fund should you combine with the risk-free asset, and why? Calculate the relevant measure for both funds. (replaces an exercise on option payoffs, which are not part of lectures 1–8)",
+    "prompt": "Which fund should you combine with the risk-free asset, and why? Calculate the relevant measure for both funds. (replaces an exercise on option payoffs, which are not part of lectures 1–11)",
     "modelAnswer": "Compare the Sharpe ratios (slope of the line from the risk-free asset through each fund):\nX: (12% − 3%) / 25% = 0.36.\nY: (9% − 3%) / 15% = 0.40.\nChoose Y: combined with borrowing or lending it offers the highest expected return for every level of volatility – e.g. with 25% volatility (weight 25/15 = 1.67 in Y) the expected return is 3% + 0.40 × 25% = 13% > 12% for X.",
     "keyPoints": [
       "Sharpe ratio = excess return / volatility",
@@ -997,5 +1003,208 @@
     "pitfalls": [
       "Choosing X because of its higher expected return – with borrowing allowed, the Sharpe ratio decides."
     ]
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc13-o",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24 (Mod. A)",
+        "ref": "Question 13 – IPO"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The Initial Public Offering · Folien 22–24"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "ABC SE is considering an IPO at the Frankfurt Stock Exchange. Together with the lead underwriter, ABC's management board discusses the pros and cons of an IPO. Which of the following statements is FALSE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  Publicly traded companies typically have better and cheaper access to equity capital than private companies."
+      },
+      {
+        "id": "b",
+        "text": "B  After an IPO, conflicts of interest may arise between shareholders and managers."
+      },
+      {
+        "id": "c",
+        "text": "C  After an IPO, the market liquidity for equity holders usually decreases."
+      },
+      {
+        "id": "d",
+        "text": "D  Listed companies incur significant legal, accounting and listing costs."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Greater liquidity is one of the main advantages of going public: after the IPO equity holders can sell their shares on the exchange, so liquidity increases. A, B and D are true (access to capital; dispersed shareholders → agency conflicts; costs of public-company rules)."
+  },
+  {
+    "type": "short",
+    "id": "cf-p4-05a-o",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24 (Mod. A)",
+        "ref": "Exercise 5a – Blüthner"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "Interest above the limit saves no tax · Folien 55–58"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Assuming an interest rate on its debt of 4%, what is the maximum amount Blüthner can borrow now and still have a non-negative net income this coming year? What is the corresponding tax shield this coming year?",
+    "modelAnswer": "Net income is zero when interest = EBIT: D × 4% = 20 → D = 20 / 0.04 = EUR 500 million.\nInterest is deductible up to 100% of EBIT, so the maximum tax shield this year is 20 × 35% = EUR 7 million.",
+    "keyPoints": [
+      "Maximum debt (EUR m): 500 m",
+      "Tax shield this year (EUR m): 7 m"
+    ],
+    "results": [
+      {
+        "label": "Maximum debt (EUR m)",
+        "value": 500,
+        "unit": "m",
+        "tol": 0.5
+      },
+      {
+        "label": "Tax shield this year (EUR m)",
+        "value": 7,
+        "unit": "m",
+        "tol": 0.01
+      }
+    ],
+    "case": "p4-bluthner-tax",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Interest equal to EBIT",
+        "why": "With interest = EBIT, taxable income and net income are zero.",
+        "lines": [
+          "D × 4% = 20",
+          "D = 20 / 0.04"
+        ],
+        "result": "D = EUR 500m"
+      },
+      {
+        "title": "Tax shield",
+        "lines": [
+          "τ_C × interest = 35% × 20"
+        ],
+        "result": "EUR 7m"
+      }
+    ],
+    "pitfalls": [
+      "Computing the PV of the tax shield (τ_C D) – the question asks for this year's shield."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p4-05b-o",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24 (Mod. A)",
+        "ref": "Exercise 5b – Blüthner"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "Limits to the tax benefit of debt · Folien 55–58"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(b) Calculate the value of Blüthner as an all-equity firm (i.e. in the initial setting) and then discuss whether there is a tax incentive today for Blüthner to choose a debt-to-equity ratio that exceeds one.",
+    "modelAnswer": "V_U = FCF₁ / (r − g) = 15 / (7% − 5%) = EUR 750 million.\nA D/E of one means D/V = 0.5 → debt = 0.5 × 750 = EUR 375 million. This is below the EUR 500 million threshold from (a): at D/E = 1 all interest is still deductible, so there is a tax incentive to choose a debt-to-equity ratio above one (until interest reaches EBIT).",
+    "keyPoints": [
+      "All-equity value: 750 m",
+      "Debt at D/E = 1: 375 m",
+      "375 < 500 → interest still fully deductible",
+      "Tax incentive to go above D/E = 1"
+    ],
+    "results": [
+      {
+        "label": "All-equity value (EUR m)",
+        "value": 750,
+        "unit": "m",
+        "tol": 0.5
+      },
+      {
+        "label": "Debt at D/E = 1 (EUR m)",
+        "value": 375,
+        "unit": "m",
+        "tol": 0.5
+      }
+    ],
+    "case": "p4-bluthner-tax",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "All-equity value",
+        "lines": [
+          "V_U = 15 / (7% − 5%)"
+        ],
+        "result": "EUR 750m"
+      },
+      {
+        "title": "Debt at D/E = 1",
+        "lines": [
+          "D/V = 1/(1 + 1) = 0.5",
+          "D = 0.5 × 750"
+        ],
+        "result": "EUR 375m"
+      },
+      {
+        "title": "Discussion",
+        "why": "375 < 500: interest at D/E = 1 is still below EBIT, so more debt still saves tax.",
+        "result": "Yes – tax incentive for D/E > 1"
+      }
+    ],
+    "pitfalls": [
+      "Using D = 750 at D/E = 1 – D/E = 1 means debt is half of firm value."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p4-06b-o",
+    "lecture": "l11",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24 (Mod. A)",
+        "ref": "Exercise 6b – covenants"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Bond covenants · Folie 57"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "(b) What are bond covenants? Explain briefly and give two examples of covenants.",
+    "modelAnswer": "Covenants are restrictive clauses in a bond contract that limit the issuer from taking actions that may undercut its ability to repay the bonds. Examples: new debt must be subordinated to existing debt; restrictions on dividend payments and share buybacks; keeping agreed minimum or maximum values of certain financial ratios (e.g. minimum working capital). Issuers accept them because lenders then ask for a lower interest rate.",
+    "keyPoints": [
+      "Restrictive clauses in the bond contract that protect bondholders",
+      "Example: limits on dividends and buybacks",
+      "Example: limits on further (senior) debt",
+      "Example: minimum financial ratios / working capital"
+    ],
+    "case": "p4-alpha-bond",
+    "paperOnly": true
   }
 ]

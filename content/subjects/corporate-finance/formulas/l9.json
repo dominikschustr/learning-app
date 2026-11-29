@@ -1,0 +1,242 @@
+[
+  {
+    "id": "f-its",
+    "lecture": "l9",
+    "name": "Interest tax shield",
+    "formula": "\\text{Interest tax shield} = \\tau_C \\times \\text{Interest} = \\tau_C\\, r_D\\, D",
+    "use": "Tax saved each year because interest is deducted before corporate tax.",
+    "vars": [
+      {
+        "symbol": "\\tau_C",
+        "meaning": "corporate tax rate"
+      },
+      {
+        "symbol": "r_D",
+        "meaning": "interest rate on the debt"
+      },
+      {
+        "symbol": "D",
+        "meaning": "amount of debt"
+      }
+    ],
+    "pitfall": "It is a yearly amount, not the value of the debt.",
+    "example": "Task type: how much more do all investors receive per year when the firm borrows?\nEBIT 10, τ_C = 34%, borrow 80 at 5% → interest 4\nShield = 34% × 4 = 1.36 per year",
+    "sheet": false
+  },
+  {
+    "id": "f-mm1-tax",
+    "lecture": "l9",
+    "name": "MM Proposition I with taxes",
+    "formula": "\\begin{aligned} V_L &= V_U + PV(\\text{ITS}) \\\\[8pt] &= V_U + \\tau_C\\, D \\end{aligned}",
+    "use": "Firm value with permanent, constant debt whose tax shield is as risky as the debt.",
+    "vars": [
+      {
+        "symbol": "V_L,\\ V_U",
+        "meaning": "value of the levered and of the unlevered firm"
+      },
+      {
+        "symbol": "\\tau_C",
+        "meaning": "corporate tax rate"
+      },
+      {
+        "symbol": "D",
+        "meaning": "permanent debt"
+      }
+    ],
+    "pitfall": "The gain is the PV of the tax shield, not the PV of all interest payments.",
+    "example": "Task type: impact of a new perpetual bond on firm value.\nPernod Ricard borrows €5bn perpetual at 2%, τ_C = 30%\nΔV = 0.30 × 5bn = +€1.5bn (the rate drops out)",
+    "sheet": false
+  },
+  {
+    "id": "f-re-tax",
+    "lecture": "l9",
+    "name": "Cost of equity with taxes",
+    "formula": "r_E = r_U + \\dfrac{D}{E}\\, (1 - \\tau_C)\\, (r_U - r_D)",
+    "use": "Cost of levered equity when interest is tax deductible (permanent debt).",
+    "vars": [
+      {
+        "symbol": "r_E",
+        "meaning": "cost of levered equity"
+      },
+      {
+        "symbol": "r_U",
+        "meaning": "unlevered cost of capital"
+      },
+      {
+        "symbol": "r_D",
+        "meaning": "cost of debt"
+      },
+      {
+        "symbol": "D/E",
+        "meaning": "debt-to-equity ratio (market values)"
+      },
+      {
+        "symbol": "\\tau_C",
+        "meaning": "corporate tax rate"
+      }
+    ],
+    "pitfall": "Rises more slowly than without taxes; uses D/E, not D/V.",
+    "example": "Task type: cost of equity after a recap, with taxes.\nr_U = 10%, r_D = 5%, D/E = 1, τ_C = 25%\nr_E = 10% + 1 × 0.75 × 5% = 13.75% (15% without taxes)",
+    "sheet": false
+  },
+  {
+    "id": "f-wacc-tax",
+    "lecture": "l9",
+    "name": "WACC falls with debt",
+    "formula": "r_{\\text{WACC}} = r_U \\left(1 - \\tau_C\\, \\dfrac{D}{D + E}\\right)",
+    "use": "WACC of a firm with permanent debt and risk-free debt: shows why the WACC falls as the debt share rises.",
+    "vars": [
+      {
+        "symbol": "r_{\\text{WACC}}",
+        "meaning": "after-tax weighted average cost of capital"
+      },
+      {
+        "symbol": "r_U",
+        "meaning": "unlevered cost of capital (pre-tax WACC)"
+      },
+      {
+        "symbol": "\\tau_C",
+        "meaning": "corporate tax rate"
+      },
+      {
+        "symbol": "D/(D + E)",
+        "meaning": "debt share of firm value"
+      }
+    ],
+    "pitfall": "Without taxes the WACC is flat at r_U; with taxes it falls.",
+    "example": "Task type: check a WACC with taxes the short way.\nr_U = 10%, τ_C = 25%, D/V = 0.5\nWACC = 10% × (1 − 0.25 × 0.5) = 8.75%",
+    "sheet": false
+  },
+  {
+    "id": "f-beta-tax",
+    "lecture": "l9",
+    "name": "Betas with taxes (β_D = 0)",
+    "formula": "\\beta_E = \\beta_U \\left(1 + (1 - \\tau_C)\\, \\dfrac{D}{E}\\right)",
+    "use": "Unlever a comparable and relever at a target D/E when there are corporate taxes.",
+    "vars": [
+      {
+        "symbol": "\\beta_E",
+        "meaning": "equity (levered) beta"
+      },
+      {
+        "symbol": "\\beta_U",
+        "meaning": "asset (unlevered) beta"
+      },
+      {
+        "symbol": "\\tau_C",
+        "meaning": "corporate tax rate"
+      },
+      {
+        "symbol": "D/E",
+        "meaning": "debt-to-equity ratio"
+      }
+    ],
+    "pitfall": "With τ > 0 do not use the no-tax formula β_U(1 + D/E).",
+    "example": "Task type: equity beta of a project from a levered comparable.\nβ_U = 1, D/E = 1, τ_C = 25%\nβ_E = 1 × (1 + 0.75 × 1) = 1.75 (2 without taxes)",
+    "sheet": true
+  },
+  {
+    "id": "f-target-de",
+    "lecture": "l9",
+    "name": "Target D/E: the two WACCs",
+    "formula": "\\begin{aligned} V_U &= \\dfrac{FCF_1}{r_{\\text{pre-tax}} - g} \\qquad V_L = \\dfrac{FCF_1}{r_{\\text{WACC}} - g} \\\\[8pt] PV(\\text{ITS}) &= V_L - V_U \\end{aligned}",
+    "use": "Value of the tax shield when the firm keeps a constant debt-to-equity ratio (debt grows with the firm).",
+    "vars": [
+      {
+        "symbol": "FCF_1",
+        "meaning": "free cash flow next year"
+      },
+      {
+        "symbol": "g",
+        "meaning": "growth rate"
+      },
+      {
+        "symbol": "r_{\\text{pre-tax}}",
+        "meaning": "pre-tax WACC = r_U"
+      },
+      {
+        "symbol": "r_{\\text{WACC}}",
+        "meaning": "after-tax WACC"
+      }
+    ],
+    "pitfall": "Do not use τ_C D when debt grows: the shield is riskier than the debt.",
+    "example": "Task type: value the tax shield of a growing firm.\nWestern Lumber: FCF 4.25, g 4%, pre-tax WACC 8.67%, after-tax 8.25%\nV_U = 91, V_L = 100 → PV(ITS) = 9",
+    "sheet": false
+  },
+  {
+    "id": "f-recap",
+    "lecture": "l9",
+    "name": "Leveraged recap: price and shares",
+    "formula": "P_{\\text{new}} = \\dfrac{V_U + \\tau_C\\, D}{n_{\\text{old}}} \\qquad n_{\\text{bought}} = \\dfrac{D}{P_{\\text{new}}}",
+    "use": "Share price after a recap is announced and number of shares the firm can buy back.",
+    "vars": [
+      {
+        "symbol": "P_{\\text{new}}",
+        "meaning": "share price after the announcement"
+      },
+      {
+        "symbol": "n_{\\text{old}}",
+        "meaning": "shares before the buyback"
+      },
+      {
+        "symbol": "n_{\\text{bought}}",
+        "meaning": "shares repurchased with the new debt"
+      },
+      {
+        "symbol": "V_U",
+        "meaning": "value of the unlevered firm"
+      }
+    ],
+    "pitfall": "Buy back at the new price, not the old one: existing shareholders capture the shield.",
+    "example": "Task type: share price and buyback in a recap with taxes.\nMicron: 20m shares at 15, τ_C = 33%, D = 100\nP = (300 + 33)/20 = 16.65; bought 100/16.65 = 6.006m",
+    "sheet": false
+  },
+  {
+    "id": "f-tau-star",
+    "lecture": "l9",
+    "name": "Effective tax advantage of debt",
+    "formula": "\\begin{aligned} \\tau^{*} &= 1 - \\dfrac{(1 - \\tau_C)(1 - \\tau_e)}{1 - \\tau_i} \\\\[8pt] V_L &= V_U + \\tau^{*} D \\end{aligned}",
+    "use": "Tax advantage of debt once investors' personal taxes are included (Miller).",
+    "vars": [
+      {
+        "symbol": "\\tau^{*}",
+        "meaning": "effective tax advantage of debt"
+      },
+      {
+        "symbol": "\\tau_C",
+        "meaning": "corporate tax rate"
+      },
+      {
+        "symbol": "\\tau_e",
+        "meaning": "personal tax rate on equity income"
+      },
+      {
+        "symbol": "\\tau_i",
+        "meaning": "personal tax rate on interest income"
+      }
+    ],
+    "pitfall": "Debt has an advantage only if τ* > 0; with τ_e = τ_i, τ* = τ_C.",
+    "example": "Task type: does debt still pay once personal taxes are included?\nτ_C = 25%, τ_e = 30%, τ_i = 40%\nτ* = 1 − (0.75 × 0.70)/0.60 = 12.5%",
+    "sheet": false
+  },
+  {
+    "id": "f-tradeoff",
+    "lecture": "l9",
+    "name": "Trade-off theory",
+    "formula": "V_L = V_U + PV(\\text{ITS}) - PV(\\text{financial distress costs})",
+    "use": "Why there is an optimal amount of debt D* below 'borrow as much as possible'.",
+    "vars": [
+      {
+        "symbol": "PV(\\text{ITS})",
+        "meaning": "present value of the interest tax shield"
+      },
+      {
+        "symbol": "PV(\\text{financial distress costs})",
+        "meaning": "expected direct and indirect costs of distress"
+      }
+    ],
+    "pitfall": "D* is where the marginal tax saving equals the marginal distress cost.",
+    "example": "Task type: discuss whether more debt is still useful.\nClub Med: interest 0.1bn < pre-tax profit 0.5bn → more debt still saves tax\nas long as distress costs stay small",
+    "sheet": false
+  }
+]

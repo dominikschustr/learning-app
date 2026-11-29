@@ -1,0 +1,130 @@
+[
+  {
+    "id": "f-post-money",
+    "lecture": "l11",
+    "name": "Funding round: post-money and stake",
+    "formula": "\\begin{aligned} \\text{Post-money} &= \\text{Pre-money} + \\text{Amount invested} \\\\[8pt] \\text{New investors' share} &= \\dfrac{\\text{Amount invested}}{\\text{Post-money}} \\end{aligned}",
+    "use": "Valuation and ownership after a venture-capital round.",
+    "vars": [
+      {
+        "symbol": "\\text{Pre-money}",
+        "meaning": "value of the firm before the new money"
+      },
+      {
+        "symbol": "\\text{Post-money}",
+        "meaning": "value of the firm including the new money"
+      }
+    ],
+    "pitfall": "Divide by the post-money value, not the pre-money value.",
+    "example": "Task type: stake of new investors in a round.\nAMI: $1.03bn at a pre-money of $3.50bn → post-money $4.53bn\nnew investors 1.03/4.53 = 22.7%",
+    "sheet": false
+  },
+  {
+    "id": "f-round-price",
+    "lecture": "l11",
+    "name": "Funding round: price and new shares",
+    "formula": "\\text{Price per share} = \\dfrac{\\text{Pre-money value}}{\\text{Shares before the round}} \\qquad \\text{New shares} = \\dfrac{\\text{Amount invested}}{\\text{Price per share}}",
+    "use": "How many shares the new investors receive in a round.",
+    "vars": [
+      {
+        "symbol": "\\text{Pre-money value}",
+        "meaning": "value of the firm before the round"
+      },
+      {
+        "symbol": "\\text{Amount invested}",
+        "meaning": "money raised in the round"
+      }
+    ],
+    "pitfall": "Use the shares outstanding before the round.",
+    "example": "Task type: shares for a VC.\n2m shares, pre-money $4m → $2 a share; VC invests $6m → 3m new shares",
+    "sheet": false
+  },
+  {
+    "id": "f-auction",
+    "lecture": "l11",
+    "name": "Auction IPO price",
+    "formula": "P_{\\text{offer}} = \\max\\{\\, p : \\text{cumulative bids at } p \\ge \\text{shares offered} \\,\\}",
+    "use": "Offer price of an auction IPO: sort bids from the highest price down and add up the shares.",
+    "vars": [
+      {
+        "symbol": "P_{\\text{offer}}",
+        "meaning": "price every winning bidder pays"
+      },
+      {
+        "symbol": "p",
+        "meaning": "bid price"
+      }
+    ],
+    "pitfall": "All winners pay the same clearing price, not their own bid.",
+    "example": "Task type: issue price of an auction IPO.\nGhost Writer, 1m shares: cumulative 100k, 300k, 500k, 1,000k at €59.20\n→ offer price €59.20",
+    "sheet": false
+  },
+  {
+    "id": "f-first-day",
+    "lecture": "l11",
+    "name": "First-day return (underpricing)",
+    "formula": "R_{\\text{first day}} = \\dfrac{P_{\\text{close, day 1}}}{P_{\\text{offer}}} - 1",
+    "use": "How much an IPO was underpriced; money left on the table = shares × (P_close − P_offer).",
+    "vars": [
+      {
+        "symbol": "P_{\\text{close, day 1}}",
+        "meaning": "closing price on the first trading day"
+      },
+      {
+        "symbol": "P_{\\text{offer}}",
+        "meaning": "IPO offer price"
+      }
+    ],
+    "pitfall": "Underpricing is deliberate (winner's curse), not a mistake.",
+    "example": "Task type: likely first-day return of an IPO.\nValue ≥ €65, offer €59.20 → 65/59.20 − 1 ≈ 9.80%",
+    "sheet": false
+  },
+  {
+    "id": "f-terp",
+    "lecture": "l11",
+    "name": "Rights issue: TERP and value of a right",
+    "formula": "\\begin{aligned} P_{\\text{after}} &= \\dfrac{N\\, P_0 + n\\, S}{N + n} \\\\[8pt] \\text{Value of a right} &= P_0 - P_{\\text{after}} \\end{aligned}",
+    "use": "Share price after a rights issue (theoretical ex-rights price) and value of the right per existing share.",
+    "vars": [
+      {
+        "symbol": "N",
+        "meaning": "existing shares"
+      },
+      {
+        "symbol": "P_0",
+        "meaning": "share price before the issue"
+      },
+      {
+        "symbol": "n",
+        "meaning": "new shares"
+      },
+      {
+        "symbol": "S",
+        "meaning": "subscription price of the new shares"
+      }
+    ],
+    "pitfall": "Weight by the numbers of old and new shares; do not just average the prices.",
+    "example": "Task type: share price after a rights issue.\nAir France-KLM: 3 new per share at €1.17, price €4.296\nTERP = (4.296 + 3 × 1.17)/4 = €1.9515",
+    "sheet": false
+  },
+  {
+    "id": "f-conversion",
+    "lecture": "l11",
+    "name": "Conversion price of a convertible bond",
+    "formula": "\\text{Conversion price} = \\dfrac{\\text{Face value}}{\\text{Conversion ratio}}",
+    "use": "Share price at which converting a convertible bond pays off.",
+    "vars": [
+      {
+        "symbol": "\\text{Conversion ratio}",
+        "meaning": "number of shares per bond"
+      },
+      {
+        "symbol": "\\text{Face value}",
+        "meaning": "principal of the bond"
+      }
+    ],
+    "pitfall": "Convertible: option for the investor → higher price, lower yield than a plain bond.",
+    "example": "Task type: conversion price.\nFace €1,000, 25 shares per bond → €40",
+    "sheet": false
+  }
+]

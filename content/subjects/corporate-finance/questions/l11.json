@@ -1,0 +1,704 @@
+[
+  {
+    "type": "short",
+    "id": "cf-l11-01",
+    "lecture": "l11",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Funding rounds: pre-money and post-money · Folien 17–20"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Series A: what is the price per share, how many new shares (in millions) does the VC receive, and what are the post-money valuation and the founders' stake after the round?",
+    "modelAnswer": "Before the round: 2 + 0.5 = 2.5m shares. Price = pre-money / shares = 12 / 2.5 = EUR 4.80.\nNew shares = 8 / 4.80 = 1.6667m → 4.1667m shares. Post-money = 12 + 8 = EUR 20m.\nFounders 2 / 4.1667 = 48%, angels 12%, VC 40% (= 8 / 20).",
+    "keyPoints": [
+      "Price per share (EUR): 4.8 EUR",
+      "New shares for the VC (m): 1.6667 m",
+      "Post-money valuation (EUR m): 20 m",
+      "Founders' stake: 48 %"
+    ],
+    "results": [
+      {
+        "label": "Price per share (EUR)",
+        "value": 4.8,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "New shares for the VC (m)",
+        "value": 1.6667,
+        "unit": "m",
+        "tol": 0.005
+      },
+      {
+        "label": "Post-money valuation (EUR m)",
+        "value": 20,
+        "unit": "m",
+        "tol": 0.05
+      },
+      {
+        "label": "Founders' stake",
+        "value": 48,
+        "unit": "%"
+      }
+    ],
+    "case": "l11-rounds",
+    "steps": [
+      {
+        "title": "Shares before the round",
+        "lines": [
+          "2m (founders) + 0.5m (angels) = 2.5m"
+        ]
+      },
+      {
+        "title": "Price per share",
+        "lines": [
+          "Pre-money / shares = 12 / 2.5"
+        ],
+        "result": "EUR 4.80"
+      },
+      {
+        "title": "New shares and post-money",
+        "lines": [
+          "8 / 4.80 = 1.6667m new shares",
+          "Post-money = 12 + 8 = 20"
+        ]
+      },
+      {
+        "title": "Ownership",
+        "lines": [
+          "Founders 2 / 4.1667 = 48%",
+          "Angels 0.5 / 4.1667 = 12%",
+          "VC 8 / 20 = 40%"
+        ],
+        "result": "Founders' stake 48%"
+      }
+    ],
+    "pitfalls": [
+      "Ownership = invested / pre-money (8/12) – divide by the post-money value."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-02",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Funding rounds: pre-money and post-money · Folien 17–20"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(b) Series B: what is the post-money valuation, what share do the new investors get, and what are the founders' stake and the value of their shares after this round?",
+    "modelAnswer": "Post-money = 45 + 15 = EUR 60m. New investors: 15 / 60 = 25%.\nEveryone else is diluted by the same factor 0.75: founders 48% × 0.75 = 36%, worth 36% × 60 = EUR 21.6m.\nA smaller slice of a bigger cake.",
+    "keyPoints": [
+      "Post-money valuation (EUR m): 60 m",
+      "New investors' share: 25 %",
+      "Founders' stake: 36 %",
+      "Value of the founders' shares (EUR m): 21.6 m"
+    ],
+    "results": [
+      {
+        "label": "Post-money valuation (EUR m)",
+        "value": 60,
+        "unit": "m",
+        "tol": 0.05
+      },
+      {
+        "label": "New investors' share",
+        "value": 25,
+        "unit": "%"
+      },
+      {
+        "label": "Founders' stake",
+        "value": 36,
+        "unit": "%"
+      },
+      {
+        "label": "Value of the founders' shares (EUR m)",
+        "value": 21.6,
+        "unit": "m",
+        "tol": 0.05
+      }
+    ],
+    "case": "l11-rounds",
+    "steps": [
+      {
+        "title": "Post-money and new share",
+        "lines": [
+          "60 = 45 + 15",
+          "15 / 60 = 25%"
+        ]
+      },
+      {
+        "title": "Dilution",
+        "why": "The old owners keep 75% of the firm in the same proportions as before.",
+        "lines": [
+          "48% × 0.75 = 36%",
+          "36% × 60 = 21.6"
+        ],
+        "result": "Founders 36%, worth EUR 21.6m"
+      }
+    ],
+    "pitfalls": [
+      "Subtracting 25 percentage points from the founders' stake instead of scaling all old stakes by 0.75."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-03",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Pricing the deal: auction IPO · Folien 34–35"
+      },
+      {
+        "kind": "exam",
+        "source": "Final exam 2025/26",
+        "ref": "Exercise 6a – Ghost Writer"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) What is Brevo's offer price, how much money does the IPO raise, and how much does Brevo receive after the underwriter's spread?",
+    "modelAnswer": "Cumulative demand from the top: 150k, 400k, 800k, 1,300k ≥ 1,200k → offer price EUR 30.50 (all winners pay it).\nGross proceeds = 1.2m × 30.50 = EUR 36.6m; spread 7% = 2.562 → Brevo receives EUR 34.038m.",
+    "keyPoints": [
+      "Offer price (EUR): 30.5 EUR",
+      "Gross proceeds (EUR m): 36.6 m",
+      "Net proceeds after the spread (EUR m): 34.038 m"
+    ],
+    "results": [
+      {
+        "label": "Offer price (EUR)",
+        "value": 30.5,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "Gross proceeds (EUR m)",
+        "value": 36.6,
+        "unit": "m",
+        "tol": 0.05
+      },
+      {
+        "label": "Net proceeds after the spread (EUR m)",
+        "value": 34.038,
+        "unit": "m",
+        "tol": 0.05
+      }
+    ],
+    "case": "l11-auction",
+    "steps": [
+      {
+        "title": "Cumulative demand",
+        "table": {
+          "head": [
+            "Price",
+            "Cumulative shares"
+          ],
+          "rows": [
+            [
+              "32.00",
+              "150,000"
+            ],
+            [
+              "31.50",
+              "400,000"
+            ],
+            [
+              "31.00",
+              "800,000"
+            ],
+            [
+              "30.50",
+              "1,300,000"
+            ],
+            [
+              "30.00",
+              "1,900,000"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Offer price",
+        "why": "The highest price at which cumulative demand covers the shares offered.",
+        "result": "EUR 30.50"
+      },
+      {
+        "title": "Proceeds",
+        "lines": [
+          "1.2m × 30.50 = 36.6m",
+          "Spread 7% × 36.6 = 2.562",
+          "Net = 36.6 − 2.562"
+        ],
+        "result": "EUR 34.038m"
+      }
+    ],
+    "pitfalls": [
+      "Taking the price where cumulative demand first exceeds the offer by most, or averaging the winning bids – everybody pays the same clearing price."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-04",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The four IPO puzzles · Folie 37"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(b) Brevo's shares close their first trading day at EUR 33.55. What is the first-day return, and how much money did Brevo 'leave on the table'?",
+    "modelAnswer": "First-day return = 33.55 / 30.50 − 1 = 10.00%.\nMoney left on the table = 1.2m × (33.55 − 30.50) = EUR 3.66m – underpricing, explained by the winner's curse and the underwriter's risk.",
+    "keyPoints": [
+      "First-day return: 10 %",
+      "Money left on the table (EUR m): 3.66 m"
+    ],
+    "results": [
+      {
+        "label": "First-day return",
+        "value": 10.0,
+        "unit": "%"
+      },
+      {
+        "label": "Money left on the table (EUR m)",
+        "value": 3.66,
+        "unit": "m",
+        "tol": 0.02
+      }
+    ],
+    "case": "l11-auction",
+    "steps": [
+      {
+        "title": "First-day return",
+        "lines": [
+          "33.55 / 30.50 − 1"
+        ],
+        "result": "10.00%"
+      },
+      {
+        "title": "Money left on the table",
+        "lines": [
+          "1.2m × 3.05"
+        ],
+        "result": "EUR 3.66m"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-05",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The greenshoe: an automatic price stabiliser · Folie 36"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "A firm offers 10 million shares at EUR 15 in its IPO. The underwriter sells 15% more shares than offered (11.5 million) and holds a greenshoe option to buy the extra shares from the firm at the offer price. How much does the firm raise if the price (a) rises to EUR 18, (b) falls to EUR 13? (c) In case (b), what does the underwriter gain on closing its short position?",
+    "modelAnswer": "(a) The underwriter exercises the greenshoe: buys 1.5m extra shares from the firm at 15 → the firm raises 11.5m × 15 = EUR 172.5m.\n(b) It buys 1.5m shares in the market at 13 to cover its short; the firm raises 10m × 15 = EUR 150m, and the extra buying supports the price.\n(c) Sold at 15, bought back at 13: 1.5m × 2 = EUR 3m.",
+    "keyPoints": [
+      "(a) Raised if the price rises (EUR m): 172.5 m",
+      "(b) Raised if the price falls (EUR m): 150 m",
+      "(c) Underwriter's gain (EUR m): 3 m"
+    ],
+    "results": [
+      {
+        "label": "(a) Raised if the price rises (EUR m)",
+        "value": 172.5,
+        "unit": "m",
+        "tol": 0.1
+      },
+      {
+        "label": "(b) Raised if the price falls (EUR m)",
+        "value": 150,
+        "unit": "m",
+        "tol": 0.1
+      },
+      {
+        "label": "(c) Underwriter's gain (EUR m)",
+        "value": 3,
+        "unit": "m",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Overallotment",
+        "lines": [
+          "11.5m − 10m = 1.5m extra shares sold short"
+        ]
+      },
+      {
+        "title": "(a) Price rises",
+        "why": "Buying in the market at 18 would cost more than the option price of 15, so the underwriter exercises.",
+        "lines": [
+          "11.5m × 15"
+        ],
+        "result": "(a) EUR 172.5m"
+      },
+      {
+        "title": "(b) Price falls",
+        "why": "Cheaper to buy in the market at 13 – this buying props up the price.",
+        "lines": [
+          "10m × 15"
+        ],
+        "result": "(b) EUR 150m"
+      },
+      {
+        "title": "(c) Short covered",
+        "lines": [
+          "1.5m × (15 − 13)"
+        ],
+        "result": "(c) EUR 3m"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-06",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "An example of wealth transfer · Folien 40–41"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "A firm has no debt and one asset worth EUR 200. It has 40 shares (price EUR 5). It sells 40 new shares in a cash offer at EUR 3 each and keeps the cash. What is the share price after the issue? How much do the old shareholders lose in total?",
+    "modelAnswer": "After: assets 200 + 40 × 3 = 320 for 80 shares → EUR 4.00.\nOld shareholders: 40 × 4 = 160 instead of 200 → −40. New shareholders paid 120 for shares worth 160 → +40.\nSelling below value moves wealth from old to new shareholders; a rights offer avoids this.",
+    "keyPoints": [
+      "Share price after the issue (EUR): 4 EUR",
+      "Loss of the old shareholders (EUR): 40 EUR"
+    ],
+    "results": [
+      {
+        "label": "Share price after the issue (EUR)",
+        "value": 4,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "Loss of the old shareholders (EUR)",
+        "value": 40,
+        "unit": "EUR",
+        "tol": 0.1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Value after the issue",
+        "lines": [
+          "200 + 120 = 320",
+          "320 / 80 shares"
+        ],
+        "result": "EUR 4.00"
+      },
+      {
+        "title": "Who gains, who loses",
+        "lines": [
+          "Old: 40 × 4 = 160 vs 200 → −40",
+          "New: 160 − 120 = +40"
+        ],
+        "result": "Old shareholders lose EUR 40"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-07",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Rights offer · Folien 42–43"
+      },
+      {
+        "kind": "exam",
+        "source": "Final exam 2022/23",
+        "ref": "Exercise 6a – Air France-KLM"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "A listed firm has 50 million shares trading at EUR 24. It launches a rights issue: one new share for every four existing shares at EUR 18. In a perfect market, how much money does it raise, what is the theoretical ex-rights price (TERP) and what is the value of one right (per existing share)?",
+    "modelAnswer": "New shares = 50 / 4 = 12.5m; money raised = 12.5 × 18 = EUR 225m.\nTERP = (50 × 24 + 225) / 62.5 = 1,425 / 62.5 = EUR 22.80 (or (4 × 24 + 18)/5).\nRight = 24 − 22.80 = EUR 1.20 per existing share.",
+    "keyPoints": [
+      "Money raised (EUR m): 225 m",
+      "Theoretical ex-rights price (EUR): 22.8 EUR",
+      "Value of a right (EUR): 1.2 EUR"
+    ],
+    "results": [
+      {
+        "label": "Money raised (EUR m)",
+        "value": 225,
+        "unit": "m",
+        "tol": 0.5
+      },
+      {
+        "label": "Theoretical ex-rights price (EUR)",
+        "value": 22.8,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "Value of a right (EUR)",
+        "value": 1.2,
+        "unit": "EUR",
+        "tol": 0.01
+      }
+    ],
+    "steps": [
+      {
+        "title": "New shares and money",
+        "lines": [
+          "50m / 4 = 12.5m new shares",
+          "12.5m × 18 = 225m"
+        ]
+      },
+      {
+        "title": "TERP",
+        "why": "All shares share the old market value plus the money raised.",
+        "lines": [
+          "(50 × 24 + 225) / (50 + 12.5)",
+          "= 1,425 / 62.5"
+        ],
+        "result": "TERP = EUR 22.80"
+      },
+      {
+        "title": "Value of a right",
+        "lines": [
+          "24 − 22.80"
+        ],
+        "result": "EUR 1.20"
+      }
+    ],
+    "pitfalls": [
+      "Averaging the two prices 50/50 – weight by the number of old and new shares."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-08",
+    "lecture": "l11",
+    "difficulty": 3,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Rights offer: the price does not matter · Folie 43"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "A firm worth EUR 600m has 50 million shares at EUR 12 and needs EUR 150m. Offer (a): one new share for every two held, at EUR 6. Offer (b): three new shares for every five held, at EUR 5. What is the share price after each offer? What is the wealth of a holder of 10 shares who takes up her rights, before and after offer (b) (shares plus the cash she needs)?",
+    "modelAnswer": "(a) 25m new shares × 6 = 150 → (600 + 150) / 75 = EUR 10.00.\n(b) 30m new shares × 5 = 150 → 750 / 80 = EUR 9.375.\nHolder of 10 shares in (b): before 10 × 12 + 6 × 5 = 150; after 16 × 9.375 = 150. The subscription price only changes how value is split between old and new shares; with a rights offer the same people own it all.",
+    "keyPoints": [
+      "(a) Price after the issue (EUR): 10 EUR",
+      "(b) Price after the issue (EUR): 9.375 EUR",
+      "(b) Wealth of the holder (EUR): 150 EUR"
+    ],
+    "results": [
+      {
+        "label": "(a) Price after the issue (EUR)",
+        "value": 10,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "(b) Price after the issue (EUR)",
+        "value": 9.375,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "(b) Wealth of the holder (EUR)",
+        "value": 150,
+        "unit": "EUR",
+        "tol": 0.1
+      }
+    ],
+    "steps": [
+      {
+        "title": "(a)",
+        "lines": [
+          "50 / 2 = 25m new shares at 6 = 150",
+          "750 / 75"
+        ],
+        "result": "EUR 10.00"
+      },
+      {
+        "title": "(b)",
+        "lines": [
+          "50 × 3/5 = 30m new shares at 5 = 150",
+          "750 / 80"
+        ],
+        "result": "EUR 9.375"
+      },
+      {
+        "title": "Holder of 10 shares, offer (b)",
+        "lines": [
+          "Before: 10 × 12 = 120 + cash 6 × 5 = 30 → 150",
+          "After: 16 × 9.375 = 150"
+        ],
+        "result": "Same wealth"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-09",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Corporate debt: a real bond · Folie 48"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "TIPS · Folie 55"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Hybrid bonds: convertible bonds · Folie 62"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) A EUR 1,000 bond pays a 7% coupon semi-annually. What is each coupon payment? (b) A EUR 1,000 TIPS pays an annual coupon of 2% on its inflation-adjusted principal; inflation is 3% in year 1 and 2% in year 2. What is the coupon in year 2? (c) A EUR 1,000 convertible bond can be exchanged for 20 shares. What is its conversion price?",
+    "modelAnswer": "(a) 7% × 1,000 / 2 = EUR 35 every six months.\n(b) Principal 1,000 × 1.03 = 1,030 → × 1.02 = 1,050.60; coupon = 2% × 1,050.60 = EUR 21.01 (year 1: 20.60).\n(c) Conversion price = face value / conversion ratio = 1,000 / 20 = EUR 50.",
+    "keyPoints": [
+      "(a) Semi-annual coupon (EUR): 35 EUR",
+      "(b) TIPS coupon in year 2 (EUR): 21.012 EUR",
+      "(c) Conversion price (EUR): 50 EUR"
+    ],
+    "results": [
+      {
+        "label": "(a) Semi-annual coupon (EUR)",
+        "value": 35,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "(b) TIPS coupon in year 2 (EUR)",
+        "value": 21.012,
+        "unit": "EUR",
+        "tol": 0.01
+      },
+      {
+        "label": "(c) Conversion price (EUR)",
+        "value": 50,
+        "unit": "EUR",
+        "tol": 0.01
+      }
+    ],
+    "steps": [
+      {
+        "title": "(a) Semi-annual coupon",
+        "lines": [
+          "7% × 1,000 / 2"
+        ],
+        "result": "EUR 35"
+      },
+      {
+        "title": "(b) TIPS",
+        "why": "The principal is indexed to inflation and the coupon is paid on the adjusted principal.",
+        "lines": [
+          "Year 1: 1,000 × 1.03 = 1,030 → coupon 20.60",
+          "Year 2: 1,030 × 1.02 = 1,050.60 → coupon 2% × 1,050.60"
+        ],
+        "result": "EUR 21.01"
+      },
+      {
+        "title": "(c) Conversion price",
+        "lines": [
+          "1,000 / 20"
+        ],
+        "result": "EUR 50"
+      }
+    ],
+    "pitfalls": [
+      "Paying the TIPS coupon on the original face value of 1,000."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-10",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Bond covenants · Folie 57"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Bonds with options · Folien 58–62"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Quiz · Folien 66–67"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "What are bond covenants, why do issuers accept them, and what happens if a covenant is breached? Explain how the price and the yield of a callable, a puttable and a convertible bond compare with an otherwise identical plain bond.",
+    "modelAnswer": "Covenants are restrictive clauses in a bond contract that limit the issuer's actions that could undercut its ability to repay: limits on dividends and buybacks, limits on further (senior) debt, minimum working capital or financial ratios. Issuers accept them voluntarily because lenders then ask for a lower interest rate. A breach puts the bond in default: lenders can demand repayment or renegotiate. An option is worth something to whoever holds it. Callable bond: the issuer may retire it at the call price (typically when rates have fallen) → the investor gives the issuer a right → lower price, higher yield. Puttable bond: the investor holds the option → higher price, lower yield. Convertible bond: the investor can exchange it for a fixed number of shares (an embedded warrant) → higher price, lower yield.",
+    "keyPoints": [
+      "Covenants: restrictive clauses (dividends, more debt, ratios)",
+      "Accepted because lenders charge a lower interest rate",
+      "Breach = default: repayment or renegotiation",
+      "Callable: option for the issuer → lower price, higher yield",
+      "Puttable and convertible: option for the investor → higher price, lower yield"
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l11-11",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The Initial Public Offering · Folien 22–24"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The Seasoned Equity Offering · Folien 39–45"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "Define an IPO and give its main advantages and disadvantages. Then define a seasoned equity offering (SEO), describe the two types, and explain how the share price reacts when an SEO is announced.",
+    "modelAnswer": "An IPO is the first sale of a firm's stock to the public. Advantages: greater liquidity (early investors can sell and diversify) and better access to much larger amounts of capital. Disadvantages: dispersed shareholders find it hard to monitor managers (agency problems), and the firm must meet public-company rules (filings, Sarbanes-Oxley) and pay their costs; IPOs are also expensive (about 7% in fees) and underpriced. An SEO is the issue of new shares by a firm that is already public. Cash offer: new shares are sold to all investors – a low price moves wealth to the new buyers. Rights offer: new shares are offered only to existing shareholders, so the value stays with them whatever the price. Announcement effect: on average the price falls by about 3–5% (adverse selection – managers issue when the shares are fairly or over-valued), even for rights issues.",
+    "keyPoints": [
+      "IPO = first sale of stock to the public",
+      "Advantages: liquidity, access to capital",
+      "Disadvantages: dispersed owners/monitoring, cost of public-company rules",
+      "SEO = new shares of a public firm: cash offer vs rights offer",
+      "Price drops ≈ 3–5 % at an SEO announcement (adverse selection)"
+    ]
+  }
+]

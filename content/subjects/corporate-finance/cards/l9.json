@@ -1,0 +1,74 @@
+[
+  {
+    "id": "c-its",
+    "lecture": "l9",
+    "front": "Formula: Interest tax shield",
+    "back": "ITS = τC × Interest = τC × rD × D\n\nUse: Tax saved each year because interest is deducted before corporate tax.\nTrap: It is a yearly amount, not the value of the debt.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-mm1-tax",
+    "lecture": "l9",
+    "front": "Formula: MM Proposition I with taxes",
+    "back": "VL = VU + PV(ITS) = VU + τC × D\n\nUse: Firm value with permanent, constant debt whose tax shield is as risky as the debt.\nTrap: The gain is the PV of the tax shield, not the PV of all interest payments.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-re-tax",
+    "lecture": "l9",
+    "front": "Formula: Cost of equity with taxes",
+    "back": "rE = rU + (D/E)(1 − τC)(rU − rD)\n\nUse: Cost of levered equity when interest is tax deductible (permanent debt).\nTrap: Rises more slowly than without taxes; uses D/E, not D/V.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-wacc-tax",
+    "lecture": "l9",
+    "front": "Formula: WACC falls with debt",
+    "back": "rWACC = rU × (1 − τC × D/(D + E))\n\nUse: WACC of a firm with permanent debt and risk-free debt: shows why the WACC falls as the debt share rises.\nTrap: Without taxes the WACC is flat at r_U; with taxes it falls.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-beta-tax",
+    "lecture": "l9",
+    "front": "Formula: Betas with taxes (β_D = 0)",
+    "back": "βE = βU × (1 + (1 − τC) × D/E)\n\nUse: Unlever a comparable and relever at a target D/E when there are corporate taxes.\nTrap: With τ > 0 do not use the no-tax formula β_U(1 + D/E)."
+  },
+  {
+    "id": "c-target-de",
+    "lecture": "l9",
+    "front": "Formula: Target D/E: the two WACCs",
+    "back": "VU = FCF1/(r_pre-tax − g), VL = FCF1/(rWACC − g), PV(ITS) = VL − VU\n\nUse: Value of the tax shield when the firm keeps a constant debt-to-equity ratio (debt grows with the firm).\nTrap: Do not use τ_C D when debt grows: the shield is riskier than the debt.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-recap",
+    "lecture": "l9",
+    "front": "Formula: Leveraged recap: price and shares",
+    "back": "P_new = (VU + τC × D)/n_old; shares bought = D/P_new\n\nUse: Share price after a recap is announced and number of shares the firm can buy back.\nTrap: Buy back at the new price, not the old one: existing shareholders capture the shield.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-tau-star",
+    "lecture": "l9",
+    "front": "Formula: Effective tax advantage of debt",
+    "back": "τ* = 1 − (1 − τC)(1 − τe)/(1 − τi)\n\nUse: Tax advantage of debt once investors' personal taxes are included (Miller).\nTrap: Debt has an advantage only if τ* > 0; with τ_e = τ_i, τ* = τ_C.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-tradeoff",
+    "lecture": "l9",
+    "front": "Formula: Trade-off theory",
+    "back": "VL = VU + PV(ITS) − PV(distress costs)\n\nUse: Why there is an optimal amount of debt D* below 'borrow as much as possible'.\nTrap: D* is where the marginal tax saving equals the marginal distress cost.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-l9-low-leverage",
+    "lecture": "l9",
+    "front": "Why do firms borrow less than MM with taxes suggests?",
+    "back": "1. Interest saves tax only up to taxable income (EBIT) or the legal cap.\n2. Personal taxes cut the advantage to τ* < τC.\n3. Financial distress costs (direct: lawyers; indirect: lost customers, fire sales) and agency costs.\n\nOptimum D*: marginal tax benefit = marginal distress cost."
+  },
+  {
+    "id": "c-l9-recap-who",
+    "lecture": "l9",
+    "front": "Leveraged recap with taxes: who gains, and when?",
+    "back": "The existing shareholders capture the whole tax shield τC D – at the announcement, when the price jumps to (VU + τC D)/n. The buyback then happens at the new price."
+  },
+  {
+    "id": "c-l9-pecking",
+    "lecture": "l9",
+    "front": "Pecking order theory",
+    "back": "Managers finance with retained earnings first, then debt, and issue equity only as a last resort – because an equity issue signals that the shares may be overvalued."
+  }
+]

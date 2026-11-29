@@ -1,0 +1,110 @@
+[
+  {
+    "id": "f-div-ratios",
+    "lecture": "l10",
+    "name": "Dividend yield and payout ratio",
+    "formula": "\\text{Dividend yield} = \\dfrac{\\text{Annual dividend}}{\\text{Stock price}} \\qquad \\text{Payout ratio} = \\dfrac{\\text{Dividend per share}}{\\text{EPS}}",
+    "use": "Size of the cash return to shareholders and share of earnings paid out.",
+    "vars": [
+      {
+        "symbol": "\\text{EPS}",
+        "meaning": "earnings per share"
+      },
+      {
+        "symbol": "\\text{Annual dividend}",
+        "meaning": "dividend per share over the year"
+      }
+    ],
+    "pitfall": "The dividend yield is only part of the total return; the capital gain is the rest.",
+    "example": "Task type: dividend yield of a stock.\nDiv 1.85, price 45.44 → dividend yield 4.07%",
+    "sheet": false
+  },
+  {
+    "id": "f-ex-div",
+    "lecture": "l10",
+    "name": "Ex-dividend price drop",
+    "formula": "\\begin{aligned} P_{\\text{cum}} &= \\text{Div} + PV(\\text{future dividends}) \\\\[8pt] P_{\\text{ex}} &= PV(\\text{future dividends}) \\\\[8pt] P_{\\text{cum}} - P_{\\text{ex}} &= \\text{Div} \\end{aligned}",
+    "use": "Price change on the ex-dividend date in a perfect market.",
+    "vars": [
+      {
+        "symbol": "P_{\\text{cum}}",
+        "meaning": "price the day before the ex-dividend date"
+      },
+      {
+        "symbol": "P_{\\text{ex}}",
+        "meaning": "price on the ex-dividend date"
+      },
+      {
+        "symbol": "\\text{Div}",
+        "meaning": "dividend per share"
+      }
+    ],
+    "pitfall": "The drop is on the ex-dividend date, not at the announcement or the payment date.",
+    "example": "Task type: share price after a one-time dividend.\nSchneider: $100m over 50m shares = $2 → $10 → $8 on the ex-date",
+    "sheet": false
+  },
+  {
+    "id": "f-div-vs-rep",
+    "lecture": "l10",
+    "name": "Dividend vs repurchase",
+    "formula": "\\text{Dividend: } P_{\\text{after}} = P - \\dfrac{C}{n} \\qquad \\text{Repurchase: } n_{\\text{after}} = n - \\dfrac{C}{P},\\ \\ P_{\\text{after}} = P",
+    "use": "Effect of paying out cash C either way: a dividend lowers the price, a repurchase the number of shares.",
+    "vars": [
+      {
+        "symbol": "C",
+        "meaning": "cash paid out"
+      },
+      {
+        "symbol": "n",
+        "meaning": "shares before the payout"
+      },
+      {
+        "symbol": "P",
+        "meaning": "share price before the payout"
+      }
+    ],
+    "pitfall": "'Fewer shares, so the price rises' is wrong: the firm also has less cash.",
+    "example": "Task type: price and shares after paying out excess cash.\n1m shares at $20, $2m out\nDividend → $18, 1m shares; repurchase → 0.9m shares at $20",
+    "sheet": false
+  },
+  {
+    "id": "f-perp-y2",
+    "lecture": "l10",
+    "name": "Perpetuity starting in year 2",
+    "formula": "P_0 = \\dfrac{\\text{Div}}{r} \\times \\dfrac{1}{1 + r}",
+    "use": "Value today of a constant dividend that starts only in year 2 (e.g. after a repurchase in year 1).",
+    "vars": [
+      {
+        "symbol": "\\text{Div}",
+        "meaning": "constant dividend from year 2 on"
+      },
+      {
+        "symbol": "r",
+        "meaning": "cost of capital"
+      }
+    ],
+    "pitfall": "Div/r is the value at the end of year 1: discount it once, not twice.",
+    "example": "Task type: share price under a repurchase policy.\nFirm X: Div $11 from year 2, r = 10%\nP = 11/0.10 × 1/1.10 = $100",
+    "sheet": false
+  },
+  {
+    "id": "f-cash-tax",
+    "lecture": "l10",
+    "name": "Return on cash kept in the firm",
+    "formula": "r_{\\text{after-tax}} = r_f\\, (1 - \\tau_C)",
+    "use": "Why holding excess cash has a tax cost (cash is negative debt).",
+    "vars": [
+      {
+        "symbol": "r_f",
+        "meaning": "interest rate earned on the cash"
+      },
+      {
+        "symbol": "\\tau_C",
+        "meaning": "corporate tax rate"
+      }
+    ],
+    "pitfall": "Shareholders compare with the pre-tax r_f they earn themselves.",
+    "example": "Task type: pay out now or retain for a year?\nBarston: $100,000 in T-bills at 6%, τ_C = 35%\n6% × 0.65 = 3.9% → 103,900 < 106,000",
+    "sheet": false
+  }
+]

@@ -491,7 +491,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "Which of the following statements is FALSE? (replaces a question on the interest tax shield, which is not part of lectures 1–8)",
+    "prompt": "Which of the following statements is FALSE?",
     "options": [
       {
         "id": "a",
@@ -513,7 +513,8 @@
     "correct": [
       "c"
     ],
-    "explanation": "Under MM I a recap only changes the slices: the share price stays the same. Cheaper debt is offset by a higher cost of equity."
+    "explanation": "Under MM I a recap only changes the slices: the share price stays the same. Cheaper debt is offset by a higher cost of equity.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -530,7 +531,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "Investors start buying a stock that has a positive alpha. What is the likely effect? (replaces a question on convertible bonds)",
+    "prompt": "Investors start buying a stock that has a positive alpha. What is the likely effect?",
     "options": [
       {
         "id": "a",
@@ -552,7 +553,8 @@
     "correct": [
       "a"
     ],
-    "explanation": "Buying pressure lifts today's price; with the same expected payoff, the expected return falls until it equals the required return (α = 0)."
+    "explanation": "Buying pressure lifts today's price; with the same expected payoff, the expected return falls until it equals the required return (α = 0).",
+    "extra": true
   },
   {
     "type": "mc",
@@ -569,7 +571,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "A listed firm issues new shares at the market price and invests the money in a zero-NPV project. Assume perfect capital markets. Which statement is CORRECT? (replaces a question on share buybacks)",
+    "prompt": "A listed firm issues new shares at the market price and invests the money in a zero-NPV project. Assume perfect capital markets. Which statement is CORRECT?",
     "options": [
       {
         "id": "a",
@@ -591,7 +593,8 @@
     "correct": [
       "b"
     ],
-    "explanation": "Dilution fallacy: new shareholders pay a fair price, so the value per share is unchanged. Only the NPV of the use of funds creates or destroys value."
+    "explanation": "Dilution fallacy: new shareholders pay a fair price, so the value per share is unchanged. Only the NPV of the use of funds creates or destroys value.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -1260,7 +1263,8 @@
     ],
     "pitfalls": [
       "Using Hexa's share price (EUR 30) for Octo."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1289,7 +1293,8 @@
       "Needs borrowing at the firm's rate, short sales, no transaction costs"
     ],
     "case": "p1-hexa",
-    "paperOnly": true
+    "paperOnly": true,
+    "extra": true
   },
   {
     "type": "short",
@@ -1361,5 +1366,240 @@
     "pitfalls": [
       "Forgetting the dividend (expected return would only be 7.5%)."
     ]
+  },
+  {
+    "type": "mc",
+    "id": "cf-p1-mc12-o",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24",
+        "ref": "Question 12 – interest tax shield"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "The interest tax deduction · Folien 17–21"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Which of the following statements is FALSE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  Because corporations pay taxes on their profits before interest payments are deducted, interest expenses reduce the amount of corporate tax firms must pay."
+      },
+      {
+        "id": "b",
+        "text": "B  In general, the gain to investors from the tax deductibility of interest payments is referred to as the interest tax shield."
+      },
+      {
+        "id": "c",
+        "text": "C  The interest tax shield is the additional amount that a firm would have paid in taxes if it were not levered."
+      },
+      {
+        "id": "d",
+        "text": "D  As Modigliani and Miller made clear in their original work, capital structure does not matter in perfect capital markets. Thus, if capital structure does matter, then it must stem from a market imperfection."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "A reverses the order: firms pay tax on their profits AFTER interest has been deducted – that is exactly why interest lowers the tax bill. B and C define the interest tax shield correctly, and D is the MM logic: any effect of capital structure must come from an imperfection such as taxes."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p1-mc13-o",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24",
+        "ref": "Question 13 – convertible bond"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Bonds with options · Folien 60–62"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Explain how and why the yield on a convertible bond differs from the yield on an otherwise identical bond without a conversion feature.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  The option to convert the bond into stock is valuable, hence its price will be lower and its yield higher."
+      },
+      {
+        "id": "b",
+        "text": "B  The option to convert the bond into stock is valuable, hence its price will be higher and its yield lower."
+      },
+      {
+        "id": "c",
+        "text": "C  The option to convert stock into bonds is valuable, hence its price will be higher and its yield lower."
+      },
+      {
+        "id": "d",
+        "text": "D  The option to convert the bond into stock is valuable, hence its price will be higher and its yield higher."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "The investor holds the conversion option (a warrant on the firm's stock). An option is worth something to whoever holds it, so investors pay more for the bond: higher price, lower yield. C reverses the direction of the conversion."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p1-mc14-o",
+    "lecture": "l10",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24",
+        "ref": "Question 14 – share buyback"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L10",
+        "ref": "Share repurchases · Folien 27–29"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "The management of the listed company ESCP SE decides to buy back its own shares. What could be the reason for the share buyback?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  To pay out excess cash and reduce leverage."
+      },
+      {
+        "id": "b",
+        "text": "B  To signal to investors that the stock is overvalued."
+      },
+      {
+        "id": "c",
+        "text": "C  To increase voting power at the upcoming annual general meeting."
+      },
+      {
+        "id": "d",
+        "text": "D  To distribute excess liquidity and optimize the capital structure."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "A buyback pays out excess cash and, because equity falls, raises leverage (not reduces it) – a way to adjust the capital structure. It signals that managers think the stock is UNDERvalued, and repurchased shares carry no votes."
+  },
+  {
+    "type": "short",
+    "id": "cf-p1-06a-o",
+    "lecture": "l11",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24",
+        "ref": "Exercise 6a – ZeroCheating"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Pricing the deal: auction IPO · Folien 34–35"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Assuming ZeroCheating would like to sell 1 million shares in its IPO, what will the winning auction offer price be?",
+    "modelAnswer": "Cumulative demand from the highest price down: 100,000 at 50.00; 300,000 at 49.60; 500,000 at 49.50; 1,000,000 at 49.40. At EUR 49.40 the bids first cover the 1 million shares → offer price EUR 49.40, paid by all winning bidders.",
+    "keyPoints": [
+      "Offer price (EUR): 49.4 EUR"
+    ],
+    "results": [
+      {
+        "label": "Offer price (EUR)",
+        "value": 49.4,
+        "unit": "EUR",
+        "tol": 0.01
+      }
+    ],
+    "case": "p1-zerocheating",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Cumulative demand",
+        "table": {
+          "head": [
+            "Price",
+            "Cumulative shares"
+          ],
+          "rows": [
+            [
+              "50.00",
+              "100,000"
+            ],
+            [
+              "49.60",
+              "300,000"
+            ],
+            [
+              "49.50",
+              "500,000"
+            ],
+            [
+              "49.40",
+              "1,000,000"
+            ],
+            [
+              "49.10",
+              "1,500,000"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Offer price",
+        "why": "Highest price at which cumulative demand ≥ shares offered.",
+        "result": "EUR 49.40"
+      }
+    ],
+    "pitfalls": [
+      "Stopping at 49.50 – only 500,000 shares are demanded there."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p1-06b-o",
+    "lecture": "l11",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2023/24",
+        "ref": "Exercise 6b – IPO"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The Initial Public Offering · Folien 22–24"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "(b) Define what an IPO is and give two reasons why a firm may want to conduct an IPO.",
+    "modelAnswer": "An IPO (initial public offering) is the process of selling a firm's stock to the public for the first time. Reasons: (1) greater liquidity – private equity investors and founders can sell their shares and diversify; (2) better access to capital – public companies can raise much larger amounts of capital through the public markets.",
+    "keyPoints": [
+      "IPO = first sale of stock to the public",
+      "Greater liquidity: early investors can sell and diversify",
+      "Better access to (much larger amounts of) capital"
+    ],
+    "case": "p1-zerocheating",
+    "paperOnly": true
   }
 ]

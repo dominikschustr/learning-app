@@ -586,7 +586,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "Which of the following statements is CORRECT? (replaces a question on taxes and the optimal capital structure, which are not part of lectures 1–8)",
+    "prompt": "Which of the following statements is CORRECT?",
     "options": [
       {
         "id": "a",
@@ -612,7 +612,8 @@
     "correct": [
       "b"
     ],
-    "explanation": "MM: without taxes the WACC equals the unlevered cost of capital rU at every leverage. Cheaper debt is exactly offset by the higher cost of equity (MM II: rE = rU + D/E × (rU − rD)). Leverage raises equity risk, and financing cannot change the NPV of a project in perfect markets."
+    "explanation": "MM: without taxes the WACC equals the unlevered cost of capital rU at every leverage. Cheaper debt is exactly offset by the higher cost of equity (MM II: rE = rU + D/E × (rU − rD)). Leverage raises equity risk, and financing cannot change the NPV of a project in perfect markets.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -629,7 +630,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "AKEI SE is a (fictitious) firm listed on the Stockholm stock exchange. Its current stock price is 100kr (krona) per share, it has 100 million shares outstanding and no debt. It borrows 2,000 million kr and uses the money to repurchase shares at the market price. Assuming perfect capital markets, which statement is CORRECT? (replaces a question on rights issues, which are not part of lectures 1–8)",
+    "prompt": "AKEI SE is a (fictitious) firm listed on the Stockholm stock exchange. Its current stock price is 100kr (krona) per share, it has 100 million shares outstanding and no debt. It borrows 2,000 million kr and uses the money to repurchase shares at the market price. Assuming perfect capital markets, which statement is CORRECT?",
     "options": [
       {
         "id": "a",
@@ -681,7 +682,8 @@
     ],
     "pitfalls": [
       "Spreading the full firm value over the remaining shares (125kr) – the debt belongs to debtholders, not to shareholders."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "mc",
@@ -698,7 +700,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "The management of the listed company FF01 SA unexpectedly announces news that raises the expected future cash flows of the firm. Assuming competitive markets in which investors quickly see the news, which of the following statements is CORRECT? (replaces a question on dividend policy, which is not part of lectures 1–8)",
+    "prompt": "The management of the listed company FF01 SA unexpectedly announces news that raises the expected future cash flows of the firm. Assuming competitive markets in which investors quickly see the news, which of the following statements is CORRECT?",
     "options": [
       {
         "id": "a",
@@ -724,7 +726,8 @@
     "correct": [
       "c"
     ],
-    "explanation": "Good news creates a positive alpha at the old price. Investors who see it buy the stock; buying raises the price, which lowers the expected return until the alpha is gone. In competitive markets this happens quickly, at the announcement – not gradually over a year."
+    "explanation": "Good news creates a positive alpha at the old price. Investors who see it buy the stock; buying raises the price, which lowers the expected return until the alpha is gone. In competitive markets this happens quickly, at the announcement – not gradually over a year.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -741,7 +744,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "How does the yield to maturity (YTM) of a risky corporate bond relate to the expected return of its debtholders? (replaces a question on callable bonds, which are not part of lectures 1–8)",
+    "prompt": "How does the yield to maturity (YTM) of a risky corporate bond relate to the expected return of its debtholders?",
     "options": [
       {
         "id": "a",
@@ -763,7 +766,8 @@
     "correct": [
       "c"
     ],
-    "explanation": "The YTM is the return if the firm pays everything it promised. With a default probability p and a loss rate L, the expected return is approximately rD = y − p × L, which is lower than the yield."
+    "explanation": "The YTM is the return if the firm pays everything it promised. With a default probability p and a loss rate L, the expected return is approximately rD = y − p × L, which is lower than the yield.",
+    "extra": true
   },
   {
     "type": "mc",
@@ -780,7 +784,7 @@
     "single": true,
     "shuffle": false,
     "paperOnly": true,
-    "prompt": "You short-sell 100 shares of a stock at EUR 27 and buy them back one year later at EUR 25 to close your position. The stock paid no dividend during the year. Your gain expressed in euro (EUR) is closest to: (replaces a question on option payoffs, which are not part of lectures 1–8)",
+    "prompt": "You short-sell 100 shares of a stock at EUR 27 and buy them back one year later at EUR 25 to close your position. The stock paid no dividend during the year. Your gain expressed in euro (EUR) is closest to: (replaces a question on option payoffs, which are not part of lectures 1–11)",
     "options": [
       {
         "id": "a",
@@ -1322,7 +1326,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "(a) Everything else being kept equal, what is the impact of the new bonds on the firm's value and on the value of Club Med's equity? (replaces a question on the interest tax shield)",
+    "prompt": "(a) Everything else being kept equal, what is the impact of the new bonds on the firm's value and on the value of Club Med's equity?",
     "modelAnswer": "MM Proposition I: in a perfect capital market, the capital structure does not change firm value: V stays EUR 8 billion. The EUR 2 billion of bonds replace EUR 2 billion of equity, so equity falls to EUR 6 billion – but shareholders received the EUR 2 billion in the buyback, so their wealth is unchanged.",
     "keyPoints": [
       "MM I: firm value unchanged at EUR 8 bn",
@@ -1361,7 +1365,8 @@
     ],
     "pitfalls": [
       "Adding the debt to the firm value (EUR 10 bn) – the bonds only replace equity."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1420,7 +1425,8 @@
     ],
     "pitfalls": [
       "Using D/(D + E) = 0.25 instead of D/E = 0.33 in MM II."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1435,7 +1441,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "(a) What are Ghost Writer's expected return according to the analysts, its required return under the CAPM, and its alpha? (replaces a question on IPO auctions)",
+    "prompt": "(a) What are Ghost Writer's expected return according to the analysts, its required return under the CAPM, and its alpha?",
     "modelAnswer": "Expected return = (64 + 1) / 60 − 1 = 8.33%.\nRequired return = 2% + 1.3 × (6% − 2%) = 7.20%.\nAlpha = 8.33% − 7.20% = 1.13% > 0: the stock lies above the SML (underpriced).",
     "keyPoints": [
       "Expected return 8.33 %",
@@ -1484,7 +1490,8 @@
         ],
         "result": "α = 1.13%"
       }
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1531,7 +1538,8 @@
     ],
     "pitfalls": [
       "Discounting at the expected return of the analysts (gives back EUR 60)."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1599,5 +1607,375 @@
     "pitfalls": [
       "Dividing by T = 4 instead of T − 1 = 3 (gives 12.79%)."
     ]
+  },
+  {
+    "type": "mc",
+    "id": "cf-p5-mc11-o",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Question 11 – taxes and optimal capital structure"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "Optimal capital structure with taxes · Folien 50–61"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Which of the following statements is CORRECT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  If the only market friction is the existence of corporate income taxes, increasing the debt-to-equity ratio of a firm will increase its value by an amount equal to the present value of all interest payments."
+      },
+      {
+        "id": "b",
+        "text": "B  If an optimal capital structure exists, it is the one for which the marginal cost of debt equates the marginal benefit of debt."
+      },
+      {
+        "id": "c",
+        "text": "C  The tax regime applicable to individual investors (shareholders and debtholders) does not impact the tax-related incentives of debt (at the firm level)."
+      },
+      {
+        "id": "d",
+        "text": "D  In perfect capital markets, financing choices can help increase the NPV of an investment project."
+      },
+      {
+        "id": "e",
+        "text": "E  In the presence of bankruptcy costs, increasing leverage allows to hedge existing debtholders against the risk of default of a firm."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Trade-off theory: the optimal debt level is where one more euro of debt adds as much in distress costs as in tax savings. A is wrong (PV of the tax shield, not of all interest), C is wrong (personal taxes give τ*), D contradicts MM, and E is wrong: more leverage raises the default risk."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p5-mc12-o",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Question 12 – rights issue"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Rights offer · Folien 42–43"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "AKEI SE is a (fictitious) firm listed on the Stockholm stock exchange. Its current stock price is 100 kr (krona) per share and it has 100 million shares outstanding. It is considering issuing 10 million new shares at a price of 92 kr per share. The theoretical price of the issue right that would allow AKEI to ensure that this SEO does not dilute its current shareholders' wealth, expressed in krona and rounded to two decimal places, is closest to:",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  1.02"
+      },
+      {
+        "id": "b",
+        "text": "B  0.73"
+      },
+      {
+        "id": "c",
+        "text": "C  0.08"
+      },
+      {
+        "id": "d",
+        "text": "D  The firm does not need to rely on an issue right to avoid the dilution effect for its current shareholders."
+      },
+      {
+        "id": "e",
+        "text": "E  8.00"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "TERP = (100m × 100 + 10m × 92) / 110m = 10,920 / 110 = 99.2727 kr. Value of the right per existing share = 100 − 99.2727 = 0.73 kr. Without rights, selling below the market price would transfer wealth to the new shareholders."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p5-mc13-o",
+    "lecture": "l10",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Question 13 – dividend increase"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L10",
+        "ref": "Signalling with payout policy · Folien 61–63"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "The management of the listed company FF01 SA decides to distribute a dividend of EUR 5.89 per share to its shareholders, while its previous dividend payment amounted to EUR 5 per share. Which of the following statements regarding this transaction is CORRECT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  The stock price of FF01 SA will not be affected by this transaction."
+      },
+      {
+        "id": "b",
+        "text": "B  The stock price of FF01 SA will most likely increase when the dividend is effectively paid out to shareholders."
+      },
+      {
+        "id": "c",
+        "text": "C  The stock price of FF01 SA will most likely increase at the announcement of this dividend payment."
+      },
+      {
+        "id": "d",
+        "text": "D  The market will most likely react negatively to the announcement of this transaction, as a dividend payment decreases the stock price of a firm."
+      },
+      {
+        "id": "e",
+        "text": "E  All statements are false. (Select only in case all other statements are indeed false.)"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Firms smooth dividends, so an increase signals that managers expect future earnings to sustain the higher dividend – the price rises at the announcement. The payment itself is not news: the price falls by the dividend on the ex-dividend date, not when it is paid."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p5-mc14-o",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Question 14 – callable bond"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Bonds with options · Folien 58–61"
+      }
+    ],
+    "single": true,
+    "shuffle": false,
+    "paperOnly": true,
+    "prompt": "Explain how and why the yield to maturity (YTM) of a callable bond differs from the YTM of an otherwise identical bond without an early redemption feature for the issuer.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A  The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM should be lower."
+      },
+      {
+        "id": "b",
+        "text": "B  The option to redeem the bond after maturity is valuable, hence the price of the callable bond should be lower and its YTM higher."
+      },
+      {
+        "id": "c",
+        "text": "C  The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be higher and its YTM lower."
+      },
+      {
+        "id": "d",
+        "text": "D  The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM higher."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "The issuer holds the call option (it retires the bond early when rates fall). Investors give the issuer this valuable right, so they pay less for the bond: lower price, higher YTM. B talks about redeeming after maturity, which makes no sense."
+  },
+  {
+    "type": "short",
+    "id": "cf-p5-05a-o",
+    "lecture": "l9",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Exercise 5a – Club Med"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "MM2 and the value of the interest tax shield · Folien 26–28"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Everything else being kept equal, and assuming that the risk of the interest tax shield is the same as that of the new bonds, what is the impact of those new bonds on the firm's value?",
+    "modelAnswer": "Yearly interest = 5% × 2bn = 0.1bn → tax shield 25% × 0.1bn = 0.025bn per year, a perpetuity discounted at 5%: 0.025 / 0.05 = EUR 0.5bn = τ_C × D.\nFirm value rises by EUR 0.5 billion (the recap only changes the financing, the assets stay the same).",
+    "keyPoints": [
+      "Increase in firm value (EUR bn): 0.5 bn"
+    ],
+    "results": [
+      {
+        "label": "Increase in firm value (EUR bn)",
+        "value": 0.5,
+        "unit": "bn",
+        "tol": 0.005
+      }
+    ],
+    "case": "p5-clubmed-tax",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Yearly tax shield",
+        "lines": [
+          "0.25 × 5% × 2bn = 0.025bn"
+        ]
+      },
+      {
+        "title": "Present value",
+        "lines": [
+          "0.025 / 0.05 = 0.5bn = 0.25 × 2bn"
+        ],
+        "result": "+EUR 0.5bn"
+      }
+    ],
+    "pitfalls": [
+      "Thinking the repurchase cancels the effect – the debt stays, so does the tax shield."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p5-05b-o",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Exercise 5b – Club Med"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "Interest above the limit saves no tax · Folien 55–58"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "(b) Before the leveraged recapitalization, Club Med's pre-tax profit was EUR 0.5 billion. With the new debt in place, could it still be advantageous from a tax perspective for Club Med to raise additional debt financing in the future? Briefly discuss. Assume that the new bonds did not affect the conditions of other outstanding loans previously contracted by Club Med.",
+    "modelAnswer": "The new interest is 5% × 2bn = EUR 0.1bn, below the pre-tax profit of EUR 0.5bn: Club Med still has EUR 0.4bn of taxable income. Extra interest would therefore still be deductible and save tax, so more debt can still be advantageous – up to the point where interest reaches taxable profit (or the legal cap, e.g. 30% of EBITDA in France), as long as financial distress costs stay small and personal taxes do not cancel the gain (τ*).",
+    "keyPoints": [
+      "New interest 0.1bn < pre-tax profit 0.5bn",
+      "0.4bn still taxable → extra interest still saves tax",
+      "Limit: interest up to taxable income / legal cap",
+      "Caveats: distress costs, personal taxes"
+    ],
+    "case": "p5-clubmed-tax",
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "cf-p5-06a-o",
+    "lecture": "l11",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Exercise 6a – Ghost Writer"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "Pricing the deal: auction IPO · Folien 34–35"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Assuming Ghost Writer wants to issue 1 million shares in its IPO, what will the issue price be?",
+    "modelAnswer": "Cumulative demand from the top: 100,000 at 60.00; 300,000 at 59.60; 500,000 at 59.50; 1,000,000 at 59.20 → the bids cover the 1 million shares at EUR 59.20, the price every winning bidder pays.",
+    "keyPoints": [
+      "Issue price (EUR): 59.2 EUR"
+    ],
+    "results": [
+      {
+        "label": "Issue price (EUR)",
+        "value": 59.2,
+        "unit": "EUR",
+        "tol": 0.01
+      }
+    ],
+    "case": "p5-ghost-ipo",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Cumulative demand",
+        "table": {
+          "head": [
+            "Price",
+            "Cumulative shares"
+          ],
+          "rows": [
+            [
+              "60.00",
+              "100,000"
+            ],
+            [
+              "59.60",
+              "300,000"
+            ],
+            [
+              "59.50",
+              "500,000"
+            ],
+            [
+              "59.20",
+              "1,000,000"
+            ],
+            [
+              "59.10",
+              "1,500,000"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Issue price",
+        "why": "Highest price at which cumulative demand ≥ 1 million shares.",
+        "result": "EUR 59.20"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p5-06b-o",
+    "lecture": "l11",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Altklausur 2025/26 (Group A)",
+        "ref": "Exercise 6b – Ghost Writer"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L11",
+        "ref": "The four IPO puzzles · Folie 37"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "(b) While preparing the IPO, the underwriter's lowest estimate for the value of Ghost Writer's share price was around EUR 65 (assume that the underwriter didn't misprice Ghost Writer's shares). Discuss why the issue price was set at a lower value. How is this likely to affect the first-day return of Ghost Writer's shares?",
+    "modelAnswer": "IPOs are underpriced on purpose. Winner's curse: uninformed investors receive full allocations mainly in bad deals, so the issue must be priced below value for them to expect a gain on average. Underpricing also lowers the underwriter's risk (especially under a firm commitment) and helps attract investors and ensure the issue is fully sold. The first-day return is therefore likely to be positive: at least 65 / 59.20 − 1 ≈ +9.80% ('money left on the table').",
+    "keyPoints": [
+      "Underpricing is deliberate",
+      "Winner's curse: uninformed investors must expect a gain",
+      "Lower risk for the underwriter, attract investors",
+      "Positive first-day return ≈ 65/59.20 − 1 = 9.80 %"
+    ],
+    "case": "p5-ghost-ipo",
+    "paperOnly": true
   }
 ]
