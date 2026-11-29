@@ -40,5 +40,29 @@
     "lecture": "l1",
     "front": "Formula: Variance and volatility (historical)",
     "back": "Var(R) = (1/(T − 1)) Σ (Rt − R̄)²\nσ = √Var(R)   ·   σannual = σmonthly × √12\n\nUse: Risk of one asset from past returns.\nTrap: Divide by T − 1 for historical data; use decimals (0.25² = 0.0625) consistently."
+  },
+  {
+    "id": "c-l1-tradeoff",
+    "lecture": "l1",
+    "front": "Historical risk–return trade-off (1926 onwards)",
+    "back": "Small stocks > large stocks (S&P 500) > corporate bonds > Treasury bills – in average return AND in volatility.\n\nFor broad portfolios, a higher return comes with higher risk: risk-averse investors demand a risk premium (excess return = return − rf)."
+  },
+  {
+    "id": "c-l1-averages",
+    "lecture": "l1",
+    "front": "Arithmetic vs geometric average – when to use which?",
+    "back": "Arithmetic mean: best estimate of next period's expected return (→ cost of capital).\nGeometric mean (CAGR): the constant yearly return that really turned the start value into the end value – use it to describe past performance.\n\nGeometric ≤ arithmetic; they are equal only if returns are constant, and the gap grows with volatility."
+  },
+  {
+    "id": "c-l1-single-stocks",
+    "lecture": "l1",
+    "front": "Individual stocks vs portfolios: is more volatility rewarded?",
+    "back": "No. Large individual stocks are much more volatile than the S&P 500 but do not earn more on average – there is no clear risk–return line across single stocks.\n\nReason: much of their volatility is firm-specific and can be diversified away for free, so it carries no premium (→ L2)."
+  },
+  {
+    "id": "c-l1-index",
+    "lecture": "l1",
+    "front": "Price index vs total return index",
+    "back": "Price index: tracks share prices only; when a dividend is paid the price drops and the cash is never added back (headline S&P 500, CAC 40, Dow Jones).\nTotal return (performance) index: dividends are reinvested, so it grows faster (DAX, S&P 500 TR). Net version: after withholding tax.\n\nTrap: comparing a price index with a total return index understates the first."
   }
 ]

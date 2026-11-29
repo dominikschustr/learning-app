@@ -28,5 +28,29 @@
     "lecture": "l3",
     "front": "Formula: Hitting a target risk or return",
     "back": "target σ:  x = σtarget / σT\ntarget return:  x = (Etarget − rf) / (E(RT) − rf)\n\nUse: Beat a given portfolio with the tangency (or market) portfolio.\nTrap: x > 1 means borrowing (negative risk-free weight).\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-l3-efficient",
+    "lecture": "l3",
+    "front": "Efficient vs inefficient portfolio",
+    "back": "Efficient: no other portfolio offers a higher expected return at the same volatility (or lower volatility at the same return). The efficient frontier is the upper part of the curve, from the minimum-variance portfolio upwards.\nInefficient: a better portfolio exists – rule it out.\n\nWhich efficient portfolio you pick depends on your risk tolerance."
+  },
+  {
+    "id": "c-l3-tangency",
+    "lecture": "l3",
+    "front": "Tangency portfolio and the separation idea",
+    "back": "With a risk-free asset the best risky portfolio is the tangency portfolio T – the one with the highest Sharpe ratio. The new efficient frontier is the straight line from rf through T.\n\nEvery investor holds the same T; risk aversion only decides the mix: lend (x < 1) or borrow (x > 1)."
+  },
+  {
+    "id": "c-l3-large-portfolio",
+    "lecture": "l3",
+    "front": "What risk is left in a large portfolio?",
+    "back": "With n stocks each own variance gets weight 1/n² and vanishes; the covariance terms remain.\nVolatility of a large, equally weighted portfolio → the average covariance between the stocks = systematic risk.\n\nSo a high-volatility stock with low correlation can still lower the portfolio's risk."
+  },
+  {
+    "id": "c-l3-leverage",
+    "lecture": "l3",
+    "front": "Buying on margin (leverage): what happens?",
+    "back": "Borrowing at rf and investing x > 1 in P scales risk premium AND volatility by x: E(R) = rf + x (E(RP) − rf), σ = x σP.\nThe Sharpe ratio does not change – leverage moves you along the line, it does not improve it. Losses can exceed your own money."
   }
 ]

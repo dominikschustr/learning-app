@@ -46,5 +46,29 @@
     "lecture": "l2",
     "front": "Formula: Diversification by correlation",
     "back": "ρ = +1: σp = x1 σ1 + x2 σ2\nρ < 1: σp < x1 σ1 + x2 σ2\nρ = −1: σp = |x1 σ1 − x2 σ2|\n\nUse: Quick check of how much diversification a pair offers.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-l2-risk-types",
+    "lecture": "l2",
+    "front": "Common (systematic) vs independent (idiosyncratic) risk",
+    "back": "Independent / firm-specific risk: news that hits single firms (a fire, a lost contract). It averages out in a large portfolio – diversifiable.\nCommon / systematic / market risk: hits all firms at once (recession, interest rates). It cannot be diversified away.\n\nInsurance analogy: house fires (independent) vs an earthquake (common)."
+  },
+  {
+    "id": "c-l2-correlation-effect",
+    "lecture": "l2",
+    "front": "How does correlation change a two-stock portfolio?",
+    "back": "Expected return: always the weighted average – correlation plays no role.\nVolatility: ρ = +1 → exactly the weighted average (no diversification); ρ < +1 → below it; ρ = −1 → risk can be removed completely.\n\nDiversification = lower risk at the same expected return: the 'free lunch'."
+  },
+  {
+    "id": "c-l2-cov-corr-beta",
+    "lecture": "l2",
+    "front": "Covariance vs correlation vs beta",
+    "back": "Covariance: direction and size of joint movement (units %², hard to read).\nCorrelation: covariance scaled to −1 … +1 – only HOW CLOSELY two returns move together.\nBeta: β = Cov(Ri, RM) / Var(RM) = ρ σi / σM – how much a stock moves with the market; the measure of systematic risk."
+  },
+  {
+    "id": "c-l2-short",
+    "lecture": "l2",
+    "front": "Short sale = negative portfolio weight",
+    "back": "Borrow a stock, sell it now, buy it back later: you gain if the price falls and must pay the lender any dividends.\nWeights still sum to 1, so a short position (x < 0) lets you put more than 100 % into the other asset – higher expected return, but also higher risk."
   }
 ]

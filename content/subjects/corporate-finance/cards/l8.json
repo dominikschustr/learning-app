@@ -34,5 +34,29 @@
     "lecture": "l8",
     "front": "Formula: Earnings yield and ROE",
     "back": "Earnings yield = Earnings / Emarket\nROE = Earnings / Ebook\n\nUse: Performance ratios that rise with leverage without any value creation.\nTrap: Judge value, not leverage-dependent ratios.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-l8-mm2",
+    "lecture": "l8",
+    "front": "MM Proposition II in words",
+    "back": "The cost of equity rises linearly with D/E because equity becomes riskier: rE = rU + D/E (rU − rD).\nThe WACC stays equal to rU, whatever the leverage – the cheaper debt is exactly offset by more expensive equity."
+  },
+  {
+    "id": "c-l8-cheap-debt",
+    "lecture": "l8",
+    "front": "'Debt is cheaper, so borrow more' – why is that wrong (no taxes)?",
+    "back": "Adding debt raises the risk and the cost of the remaining equity. The weights shift towards debt, but rE rises so the WACC stays constant at rU.\nDebt can only lower the WACC through frictions – mainly the tax shield (L9)."
+  },
+  {
+    "id": "c-l8-relever",
+    "lecture": "l8",
+    "front": "Unlever → relever: the procedure",
+    "back": "1. Take the equity beta of a comparable firm.\n2. Unlever: βU = E/(E+D) βE + D/(E+D) βD (with βD = 0: βU = βE × E/(E+D)).\n3. Relever with YOUR target D/E: βE = βU + D/E (βU − βD).\n4. CAPM: βU → rU, βE → cost of equity."
+  },
+  {
+    "id": "c-l8-eps-dilution",
+    "lecture": "l8",
+    "front": "EPS fallacy and dilution fallacy",
+    "back": "EPS fallacy: leverage can raise expected EPS (and ROE), but EPS also gets riskier – the share price does not change.\nDilution fallacy: issuing shares at their fair market price does not dilute value; the cash raised equals the value of the new shares. Value comes only from the NPV of the investment."
   }
 ]

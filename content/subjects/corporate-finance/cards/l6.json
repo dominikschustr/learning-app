@@ -28,5 +28,29 @@
     "lecture": "l6",
     "front": "Formula: WACC with taxes",
     "back": "rWACC = E/(E + D) × rE + D/(E + D) × rD (1 − τC)\n= rU − τC × D/(E + D) × rD\n\nUse: Project with the firm's risk AND the firm's debt mix.\nTrap: Only for the same risk and same leverage; otherwise start from r_U."
+  },
+  {
+    "id": "c-l6-what",
+    "lecture": "l6",
+    "front": "What is the cost of capital?",
+    "back": "The expected return investors could earn elsewhere on an investment with the SAME risk – an opportunity cost.\nUse the risk of the project, not of the firm: a risky project in a safe firm needs a higher rate."
+  },
+  {
+    "id": "c-l6-beta-estimate",
+    "lecture": "l6",
+    "front": "How is beta estimated in practice?",
+    "back": "Regress the stock's excess returns on the market's excess returns (e.g. 60 monthly returns): the slope is beta, the intercept is alpha.\nInputs to choose: market proxy (S&P 500, MSCI World), risk-free rate (short- or long-term government yield), market risk premium (historical or forward-looking, Gordon growth)."
+  },
+  {
+    "id": "c-l6-debt",
+    "lecture": "l6",
+    "front": "Cost of debt: is the yield enough?",
+    "back": "The yield to maturity is the PROMISED return. With default risk the expected return is lower:\nrD = YTM − p × L  (p = default probability, L = loss rate).\nFor investment-grade debt YTM ≈ rD; alternatively use a debt beta with the CAPM."
+  },
+  {
+    "id": "c-l6-project",
+    "lecture": "l6",
+    "front": "Cost of capital for a project: comparables",
+    "back": "1. Find firms that only do this business.\n2. Unlever their equity betas → asset beta βU (cash counts as negative debt and lowers net debt).\n3. Average βU across the comparables and apply the CAPM → rU.\n\nOperating leverage (high fixed costs) raises the project's beta."
   }
 ]

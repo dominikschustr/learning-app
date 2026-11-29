@@ -22,5 +22,29 @@
     "lecture": "l4",
     "front": "Formula: Is stock A worth adding to portfolio P?",
     "back": "Buy A if E(RA) > rf + βA,P (E(RP) − rf),   βA,P = ρA,P σA / σP\n\nUse: Deciding whether a stock improves your portfolio's Sharpe ratio.\nTrap: What matters is the correlation with P, not A's own volatility.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-l4-assumptions",
+    "lecture": "l4",
+    "front": "CAPM: the three assumptions and the result",
+    "back": "1. Investors trade at competitive prices, no taxes or transaction costs, and borrow/lend at rf.\n2. Investors hold only efficient portfolios (mean–variance).\n3. Homogeneous expectations: everyone agrees on E(R), σ and ρ.\n\n→ Everyone holds the same tangency portfolio, so the tangency portfolio = the market portfolio (value-weighted)."
+  },
+  {
+    "id": "c-l4-cml-sml",
+    "lecture": "l4",
+    "front": "CML vs SML",
+    "back": "CML: E(R) against volatility σ. Only efficient portfolios (market + risk-free) lie on it; single stocks lie below. Slope = Sharpe ratio of the market.\nSML: E(R) against beta β. If the CAPM holds, EVERY security lies on it. Slope = market risk premium E(RM) − rf."
+  },
+  {
+    "id": "c-l4-only-beta",
+    "lecture": "l4",
+    "front": "What risk does the CAPM pay for?",
+    "back": "Only systematic risk (beta) – firm-specific risk can be diversified away for free.\nβ = 0 → earns rf, however volatile it is. β < 0 → earns less than rf (it works as insurance).\nA stock above the SML (α > 0) is undervalued, below it (α < 0) overvalued."
+  },
+  {
+    "id": "c-l4-portfolio-beta",
+    "lecture": "l4",
+    "front": "Beta of a portfolio",
+    "back": "βP = Σ xi βi – the value-weighted average of the betas (risk-free asset: β = 0, market: β = 1).\nFor a portfolio's required return: average the betas first, then apply the CAPM once."
   }
 ]
