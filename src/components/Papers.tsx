@@ -307,7 +307,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
                 )}
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Button onClick={() => startExam(createPaperExam(subject.id, p, Date.now()))}>
+                <Button onClick={() => startExam(createPaperExam(subject.id, p, Date.now(), content.questions))}>
                   <Play className="size-4" /> {done.length ? "Nochmal schreiben" : "Klausur starten"}
                 </Button>
                 <span className="inline-flex items-center gap-1.5 text-sm text-muted">

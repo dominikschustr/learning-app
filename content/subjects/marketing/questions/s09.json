@@ -29,7 +29,6 @@
       "b"
     ],
     "explanation": "Only coefficients with p < 0.05 are significant: gender (0.002), age (0.030) – and channel (0.004), which is not an option. Duration (0.567) and social (0.832) are not significant, so we cannot interpret them despite their large coefficients.",
-    "shuffle": false,
     "basis": [
       {
         "kind": "exam",
@@ -68,7 +67,6 @@
     ],
     "explanation": "Male online: β0 − 23.1. Female offline: β0 + 12.7. Difference = 12.7 − (−23.1) = 35.8 in favour of female/offline.",
     "single": true,
-    "shuffle": false,
     "basis": [
       {
         "kind": "exam",
@@ -107,7 +105,6 @@
     ],
     "explanation": "Include only significant variables (plus the intercept): 52.3 + 12.7 (female) + 1.4 × 24 (= 33.6) − 23.1 (online) = 75.50 €. Duration and social are not significant and are left out.",
     "single": true,
-    "shuffle": false,
     "basis": [
       {
         "kind": "exam",
@@ -301,7 +298,6 @@
     ],
     "explanation": "Formulation (incl. checking linearity with scatter plots), estimation (OLS), test of the function (R², F), test of coefficients (t-test).",
     "single": true,
-    "shuffle": false,
     "basis": [
       {
         "kind": "slides",
@@ -376,7 +372,6 @@
     ],
     "explanation": "The intercept is the ESTIMATED value of Y at X = 0 (recap quiz of session 10).",
     "single": true,
-    "shuffle": false,
     "basis": [
       {
         "kind": "slides",
@@ -956,7 +951,6 @@
       "c"
     ],
     "explanation": "Check the p-values against 0.05: app (0.010), member (0.001) and discount (0.003) are significant; newsletter (0.410) is not. Age (0.020) is significant too but is not among the options.",
-    "shuffle": false,
     "basis": [
       {
         "kind": "own",
@@ -1000,7 +994,6 @@
     ],
     "explanation": "Member/app/no discount: 18.5 + 6.2 + 14.8 = 39.5 €. Non-member/website/discount: 18.5 − 9.4 = 9.1 €. Difference: 39.5 − 9.1 = 30.4 €.",
     "single": true,
-    "shuffle": false,
     "steps": [
       {
         "title": "Member, app, no discount",
@@ -1069,7 +1062,6 @@
     ],
     "explanation": "Only significant variables plus the intercept are used: 18.5 + 14.8 (member) + 0.6 × 30 (= 18.0) − 9.4 (discount) = 41.90 €. Website means app = 0; the newsletter is not significant and is left out (with it: 45.00 €).",
     "single": true,
-    "shuffle": false,
     "steps": [
       {
         "title": "Select the variables",

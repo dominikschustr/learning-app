@@ -17,7 +17,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "One year ago, you bought 100 shares of Atari SA for a price of EUR 20.25 per share. Today (one year later), Atari's stock is priced at EUR 42.00, but the company proceeded to a \"1:2 reverse stock split\" during the year (1 new share for 2 old shares). Over the same period, you also received a total amount of dividends of EUR 10.23 (on all your stocks). Your total return expressed in percent and rounded to two decimal places is closest to:",
     "options": [
@@ -105,7 +104,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "When should the compound annual growth rate of return (CAGR) be used instead of the arithmetic average of returns?",
     "options": [
@@ -153,7 +151,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which of the following statements is CORRECT?",
     "options": [
@@ -181,7 +178,7 @@
     "correct": [
       "e"
     ],
-    "explanation": "With ρ = +1 there is no diversification: σp = x1σ1 + x2σ2. Statement 1 is wrong (diversification concerns volatility, the expected return is always the weighted average), statement 2 is wrong (the risk premium is an excess return, not excess volatility), statement 3 is wrong (volatility is the standard deviation, the square root of the variance)."
+    "explanation": "With ρ = +1 there is no diversification: σp = x1σ1 + x2σ2. The other statements are wrong: diversification concerns volatility, the expected return is always the weighted average; the risk premium is an excess return, not excess volatility; volatility is the standard deviation, the square root of the variance."
   },
   {
     "type": "mc",
@@ -201,7 +198,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "The UCL Fund has an expected return of 10% and a volatility of 10%. The PL Fund has an expected return of 14% and a volatility of 12%. The risk-free rate is 2%. Which statement below regarding the Sharpe ratio of the UCL Fund is CORRECT?",
     "options": [
@@ -229,7 +225,7 @@
     "correct": [
       "e"
     ],
-    "explanation": "Sharpe UCL = (10% − 2%) / 10% = 0.80; Sharpe PL = (14% − 2%) / 12% = 1.00. UCL's ratio is below one and below PL's, so it offers less excess return per unit of risk than the PL Fund. A positive Sharpe ratio means the fund beats the risk-free rate, so statements 1 and 3 are wrong.",
+    "explanation": "Sharpe UCL = (10% − 2%) / 10% = 0.80; Sharpe PL = (14% − 2%) / 12% = 1.00. UCL's ratio is below one and below PL's, so it offers less excess return per unit of risk than the PL Fund. A positive Sharpe ratio means the fund beats the risk-free rate, so both 'underperforms the risk-free asset' statements are wrong.",
     "steps": [
       {
         "title": "Sharpe ratios",
@@ -259,7 +255,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Suppose that the market portfolio has an expected return of 10% and a volatility of 25%. The risk-free rate is 2%. What is the slope of the Security Market Line (SML)?",
     "options": [
@@ -318,7 +313,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Suppose the risk-free rate is 2% and the expected return on the market is 10%. Under the CAPM assumptions, the expected return on the stock of LandMarks PLC is 12%. What is the beta of LandMarks PLC relative to the market?",
     "options": [
@@ -377,7 +371,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Why does the CAPM imply that investors should trade very rarely?",
     "options": [
@@ -425,7 +418,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which of the statements below regarding the estimation of the WACC of a firm is FALSE?",
     "options": [
@@ -472,7 +464,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Assume that the estimated costs of a project are completely fixed, while the estimated revenues of the same project are not. This implies that:",
     "options": [
@@ -496,7 +487,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "Fixed costs do not move with the market (their beta is close to zero), while revenues do. Because the two streams have different risk, they should be discounted at different rates. Fixed costs create operating leverage, which INCREASES the project's beta – so statement 2 is wrong, and statements 3 and 4 are wrong too."
+    "explanation": "Fixed costs do not move with the market (their beta is close to zero), while revenues do. Because the two streams have different risk, they should be discounted at different rates. Fixed costs create operating leverage, which INCREASES the project's beta – so the project is not less risky. The cost beta is not the project beta, and the risk-free rate is the wrong discount rate."
   },
   {
     "type": "mc",
@@ -516,7 +507,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "TesseracT SA has a market capitalization of EUR 50 million and EUR 30 million of debt outstanding. Its cost of equity is 10% and its pre-tax cost of debt is 5%. Assuming a corporate tax rate of 30%, TesseracT's WACC expressed in percent and rounded to 2 digits is closest to:",
     "options": [
@@ -584,7 +574,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which of the following statements is CORRECT?",
     "options": [
@@ -628,7 +617,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "AKEI SE is a (fictitious) firm listed on the Stockholm stock exchange. Its current stock price is 100kr (krona) per share, it has 100 million shares outstanding and no debt. It borrows 2,000 million kr and uses the money to repurchase shares at the market price. Assuming perfect capital markets, which statement is CORRECT?",
     "options": [
@@ -698,7 +686,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "The management of the listed company FF01 SA unexpectedly announces news that raises the expected future cash flows of the firm. Assuming competitive markets in which investors quickly see the news, which of the following statements is CORRECT?",
     "options": [
@@ -742,7 +729,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "How does the yield to maturity (YTM) of a risky corporate bond relate to the expected return of its debtholders?",
     "options": [
@@ -782,7 +768,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "You short-sell 100 shares of a stock at EUR 27 and buy them back one year later at EUR 25 to close your position. The stock paid no dividend during the year. Your gain expressed in euro (EUR) is closest to: (replaces a question on option payoffs, which are not part of lectures 1–11)",
     "options": [
@@ -1626,7 +1611,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which of the following statements is CORRECT?",
     "options": [
@@ -1654,7 +1638,7 @@
     "correct": [
       "b"
     ],
-    "explanation": "Trade-off theory: the optimal debt level is where one more euro of debt adds as much in distress costs as in tax savings. Statement 1 is wrong (PV of the tax shield, not of all interest), statement 3 is wrong (personal taxes give τ*), statement 4 contradicts MM, and statement 5 is wrong: more leverage raises the default risk."
+    "explanation": "Trade-off theory: the optimal debt level is where one more euro of debt adds as much in distress costs as in tax savings. With corporate taxes only, value rises by the PV of the tax shield, not of all interest; personal taxes do matter (they give τ*); in perfect markets financing cannot raise NPV (MM); and more leverage does not hedge debtholders – it raises the default risk."
   },
   {
     "type": "mc",
@@ -1674,7 +1658,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "AKEI SE is a (fictitious) firm listed on the Stockholm stock exchange. Its current stock price is 100 kr (krona) per share and it has 100 million shares outstanding. It is considering issuing 10 million new shares at a price of 92 kr per share. The theoretical price of the issue right that would allow AKEI to ensure that this SEO does not dilute its current shareholders' wealth, expressed in krona and rounded to two decimal places, is closest to:",
     "options": [
@@ -1722,7 +1705,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "The management of the listed company FF01 SA decides to distribute a dividend of EUR 5.89 per share to its shareholders, while its previous dividend payment amounted to EUR 5 per share. Which of the following statements regarding this transaction is CORRECT?",
     "options": [
@@ -1770,7 +1752,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Explain how and why the yield to maturity (YTM) of a callable bond differs from the YTM of an otherwise identical bond without an early redemption feature for the issuer.",
     "options": [
@@ -1794,7 +1775,7 @@
     "correct": [
       "d"
     ],
-    "explanation": "The issuer holds the call option (it retires the bond early when rates fall). Investors give the issuer this valuable right, so they pay less for the bond: lower price, higher YTM. Statement 2 talks about redeeming after maturity, which makes no sense."
+    "explanation": "The issuer holds the call option (it retires the bond early when rates fall). Investors give the issuer this valuable right, so they pay less for the bond: lower price, higher YTM. Redeeming 'after maturity' makes no sense."
   },
   {
     "type": "short",

@@ -81,14 +81,16 @@ export function createExam(
   };
 }
 
-/** Startet eine feste Probeklausur: Fragen und Optionen in der Reihenfolge des Klausurbogens. */
-export function createPaperExam(subjectId: string, paper: Paper, now: number): ActiveExam {
+/** Startet eine feste Probeklausur: Fragen in der Reihenfolge des Klausurbogens, MC-Optionen gemischt. */
+export function createPaperExam(subjectId: string, paper: Paper, now: number, questions: Question[] = []): ActiveExam {
   const items = paperItems(paper);
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const mcs = items.map((i) => byId.get(i.q)).filter((q): q is Question => q?.type === "mc");
   return {
     subjectId,
     paper: paper.id,
     questionIds: items.map((i) => i.q),
-    optionOrder: {},
+    optionOrder: Object.fromEntries(mcs.map((q) => [q.id, optionOrder(q)])),
     points: Object.fromEntries(items.map((i) => [i.q, i.points])),
     answers: {},
     flagged: [],

@@ -12,7 +12,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Assume that an economy has only two risky stocks with the same market capitalization and the same volatility. Their returns are perfectly negatively correlated (ρ = −1). Which statement on idiosyncratic and systematic risk is CORRECT?",
     "options": [
@@ -51,7 +50,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which of the following statements is CORRECT?",
     "options": [
@@ -75,7 +73,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "The cross term 2x₁x₂ρσ₁σ₂ makes the volatility depend on the correlation. Statement 2 describes an inefficient portfolio, statement 3 confuses efficient with inefficient, and the expected return is a weighted average that does not depend on correlation."
+    "explanation": "The cross term 2x₁x₂ρσ₁σ₂ makes the volatility depend on the correlation. The definition with 'another portfolio that is better' describes an INefficient portfolio, efficient portfolios are never ruled out (inefficient ones are), and the expected return is a weighted average that does not depend on correlation."
   },
   {
     "type": "mc",
@@ -90,7 +88,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum expected return. Which statement describes investors' portfolio choice when a risk-free asset is available?",
     "options": [
@@ -129,7 +126,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "The GreenFund has an expected return of 12% and a volatility of 10%. The risk-free rate is 3%. Which statement regarding the Sharpe ratio of the GreenFund is correct?",
     "options": [
@@ -172,7 +168,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Suppose that the market portfolio has an expected return of 9% and a volatility of 20%. The risk-free rate is 3%. What is the slope of the security market line (SML)?",
     "options": [
@@ -223,7 +218,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Suppose the risk-free rate is 3% and the expected market risk premium is 6%. The stock of the Smart AI Company has a beta of 1.4. Under the CAPM, what is the required return on the stock?",
     "options": [
@@ -274,7 +268,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which setting below violates a CAPM assumption?",
     "options": [
@@ -313,7 +306,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "From the start of 1999 to the start of 2009, the S&P 500 had a negative return. Does this mean the market risk premium we should use in the CAPM is negative?",
     "options": [
@@ -360,7 +352,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "The market portfolio has an expected return of 10% and a volatility of 20%; Tesla's stock has a volatility of 40%. Given its higher volatility, should we expect Tesla to have an equity cost of capital larger than 10%?",
     "options": [
@@ -399,7 +390,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Latteria Montello S.p.A. has a market capitalization of EUR 300 million and EUR 200 million of debt. Its equity cost of capital is 12%, its (pre-tax) debt cost of capital is 5%, and the corporate tax rate is 24%. Latteria Montello's after-tax debt cost of capital is closest to:",
     "options": [
@@ -450,7 +440,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Modigliani and Miller propose that the market value or the cost of capital of any firm is independent of its capital structure in perfect capital markets. Which statement is CORRECT in this setting?",
     "options": [
@@ -489,7 +478,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which of the following statements is FALSE?",
     "options": [
@@ -529,7 +517,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Investors start buying a stock that has a positive alpha. What is the likely effect?",
     "options": [
@@ -569,7 +556,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "A listed firm issues new shares at the market price and invests the money in a zero-NPV project. Assume perfect capital markets. Which statement is CORRECT?",
     "options": [
@@ -609,7 +595,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "In portfolio formulas, what does a short position in a stock correspond to? (replaces a question on options)",
     "options": [
@@ -1385,7 +1370,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Which of the following statements is FALSE?",
     "options": [
@@ -1409,7 +1393,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "Statement 1 reverses the order: firms pay tax on their profits AFTER interest has been deducted – that is exactly why interest lowers the tax bill. Statements 2 and 3 define the interest tax shield correctly, and statement 4 is the MM logic: any effect of capital structure must come from an imperfection such as taxes."
+    "explanation": "The false statement reverses the order: firms pay tax on their profits AFTER interest has been deducted – that is exactly why interest lowers the tax bill. The two definitions of the interest tax shield are correct, and the MM statement is right too: any effect of capital structure must come from an imperfection such as taxes."
   },
   {
     "type": "mc",
@@ -1429,7 +1413,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "Explain how and why the yield on a convertible bond differs from the yield on an otherwise identical bond without a conversion feature.",
     "options": [
@@ -1453,7 +1436,7 @@
     "correct": [
       "b"
     ],
-    "explanation": "The investor holds the conversion option (a warrant on the firm's stock). An option is worth something to whoever holds it, so investors pay more for the bond: higher price, lower yield. Statement 3 reverses the direction of the conversion."
+    "explanation": "The investor holds the conversion option (a warrant on the firm's stock). An option is worth something to whoever holds it, so investors pay more for the bond: higher price, lower yield. Converting 'stock into bonds' reverses the direction of the conversion."
   },
   {
     "type": "mc",
@@ -1473,7 +1456,6 @@
       }
     ],
     "single": true,
-    "shuffle": false,
     "paperOnly": true,
     "prompt": "The management of the listed company ESCP SE decides to buy back its own shares. What could be the reason for the share buyback?",
     "options": [

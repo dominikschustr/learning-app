@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { LECTURE_SIZE, buildQueue, groupCases } from "@/lib/queue";
+import { LECTURE_SIZE, buildQueue, groupCases, isPinnedOption, optionOrder } from "@/lib/queue";
+import { QuestionSchema } from "@/lib/schema";
 import type { Question } from "@/lib/schema";
 import { itemStatus, review } from "@/lib/srs";
 import { itemKey } from "@/lib/utils";
@@ -167,5 +168,41 @@ describe("buildQueue – markierte Fragen der Lerngruppe", () => {
     expect(buildQueue({ ...opts, marked: new Set() })).toHaveLength(0);
     // „Von anderen markiert“ zieht genauso aus der übergebenen Auswahl
     expect(ids(buildQueue({ ...opts, mode: "others" }))).toBe("paper-1,tf-1,tf-36");
+  });
+});
+
+describe("optionOrder", () => {
+  const mc = (texts: string[], extra: object = {}) =>
+    QuestionSchema.parse({
+      type: "mc",
+      id: "q",
+      lecture: "l1",
+      prompt: "?",
+      options: texts.map((text, i) => ({ id: "abcdef"[i], text })),
+      correct: ["a"],
+      ...extra,
+    });
+
+  it("mischt die Optionen, sodass nicht immer dieselbe Reihenfolge kommt", () => {
+    const q = mc(["one", "two", "three", "four", "five"]);
+    const seen = new Set(Array.from({ length: 50 }, () => optionOrder(q).join("")));
+    expect(seen.size).toBeGreaterThan(5);
+    for (const o of seen) expect([...o].sort().join("")).toBe("abcde");
+  });
+
+  it("lässt Sammeloptionen an ihrem Platz", () => {
+    const q = mc(["one", "two", "three", "None of the above"]);
+    for (let i = 0; i < 30; i++) expect(optionOrder(q)[3]).toBe("d");
+  });
+
+  it("respektiert shuffle: false", () => {
+    expect(optionOrder(mc(["one", "two", "three"], { shuffle: false }))).toEqual(["a", "b", "c"]);
+  });
+
+  it("erkennt Sammeloptionen, aber keine normalen Antworten", () => {
+    for (const t of ["None of the other answers", "All statements are false. (Select only …)", "All of the above", "Both answers a and b", "None – it is a sin of commission", "a and b"])
+      expect(isPinnedOption(t), t).toBe(true);
+    for (const t of ["Cost centre", "Both solutions show a production line of 900,000", "All four contracts", "Offer A"])
+      expect(isPinnedOption(t), t).toBe(false);
   });
 });

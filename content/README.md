@@ -81,7 +81,12 @@ Fragen mit `"checkup": true` stammen aus dem Check-up-Quiz am Ende einer Vorlesu
 bekommen Fach- und Kapitelseite die Kachel „Check-up-Fragen“, die nur diese Fragen übt (`practice?mode=checkup`).
 Fragen mit `"quiz": true` sind das Quiz eines Kapitels (z. B. `questions/quiz-t2.json`): Kachel „Quiz“ auf Fach- und
 Kapitelseite (`practice?mode=quiz`), immer alle Fragen in der Reihenfolge der Datei. Wie Fragen mit `"mcSet": true`
-kommen sie nicht in „Üben“, Kapiteltest und Prüfungssimulation; für feste Optionsreihenfolge `"shuffle": false`.
+kommen sie nicht in „Üben“, Kapiteltest und Prüfungssimulation.
+
+MC-Optionen werden überall gemischt, auch in Quiz und Probeklausuren. Sammeloptionen wie „None of the above“ oder
+„All statements are false“ behalten ihren Platz. Erklärungen nennen deshalb den Inhalt einer Option, nie „(b)“ oder
+„statement 2“. `"shuffle": false` nur, wenn die Reihenfolge wirklich fest sein muss.
+
 Mit `"quizNote"` in `subject.json` bekommt die Quiz-Kachel eine Zusatzzeile (Accounting: „Aufgaben der Graded Quizzes“).
 
 **Stand eines Fachs** (Prozent auf Startseite und Fachseite): Prognose aus den Übungsfragen (Sicherheit je Fragetyp,

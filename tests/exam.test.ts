@@ -61,11 +61,22 @@ describe("Probeklausuren", () => {
     expect(paperItems(paper).map((i) => `${i.part}${i.letter}`)).toEqual(["01", "02", "1a", "1b"]);
   });
 
-  it("übernimmt Reihenfolge und Punkte des Klausurbogens", () => {
-    const exam = createPaperExam("s", paper, 0);
+  it("übernimmt Reihenfolge und Punkte des Klausurbogens, mischt aber die MC-Optionen", () => {
+    const mc = QuestionSchema.parse({
+      type: "mc",
+      id: "mc-1",
+      lecture: "l1",
+      prompt: "?",
+      options: ["a", "b", "c", "d", "e"].map((id) => ({ id, text: id === "e" ? "All statements are false." : `Option ${id}` })),
+      correct: ["a"],
+      single: true,
+    });
+    const exam = createPaperExam("s", paper, 0, [mc]);
     expect(exam.questionIds).toEqual(["tf-1", "tf-2", "mc-1", "sa-1"]);
     expect(exam.points).toEqual({ "tf-1": 1, "tf-2": 1, "mc-1": 2, "sa-1": 4 });
-    expect(exam.optionOrder).toEqual({});
+    expect(Object.keys(exam.optionOrder)).toEqual(["mc-1"]);
+    expect([...exam.optionOrder["mc-1"]].sort()).toEqual(["a", "b", "c", "d", "e"]);
+    expect(exam.optionOrder["mc-1"][4]).toBe("e");
   });
 
   it("bewertet nach Punkten, offene Fragen anteilig", () => {

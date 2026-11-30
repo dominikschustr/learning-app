@@ -190,7 +190,6 @@
     ],
     "explanation": "CLV analytics: traditional (market share, sales growth), acquisition (acquisition rate, acquisition cost), activity (inter-purchase time, retention/attrition, survival, lifetime duration). Past exam question.",
     "single": true,
-    "shuffle": false,
     "basis": [
       {
         "kind": "exam",
@@ -1043,7 +1042,6 @@
     ],
     "explanation": "SR1 = 0.60; SR2 = 0.70 × 0.60 = 0.42; SR3 = 0.80 × 0.42 = 0.336 = 33.6%. 42% is the survival rate of year 2, 80% only the retention rate of year 3.",
     "single": true,
-    "shuffle": false,
     "steps": [
       {
         "title": "Year 1",
@@ -1119,7 +1117,6 @@
     ],
     "explanation": "Customers remaining = cohort size × survival rate: 2,000 × 0.336 = 672 (year 1: 1,200; year 2: 840).",
     "single": true,
-    "shuffle": false,
     "steps": [
       {
         "title": "Customers per year",
@@ -1175,7 +1172,6 @@
     ],
     "explanation": "With a constant retention rate, average lifetime duration = 1 / (1 − Rr) = 1 / (1 − 0.8) = 1 / 0.2 = 5 years.",
     "single": true,
-    "shuffle": false,
     "basis": [
       {
         "kind": "own",
@@ -1219,7 +1215,6 @@
     ],
     "explanation": "Lifetime revenues = 10 € × 12 months × 5 years = 600 €. CLV = 600 € − 150 € = 450 €.",
     "single": true,
-    "shuffle": false,
     "steps": [
       {
         "title": "Lifetime revenues",

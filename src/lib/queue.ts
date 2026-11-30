@@ -128,9 +128,28 @@ export function groupCases(qs: Question[], pool: Question[]): Question[] {
   return out;
 }
 
-/** Optionsreihenfolge für MC-Fragen (gemischt, außer shuffle: false). */
+/**
+ * Optionen, die sich auf andere Optionen beziehen („All statements are false“, „None of the above“,
+ * „Both A and B“), behalten beim Mischen ihren Platz.
+ */
+const PINNED = [
+  /^\s*(all|none|neither|both)\b.*\b(above|below|answers?|statements?|options?|alternatives?|these|them)\b/i,
+  /^\s*(none|neither)\b/i,
+  /^\s*(alle|keine)\b.*\b(antworten|aussagen|optionen|oben)\b/i,
+  /\b(answers?|options?|statements?|antworten?|aussagen?)\s+\(?[a-e1-5]\)?\s*(,|and|&|or|und|oder)/i,
+  /^\s*\(?[a-e]\)?(\s*(,|and|&|und)\s*\(?[a-e]\)?)+\s*$/i,
+];
+
+export function isPinnedOption(text: string): boolean {
+  return PINNED.some((re) => re.test(text));
+}
+
+/** Optionsreihenfolge für MC-Fragen: gemischt (außer shuffle: false), Sammeloptionen bleiben stehen. */
 export function optionOrder(q: Question): string[] {
   if (q.type !== "mc") return [];
   const ids = q.options.map((o) => o.id);
-  return q.shuffle ? shuffle(ids) : ids;
+  if (!q.shuffle) return ids;
+  const pinned = q.options.map((o) => isPinnedOption(o.text));
+  const free = shuffle(ids.filter((_, i) => !pinned[i]));
+  return ids.map((id, i) => (pinned[i] ? id : free.shift()!));
 }
