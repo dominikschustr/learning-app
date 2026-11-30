@@ -909,9 +909,9 @@
     "id": "tf-s05-07",
     "lecture": "s05",
     "difficulty": 2,
-    "statement": "Euromonitor's Consumer Types were derived with k-means cluster models fitted to lifestyle survey data in each country.",
+    "statement": "Euromonitor surveyed about 40,000 consumers in 40 countries about their lifestyle (healthy living, shopping priorities, technology use, personal values …). It wanted to sort them into a few groups of consumers who answer alike – the “Consumer Types”. A k-means cluster analysis of the survey answers is a suitable method for this.",
     "answer": true,
-    "explanation": "Online panel in 40 countries (n ≈ 40,000), nested quotas for age and gender; types profiled with demographics.",
+    "explanation": "Forming groups whose members are similar to each other but different from the other groups is exactly what cluster analysis does. Euromonitor ran k-means cluster models in each country on the lifestyle answers (the segmentation bases), grouped the types into global categories and then profiled them with demographics (the descriptors).",
     "basis": [
       {
         "kind": "slides",
