@@ -136,6 +136,10 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
     `/s/${subject.id}/practice?mode=papers&q=${ids.join(",")}${chapter === "all" ? "" : `&lecture=${chapter}`}`;
 
   const visible = groups.map((g) => ({ ...g, rows: g.rows.filter(passes) })).filter((g) => g.rows.length);
+  // „Alle auswählen“ gilt für alles, was der aktuelle Filter zeigt (jede Frage einmal)
+  const visibleIds = [...new Set(visible.flatMap((g) => g.rows.map((r) => r.q.id)))];
+  const allVisible = visibleIds.length > 0 && visibleIds.every((id) => sel.has(id));
+  const someVisible = !allVisible && visibleIds.some((id) => sel.has(id));
 
   return (
     <div className={cn(selected.length > 0 && "pb-24")}>
@@ -209,7 +213,31 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
         </div>
       </div>
 
-      {!visible.length && <p className="card mt-6 p-6 text-center text-sm text-muted">Keine Aufgaben für diesen Filter.</p>}
+      {visibleIds.length > 0 && (
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={someVisible ? "mixed" : allVisible}
+          onClick={() => toggle(visibleIds, !allVisible)}
+          className="mt-4 inline-flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-ink-2 transition hover:bg-surface-2 sm:px-4"
+        >
+          <span
+            className={cn(
+              "grid size-5 shrink-0 place-items-center rounded-md border transition",
+              allVisible || someVisible ? "border-ink bg-ink text-bg" : "border-line-strong bg-surface",
+            )}
+          >
+            {allVisible ? (
+              <Check className="size-3.5" strokeWidth={3} />
+            ) : someVisible ? (
+              <Minus className="size-3.5" strokeWidth={3} />
+            ) : null}
+          </span>
+          {allVisible ? "Auswahl aufheben" : `Alle auswählen · ${visibleIds.length}`}
+        </button>
+      )}
+
+      {!visible.length &&<p className="card mt-6 p-6 text-center text-sm text-muted">Keine Aufgaben für diesen Filter.</p>}
 
       <div className="mt-6 space-y-6">
         {visible.map(({ id, eyebrow, title, extra, rows }) => {
