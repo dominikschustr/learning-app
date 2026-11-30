@@ -635,9 +635,9 @@
     "id": "tf-s01-01",
     "lecture": "s01",
     "difficulty": 1,
-    "statement": "According to Netflix co-founder Marc Randolph, good decisions should rely on data instead of intuition.",
+    "statement": "Netflix co-founder Marc Randolph notes that an A/B test can tell you with certainty that a red button beats a blue one by 2.7 % – but never which of the 16.7 million possible colours are worth testing in the first place. His conclusion: good decisions should rely on data instead of intuition.",
     "answer": false,
-    "explanation": "Randolph says \"you need both\": data tells you the red button does 2.7% better, but never which of 16.7 million colours to test. Data should inform intuition, explore and validate assumptions.",
+    "explanation": "False – his point is that you need both. Data validates and sharpens ideas, but intuition decides which hypotheses are worth testing. Data should inform intuition, not replace it.",
     "basis": [
       {
         "kind": "slides",
@@ -811,9 +811,9 @@
     "id": "tf-s01-12",
     "lecture": "s01",
     "difficulty": 2,
-    "statement": "Kollnig et al. (2021) found that GDPR led to a strong decline of third-party trackers in Android apps.",
+    "statement": "Kollnig et al. (2021) compared about 2 million Android apps before and after the GDPR: third-party tracking changed only a little, and the trackers ended up owned by even fewer, larger firms. This suggests that the GDPR has reduced the risk of user-data monopolies (“gatekeepers”).",
     "answer": false,
-    "explanation": "They studied ~2 million apps: only limited change, and further concentration in the firms owning trackers (danger of data monopolies/gatekeepers).",
+    "explanation": "False – tracking barely fell and ownership became more concentrated, so the risk of data monopolies/gatekeepers has rather grown. Regulation on paper does not automatically change data practices.",
     "basis": [
       {
         "kind": "slides",
@@ -827,9 +827,9 @@
     "id": "tf-s01-13",
     "lecture": "s01",
     "difficulty": 1,
-    "statement": "Under the Digital Services Act, the strictest rules apply to companies with more than 45 million monthly users.",
-    "answer": true,
-    "explanation": "Very large platforms (>45 million monthly users in the EU) face the strictest obligations.",
+    "statement": "The EU Digital Services Act imposes exactly the same obligations on every digital service – a small start-up marketplace with a few thousand users is regulated just like a platform with tens of millions of users.",
+    "answer": false,
+    "explanation": "False – the DSA applies to all firms offering digital services in the EU, but its obligations are tiered by size: the strictest rules apply to very large platforms with more than 45 million monthly users in the EU.",
     "basis": [
       {
         "kind": "slides",

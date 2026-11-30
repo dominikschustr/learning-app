@@ -1075,29 +1075,29 @@
     "topic": "Field experiments – scope",
     "difficulty": 2,
     "single": true,
-    "prompt": "How many field experiments does the Quillian et al. (2019) meta-analysis cover?",
+    "prompt": "Quillian et al. (2019) pooled 97 field experiments with more than 200,000 job applications in nine countries. What is the main advantage of such a meta-analysis over a single field experiment?",
     "options": [
       {
         "id": "a",
-        "text": "12"
+        "text": "It shows whether hiring discrimination is a robust pattern across countries, periods and samples rather than a one-off result"
       },
       {
         "id": "b",
-        "text": "97"
+        "text": "It observes the actual job performance of real applicants"
       },
       {
         "id": "c",
-        "text": "200,000"
+        "text": "It no longer needs equivalent fictitious applications"
       },
       {
         "id": "d",
-        "text": "9"
+        "text": "It proves that every single employer discriminates"
       }
     ],
     "correct": [
-      "b"
+      "a"
     ],
-    "explanation": "97 field experiments with more than 200,000 job applications in nine countries in Europe and North America.",
+    "explanation": "One field experiment shows discrimination in one market at one time. Pooling 97 of them makes it possible to compare countries and periods and to see how robust the effect is – it still measures callbacks, not individual employers' motives.",
     "basis": [
       {
         "kind": "slides",

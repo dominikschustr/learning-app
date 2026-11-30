@@ -546,7 +546,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A large share of visual imagery (above 80%) remains untapped"
+        "text": "Many brand-related posts are images without the brand name in the caption, so purely text-based listening misses them"
       },
       {
         "id": "b",
@@ -554,7 +554,7 @@
       },
       {
         "id": "c",
-        "text": "Tools such as Dash Hudson (Vision AI) and YouScan (Visual Insights) recognise images in social posts"
+        "text": "Computer-vision tools recognise logos, products and scenes in images even when the brand is not mentioned in the text"
       },
       {
         "id": "d",
@@ -566,7 +566,7 @@
       "b",
       "c"
     ],
-    "explanation": "Visual mining uses computer vision to analyse the images themselves – over half of social posts monitored by YouScan are images.",
+    "explanation": "Visual mining uses computer vision to analyse the images themselves. Most visual content is not captured by text mining – a large untapped source for trends, competitor monitoring and brand tracking (tools such as Dash Hudson or YouScan).",
     "basis": [
       {
         "kind": "slides",
@@ -772,9 +772,9 @@
     "id": "tf-s04-13",
     "lecture": "s04",
     "difficulty": 1,
-    "statement": "Coca-Cola's Social Hub monitors and analyses social media mentions in real time to support marketers worldwide.",
+    "statement": "Coca-Cola is mentioned more than 30 times per minute on social media in English alone. A “Social Hub” that monitors these mentions in real time can therefore only work with automated text mining (e.g. sentiment analysis), not by having employees read every post.",
     "answer": true,
-    "explanation": "Coca-Cola is mentioned more than 30 times per minute in English alone.",
+    "explanation": "True – at this volume manual reading is impossible. Social listening at scale relies on automated text mining (keyword tracking, sentiment analysis, topic detection); people then interpret the results and engage.",
     "basis": [
       {
         "kind": "slides",

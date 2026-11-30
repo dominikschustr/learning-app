@@ -151,37 +151,6 @@
     "single": true
   },
   {
-    "type": "mc",
-    "id": "mc-o1-06",
-    "lecture": "o1",
-    "difficulty": 1,
-    "prompt": "Which components make up the final grade of the course?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Attendance and involvement – 20 %"
-      },
-      {
-        "id": "b",
-        "text": "In-class closed-book works – 30 %"
-      },
-      {
-        "id": "c",
-        "text": "Final exam – 50 %"
-      },
-      {
-        "id": "d",
-        "text": "Group presentation – 30 %"
-      }
-    ],
-    "correct": [
-      "a",
-      "b",
-      "c"
-    ],
-    "explanation": "20 % attendance and involvement, 30 % various in-class closed-book works (MCQ, short essays, cases), 50 % final exam (short case, closed book)."
-  },
-  {
     "type": "tf",
     "id": "tf-o1-01",
     "lecture": "o1",
@@ -222,9 +191,9 @@
     "id": "tf-o1-05",
     "lecture": "o1",
     "difficulty": 1,
-    "statement": "In the RCMP case, the court found that police practices had helped create the terrorist plot they then prosecuted.",
-    "answer": true,
-    "explanation": "The Supreme Court of British Columbia overturned the conviction (2016): the police had manufactured the crime – an example of how organisational features and mindsets produce outcomes."
+    "statement": "In the RCMP case, undercover police spent months guiding two marginalised suspects towards a bomb plot and supplied the materials; the court later ruled that the police had essentially manufactured the crime. The case shows that such outcomes are explained by the individuals' personalities alone, independent of the organisation.",
+    "answer": false,
+    "explanation": "False – the court overturned the conviction (2016) because the police operation itself produced the plot. The case illustrates the course's point that organisational features, routines and mindsets shape outcomes – not just individuals."
   },
   {
     "type": "tf",
