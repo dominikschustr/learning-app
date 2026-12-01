@@ -54,6 +54,65 @@
     ]
   },
   {
+    "id": "playmobil-geni",
+    "title": "Mini case Generation I & Playmobil – trend report and regression (exam 2019/20)",
+    "text": [
+      "Part 1 – Trend report extract \"Generation I\" (LS:N Global, 2013):",
+      "You type, they swipe. You click, they tap. Born after 2002, today's digital natives demand experiences that are richer, more immediate, interactive and, above all, intuitive. Members of Generation I grow up with a constant layer of effortless augmentation – their habits differ from those who switched technology on and off for individual tasks. Brands will have to make all experiences simpler, more direct, but deeper and richer.",
+      "Examples: ATOMS (components that snap together to build anything) and the Flip Boom Cartoon app (make and send own animations in seconds).",
+      "Generation I has access to more wealth than previous generations: UK children aged 3–10 own on average £1,200 worth of toys (Playmobil), US children receive an average allowance of $780 a year, only 1% of parents say their children save, and these kids influence $1.12 trillion of family spending a year.",
+      "Part 2 – Regression analysis:",
+      "To maximise their share of kids' allowance, Playmobil analysed monthly toy sales of its \"Christmas edition\" box sets: number of retail outlets (outlet_number), promotional spending online, on billboards and on TV, the box's age suitability (box_age: 4+, 5+, 6+) and the number of pieces in the box as an indication of size (box_size).",
+      "y = β0 + β1·outlet_number + β2·online_spend + β3·billboard_spend + β4·TV_spend + β5·box_age + β6·box_size"
+    ],
+    "tables": [
+      {
+        "head": [
+          "",
+          "Beta coefficient",
+          "Significance"
+        ],
+        "rows": [
+          [
+            "Intercept (β0)",
+            "2.12",
+            "p < 0.05"
+          ],
+          [
+            "outlet_number (β1)",
+            "1.31",
+            "p < 0.05"
+          ],
+          [
+            "online_spend (β2)",
+            "0.18",
+            "p > 0.05"
+          ],
+          [
+            "billboard_spend (β3)",
+            "0.76",
+            "p < 0.01"
+          ],
+          [
+            "TV_spend (β4)",
+            "0.45",
+            "p < 0.01"
+          ],
+          [
+            "box_age (β5)",
+            "−1.08",
+            "p > 0.05"
+          ],
+          [
+            "box_size (β6)",
+            "−0.89",
+            "p < 0.001"
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "id": "hm-regression",
     "title": "H&M – forecasting 2022 sales (mock exam, revision session)",
     "text": [
