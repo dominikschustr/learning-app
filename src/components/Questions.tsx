@@ -126,33 +126,53 @@ export function MCView({
               onClick={() => onToggle?.(id)}
               aria-pressed={isSel}
               className={cn(
-                "group flex w-full items-start gap-3 rounded-2xl border-2 bg-surface p-3 text-left text-[15px] transition sm:p-4 sm:text-base",
-                !verdicts && (isSel ? "border-accent bg-accent/5" : "border-line hover:border-line-strong"),
+                "group flex w-full items-start gap-3 rounded-2xl border-2 p-3 text-left text-[15px] transition sm:p-4 sm:text-base",
+                !verdicts && (isSel ? "border-accent bg-accent/5" : "border-line bg-surface hover:border-line-strong"),
                 v === "hit" && "border-good bg-good-soft",
                 v === "wrong" && "border-bad bg-bad-soft",
-                v === "missed" && "border-dashed border-good",
-                v === "neutral" && "border-line opacity-60",
+                v === "missed" && "border-dashed border-good bg-good-soft/60",
+                v === "neutral" && "border-line bg-surface opacity-55",
               )}
             >
               <span
                 className={cn(
                   "mt-0.5 grid size-6 shrink-0 place-items-center border-2 transition",
                   q.single ? "rounded-full" : "rounded-md",
-                  isSel ? "border-transparent bg-accent text-white" : "border-line-strong",
-                  v === "hit" && "bg-good",
-                  v === "wrong" && "bg-bad",
+                  !verdicts && (isSel ? "border-transparent bg-accent text-white" : "border-line-strong"),
+                  v === "hit" && "border-transparent bg-good text-white",
+                  v === "wrong" && "border-transparent bg-bad text-white",
+                  v === "missed" && "border-good text-good",
+                  v === "neutral" && "border-line-strong",
                 )}
               >
-                {isSel && (v === "wrong" ? <X className="size-4" /> : <Check className="size-4" strokeWidth={3} />)}
+                {v === "wrong" ? (
+                  <X className="size-4" strokeWidth={3} />
+                ) : (isSel || v === "missed") && <Check className="size-4" strokeWidth={3} />}
               </span>
               <span className="flex-1">{o.text}</span>
-              {v === "missed" && <span className="shrink-0 text-xs font-semibold text-good">übersehen</span>}
+              {v && v !== "neutral" && <VerdictTag v={v} single={q.single} />}
               {!verdicts && <span className="kbd hidden shrink-0 sm:inline-flex">{i + 1}</span>}
             </button>
           );
         })}
       </div>
     </div>
+  );
+}
+
+const VERDICT_TAG: Record<Exclude<OptionVerdict, "neutral">, { label: string; cls: string }> = {
+  hit: { label: "richtig", cls: "bg-good text-white" },
+  wrong: { label: "falsch gewählt", cls: "bg-bad text-white" },
+  missed: { label: "richtig, nicht gewählt", cls: "border border-good text-good" },
+};
+
+function VerdictTag({ v, single }: { v: Exclude<OptionVerdict, "neutral">; single: boolean }) {
+  const t = VERDICT_TAG[v];
+  const label = single && v === "missed" ? "richtige Antwort" : t.label;
+  return (
+    <span className={cn("mt-0.5 shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold", t.cls)}>
+      {label}
+    </span>
   );
 }
 
@@ -185,15 +205,25 @@ export function TFView({
               disabled={!onChange || revealed}
               onClick={() => onChange?.(opt)}
               className={cn(
-                "flex h-16 items-center justify-center gap-2 rounded-2xl border-2 bg-surface text-lg font-semibold transition sm:h-20",
-                !revealed && (isSel ? "border-accent bg-accent/5 text-accent" : "border-line hover:border-line-strong"),
-                revealed && isRight && "border-good bg-good-soft text-good",
+                "flex h-16 flex-col items-center justify-center rounded-2xl border-2 text-lg font-semibold transition sm:h-20",
+                !revealed &&
+                  (isSel ? "border-accent bg-accent/5 text-accent" : "border-line bg-surface hover:border-line-strong"),
+                revealed && isRight && "border-good bg-good text-white",
                 revealed && isSel && !isRight && "border-bad bg-bad-soft text-bad",
-                revealed && !isSel && !isRight && "border-line opacity-50",
+                revealed && !isSel && !isRight && "border-line bg-surface text-muted opacity-55",
               )}
             >
-              {opt ? "True" : "False"}
-              {!revealed && <span className="kbd hidden sm:inline-flex">{opt ? "T" : "F"}</span>}
+              <span className="flex items-center gap-2">
+                {revealed && isRight && <Check className="size-5" strokeWidth={3} />}
+                {revealed && isSel && !isRight && <X className="size-5" strokeWidth={3} />}
+                {opt ? "True" : "False"}
+                {!revealed && <span className="kbd hidden sm:inline-flex">{opt ? "T" : "F"}</span>}
+              </span>
+              {revealed && (isRight || isSel) && (
+                <span className="text-xs font-medium opacity-90">
+                  {isRight ? (isSel ? "Deine Antwort · richtig" : "Richtige Antwort") : "Deine Antwort"}
+                </span>
+              )}
             </button>
           );
         })}
@@ -470,10 +500,13 @@ export function Explanation({
   text,
   partial,
   q,
+  answer,
 }: {
   correct: boolean;
   text: string;
   partial?: number;
+  /** richtige Antwort, die bei falscher Antwort im Kopf genannt wird (z. B. „True“) */
+  answer?: string;
   /** Multiple Choice mit Lösungsweg: Schritte unter der Erklärung */
   q?: MCQuestion;
 }) {
@@ -488,7 +521,7 @@ export function Explanation({
     >
       <p className={cn("flex items-center gap-2 font-semibold", correct ? "text-good" : "text-bad")}>
         {correct ? <CheckCircle2 className="size-5" /> : <X className="size-5" />}
-        {correct ? "Richtig!" : "Nicht ganz."}
+        {correct ? "Richtig!" : answer ? `Nicht ganz – richtig ist „${answer}“.` : "Nicht ganz."}
         {partial !== undefined && !correct && (
           <span className="text-sm font-normal text-ink-2">
             {Math.round(partial * 100)} % der Optionen richtig beurteilt

@@ -471,7 +471,9 @@ function Session({
             {revealed && q.type === "mc" && mc && (
               <Explanation correct={wasCorrect} text={q.explanation} partial={mc.partial} q={q} />
             )}
-            {revealed && q.type === "tf" && <Explanation correct={wasCorrect} text={q.explanation} />}
+            {revealed && q.type === "tf" && (
+              <Explanation correct={wasCorrect} text={q.explanation} answer={q.answer ? "True" : "False"} />
+            )}
             {q.type === "short" && (revealed || pending) && (
               <ShortResult
                 q={q}
