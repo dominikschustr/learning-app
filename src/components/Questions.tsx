@@ -32,7 +32,7 @@ export function CaseContext({ c }: { c: Case }) {
       <div className="space-y-3 border-t border-line px-3 pb-3 pt-2.5 text-[13px] leading-relaxed text-ink-2 sm:space-y-4 sm:px-4 sm:pb-4 sm:pt-3 sm:text-sm">
         {c.text.map((p, i) => (
           <p key={i} className="whitespace-pre-line">
-            {p}
+            <FormulaText text={p} />
           </p>
         ))}
         {c.tables.map((t, i) => (
@@ -111,7 +111,9 @@ export function MCView({
           </span>
         }
       />
-      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">{q.prompt}</h2>
+      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
+        <FormulaText text={q.prompt} />
+      </h2>
       <div className="mt-4 grid gap-2 sm:mt-6 sm:gap-2.5">
         {order.map((id, i) => {
           const o = byId.get(id);
@@ -150,10 +152,10 @@ export function MCView({
                 ) : (isSel || v === "missed") && <Check className="size-4" strokeWidth={3} />}
               </span>
               <span className="flex-1">
-                <span className={cn(v === "neutral" && o.why && "text-muted")}>{o.text}</span>
+                <FormulaText text={o.text} className={cn(v === "neutral" && o.why && "text-muted")} />
                 {/* nach dem Beantworten: warum diese Option richtig oder falsch ist */}
                 {verdicts && o.why && (
-                  <span className="mt-1.5 block text-sm leading-relaxed text-ink-2">{o.why}</span>
+                  <FormulaText text={o.why} className="mt-1.5 block text-sm leading-relaxed text-ink-2" />
                 )}
               </span>
               {v && v !== "neutral" && <VerdictTag v={v} single={q.single} />}
@@ -199,7 +201,9 @@ export function TFView({
     <div>
       {context && <CaseContext c={context} />}
       <QuestionMeta kind="tf" q={q} />
-      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">{q.statement}</h2>
+      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
+        <FormulaText text={q.statement} />
+      </h2>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6">
         {([true, false] as const).map((opt) => {
           const isSel = value === opt;
@@ -265,7 +269,9 @@ export function ShortInput({
           </span>
         }
       />
-      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">{q.prompt}</h2>
+      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
+        <FormulaText text={q.prompt} />
+      </h2>
       <textarea
         value={text}
         onChange={(e) => onChange?.(e.target.value)}
@@ -446,7 +452,7 @@ export function ShortResult({
                     ) : (
                       <Circle className="mt-0.5 size-4 shrink-0 text-bad" />
                     )}
-                    <span className={hit ? "" : "text-ink-2"}>{k}</span>
+                    <FormulaText text={k} className={hit ? "" : "text-ink-2"} />
                   </li>
                 );
               })}
@@ -472,7 +478,7 @@ export function ShortResult({
                     checked={on}
                     onChange={() => setChecked(on ? checked.filter((c) => c !== k) : [...checked, k])}
                   />
-                  {k}
+                  <FormulaText text={k} />
                 </label>
               );
             })}
@@ -493,7 +499,7 @@ export function ShortResult({
           </div>
         ) : (
           <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-2">
-            {calc ? <FormulaText text={q.modelAnswer} /> : q.modelAnswer}
+            <FormulaText text={q.modelAnswer} />
           </p>
         )}
       </details>
@@ -534,7 +540,11 @@ export function Explanation({
           </span>
         )}
       </p>
-      {text && <p className="mt-2 text-sm leading-relaxed text-ink-2">{text}</p>}
+      {text && (
+        <p className="mt-2 text-sm leading-relaxed text-ink-2">
+          <FormulaText text={text} />
+        </p>
+      )}
       {q && q.steps.length > 0 && (
         <details className="mt-3 rounded-xl bg-surface p-3" open>
           <summary className="cursor-pointer text-sm font-semibold">Lösungsweg</summary>

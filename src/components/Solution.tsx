@@ -82,7 +82,9 @@ export function SolutionSteps({ steps, pitfalls = [] }: { steps: Step[]; pitfall
           </p>
           <ul className="mt-1.5 list-disc space-y-1 pl-5 leading-relaxed text-ink-2">
             {pitfalls.map((p) => (
-              <li key={p}>{p}</li>
+              <li key={p}>
+                <FormulaText text={p} />
+              </li>
             ))}
           </ul>
         </div>

@@ -243,7 +243,9 @@ function Deck({
               <>
             <div className="flip-face card absolute inset-0 flex flex-col p-8">
               <span className="eyebrow">Begriff</span>
-              <p className="display my-auto text-center text-3xl sm:text-4xl">{card.front}</p>
+              <p className="display my-auto text-center text-3xl sm:text-4xl">
+                <FormulaText text={card.front} />
+              </p>
               <span className="text-center text-xs text-muted">
                 Tippen zum Umdrehen <span className="kbd ml-1 hidden sm:inline-flex">Leertaste</span>
               </span>
@@ -255,7 +257,9 @@ function Deck({
               <span className="eyebrow" style={{ color: subject.color }}>
                 {card.front}
               </span>
-              <p className="my-auto whitespace-pre-line text-lg leading-relaxed sm:text-xl">{card.back}</p>
+              <p className="my-auto whitespace-pre-line text-lg leading-relaxed sm:text-xl">
+                <FormulaText text={card.back} />
+              </p>
             </div>
               </>
             )}

@@ -10,6 +10,7 @@ import { useApp, useHydrated, type AnswerEvent } from "@/lib/store";
 import { announceAll, celebrate } from "@/lib/toast";
 import { cn, shuffle } from "@/lib/utils";
 import { Button, ButtonLink, Skeleton } from "./ui";
+import { FormulaText } from "./FormulaText";
 
 const SECONDS = 60;
 
@@ -63,10 +64,10 @@ export function Blitz({ content }: { content: SubjectContent }) {
             <ul className="mt-3 space-y-3 text-sm">
               {[...new Map(wrong.map((w) => [w.q.id, w.q])).values()].map((q) => (
                 <li key={q.id}>
-                  <p className="text-ink-2">{q.statement}</p>
+                  <FormulaText text={q.statement} className="block text-ink-2" />
                   <p className="mt-0.5 text-xs">
                     <strong className={q.answer ? "text-good" : "text-bad"}>{q.answer ? "True" : "False"}</strong>
-                    {q.explanation && <span className="text-muted"> – {q.explanation}</span>}
+                    {q.explanation && <span className="text-muted"> – <FormulaText text={q.explanation} /></span>}
                   </p>
                 </li>
               ))}
