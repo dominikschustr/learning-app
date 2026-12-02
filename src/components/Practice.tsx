@@ -72,6 +72,8 @@ export function Practice({
   const picked = params.get("q") ?? "";
   // aus der Aufgabenliste einer Klausurkarte gestartet → zurück zu dieser Karte
   const fromPaper = params.get("paper") ?? undefined;
+  // Fragetyp-Filter der Aufgabentabelle, damit „Zurück“ ihn beibehält
+  const typeFilter = params.get("type") ?? undefined;
   const random = params.get("order") === "random";
   const [run, setRun] = useState(0);
   // Markierte Fragen: erst starten, wenn die Liste der Lerngruppe da ist (oder nicht geladen werden kann)
@@ -95,6 +97,7 @@ export function Practice({
       ids={mode === "papers" && picked ? picked.split(",").filter(Boolean) : undefined}
       random={random}
       fromPaper={fromPaper}
+      typeFilter={typeFilter}
       onRestart={() => setRun((r) => r + 1)}
     />
   );
@@ -111,6 +114,7 @@ function Session({
   ids,
   random,
   fromPaper,
+  typeFilter,
 }: {
   content: SubjectContent;
   formulas: RenderedFormula[];
@@ -123,6 +127,8 @@ function Session({
   ids?: string[];
   random?: boolean;
   fromPaper?: string;
+  /** Fragetyp-Filter der Aufgabentabelle (z. B. „mc“) */
+  typeFilter?: string;
 }) {
   const { subject } = content;
   const caseOf = useCaseOf(content.cases);
@@ -131,7 +137,7 @@ function Session({
   const home = ids && fromPaper
     ? `${base}/exam?open=${fromPaper}#paper-${fromPaper}`
     : ids
-    ? `${base}/exam?view=tasks${lecture ? `&lecture=${lecture}` : ""}`
+    ? `${base}/exam?view=tasks${lecture ? `&lecture=${lecture}` : ""}${typeFilter ? `&type=${typeFilter}` : ""}`
     : lecture
       ? `${base}/c/${lecture}`
       : base;

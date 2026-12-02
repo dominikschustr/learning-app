@@ -39,6 +39,17 @@ export const STATUS: Record<ItemStatus, { label: string; color: string }> = {
 const TYPE_LABEL = (q: Question) =>
   q.type === "mc" ? "MC" : q.type === "tf" ? "T/F" : q.results.length ? "Rechnen" : "Text";
 
+/** Fragetyp-Filter (steht als ?type=… in der URL) */
+const TYPES = [
+  ["mc", "MC"],
+  ["tf", "T/F"],
+  ["calc", "Rechnen"],
+  ["text", "Text"],
+] as const;
+type TypeFilter = (typeof TYPES)[number][0];
+const typeOf = (q: Question): TypeFilter =>
+  q.type === "mc" ? "mc" : q.type === "tf" ? "tf" : q.results.length ? "calc" : "text";
+
 /** Kurzcode eines Kapitels, z. B. „T3“ aus „T3 · Non-current assets …“. */
 const code = (title: string) => title.split(" · ")[0];
 
@@ -69,12 +80,23 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
   const pathname = usePathname();
   const fromUrl = params.get("lecture");
   const chapter = subject.lectures.some((l) => l.id === fromUrl) ? fromUrl! : "all";
-  const setChapter = (c: string) =>
-    router.replace(`${pathname}?view=tasks${c === "all" ? "" : `&lecture=${c}`}`, { scroll: false });
+  const typeParam = params.get("type");
+  const type = TYPES.some(([k]) => k === typeParam) ? (typeParam as TypeFilter) : "all";
+  const go = (c: string, t: TypeFilter | "all") =>
+    router.replace(
+      `${pathname}?view=tasks${c === "all" ? "" : `&lecture=${c}`}${t === "all" ? "" : `&type=${t}`}`,
+      { scroll: false },
+    );
+  const setChapter = (c: string) => go(c, type);
   const [status, setStatus] = useState<StatusFilter>("all");
   const [selected, setSelected] = useState<string[]>([]);
 
   const byId = useMemo(() => new Map(content.questions.map((q) => [q.id, q])), [content.questions]);
+  const setType = (t: TypeFilter | "all") => {
+    // Auswahl auf den neuen Fragetyp beschränken, damit keine unsichtbaren Aufgaben mitgeübt werden
+    if (t !== "all") setSelected((cur) => cur.filter((id) => byId.get(id) && typeOf(byId.get(id)!) === t));
+    go(chapter, t);
+  };
   // Zusatzaufgaben (in keiner Probeklausur) als eigene, hervorgehobene Gruppe vor den Klausuren
   const groups = useMemo<Group[]>(() => {
     const caseTitle = new Map(content.cases.map((c) => [c.id, c.title.split(" – ")[0]]));
@@ -97,6 +119,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
   const st = (q: Question) => itemStatus(items[itemKey(subject.id, q.id)]);
   const passes = (r: Row) => {
     if (chapter !== "all" && r.q.lecture !== chapter) return false;
+    if (type !== "all" && typeOf(r.q) !== type) return false;
     const s = st(r.q);
     if (status === "open") return s === "new";
     if (status === "done") return s !== "new";
@@ -107,7 +130,9 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
   };
 
   // Gesamtstand über alle Aufgaben (jede Frage einmal, auch wenn sie in zwei Klausuren steht)
-  const unique = [...new Map(groups.flatMap((g) => g.rows).map((r) => [r.q.id, r.q])).values()];
+  const allQs = [...new Map(groups.flatMap((g) => g.rows).map((r) => [r.q.id, r.q])).values()];
+  // Kacheln und Zähler beziehen sich auf den gewählten Fragetyp (z. B. nur MC-Fragen je Kapitel)
+  const unique = type === "all" ? allQs : allQs.filter((q) => typeOf(q) === type);
   const doneCount = unique.filter((q) => st(q) !== "new").length;
   const wrongCount = unique.filter((q) => st(q) === "wrong").length;
   // Stand je Kapitel: wie viele Aufgaben schon bearbeitet, wie viele noch offen, wie viele zuletzt falsch
@@ -118,11 +143,15 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
       const wrong = qs.filter((q) => st(q) === "wrong").length;
       return { id: l.id, code: code(l.title), title: l.title, n: qs.length, done, open: qs.length - done, wrong };
     })
-    .filter((c) => c.n > 0);
+    .filter((c) => c.n > 0 || c.id === chapter);
   const current = chapterCounts.find((c) => c.id === chapter);
   const wrongNow = current?.wrong ?? wrongCount;
   // Markierte Aufgaben im gewählten Kapitel – von dir bzw. von der Lerngruppe – für die Filter
   const inChapter = unique.filter((q) => chapter === "all" || q.lecture === chapter);
+  // Anzahl je Fragetyp im gewählten Kapitel (unabhängig vom Fragetyp-Filter)
+  const typeCounts = new Map<TypeFilter, number>();
+  for (const q of allQs) if (chapter === "all" || q.lecture === chapter) typeCounts.set(typeOf(q), (typeCounts.get(typeOf(q)) ?? 0) + 1);
+  const chapterTotal = [...typeCounts.values()].reduce((a, b) => a + b, 0);
   const myCount = inChapter.filter((q) => highlightedBy(q).some((h) => h.me)).length;
   const othersCount = inChapter.filter((q) => highlightedBy(q).some((h) => !h.me)).length;
 
@@ -133,7 +162,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
   const order = unique.map((q) => q.id);
   const pickedInOrder = order.filter((id) => sel.has(id));
   const practiceHref = (ids: string[]) =>
-    `/s/${subject.id}/practice?mode=papers&q=${ids.join(",")}${chapter === "all" ? "" : `&lecture=${chapter}`}`;
+    `/s/${subject.id}/practice?mode=papers&q=${ids.join(",")}${chapter === "all" ? "" : `&lecture=${chapter}`}${type === "all" ? "" : `&type=${type}`}`;
 
   const visible = groups.map((g) => ({ ...g, rows: g.rows.filter(passes) })).filter((g) => g.rows.length);
   // „Alle auswählen“ gilt für alles, was der aktuelle Filter zeigt (jede Frage einmal)
@@ -145,7 +174,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
     <div className={cn(selected.length > 0 && "pb-24")}>
       <p className="text-sm text-muted">
         {current ? `${current.code}: ` : ""}
-        {current?.n ?? unique.length} Aufgaben ·{" "}
+        {current?.n ?? unique.length} {type === "all" ? "Aufgaben" : `${TYPES.find(([k]) => k === type)![1]}-Aufgaben`} ·{" "}
         <span className="font-semibold text-ink-2">{current?.done ?? doneCount} bearbeitet</span> ·{" "}
         {current?.open ?? unique.length - doneCount} offen ·{" "}
         <span className={cn(wrongNow > 0 && "font-semibold")} style={wrongNow > 0 ? { color: "var(--bad)" } : undefined}>
@@ -180,8 +209,21 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
         ))}
       </div>
 
+      {/* Filter nach Fragetyp – z. B. nur die MC-Fragen eines Kapitels üben */}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted">Fragetyp</span>
+        <FilterChip active={type === "all"} onClick={() => setType("all")}>
+          Alle · {chapterTotal}
+        </FilterChip>
+        {TYPES.filter(([k]) => typeCounts.get(k) || type === k).map(([k, label]) => (
+          <FilterChip key={k} active={type === k} onClick={() => setType(k)} title={`Nur ${label}-Aufgaben zeigen`}>
+            {k === "mc" ? "Nur MC" : label} · {typeCounts.get(k) ?? 0}
+          </FilterChip>
+        ))}
+      </div>
+
       {/* Filter nach Stand */}
-      <div className="mt-3">
+      <div className="mt-2">
         <div className="flex flex-wrap gap-1.5">
           {(
             [
