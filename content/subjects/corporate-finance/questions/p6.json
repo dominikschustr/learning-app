@@ -22,27 +22,33 @@
     "options": [
       {
         "id": "a",
-        "text": "-43.67%"
+        "text": "-43.67%",
+        "why": "−43.67% ignores the split: you hold 100 new shares, not 50."
       },
       {
         "id": "b",
-        "text": "10.00%"
+        "text": "10.00%",
+        "why": "10% = 3,300 / 3,000 − 1 forgets the dividends."
       },
       {
         "id": "c",
-        "text": "11.33%"
+        "text": "11.33%",
+        "why": "11.33% counts the dividend on only 50 shares; after the split you received it on 100 shares."
       },
       {
         "id": "d",
-        "text": "12.67%"
+        "text": "12.67%",
+        "why": "Correct: (100 × 33 + 100 × 0.80) / (50 × 60) − 1 = 3,380 / 3,000 − 1 = 12.67%."
       },
       {
         "id": "e",
-        "text": "13.33%"
+        "text": "13.33%",
+        "why": "13.33% would require a dividend of EUR 1 per share; it was EUR 0.80."
       },
       {
         "id": "f",
-        "text": "None of the proposed alternatives is close to your total return."
+        "text": "None of the proposed alternatives is close to your total return.",
+        "why": "12.67% is among the options."
       }
     ],
     "correct": [
@@ -93,29 +99,34 @@
     "options": [
       {
         "id": "a",
-        "text": "4.00%"
+        "text": "4.00%",
+        "why": "4% is the return of one half-year only."
       },
       {
         "id": "b",
-        "text": "8.00%"
+        "text": "8.00%",
+        "why": "8% = 2 × 4% ignores compounding (earning returns on returns)."
       },
       {
         "id": "c",
-        "text": "8.16%"
+        "text": "8.16%",
+        "why": "Correct: (1.04)² − 1 = 8.16%."
       },
       {
         "id": "d",
-        "text": "16.99%"
+        "text": "16.99%",
+        "why": "16.99% = (1.04)⁴ − 1 compounds four periods; a year has only two half-years."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is close to the annual return."
+        "text": "None of the proposed alternatives is close to the annual return.",
+        "why": "8.16% is among the options."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Two half-years compound: (1.04)² − 1 = 8.16%. Simply doubling (8%) ignores compounding."
+    "explanation": "Returns compound: after the first half-year EUR 1 grows to 1.04, after the second to 1.04 × 1.04 = 1.0816. The annual return is therefore (1.04)² − 1 = 8.16%. Simply doubling the half-year return (8%) ignores that the second half-year also earns 4% on the first half-year's gain."
   },
   {
     "type": "mc",
@@ -140,23 +151,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The geometric average of past returns is always higher than their arithmetic average."
+        "text": "The geometric average of past returns is always higher than their arithmetic average.",
+        "why": "The geometric average is NEVER higher than the arithmetic average (equal only if all returns are the same)."
       },
       {
         "id": "b",
-        "text": "The arithmetic average is the better estimate of an investment's expected return over the next year, while the geometric average better describes its past performance over the whole period."
+        "text": "The arithmetic average is the better estimate of an investment's expected return over the next year, while the geometric average better describes its past performance over the whole period.",
+        "why": "Correct: arithmetic average → expected return next period; geometric average (CAGR) → actual compounded performance over the past."
       },
       {
         "id": "c",
-        "text": "If an investment returns +50% one year and −50% the next, its geometric average return is 0%."
+        "text": "If an investment returns +50% one year and −50% the next, its geometric average return is 0%.",
+        "why": "+50% then −50% leaves 1.5 × 0.5 = 0.75 of your money: the geometric average is √0.75 − 1 = −13.40%. Only the arithmetic average is 0%."
       },
       {
         "id": "d",
-        "text": "The volatility of a stock measures its average return."
+        "text": "The volatility of a stock measures its average return.",
+        "why": "Volatility measures the dispersion of returns, not their average."
       },
       {
         "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)"
+        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+        "why": "One statement is correct."
       }
     ],
     "correct": [
@@ -187,27 +203,33 @@
     "options": [
       {
         "id": "a",
-        "text": "25.00%"
+        "text": "25.00%",
+        "why": "25% is the weighted average of the volatilities – that holds only for ρ = +1."
       },
       {
         "id": "b",
-        "text": "18.03%"
+        "text": "18.03%",
+        "why": "Correct: σ_P² = 0.25 × 0.04 + 0.25 × 0.09 = 0.0325 → σ_P = √0.0325 = 18.03%."
       },
       {
         "id": "c",
-        "text": "13.00%"
+        "text": "13.00%",
+        "why": "13% = 0.20² + 0.30² forgets the weights (0.5²) and is a variance, not a volatility."
       },
       {
         "id": "d",
-        "text": "5.00%"
+        "text": "5.00%",
+        "why": "5% = 0.5 × (30% − 20%) is the volatility for ρ = −1, not for ρ = 0."
       },
       {
         "id": "e",
-        "text": "3.25%"
+        "text": "3.25%",
+        "why": "3.25% is the variance (0.0325); take the square root to get the volatility."
       },
       {
         "id": "f",
-        "text": "None of the proposed alternatives is close to the portfolio volatility."
+        "text": "None of the proposed alternatives is close to the portfolio volatility.",
+        "why": "18.03% is among the options."
       }
     ],
     "correct": [
@@ -242,23 +264,28 @@
     "options": [
       {
         "id": "a",
-        "text": "With enough stocks, diversification eliminates both firm-specific and systematic risk."
+        "text": "With enough stocks, diversification eliminates both firm-specific and systematic risk.",
+        "why": "Systematic risk cannot be diversified away, however many stocks you hold."
       },
       {
         "id": "b",
-        "text": "In a large, well-diversified portfolio, the volatility is driven mainly by the covariances between the stocks, not by their individual variances."
+        "text": "In a large, well-diversified portfolio, the volatility is driven mainly by the covariances between the stocks, not by their individual variances.",
+        "why": "Correct: own variances get weight 1/n² and vanish; the many covariance terms remain – that is the market risk."
       },
       {
         "id": "c",
-        "text": "Adding a stock with a high volatility to a portfolio always increases the portfolio's volatility."
+        "text": "Adding a stock with a high volatility to a portfolio always increases the portfolio's volatility.",
+        "why": "A volatile stock with low correlation to the portfolio can REDUCE portfolio volatility."
       },
       {
         "id": "d",
-        "text": "Two stocks with a correlation of zero cannot be combined to reduce risk."
+        "text": "Two stocks with a correlation of zero cannot be combined to reduce risk.",
+        "why": "Any correlation below +1 offers diversification; with ρ = 0 combining two stocks clearly lowers risk."
       },
       {
         "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)"
+        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+        "why": "One statement is correct."
       }
     ],
     "correct": [
@@ -289,23 +316,28 @@
     "options": [
       {
         "id": "a",
-        "text": "9.00%"
+        "text": "9.00%",
+        "why": "9% = 0.75 × 12% forgets the return on the 25% invested risk-free."
       },
       {
         "id": "b",
-        "text": "9.50%"
+        "text": "9.50%",
+        "why": "Correct: x = 15% / 20% = 0.75 → E = 2% + 0.75 × (12% − 2%) = 9.50%."
       },
       {
         "id": "c",
-        "text": "11.00%"
+        "text": "11.00%",
+        "why": "11% = 2% + 0.75 × 12% uses the tangent portfolio's return instead of its risk premium."
       },
       {
         "id": "d",
-        "text": "12.00%"
+        "text": "12.00%",
+        "why": "12% requires holding 100% in the tangent portfolio, i.e. 20% volatility – more than the 15% you want."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is close to the expected return."
+        "text": "None of the proposed alternatives is close to the expected return.",
+        "why": "9.50% is among the options."
       }
     ],
     "correct": [
@@ -351,19 +383,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Whatever their risk aversion, all investors combine the risk-free asset with the same tangent portfolio."
+        "text": "Whatever their risk aversion, all investors combine the risk-free asset with the same tangent portfolio.",
+        "why": "True: everyone holds the same tangent portfolio – only the amount differs."
       },
       {
         "id": "b",
-        "text": "A more risk-averse investor should choose a different portfolio of risky stocks with lower volatility, rather than holding more of the risk-free asset."
+        "text": "A more risk-averse investor should choose a different portfolio of risky stocks with lower volatility, rather than holding more of the risk-free asset.",
+        "why": "False – so this is the answer: a more risk-averse investor keeps the SAME risky portfolio and simply holds more of the risk-free asset."
       },
       {
         "id": "c",
-        "text": "The tangent portfolio has the highest Sharpe ratio of all portfolios of risky assets."
+        "text": "The tangent portfolio has the highest Sharpe ratio of all portfolios of risky assets.",
+        "why": "True: the tangent portfolio is the risky portfolio with the steepest line from r_f, i.e. the highest Sharpe ratio."
       },
       {
         "id": "d",
-        "text": "Borrowing at the risk-free rate to invest more in the tangent portfolio increases both the expected return and the volatility."
+        "text": "Borrowing at the risk-free rate to invest more in the tangent portfolio increases both the expected return and the volatility.",
+        "why": "True: borrowing (x > 1) moves you up the line beyond the tangent portfolio – more return and more risk."
       }
     ],
     "correct": [
@@ -394,23 +430,28 @@
     "options": [
       {
         "id": "a",
-        "text": "8.00%"
+        "text": "8.00%",
+        "why": "Correct: β = 0.5 × 40% / 20% = 1.00 → E(R) = 3% + 1 × 5% = 8%."
       },
       {
         "id": "b",
-        "text": "10.50%"
+        "text": "10.50%",
+        "why": "10.50% would need a beta of 1.5."
       },
       {
         "id": "c",
-        "text": "13.00%"
+        "text": "13.00%",
+        "why": "13% uses β = σ_K / σ_M = 2 and ignores the correlation: only the part of the risk that moves with the market is priced."
       },
       {
         "id": "d",
-        "text": "5.50%"
+        "text": "5.50%",
+        "why": "5.50% = 3% + 0.5 × 5% uses the correlation as beta; beta also depends on the volatility ratio."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is close to the expected return."
+        "text": "None of the proposed alternatives is close to the expected return.",
+        "why": "8.00% is among the options."
       }
     ],
     "correct": [
@@ -444,23 +485,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Two stocks with the same beta must have the same expected return, even if their volatilities differ."
+        "text": "Two stocks with the same beta must have the same expected return, even if their volatilities differ.",
+        "why": "Correct: in the CAPM only beta determines the expected return; differences in idiosyncratic volatility are not rewarded."
       },
       {
         "id": "b",
-        "text": "A stock with a beta of zero has an expected return of zero."
+        "text": "A stock with a beta of zero has an expected return of zero.",
+        "why": "A zero-beta stock earns the risk-free rate, not zero."
       },
       {
         "id": "c",
-        "text": "A stock's expected return increases with its total volatility."
+        "text": "A stock's expected return increases with its total volatility.",
+        "why": "Only systematic risk (beta) is priced; total volatility also contains diversifiable risk."
       },
       {
         "id": "d",
-        "text": "A stock with a negative beta should have an expected return above the risk-free rate."
+        "text": "A stock with a negative beta should have an expected return above the risk-free rate.",
+        "why": "A negative-beta stock hedges market risk, so its expected return is BELOW the risk-free rate."
       },
       {
         "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)"
+        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+        "why": "One statement is correct."
       }
     ],
     "correct": [
@@ -491,23 +537,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Investors sell the stock until its price falls to about EUR 98.40."
+        "text": "Investors sell the stock until its price falls to about EUR 98.40.",
+        "why": "The stock offers MORE than required (alpha > 0), so investors buy it, they do not sell it."
       },
       {
         "id": "b",
-        "text": "Investors buy the stock until its price rises to about EUR 101.62, where its alpha is zero."
+        "text": "Investors buy the stock until its price rises to about EUR 101.62, where its alpha is zero.",
+        "why": "Correct: buying pushes the price up until 113 / P − 1 = 11.2%, i.e. P = 113 / 1.112 = EUR 101.62 – there the alpha is zero."
       },
       {
         "id": "c",
-        "text": "The price stays at EUR 100, because an alpha of 1.8% is too small to matter."
+        "text": "The price stays at EUR 100, because an alpha of 1.8% is too small to matter.",
+        "why": "In a competitive market even small alphas are traded away."
       },
       {
         "id": "d",
-        "text": "Investors buy the stock until its price reaches EUR 113."
+        "text": "Investors buy the stock until its price reaches EUR 113.",
+        "why": "At EUR 113 the expected return would be 0% – far below the required 11.2%."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is likely."
+        "text": "None of the proposed alternatives is likely.",
+        "why": "One outcome is clearly the most likely."
       }
     ],
     "correct": [
@@ -538,23 +589,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The disposition effect."
+        "text": "The disposition effect.",
+        "why": "The disposition effect is selling winners too early and holding losers too long."
       },
       {
         "id": "b",
-        "text": "Familiarity bias."
+        "text": "Familiarity bias.",
+        "why": "Familiarity bias is preferring investments you know (home country, own employer)."
       },
       {
         "id": "c",
-        "text": "Overconfidence."
+        "text": "Overconfidence.",
+        "why": "Correct: overconfident investors overestimate their knowledge, trade too much and lose returns to trading costs."
       },
       {
         "id": "d",
-        "text": "Herd behavior."
+        "text": "Herd behavior.",
+        "why": "Herd behavior is copying the trades of other investors."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives."
+        "text": "None of the proposed alternatives.",
+        "why": "Overconfidence is among the options."
       }
     ],
     "correct": [
@@ -585,23 +641,28 @@
     "options": [
       {
         "id": "a",
-        "text": "3.00%"
+        "text": "3.00%",
+        "why": "3% = 150 / 5,000 is only the dividend yield; the growth rate is missing."
       },
       {
         "id": "b",
-        "text": "4.50%"
+        "text": "4.50%",
+        "why": "Correct: E(R_M) = 3% + 4% = 7%; premium = 7% − 2.5% = 4.5%."
       },
       {
         "id": "c",
-        "text": "7.00%"
+        "text": "7.00%",
+        "why": "7% is the expected market RETURN; subtract r_f to get the premium."
       },
       {
         "id": "d",
-        "text": "1.50%"
+        "text": "1.50%",
+        "why": "1.5% = 4% − 2.5% subtracts r_f from the growth rate and forgets the dividend yield."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is close to the market risk premium."
+        "text": "None of the proposed alternatives is close to the market risk premium.",
+        "why": "4.50% is among the options."
       }
     ],
     "correct": [
@@ -635,27 +696,33 @@
     "options": [
       {
         "id": "a",
-        "text": "0.86"
+        "text": "0.86",
+        "why": "0.86 = 30/42 × 1.2 uses gross debt and ignores the debt's own beta."
       },
       {
         "id": "b",
-        "text": "0.90"
+        "text": "0.90",
+        "why": "0.90 = 30/40 × 1.2 uses net debt correctly but ignores the debt beta of 0.2."
       },
       {
         "id": "c",
-        "text": "0.91"
+        "text": "0.91",
+        "why": "0.91 uses gross debt (12) instead of net debt (10)."
       },
       {
         "id": "d",
-        "text": "0.95"
+        "text": "0.95",
+        "why": "Correct: β_U = 30/40 × 1.2 + 10/40 × 0.2 = 0.90 + 0.05 = 0.95."
       },
       {
         "id": "e",
-        "text": "1.20"
+        "text": "1.20",
+        "why": "1.20 is the equity beta; the asset beta is lower because part of the firm is financed with low-beta debt."
       },
       {
         "id": "f",
-        "text": "None of the proposed alternatives is close to the asset beta."
+        "text": "None of the proposed alternatives is close to the asset beta.",
+        "why": "0.95 is among the options."
       }
     ],
     "correct": [
@@ -706,19 +773,23 @@
     "options": [
       {
         "id": "a",
-        "text": "L's equity is correctly priced, because leverage adds value to a firm."
+        "text": "L's equity is correctly priced, because leverage adds value to a firm.",
+        "why": "In perfect markets leverage does not add value (MM I): L's equity should be worth 1,000 − 400 = 600, not 650."
       },
       {
         "id": "b",
-        "text": "Sell L's equity, buy U's equity and borrow EUR 400m on your own: you lock in a riskless profit of EUR 50m."
+        "text": "Sell L's equity, buy U's equity and borrow EUR 400m on your own: you lock in a riskless profit of EUR 50m.",
+        "why": "Correct: buying U and borrowing 400 replicates L's equity for 600. Selling L's equity at 650 locks in 50."
       },
       {
         "id": "c",
-        "text": "Buy L's equity and sell U's equity short: you lock in a riskless profit of EUR 50m."
+        "text": "Buy L's equity and sell U's equity short: you lock in a riskless profit of EUR 50m.",
+        "why": "This trades in the wrong direction: L's equity is OVERpriced, so you sell it, not buy it."
       },
       {
         "id": "d",
-        "text": "There is no arbitrage, because investors cannot borrow at the same rate as firms."
+        "text": "There is no arbitrage, because investors cannot borrow at the same rate as firms.",
+        "why": "Perfect capital markets assume investors can borrow at the same rate as firms – that is what makes homemade leverage work."
       }
     ],
     "correct": [
@@ -749,27 +820,33 @@
     "options": [
       {
         "id": "a",
-        "text": "0.48"
+        "text": "0.48",
+        "why": "0.48 = 0.8 × 0.6 multiplies by E/V; leverage RAISES the equity beta."
       },
       {
         "id": "b",
-        "text": "0.80"
+        "text": "0.80",
+        "why": "0.80 is the asset beta; the equity beta must be higher because the debt is risk-free."
       },
       {
         "id": "c",
-        "text": "1.12"
+        "text": "1.12",
+        "why": "1.12 = 0.8 × 1.4 uses D/V = 0.4 instead of D/E = 0.667."
       },
       {
         "id": "d",
-        "text": "1.33"
+        "text": "1.33",
+        "why": "Correct: β_E = 0.8 × (1 + 0.4/0.6) = 0.8 × 1.667 = 1.33."
       },
       {
         "id": "e",
-        "text": "1.60"
+        "text": "1.60",
+        "why": "1.60 = 0.8 × 2 would require D/E = 1 (50% debt)."
       },
       {
         "id": "f",
-        "text": "None of the proposed alternatives is close to the equity beta."
+        "text": "None of the proposed alternatives is close to the equity beta.",
+        "why": "1.33 is among the options."
       }
     ],
     "correct": [

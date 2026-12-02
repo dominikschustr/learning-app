@@ -22,35 +22,43 @@
     "options": [
       {
         "id": "a",
-        "text": "None of the proposed alternatives is close to your total return."
+        "text": "None of the proposed alternatives is close to your total return.",
+        "why": "4.21% is among the options."
       },
       {
         "id": "b",
-        "text": "0%"
+        "text": "0%",
+        "why": "Your position gained value and you received dividends, so the return is not zero."
       },
       {
         "id": "c",
-        "text": "-3.08%"
+        "text": "-3.08%",
+        "why": "Negative returns are wrong: you end with EUR 2,110.23 after investing EUR 2,025."
       },
       {
         "id": "d",
-        "text": "3.70%"
+        "text": "3.70%",
+        "why": "3.70% = 2,100 / 2,025 − 1 forgets the EUR 10.23 of dividends."
       },
       {
         "id": "e",
-        "text": "-4.21%"
+        "text": "-4.21%",
+        "why": "The sign is wrong: you end with more money (EUR 2,110.23) than you invested (EUR 2,025)."
       },
       {
         "id": "f",
-        "text": "3.14%"
+        "text": "3.14%",
+        "why": "3.14% does not follow from the data; after the split you hold 50 shares at EUR 42 plus EUR 10.23 dividends."
       },
       {
         "id": "g",
-        "text": "4.21%"
+        "text": "4.21%",
+        "why": "Correct: (50 × 42 + 10.23) / (100 × 20.25) − 1 = 2,110.23 / 2,025 − 1 = 4.21%."
       },
       {
         "id": "h",
-        "text": "-3.20%"
+        "text": "-3.20%",
+        "why": "Negative returns are wrong: you end with EUR 2,110.23 after investing EUR 2,025."
       }
     ],
     "correct": [
@@ -109,23 +117,28 @@
     "options": [
       {
         "id": "a",
-        "text": "When comparing the intertemporal performance of different investments."
+        "text": "When comparing the intertemporal performance of different investments.",
+        "why": "Correct: the CAGR shows the actual compounded growth over a past period, so it is the fair basis to compare historical performance."
       },
       {
         "id": "b",
-        "text": "When determining the short-term performance of an investment."
+        "text": "When determining the short-term performance of an investment.",
+        "why": "For a single short period there is nothing to compound; the simple period return suffices."
       },
       {
         "id": "c",
-        "text": "When estimating an investment's expected return over a future horizon."
+        "text": "When estimating an investment's expected return over a future horizon.",
+        "why": "The best estimate of next period's expected return is the ARITHMETIC average of past returns."
       },
       {
         "id": "d",
-        "text": "When estimating the required return of an investment."
+        "text": "When estimating the required return of an investment.",
+        "why": "The required return comes from a risk model such as the CAPM, not from the CAGR."
       },
       {
         "id": "e",
-        "text": "When computing the risk-free rate of return."
+        "text": "When computing the risk-free rate of return.",
+        "why": "The risk-free rate is read from government bond yields, not computed as a CAGR."
       }
     ],
     "correct": [
@@ -156,23 +169,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The diversification effect exists when the expected return of a portfolio is lower than the weighted average expected return of the individual stocks that compose it."
+        "text": "The diversification effect exists when the expected return of a portfolio is lower than the weighted average expected return of the individual stocks that compose it.",
+        "why": "Diversification concerns VOLATILITY. The expected return of a portfolio always equals the weighted average of the expected returns."
       },
       {
         "id": "b",
-        "text": "The risk premium of an investment represents the excess volatility of an investment relative to the market portfolio."
+        "text": "The risk premium of an investment represents the excess volatility of an investment relative to the market portfolio.",
+        "why": "A risk premium is an excess RETURN over the risk-free rate, not excess volatility."
       },
       {
         "id": "c",
-        "text": "In finance, the variance of a return is also referred to as its volatility."
+        "text": "In finance, the variance of a return is also referred to as its volatility.",
+        "why": "Volatility is the standard deviation – the square root of the variance."
       },
       {
         "id": "d",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)"
+        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+        "why": "One statement is true (perfect positive correlation), so not all are false."
       },
       {
         "id": "e",
-        "text": "When two stocks are perfectly and positively correlated, the portfolio volatility equals the weighted average volatility of the two stocks."
+        "text": "When two stocks are perfectly and positively correlated, the portfolio volatility equals the weighted average volatility of the two stocks.",
+        "why": "Correct: with ρ = +1 there is no diversification and σ_P = x₁σ₁ + x₂σ₂."
       }
     ],
     "correct": [
@@ -203,23 +221,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Since the Sharpe ratio of the UCL Fund is positive, it underperforms the risk-free asset."
+        "text": "Since the Sharpe ratio of the UCL Fund is positive, it underperforms the risk-free asset.",
+        "why": "A positive Sharpe ratio means the fund's expected return is ABOVE the risk-free rate – it outperforms it."
       },
       {
         "id": "b",
-        "text": "Since the Sharpe ratio of the UCL Fund is above one, it outperforms the PL Fund."
+        "text": "Since the Sharpe ratio of the UCL Fund is above one, it outperforms the PL Fund.",
+        "why": "UCL's Sharpe ratio is 0.80, which is below one and below PL's 1.00."
       },
       {
         "id": "c",
-        "text": "Since the Sharpe ratio of the UCL Fund is below one, it underperforms the risk-free asset."
+        "text": "Since the Sharpe ratio of the UCL Fund is below one, it underperforms the risk-free asset.",
+        "why": "A positive Sharpe ratio (0.80) means UCL beats the risk-free asset; 'below one' is irrelevant for that."
       },
       {
         "id": "d",
-        "text": "Since the Sharpe ratio of the UCL Fund is above one, it offers an acceptable risk-return trade-off relative to the PL Fund."
+        "text": "Since the Sharpe ratio of the UCL Fund is above one, it offers an acceptable risk-return trade-off relative to the PL Fund.",
+        "why": "UCL's Sharpe ratio is 0.80, not above one."
       },
       {
         "id": "e",
-        "text": "Since the Sharpe ratio of the UCL Fund is below one, it offers a poor risk-return trade-off relative to the PL Fund."
+        "text": "Since the Sharpe ratio of the UCL Fund is below one, it offers a poor risk-return trade-off relative to the PL Fund.",
+        "why": "Correct: 0.80 < 1.00, so UCL offers less excess return per unit of risk than the PL Fund."
       }
     ],
     "correct": [
@@ -260,31 +283,38 @@
     "options": [
       {
         "id": "a",
-        "text": "0.08"
+        "text": "0.08",
+        "why": "Correct: slope of the SML = market risk premium = 10% − 2% = 8% = 0.08."
       },
       {
         "id": "b",
-        "text": "0.06"
+        "text": "0.06",
+        "why": "0.06 does not follow from the data; the premium is 10% − 2% = 8%."
       },
       {
         "id": "c",
-        "text": "0.3"
+        "text": "0.3",
+        "why": "0.3 is close to the CML slope (8% / 25% = 0.32), which plots return against volatility – not the SML."
       },
       {
         "id": "d",
-        "text": "0.24"
+        "text": "0.24",
+        "why": "0.24 does not follow from the data; the slope of the SML is the market risk premium."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is a good estimate for slope of the SML."
+        "text": "None of the proposed alternatives is a good estimate for slope of the SML.",
+        "why": "0.08 is among the options."
       },
       {
         "id": "f",
-        "text": "0.42"
+        "text": "0.42",
+        "why": "0.42 does not follow from the data; the slope of the SML is the market risk premium."
       },
       {
         "id": "g",
-        "text": "4"
+        "text": "4",
+        "why": "4 = 8% / 2% is a ratio of returns with no meaning here."
       }
     ],
     "correct": [
@@ -318,31 +348,38 @@
     "options": [
       {
         "id": "a",
-        "text": "1.75"
+        "text": "1.75",
+        "why": "1.75 would imply an expected return of 2% + 1.75 × 8% = 16%."
       },
       {
         "id": "b",
-        "text": "1.50"
+        "text": "1.50",
+        "why": "1.50 = 12% / 8% forgets to subtract r_f from the stock's return."
       },
       {
         "id": "c",
-        "text": "1.25"
+        "text": "1.25",
+        "why": "Correct: β = (12% − 2%) / (10% − 2%) = 10% / 8% = 1.25."
       },
       {
         "id": "d",
-        "text": "1.20"
+        "text": "1.20",
+        "why": "1.20 = 12% / 10% divides the raw returns without subtracting r_f."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is as good estimate for LandMarks' beta."
+        "text": "None of the proposed alternatives is as good estimate for LandMarks' beta.",
+        "why": "1.25 is among the options."
       },
       {
         "id": "f",
-        "text": "2.00"
+        "text": "2.00",
+        "why": "2.00 would imply an expected return of 2% + 2 × 8% = 18%."
       },
       {
         "id": "g",
-        "text": "1.00"
+        "text": "1.00",
+        "why": "A beta of 1 would give the market return of 10%, not 12%."
       }
     ],
     "correct": [
@@ -376,23 +413,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Because stock prices only change very rarely."
+        "text": "Because stock prices only change very rarely.",
+        "why": "Stock prices change constantly; what matters is that a value-weighted portfolio rebalances itself automatically when prices move."
       },
       {
         "id": "b",
-        "text": "Investors should trade very rarely because the market portfolio changes very rarely."
+        "text": "Investors should trade very rarely because the market portfolio changes very rarely.",
+        "why": "Correct: the market portfolio is value-weighted, so price changes adjust its weights automatically – trading is only needed when its composition changes."
       },
       {
         "id": "c",
-        "text": "Because investors seek to minimize transaction costs, even though they should trade every period."
+        "text": "Because investors seek to minimize transaction costs, even though they should trade every period.",
+        "why": "The CAPM does not say investors should trade every period: holding the market requires almost no rebalancing."
       },
       {
         "id": "d",
-        "text": "The CAPM is about pricing, it implies nothing about trading."
+        "text": "The CAPM is about pricing, it implies nothing about trading.",
+        "why": "The CAPM implies that every investor holds the market portfolio (plus r_f) – a clear statement about portfolio choice and trading."
       },
       {
         "id": "e",
-        "text": "Because trades take too long to be executed."
+        "text": "Because trades take too long to be executed.",
+        "why": "Execution speed is not part of the CAPM's reasoning."
       }
     ],
     "correct": [
@@ -423,19 +465,23 @@
     "options": [
       {
         "id": "a",
-        "text": "The best estimate for the cost of debt is a firm's weighted-average yield to maturity across all debt instruments."
+        "text": "The best estimate for the cost of debt is a firm's weighted-average yield to maturity across all debt instruments.",
+        "why": "False – so this is the answer: the YTM is the PROMISED return. With default risk the expected return (cost of debt) is lower: r_D ≈ y − p × L."
       },
       {
         "id": "b",
-        "text": "A firm's equity and debt should be estimated at their market value."
+        "text": "A firm's equity and debt should be estimated at their market value.",
+        "why": "True: WACC weights use market values, which reflect what investors could get today."
       },
       {
         "id": "c",
-        "text": "The WACC represents the weighted average after-tax return required by the capital providers on the assets of a firm."
+        "text": "The WACC represents the weighted average after-tax return required by the capital providers on the assets of a firm.",
+        "why": "True: the WACC is the weighted average after-tax return capital providers require on the firm's assets."
       },
       {
         "id": "d",
-        "text": "The cost of equity can be estimated using historical price data, albeit with some error."
+        "text": "The cost of equity can be estimated using historical price data, albeit with some error.",
+        "why": "True: the cost of equity can be estimated with historical data (e.g. CAPM beta regressions), with estimation error."
       }
     ],
     "correct": [
@@ -469,19 +515,23 @@
     "options": [
       {
         "id": "a",
-        "text": "To estimate the NPV of the project, one should discount revenues and costs separately, as they have different risk profiles."
+        "text": "To estimate the NPV of the project, one should discount revenues and costs separately, as they have different risk profiles.",
+        "why": "Correct: revenues move with the market (high beta), fixed costs do not (beta ≈ 0). Different risk → discount each stream at its own rate."
       },
       {
         "id": "b",
-        "text": "The risk of the project is lower than what it would have been with variable costs."
+        "text": "The risk of the project is lower than what it would have been with variable costs.",
+        "why": "Fixed costs create operating leverage, which makes the remaining cash flow MORE sensitive to revenues – the project is riskier."
       },
       {
         "id": "c",
-        "text": "The beta of those costs is equal to the beta of the project."
+        "text": "The beta of those costs is equal to the beta of the project.",
+        "why": "Fixed costs have a beta near zero; the project beta is higher because of operating leverage."
       },
       {
         "id": "d",
-        "text": "To estimate the NPV of the project, one should discount its cash flows at the risk-free rate."
+        "text": "To estimate the NPV of the project, one should discount its cash flows at the risk-free rate.",
+        "why": "Revenues are risky, so discounting everything at r_f would overstate the NPV. Only the fixed costs are (nearly) risk-free."
       }
     ],
     "correct": [
@@ -512,27 +562,33 @@
     "options": [
       {
         "id": "a",
-        "text": "7.00%"
+        "text": "7.00%",
+        "why": "7.00% does not result from market-value weights 50/80 and 30/80."
       },
       {
         "id": "b",
-        "text": "8.12%"
+        "text": "8.12%",
+        "why": "8.12% = 6.25% + 30/80 × 5% is the PRE-tax WACC; you forgot the interest tax deduction."
       },
       {
         "id": "c",
-        "text": "7.56%"
+        "text": "7.56%",
+        "why": "Correct: 50/80 × 10% + 30/80 × 5% × 0.7 = 6.25% + 1.31% = 7.56%."
       },
       {
         "id": "d",
-        "text": "7.84%"
+        "text": "7.84%",
+        "why": "7.84% does not result from market-value weights 50/80 and 30/80."
       },
       {
         "id": "e",
-        "text": "None of the proposed alternatives is close to the WACC."
+        "text": "None of the proposed alternatives is close to the WACC.",
+        "why": "7.56% is among the options."
       },
       {
         "id": "f",
-        "text": "7.28%"
+        "text": "7.28%",
+        "why": "7.28% does not result from market-value weights 50/80 and 30/80."
       }
     ],
     "correct": [
@@ -579,23 +635,28 @@
     "options": [
       {
         "id": "a",
-        "text": "In perfect capital markets, increasing the debt-to-equity ratio of a firm increases its value by the present value of all interest payments."
+        "text": "In perfect capital markets, increasing the debt-to-equity ratio of a firm increases its value by the present value of all interest payments.",
+        "why": "In PERFECT markets (no taxes) leverage does not change firm value at all. Even with taxes, only the PV of the tax shield is gained – not all interest."
       },
       {
         "id": "b",
-        "text": "In perfect capital markets, the WACC of a firm does not depend on its debt-to-equity ratio, even though its cost of equity rises with leverage."
+        "text": "In perfect capital markets, the WACC of a firm does not depend on its debt-to-equity ratio, even though its cost of equity rises with leverage.",
+        "why": "Correct: the WACC equals r_U at every leverage; the rising cost of equity offsets the cheaper debt (MM II)."
       },
       {
         "id": "c",
-        "text": "In perfect capital markets, financing choices can help increase the NPV of an investment project."
+        "text": "In perfect capital markets, financing choices can help increase the NPV of an investment project.",
+        "why": "In perfect markets financing is a zero-NPV activity; it cannot change a project's NPV."
       },
       {
         "id": "d",
-        "text": "Because debt is cheaper than equity, replacing equity by debt lowers the WACC in perfect capital markets."
+        "text": "Because debt is cheaper than equity, replacing equity by debt lowers the WACC in perfect capital markets.",
+        "why": "Cheaper debt makes the remaining equity riskier and more expensive; the WACC stays the same."
       },
       {
         "id": "e",
-        "text": "Increasing leverage lowers the risk of a firm's equity."
+        "text": "Increasing leverage lowers the risk of a firm's equity.",
+        "why": "More leverage makes equity RISKIER: the same business risk is borne by a smaller equity cushion."
       }
     ],
     "correct": [
@@ -622,23 +683,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The share price stays at 100kr and AKEI has 80 million shares outstanding after the repurchase."
+        "text": "The share price stays at 100kr and AKEI has 80 million shares outstanding after the repurchase.",
+        "why": "Correct: firm value stays 10,000m kr; 2,000m kr buys 20m shares at 100kr; 8,000m kr of equity / 80m shares = 100kr."
       },
       {
         "id": "b",
-        "text": "The share price rises to 125kr, because the same firm value is now spread over 80 million shares."
+        "text": "The share price rises to 125kr, because the same firm value is now spread over 80 million shares.",
+        "why": "Firm value does not stay with the equity: 2,000m kr now belongs to debtholders. Equity is 8,000m kr for 80m shares – still 100kr."
       },
       {
         "id": "c",
-        "text": "The share price falls to 80kr, because the new debt reduces the value of equity."
+        "text": "The share price falls to 80kr, because the new debt reduces the value of equity.",
+        "why": "The debt reduces the TOTAL equity value, but the number of shares falls by the same proportion, so the price stays 100kr."
       },
       {
         "id": "d",
-        "text": "The share price stays at 100kr and AKEI still has 100 million shares outstanding."
+        "text": "The share price stays at 100kr and AKEI still has 100 million shares outstanding.",
+        "why": "The firm bought back 20 million shares, so only 80 million remain."
       },
       {
         "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)"
+        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+        "why": "One statement is correct."
       }
     ],
     "correct": [
@@ -691,23 +757,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The stock price of FF01 SA will not be affected by this announcement."
+        "text": "The stock price of FF01 SA will not be affected by this announcement.",
+        "why": "Higher expected cash flows make the stock more valuable – the price must react."
       },
       {
         "id": "b",
-        "text": "The stock price of FF01 SA will rise gradually over the next year, giving investors a positive alpha during the whole year."
+        "text": "The stock price of FF01 SA will rise gradually over the next year, giving investors a positive alpha during the whole year.",
+        "why": "In competitive markets investors act immediately; a gradual rise would leave a predictable positive alpha that traders would exploit."
       },
       {
         "id": "c",
-        "text": "Investors buy the stock right after the announcement, which raises its price until its alpha is close to zero."
+        "text": "Investors buy the stock right after the announcement, which raises its price until its alpha is close to zero.",
+        "why": "Correct: at the old price the alpha is positive; buying pushes the price up right away until the alpha is (close to) zero."
       },
       {
         "id": "d",
-        "text": "The stock price of FF01 SA will fall, because its expected return increases."
+        "text": "The stock price of FF01 SA will fall, because its expected return increases.",
+        "why": "Good news raises the price. A higher expected return at the old price is exactly why investors buy."
       },
       {
         "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)"
+        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+        "why": "One statement is correct."
       }
     ],
     "correct": [
@@ -734,19 +805,23 @@
     "options": [
       {
         "id": "a",
-        "text": "The YTM equals the expected return, because it is the return promised by the issuer."
+        "text": "The YTM equals the expected return, because it is the return promised by the issuer.",
+        "why": "The YTM is what is PROMISED; with default risk what investors EXPECT to receive is lower."
       },
       {
         "id": "b",
-        "text": "The YTM understates the expected return, because debtholders also receive a default premium on top of it."
+        "text": "The YTM understates the expected return, because debtholders also receive a default premium on top of it.",
+        "why": "The default premium is already inside the yield; the expected return is the yield MINUS the expected loss."
       },
       {
         "id": "c",
-        "text": "The YTM overstates the expected return, because it assumes that all promised payments are made; with default risk the expected return is lower."
+        "text": "The YTM overstates the expected return, because it assumes that all promised payments are made; with default risk the expected return is lower.",
+        "why": "Correct: r_D ≈ y − p × L, so the yield overstates the expected return of risky debt."
       },
       {
         "id": "d",
-        "text": "The YTM overstates the expected return only if the bond's beta is negative."
+        "text": "The YTM overstates the expected return only if the bond's beta is negative.",
+        "why": "The gap between yield and expected return comes from default risk, regardless of the sign of the bond's beta."
       }
     ],
     "correct": [
@@ -773,27 +848,33 @@
     "options": [
       {
         "id": "a",
-        "text": "200.00"
+        "text": "200.00",
+        "why": "Correct: you sell for 100 × 27 = EUR 2,700 and buy back for 100 × 25 = EUR 2,500 – gain EUR 200."
       },
       {
         "id": "b",
-        "text": "-200.00"
+        "text": "-200.00",
+        "why": "The sign is wrong: a short position GAINS when the price falls."
       },
       {
         "id": "c",
-        "text": "0.00"
+        "text": "0.00",
+        "why": "The price fell by EUR 2, so the short position made money."
       },
       {
         "id": "d",
-        "text": "2.00"
+        "text": "2.00",
+        "why": "EUR 2 is the gain per share; you shorted 100 shares."
       },
       {
         "id": "e",
-        "text": "-2.00"
+        "text": "-2.00",
+        "why": "This is the gain per share with the wrong sign; the total is +EUR 200."
       },
       {
         "id": "f",
-        "text": "None of the proposed options is close to your gain."
+        "text": "None of the proposed options is close to your gain.",
+        "why": "EUR 200 is among the options."
       }
     ],
     "correct": [
@@ -1616,23 +1697,28 @@
     "options": [
       {
         "id": "a",
-        "text": "If the only market friction is the existence of corporate income taxes, increasing the debt-to-equity ratio of a firm will increase its value by an amount equal to the present value of all interest payments."
+        "text": "If the only market friction is the existence of corporate income taxes, increasing the debt-to-equity ratio of a firm will increase its value by an amount equal to the present value of all interest payments.",
+        "why": "Value rises by the PV of the interest TAX SHIELD (τ_C × interest), not by the PV of all interest payments."
       },
       {
         "id": "b",
-        "text": "If an optimal capital structure exists, it is the one for which the marginal cost of debt equates the marginal benefit of debt."
+        "text": "If an optimal capital structure exists, it is the one for which the marginal cost of debt equates the marginal benefit of debt.",
+        "why": "Correct: trade-off theory – increase debt until the marginal tax benefit equals the marginal expected cost of financial distress."
       },
       {
         "id": "c",
-        "text": "The tax regime applicable to individual investors (shareholders and debtholders) does not impact the tax-related incentives of debt (at the firm level)."
+        "text": "The tax regime applicable to individual investors (shareholders and debtholders) does not impact the tax-related incentives of debt (at the firm level).",
+        "why": "Personal taxes on interest vs. equity income change the effective tax advantage of debt (τ*), so they do matter."
       },
       {
         "id": "d",
-        "text": "In perfect capital markets, financing choices can help increase the NPV of an investment project."
+        "text": "In perfect capital markets, financing choices can help increase the NPV of an investment project.",
+        "why": "In perfect markets financing is a zero-NPV activity (MM); it cannot raise a project's NPV."
       },
       {
         "id": "e",
-        "text": "In the presence of bankruptcy costs, increasing leverage allows to hedge existing debtholders against the risk of default of a firm."
+        "text": "In the presence of bankruptcy costs, increasing leverage allows to hedge existing debtholders against the risk of default of a firm.",
+        "why": "More leverage RAISES the default risk for existing debtholders – it does not hedge them."
       }
     ],
     "correct": [
@@ -1663,23 +1749,28 @@
     "options": [
       {
         "id": "a",
-        "text": "1.02"
+        "text": "1.02",
+        "why": "1.02 does not follow from TERP = (10,000 + 920) / 110 = 99.27 kr."
       },
       {
         "id": "b",
-        "text": "0.73"
+        "text": "0.73",
+        "why": "Correct: right = 100 − 99.27 = 0.73 kr per existing share."
       },
       {
         "id": "c",
-        "text": "0.08"
+        "text": "0.08",
+        "why": "0.08 = (100 − 92) / 100 is the issue discount in percent, not the value of a right."
       },
       {
         "id": "d",
-        "text": "The firm does not need to rely on an issue right to avoid the dilution effect for its current shareholders."
+        "text": "The firm does not need to rely on an issue right to avoid the dilution effect for its current shareholders.",
+        "why": "Selling new shares below market price transfers value to new shareholders unless existing shareholders get issue rights."
       },
       {
         "id": "e",
-        "text": "8.00"
+        "text": "8.00",
+        "why": "8.00 kr is the discount per NEW share; spread over all 110m shares the price falls only to 99.27 kr."
       }
     ],
     "correct": [
@@ -1710,23 +1801,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The stock price of FF01 SA will not be affected by this transaction."
+        "text": "The stock price of FF01 SA will not be affected by this transaction.",
+        "why": "A dividend increase carries information (signal), so the price is likely to react."
       },
       {
         "id": "b",
-        "text": "The stock price of FF01 SA will most likely increase when the dividend is effectively paid out to shareholders."
+        "text": "The stock price of FF01 SA will most likely increase when the dividend is effectively paid out to shareholders.",
+        "why": "The payment itself is no news: on the ex-dividend date the price FALLS by the dividend."
       },
       {
         "id": "c",
-        "text": "The stock price of FF01 SA will most likely increase at the announcement of this dividend payment."
+        "text": "The stock price of FF01 SA will most likely increase at the announcement of this dividend payment.",
+        "why": "Correct: firms smooth dividends, so the increase signals confidence in future earnings – the price rises at the announcement."
       },
       {
         "id": "d",
-        "text": "The market will most likely react negatively to the announcement of this transaction, as a dividend payment decreases the stock price of a firm."
+        "text": "The market will most likely react negatively to the announcement of this transaction, as a dividend payment decreases the stock price of a firm.",
+        "why": "The mechanical price drop happens on the ex-dividend date; the announcement of a higher dividend is usually good news."
       },
       {
         "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)"
+        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+        "why": "One statement is correct."
       }
     ],
     "correct": [
@@ -1757,19 +1853,23 @@
     "options": [
       {
         "id": "a",
-        "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM should be lower."
+        "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM should be lower.",
+        "why": "A lower price for the same promised payments means a HIGHER yield, not a lower one."
       },
       {
         "id": "b",
-        "text": "The option to redeem the bond after maturity is valuable, hence the price of the callable bond should be lower and its YTM higher."
+        "text": "The option to redeem the bond after maturity is valuable, hence the price of the callable bond should be lower and its YTM higher.",
+        "why": "Early redemption is the issuer's right BEFORE maturity – 'after maturity' makes no sense."
       },
       {
         "id": "c",
-        "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be higher and its YTM lower."
+        "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be higher and its YTM lower.",
+        "why": "The call option belongs to the ISSUER, so investors pay less, not more."
       },
       {
         "id": "d",
-        "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM higher."
+        "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM higher.",
+        "why": "Correct: the issuer holds a valuable call option (it redeems early when rates fall), so investors pay less – lower price, higher YTM."
       }
     ],
     "correct": [

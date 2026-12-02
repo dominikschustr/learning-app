@@ -17,41 +17,49 @@
     "options": [
       {
         "id": "a",
-        "text": "-15.39%"
+        "text": "-15.39%",
+        "why": "−15.39% = (22 − 26) / 26 reverses buying and selling price – the price rose, so the gain is positive."
       },
       {
         "id": "b",
-        "text": "-11.54%"
+        "text": "-11.54%",
+        "why": "Negative values are impossible: you sold at a higher price than you paid."
       },
       {
         "id": "c",
-        "text": "-8%"
+        "text": "-8%",
+        "why": "Negative values are impossible: you sold at a higher price than you paid."
       },
       {
         "id": "d",
-        "text": "0%"
+        "text": "0%",
+        "why": "The price rose by EUR 4, so the capital gain is not zero."
       },
       {
         "id": "e",
-        "text": "13.64%"
+        "text": "13.64%",
+        "why": "13.64% = (26 − 1 − 22) / 22 subtracts the dividend from the price; the dividend is simply not part of the capital gain."
       },
       {
         "id": "f",
-        "text": "18.18%"
+        "text": "18.18%",
+        "why": "Correct: (26 − 22) / 22 = 18.18%."
       },
       {
         "id": "g",
-        "text": "27.27%"
+        "text": "27.27%",
+        "why": "27.27% = 6 / 22 is too high; even the total return incl. dividend is only 22.73%."
       },
       {
         "id": "h",
-        "text": "None of the proposed alternatives is close to your capital gain rate."
+        "text": "None of the proposed alternatives is close to your capital gain rate.",
+        "why": "18.18% is among the options."
       }
     ],
     "correct": [
       "f"
     ],
-    "explanation": "Capital gain rate = (26 − 22) / 22 = 18.18%. The dividend is not part of the capital gain: the dividend yield is 1/22 = 4.55% and the total return 22.73%."
+    "explanation": "Total return = dividend yield + capital gain rate. The capital gain rate only looks at the price change: (P₁ − P₀) / P₀ = (26 − 22) / 22 = 18.18%. The dividend yield is 1/22 = 4.55%, so the total return would be 22.73% – but the question asks only for the capital gain."
   },
   {
     "type": "mc",
@@ -71,37 +79,44 @@
     "options": [
       {
         "id": "a",
-        "text": "6%"
+        "text": "6%",
+        "why": "6% = 9% − 3% is the market risk premium – the slope of the SML (vs. beta), not the CML."
       },
       {
         "id": "b",
-        "text": "9%"
+        "text": "9%",
+        "why": "9% is the market's expected return."
       },
       {
         "id": "c",
-        "text": "0.25"
+        "text": "0.25",
+        "why": "0.25 does not follow from the data."
       },
       {
         "id": "d",
-        "text": "0.3"
+        "text": "0.3",
+        "why": "Correct: (9% − 3%) / 20% = 0.3."
       },
       {
         "id": "e",
-        "text": "0.45"
+        "text": "0.45",
+        "why": "0.45 = 9% / 20% forgets to subtract the risk-free rate."
       },
       {
         "id": "f",
-        "text": "3"
+        "text": "3",
+        "why": "3 = 9% / 3% is a ratio of returns with no meaning here."
       },
       {
         "id": "g",
-        "text": "None of the proposed alternatives is close to the slope of the CML."
+        "text": "None of the proposed alternatives is close to the slope of the CML.",
+        "why": "0.3 is among the options."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "The CML plots expected return against volatility; its slope is the market's Sharpe ratio (9% − 3%) / 20% = 0.3. 6% would be the slope of the SML (against beta)."
+    "explanation": "The CML plots expected return against VOLATILITY. It runs from r_f through the market portfolio, so its slope is the market's Sharpe ratio: (E[R_M] − r_f) / σ_M = (9% − 3%) / 20% = 0.3. The SML (against beta) would have slope 6%."
   },
   {
     "type": "mc",
@@ -121,25 +136,29 @@
     "options": [
       {
         "id": "a",
-        "text": "In perfect capital markets, the total value of a firm does not depend on its capital structure."
+        "text": "In perfect capital markets, the total value of a firm does not depend on its capital structure.",
+        "why": "True: MM Proposition I."
       },
       {
         "id": "b",
-        "text": "Investors can replicate any leverage the firm chooses by borrowing or lending on their own (homemade leverage)."
+        "text": "Investors can replicate any leverage the firm chooses by borrowing or lending on their own (homemade leverage).",
+        "why": "True: homemade leverage – investors can borrow or lend themselves, so firm leverage cannot add value."
       },
       {
         "id": "c",
-        "text": "Because leverage raises the expected return on equity, it raises the firm's share price in a perfect market."
+        "text": "Because leverage raises the expected return on equity, it raises the firm's share price in a perfect market.",
+        "why": "False – so this is the answer: leverage raises the expected return on equity only as compensation for higher risk; the share price is unchanged in a perfect market."
       },
       {
         "id": "d",
-        "text": "With leverage, the equity cost of capital rises with the market value debt-equity ratio."
+        "text": "With leverage, the equity cost of capital rises with the market value debt-equity ratio.",
+        "why": "True: MM Proposition II, r_E = r_U + D/E × (r_U − r_D)."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Leverage raises the expected return on equity only because it raises equity risk; the higher return compensates the higher risk, so the share price is unchanged in a perfect market (MM I and II).",
+    "explanation": "MM I: firm value is independent of capital structure in perfect markets. MM II: the cost of equity rises with D/E, because leverage makes equity riskier. A higher expected return that only compensates for higher risk does not raise the share price – the higher cash flows are discounted at a higher rate.",
     "extra": true
   },
   {
@@ -160,25 +179,29 @@
     "options": [
       {
         "id": "a",
-        "text": "If the market portfolio is efficient, every security lies on the security market line and has an alpha of zero."
+        "text": "If the market portfolio is efficient, every security lies on the security market line and has an alpha of zero.",
+        "why": "Correct: an efficient market portfolio means all securities plot on the SML with alpha = 0."
       },
       {
         "id": "b",
-        "text": "A stock with a positive alpha keeps its positive alpha, because investors ignore it."
+        "text": "A stock with a positive alpha keeps its positive alpha, because investors ignore it.",
+        "why": "Investors do not ignore positive alphas: buying pushes the price up until the alpha is zero."
       },
       {
         "id": "c",
-        "text": "If the market portfolio is efficient, uninformed investors cannot earn a fair return by holding it."
+        "text": "If the market portfolio is efficient, uninformed investors cannot earn a fair return by holding it.",
+        "why": "If the market portfolio is efficient, holding it is exactly what earns a fair return – even without information."
       },
       {
         "id": "d",
-        "text": "The size and momentum effects show that the market portfolio is always efficient."
+        "text": "The size and momentum effects show that the market portfolio is always efficient.",
+        "why": "Size and momentum effects are anomalies: positive alphas suggest the market proxy is NOT efficient."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Market portfolio efficient ⇔ all securities on the SML (alpha = 0). Investors buying positive-alpha stocks push prices up until alpha disappears; uninformed investors can earn a fair return by holding the market. Anomalies such as size and momentum suggest the market proxy may NOT be efficient.",
+    "explanation": "The market portfolio is efficient ⇔ every security lies on the SML ⇔ every alpha is zero. If a stock had a positive alpha, investors would buy it until its price rises and the alpha disappears. Then even uninformed investors earn a fair (risk-adjusted) return by holding the market. Anomalies such as size and momentum are evidence that the market PROXY may not be efficient.",
     "extra": true
   },
   {
@@ -199,25 +222,29 @@
     "options": [
       {
         "id": "a",
-        "text": "As the slope of a regression of the stock's excess returns on the market's excess returns."
+        "text": "As the slope of a regression of the stock's excess returns on the market's excess returns.",
+        "why": "Correct: beta is the slope of the regression (security characteristic line)."
       },
       {
         "id": "b",
-        "text": "As the ratio of the stock's volatility to the market's volatility."
+        "text": "As the ratio of the stock's volatility to the market's volatility.",
+        "why": "σ_i / σ_M ignores the correlation; beta = ρ × σ_i / σ_M."
       },
       {
         "id": "c",
-        "text": "As the intercept of a regression of the stock's excess returns on the market's excess returns."
+        "text": "As the intercept of a regression of the stock's excess returns on the market's excess returns.",
+        "why": "The intercept of that regression is alpha, not beta."
       },
       {
         "id": "d",
-        "text": "It can only be estimated for firms without debt."
+        "text": "It can only be estimated for firms without debt.",
+        "why": "Beta can be estimated for any traded stock; for levered firms you get the EQUITY beta (which you may then unlever)."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Beta = slope of the regression (security characteristic line); the intercept is the stock's alpha. Volatility ratios ignore correlation, and betas of levered firms are estimated just the same (they are equity betas).",
+    "explanation": "Regress the stock's excess returns on the market's excess returns: (R_i − r_f) = α_i + β_i (R_M − r_f) + ε. The slope is beta – how much the stock moves with the market. The intercept is alpha. Equivalently β = Cov(R_i, R_M) / Var(R_M) = ρ σ_i / σ_M.",
     "extra": true
   },
   {
@@ -238,29 +265,34 @@
     "options": [
       {
         "id": "a",
-        "text": "7%"
+        "text": "7%",
+        "why": "7% = 10% − 0.5 × 6% subtracts the leverage premium; leverage RAISES the cost of equity."
       },
       {
         "id": "b",
-        "text": "10%"
+        "text": "10%",
+        "why": "10% is r_U – the cost of equity before the recap; it must rise with leverage."
       },
       {
         "id": "c",
-        "text": "12%"
+        "text": "12%",
+        "why": "12% = 10% + 0.5 × 4% uses r_D instead of the spread (r_U − r_D)."
       },
       {
         "id": "d",
-        "text": "13%"
+        "text": "13%",
+        "why": "Correct: 10% + 0.5 × (10% − 4%) = 13%."
       },
       {
         "id": "e",
-        "text": "15%"
+        "text": "15%",
+        "why": "15% = 10% + 0.5 × 10% uses r_U instead of the spread (r_U − r_D)."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "MM Proposition II: rE = rU + D/E × (rU − rD) = 10% + 0.5 × (10% − 4%) = 13%."
+    "explanation": "MM II: r_E = r_U + D/E × (r_U − r_D). The all-equity firm's cost of equity is r_U = 10%. After the recap: r_E = 10% + 0.5 × (10% − 4%) = 10% + 3% = 13%. The WACC stays at 10%."
   },
   {
     "type": "short",
@@ -1021,19 +1053,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Publicly traded companies typically have better and cheaper access to equity capital than private companies."
+        "text": "Publicly traded companies typically have better and cheaper access to equity capital than private companies.",
+        "why": "True: listed firms can raise equity on the exchange more easily and cheaply."
       },
       {
         "id": "b",
-        "text": "After an IPO, conflicts of interest may arise between shareholders and managers."
+        "text": "After an IPO, conflicts of interest may arise between shareholders and managers.",
+        "why": "True: with dispersed shareholders, managers may act in their own interest (agency conflicts)."
       },
       {
         "id": "c",
-        "text": "After an IPO, the market liquidity for equity holders usually decreases."
+        "text": "After an IPO, the market liquidity for equity holders usually decreases.",
+        "why": "False – so this is the answer: after an IPO shares can be traded on the exchange, so liquidity INCREASES – one of the main reasons to go public."
       },
       {
         "id": "d",
-        "text": "Listed companies incur significant legal, accounting and listing costs."
+        "text": "Listed companies incur significant legal, accounting and listing costs.",
+        "why": "True: public companies bear disclosure, audit and listing costs."
       }
     ],
     "correct": [

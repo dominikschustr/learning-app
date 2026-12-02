@@ -158,7 +158,16 @@ export const MCQuestionSchema = z.object({
   type: z.literal("mc"),
   difficulty: z.number().int().min(1).max(3).default(2),
   prompt: z.string().min(1),
-  options: z.array(z.object({ id: z.string().min(1), text: z.string().min(1) })).min(2),
+  options: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        text: z.string().min(1),
+        /** Begründung, warum diese Option richtig oder falsch ist – nach dem Beantworten unter der Option */
+        why: z.string().optional(),
+      }),
+    )
+    .min(2),
   correct: z.array(z.string()).min(1),
   /** genau eine Antwort richtig (Single Choice) statt „select all that apply“ */
   single: z.boolean().default(false),

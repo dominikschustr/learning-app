@@ -131,7 +131,7 @@ export function MCView({
                 v === "hit" && "border-good bg-good-soft",
                 v === "wrong" && "border-bad bg-bad-soft",
                 v === "missed" && "border-dashed border-good bg-good-soft/60",
-                v === "neutral" && "border-line bg-surface opacity-55",
+                v === "neutral" && (o.why ? "border-line bg-surface" : "border-line bg-surface opacity-55"),
               )}
             >
               <span
@@ -149,7 +149,13 @@ export function MCView({
                   <X className="size-4" strokeWidth={3} />
                 ) : (isSel || v === "missed") && <Check className="size-4" strokeWidth={3} />}
               </span>
-              <span className="flex-1">{o.text}</span>
+              <span className="flex-1">
+                <span className={cn(v === "neutral" && o.why && "text-muted")}>{o.text}</span>
+                {/* nach dem Beantworten: warum diese Option richtig oder falsch ist */}
+                {verdicts && o.why && (
+                  <span className="mt-1.5 block text-sm leading-relaxed text-ink-2">{o.why}</span>
+                )}
+              </span>
               {v && v !== "neutral" && <VerdictTag v={v} single={q.single} />}
               {!verdicts && <span className="kbd hidden shrink-0 sm:inline-flex">{i + 1}</span>}
             </button>
@@ -522,7 +528,7 @@ export function Explanation({
       <p className={cn("flex items-center gap-2 font-semibold", correct ? "text-good" : "text-bad")}>
         {correct ? <CheckCircle2 className="size-5" /> : <X className="size-5" />}
         {correct ? "Richtig!" : answer ? `Nicht ganz – richtig ist „${answer}“.` : "Nicht ganz."}
-        {partial !== undefined && !correct && (
+        {partial !== undefined && !correct && !q?.single && (
           <span className="text-sm font-normal text-ink-2">
             {Math.round(partial * 100)} % der Optionen richtig beurteilt
           </span>

@@ -22,29 +22,34 @@
     "options": [
       {
         "id": "a",
-        "text": "value of its debt"
+        "text": "value of its debt",
+        "why": "The debt is a claim on the firm's value, not an addition to it: replacing equity with debt only re-slices the pie."
       },
       {
         "id": "b",
-        "text": "present value of the growth opportunities"
+        "text": "present value of the growth opportunities",
+        "why": "Growth opportunities are part of both firms' asset value (V_U); they do not explain the difference between the levered and the unlevered firm."
       },
       {
         "id": "c",
-        "text": "present value of its interest payments"
+        "text": "present value of its interest payments",
+        "why": "Interest payments go to debtholders, who paid a fair price for them. Only the tax saved on the interest (τ_C × interest) is a gain."
       },
       {
         "id": "d",
-        "text": "present value of its tax liabilities"
+        "text": "present value of its tax liabilities",
+        "why": "The levered firm pays LESS tax; the gain is the reduction in taxes, not the present value of all tax liabilities."
       },
       {
         "id": "e",
-        "text": "present value of its interest tax shield"
+        "text": "present value of its interest tax shield",
+        "why": "Correct: V_L − V_U = PV(interest tax shield), i.e. the present value of the taxes the firm saves because interest is deductible."
       }
     ],
     "correct": [
       "e"
     ],
-    "explanation": "MM with taxes: V_L = V_U + PV(interest tax shield). Only the tax saved on interest adds value – not the debt itself and not all interest payments.",
+    "explanation": "With corporate taxes, interest is paid out of pre-tax income, so a levered firm pays less tax than an otherwise identical unlevered firm. That tax saving each year is the interest tax shield (τ_C × interest). MM with taxes: V_L = V_U + PV(interest tax shield). The extra value comes only from the tax saved – not from the debt or the interest itself.",
     "extra": true
   },
   {
@@ -70,19 +75,23 @@
     "options": [
       {
         "id": "a",
-        "text": "By increasing dividends managers signal that they have cash to pay out, which is good news."
+        "text": "By increasing dividends managers signal that they have cash to pay out, which is good news.",
+        "why": "Having cash is not news in itself – the firm could pay a one-off special dividend. The signal comes from committing to a higher regular dividend."
       },
       {
         "id": "b",
-        "text": "By increasing dividends managers signal higher future growth prospects, which is good news."
+        "text": "By increasing dividends managers signal higher future growth prospects, which is good news.",
+        "why": "Higher growth prospects would rather argue for retaining cash to invest. A dividend increase can even signal fewer investment opportunities."
       },
       {
         "id": "c",
-        "text": "Raising dividends gives investors more cash, so the stock price increases, which is good news."
+        "text": "Raising dividends gives investors more cash, so the stock price increases, which is good news.",
+        "why": "Paying out cash does not create value: the share price falls by the dividend on the ex-dividend date. Investors are not richer because of the payout itself."
       },
       {
         "id": "d",
-        "text": "By increasing dividends managers signal that they believe that future earnings will be high enough to maintain the new dividend payment."
+        "text": "By increasing dividends managers signal that they believe that future earnings will be high enough to maintain the new dividend payment.",
+        "why": "Correct: managers smooth dividends and hate to cut them, so they only raise them if they expect earnings to sustain the new level – a credible signal of good news."
       }
     ],
     "correct": [
@@ -114,19 +123,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Bond issuers benefit from placing restricting covenants because by doing so they can obtain a higher interest rate."
+        "text": "Bond issuers benefit from placing restricting covenants because by doing so they can obtain a higher interest rate.",
+        "why": "Covenants restrict the issuer and make the bond safer for investors – that lowers, not raises, the required interest rate."
       },
       {
         "id": "b",
-        "text": "Bondholders benefit from restricting covenants because they can obtain a lower interest rate."
+        "text": "Bondholders benefit from restricting covenants because they can obtain a lower interest rate.",
+        "why": "The question asks why ISSUERS choose covenants. Bondholders do get more protection, but it is the issuer who gains from the lower rate."
       },
       {
         "id": "c",
-        "text": "Bondholders benefit from restricting covenants because they can obtain a higher interest rate."
+        "text": "Bondholders benefit from restricting covenants because they can obtain a higher interest rate.",
+        "why": "Covenants reduce bondholders' risk, so they accept a LOWER interest rate, not a higher one."
       },
       {
         "id": "d",
-        "text": "Bond issuers benefit from placing restricting covenants because by doing so they can obtain a lower interest rate."
+        "text": "Bond issuers benefit from placing restricting covenants because by doing so they can obtain a lower interest rate.",
+        "why": "Correct: covenants limit actions that hurt bondholders (e.g. paying out all cash, adding senior debt). Bondholders demand less compensation, so the issuer borrows more cheaply."
       }
     ],
     "correct": [

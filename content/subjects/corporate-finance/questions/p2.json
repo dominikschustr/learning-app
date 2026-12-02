@@ -17,33 +17,39 @@
     "options": [
       {
         "id": "a",
-        "text": "0%"
+        "text": "0%",
+        "why": "You did make money: the price rose by EUR 2 and you received EUR 1 of dividends."
       },
       {
         "id": "b",
-        "text": "2.5%"
+        "text": "2.5%",
+        "why": "2.5% = 1/40 is only the dividend yield; the capital gain is missing."
       },
       {
         "id": "c",
-        "text": "5%"
+        "text": "5%",
+        "why": "5% = 2/40 is only the capital gain rate; the dividend is missing."
       },
       {
         "id": "d",
-        "text": "7.5%"
+        "text": "7.5%",
+        "why": "Correct: (42 + 1 − 40) / 40 = 7.5% = 2.5% dividend yield + 5% capital gain."
       },
       {
         "id": "e",
-        "text": "10%"
+        "text": "10%",
+        "why": "10% would require a total gain of EUR 4 per share; you only gained EUR 3."
       },
       {
         "id": "f",
-        "text": "None of the proposed alternatives is close to your realized return."
+        "text": "None of the proposed alternatives is close to your realized return.",
+        "why": "7.5% is among the options."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "(42 + 1 − 40)/40 = 7.5%."
+    "explanation": "Realized return = (P₁ + Div₁ − P₀) / P₀ = (42 + 1 − 40) / 40 = 3 / 40 = 7.5%. It has two parts: the dividend yield Div₁/P₀ = 1/40 = 2.5% and the capital gain rate (P₁ − P₀)/P₀ = 2/40 = 5%."
   },
   {
     "type": "mc",
@@ -63,25 +69,29 @@
     "options": [
       {
         "id": "a",
-        "text": "Manage systematic risk."
+        "text": "Manage systematic risk.",
+        "why": "Systematic risk affects all stocks at once and cannot be diversified away; it is managed by choosing beta (or the mix with the risk-free asset)."
       },
       {
         "id": "b",
-        "text": "Increase the expected return."
+        "text": "Increase the expected return.",
+        "why": "The expected return of a portfolio is just the weighted average; diversification lowers risk, not raises return."
       },
       {
         "id": "c",
-        "text": "Reduce the risk of holding an investment that will fail."
+        "text": "Reduce the risk of holding an investment that will fail.",
+        "why": "Diversification reduces the impact of any single failure, but its purpose is broader: removing all firm-specific risk, good and bad surprises alike."
       },
       {
         "id": "d",
-        "text": "Reduce idiosyncratic or unsystematic risk."
+        "text": "Reduce idiosyncratic or unsystematic risk.",
+        "why": "Correct: diversification averages out firm-specific shocks, eliminating idiosyncratic risk."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Diversification removes firm-specific (idiosyncratic) risk; systematic risk remains."
+    "explanation": "Total risk = systematic (market) risk + idiosyncratic (firm-specific) risk. When you combine many stocks, firm-specific shocks are independent and average out, so idiosyncratic risk disappears. Market-wide shocks hit all stocks together and remain – they cannot be diversified away."
   },
   {
     "type": "mc",
@@ -101,25 +111,29 @@
     "options": [
       {
         "id": "a",
-        "text": "We say a portfolio is an efficient portfolio whenever it is possible to find another portfolio that is better in terms of both expected return and volatility."
+        "text": "We say a portfolio is an efficient portfolio whenever it is possible to find another portfolio that is better in terms of both expected return and volatility.",
+        "why": "False – so this is the answer: if a better portfolio exists, the portfolio is INefficient. The definition is turned upside down."
       },
       {
         "id": "b",
-        "text": "We can rule out inefficient portfolios because they represent inferior investment choices."
+        "text": "We can rule out inefficient portfolios because they represent inferior investment choices.",
+        "why": "True: inefficient portfolios are dominated by others with higher return and/or lower risk, so no investor should choose them."
       },
       {
         "id": "c",
-        "text": "The volatility of the portfolio will differ, depending on the correlation between the securities in the portfolio."
+        "text": "The volatility of the portfolio will differ, depending on the correlation between the securities in the portfolio.",
+        "why": "True: the cross term 2x₁x₂ρσ₁σ₂ makes volatility depend on correlation."
       },
       {
         "id": "d",
-        "text": "Correlation between individual assets in a portfolio has no effect on the expected return of a portfolio."
+        "text": "Correlation between individual assets in a portfolio has no effect on the expected return of a portfolio.",
+        "why": "True: the expected return is the weighted average of the individual expected returns – correlation does not appear."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The 'efficient portfolio' definition is false – it describes an inefficient portfolio: if a better one exists, the portfolio is inefficient."
+    "explanation": "A portfolio is efficient if NO other portfolio is better in both expected return and volatility. If such a better portfolio exists, the portfolio is inefficient and can be ruled out. Correlation enters only the volatility formula (cross term), never the expected return."
   },
   {
     "type": "mc",
@@ -139,25 +153,29 @@
     "options": [
       {
         "id": "a",
-        "text": "Investors' preferences will determine only how much to invest in the tangency portfolio versus the risk-free investment."
+        "text": "Investors' preferences will determine only how much to invest in the tangency portfolio versus the risk-free investment.",
+        "why": "True: preferences only determine the split between the tangency portfolio and the risk-free asset – this is two-fund separation."
       },
       {
         "id": "b",
-        "text": "Conservative investors will invest a small amount in the tangency portfolio, choosing a portfolio on the line near the risk-free investment."
+        "text": "Conservative investors will invest a small amount in the tangency portfolio, choosing a portfolio on the line near the risk-free investment.",
+        "why": "True: conservative investors choose a point on the line close to the risk-free asset, with a small share in the tangency portfolio."
       },
       {
         "id": "c",
-        "text": "Only aggressive investors will choose to hold the portfolio of risky assets, the tangency portfolio."
+        "text": "Only aggressive investors will choose to hold the portfolio of risky assets, the tangency portfolio.",
+        "why": "Does NOT describe the choice – so this is the answer: ALL investors hold the tangency portfolio, conservative ones just combine it with more of the risk-free asset."
       },
       {
         "id": "d",
-        "text": "Aggressive investors will invest more in the tangency portfolio, near it or even beyond it by buying on margin (leverage)."
+        "text": "Aggressive investors will invest more in the tangency portfolio, near it or even beyond it by buying on margin (leverage).",
+        "why": "True: aggressive investors move along the line to or beyond the tangency portfolio, borrowing at r_f (buying on margin)."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Two-fund separation: every investor holds the tangency portfolio; risk aversion only sets the mix with the risk-free asset."
+    "explanation": "Two-fund separation: when a risk-free asset is available, the best risky portfolio is the tangency portfolio (highest Sharpe ratio) – for EVERY investor. Risk preferences only decide the mix: conservative investors put most money in the risk-free asset, aggressive investors invest more than 100% in the tangency portfolio by borrowing. So no investor holds a different risky portfolio."
   },
   {
     "type": "mc",
@@ -177,25 +195,29 @@
     "options": [
       {
         "id": "a",
-        "text": "When a stock's alpha is not zero, investors can improve upon the performance of the market portfolio."
+        "text": "When a stock's alpha is not zero, investors can improve upon the performance of the market portfolio.",
+        "why": "True: a non-zero alpha means the market is not efficient, so tilting towards positive-alpha stocks improves on it."
       },
       {
         "id": "b",
-        "text": "When the market portfolio is efficient, all stocks are on the capital market line."
+        "text": "When the market portfolio is efficient, all stocks are on the capital market line.",
+        "why": "False – so this is the answer: all stocks lie on the SML. On the CML lie only efficient portfolios; single stocks lie below it because of their unrewarded idiosyncratic risk."
       },
       {
         "id": "c",
-        "text": "Investors holding only the market portfolio can improve their performance by comparing the expected return of each security with its required return from the SML."
+        "text": "Investors holding only the market portfolio can improve their performance by comparing the expected return of each security with its required return from the SML.",
+        "why": "True: comparing each stock's expected return with its SML-required return reveals the alphas investors can exploit."
       },
       {
         "id": "d",
-        "text": "The Sharpe ratio of a portfolio will increase if we sell stocks with negative alphas."
+        "text": "The Sharpe ratio of a portfolio will increase if we sell stocks with negative alphas.",
+        "why": "True: a negative-alpha stock pays less than its risk requires; selling it raises the portfolio's return per unit of risk."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "With an efficient market portfolio all stocks lie on the SML, not on the CML; single stocks lie below the CML because of their idiosyncratic risk."
+    "explanation": "If the market portfolio is efficient, every stock has alpha = 0 and lies on the SML (expected return vs. beta). The CML (expected return vs. volatility) only contains efficient portfolios. A single stock carries idiosyncratic risk that is not rewarded, so it lies BELOW the CML. Stocks with non-zero alpha let investors beat the market by over- or underweighting them."
   },
   {
     "type": "mc",
@@ -215,33 +237,39 @@
     "options": [
       {
         "id": "a",
-        "text": "4%"
+        "text": "4%",
+        "why": "4% is far too low; it would imply a beta of 0.4."
       },
       {
         "id": "b",
-        "text": "5.6%"
+        "text": "5.6%",
+        "why": "5.6% = 2% + 1.2 × 3% treats 5% as the market RETURN and subtracts r_f again – but 5% is already the premium."
       },
       {
         "id": "c",
-        "text": "6%"
+        "text": "6%",
+        "why": "6% = 1.2 × 5% is only the stock's risk premium; you forgot to add the risk-free rate."
       },
       {
         "id": "d",
-        "text": "8%"
+        "text": "8%",
+        "why": "Correct: 2% + 1.2 × 5% = 8%."
       },
       {
         "id": "e",
-        "text": "10%"
+        "text": "10%",
+        "why": "10% would imply a beta of 1.6."
       },
       {
         "id": "f",
-        "text": "None of the proposed alternatives is close to the expected return."
+        "text": "None of the proposed alternatives is close to the expected return.",
+        "why": "8% is among the options."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "2% + 1.2 × 5% = 8%."
+    "explanation": "CAPM: E[R] = r_f + β × (market risk premium) = 2% + 1.2 × 5% = 2% + 6% = 8%. Note that the question gives the risk PREMIUM (5%), not the market return, so you do not subtract r_f again."
   },
   {
     "type": "mc",
@@ -261,25 +289,29 @@
     "options": [
       {
         "id": "a",
-        "text": "cascade effect."
+        "text": "cascade effect.",
+        "why": "An information cascade is when investors ignore their own information and follow others' trades – a form of herding."
       },
       {
         "id": "b",
-        "text": "disposition effect."
+        "text": "disposition effect.",
+        "why": "Correct: holding losers and selling winners is the disposition effect."
       },
       {
         "id": "c",
-        "text": "overconfidence bias."
+        "text": "overconfidence bias.",
+        "why": "Overconfidence is overestimating one's own knowledge, which leads to trading too much."
       },
       {
         "id": "d",
-        "text": "herd behavior bias."
+        "text": "herd behavior bias.",
+        "why": "Herd behavior is copying other investors' trades, not a pattern in selling own winners vs. losers."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Disposition effect."
+    "explanation": "Behavioral finance: the disposition effect is the tendency to sell winners too early (to 'lock in' gains) and hold on to losers too long (to avoid realizing losses). It is linked to prospect theory and mental accounting, and it is costly because it is tax-inefficient and ignores the fact that past gains do not predict future returns."
   },
   {
     "type": "mc",
@@ -299,25 +331,29 @@
     "options": [
       {
         "id": "a",
-        "text": "its unlevered beta and cost of capital equaling zero."
+        "text": "its unlevered beta and cost of capital equaling zero.",
+        "why": "Negative net debt does not make the business riskless – it makes the business riskier than the equity."
       },
       {
         "id": "b",
-        "text": "its unlevered beta and cost of capital being higher than its equity beta and equity cost of capital."
+        "text": "its unlevered beta and cost of capital being higher than its equity beta and equity cost of capital.",
+        "why": "Correct: E/(E + D) > 1 when D < 0, so β_U and r_U exceed β_E and r_E."
       },
       {
         "id": "c",
-        "text": "the risk of the firm's equity being increased by its cash holdings."
+        "text": "the risk of the firm's equity being increased by its cash holdings.",
+        "why": "Risk-free cash LOWERS the risk of the equity – it dilutes the risky operating assets."
       },
       {
         "id": "d",
-        "text": "the risk of the firm's debt being increased by its cash holdings."
+        "text": "the risk of the firm's debt being increased by its cash holdings.",
+        "why": "If cash exceeds debt, the debt is very safe; cash does not raise debt risk."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Negative net debt: β_U = E/(E + D) × β_E with E/(E + D) > 1 → asset beta above equity beta. Cash makes the equity safer than the business."
+    "explanation": "With net debt D = debt − cash, the unlevered beta is β_U = E/(E + D) × β_E + D/(E + D) × β_D. If cash exceeds debt, D is negative, so E/(E + D) > 1 and β_U > β_E. Intuition: the firm's equity holds both the risky business and a pile of risk-free cash, so the equity is SAFER than the business alone. The business (asset) beta and cost of capital are therefore higher than the equity's."
   },
   {
     "type": "mc",
@@ -337,25 +373,29 @@
     "options": [
       {
         "id": "a",
-        "text": "Yes, because a correlation cannot exceed one, Amazon's beta must be above one."
+        "text": "Yes, because a correlation cannot exceed one, Amazon's beta must be above one.",
+        "why": "ρ ≤ 1 only caps beta at 1.5; beta is above one only if ρ > 2/3, which we do not know."
       },
       {
         "id": "b",
-        "text": "No, volatility includes diversifiable risk, so Amazon's beta could be below or above one; we cannot say."
+        "text": "No, volatility includes diversifiable risk, so Amazon's beta could be below or above one; we cannot say.",
+        "why": "Correct: part of the 30% volatility is diversifiable; with β = 1.5ρ the beta can be below or above one."
       },
       {
         "id": "c",
-        "text": "Yes, higher volatility means more risk, so Amazon should have a cost of capital above 10%."
+        "text": "Yes, higher volatility means more risk, so Amazon should have a cost of capital above 10%.",
+        "why": "Total volatility includes idiosyncratic risk, which is not rewarded. Only beta determines the cost of capital."
       },
       {
         "id": "d",
-        "text": "No, because markets are efficient, Amazon cannot have an expected return above the market."
+        "text": "No, because markets are efficient, Amazon cannot have an expected return above the market.",
+        "why": "Efficient markets do not cap expected returns at the market's: a stock with β > 1 should have a higher expected return."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "β = ρ × 30%/20% = 1.5ρ, above one only if ρ > 2/3."
+    "explanation": "Only systematic risk is priced. β = ρ × σ_i / σ_M = ρ × 30% / 20% = 1.5ρ. Amazon's beta is above one only if its correlation with the market exceeds 2/3. Its higher volatility alone does not tell us whether its cost of equity is above the market's 10%."
   },
   {
     "type": "mc",
@@ -375,29 +415,34 @@
     "options": [
       {
         "id": "a",
-        "text": "7.60%"
+        "text": "7.60%",
+        "why": "7.60% does not result from the WACC formula with market-value weights 0.75 / 0.25."
       },
       {
         "id": "b",
-        "text": "8.18%"
+        "text": "8.18%",
+        "why": "Correct: 0.75 × 10% + 0.25 × 4% × 0.68 = 8.18%."
       },
       {
         "id": "c",
-        "text": "8.5%"
+        "text": "8.5%",
+        "why": "8.5% = 0.75 × 10% + 0.25 × 4% is the pre-tax WACC; you forgot the interest tax deduction."
       },
       {
         "id": "d",
-        "text": "9.2%"
+        "text": "9.2%",
+        "why": "9.2% is too high: even the pre-tax WACC is only 8.5%."
       },
       {
         "id": "e",
-        "text": "None of the proposed values is close to the correct solution."
+        "text": "None of the proposed values is close to the correct solution.",
+        "why": "8.18% is among the options."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "0.75 × 10% + 0.25 × 4% × 0.68 = 8.18%."
+    "explanation": "WACC = E/V × r_E + D/V × r_D × (1 − τ). V = 30 + 10 = 40, so E/V = 0.75 and D/V = 0.25. WACC = 0.75 × 10% + 0.25 × 4% × (1 − 0.32) = 7.5% + 0.68% = 8.18%."
   },
   {
     "type": "mc",
@@ -417,25 +462,29 @@
     "options": [
       {
         "id": "a",
-        "text": "When the cost of debt is lower than the cost of equity, leverage decreases a firm's cost of capital."
+        "text": "When the cost of debt is lower than the cost of equity, leverage decreases a firm's cost of capital.",
+        "why": "In perfect markets the WACC stays at r_U: the higher cost of equity exactly offsets the cheaper debt."
       },
       {
         "id": "b",
-        "text": "A firm's cost of capital depends on its capital structure and equals its equity cost of capital only if the firm is unlevered."
+        "text": "A firm's cost of capital depends on its capital structure and equals its equity cost of capital only if the firm is unlevered.",
+        "why": "The WACC does not depend on capital structure; it always equals r_U (the unlevered cost of capital)."
       },
       {
         "id": "c",
-        "text": "As a firm increases its debt-to-equity ratio, its equity beta increases, but its asset beta tends to decrease."
+        "text": "As a firm increases its debt-to-equity ratio, its equity beta increases, but its asset beta tends to decrease.",
+        "why": "The asset beta reflects the business and does not change with leverage – only the equity beta rises."
       },
       {
         "id": "d",
-        "text": "When a positive-beta firm pays out a large amount of excess cash as a special dividend, the overall riskiness of its assets (including cash) will increase."
+        "text": "When a positive-beta firm pays out a large amount of excess cash as a special dividend, the overall riskiness of its assets (including cash) will increase.",
+        "why": "Correct: cash has a beta of zero. Paying it out leaves only the risky operating assets, so the average asset beta goes up."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Cash has a beta of zero; paying it out leaves only the risky operating assets, so the asset beta of what remains rises. The cost of capital does not depend on capital structure, and the asset beta is constant."
+    "explanation": "In perfect markets (MM), the WACC equals r_U and does not depend on leverage: cheaper debt is offset by a higher cost of equity, and the asset beta is fixed by the business. Cash is risk-free (beta 0). If the firm pays out cash, what remains are only the risky operating assets – so the beta of the remaining assets rises."
   },
   {
     "type": "mc",
@@ -455,25 +504,29 @@
     "options": [
       {
         "id": "a",
-        "text": "The project's cost of capital is overstated."
+        "text": "The project's cost of capital is overstated.",
+        "why": "Correct: the levered equity beta includes financial risk, so it is above the asset beta – the cost of capital is overstated."
       },
       {
         "id": "b",
-        "text": "The project's cost of capital is understated."
+        "text": "The project's cost of capital is understated.",
+        "why": "Leverage raises equity beta above asset beta, so using it overstates, not understates, the cost of capital."
       },
       {
         "id": "c",
-        "text": "There is no effect, because beta measures business risk only."
+        "text": "There is no effect, because beta measures business risk only.",
+        "why": "The EQUITY beta measures business risk plus leverage risk; only the asset beta measures business risk alone."
       },
       {
         "id": "d",
-        "text": "It only matters if there are corporate taxes."
+        "text": "It only matters if there are corporate taxes.",
+        "why": "Leverage raises equity beta even without taxes; you must unlever in any case."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The levered equity beta is higher than the asset beta (debt takes the safer part of the cash flows). Unlever first.",
+    "explanation": "A comparable firm's equity beta reflects both its business risk and its financial risk from leverage. To get the business (asset) risk, unlever: β_U = E/V × β_E + D/V × β_D. With a lot of debt, β_E is much higher than β_U. Using β_E directly therefore overstates the project's cost of capital (and understates its NPV).",
     "extra": true
   },
   {
@@ -494,25 +547,29 @@
     "options": [
       {
         "id": "a",
-        "text": "S&P 500"
+        "text": "S&P 500",
+        "why": "The S&P 500 is a price index; dividends are not reinvested (a separate total return version exists)."
       },
       {
         "id": "b",
-        "text": "CAC 40"
+        "text": "CAC 40",
+        "why": "The CAC 40 is a price index; its total return version is published separately (CAC 40 GR)."
       },
       {
         "id": "c",
-        "text": "DAX 40"
+        "text": "DAX 40",
+        "why": "Correct: the DAX 40 is a performance (total return) index – dividends are reinvested."
       },
       {
         "id": "d",
-        "text": "Dow Jones"
+        "text": "Dow Jones",
+        "why": "The Dow Jones Industrial Average is a price-weighted price index without dividends."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "The DAX 40 reinvests dividends; the S&P 500, CAC 40 and Dow Jones are price indices.",
+    "explanation": "A price index only tracks prices; when a company pays a dividend its price drops, so the index 'loses' the payout. A total return (performance) index assumes dividends are reinvested. Germany's DAX 40 is a performance index; the S&P 500, CAC 40 and Dow Jones are price indices (total return versions exist separately).",
     "extra": true
   },
   {
@@ -533,25 +590,29 @@
     "options": [
       {
         "id": "a",
-        "text": "Small firms (low market capitalization)"
+        "text": "Small firms (low market capitalization)",
+        "why": "Size effect: small firms historically earned positive alphas."
       },
       {
         "id": "b",
-        "text": "Stocks with a high book-to-market ratio (value stocks)"
+        "text": "Stocks with a high book-to-market ratio (value stocks)",
+        "why": "Value effect: high book-to-market stocks historically earned positive alphas."
       },
       {
         "id": "c",
-        "text": "Past 6–12-month winners"
+        "text": "Past 6–12-month winners",
+        "why": "Momentum: past 6–12-month winners kept outperforming."
       },
       {
         "id": "d",
-        "text": "High-beta stocks earning more than the CAPM predicts"
+        "text": "High-beta stocks earning more than the CAPM predicts",
+        "why": "Correct – not an anomaly: high-beta stocks have not earned more than the CAPM predicts; the empirical SML is rather too flat."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Size, value and momentum are the three classic anomalies (Fama–French–Carhart factors).",
+    "explanation": "The CAPM predicts alpha = 0 for every stock. Empirically, three well-known patterns earned positive alphas: small firms (size), high book-to-market stocks (value) and past winners (momentum). These became the factors of the Fama–French–Carhart model. High-beta stocks did NOT earn more than predicted – if anything, the SML was flatter than the CAPM predicts.",
     "extra": true
   },
   {
@@ -577,25 +638,29 @@
     "options": [
       {
         "id": "a",
-        "text": "the diversification effect."
+        "text": "the diversification effect.",
+        "why": "Correct: idiosyncratic shocks partly cancel when stocks are combined."
       },
       {
         "id": "b",
-        "text": "the systematic risk."
+        "text": "the systematic risk.",
+        "why": "Systematic risk is what remains after diversification – it does not lower the variance."
       },
       {
         "id": "c",
-        "text": "the market risk."
+        "text": "the market risk.",
+        "why": "Market risk is the same as systematic risk: it cannot be diversified away."
       },
       {
         "id": "d",
-        "text": "the covariance."
+        "text": "the covariance.",
+        "why": "The covariances are part of portfolio variance; they are what remains, not what reduces it. The reduction comes from imperfect correlation (diversification)."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Diversification: idiosyncratic risks partly cancel."
+    "explanation": "A portfolio's variance includes the stocks' own variances and their covariances. As long as correlations are below +1, firm-specific movements partly offset each other. That is the diversification effect: portfolio variance is lower than the (weighted) variance of a single stock."
   },
   {
     "type": "short",
@@ -1326,19 +1391,23 @@
     "options": [
       {
         "id": "a",
-        "text": "increases"
+        "text": "increases",
+        "why": "Correct: each euro of permanent debt adds τ_C to firm value via the interest tax shield, and without distress costs nothing offsets it."
       },
       {
         "id": "b",
-        "text": "decreases"
+        "text": "decreases",
+        "why": "Value would only decrease if costs of debt (e.g. bankruptcy costs) outweighed the tax benefit – these are excluded here."
       },
       {
         "id": "c",
-        "text": "remains constant"
+        "text": "remains constant",
+        "why": "Constant value is the result for PERFECT markets without taxes (MM I). With corporate taxes the tax shield adds value."
       },
       {
         "id": "d",
-        "text": "None of the suggested options is correct."
+        "text": "None of the suggested options is correct.",
+        "why": "'Increases' is correct."
       }
     ],
     "correct": [
@@ -1369,23 +1438,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Use it to repurchase shares."
+        "text": "Use it to repurchase shares.",
+        "why": "Possible, but not the only use: FCF can also be paid out as dividends or invested."
       },
       {
         "id": "b",
-        "text": "Use it to pay dividends."
+        "text": "Use it to pay dividends.",
+        "why": "Possible, but not the only use: FCF can also go to buybacks or investments."
       },
       {
         "id": "c",
-        "text": "Use it to make investments."
+        "text": "Use it to make investments.",
+        "why": "Possible, but not the only use: FCF can also be paid out to shareholders."
       },
       {
         "id": "d",
-        "text": "All of the suggested possibilities."
+        "text": "All of the suggested possibilities.",
+        "why": "Correct: free cash flow can be retained (invested or added to cash) or paid out (dividends or share repurchases)."
       },
       {
         "id": "e",
-        "text": "None of the suggested possibilities."
+        "text": "None of the suggested possibilities.",
+        "why": "All three uses are possible, so this is wrong."
       }
     ],
     "correct": [
@@ -1416,23 +1490,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Angel investors."
+        "text": "Angel investors.",
+        "why": "Angel investors finance very young private firms with relatively small amounts."
       },
       {
         "id": "b",
-        "text": "Bond investors."
+        "text": "Bond investors.",
+        "why": "Bond investors provide debt, not equity."
       },
       {
         "id": "c",
-        "text": "Institutional investors."
+        "text": "Institutional investors.",
+        "why": "Correct: pension funds, insurers, mutual funds and endowments buy most shares in IPOs and seasoned offerings."
       },
       {
         "id": "d",
-        "text": "Venture capitalists."
+        "text": "Venture capitalists.",
+        "why": "Venture capitalists finance private start-ups before they go public."
       },
       {
         "id": "e",
-        "text": "None of the above."
+        "text": "None of the above.",
+        "why": "Institutional investors are the right answer."
       }
     ],
     "correct": [
