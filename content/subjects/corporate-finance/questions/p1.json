@@ -664,7 +664,7 @@
     ],
     "single": true,
     "paperOnly": true,
-    "prompt": "In portfolio formulas, what does a short position in a stock correspond to? (replaces a question on options)",
+    "prompt": "In portfolio formulas, what does a short position in a stock correspond to?",
     "options": [
       {
         "id": "a",
@@ -690,7 +690,8 @@
     "correct": [
       "a"
     ],
-    "explanation": "Portfolio weights are measured relative to your own money and always sum to one. A short sale gives you a negative position (you owe the stock) and cash you can invest elsewhere. Example: EUR 100 own money, short EUR 50 of stock A → weight −0.5; you invest EUR 150 in other assets → weight 1.5. Total: −0.5 + 1.5 = 1."
+    "explanation": "Portfolio weights are measured relative to your own money and always sum to one. A short sale gives you a negative position (you owe the stock) and cash you can invest elsewhere. Example: EUR 100 own money, short EUR 50 of stock A → weight −0.5; you invest EUR 150 in other assets → weight 1.5. Total: −0.5 + 1.5 = 1.",
+    "extra": true
   },
   {
     "type": "short",
@@ -1366,7 +1367,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "A stock trades at EUR 40 today. Analysts expect a price of EUR 43 in one year plus a dividend of EUR 1.20. The stock's beta is 0.8, the risk-free rate 3% and the market risk premium 5%. Compute the expected return, the required return and the alpha. Is the stock over- or undervalued? (replaces the option question)",
+    "prompt": "A stock trades at EUR 40 today. Analysts expect a price of EUR 43 in one year plus a dividend of EUR 1.20. The stock's beta is 0.8, the risk-free rate 3% and the market risk premium 5%. Compute the expected return, the required return and the alpha. Is the stock over- or undervalued?",
     "modelAnswer": "Expected return = (43 + 1.20)/40 − 1 = 10.50%. Required = 3% + 0.8 × 5% = 7.00%. α = 3.50% > 0 → undervalued (above the SML): buy.",
     "keyPoints": [
       "Expected return: 10.5 %",
@@ -1422,7 +1423,8 @@
     ],
     "pitfalls": [
       "Forgetting the dividend (expected return would only be 7.5%)."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "mc",
@@ -1666,6 +1668,131 @@
       "Better access to (much larger amounts of) capital"
     ],
     "case": "p1-zerocheating",
+    "paperOnly": true
+  },
+  {
+    "type": "mc",
+    "id": "cf-p1-mc15-opt",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2023/24",
+        "ref": "Multiple choice question 15"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "The seller's side: the mirror image · Folie 35"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "What position has more downside exposure: a short position in a call or a short position in a put? That is, in the worst case, in which of these two positions would your losses be greater?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Downside exposure is larger with a short put since the downside is unlimited.",
+        "why": "A short put loses at most the strike price: the share cannot fall below zero."
+      },
+      {
+        "id": "b",
+        "text": "Downside exposure is larger with a short call since the downside is unlimited.",
+        "why": "Correct: the writer of a call must sell at K a share whose price has no ceiling, so the loss −max(S_T − K; 0) is unlimited."
+      },
+      {
+        "id": "c",
+        "text": "Downside exposure is larger with a short put since the downside can be as large as the strike price.",
+        "why": "The short put's loss is indeed capped at K – which makes it SMALLER than the unlimited loss of a short call."
+      },
+      {
+        "id": "d",
+        "text": "Downside exposure is larger with a short call since the downside can be as large as the strike price.",
+        "why": "The short call is the riskier position, but its loss is not capped at K – it is unlimited."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Short call payoff = −max(S_T − K; 0): the higher the share price, the bigger the loss, with no limit. Short put payoff = −max(K − S_T; 0): the worst case is S_T = 0, a loss of K. So the short call has more downside exposure.",
+    "pitfalls": [
+      "Mixing up the two: the put's loss is limited because a share price cannot become negative."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p1-07-opt",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2023/24",
+        "ref": "Exercise 7 – Tesla call"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "You are considering buying a call option on the stock of Tesla Inc, which is currently trading at USD 244 per share. The option you wish to buy has a strike price of USD 235 and you pay the ask price in the table. Is this option currently in-the-money or out-of-the-money? Assuming that the stock price on February 16th 2024 is USD 265, what is the payoff of your option and what is the return on your investment?",
+    "modelAnswer": "Today max(244 − 235; 0) = 9 > 0 → the call is in-the-money.\nYou pay the ask price of the 235 call: USD 25.90.\nPayoff at maturity = max(265 − 235; 0) = USD 30.\nReturn = 30 / 25.90 − 1 = 15.83%.",
+    "keyPoints": [
+      "Intrinsic value today (USD): 9 USD",
+      "Payoff (USD): 30 USD",
+      "Return: 15.83 %"
+    ],
+    "results": [
+      {
+        "label": "Intrinsic value today (USD)",
+        "value": 9,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Payoff (USD)",
+        "value": 30,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Return",
+        "value": 15.83,
+        "unit": "%"
+      }
+    ],
+    "case": "p1-tesla",
+    "steps": [
+      {
+        "title": "Moneyness",
+        "lines": [
+          "max(244 − 235; 0) = 9 > 0"
+        ],
+        "result": "in-the-money"
+      },
+      {
+        "title": "Price paid",
+        "why": "A buyer pays the ask price of the 235 strike.",
+        "lines": [
+          "Ask = 25.90"
+        ]
+      },
+      {
+        "title": "Payoff",
+        "lines": [
+          "max(265 − 235; 0) = 30"
+        ]
+      },
+      {
+        "title": "Return",
+        "lines": [
+          "30 / 25.90 − 1"
+        ],
+        "result": "15.83%"
+      }
+    ],
+    "pitfalls": [
+      "Using the last sale (25.75) or the bid (25.60) instead of the ask (25.90).",
+      "Using the wrong row of the table (another strike)."
+    ],
     "paperOnly": true
   }
 ]

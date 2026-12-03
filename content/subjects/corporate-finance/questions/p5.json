@@ -844,7 +844,7 @@
     ],
     "single": true,
     "paperOnly": true,
-    "prompt": "You short-sell 100 shares of a stock at EUR 27 and buy them back one year later at EUR 25 to close your position. The stock paid no dividend during the year. Your gain expressed in euro (EUR) is closest to: (replaces a question on option payoffs, which are not part of lectures 1–11)",
+    "prompt": "You short-sell 100 shares of a stock at EUR 27 and buy them back one year later at EUR 25 to close your position. The stock paid no dividend during the year. Your gain expressed in euro (EUR) is closest to:",
     "options": [
       {
         "id": "a",
@@ -884,7 +884,8 @@
     "pitfalls": [
       "Computing the gain per share (EUR 2) instead of on all 100 shares.",
       "Using the long-position sign: a falling price is a gain for the short seller."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "short",
@@ -1620,7 +1621,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "Calculate Renault's average annual return and its (historical) volatility over the four years. Is the average a reliable estimate of the return Renault's investors can expect next year? (replaces an exercise on option payoffs)",
+    "prompt": "Calculate Renault's average annual return and its (historical) volatility over the four years. Is the average a reliable estimate of the return Renault's investors can expect next year?",
     "modelAnswer": "Average = (22% − 8% + 15% − 5%) / 4 = 6.00%.\nVariance = [(16%)² + (−14%)² + (9%)² + (−11%)²] / (4 − 1) = 0.0654 / 3 = 0.0218 → volatility = 14.76%.\nNot reliable: with a volatility of about 15% and only four observations, the average is very imprecise (its standard error σ/√T ≈ 7.38%). Expected returns are better estimated with a model (CAPM) than with a short history of one stock.",
     "keyPoints": [
       "Average 6.00 %",
@@ -1672,7 +1673,8 @@
     ],
     "pitfalls": [
       "Dividing by T = 4 instead of T − 1 = 3 (gives 12.79%)."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "mc",
@@ -2057,6 +2059,145 @@
       "Positive first-day return ≈ 65/59.20 − 1 = 9.80 %"
     ],
     "case": "p5-ghost-ipo",
+    "paperOnly": true
+  },
+  {
+    "type": "mc",
+    "id": "cf-p5-mc15-opt",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2025/26",
+        "ref": "Group A · Multiple choice question 15"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "The seller's side: the mirror image · Folie 35"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Consider an investor who holds a short position in a call, which they sold for EUR 1 and which has just reached maturity. This call has a strike price of EUR 25 and the spot price of the underlying asset is EUR 27. The payoff for the investor expressed in euro (EUR) and rounded to two decimal places is closest to:",
+    "options": [
+      {
+        "id": "a",
+        "text": "2.00",
+        "why": "+2 is the payoff of the BUYER; the seller pays it."
+      },
+      {
+        "id": "b",
+        "text": "-1.00",
+        "why": "−1 = −2 + 1 is the profit including the premium received; the question asks for the payoff."
+      },
+      {
+        "id": "c",
+        "text": "0.00",
+        "why": "The call is in the money (27 > 25), so the holder exercises it."
+      },
+      {
+        "id": "e",
+        "text": "1.00",
+        "why": "1 is the premium received, not the payoff."
+      },
+      {
+        "id": "f",
+        "text": "-2.00",
+        "why": "Correct: payoff of a short call = −max(27 − 25; 0) = −EUR 2.00."
+      },
+      {
+        "id": "d",
+        "text": "None of the proposed options is close to the payoff for the investor.",
+        "why": "−2.00 is among the options."
+      }
+    ],
+    "correct": [
+      "f"
+    ],
+    "explanation": "At maturity the holder exercises (27 > 25) and buys at 25 a share worth 27; the seller pays the difference: payoff = −max(27 − 25; 0) = −2.00. The premium of EUR 1 was received when the call was sold, so the profit is −2 + 1 = −1.00 – but the question asks for the payoff.",
+    "pitfalls": [
+      "Including the premium: 'payoff' excludes it, 'profit' includes it.",
+      "Taking the buyer's side (+2)."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p5-07-opt",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2025/26",
+        "ref": "Group A · Exercise 7 – Renault put"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Assume that you have a short position (you sold) on a put option on the stock of Renault, which is currently trading at EUR 35.15. The price of the put option, which has a strike price of EUR 45 and expires in one year, is EUR 12. Draw the payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 0, EUR 30 and EUR 50 at expiration.)",
+    "modelAnswer": "Payoff of a short put = −max(45 − S_T; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nThe line starts at (0, −45), rises with slope +1 to (45, 0) and is flat at 0 above 45: −15 at 30, 0 at 50.\nThe premium of EUR 12 is not part of the payoff; an optional dashed profit line lies 12 higher (break-even at 45 − 12 = 33). The current price of 35.15 does not matter for the payoff at expiration.",
+    "keyPoints": [
+      "Payoff at EUR 0 (EUR): -45 EUR",
+      "Payoff at EUR 30 (EUR): -15 EUR",
+      "Payoff at EUR 50 (EUR): 0 EUR"
+    ],
+    "results": [
+      {
+        "label": "Payoff at EUR 0 (EUR)",
+        "value": -45,
+        "unit": "EUR"
+      },
+      {
+        "label": "Payoff at EUR 30 (EUR)",
+        "value": -15,
+        "unit": "EUR"
+      },
+      {
+        "label": "Payoff at EUR 50 (EUR)",
+        "value": 0,
+        "unit": "EUR"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Payoff function",
+        "lines": [
+          "−max(45 − S_T; 0)"
+        ]
+      },
+      {
+        "title": "Points of the graph",
+        "table": {
+          "head": [
+            "Stock price at expiration",
+            "0",
+            "15",
+            "30",
+            "45",
+            "60"
+          ],
+          "rows": [
+            [
+              "Payoff (EUR)",
+              "−45",
+              "−30",
+              "−15",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Drawing",
+        "why": "Kink at K = 45 (not at today's 35.15): slope +1 to the left, flat at 0 to the right. Profit line = payoff + 12."
+      }
+    ],
+    "pitfalls": [
+      "Adding the premium although the question asks for the payoff.",
+      "Putting the kink at the current share price."
+    ],
     "paperOnly": true
   }
 ]

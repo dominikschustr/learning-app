@@ -1,0 +1,110 @@
+[
+  {
+    "id": "c-forward-payoff",
+    "lecture": "l12",
+    "front": "Formula: Forward / futures: gain at maturity",
+    "back": "Long = S_T − F; short = F − S_T\n\nUse: Gain or loss of each side of a forward or futures contract at maturity; no premium is paid today.\nTrap: Both sides can lose: one side's gain is exactly the other side's loss (zero-sum).\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-call-payoff",
+    "lecture": "l12",
+    "front": "Formula: Payoff of a call at expiration",
+    "back": "C_T = max(S_T − K; 0)\n\nUse: What a call pays its holder at expiration: exercise only if the share is worth more than the strike.\nTrap: The payoff ignores the premium; profit = payoff − premium."
+  },
+  {
+    "id": "c-put-payoff",
+    "lecture": "l12",
+    "front": "Formula: Payoff of a put at expiration",
+    "back": "P_T = max(K − S_T; 0)\n\nUse: What a put pays its holder at expiration: exercise only if the share is worth less than the strike.\nTrap: Maximum payoff of a put is K (share price falls to 0), not unlimited."
+  },
+  {
+    "id": "c-short-option",
+    "lecture": "l12",
+    "front": "Formula: Seller (writer): mirror image",
+    "back": "Payoff short = −payoff long\n\nUse: Payoff of the seller (writer) of a call or put, e.g. the payoff drawings in exercise 7.\nTrap: Short call: loss has no floor (share can rise without limit). Short put: loss at most K (at S_T = 0).\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-option-profit",
+    "lecture": "l12",
+    "front": "Formula: Profit of an option position",
+    "back": "Profit long = payoff − premium; profit short = premium − payoff\n\nUse: Gain after the premium; break-even of a long call at S_T = K + premium, of a long put at S_T = K − premium.\nTrap: Read the question: 'payoff' excludes the premium, 'profit' or 'P/L' includes it.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-option-return",
+    "lecture": "l12",
+    "front": "Formula: Return on an option",
+    "back": "R = Payoff / Price paid − 1\n\nUse: Return on the money invested in an option held to expiration – leverage compared with buying the share.\nTrap: A buyer pays the ask price, not the bid or the last sale; an option that expires worthless returns −100%.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-intrinsic",
+    "lecture": "l12",
+    "front": "Formula: Intrinsic value and moneyness",
+    "back": "Intrinsic value: call max(S − K; 0), put max(K − S; 0)\n\nUse: Is an option in-, at- or out-of-the-money today? In-the-money if the intrinsic value is positive.\nTrap: Use today's share price, not the price at expiration; a call is in-the-money if S > K, a put if S < K.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-insurance",
+    "lecture": "l12",
+    "front": "Formula: Portfolio insurance",
+    "back": "Share + put = bond (face K) + call = max(S_T; K)\n\nUse: Protect a share against a fall below K and keep the upside: buy a put, or buy a zero-coupon bond paying K plus a call.\nTrap: The insurance is not free: the put (or the call) costs a premium today.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-black-scholes",
+    "lecture": "l12",
+    "front": "Formula: Black-Scholes price of a European call",
+    "back": "C = S·N(d1) − K·e^(−rf(T−t))·N(d2)\n\nUse: Value of a European call; in words: what you may receive (the share) minus what you may pay (the discounted strike), each weighted by a probability-like number.\nTrap: Know the direction of the five inputs: S, T − t, σ and r_f up → call price up; K up → call price down.\n\nNot on the formula sheet – learn it by heart."
+  },
+  {
+    "id": "c-l12-forward-futures",
+    "lecture": "l12",
+    "front": "Forward vs futures",
+    "back": "Forward: private agreement to buy/sell at a fixed price on a fixed date; no money today, both sides can lose.\nFutures: standardised forward traded on an exchange with a clearing house as counterparty and margin requirements → no credit risk.\nSettlement: cash (e.g. stock index) or physical delivery (bonds, commodities). Close early by taking the opposite position."
+  },
+  {
+    "id": "c-l12-call-put",
+    "lecture": "l12",
+    "front": "Call vs put",
+    "back": "Call: right (not obligation) to BUY the underlying at the strike K → gains when the price rises above K.\nPut: right to SELL at K → gains when the price falls below K.\nThe buyer pays the premium; the seller (writer) receives it and must deliver/buy at K if asked."
+  },
+  {
+    "id": "c-l12-moneyness",
+    "lecture": "l12",
+    "front": "In, at or out of the money",
+    "back": "Intrinsic value = gain from exercising immediately.\nIn-the-money: positive intrinsic value (call S > K, put S < K).\nAt-the-money: S = K.\nOut-of-the-money: exercising now would lose (call S < K, put S > K). 'Deep' = S and K far apart."
+  },
+  {
+    "id": "c-l12-styles",
+    "lecture": "l12",
+    "front": "European, American, Asian, Bermuda",
+    "back": "European: exercise only on the expiration date.\nAmerican: any day up to and including expiration.\nAsian: payoff based on an average (e.g. average CAC 40 return).\nBermuda: exercise only on specific dates.\nThe names have nothing to do with where the option trades."
+  },
+  {
+    "id": "c-l12-who-gains",
+    "lecture": "l12",
+    "front": "Who gains when the price moves?",
+    "back": "Price rises: long call gains, short put keeps the premium; short call loses (no limit), long put loses only the premium.\nPrice falls: long put gains, short call keeps the premium; short put loses (at most K), long call loses only the premium.\nThe buyer can never lose more than the premium."
+  },
+  {
+    "id": "c-l12-short-risk",
+    "lecture": "l12",
+    "front": "Short call vs short put: worst case",
+    "back": "Short call: loss is unlimited – the share price has no ceiling.\nShort put: loss at most the strike K (share falls to 0), minus the premium received.\n→ A short call has the larger downside exposure (exam 2023/24 MCQ 15)."
+  },
+  {
+    "id": "c-l12-bs-inputs",
+    "lecture": "l12",
+    "front": "Black-Scholes: five inputs and their effect on a call",
+    "back": "Share price S ↑ → call ↑ (more to gain)\nStrike K ↑ → call ↓ (you pay more to exercise)\nTime to expiration ↑ → call ↑ (more time to move)\nVolatility σ ↑ → call ↑ (bigger gains, downside capped)\nRisk-free rate ↑ → call ↑ (paying K later costs less today)\nN(d2) = risk-neutral probability of finishing in the money; N(d1) = delta."
+  },
+  {
+    "id": "c-l12-hedging",
+    "lecture": "l12",
+    "front": "Insurance vs hedging with derivatives",
+    "back": "Firms can reduce risk by prevention, insurance (accidents, fire) or hedging in financial markets.\nHard-to-insure, non-diversifiable risks (commodity prices, exchange rates, climate) are easier to hedge with derivatives.\nA hedge fixes the price only for the quantity and dates it covers (Ryanair: 80% hedged at $67 in 2026, only 15% in 2027)."
+  },
+  {
+    "id": "c-l12-option-vs-forward",
+    "lecture": "l12",
+    "front": "Option vs forward",
+    "back": "A forward obliges both sides – payoffs can be negative.\nAn option is a forward that does not force the holder to execute: payoff never negative.\nBecause you cannot lose on the payoff, you pay a premium to enter the bet."
+  }
+]

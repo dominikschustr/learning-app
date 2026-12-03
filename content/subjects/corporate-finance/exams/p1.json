@@ -2,11 +2,11 @@
   {
     "id": "p1",
     "title": "Final exam 2023/24 · Group A",
-    "subtitle": "The original paper (15 multiple-choice questions + 7 calculation exercises, 2 hours). Only the two option questions (multiple-choice question 15 and exercise 7) are replaced, because options are not part of lectures 1–11. Multiple-choice solutions checked against the official solutions of the parallel paper Mod. A (questions 1–3, 6–12 and 14 identical).",
+    "subtitle": "The original paper (15 multiple-choice questions + 7 calculation exercises, 2 hours), including the two option questions of lecture 12 (multiple-choice question 15 and exercise 7). Multiple-choice solutions checked against the official solutions of the parallel paper Mod. A (questions 1–3, 6–12, 14 and 15 identical).",
     "origin": {
       "kind": "altklausur",
       "exam": "Final exam 2023/24, Group A",
-      "faithful": false
+      "faithful": true
     },
     "minutes": 120,
     "parts": [
@@ -74,7 +74,7 @@
                 "points": 0.6666666666666666
               },
               {
-                "q": "cf-p1-mc15",
+                "q": "cf-p1-mc15-opt",
                 "points": 0.6666666666666666
               }
             ]
@@ -164,10 +164,10 @@
             ]
           },
           {
-            "title": "Exercise 7 – Alpha",
+            "title": "Exercise 7 – Call option on Tesla",
             "items": [
               {
-                "q": "cf-p1-07",
+                "q": "cf-p1-07-opt",
                 "points": 1
               }
             ]

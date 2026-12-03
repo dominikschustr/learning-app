@@ -261,7 +261,7 @@
     ],
     "single": true,
     "paperOnly": true,
-    "prompt": "An all-equity firm has an equity cost of capital of 10%. It borrows at the risk-free rate of 4% and repurchases shares until its debt-equity ratio is 0.5. Assuming perfect capital markets, what is its new equity cost of capital? (replaces a question on options, which are not part of lectures 1–11)",
+    "prompt": "An all-equity firm has an equity cost of capital of 10%. It borrows at the risk-free rate of 4% and repurchases shares until its debt-equity ratio is 0.5. Assuming perfect capital markets, what is its new equity cost of capital?",
     "options": [
       {
         "id": "a",
@@ -292,7 +292,8 @@
     "correct": [
       "d"
     ],
-    "explanation": "MM II: r_E = r_U + D/E × (r_U − r_D). The all-equity firm's cost of equity is r_U = 10%. After the recap: r_E = 10% + 0.5 × (10% − 4%) = 10% + 3% = 13%. The WACC stays at 10%."
+    "explanation": "MM II: r_E = r_U + D/E × (r_U − r_D). The all-equity firm's cost of equity is r_U = 10%. After the recap: r_E = 10% + 0.5 × (10% − 4%) = 10% + 3% = 13%. The WACC stays at 10%.",
+    "extra": true
   },
   {
     "type": "short",
@@ -980,7 +981,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "Which fund should you combine with the risk-free asset, and why? Calculate the relevant measure for both funds. (replaces an exercise on option payoffs, which are not part of lectures 1–11)",
+    "prompt": "Which fund should you combine with the risk-free asset, and why? Calculate the relevant measure for both funds.",
     "modelAnswer": "Compare the Sharpe ratios (slope of the line from the risk-free asset through each fund):\nX: (12% − 3%) / 25% = 0.36.\nY: (9% − 3%) / 15% = 0.40.\nChoose Y: combined with borrowing or lending it offers the highest expected return for every level of volatility – e.g. with 25% volatility (weight 25/15 = 1.67 in Y) the expected return is 3% + 0.40 × 25% = 13% > 12% for X.",
     "keyPoints": [
       "Sharpe ratio = excess return / volatility",
@@ -1028,7 +1029,8 @@
     ],
     "pitfalls": [
       "Choosing X because of its higher expected return – with borrowing allowed, the Sharpe ratio decides."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "mc",
@@ -1234,6 +1236,84 @@
       "Example: minimum financial ratios / working capital"
     ],
     "case": "p4-alpha-bond",
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "cf-p4-07-opt",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2023/24 · Mod. A",
+        "ref": "Exercise 7 – Airbus put"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Assume you have bought a put option on the stock of Airbus Group (EADS), which is currently trading at EUR 125 per share. The price of the put, which has an exercise price of EUR 120 and expires in one year, is EUR 9.00. Draw your profit and loss (P/L) at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the P/L at a stock price of EUR 0 and EUR 150 at expiration and the break-even stock price.)",
+    "modelAnswer": "P/L = max(120 − S_T; 0) − 9.\nAxes: x = stock price at expiration (EUR), y = P/L at expiration (EUR).\nThe line starts at (0, 111), falls with slope −1, crosses zero at the break-even S_T = 120 − 9 = 111 and reaches −9 at the strike 120; above 120 it is flat at −9 (the put is not exercised, you lose the premium).\nAt S_T = 0: 120 − 9 = 111; at S_T = 150: −9.",
+    "keyPoints": [
+      "P/L at a stock price of EUR 0 (EUR): 111 EUR",
+      "P/L at a stock price of EUR 150 (EUR): -9 EUR",
+      "Break-even stock price (EUR): 111 EUR"
+    ],
+    "results": [
+      {
+        "label": "P/L at a stock price of EUR 0 (EUR)",
+        "value": 111,
+        "unit": "EUR"
+      },
+      {
+        "label": "P/L at a stock price of EUR 150 (EUR)",
+        "value": -9,
+        "unit": "EUR"
+      },
+      {
+        "label": "Break-even stock price (EUR)",
+        "value": 111,
+        "unit": "EUR"
+      }
+    ],
+    "steps": [
+      {
+        "title": "P/L function",
+        "lines": [
+          "P/L = max(120 − S_T; 0) − 9"
+        ]
+      },
+      {
+        "title": "Points of the graph",
+        "table": {
+          "head": [
+            "Stock price at expiration",
+            "0",
+            "60",
+            "111",
+            "120",
+            "150"
+          ],
+          "rows": [
+            [
+              "P/L (EUR)",
+              "111",
+              "51",
+              "0",
+              "−9",
+              "−9"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Drawing",
+        "why": "x-axis: stock price at expiration; y-axis: P/L at expiration. Kink at K = 120; slope −1 to the left, flat at −9 to the right."
+      }
+    ],
+    "pitfalls": [
+      "Drawing the payoff without the premium – the question asks for the P/L.",
+      "Placing the kink at the current price (125) instead of the strike (120)."
+    ],
     "paperOnly": true
   }
 ]

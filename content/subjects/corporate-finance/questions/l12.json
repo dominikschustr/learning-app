@@ -1,0 +1,667 @@
+[
+  {
+    "type": "short",
+    "id": "cf-l12-01",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "A forward, step by step · Folie 14"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "The value of a forward contract · Folie 17"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "An airline agrees today to buy 10,000 barrels of jet fuel in three months at a forward price of USD 90 per barrel. No money changes hands today. What is the airline's gain or loss on the forward if the spot price in three months is (a) USD 75, (b) USD 110? What is the seller's gain or loss in case (b)?",
+    "modelAnswer": "Buyer (long): gain = (spot − forward) × quantity. Seller (short): forward − spot.\n(a) (75 − 90) × 10,000 = −USD 150,000: the airline could have bought cheaper in the market.\n(b) (110 − 90) × 10,000 = +USD 200,000 for the airline; the seller loses USD 200,000.\nWhatever the spot price, the airline pays USD 900,000 in total: the forward moves the price risk to the seller, and both sides can lose.",
+    "keyPoints": [
+      "(a) Airline's gain at USD 75 (USD): -150000 USD",
+      "(b) Airline's gain at USD 110 (USD): 200000 USD",
+      "(b) Seller's gain at USD 110 (USD): -200000 USD"
+    ],
+    "results": [
+      {
+        "label": "(a) Airline's gain at USD 75 (USD)",
+        "value": -150000,
+        "unit": "USD",
+        "tol": 1
+      },
+      {
+        "label": "(b) Airline's gain at USD 110 (USD)",
+        "value": 200000,
+        "unit": "USD",
+        "tol": 1
+      },
+      {
+        "label": "(b) Seller's gain at USD 110 (USD)",
+        "value": -200000,
+        "unit": "USD",
+        "tol": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Who is long, who is short",
+        "why": "The airline must buy → long position; the fuel supplier must sell → short position."
+      },
+      {
+        "title": "(a) Spot 75",
+        "lines": [
+          "(75 − 90) × 10,000"
+        ],
+        "result": "−USD 150,000"
+      },
+      {
+        "title": "(b) Spot 110",
+        "why": "Zero-sum: one side's gain is the other side's loss.",
+        "lines": [
+          "Airline: (110 − 90) × 10,000 = +200,000",
+          "Seller: (90 − 110) × 10,000 = −200,000"
+        ],
+        "result": "+200,000 / −200,000"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the quantity (10,000 barrels) and answering per barrel.",
+      "Treating the forward like an option: the buyer cannot walk away when the spot price is low."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-02",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Example: an exporter hedges the dollar · Folie 20"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "A French wine maker will be paid USD 2.2 million by a US importer in three months. Today 1 euro = 1.10 dollars. To hedge, it signs a forward today to sell USD 2.2 million in three months at 1.10 dollars per euro. How many euros (in millions) does it receive (a) without the forward if in three months 1 euro = 1.25 dollars, (b) without the forward if 1 euro = 1.00 dollar, (c) with the forward in either case?",
+    "modelAnswer": "Euros = dollars / (dollars per euro).\n(a) 2.2 / 1.25 = EUR 1.76m – the dollar has weakened, the same dollars buy fewer euros.\n(b) 2.2 / 1.00 = EUR 2.20m – the dollar has strengthened.\n(c) With the forward: 2.2 / 1.10 = EUR 2.00m whatever happens. The firm gives up the gain in (b) in exchange for no loss in (a): it takes the short position on dollars.",
+    "keyPoints": [
+      "(a) Without the forward, 1 EUR = 1.25 USD (EUR m): 1.76 m",
+      "(b) Without the forward, 1 EUR = 1.00 USD (EUR m): 2.2 m",
+      "(c) With the forward (EUR m): 2 m"
+    ],
+    "results": [
+      {
+        "label": "(a) Without the forward, 1 EUR = 1.25 USD (EUR m)",
+        "value": 1.76,
+        "unit": "m",
+        "tol": 0.005
+      },
+      {
+        "label": "(b) Without the forward, 1 EUR = 1.00 USD (EUR m)",
+        "value": 2.2,
+        "unit": "m",
+        "tol": 0.005
+      },
+      {
+        "label": "(c) With the forward (EUR m)",
+        "value": 2.0,
+        "unit": "m",
+        "tol": 0.005
+      }
+    ],
+    "steps": [
+      {
+        "title": "Convert dollars into euros",
+        "lines": [
+          "euros = 2.2m USD / (USD per EUR)"
+        ]
+      },
+      {
+        "title": "Unhedged",
+        "lines": [
+          "1.25: 2.2 / 1.25 = 1.76",
+          "1.00: 2.2 / 1.00 = 2.20"
+        ]
+      },
+      {
+        "title": "Hedged",
+        "why": "The forward fixes the exchange rate today.",
+        "lines": [
+          "2.2 / 1.10 = 2.00 in every case"
+        ],
+        "result": "EUR 2.00m"
+      }
+    ],
+    "pitfalls": [
+      "Multiplying by the exchange rate instead of dividing (the quote is dollars per euro).",
+      "Thinking a hedge always gains: it removes the loss AND the gain."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-03",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "The same thing in numbers · Folie 31"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "The seller's side: the mirror image · Folie 35"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Calls and puts on a share have a strike price of EUR 50. What is the payoff at expiration of (a) a long call if the share price is EUR 38, (b) a long call if it is EUR 62, (c) a long put if it is EUR 38, (d) a short call (you sold the call) if it is EUR 62?",
+    "modelAnswer": "Call: max(S_T − K; 0); put: max(K − S_T; 0); the seller's payoff is minus the buyer's.\n(a) max(38 − 50; 0) = 0 – nobody buys at 50 a share worth 38.\n(b) max(62 − 50; 0) = 12.\n(c) max(50 − 38; 0) = 12.\n(d) −max(62 − 50; 0) = −12: the writer must sell at 50 a share worth 62.",
+    "keyPoints": [
+      "(a) Long call at EUR 38 (EUR): 0 EUR",
+      "(b) Long call at EUR 62 (EUR): 12 EUR",
+      "(c) Long put at EUR 38 (EUR): 12 EUR",
+      "(d) Short call at EUR 62 (EUR): -12 EUR"
+    ],
+    "results": [
+      {
+        "label": "(a) Long call at EUR 38 (EUR)",
+        "value": 0,
+        "unit": "EUR"
+      },
+      {
+        "label": "(b) Long call at EUR 62 (EUR)",
+        "value": 12,
+        "unit": "EUR"
+      },
+      {
+        "label": "(c) Long put at EUR 38 (EUR)",
+        "value": 12,
+        "unit": "EUR"
+      },
+      {
+        "label": "(d) Short call at EUR 62 (EUR)",
+        "value": -12,
+        "unit": "EUR"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Long call",
+        "lines": [
+          "max(38 − 50; 0) = 0",
+          "max(62 − 50; 0) = 12"
+        ]
+      },
+      {
+        "title": "Long put",
+        "lines": [
+          "max(50 − 38; 0) = 12"
+        ]
+      },
+      {
+        "title": "Short call",
+        "why": "Whatever the buyer receives, the seller pays.",
+        "lines": [
+          "−max(62 − 50; 0) = −12"
+        ]
+      }
+    ],
+    "pitfalls": [
+      "Writing a negative payoff for a long option – max(…; 0) is never below zero.",
+      "Subtracting the premium: the question asks for the payoff."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-04",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Option quotes: example of CBOE · Folien 40–41"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Is the call in-the-money or out-of-the-money today? You buy the call and hold it to expiration, and the share price at expiration is USD 40. What are the payoff, the profit and the return on your investment? Compare with the return from buying the share at USD 33.75 instead.",
+    "modelAnswer": "Moneyness: 33.75 > 30, intrinsic value 33.75 − 30 = 3.75 > 0 → in-the-money.\nCost = ask price 4.80. Payoff = max(40 − 30; 0) = 10. Profit = 10 − 4.80 = 5.20. Return = 5.20 / 4.80 = 108.33%.\nShare: 40 / 33.75 − 1 = 18.52%. Same news, about six times the return: an option is a leveraged bet (and if the share ends below 30, the return is −100%).",
+    "keyPoints": [
+      "Intrinsic value today (USD): 3.75 USD",
+      "Payoff (USD): 10 USD",
+      "Profit (USD): 5.2 USD",
+      "Return on the call: 108.33 %",
+      "Return on the share: 18.52 %"
+    ],
+    "results": [
+      {
+        "label": "Intrinsic value today (USD)",
+        "value": 3.75,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Payoff (USD)",
+        "value": 10,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Profit (USD)",
+        "value": 5.2,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Return on the call",
+        "value": 108.33,
+        "unit": "%"
+      },
+      {
+        "label": "Return on the share",
+        "value": 18.52,
+        "unit": "%"
+      }
+    ],
+    "case": "l12-quote",
+    "steps": [
+      {
+        "title": "Moneyness",
+        "lines": [
+          "max(33.75 − 30; 0) = 3.75 > 0"
+        ],
+        "result": "in-the-money"
+      },
+      {
+        "title": "Cost",
+        "why": "A buyer pays the ask price.",
+        "lines": [
+          "4.80 per share"
+        ]
+      },
+      {
+        "title": "Payoff and profit",
+        "lines": [
+          "max(40 − 30; 0) = 10",
+          "10 − 4.80 = 5.20"
+        ]
+      },
+      {
+        "title": "Returns",
+        "lines": [
+          "Call: 5.20 / 4.80 = 108.33%",
+          "Share: 40 / 33.75 − 1 = 18.52%"
+        ],
+        "result": "leverage ≈ 6×"
+      }
+    ],
+    "pitfalls": [
+      "Using the bid price or the intrinsic value as the cost of the option.",
+      "Computing the return as payoff / share price."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-05",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Quiz: answers · Folien 46–47"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(b) Same call (strike USD 30, bought at the ask price of USD 4.80). This time the share ends at USD 32 at expiration. What are your payoff, your profit and your return?",
+    "modelAnswer": "Payoff = max(32 − 30; 0) = 2. Profit = 2 − 4.80 = −2.80. Return = −2.80 / 4.80 = −58.33%.\nThe option ends in the money and is exercised, and you still lose money: the premium matters. Break-even is at 30 + 4.80 = USD 34.80.",
+    "keyPoints": [
+      "Payoff (USD): 2 USD",
+      "Profit (USD): -2.8 USD",
+      "Return: -58.33 %"
+    ],
+    "results": [
+      {
+        "label": "Payoff (USD)",
+        "value": 2,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Profit (USD)",
+        "value": -2.8,
+        "unit": "USD",
+        "tol": 0.01
+      },
+      {
+        "label": "Return",
+        "value": -58.33,
+        "unit": "%"
+      }
+    ],
+    "case": "l12-quote",
+    "steps": [
+      {
+        "title": "Payoff",
+        "lines": [
+          "max(32 − 30; 0) = 2"
+        ]
+      },
+      {
+        "title": "Profit",
+        "lines": [
+          "2 − 4.80 = −2.80"
+        ]
+      },
+      {
+        "title": "Return",
+        "why": "Exercising still makes sense: it recovers 2 of the 4.80 paid.",
+        "lines": [
+          "−2.80 / 4.80 = −58.33%"
+        ]
+      }
+    ],
+    "pitfalls": [
+      "Thinking an in-the-money option at expiration always means a profit."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-06",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "The seller's side: the mirror image · Folie 35"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Who gains when the price moves · Folie 28"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "You sold (wrote) a put option with a strike price of EUR 40 and received a premium of EUR 3. What are your payoff and your profit at expiration if the share price is EUR 25? What is your profit if it is EUR 46? What is your profit in the worst case, and at which share price do you break even?",
+    "modelAnswer": "Short put payoff = −max(40 − S_T; 0); profit = premium + payoff.\nS_T = 25: payoff −15, profit 3 − 15 = −12.\nS_T = 46: the put is not exercised, payoff 0, profit +3 (you keep the premium).\nWorst case S_T = 0: −40 + 3 = −37 (the loss is capped because the share cannot fall below zero). Break-even: 40 − 3 = EUR 37.",
+    "keyPoints": [
+      "Payoff at EUR 25 (EUR): -15 EUR",
+      "Profit at EUR 25 (EUR): -12 EUR",
+      "Profit at EUR 46 (EUR): 3 EUR",
+      "Worst-case profit (EUR): -37 EUR",
+      "Break-even share price (EUR): 37 EUR"
+    ],
+    "results": [
+      {
+        "label": "Payoff at EUR 25 (EUR)",
+        "value": -15,
+        "unit": "EUR"
+      },
+      {
+        "label": "Profit at EUR 25 (EUR)",
+        "value": -12,
+        "unit": "EUR"
+      },
+      {
+        "label": "Profit at EUR 46 (EUR)",
+        "value": 3,
+        "unit": "EUR"
+      },
+      {
+        "label": "Worst-case profit (EUR)",
+        "value": -37,
+        "unit": "EUR"
+      },
+      {
+        "label": "Break-even share price (EUR)",
+        "value": 37,
+        "unit": "EUR"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Payoff",
+        "lines": [
+          "−max(40 − 25; 0) = −15",
+          "−max(40 − 46; 0) = 0"
+        ]
+      },
+      {
+        "title": "Profit",
+        "lines": [
+          "3 − 15 = −12",
+          "3 − 0 = +3"
+        ]
+      },
+      {
+        "title": "Worst case and break-even",
+        "lines": [
+          "S_T = 0: −40 + 3 = −37",
+          "−(40 − S) + 3 = 0 → S = 37"
+        ]
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the premium received when computing the profit.",
+      "Saying the loss of a short put is unlimited – it is at most K minus the premium."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-07",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Option usage in practice: portfolio insurance · Folien 43–44"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "An investor owns shares of a company trading at EUR 52 and wants to protect herself against a fall below EUR 45 while keeping the upside. (a) She buys one put with a strike of EUR 45 per share at a premium of EUR 2.50. What is the value of share + put at expiration if the share price is EUR 30 or EUR 60? (b) Alternatively she holds a zero-coupon risk-free bond with a face value of EUR 45 plus a call with a strike of EUR 45. What is this position worth at expiration if the share price is EUR 30? (c) Including the put premium, what is her profit per share in (a) if the price falls to EUR 30, compared with holding the share alone?",
+    "modelAnswer": "(a) S_T = 30: 30 + max(45 − 30; 0) = 45. S_T = 60: 60 + 0 = 60. The put sets a floor of 45 and keeps the upside.\n(b) 45 + max(30 − 45; 0) = 45 (and 45 + 15 = 60 at S_T = 60): the same payoff – share + put = bond + call = max(S_T; 45).\n(c) With the put: 45 − 52 − 2.50 = −EUR 9.50; without: 30 − 52 = −EUR 22. The insurance costs the premium but caps the loss.",
+    "keyPoints": [
+      "(a) Share + put at EUR 30 (EUR): 45 EUR",
+      "(a) Share + put at EUR 60 (EUR): 60 EUR",
+      "(b) Bond + call at EUR 30 (EUR): 45 EUR",
+      "(c) Profit with insurance at EUR 30 (EUR): -9.5 EUR"
+    ],
+    "results": [
+      {
+        "label": "(a) Share + put at EUR 30 (EUR)",
+        "value": 45,
+        "unit": "EUR"
+      },
+      {
+        "label": "(a) Share + put at EUR 60 (EUR)",
+        "value": 60,
+        "unit": "EUR"
+      },
+      {
+        "label": "(b) Bond + call at EUR 30 (EUR)",
+        "value": 45,
+        "unit": "EUR"
+      },
+      {
+        "label": "(c) Profit with insurance at EUR 30 (EUR)",
+        "value": -9.5,
+        "unit": "EUR",
+        "tol": 0.01
+      }
+    ],
+    "steps": [
+      {
+        "title": "Share + put",
+        "lines": [
+          "30 + max(45 − 30; 0) = 45",
+          "60 + max(45 − 60; 0) = 60"
+        ]
+      },
+      {
+        "title": "Bond + call",
+        "why": "Same payoff in every state: max(S_T; K).",
+        "lines": [
+          "45 + max(30 − 45; 0) = 45",
+          "45 + max(60 − 45; 0) = 60"
+        ]
+      },
+      {
+        "title": "Profit with the premium",
+        "lines": [
+          "45 − 52 − 2.50 = −9.50",
+          "without insurance: 30 − 52 = −22"
+        ]
+      }
+    ],
+    "pitfalls": [
+      "Buying a call instead of a put to protect a share you already own.",
+      "Forgetting that the insurance is not free (premium)."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-08",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Option pricing model: call · Folie 36"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Black-Scholes without the maths · Folie 37"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "Explain the Black-Scholes formula for a European call in words. Name its five inputs and say whether each one raises or lowers the price of a call when it goes up, and why.",
+    "modelAnswer": "In words: call price = what you may receive (the share, worth S) − what you may pay (the strike K at expiration, discounted to today), each weighted by a number between 0 and 1 (N(d1), N(d2)) that plays the role of a probability; N(d2) is the risk-neutral probability that the call ends in the money, N(d1) is the option's delta. Inputs: share price S ↑ → call ↑ (more to gain); strike K ↑ → call ↓ (you pay more to exercise); time to expiration ↑ → call ↑ (more time for the share to move); volatility σ ↑ → call ↑ (bigger gains possible while the downside is capped at zero); risk-free rate ↑ → call ↑ (paying K later costs less today).",
+    "keyPoints": [
+      "Call = share × N(d1) − discounted strike × N(d2)",
+      "S ↑ → call ↑; K ↑ → call ↓",
+      "Time to expiration ↑ → call ↑",
+      "Volatility ↑ → call ↑ (downside capped)",
+      "Risk-free rate ↑ → call ↑ (strike paid later is worth less today)"
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-09",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "A. Futures & forwards · Folien 13–19"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "B. Option basics · Folie 21"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "What is a forward contract, and how does a futures contract differ from it? How can a futures position be settled or closed before maturity? Why does an option, unlike a forward, have a price (premium)?",
+    "modelAnswer": "A forward is a legal agreement: the buyer (long) agrees to buy and the seller (short) to sell an asset at a price and date fixed today; no money changes hands today and both sides can lose. A futures contract is a standardised forward traded on an exchange with a clearing house that is the counterparty to both sides and asks for margins → no credit risk. At maturity: cash settlement (e.g. stock index) or physical delivery (bonds, commodities). Before maturity a position is closed by taking the opposite position in the same contract (a long takes a short). An option is a forward that does not force the holder to execute: its payoff is never negative, so the holder pays a premium to the seller to get this right.",
+    "keyPoints": [
+      "Forward: obligation to buy/sell at a price fixed today, no money today, both sides can lose",
+      "Futures: standardised, exchange-traded, clearing house + margins → no credit risk",
+      "Cash settlement or physical delivery; close by taking the opposite position",
+      "Option: right, not obligation → payoff ≥ 0 → costs a premium"
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-10",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Call & put options · Folie 22"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Terminology · Folien 24–26"
+      }
+    ],
+    "verb": "define",
+    "prompt": "Define a call and a put. Who is the holder and who is the writer of an option, and does the holder have to exercise it? Explain in-, at- and out-of-the-money, and the difference between European and American options.",
+    "modelAnswer": "Call: right, but not the obligation, to buy a fixed quantity of the underlying at the strike price at (or before) the expiration date. Put: right to sell at the strike. The holder (buyer, long) pays the premium and decides whether to exercise; the holder does not have to exercise and does so only when it pays. The writer (seller, short) receives the premium and must fulfil the contract if the option is exercised. Intrinsic value = gain from exercising now: in-the-money if positive (call S > K, put S < K), at-the-money if S = K, out-of-the-money if exercising would lose. European options can be exercised only on the expiration date, American options on any day up to and including it (the names have nothing to do with where they trade); Asian options pay on an average, Bermuda options on specific dates.",
+    "keyPoints": [
+      "Call = right to buy at K; put = right to sell at K",
+      "Holder pays premium and need not exercise; writer must deliver/buy if exercised",
+      "In/at/out-of-the-money via intrinsic value (call S > K, put S < K)",
+      "European: only at expiration; American: any day until expiration"
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-11",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Rationale of option strategies · Folie 27"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Who gains when the price moves · Folie 28"
+      },
+      {
+        "kind": "exam",
+        "source": "Final exam 2023/24",
+        "ref": "Multiple choice question 15"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "For a long call, a short call, a long put and a short put: does the position gain or lose when the share price rises, and when it falls? Which position has the largest possible loss, and why is a short call riskier than a short put?",
+    "modelAnswer": "Price rises: long call gains; short call loses, with no limit; long put loses only the premium; short put keeps the premium. Price falls: long put gains; short put loses, up to the strike; long call loses only the premium; short call keeps the premium. The buyer of an option can never lose more than the premium paid; the seller keeps the premium when nothing happens and pays when the buyer exercises. The short call has the largest possible loss: the share price can rise without limit, so the loss is unlimited, while the loss on a short put is at most the strike price (the share cannot fall below zero).",
+    "keyPoints": [
+      "Rises: long call +, short put keeps premium; short call −, long put loses premium",
+      "Falls: long put +, short call keeps premium; short put −, long call loses premium",
+      "Buyer's loss ≤ premium",
+      "Short call: unlimited loss; short put: at most K"
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-l12-12",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Introduction · Folien 9–11"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Hedging in real life: Ryanair's jet fuel · Folie 16"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "What tools do managers have to reduce a firm's risks? Why are some risks hedged with financial derivatives rather than insurance contracts? Using the Ryanair jet-fuel example, explain what a hedge does and does not protect against.",
+    "modelAnswer": "Firms face many risks (demand, commodity costs, exchange rates, key employees, competitors, operations). Managers can reduce them by prevention, by insurance contracts, or by hedging in financial markets. Risks such as accidents, illness or fire are easy to insure; commodity prices, climate or natural-disaster risk are hard or impossible to insure – these non-diversifiable or hard-to-diversify risks are easier to hedge with a derivative (forward, futures, option), whose value depends on an underlying price. Ryanair locked in 80% of its 2026 fuel at $67 a barrel before prices jumped, but only 15% of 2027 (at $85) with the spot price about double: a hedge fixes the price only for the quantity and dates it covers, so the unhedged part is still exposed (fares could rise by up to 20%).",
+    "keyPoints": [
+      "Tools: prevention, insurance, hedging with derivatives",
+      "Hard-to-insure / non-diversifiable risks (commodities, FX, climate) → derivatives",
+      "Derivative = value depends on an underlying",
+      "Hedge covers only the hedged quantity and dates (Ryanair 80% vs 15%)"
+    ]
+  }
+]

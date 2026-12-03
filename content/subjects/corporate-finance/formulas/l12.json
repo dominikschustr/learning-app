@@ -1,0 +1,206 @@
+[
+  {
+    "id": "f-forward-payoff",
+    "lecture": "l12",
+    "name": "Forward / futures: gain at maturity",
+    "formula": "\\text{Long (buyer)} = S_T - F \\qquad \\text{Short (seller)} = F - S_T",
+    "use": "Gain or loss of each side of a forward or futures contract at maturity; no premium is paid today.",
+    "vars": [
+      {
+        "symbol": "S_T",
+        "meaning": "spot price of the underlying at maturity"
+      },
+      {
+        "symbol": "F",
+        "meaning": "forward price fixed today"
+      }
+    ],
+    "pitfall": "Both sides can lose: one side's gain is exactly the other side's loss (zero-sum).",
+    "example": "Task type: airline hedges jet fuel.\nForward 100, spot in three months 120\nairline (long) +20, seller (short) −20 per unit",
+    "sheet": false
+  },
+  {
+    "id": "f-call-payoff",
+    "lecture": "l12",
+    "name": "Payoff of a call at expiration",
+    "formula": "C_T = \\max(S_T - K;\\ 0)",
+    "use": "What a call pays its holder at expiration: exercise only if the share is worth more than the strike.",
+    "vars": [
+      {
+        "symbol": "C_T",
+        "meaning": "payoff of the call at expiration"
+      },
+      {
+        "symbol": "S_T",
+        "meaning": "share price at expiration"
+      },
+      {
+        "symbol": "K",
+        "meaning": "strike (exercise) price"
+      }
+    ],
+    "pitfall": "The payoff ignores the premium; profit = payoff − premium.",
+    "example": "Task type: payoff of a call.\nK = 20, S_T = 25 → max(5; 0) = 5\nS_T = 15 → max(−5; 0) = 0 (walk away)",
+    "sheet": true
+  },
+  {
+    "id": "f-put-payoff",
+    "lecture": "l12",
+    "name": "Payoff of a put at expiration",
+    "formula": "P_T = \\max(K - S_T;\\ 0)",
+    "use": "What a put pays its holder at expiration: exercise only if the share is worth less than the strike.",
+    "vars": [
+      {
+        "symbol": "P_T",
+        "meaning": "payoff of the put at expiration"
+      },
+      {
+        "symbol": "K",
+        "meaning": "strike (exercise) price"
+      },
+      {
+        "symbol": "S_T",
+        "meaning": "share price at expiration"
+      }
+    ],
+    "pitfall": "Maximum payoff of a put is K (share price falls to 0), not unlimited.",
+    "example": "Task type: payoff of a put.\nK = 20, S_T = 15 → max(5; 0) = 5\nS_T = 25 → 0",
+    "sheet": true
+  },
+  {
+    "id": "f-short-option",
+    "lecture": "l12",
+    "name": "Seller (writer): mirror image",
+    "formula": "\\text{Payoff}_{\\text{short}} = -\\text{Payoff}_{\\text{long}} \\qquad \\text{short call} = -\\max(S_T - K;\\ 0), \\ \\ \\text{short put} = -\\max(K - S_T;\\ 0)",
+    "use": "Payoff of the seller (writer) of a call or put, e.g. the payoff drawings in exercise 7.",
+    "vars": [
+      {
+        "symbol": "S_T",
+        "meaning": "share price at expiration"
+      },
+      {
+        "symbol": "K",
+        "meaning": "strike price"
+      }
+    ],
+    "pitfall": "Short call: loss has no floor (share can rise without limit). Short put: loss at most K (at S_T = 0).",
+    "example": "Task type: payoff of a short position.\nShort call K = 25, S_T = 27 → −max(2; 0) = −2.00\n(with the premium of 1 received: profit −1.00)",
+    "sheet": false
+  },
+  {
+    "id": "f-option-profit",
+    "lecture": "l12",
+    "name": "Profit of an option position",
+    "formula": "\\begin{aligned} \\text{Profit}_{\\text{long}} &= \\text{Payoff} - \\text{Premium paid} \\\\[6pt] \\text{Profit}_{\\text{short}} &= \\text{Premium received} - \\text{Payoff} \\end{aligned}",
+    "use": "Gain after the premium; break-even of a long call at S_T = K + premium, of a long put at S_T = K − premium.",
+    "vars": [
+      {
+        "symbol": "\\text{Payoff}",
+        "meaning": "value of the option at expiration (max formula)"
+      },
+      {
+        "symbol": "\\text{Premium}",
+        "meaning": "price of the option paid today"
+      }
+    ],
+    "pitfall": "Read the question: 'payoff' excludes the premium, 'profit' or 'P/L' includes it.",
+    "example": "Task type: profit of a call.\nCall K = 30 bought at 4.80, S_T = 32\npayoff 2, profit 2 − 4.80 = −2.80",
+    "sheet": false
+  },
+  {
+    "id": "f-option-return",
+    "lecture": "l12",
+    "name": "Return on an option",
+    "formula": "R = \\dfrac{\\text{Payoff}}{\\text{Price paid}} - 1 = \\dfrac{\\text{Profit}}{\\text{Price paid}}",
+    "use": "Return on the money invested in an option held to expiration – leverage compared with buying the share.",
+    "vars": [
+      {
+        "symbol": "\\text{Payoff}",
+        "meaning": "value of the option at expiration"
+      },
+      {
+        "symbol": "\\text{Price paid}",
+        "meaning": "premium paid (the ask price when you buy)"
+      }
+    ],
+    "pitfall": "A buyer pays the ask price, not the bid or the last sale; an option that expires worthless returns −100%.",
+    "example": "Task type: return of a call (exam 2023/24).\nTesla S = 244, K = 235, ask 25.90; S_T = 265\npayoff 30 → 30/25.90 − 1 = 15.83%",
+    "sheet": false
+  },
+  {
+    "id": "f-intrinsic",
+    "lecture": "l12",
+    "name": "Intrinsic value and moneyness",
+    "formula": "\\text{Call: } \\max(S - K;\\ 0) \\qquad \\text{Put: } \\max(K - S;\\ 0)",
+    "use": "Is an option in-, at- or out-of-the-money today? In-the-money if the intrinsic value is positive.",
+    "vars": [
+      {
+        "symbol": "S",
+        "meaning": "share price today"
+      },
+      {
+        "symbol": "K",
+        "meaning": "strike price"
+      }
+    ],
+    "pitfall": "Use today's share price, not the price at expiration; a call is in-the-money if S > K, a put if S < K.",
+    "example": "Task type: moneyness.\nS = 33.75, call K = 30 → 3.75 > 0: in-the-money\nput K = 30 would be out-of-the-money",
+    "sheet": false
+  },
+  {
+    "id": "f-insurance",
+    "lecture": "l12",
+    "name": "Portfolio insurance",
+    "formula": "S_T + \\max(K - S_T;\\ 0) \\;=\\; K + \\max(S_T - K;\\ 0) \\;=\\; \\max(S_T;\\ K)",
+    "use": "Protect a share against a fall below K and keep the upside: buy a put, or buy a zero-coupon bond paying K plus a call.",
+    "vars": [
+      {
+        "symbol": "S_T",
+        "meaning": "share price at expiration"
+      },
+      {
+        "symbol": "K",
+        "meaning": "floor = strike of the put/call = face value of the bond"
+      }
+    ],
+    "pitfall": "The insurance is not free: the put (or the call) costs a premium today.",
+    "example": "Task type: portfolio insurance.\nShare + put K = 45: S_T = 30 → 30 + 15 = 45; S_T = 60 → 60 + 0 = 60\nBond 45 + call K = 45: 45 + 0 = 45; 45 + 15 = 60",
+    "sheet": false
+  },
+  {
+    "id": "f-black-scholes",
+    "lecture": "l12",
+    "name": "Black-Scholes price of a European call",
+    "formula": "\\begin{aligned} C_t &= S_t\\, N(d_1) - K e^{-r_f (T-t)}\\, N(d_2) \\\\[6pt] d_1 &= \\dfrac{\\ln(S_t/K) + (r_f + 0.5\\sigma^2)(T-t)}{\\sigma\\sqrt{T-t}}, \\quad d_2 = d_1 - \\sigma\\sqrt{T-t} \\end{aligned}",
+    "use": "Value of a European call; in words: what you may receive (the share) minus what you may pay (the discounted strike), each weighted by a probability-like number.",
+    "vars": [
+      {
+        "symbol": "S_t",
+        "meaning": "current share price"
+      },
+      {
+        "symbol": "K",
+        "meaning": "strike price"
+      },
+      {
+        "symbol": "T-t",
+        "meaning": "time to expiration (years)"
+      },
+      {
+        "symbol": "r_f",
+        "meaning": "risk-free rate"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "volatility of the share"
+      },
+      {
+        "symbol": "N(\\cdot)",
+        "meaning": "cumulative standard normal distribution"
+      }
+    ],
+    "pitfall": "Know the direction of the five inputs: S, T − t, σ and r_f up → call price up; K up → call price down.",
+    "example": "Task type: effect of an input on the call price.\nHigher volatility → bigger possible gains, loss still capped at the premium → call worth more",
+    "sheet": false
+  }
+]

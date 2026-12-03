@@ -634,7 +634,7 @@
     ],
     "single": true,
     "paperOnly": true,
-    "prompt": "The variance of a portfolio of stocks tends to be lower than the variance of an individual stock due to: (replaces a question on options)",
+    "prompt": "The variance of a portfolio of stocks tends to be lower than the variance of an individual stock due to:",
     "options": [
       {
         "id": "a",
@@ -660,7 +660,8 @@
     "correct": [
       "a"
     ],
-    "explanation": "A portfolio's variance includes the stocks' own variances and their covariances. As long as correlations are below +1, firm-specific movements partly offset each other. That is the diversification effect: portfolio variance is lower than the (weighted) variance of a single stock."
+    "explanation": "A portfolio's variance includes the stocks' own variances and their covariances. As long as correlations are below +1, firm-specific movements partly offset each other. That is the diversification effect: portfolio variance is lower than the (weighted) variance of a single stock.",
+    "extra": true
   },
   {
     "type": "short",
@@ -1366,7 +1367,8 @@
     ],
     "pitfalls": [
       "Starting MM II from the old r_E (15%) instead of r_U (12%)."
-    ]
+    ],
+    "extra": true
   },
   {
     "type": "mc",
@@ -1674,5 +1676,268 @@
     ],
     "case": "p2-airfrance",
     "paperOnly": true
+  },
+  {
+    "type": "mc",
+    "id": "cf-p2-mc15-opt",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2022/23",
+        "ref": "Group A · Multiple choice question 15"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "Rationale of option strategies · Folie 27"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which of the following positions benefits if the stock price increases?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Long position in a call.",
+        "why": "True, but not the only one: the buyer of a call gains when the price rises."
+      },
+      {
+        "id": "b",
+        "text": "Short position in a put.",
+        "why": "True, but not the only one: when the price rises the put is not exercised and the writer keeps the premium."
+      },
+      {
+        "id": "c",
+        "text": "A long position in the stock.",
+        "why": "True, but not the only one: the owner of the stock gains directly."
+      },
+      {
+        "id": "d",
+        "text": "All of the above.",
+        "why": "Correct: long call, short put and long stock all gain when the price rises."
+      },
+      {
+        "id": "e",
+        "text": "None of the above.",
+        "why": "All three positions benefit from a rising price."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "A long call pays max(S_T − K; 0), which rises with the price. The writer of a put keeps the premium when the price rises above K. A long stock position gains one for one. All three benefit.",
+    "pitfalls": [
+      "Forgetting that a SHORT put is a bet on a rising (or stable) price."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p2-07-opt",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2022/23",
+        "ref": "Group A · Exercise 7 – short call"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Assume you have shorted (sold) a call option on the stock of a company with a strike or exercise price of EUR 10. The option will expire in exactly six months' time. Draw your payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 5, EUR 15 and EUR 20 at expiration.)",
+    "modelAnswer": "Payoff of a short call = −max(S_T − 10; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nFlat at 0 from S_T = 0 up to the strike 10 (the call is not exercised), then falling with slope −1 without a floor: −5 at 15, −10 at 20.\nThe six months to maturity do not change the payoff at expiration.",
+    "keyPoints": [
+      "Payoff at EUR 5 (EUR): 0 EUR",
+      "Payoff at EUR 15 (EUR): -5 EUR",
+      "Payoff at EUR 20 (EUR): -10 EUR"
+    ],
+    "results": [
+      {
+        "label": "Payoff at EUR 5 (EUR)",
+        "value": 0,
+        "unit": "EUR"
+      },
+      {
+        "label": "Payoff at EUR 15 (EUR)",
+        "value": -5,
+        "unit": "EUR"
+      },
+      {
+        "label": "Payoff at EUR 20 (EUR)",
+        "value": -10,
+        "unit": "EUR"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Payoff function",
+        "lines": [
+          "−max(S_T − 10; 0)"
+        ]
+      },
+      {
+        "title": "Points of the graph",
+        "table": {
+          "head": [
+            "Stock price at expiration",
+            "0",
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "rows": [
+            [
+              "Payoff (EUR)",
+              "0",
+              "0",
+              "0",
+              "−5",
+              "−10"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Drawing",
+        "why": "Kink at K = 10: flat at 0 to the left, slope −1 to the right (unlimited loss)."
+      }
+    ],
+    "pitfalls": [
+      "Drawing the long call (rising line) instead of the short call.",
+      "Putting the kink somewhere other than the strike."
+    ],
+    "paperOnly": true
+  },
+  {
+    "type": "mc",
+    "id": "cf-p2-mc15-optb",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2022/23",
+        "ref": "Second paper · Multiple choice question 15"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "extra": true,
+    "prompt": "Which of the following positions benefits if the stock price decreases?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Long position in a call.",
+        "why": "A call is the right to BUY at K – it gains when the price rises, not when it falls."
+      },
+      {
+        "id": "b",
+        "text": "Short position in a put.",
+        "why": "The writer of a put must buy at K when the price falls below K – a falling price is a loss."
+      },
+      {
+        "id": "c",
+        "text": "A long position in the stock.",
+        "why": "The owner of the stock loses when the price falls."
+      },
+      {
+        "id": "d",
+        "text": "All of the above.",
+        "why": "None of the three positions gains from a falling price."
+      },
+      {
+        "id": "e",
+        "text": "None of the above.",
+        "why": "Correct: long call, short put and long stock all lose when the price falls. Positions that gain are a long put, a short call or a short stock."
+      }
+    ],
+    "correct": [
+      "e"
+    ],
+    "explanation": "All three listed positions are bets on a rising price. A falling price helps a long put, a short call and a short sale of the stock – none of which is offered.",
+    "pitfalls": [
+      "Thinking a short put gains when the price falls: the put HOLDER gains, the writer loses."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-p2-07-optb",
+    "lecture": "l12",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam 2022/23",
+        "ref": "Second paper · Exercise 7 – short put"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Assume you have shorted (sold) a put option on the stock of a company with a strike or exercise price of EUR 15. The option will expire in exactly two years' time. Draw your payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 0, EUR 10 and EUR 20 at expiration.)",
+    "modelAnswer": "Payoff of a short put = −max(15 − S_T; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nThe line starts at (0, −15), rises with slope +1 to (15, 0) and stays flat at 0 above the strike: −5 at 10, 0 at 20. The worst case is −15 (= −K).",
+    "keyPoints": [
+      "Payoff at EUR 0 (EUR): -15 EUR",
+      "Payoff at EUR 10 (EUR): -5 EUR",
+      "Payoff at EUR 20 (EUR): 0 EUR"
+    ],
+    "results": [
+      {
+        "label": "Payoff at EUR 0 (EUR)",
+        "value": -15,
+        "unit": "EUR"
+      },
+      {
+        "label": "Payoff at EUR 10 (EUR)",
+        "value": -5,
+        "unit": "EUR"
+      },
+      {
+        "label": "Payoff at EUR 20 (EUR)",
+        "value": 0,
+        "unit": "EUR"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Payoff function",
+        "lines": [
+          "−max(15 − S_T; 0)"
+        ]
+      },
+      {
+        "title": "Points of the graph",
+        "table": {
+          "head": [
+            "Stock price at expiration",
+            "0",
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "rows": [
+            [
+              "Payoff (EUR)",
+              "−15",
+              "−10",
+              "−5",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Drawing",
+        "why": "Kink at K = 15: slope +1 to the left (from −15 at S_T = 0), flat at 0 to the right."
+      }
+    ],
+    "pitfalls": [
+      "Drawing the long put (falling line above zero).",
+      "Letting the line go below −15: the stock price cannot be negative."
+    ],
+    "paperOnly": true,
+    "extra": true
   }
 ]

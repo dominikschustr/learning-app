@@ -2,11 +2,11 @@
   {
     "id": "p4",
     "title": "Final exam 2023/24 · Mod. A",
-    "subtitle": "The original paper with official solutions (15 multiple-choice questions + 7 exercises, 2 hours). Only the two option questions (multiple-choice question 15 and exercise 7) are replaced, because options are not part of lectures 1–11. Multiple-choice questions 2–11 are the same as in Group A, and so are questions 12 (tax shield) and 14 (share buyback).",
+    "subtitle": "The original paper with official solutions (15 multiple-choice questions + 7 exercises, 2 hours), including the two option questions of lecture 12 (multiple-choice question 15 and exercise 7). Multiple-choice questions 2–11 are the same as in Group A, and so are questions 12 (tax shield), 14 (share buyback) and 15 (short call vs short put).",
     "origin": {
       "kind": "altklausur",
       "exam": "Final exam 2023/24, Mod. A (with solutions)",
-      "faithful": false
+      "faithful": true
     },
     "minutes": 120,
     "parts": [
@@ -74,7 +74,7 @@
                 "points": 0.6666666666666666
               },
               {
-                "q": "cf-p4-mc15",
+                "q": "cf-p1-mc15-opt",
                 "points": 0.6666666666666666
               }
             ]
@@ -164,10 +164,10 @@
             ]
           },
           {
-            "title": "Exercise 7 – Sharpe ratio",
+            "title": "Exercise 7 – Put option on Airbus",
             "items": [
               {
-                "q": "cf-p4-07",
+                "q": "cf-p4-07-opt",
                 "points": 1
               }
             ]
