@@ -1177,7 +1177,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "(b) Given your answer to the previous question, what is the equity beta of the private firm?",
+    "prompt": "(b) Take the private firm's asset beta from (a) (the average unlevered beta of the three comparable firms). What is the private firm's equity beta at its debt-to-equity ratio of 1?",
     "modelAnswer": "β_E = β_U (1 + D/E) = 0.5106 × 2 = 1.0212.",
     "keyPoints": [
       "Equity beta: 1.02121"

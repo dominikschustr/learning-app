@@ -575,7 +575,7 @@
       }
     ],
     "verb": "explain",
-    "prompt": "(b) Describe the capital market line in a figure with volatility on the x-axis and expected return on the y-axis: where are the risk-free asset, the market portfolio, GameStop and the portfolio from (a)? What is the slope of the CML?",
+    "prompt": "(b) Describe the capital market line in a figure with volatility on the x-axis and expected return on the y-axis: where are the risk-free asset, the market portfolio, GameStop and the portfolio from (a) (the mix of the market and the risk-free asset with GameStop's expected return of 10%)? What is the slope of the CML?",
     "modelAnswer": "The CML is a straight line starting at the risk-free asset (σ = 0, E = 4%) and passing through the market portfolio (20%, 8%); its slope is the market Sharpe ratio (8% − 4%) / 20% = 0.2. The portfolio from (a) lies on the CML beyond the market portfolio (30%, 10%) – leverage. GameStop (50%, 10%) lies to the right of and below the CML: same expected return with much more volatility, because most of its risk is diversifiable.",
     "keyPoints": [
       "Line from rf (0 %, 4 %) through market (20 %, 8 %)",
@@ -799,7 +799,7 @@
       }
     ],
     "verb": "calculate",
-    "prompt": "(b) Blüthner issues EUR 375 million of risk-free debt at 4% and uses the proceeds to repurchase shares. In perfect capital markets, what are the value of its equity and its equity cost of capital after the recapitalization?",
+    "prompt": "(b) Blüthner issues EUR 375 million of risk-free debt at 4% and uses the proceeds to repurchase shares. Before the recapitalization, Blüthner is worth its all-equity value from (a): the growing perpetuity of its free cash flow, V_U = FCF₁ / (r_U − g). In perfect capital markets, what are the value of its equity and its equity cost of capital after the recapitalization?",
     "modelAnswer": "MM I: firm value stays 750; equity = 750 − 375 = EUR 375 million (D/E = 1).\nMM II: rE = rU + D/E × (rU − rD) = 7% + 1 × (7% − 4%) = 10%.\nThe WACC stays 7% (0.5 × 10% + 0.5 × 4%).",
     "keyPoints": [
       "Firm value unchanged at 750",
