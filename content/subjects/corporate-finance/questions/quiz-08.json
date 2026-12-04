@@ -183,28 +183,28 @@
    {
     "id": "a",
     "text": "No. Shareholders do not benefit: although EPS rises, the risk of the equity has increased, so the share price is unchanged.",
-    "why": "Correct: the higher expected EPS is exactly offset by the higher cost of equity."
+    "why": "Correct. EPS goes up, but so does the risk. The two effects cancel, so the share price – and shareholders' wealth – stays the same."
    },
    {
     "id": "b",
     "text": "You cannot tell – it depends on the shareholders' risk preferences.",
-    "why": "Under MM the value per share is unchanged for every shareholder."
+    "why": "Wrong. In a perfect market the share price doesn't change, so no shareholder is better or worse off, whatever their taste for risk."
    },
    {
     "id": "c",
     "text": "No. Shareholders do not benefit because the cash flows are actually the same.",
-    "why": "The cash flows to equity do change (interest is paid) – but so does their risk."
+    "why": "Wrong. The cash flows to shareholders do change (interest is now paid first) – but their risk changes too."
    },
    {
     "id": "d",
     "text": "Yes. Shareholders benefit because EPS is higher.",
-    "why": "This is the EPS fallacy – higher EPS with higher risk leaves value unchanged."
+    "why": "Wrong. This is the 'EPS fallacy': higher EPS with higher risk doesn't make shareholders richer."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Leverage raises expected EPS but also the riskiness of EPS. With perfect markets the higher expected earnings are discounted at a higher cost of equity, so the share price stays at $45 – shareholders are not better off.",
+  "explanation": "In plain words: more debt does raise expected earnings per share (EPS), because fewer shares share the profits. But it also makes those earnings riskier: interest must be paid first, so bad years hurt shareholders much more. Investors demand a higher return for that extra risk. In a perfect market, the higher earnings and the higher required return cancel out, so the share price stays at $45. Remember: higher EPS from debt is not a gain – it's payment for more risk.",
   "case": "qz-t8b-yerba"
  },
  {
@@ -266,28 +266,28 @@
    {
     "id": "a",
     "text": "It is reasonable. P/E has gone down because risk has gone up.",
-    "why": "Correct: riskier earnings are capitalized at a higher cost of equity, so investors pay less per dollar of expected earnings."
+    "why": "Correct. With debt, the earnings are riskier, so investors pay less for each dollar of them – a lower P/E."
    },
    {
     "id": "b",
     "text": "It is reasonable. P/E has gone down because risk has gone down.",
-    "why": "Leverage increases the equity's risk."
+    "why": "Wrong. Debt makes the equity RISKIER, not safer."
    },
    {
     "id": "c",
     "text": "It is not reasonable and reflects the value loss of the recapitalization.",
-    "why": "Under MM there is no value loss – the price is still $45."
+    "why": "Wrong. In a perfect market nothing is lost – the share price is still $45."
    },
    {
     "id": "d",
     "text": "You cannot tell. It depends on shareholders' risk preferences. P/E has gone down, but risk has also changed, some shareholders will be better off, some will be worse off.",
-    "why": "No shareholder is better or worse off – the price is unchanged."
+    "why": "Wrong. The share price is unchanged, so no shareholder is better or worse off."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "P/E = price/EPS. Leverage raises EPS but also the cost of equity (from 16.5% to 29.33%), so the market capitalizes each dollar of expected earnings at a lower multiple.",
+  "explanation": "In plain words: the P/E ratio is how much investors pay for each dollar of earnings. After the firm takes on debt, its earnings are riskier, so investors demand a higher return (cost of equity up from 16.5% to 29.33%). They are only willing to pay less per dollar of these riskier earnings – the P/E falls. The share price itself stays at $45; only the earnings per share rose. Remember: riskier earnings → lower P/E.",
   "case": "qz-t8b-yerba"
  },
  {
@@ -444,28 +444,28 @@
    {
     "id": "a",
     "text": "No, premium and risk both fall by half.",
-    "why": "Correct: shareholders get half the premium for half the risk – a fair trade with perfect markets."
+    "why": "Correct. Shareholders get half the premium for half the risk – the trade-off stays the same."
    },
    {
     "id": "b",
     "text": "Yes, the premium falls by half while the risk stays the same.",
-    "why": "The ROE volatility also halves (13.13% → 6.56%)."
+    "why": "Wrong. The risk does fall too: ROE volatility halves from 13.13% to 6.56%."
    },
    {
     "id": "c",
     "text": "No, the premium stays the same while the risk falls by half.",
-    "why": "The premium falls from 8.13% to 4.06%."
+    "why": "Wrong. The premium does fall, from 8.13% to 4.06%."
    },
    {
     "id": "d",
     "text": "Yes, premium and risk both fall by half.",
-    "why": "When return and risk fall in proportion, shareholders are not worse off."
+    "why": "Wrong. When return and risk fall by the same proportion, shareholders are not worse off."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Doubling the equity share halves both the equity premium (8.13% → 4.06%) and the ROE volatility (13.13% → 6.56%). The risk–return trade-off is unchanged, so with perfect capital markets the lower ROE does not make the bank less attractive.",
+  "explanation": "In plain words: with more equity, the bank is less leveraged. Shareholders now earn a smaller premium (8.13% → 4.06%), but their risk also falls by half (ROE volatility 13.13% → 6.56%). Half the reward for half the risk is a fair deal – the reward per unit of risk is the same. In a perfect market, shareholders are therefore no worse off. Remember: a lower return is fine if risk falls in the same proportion.",
   "case": "qz-t8b-bank"
  }
 ]

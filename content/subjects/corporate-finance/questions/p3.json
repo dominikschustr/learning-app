@@ -23,33 +23,33 @@
       {
         "id": "a",
         "text": "−5%",
-        "why": "−5% is only the capital loss; the dividend of EUR 2.40 is missing."
+        "why": "Wrong. −5% counts only the price drop and forgets the EUR 2.40 dividend you received."
       },
       {
         "id": "b",
         "text": "−2%",
-        "why": "Correct: (76 + 2.40 − 80) / 80 = −2% (= +3% dividend yield − 5% capital loss)."
+        "why": "Correct. (76 + 2.40 − 80) / 80 = −1.60 / 80 = −2%."
       },
       {
         "id": "c",
         "text": "1%",
-        "why": "1% does not follow from the data: the dividend (+3%) does not fully offset the capital loss (−5%)."
+        "why": "Wrong. The dividend (+3%) is smaller than the price drop (−5%), so the total is negative, not +1%."
       },
       {
         "id": "d",
         "text": "3%",
-        "why": "3% = 2.40/80 is only the dividend yield; the capital loss is missing."
+        "why": "Wrong. 3% = 2.40 / 80 counts only the dividend and forgets the price drop."
       },
       {
         "id": "e",
         "text": "None of the proposed alternatives is close to your realized return.",
-        "why": "−2% is among the options."
+        "why": "Wrong. The correct value, −2%, is among the options."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Realized return = (P₁ + Div − P₀) / P₀ = (76 + 2.40 − 80) / 80 = −1.60 / 80 = −2%. It splits into a dividend yield of 2.40/80 = +3% and a capital loss of (76 − 80)/80 = −5%."
+    "explanation": "In plain words: return = (what you got back − what you paid) / what you paid. You paid EUR 80 and got back the sale price of 76 plus a dividend of 2.40 = EUR 78.40. That is EUR 1.60 less than you paid: −1.60 / 80 = −2%. The dividend (+3%) softened, but did not fully make up for, the price drop (−5%). Remember: always count both the price change and the dividend."
   },
   {
     "type": "mc",
@@ -70,28 +70,28 @@
       {
         "id": "a",
         "text": "Volatility can become negative when most returns are negative.",
-        "why": "Volatility is a square root of squared deviations and can never be negative – even if all returns are negative."
+        "why": "Wrong. Volatility measures the size of swings, not their direction. Because deviations are squared, it can never be negative."
       },
       {
         "id": "b",
         "text": "Volatility counts good and bad surprises alike.",
-        "why": "Correct: deviations are squared, so positive and negative surprises count the same."
+        "why": "Correct. Deviations are squared, so a positive and a negative surprise of the same size add the same amount of volatility."
       },
       {
         "id": "c",
         "text": "For historical data, the variance is computed by dividing by the number of observations T.",
-        "why": "For historical (sample) data we divide by T − 1, because the mean is itself estimated from the data."
+        "why": "Wrong. With historical data you divide by T − 1, because the average was also calculated from the same data."
       },
       {
         "id": "d",
         "text": "The volatility of an index equals the average volatility of its stocks.",
-        "why": "Diversification makes an index LESS volatile than the average volatility of its stocks (correlations are below one)."
+        "why": "Wrong. Stocks' movements partly cancel in an index, so the index swings LESS than the average stock."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Volatility is the standard deviation of returns – the square root of the variance. It measures how widely returns scatter around their mean, in BOTH directions, so it is always ≥ 0. For historical data the variance divides by T − 1 (sample estimate). Because stocks are not perfectly correlated, an index is less volatile than the average of its stocks."
+    "explanation": "In plain words: volatility measures how far returns typically jump around their average – up OR down. Each deviation is squared, so a surprise of +10% and one of −10% count the same, and the result can never be negative. With historical data you divide by T − 1 (not T), because the average itself was estimated from the same data. An index swings less than its typical stock, because the stocks' movements partly cancel. Remember: volatility = size of the swings, in both directions."
   },
   {
     "type": "mc",
@@ -112,28 +112,28 @@
       {
         "id": "a",
         "text": "equal to the weighted average of the two volatilities.",
-        "why": "Equal to the weighted average only if ρ = +1 (no diversification)."
+        "why": "Wrong. That only happens if the stocks move perfectly together (correlation +1) – then there is no diversification."
       },
       {
         "id": "b",
         "text": "below the weighted average of the two volatilities.",
-        "why": "Correct: with ρ = 0.3 < 1 the cross term is smaller than in the ρ = 1 case, so volatility falls below the weighted average."
+        "why": "Correct. With a correlation of 0.3 the stocks' swings partly cancel, so the portfolio is less volatile than the weighted average."
       },
       {
         "id": "c",
         "text": "above the weighted average of the two volatilities.",
-        "why": "Volatility can never exceed the weighted average with positive weights, because ρ ≤ 1."
+        "why": "Wrong. With positive weights the portfolio can never be MORE volatile than the weighted average, because correlation is at most 1."
       },
       {
         "id": "d",
         "text": "impossible to compare without the expected returns.",
-        "why": "Expected returns are irrelevant for volatility; the comparison follows from ρ < 1 alone."
+        "why": "Wrong. Expected returns don't matter for volatility. Knowing that the correlation is below 1 is enough."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "With positive weights, σ_P² = x₁²σ₁² + x₂²σ₂² + 2x₁x₂ρσ₁σ₂. Only with ρ = +1 is σ_P exactly the weighted average x₁σ₁ + x₂σ₂. For any ρ < 1 the cross term is smaller, so σ_P is below the weighted average – this is the diversification effect."
+    "explanation": "In plain words: if two stocks always moved exactly together (correlation +1), mixing them would not reduce risk – the portfolio's volatility would just be the weighted average. With a correlation of only 0.3, they often move differently, so their ups and downs partly cancel. The portfolio therefore swings less than the weighted average. Remember: correlation below 1 → diversification → volatility below the weighted average."
   },
   {
     "type": "mc",
@@ -159,28 +159,28 @@
       {
         "id": "a",
         "text": "0.7",
-        "why": "0.7 would mean only EUR 3,500 in Y; the weight must be measured relative to your own money of EUR 5,000."
+        "why": "Wrong. 0.7 would mean only EUR 3,500 in Y. Weights are measured relative to your own EUR 5,000."
       },
       {
         "id": "b",
         "text": "1.0",
-        "why": "1.0 ignores the short sale: you invest more than your own money in Y."
+        "why": "Wrong. 1.0 ignores the short sale: thanks to it you invest more than your own money in Y."
       },
       {
         "id": "c",
         "text": "1.4",
-        "why": "Correct: 7,000 / 5,000 = 1.4; X has weight −0.4, so the weights sum to one."
+        "why": "Correct. 7,000 / 5,000 = 1.4. X has weight −0.4, and −0.4 + 1.4 = 1."
       },
       {
         "id": "d",
         "text": "1.75",
-        "why": "1.75 would mean EUR 8,750 in Y; that does not match the positions given."
+        "why": "Wrong. 1.75 would mean EUR 8,750 in Y, which does not match the positions."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Portfolio weights are measured relative to your own money (here EUR 5,000) and always sum to one. You short EUR 2,000 of X (weight −2,000/5,000 = −0.4) and invest your money plus the short proceeds, EUR 7,000, in Y (weight 7,000/5,000 = 1.4). Check: −0.4 + 1.4 = 1."
+    "explanation": "In plain words: a portfolio weight = money in a position / your own money. Your own money is EUR 5,000. Shorting X means borrowing X shares and selling them – you receive EUR 2,000 but owe the shares, so X's weight is −2,000 / 5,000 = −0.4. You now have 5,000 + 2,000 = EUR 7,000 to put into Y: weight 7,000 / 5,000 = 1.4. Check: −0.4 + 1.4 = 1. Remember: weights are relative to your own money and always add up to 1."
   },
   {
     "type": "mc",
@@ -201,33 +201,33 @@
       {
         "id": "a",
         "text": "10%",
-        "why": "Correct: x₁ = 0.1² / (0.3² + 0.1²) = 0.01 / 0.10 = 10%."
+        "why": "Correct. x₁ = 0.1² / (0.3² + 0.1²) = 0.01 / 0.10 = 10% – only a little in the risky stock."
       },
       {
         "id": "b",
         "text": "25%",
-        "why": "25% = 10 / (30 + 10) uses volatilities instead of variances."
+        "why": "Wrong. 25% = 10 / (30 + 10) uses volatilities instead of squared volatilities (variances)."
       },
       {
         "id": "c",
         "text": "33.33%",
-        "why": "33.33% = 10 / 30 is the ratio of the volatilities – not the minimum-variance formula."
+        "why": "Wrong. 33.33% = 10 / 30 is just the ratio of the volatilities, not the formula."
       },
       {
         "id": "d",
         "text": "75%",
-        "why": "75% = 30 / (30 + 10) uses volatilities and gives the riskier stock the larger weight – the opposite of minimizing variance."
+        "why": "Wrong. 75% gives the RISKIER stock the bigger weight – the opposite of minimizing risk."
       },
       {
         "id": "e",
         "text": "None of the proposed alternatives is close to the correct weight.",
-        "why": "10% is among the options."
+        "why": "Wrong. The correct value, 10%, is among the options."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "For two assets, the minimum-variance weight is x₁ = (σ₂² − ρσ₁σ₂) / (σ₁² + σ₂² − 2ρσ₁σ₂). With ρ = 0 it simplifies to x₁ = σ₂² / (σ₁² + σ₂²) = 0.01 / (0.09 + 0.01) = 10%. Use VARIANCES (squared volatilities), not volatilities – and the riskier stock gets the small weight."
+    "explanation": "In plain words: to get the least risky mix, put most of your money into the calmer stock. With uncorrelated stocks the rule is: weight of stock 1 = variance of stock 2 / (sum of both variances). Variance = volatility squared: 0.3² = 0.09 and 0.1² = 0.01. So x₁ = 0.01 / (0.09 + 0.01) = 0.01 / 0.10 = 10%. Remember: use VARIANCES (squared), and the riskier stock gets the small weight."
   },
   {
     "type": "mc",
@@ -253,28 +253,28 @@
       {
         "id": "a",
         "text": "Fund B is better because it has the higher expected return.",
-        "why": "A higher return alone does not make a fund better; B also takes much more risk. Per unit of risk, A is better."
+        "why": "Wrong. B's higher return comes with much more risk. Per unit of risk, A pays more."
       },
       {
         "id": "b",
         "text": "Fund A has the higher Sharpe ratio; levered up to B's volatility it offers more than 13%.",
-        "why": "Correct: A's Sharpe ratio is 0.50 vs. 0.44; levered to 24% volatility, A yields 14.5% instead of 13%."
+        "why": "Correct. A's Sharpe ratio is 0.50 vs. 0.44 for B. Borrowing to take B's risk with A gives 14.5% instead of 13%."
       },
       {
         "id": "c",
         "text": "Both funds are equally good.",
-        "why": "The Sharpe ratios differ (0.50 vs. 0.44), so the funds are not equally good."
+        "why": "Wrong. The Sharpe ratios differ (0.50 vs. 0.44), so A is better."
       },
       {
         "id": "d",
         "text": "The funds cannot be compared without their correlation.",
-        "why": "You choose ONE fund to combine with the risk-free asset, so the Sharpe ratio decides – no correlation needed."
+        "why": "Wrong. You pick ONE fund and mix it with the safe asset, so the Sharpe ratio decides – no correlation needed."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "If you can borrow and lend at r_f, compare risky funds by their Sharpe ratio: S = (E[R] − r_f) / σ. S_A = (10 − 2.5)/15 = 0.50, S_B = (13 − 2.5)/24 = 0.44. With leverage you can scale A to any risk: at B's 24% volatility you get 2.5% + 0.50 × 24% = 14.5% > 13%. So A is better for every investor."
+    "explanation": "In plain words: if you can borrow and lend at the risk-free rate, the best fund is the one with the most extra return per unit of risk (Sharpe ratio), because you can scale any fund up or down with borrowing or lending. A: (10% − 2.5%) / 15% = 0.50. B: (13% − 2.5%) / 24% = 0.44. If you borrow to push A up to B's risk of 24%, you get 2.5% + 0.50 × 24% = 14.5% – more than B's 13%. Remember: compare funds by Sharpe ratio, not by raw return."
   },
   {
     "type": "mc",
@@ -295,28 +295,28 @@
       {
         "id": "a",
         "text": "It disappears in large portfolios.",
-        "why": "Idiosyncratic risk disappears in large portfolios; systematic risk remains."
+        "why": "Wrong. Firm-specific risk disappears in large portfolios; systematic risk stays."
       },
       {
         "id": "b",
         "text": "A change of CEO at one firm is a source of systematic risk.",
-        "why": "A CEO change affects only one firm – a source of idiosyncratic risk."
+        "why": "Wrong. A new CEO affects only one firm – that is firm-specific (idiosyncratic) risk."
       },
       {
         "id": "c",
         "text": "It is rewarded with a risk premium because it cannot be diversified away.",
-        "why": "Correct: because systematic risk cannot be diversified away, investors demand a premium for it."
+        "why": "Correct. You can't escape systematic risk by diversifying, so investors demand to be paid for it."
       },
       {
         "id": "d",
         "text": "It is measured by a stock's volatility.",
-        "why": "Volatility measures total risk; systematic risk is measured by beta."
+        "why": "Wrong. Volatility measures total risk. Systematic risk is measured by beta."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Systematic risk comes from market-wide events (interest rates, recessions) that hit all firms together. It does not disappear in large portfolios, so investors must be paid for bearing it – it earns a risk premium. It is measured by beta (sensitivity to the market), not by total volatility."
+    "explanation": "In plain words: systematic risk comes from events that hit almost all firms at once – a recession, rising interest rates. Since it hits everything, holding more stocks doesn't remove it. That is why investors get paid extra (a risk premium) for bearing it. It is measured by beta – how strongly a stock moves with the market – not by total volatility. Remember: systematic risk can't be diversified away, so it is the risk that gets rewarded."
   },
   {
     "type": "mc",
@@ -342,33 +342,33 @@
       {
         "id": "a",
         "text": "9.2%",
-        "why": "9.2% = 1.6 × 7% − 2% mixes up the formula: multiply beta by the premium, then ADD r_f."
+        "why": "Wrong. 9.2% = 1.6 × 7% − 2% mixes up the steps. Multiply beta by the premium (5%), then ADD the 2%."
       },
       {
         "id": "b",
         "text": "10%",
-        "why": "Correct: 2% + 1.6 × 5% = 10%."
+        "why": "Correct. Premium = 7% − 2% = 5%; 2% + 1.6 × 5% = 10%."
       },
       {
         "id": "c",
         "text": "11.2%",
-        "why": "11.2% = 1.6 × 7% multiplies beta by the whole market return and forgets r_f."
+        "why": "Wrong. 11.2% = 1.6 × 7% uses the whole market return and forgets the risk-free rate."
       },
       {
         "id": "d",
         "text": "13.2%",
-        "why": "13.2% = 2% + 1.6 × 7% uses the market return instead of the market risk premium."
+        "why": "Wrong. 13.2% = 2% + 1.6 × 7% uses the market return instead of the premium (7% − 2%)."
       },
       {
         "id": "e",
         "text": "None of the proposed alternatives is close to the expected return.",
-        "why": "10% is among the options."
+        "why": "Wrong. The correct value, 10%, is among the options."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "CAPM: E[R] = r_f + β × (E[R_M] − r_f) = 2% + 1.6 × (7% − 2%) = 2% + 8% = 10%. Here the question gives the market RETURN (7%), so you first subtract r_f to get the premium (5%)."
+    "explanation": "In plain words: the CAPM says: expected return = risk-free rate + beta × market risk premium. Here you are given the market RETURN (7%), so first compute the premium: 7% − 2% = 5%. Then: 2% + 1.6 × 5% = 2% + 8% = 10%. Remember: premium = market return − risk-free rate; multiply beta by the premium, then add the risk-free rate."
   },
   {
     "type": "mc",
@@ -394,28 +394,28 @@
       {
         "id": "a",
         "text": "0.85",
-        "why": "Correct: 0.3 × 1.5 + 0.5 × 0.8 + 0.2 × 0 = 0.85."
+        "why": "Correct. 0.3 × 1.5 + 0.5 × 0.8 + 0.2 × 0 = 0.85."
       },
       {
         "id": "b",
         "text": "0.92",
-        "why": "0.92 does not follow from the weighted average of the betas."
+        "why": "Wrong. 0.92 does not come out of the weighted average."
       },
       {
         "id": "c",
         "text": "1.06",
-        "why": "1.06 = 0.85 / 0.8 rescales the stock weights and ignores the 20% in the risk-free asset (β = 0)."
+        "why": "Wrong. 1.06 ignores the 20% in the risk-free asset and scales up the stock weights."
       },
       {
         "id": "d",
         "text": "1.15",
-        "why": "1.15 = (1.5 + 0.8) / 2 is a simple average that ignores the weights and the risk-free asset."
+        "why": "Wrong. 1.15 = (1.5 + 0.8) / 2 is a simple average – it ignores the weights and the risk-free asset."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The beta of a portfolio is the weighted average of the betas of its holdings – including the risk-free asset with β = 0. β_P = 0.3 × 1.5 + 0.5 × 0.8 + 0.2 × 0 = 0.45 + 0.40 + 0 = 0.85."
+    "explanation": "In plain words: a portfolio's beta is just the weighted average of the betas of everything in it. The risk-free asset doesn't move with the market at all, so its beta is 0 – but it still counts in the average. β = 0.3 × 1.5 + 0.5 × 0.8 + 0.2 × 0 = 0.45 + 0.40 + 0 = 0.85. Remember: portfolio beta = weighted average of betas, with risk-free beta = 0."
   },
   {
     "type": "mc",
@@ -436,28 +436,28 @@
       {
         "id": "a",
         "text": "In equilibrium all stocks lie on the CML.",
-        "why": "Single stocks lie BELOW the CML: their idiosyncratic risk raises volatility without raising expected return."
+        "why": "Wrong. Single stocks have extra firm-specific risk that is not rewarded, so they lie BELOW the CML."
       },
       {
         "id": "b",
         "text": "The slope of the SML is the Sharpe ratio of the market portfolio.",
-        "why": "The slope of the SML is the market risk premium; the Sharpe ratio is the slope of the CML."
+        "why": "Wrong. The SML's slope is the market risk premium. The Sharpe ratio is the slope of the CML."
       },
       {
         "id": "c",
         "text": "In equilibrium a single stock lies on the SML but below the CML.",
-        "why": "Correct: on the SML (alpha = 0), but below the CML because of unrewarded idiosyncratic risk."
+        "why": "Correct. A fairly priced stock earns exactly what its beta requires (on the SML) but is less efficient than the best portfolios (below the CML)."
       },
       {
         "id": "d",
         "text": "The CML has beta on its horizontal axis.",
-        "why": "The CML has volatility on the horizontal axis; beta is the axis of the SML."
+        "why": "Wrong. The CML has volatility on the horizontal axis; beta is on the SML's axis."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "CML: expected return vs. VOLATILITY; slope = market Sharpe ratio; only efficient portfolios (mixes of r_f and the market) lie on it. SML: expected return vs. BETA; slope = market risk premium; in equilibrium EVERY security lies on it. A single stock has idiosyncratic risk that is not rewarded, so it plots below the CML but on the SML."
+    "explanation": "In plain words: two lines, two axes. The CML plots return against total VOLATILITY; only the best portfolios (mixes of the market and the safe asset) lie on it, and its slope is the market's Sharpe ratio. The SML plots return against BETA; in equilibrium every single stock lies on it, and its slope is the market risk premium. A single stock carries firm-specific risk that earns no reward, so it is below the CML – but still on the SML. Remember: stocks lie on the SML, below the CML."
   },
   {
     "type": "mc",
@@ -478,28 +478,28 @@
       {
         "id": "a",
         "text": "+1.8%, buy (overweight) it",
-        "why": "Correct: α = 9% − 7.2% = +1.8%; the stock is above the SML, so buy (overweight) it."
+        "why": "Correct. Required return = 3% + 0.7 × 6% = 7.2%; alpha = 9% − 7.2% = +1.8%. The stock is a bargain, so buy more."
       },
       {
         "id": "b",
         "text": "−1.8%, sell (underweight) it",
-        "why": "The sign is wrong: the expected return (9%) is above the required return (7.2%), so alpha is positive."
+        "why": "Wrong. The sign is wrong: the stock is expected to earn MORE (9%) than required (7.2%), so alpha is positive."
       },
       {
         "id": "c",
         "text": "+6%, buy it",
-        "why": "6% = 9% − 3% is the stock's excess return over r_f, not its alpha – you must subtract β × MRP too."
+        "why": "Wrong. 6% = 9% − 3% only subtracts the risk-free rate. You must also subtract the reward for the stock's beta (0.7 × 6%)."
       },
       {
         "id": "d",
         "text": "0%, it lies on the SML",
-        "why": "The stock would be on the SML only if 9% equaled the required 7.2%."
+        "why": "Wrong. The stock would be fairly priced only if it were expected to earn exactly 7.2%."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Alpha = expected return − required return. Required (SML) = r_f + β × MRP = 3% + 0.7 × 6% = 7.2%. α = 9% − 7.2% = +1.8%. A positive alpha means the stock lies ABOVE the SML – it offers more than its risk requires, so an investor holding the market should overweight (buy more of) it."
+    "explanation": "In plain words: alpha = what a stock is expected to earn − what it SHOULD earn for its risk. What it should earn (CAPM): 3% + 0.7 × 6% = 7.2%. It is expected to earn 9%, so alpha = 9% − 7.2% = +1.8%. The stock offers more than its risk requires – it is a bargain. An investor holding the market should buy more of it. Remember: positive alpha → buy; negative alpha → sell."
   },
   {
     "type": "mc",
@@ -525,33 +525,33 @@
       {
         "id": "a",
         "text": "6%",
-        "why": "6% is the yield (promised return); with default risk the expected return is lower."
+        "why": "Wrong. 6% is the promised return. Because the bond may default, the return you can expect is lower."
       },
       {
         "id": "b",
         "text": "5.45%",
-        "why": "5.45% does not follow from r_D = y − p × L."
+        "why": "Wrong. 5.45% does not come out of yield − probability × loss."
       },
       {
         "id": "c",
         "text": "3.25%",
-        "why": "Correct: 6% − 5.5% × 0.5 = 3.25%."
+        "why": "Correct. 6% − 5.5% × 0.5 = 6% − 2.75% = 3.25%."
       },
       {
         "id": "d",
         "text": "2.75%",
-        "why": "2.75% = 5.5% × 0.5 is the expected loss, not the expected return."
+        "why": "Wrong. 2.75% is the expected LOSS, not the expected return."
       },
       {
         "id": "e",
         "text": "None of the proposed alternatives is close to the cost of debt.",
-        "why": "3.25% is among the options."
+        "why": "Wrong. The correct value, 3.25%, is among the options."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "The yield to maturity is the PROMISED return; it assumes all payments are made. With default probability p and loss rate L, the expected return is approximately r_D = y − p × L = 6% − 5.5% × 50% = 6% − 2.75% = 3.25%. The cost of debt is this expected return, not the yield."
+    "explanation": "In plain words: a bond's yield is what you get if everything is paid as promised. But a risky bond might default. Each year there is a 5.5% chance of default, and in that case you lose half (50%). Expected loss ≈ 5.5% × 50% = 2.75% per year. So the return you can actually expect is 6% − 2.75% = 3.25% – and that expected return is the cost of debt. Remember: cost of debt = yield − default probability × loss rate."
   },
   {
     "type": "mc",
@@ -572,28 +572,28 @@
       {
         "id": "a",
         "text": "0.72",
-        "why": "0.72 = 40/50 × 0.9 inverts the ratio; with negative net debt the factor E/(E + D) is above one."
+        "why": "Wrong. 0.72 = 40/50 × 0.9 flips the fraction. With negative net debt the factor is 50/40, which is above one."
       },
       {
         "id": "b",
         "text": "0.90",
-        "why": "0.90 is the equity beta; it ignores the debt and the cash."
+        "why": "Wrong. 0.9 is the equity beta; it ignores the debt and the large cash pile."
       },
       {
         "id": "c",
         "text": "1.125",
-        "why": "Correct: net debt −10 → β_U = 50/40 × 0.9 = 1.125."
+        "why": "Correct. Net debt = −10bn, so business value = 40bn; asset beta = 50/40 × 0.9 = 1.125."
       },
       {
         "id": "d",
         "text": "1.35",
-        "why": "1.35 does not follow from the unlevering formula with net debt."
+        "why": "Wrong. 1.35 does not come out of the unlevering formula with net debt."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Use NET debt: D = debt − excess cash = 5 − 15 = −10bn. Then E + D = 50 − 10 = 40bn. With risk-free debt and cash (β = 0): β_U = E/(E + D) × β_E = 50/40 × 0.9 = 1.125. The equity is safer than the business because it also holds lots of risk-free cash."
+    "explanation": "In plain words: first compute net debt = debt − cash = 5 − 15 = −10bn. The firm has more cash than debt. The shareholders effectively own the business plus EUR 10bn of safe cash, so the business alone is worth 50 − 10 = 40bn. The equity beta 0.9 is a mix of the risky business and safe cash. Business (asset) beta = 50/40 × 0.9 = 1.125. Remember: lots of cash makes the equity safer than the business, so the asset beta is higher."
   },
   {
     "type": "mc",
@@ -614,28 +614,28 @@
       {
         "id": "a",
         "text": "There are no taxes.",
-        "why": "A real MM condition: no taxes."
+        "why": "Not the answer – this IS an MM condition: no taxes."
       },
       {
         "id": "b",
         "text": "There are no bankruptcy costs.",
-        "why": "A real MM condition: no transaction or bankruptcy (issuance) costs."
+        "why": "Not the answer – this IS an MM condition: no bankruptcy (and no transaction) costs."
       },
       {
         "id": "c",
         "text": "Firms have no debt.",
-        "why": "Not a condition – so this is the answer: MM compares firms WITH and without debt; leverage is the variable being studied."
+        "why": "Correct – this is NOT a condition. MM compare firms WITH and WITHOUT debt; the amount of debt is exactly what they study."
       },
       {
         "id": "d",
         "text": "Financing decisions do not change the cash flows of the investments.",
-        "why": "A real MM condition: financing does not change the cash flows generated by the investments."
+        "why": "Not the answer – this IS an MM condition: financing does not change the business's cash flows."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "MM's perfect capital market: (1) securities trade at competitive, fair prices; (2) no taxes, transaction or bankruptcy costs; (3) financing decisions do not change the investments' cash flows nor reveal new information. Firms CAN have debt – MM I is precisely about firms with different leverage."
+    "explanation": "In plain words: Modigliani–Miller study an idealized 'perfect' market to show what really matters for firm value. Its conditions: securities trade at fair prices; there are no taxes, no transaction costs and no bankruptcy costs; and the way a firm is financed does not change its business cash flows. Firms are allowed to have debt – in fact, comparing firms with and without debt is the whole point. Remember: MM ask 'does debt matter?', so debt can't be ruled out."
   },
   {
     "type": "mc",
@@ -656,28 +656,28 @@
       {
         "id": "a",
         "text": "Its cost of equity rises from 11.5% to 16% and its WACC stays at 10%.",
-        "why": "Correct: r_E goes from 11.5% to 16%, the WACC stays at r_U = 10%."
+        "why": "Correct. The cost of equity rises from 11.5% to 16%, while the WACC stays at 10%."
       },
       {
         "id": "b",
         "text": "Its cost of equity rises to 16% and its WACC falls because debt is cheaper.",
-        "why": "Without taxes the WACC does not fall: the higher cost of equity offsets the cheaper debt."
+        "why": "Wrong. Without taxes the WACC doesn't fall: the cheaper debt is exactly offset by more expensive equity."
       },
       {
         "id": "c",
         "text": "Its cost of equity stays at 11.5% and its WACC falls to 7%.",
-        "why": "Equity becomes riskier with more debt, so r_E must rise."
+        "why": "Wrong. More debt makes equity riskier, so its cost must go up."
       },
       {
         "id": "d",
         "text": "Its cost of equity rises to 14% and its WACC stays at 10%.",
-        "why": "14% = 10% + 1 × 4% uses r_D instead of the spread (r_U − r_D) = 6%."
+        "why": "Wrong. 14% = 10% + 1 × 4% uses r_D instead of the gap r_U − r_D = 6%."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "MM II: r_E = r_U + D/E × (r_U − r_D). At D/E = 0.25: 10% + 0.25 × 6% = 11.5%. At D/E = 1: 10% + 1 × 6% = 16%. Without taxes the WACC always equals r_U = 10%: the cheaper debt is exactly offset by the higher cost of equity."
+    "explanation": "In plain words: more debt makes shareholders' position riskier, so they demand more: r_E = r_U + D/E × (r_U − r_D). Here r_U − r_D = 10% − 4% = 6%. At D/E = 0.25: 10% + 0.25 × 6% = 11.5%. At D/E = 1: 10% + 1 × 6% = 16%. But without taxes, the overall cost of capital (WACC) stays at 10%: the firm uses more cheap debt, but its equity becomes more expensive – the effects cancel exactly. Remember: no taxes → WACC does not change with debt."
   },
   {
     "type": "short",

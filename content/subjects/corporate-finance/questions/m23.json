@@ -23,33 +23,33 @@
       {
         "id": "a",
         "text": "value of its debt",
-        "why": "The debt is a claim on the firm's value, not an addition to it: replacing equity with debt only re-slices the pie."
+        "why": "Wrong. Debt doesn't add value by itself – it just splits the same pie differently between lenders and shareholders."
       },
       {
         "id": "b",
         "text": "present value of the growth opportunities",
-        "why": "Growth opportunities are part of both firms' asset value (V_U); they do not explain the difference between the levered and the unlevered firm."
+        "why": "Wrong. Growth opportunities belong to the business, so both firms have them. They don't explain the difference."
       },
       {
         "id": "c",
         "text": "present value of its interest payments",
-        "why": "Interest payments go to debtholders, who paid a fair price for them. Only the tax saved on the interest (τ_C × interest) is a gain."
+        "why": "Wrong. Interest goes to lenders, who paid a fair price for it. Only the TAX SAVED on the interest is a gain."
       },
       {
         "id": "d",
         "text": "present value of its tax liabilities",
-        "why": "The levered firm pays LESS tax; the gain is the reduction in taxes, not the present value of all tax liabilities."
+        "why": "Wrong. The levered firm pays LESS tax. The gain is the tax it saves, not all the taxes it owes."
       },
       {
         "id": "e",
         "text": "present value of its interest tax shield",
-        "why": "Correct: V_L − V_U = PV(interest tax shield), i.e. the present value of the taxes the firm saves because interest is deductible."
+        "why": "Correct. The levered firm is worth more by exactly the present value of the taxes it saves because interest is tax-deductible."
       }
     ],
     "correct": [
       "e"
     ],
-    "explanation": "With corporate taxes, interest is paid out of pre-tax income, so a levered firm pays less tax than an otherwise identical unlevered firm. That tax saving each year is the interest tax shield (τ_C × interest). MM with taxes: V_L = V_U + PV(interest tax shield). The extra value comes only from the tax saved – not from the debt or the interest itself.",
+    "explanation": "In plain words: interest is deducted before taxes are calculated. So a firm with debt pays less tax than an identical firm without debt. The tax saved each year (tax rate × interest) is called the interest tax shield. That saving is the ONLY reason the levered firm is worth more: V_L = V_U + PV(interest tax shield). The debt itself or the interest payments don't add value – they just split the pie differently between lenders and shareholders. Remember: debt adds value only through the taxes it saves.",
     "extra": true,
     "original": true
   },
@@ -77,28 +77,28 @@
       {
         "id": "a",
         "text": "By increasing dividends managers signal that they have cash to pay out, which is good news.",
-        "why": "Having cash is not news in itself – the firm could pay a one-off special dividend. The signal comes from committing to a higher regular dividend."
+        "why": "Wrong. Simply having cash isn't news – the firm could pay a one-off special dividend. The signal comes from committing to a higher REGULAR dividend."
       },
       {
         "id": "b",
         "text": "By increasing dividends managers signal higher future growth prospects, which is good news.",
-        "why": "Higher growth prospects would rather argue for retaining cash to invest. A dividend increase can even signal fewer investment opportunities."
+        "why": "Wrong. Firms with great growth prospects usually keep cash to invest. A higher dividend may even mean fewer investment opportunities."
       },
       {
         "id": "c",
         "text": "Raising dividends gives investors more cash, so the stock price increases, which is good news.",
-        "why": "Paying out cash does not create value: the share price falls by the dividend on the ex-dividend date. Investors are not richer because of the payout itself."
+        "why": "Wrong. Paying out cash doesn't create value: the share price falls by the dividend amount. Shareholders aren't richer because of the payout itself."
       },
       {
         "id": "d",
         "text": "By increasing dividends managers signal that they believe that future earnings will be high enough to maintain the new dividend payment.",
-        "why": "Correct: managers smooth dividends and hate to cut them, so they only raise them if they expect earnings to sustain the new level – a credible signal of good news."
+        "why": "Correct. Managers avoid dividend cuts, so they only raise dividends if they expect profits to support the new level. That makes the increase a credible good-news signal."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Firms smooth dividends and are reluctant to cut them. A higher dividend therefore signals managers' confidence that future earnings can sustain it. Paying cash does not create value by itself, and a high payout can even mean fewer growth opportunities.",
+    "explanation": "In plain words: managers hate cutting dividends, because the market punishes cuts hard. So they only raise the regular dividend when they are confident that future profits will be high enough to keep paying it. That's why a dividend increase is believable good news: it reveals what managers expect. The payout itself doesn't make shareholders richer – the share price drops by the dividend on the payout day. Remember: dividend increase = managers expect earnings to stay high.",
     "extra": true,
     "original": true
   },
@@ -126,28 +126,28 @@
       {
         "id": "a",
         "text": "Bond issuers benefit from placing restricting covenants because by doing so they can obtain a higher interest rate.",
-        "why": "Covenants restrict the issuer and make the bond safer for investors – that lowers, not raises, the required interest rate."
+        "why": "Wrong. Covenants make the bond safer for investors, which LOWERS the interest rate the issuer must pay."
       },
       {
         "id": "b",
         "text": "Bondholders benefit from restricting covenants because they can obtain a lower interest rate.",
-        "why": "The question asks why ISSUERS choose covenants. Bondholders do get more protection, but it is the issuer who gains from the lower rate."
+        "why": "Wrong. The question asks why ISSUERS choose covenants. Bondholders get protection, but it's the issuer who pays the lower rate."
       },
       {
         "id": "c",
         "text": "Bondholders benefit from restricting covenants because they can obtain a higher interest rate.",
-        "why": "Covenants reduce bondholders' risk, so they accept a LOWER interest rate, not a higher one."
+        "why": "Wrong. Covenants reduce bondholders' risk, so they accept a LOWER interest rate, not a higher one."
       },
       {
         "id": "d",
         "text": "Bond issuers benefit from placing restricting covenants because by doing so they can obtain a lower interest rate.",
-        "why": "Correct: covenants limit actions that hurt bondholders (e.g. paying out all cash, adding senior debt). Bondholders demand less compensation, so the issuer borrows more cheaply."
+        "why": "Correct. The rules protect bondholders, so they ask for less interest – the issuer borrows more cheaply."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "Covenants protect bondholders by limiting actions that could hurt their chance of being repaid. In return they accept a lower interest rate – that is the issuer's benefit.",
+    "explanation": "In plain words: covenants are rules written into a bond contract that limit what the firm may do – for example, not paying out all its cash or not taking on more senior debt. These rules make it more likely that bondholders get repaid, so the bond is safer. Safer bonds need to pay less interest. So the issuer accepts the restrictions because they make borrowing cheaper. Remember: covenants = issuer gives up some freedom, gets a lower interest rate.",
     "extra": true,
     "original": true
   },

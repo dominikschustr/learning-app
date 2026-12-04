@@ -19,28 +19,28 @@
    {
     "id": "a",
     "text": "It's difficult to tell because the price reaction depends on investor preferences.",
-    "why": "With perfect markets investors can create any payout pattern themselves, so preferences do not matter."
+    "why": "Wrong. Investors can create any payout pattern themselves, so their preferences don't matter in a perfect market."
    },
    {
     "id": "b",
     "text": "The value of Kay would remain the same.",
-    "why": "Correct: announcing a different timing of the same $100m does not change the value of the firm's assets."
+    "why": "Correct. Paying the same value at a different time doesn't change what the firm's assets are worth."
    },
    {
     "id": "c",
     "text": "The value of Kay would rise by $100 million.",
-    "why": "Nothing is created – the $100m is already part of Kay's value."
+    "why": "Wrong. Nothing new is created – the $100m is already part of Kay's value."
    },
    {
     "id": "d",
     "text": "The value of Kay would fall by $100 million.",
-    "why": "The value only falls when the cash actually leaves the firm (ex-dividend)."
+    "why": "Wrong. The value only falls when the cash actually leaves the firm (on the ex-dividend date), not at the announcement."
    }
   ],
   "correct": [
    "b"
   ],
-  "explanation": "With perfect capital markets, payout policy is irrelevant (MM). Paying $7m a year forever or $100m now has the same present value at 7%, so the announcement does not change the value of Kay.",
+  "explanation": "In plain words: Kay plans to pay out the same money, just at a different time – $100m now instead of $7m a year forever. At a 7% discount rate both are worth the same ($7m / 0.07 = $100m). The firm's business and its assets don't change, and investors who prefer the old pattern can create it themselves by investing the $100m. So the announcement doesn't change Kay's value. Remember: in a perfect market, payout timing doesn't change firm value.",
   "case": "qz-t10-kay"
  },
  {
@@ -63,28 +63,28 @@
    {
     "id": "a",
     "text": "The value of Kay would rise by $100 million.",
-    "why": "Paying out cash cannot raise the value of the firm."
+    "why": "Wrong. Paying cash out can't make the firm worth more."
    },
    {
     "id": "b",
     "text": "It's difficult to tell because the price reaction depends on investor preferences.",
-    "why": "The drop equals the cash paid out."
+    "why": "Wrong. The drop is simply the cash paid out – $100m – whatever investors prefer."
    },
    {
     "id": "c",
     "text": "The value of Kay would fall by $100 million.",
-    "why": "Correct: on the ex-dividend date the $100m leaves the firm, and the share price falls by the dividend."
+    "why": "Correct. The $100m leaves the firm, so its value falls by $100m (and the share price by the dividend per share)."
    },
    {
     "id": "d",
     "text": "The value of Kay would remain the same.",
-    "why": "The firm loses $100m of assets when it pays the dividend."
+    "why": "Wrong. The firm gives away $100m of cash, so it is worth less afterwards."
    }
   ],
   "correct": [
    "c"
   ],
-  "explanation": "On the ex-dividend date the firm's value falls by exactly the cash paid out ($100m). Shareholders receive that $100m as dividend, so their total wealth is unchanged.",
+  "explanation": "In plain words: on the ex-dividend date, $100m of cash leaves the firm and goes to shareholders. A firm with $100m less cash is worth $100m less, so its value falls by exactly that amount. Shareholders aren't poorer, though: they now hold the $100m in cash instead. Remember: on the ex-dividend date, firm value drops by the dividend paid.",
   "case": "qz-t10-kay"
  },
  {
@@ -107,28 +107,28 @@
    {
     "id": "a",
     "text": "It will neither benefit nor hurt investors.",
-    "why": "Correct: share value falls by $100m, but investors receive $100m in cash."
+    "why": "Correct. The shares lose $100m in value, but investors get $100m in cash – their wealth is unchanged."
    },
    {
     "id": "b",
     "text": "It's difficult to tell because the price reaction depends on investor preferences.",
-    "why": "Investors can undo any payout choice with homemade dividends."
+    "why": "Wrong. Investors can recreate any payout pattern themselves, so preferences don't matter here."
    },
    {
     "id": "c",
     "text": "It will benefit investors.",
-    "why": "No value is created by changing the timing of payouts in perfect markets."
+    "why": "Wrong. Changing when money is paid out creates no value in a perfect market."
    },
    {
     "id": "d",
     "text": "It will hurt investors.",
-    "why": "No value is destroyed either."
+    "why": "Wrong. No value is lost either – investors receive exactly what the shares lose."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "MM payout irrelevance: in perfect capital markets, the firm's payout policy does not change shareholder wealth. Investors who prefer the old pattern can invest the $100m in T-bills themselves.",
+  "explanation": "In plain words: shareholders' shares are worth $100m less, but they received $100m in cash. Their total wealth is exactly the same. Anyone who preferred the old steady payments can put the $100m in safe bonds and recreate them. So in a perfect market, changing the payout doesn't help or hurt anyone. Remember: share value falls by what investors receive – total wealth unchanged.",
   "case": "qz-t10-kay"
  },
  {
@@ -151,22 +151,22 @@
    {
     "id": "a",
     "text": "In an open market repurchase, the firm repurchases the shares in the open market. This is the most common mechanism in the United States.",
-    "why": "Correct: the most common way to buy back shares."
+    "why": "Correct. The firm buys its own shares on the exchange – the most common way in the US."
    },
    {
     "id": "b",
     "text": "In a tender offer, the firm announces the intention to all shareholders to repurchase a fixed number of shares for a fixed price, conditional on shareholders agreeing to tender their shares. If not enough shares are tendered, the deal can be cancelled.",
-    "why": "Correct: the offer is conditional and can be cancelled."
+    "why": "Correct. A tender offer goes to all shareholders at a fixed price, and the firm can cancel it if too few shares are offered."
    },
    {
     "id": "c",
     "text": "In a tender offer, the firm announces the intention to repurchase a fixed number of shares for a fixed price, conditional on shareholders agreeing to tender their shares. Even if not enough shares are tendered, the firm is obligated to repurchase the shares that are tendered.",
-    "why": "Wrong: if not enough shares are tendered, the firm may cancel the offer."
+    "why": "Wrong. The firm is NOT obliged to buy: if too few shares are offered, it can cancel the tender offer."
    },
    {
     "id": "d",
     "text": "A targeted repurchase is similar to a tender offer except that it is not open to all shareholders; only specific shareholders can tender their shares in a targeted repurchase.",
-    "why": "Correct: a targeted repurchase buys shares from specific shareholders (e.g. a large holder)."
+    "why": "Correct. A targeted repurchase is only open to specific shareholders, e.g. one large holder."
    }
   ],
   "correct": [
@@ -174,7 +174,7 @@
    "b",
    "d"
   ],
-  "explanation": "Three mechanisms: (1) open market repurchase, (2) tender offer – a fixed price offered to all shareholders, which may be cancelled if too few shares are tendered (a Dutch auction is a variant), (3) targeted repurchase from specific shareholders."
+  "explanation": "In plain words: there are three ways to buy back shares. (1) Open market repurchase: the firm simply buys its shares on the stock exchange, like any investor – the most common way. (2) Tender offer: the firm offers all shareholders a fixed price for a fixed number of shares; if too few shareholders accept, it can cancel the offer. (3) Targeted repurchase: like a tender offer, but only for specific shareholders, e.g. one large holder. Remember: open market, tender offer, targeted repurchase."
  },
  {
   "type": "mc",
@@ -196,28 +196,28 @@
    {
     "id": "a",
     "text": "By increasing dividends managers signal that they have cash to pay out, which is good news.",
-    "why": "Having cash today says little about the future; the signal is about sustainable earnings."
+    "why": "Wrong. Having cash today says little about the future. The signal is about earnings being high enough to keep paying."
    },
    {
     "id": "b",
     "text": "Raising dividends gives investors more cash, so the stock price increases, which is good news.",
-    "why": "In perfect markets the price falls by the dividend; more cash today is not value creation."
+    "why": "Wrong. Paying out cash doesn't make shareholders richer – the share price falls by the dividend."
    },
    {
     "id": "c",
     "text": "By increasing dividends managers signal higher future growth prospects, which is good news.",
-    "why": "Higher payouts can even indicate fewer growth opportunities."
+    "why": "Wrong. Firms with great growth prospects usually keep cash to invest. A higher payout may even mean fewer opportunities."
    },
    {
     "id": "d",
     "text": "By increasing dividends managers signal that they believe that future earnings will be high enough to maintain the new dividend payment.",
-    "why": "Correct: managers smooth dividends and only raise them when they expect to sustain them."
+    "why": "Correct. Managers only raise dividends when they expect profits to support them, so the increase signals good news."
    }
   ],
   "correct": [
    "d"
   ],
-  "explanation": "Firms are reluctant to cut dividends, so they raise them only when they are confident that future earnings will support the higher level. A dividend increase therefore signals management's positive view of future earnings.",
+  "explanation": "In plain words: managers hate cutting dividends, because the market punishes cuts hard. So they only raise the regular dividend when they're confident that future profits will be high enough to keep paying it. That makes a dividend increase a believable good-news signal about future earnings. Remember: dividend increase = managers expect earnings to stay high.",
   "case": "qz-t10-signal"
  },
  {
@@ -240,28 +240,28 @@
    {
     "id": "a",
     "text": "Raising dividends means paying out more cash, leaving less cash in the firm, and thus reducing value, which is bad news.",
-    "why": "Paying out cash reduces firm value but not shareholder wealth in perfect markets."
+    "why": "Wrong. Paying out cash lowers the firm's value, but shareholders receive that cash, so they aren't poorer."
    },
    {
     "id": "b",
     "text": "Raising dividends requires borrowing money and increasing debt, which is bad news.",
-    "why": "Dividends need not be financed with debt."
+    "why": "Wrong. Dividends don't have to be paid with borrowed money."
    },
    {
     "id": "c",
     "text": "Raising dividends signals that the firm does not have any positive NPV investment opportunities, which is bad news.",
-    "why": "Correct: a growth firm that starts paying out may be signalling that its investment opportunities are drying up."
+    "why": "Correct. A higher payout can reveal that the firm has run out of good investment projects – bad news for future growth."
    },
    {
     "id": "d",
     "text": "Raising dividends for no reason signals management's desire to manipulate investors, which is a waste of managerial resources, which is bad news.",
-    "why": "This is not the standard signalling argument."
+    "why": "Wrong. This isn't the standard signalling argument."
    }
   ],
   "correct": [
    "c"
   ],
-  "explanation": "If a firm raises its dividend because it has run out of positive-NPV projects, investors learn that future growth will be lower – bad news, even though the payout itself is higher.",
+  "explanation": "In plain words: a firm with lots of good projects usually keeps its cash to invest. If such a firm suddenly pays out more, investors may conclude it has run out of good (positive-NPV) projects – so future growth will be lower. That's bad news, even though shareholders get more cash today. Remember: a higher dividend can also mean 'we have nothing better to do with the money'.",
   "case": "qz-t10-signal"
  },
  {
@@ -366,27 +366,27 @@
    {
     "id": "a",
     "text": "By choosing to do a share repurchase, management credibly signals that it believes the stock is undervalued.",
-    "why": "Correct: managers who buy back stock put money behind their view that the shares are cheap."
+    "why": "Correct. By spending money on its own shares, management credibly shows it thinks the stock is cheap."
    },
    {
     "id": "b",
     "text": "Share repurchases reduce dilution, which is a good thing for investors.",
-    "why": "Fewer shares at a fair price do not create value."
+    "why": "Wrong. Buying back shares at a fair price doesn't create value just because there are fewer shares."
    },
    {
     "id": "c",
     "text": "Share repurchases are a capital structure decision. According to Modigliani-Miller, financial policy should not matter; therefore, even when markets are not perfect, share repurchases should not affect value, hence they are neither a positive or negative signal.",
-    "why": "MM irrelevance needs perfect markets; with asymmetric information, repurchases carry a signal."
+    "why": "Wrong. The 'financing doesn't matter' result needs perfect markets. In reality managers know more than investors, so a buyback sends a signal."
    },
    {
     "id": "d",
     "text": "Share repurchases increase demand for the stock. By the law of supply and demand, when demand increases, prices must rise, which is good news.",
-    "why": "In efficient markets the price reflects value, not the firm's own demand."
+    "why": "Wrong. In efficient markets the price reflects the firm's value, not the firm's own buying."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Managers have better information than investors. Buying back stock is profitable for remaining shareholders only if the price is below the true value, so a repurchase announcement credibly signals that management believes the stock is undervalued – the price typically rises on the announcement."
+  "explanation": "In plain words: managers know more about their firm than outside investors. Buying back shares only helps the remaining shareholders if the firm pays LESS than the shares are really worth. So when managers spend the firm's money on its own shares, they show that they believe the stock is cheap – a credible signal, because they are putting money behind it. The share price usually rises on the announcement. Remember: buyback = 'our stock is undervalued'."
  }
 ]

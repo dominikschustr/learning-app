@@ -312,28 +312,28 @@
    {
     "id": "a",
     "text": "The CAPM does not hold, that is, the market portfolio is efficient, because the market portfolio is the portfolio with the highest Sharpe ratio.",
-    "why": "Self-contradictory: an efficient market portfolio is exactly what the CAPM predicts."
+    "why": "Wrong. Contradicts itself: an efficient market portfolio is exactly what the CAPM predicts, so the CAPM wouldn't 'not hold'."
    },
    {
     "id": "b",
     "text": "The CAPM does not hold, that is, the market portfolio is not efficient, because the growth portfolio is the portfolio with the lowest Sharpe ratio.",
-    "why": "Efficiency depends on the highest Sharpe ratio, and the market has it."
+    "why": "Wrong. What matters is which portfolio has the HIGHEST Sharpe ratio – and that's the market."
    },
    {
     "id": "c",
     "text": "The CAPM holds, that is, the market portfolio is efficient, because the market portfolio is the portfolio with the highest Sharpe ratio.",
-    "why": "Correct: among the three portfolios the market has the highest Sharpe ratio (0.689), consistent with the market being efficient."
+    "why": "Correct. The market has the highest Sharpe ratio (0.689), which is what the CAPM predicts."
    },
    {
     "id": "d",
     "text": "The CAPM holds, that is, the market portfolio is not efficient, because the market portfolio is the portfolio with the highest Sharpe ratio.",
-    "why": "The CAPM implies that the market portfolio is efficient – 'holds' and 'not efficient' contradict each other."
+    "why": "Wrong. Contradicts itself: if the CAPM holds, the market portfolio IS efficient."
    }
   ],
   "correct": [
    "c"
   ],
-  "explanation": "The CAPM's central prediction is that the market portfolio is efficient, i.e. has the highest Sharpe ratio. Here 0.689 > 0.615 > 0.607, so (among these portfolios) the market is efficient – diversifying across value and growth beats holding either alone.",
+  "explanation": "In plain words: the CAPM's key prediction is that the market portfolio is efficient – no portfolio gives more extra return per unit of risk (Sharpe ratio). Here the market has the highest Sharpe ratio (0.689) of the three, so (at least compared with these two) it is efficient, and the data are in line with the CAPM. Note that 'CAPM holds' and 'market is efficient' go together; you can't have one without the other. Remember: CAPM holds ⇔ market portfolio has the highest Sharpe ratio.",
   "case": "qz-t4-q3"
  },
  {
@@ -356,28 +356,28 @@
    {
     "id": "a",
     "text": "Your current portfolio is efficient, but it can be improved.",
-    "why": "If it can be improved, it is by definition not efficient."
+    "why": "Wrong. If a portfolio can be improved, by definition it is not efficient."
    },
    {
     "id": "b",
     "text": "Your current portfolio is efficient.",
-    "why": "An efficient portfolio leaves no investment with an expected return above its required return."
+    "why": "Wrong. An efficient portfolio leaves no investment that offers more than its required return."
    },
    {
     "id": "c",
     "text": "Your current portfolio is not efficient for you but could be efficient for other people.",
-    "why": "Efficiency here is a property of the portfolio (highest Sharpe ratio), not of the person."
+    "why": "Wrong. Efficiency is about the portfolio's return per unit of risk, not about the person holding it."
    },
    {
     "id": "d",
     "text": "Your current portfolio is not efficient.",
-    "why": "Correct: buying some of the investment would raise your Sharpe ratio, so your portfolio is not efficient."
+    "why": "Correct. Adding the investment would improve your return per unit of risk, so your portfolio is not efficient."
    }
   ],
   "correct": [
    "d"
   ],
-  "explanation": "Required return r_i = r_f + β_i^P (E[R_P] − r_f) is the return an investment must offer to be worth adding to portfolio P. If E[R_i] > r_i, adding it raises the Sharpe ratio of P – so P was not efficient."
+  "explanation": "In plain words: the 'required return' is what an investment must offer to be worth adding to your portfolio, given the risk it adds. If something offers MORE than that, adding a bit of it would improve your return per unit of risk. So your current portfolio isn't the best you can do – it isn't efficient. An efficient portfolio leaves no such opportunity. Remember: if you can still improve a portfolio, it isn't efficient."
  },
  {
   "type": "short",

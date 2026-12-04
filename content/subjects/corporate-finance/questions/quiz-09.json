@@ -140,28 +140,28 @@
    {
     "id": "a",
     "text": "Yes, because the firm can always use the interest tax shield from borrowing.",
-    "why": "The tax shield only helps while there is taxable income to offset."
+    "why": "Wrong. Interest only saves tax while there's taxable profit left to deduct it from."
    },
    {
     "id": "b",
     "text": "Yes, because they can borrow $456 million and use the interest tax shield.",
-    "why": "Interest on $456m ($45.6m) would exceed EBIT; the excess interest shields nothing."
+    "why": "Wrong. Interest on $456m would be $45.6m – more than the $33m EBIT. The extra interest saves no tax."
    },
    {
     "id": "c",
     "text": "No, because the most they should borrow is $330.00 million, which would give the firm a debt-to-value ratio of 61.8%. So, there is no tax incentive to choose a ratio above this.",
-    "why": "Correct: 330/534.38 ≈ 61.8%; any further debt has no tax benefit this year."
+    "why": "Correct. $330m of debt already uses up all $33m of EBIT; that's a debt-to-value ratio of 61.8%. More debt brings no further tax saving."
    },
    {
     "id": "d",
     "text": "No, because they could borrow $456 million, which would give the firm a debt-to-value ratio of 72%.",
-    "why": "Borrowing $456m would push interest above EBIT – no extra tax benefit."
+    "why": "Wrong. Borrowing $456m would push interest above EBIT, so the extra debt brings no tax benefit."
    }
   ],
   "correct": [
    "c"
   ],
-  "explanation": "Interest is only valuable as a tax shield up to the amount of taxable income. With EBIT of $33m and a 10% rate, debt of $330m already shields all EBIT; that is a D/V of 330/534.38 = 61.8%, so there is no tax reason to go above it, let alone above 72%.",
+  "explanation": "In plain words: interest only saves taxes if there is profit to deduct it from. Colt's operating profit (EBIT) is $33m. At 10% interest, $330m of debt already produces $33m of interest – enough to wipe out all taxable profit. Any extra debt adds interest that has nothing left to shield, so it saves no tax. $330m is 330 / 534.38 = 61.8% of the firm's value, so there's no tax reason to go above that – certainly not above 72%. Remember: the tax shield stops once interest exceeds taxable profit.",
   "case": "qz-t9-colt"
  },
  {
@@ -389,28 +389,28 @@
    {
     "id": "a",
     "text": "Free cash flow is not affected by interest expense.",
-    "why": "Correct: FCF is computed from unlevered net income – financing choices do not enter it."
+    "why": "Correct. FCF is calculated as if the firm had no debt, so interest doesn't affect it."
    },
    {
     "id": "b",
     "text": "Free cash flow increases by the amount of the interest expense.",
-    "why": "Interest does not enter FCF at all."
+    "why": "Wrong. Interest isn't part of the FCF calculation at all."
    },
    {
     "id": "c",
     "text": "Free cash flow decreases by the amount of the interest expense.",
-    "why": "That would be the cash flow to equity, not the free cash flow."
+    "why": "Wrong. That would be the cash flow to shareholders, not the free cash flow."
    },
    {
     "id": "d",
     "text": "None of the above.",
-    "why": "Option A is correct."
+    "why": "Wrong. Option a is correct."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Free cash flow = EBIT (1 − τ) + depreciation − capex − ΔNWC is defined before any payments to debt holders. The tax benefit of interest is captured in the WACC (or APV), not in FCF.",
+  "explanation": "In plain words: free cash flow (FCF) is the cash the business generates before anything is paid to lenders or shareholders – it is calculated as if the firm had no debt. So interest expense simply doesn't appear in it. The tax benefit of debt is counted elsewhere: in a lower WACC or in the APV method. Remember: FCF ignores how the firm is financed.",
   "case": "qz-t9-grommit"
  }
 ]

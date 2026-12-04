@@ -18,48 +18,48 @@
       {
         "id": "a",
         "text": "-15.39%",
-        "why": "−15.39% = (22 − 26) / 26 reverses buying and selling price – the price rose, so the gain is positive."
+        "why": "Wrong. This swaps the buying and selling price. You sold higher than you bought, so the gain is positive."
       },
       {
         "id": "b",
         "text": "-11.54%",
-        "why": "Negative values are impossible: you sold at a higher price than you paid."
+        "why": "Wrong. You sold at a higher price than you paid, so the capital gain can't be negative."
       },
       {
         "id": "c",
         "text": "-8%",
-        "why": "Negative values are impossible: you sold at a higher price than you paid."
+        "why": "Wrong. You sold at a higher price than you paid, so the capital gain can't be negative."
       },
       {
         "id": "d",
         "text": "0%",
-        "why": "The price rose by EUR 4, so the capital gain is not zero."
+        "why": "Wrong. The price went up by EUR 4, so the capital gain is not zero."
       },
       {
         "id": "e",
         "text": "13.64%",
-        "why": "13.64% = (26 − 1 − 22) / 22 subtracts the dividend from the price; the dividend is simply not part of the capital gain."
+        "why": "Wrong. 13.64% subtracts the dividend from the sale price. The dividend simply isn't part of the capital gain – leave it out entirely."
       },
       {
         "id": "f",
         "text": "18.18%",
-        "why": "Correct: (26 − 22) / 22 = 18.18%."
+        "why": "Correct. (26 − 22) / 22 = 4 / 22 = 18.18%."
       },
       {
         "id": "g",
         "text": "27.27%",
-        "why": "27.27% = 6 / 22 is too high; even the total return incl. dividend is only 22.73%."
+        "why": "Wrong. 27.27% is too high – even the total return including the dividend is only 22.73%."
       },
       {
         "id": "h",
         "text": "None of the proposed alternatives is close to your capital gain rate.",
-        "why": "18.18% is among the options."
+        "why": "Wrong. The correct value, 18.18%, is among the options."
       }
     ],
     "correct": [
       "f"
     ],
-    "explanation": "Total return = dividend yield + capital gain rate. The capital gain rate only looks at the price change: (P₁ − P₀) / P₀ = (26 − 22) / 22 = 18.18%. The dividend yield is 1/22 = 4.55%, so the total return would be 22.73% – but the question asks only for the capital gain."
+    "explanation": "In plain words: careful – the question asks only for the CAPITAL GAIN, i.e. the part of your return that comes from the price change. The dividend is a separate part (the dividend yield). Price change = 26 − 22 = EUR 4, on EUR 22 paid → 4 / 22 = 18.18%. If you added the dividend (1 / 22 = 4.55%), you would get the total return of 22.73% – but that is not what is asked. Remember: total return = capital gain rate + dividend yield."
   },
   {
     "type": "mc",
@@ -80,43 +80,43 @@
       {
         "id": "a",
         "text": "6%",
-        "why": "6% = 9% − 3% is the market risk premium – the slope of the SML (vs. beta), not the CML."
+        "why": "Wrong. 6% = 9% − 3% is the market risk premium – the slope of the SML (against beta), not of the CML."
       },
       {
         "id": "b",
         "text": "9%",
-        "why": "9% is the market's expected return."
+        "why": "Wrong. 9% is just the market's expected return."
       },
       {
         "id": "c",
         "text": "0.25",
-        "why": "0.25 does not follow from the data."
+        "why": "Wrong. 0.25 does not come out of any correct formula here."
       },
       {
         "id": "d",
         "text": "0.3",
-        "why": "Correct: (9% − 3%) / 20% = 0.3."
+        "why": "Correct. (9% − 3%) / 20% = 0.3 extra return per unit of volatility."
       },
       {
         "id": "e",
         "text": "0.45",
-        "why": "0.45 = 9% / 20% forgets to subtract the risk-free rate."
+        "why": "Wrong. 0.45 = 9% / 20% forgets to subtract the risk-free rate first."
       },
       {
         "id": "f",
         "text": "3",
-        "why": "3 = 9% / 3% is a ratio of returns with no meaning here."
+        "why": "Wrong. 3 = 9% / 3% divides two returns – it has no meaning here."
       },
       {
         "id": "g",
         "text": "None of the proposed alternatives is close to the slope of the CML.",
-        "why": "0.3 is among the options."
+        "why": "Wrong. The correct value, 0.3, is among the options."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "The CML plots expected return against VOLATILITY. It runs from r_f through the market portfolio, so its slope is the market's Sharpe ratio: (E[R_M] − r_f) / σ_M = (9% − 3%) / 20% = 0.3. The SML (against beta) would have slope 6%."
+    "explanation": "In plain words: the capital market line (CML) shows the best possible mixes of the safe asset and the market portfolio, plotted as return against VOLATILITY. Its slope = how much extra return you get for each extra unit of volatility = (market return − risk-free rate) / market volatility = (9% − 3%) / 20% = 0.3. This is the market's Sharpe ratio. Don't mix it up with the SML, which plots return against beta and has slope 6%. Remember: CML slope = Sharpe ratio of the market."
   },
   {
     "type": "mc",
@@ -137,28 +137,28 @@
       {
         "id": "a",
         "text": "In perfect capital markets, the total value of a firm does not depend on its capital structure.",
-        "why": "True: MM Proposition I."
+        "why": "True statement, so not the answer. This is MM Proposition I: in a perfect market, firm value doesn't depend on the financing mix."
       },
       {
         "id": "b",
         "text": "Investors can replicate any leverage the firm chooses by borrowing or lending on their own (homemade leverage).",
-        "why": "True: homemade leverage – investors can borrow or lend themselves, so firm leverage cannot add value."
+        "why": "True statement, so not the answer. Investors can borrow or lend themselves to copy any leverage, so firm leverage adds no value."
       },
       {
         "id": "c",
         "text": "Because leverage raises the expected return on equity, it raises the firm's share price in a perfect market.",
-        "why": "False – so this is the answer: leverage raises the expected return on equity only as compensation for higher risk; the share price is unchanged in a perfect market."
+        "why": "This is the FALSE statement, so it is the answer. The higher expected return just pays for the extra risk – the share price stays the same in a perfect market."
       },
       {
         "id": "d",
         "text": "With leverage, the equity cost of capital rises with the market value debt-equity ratio.",
-        "why": "True: MM Proposition II, r_E = r_U + D/E × (r_U − r_D)."
+        "why": "True statement, so not the answer. This is MM Proposition II: more debt per unit of equity → riskier equity → higher cost of equity."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "MM I: firm value is independent of capital structure in perfect markets. MM II: the cost of equity rises with D/E, because leverage makes equity riskier. A higher expected return that only compensates for higher risk does not raise the share price – the higher cash flows are discounted at a higher rate.",
+    "explanation": "In plain words: Modigliani–Miller say that in a perfect market, financing can't create value – splitting the same pie into debt and equity doesn't make it bigger. With more debt, shareholders do expect a higher return, but only because their position has become riskier. Higher expected payoffs discounted at a higher rate give the same value, so the share price doesn't change. Investors could also borrow on their own ('homemade leverage'), so they won't pay extra for a firm that does it. Remember: higher expected return from leverage = payment for more risk, not extra value.",
     "extra": true
   },
   {
@@ -180,28 +180,28 @@
       {
         "id": "a",
         "text": "If the market portfolio is efficient, every security lies on the security market line and has an alpha of zero.",
-        "why": "Correct: an efficient market portfolio means all securities plot on the SML with alpha = 0."
+        "why": "Correct. If you can't beat the market portfolio, no stock is mispriced: all lie on the SML with alpha = 0."
       },
       {
         "id": "b",
         "text": "A stock with a positive alpha keeps its positive alpha, because investors ignore it.",
-        "why": "Investors do not ignore positive alphas: buying pushes the price up until the alpha is zero."
+        "why": "Wrong. Investors don't ignore bargains – they buy, the price rises, and the alpha disappears."
       },
       {
         "id": "c",
         "text": "If the market portfolio is efficient, uninformed investors cannot earn a fair return by holding it.",
-        "why": "If the market portfolio is efficient, holding it is exactly what earns a fair return – even without information."
+        "why": "Wrong. It's the opposite: if the market portfolio is efficient, simply holding it gives a fair return, even without special information."
       },
       {
         "id": "d",
         "text": "The size and momentum effects show that the market portfolio is always efficient.",
-        "why": "Size and momentum effects are anomalies: positive alphas suggest the market proxy is NOT efficient."
+        "why": "Wrong. Size and momentum effects are anomalies – positive alphas that suggest the market index is NOT efficient."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The market portfolio is efficient ⇔ every security lies on the SML ⇔ every alpha is zero. If a stock had a positive alpha, investors would buy it until its price rises and the alpha disappears. Then even uninformed investors earn a fair (risk-adjusted) return by holding the market. Anomalies such as size and momentum are evidence that the market PROXY may not be efficient.",
+    "explanation": "In plain words: 'the market portfolio is efficient' means you can't beat it – no stock offers more (or less) than its risk deserves. Every stock then lies on the SML and has alpha = 0. If a stock did have a positive alpha, investors would buy it, its price would rise, and the bargain would disappear. That's also why an investor with no special information earns a fair return just by holding the market. Patterns like size and momentum suggest the market index we use may NOT be fully efficient. Remember: efficient market portfolio ⇔ all alphas are zero.",
     "extra": true
   },
   {
@@ -223,28 +223,28 @@
       {
         "id": "a",
         "text": "As the slope of a regression of the stock's excess returns on the market's excess returns.",
-        "why": "Correct: beta is the slope of the regression (security characteristic line)."
+        "why": "Correct. Beta is the slope of the line: how many percent the stock moves when the market moves 1%."
       },
       {
         "id": "b",
         "text": "As the ratio of the stock's volatility to the market's volatility.",
-        "why": "σ_i / σ_M ignores the correlation; beta = ρ × σ_i / σ_M."
+        "why": "Wrong. Comparing volatilities ignores how closely the stock follows the market. Beta = correlation × (stock volatility / market volatility)."
       },
       {
         "id": "c",
         "text": "As the intercept of a regression of the stock's excess returns on the market's excess returns.",
-        "why": "The intercept of that regression is alpha, not beta."
+        "why": "Wrong. The intercept of that line is alpha, not beta."
       },
       {
         "id": "d",
         "text": "It can only be estimated for firms without debt.",
-        "why": "Beta can be estimated for any traded stock; for levered firms you get the EQUITY beta (which you may then unlever)."
+        "why": "Wrong. Beta can be estimated for any traded stock. For firms with debt you get the equity beta, which you can then unlever if needed."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Regress the stock's excess returns on the market's excess returns: (R_i − r_f) = α_i + β_i (R_M − r_f) + ε. The slope is beta – how much the stock moves with the market. The intercept is alpha. Equivalently β = Cov(R_i, R_M) / Var(R_M) = ρ σ_i / σ_M.",
+    "explanation": "In plain words: beta measures how much a stock tends to move when the market moves. To estimate it, you take past data and plot the stock's excess return (over the risk-free rate) against the market's excess return, then draw the best-fitting straight line. The SLOPE of that line is beta: a slope of 1.2 means that when the market rises 1%, the stock tends to rise 1.2%. The intercept (where the line crosses zero) is alpha. Remember: beta = slope, alpha = intercept.",
     "extra": true
   },
   {
@@ -266,33 +266,33 @@
       {
         "id": "a",
         "text": "7%",
-        "why": "7% = 10% − 0.5 × 6% subtracts the leverage premium; leverage RAISES the cost of equity."
+        "why": "Wrong. 7% SUBTRACTS the leverage premium. More debt makes equity riskier, so its cost goes up, not down."
       },
       {
         "id": "b",
         "text": "10%",
-        "why": "10% is r_U – the cost of equity before the recap; it must rise with leverage."
+        "why": "Wrong. 10% is the cost of equity before the firm took on debt. With debt, equity is riskier and must cost more."
       },
       {
         "id": "c",
         "text": "12%",
-        "why": "12% = 10% + 0.5 × 4% uses r_D instead of the spread (r_U − r_D)."
+        "why": "Wrong. 12% = 10% + 0.5 × 4% uses the cost of debt instead of the gap (10% − 4% = 6%)."
       },
       {
         "id": "d",
         "text": "13%",
-        "why": "Correct: 10% + 0.5 × (10% − 4%) = 13%."
+        "why": "Correct. 10% + 0.5 × (10% − 4%) = 10% + 3% = 13%."
       },
       {
         "id": "e",
         "text": "15%",
-        "why": "15% = 10% + 0.5 × 10% uses r_U instead of the spread (r_U − r_D)."
+        "why": "Wrong. 15% = 10% + 0.5 × 10% uses r_U instead of the gap (10% − 4% = 6%)."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "MM II: r_E = r_U + D/E × (r_U − r_D). The all-equity firm's cost of equity is r_U = 10%. After the recap: r_E = 10% + 0.5 × (10% − 4%) = 10% + 3% = 13%. The WACC stays at 10%.",
+    "explanation": "In plain words: before the change the firm has no debt, so its cost of equity (10%) is the cost of the business itself, r_U. Now it borrows and buys back shares, so the shareholders carry the same business risk on a smaller equity cushion – their risk and required return go up. MM Proposition II: r_E = r_U + D/E × (r_U − r_D) = 10% + 0.5 × (10% − 4%) = 10% + 3% = 13%. The overall WACC stays at 10%. Remember: the premium is D/E times the GAP between r_U and r_D.",
     "extra": true
   },
   {
@@ -1056,28 +1056,28 @@
       {
         "id": "a",
         "text": "Publicly traded companies typically have better and cheaper access to equity capital than private companies.",
-        "why": "True: listed firms can raise equity on the exchange more easily and cheaply."
+        "why": "True statement, so not the answer. Listed firms can raise new equity on the exchange more easily and cheaply."
       },
       {
         "id": "b",
         "text": "After an IPO, conflicts of interest may arise between shareholders and managers.",
-        "why": "True: with dispersed shareholders, managers may act in their own interest (agency conflicts)."
+        "why": "True statement, so not the answer. With many small shareholders, nobody watches managers closely, so managers may act in their own interest."
       },
       {
         "id": "c",
         "text": "After an IPO, the market liquidity for equity holders usually decreases.",
-        "why": "False – so this is the answer: after an IPO shares can be traded on the exchange, so liquidity INCREASES – one of the main reasons to go public."
+        "why": "This is the FALSE statement, so it is the answer. After an IPO shares can be sold on the exchange at any time, so liquidity goes UP, not down."
       },
       {
         "id": "d",
         "text": "Listed companies incur significant legal, accounting and listing costs.",
-        "why": "True: public companies bear disclosure, audit and listing costs."
+        "why": "True statement, so not the answer. Public companies must pay for audits, disclosure and listing fees."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Greater liquidity is one of the main advantages of going public: after the IPO equity holders can sell their shares on the exchange, so liquidity increases. The other statements are true (access to capital; dispersed shareholders → agency conflicts; costs of public-company rules)."
+    "explanation": "In plain words: an IPO (initial public offering) is when a company first sells shares on a stock exchange. Pros: it can raise equity more easily, and shareholders can sell their shares any time on the exchange – much easier than finding a buyer for shares in a private company (= more liquidity). Cons: the firm must pay for audits, reports and the listing, and with many small shareholders, managers may pursue their own interests (agency conflicts). Remember: going public INCREASES liquidity – that's one of its main benefits."
   },
   {
     "type": "short",

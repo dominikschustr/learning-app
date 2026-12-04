@@ -247,28 +247,28 @@
    {
     "id": "a",
     "text": "In the first case, we assumed the debt had a beta of 0, so we assumed the cost of debt was the riskless rate, while in the second case, we assumed the cost of debt was the yield on debt.",
-    "why": "Correct: β_D = 0 means r_D = 5%, while the second estimate uses r_D = 4.1% – different debt cost assumptions."
+    "why": "Correct. Beta 0 means debt costs the risk-free 5%; the second estimate uses the yield of 4.1%. Different debt costs give different results."
    },
    {
     "id": "b",
     "text": "The answers differ because we are using approximations rather than formulas that hold exactly.",
-    "why": "Both formulas hold exactly; the inputs differ."
+    "why": "Wrong. Both formulas are exact. The difference comes from the inputs, not from approximations."
    },
    {
     "id": "c",
     "text": "We should have gotten the same answer, the problem is the numbers in the problem are not consistent.",
-    "why": "The difference comes from the debt cost assumption, not from inconsistent data."
+    "why": "Wrong. The numbers are fine – the two estimates simply use different assumptions for the cost of debt."
    },
    {
     "id": "d",
     "text": "The answers are actually the same; any difference is just due to rounding errors.",
-    "why": "9.11% vs 8.83% is far too large to be rounding."
+    "why": "Wrong. 9.11% vs. 8.83% is far too big a gap to be rounding."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "With β_D = 0 the CAPM sets the cost of debt to r_f = 5%. The second approach uses the yield of 4.1% (which is even below r_f, so the yield is a poor estimate of the expected return here). The different r_D drives the different r_U.",
+  "explanation": "In plain words: to get the unlevered cost of capital, you average the cost of equity and the cost of debt. So the answer depends on what you assume debt costs. Estimate 1 assumes debt has a beta of 0 – i.e. debt is risk-free – so debt costs the risk-free rate, 5%. Estimate 2 uses the bond's yield, 4.1%, as the cost of debt. Different input for debt → different average (9.11% vs. 8.83%). Remember: the result depends on your assumption about the cost of debt.",
   "case": "qz-t7-harb"
  },
  {
@@ -467,28 +467,28 @@
    {
     "id": "a",
     "text": "Not useful! Individual divisions are always more risky than the firm's cost of capital.",
-    "why": "The soft drink division is less risky (7.08%) than the firm as a whole."
+    "why": "Wrong. Not always: the soft drink division is LESS risky (7.08%) than the firm as a whole."
    },
    {
     "id": "b",
     "text": "Useful. Individual divisions are sometimes less risky and sometimes more risky than the firm's cost of capital.",
-    "why": "Precisely because divisions differ in risk, a single firm-wide rate misprices both."
+    "why": "Wrong. Exactly because the divisions differ in risk, one average rate gives wrong values for both."
    },
    {
     "id": "c",
     "text": "Useful. Individual divisions are always less risky than the firm's cost of capital.",
-    "why": "The chemicals division is riskier (10.02%) than the firm."
+    "why": "Wrong. Not always: the chemicals division is MORE risky (10.02%) than the firm."
    },
    {
     "id": "d",
     "text": "Not useful! Individual divisions are sometimes less risky and sometimes more risky than the firm's cost of capital.",
-    "why": "Correct: each project should be discounted at its own division's cost of capital."
+    "why": "Correct. Divisions can be less or more risky than the average, so each project needs its own division's cost of capital."
    }
   ],
   "correct": [
    "d"
   ],
-  "explanation": "The firm's cost of capital is an average of the divisions' rates. Soft drink projects would be undervalued and chemicals projects overvalued if discounted at 7.82% – use the divisional cost of capital instead.",
+  "explanation": "In plain words: the firm-wide cost of capital is just an average over very different businesses. Soft drinks are less risky (7.08%) and chemicals more risky (10.02%) than that average (7.82%). If you discount every project at 7.82%, safe soft-drink projects look worse than they are and risky chemical projects look better than they are. Each project should be discounted at the cost of capital of its own division. Remember: discount a project at a rate that matches ITS risk, not the firm's average.",
   "case": "qz-t7-weston"
  },
  {
@@ -511,28 +511,28 @@
    {
     "id": "a",
     "text": "Over time, Weston's equity beta will decline toward 0.68, as the soft drink division has a higher growth rate and so will represent a larger fraction of the firm.",
-    "why": "Correct: the faster-growing, lower-beta division gains weight."
+    "why": "Correct. Soft drinks grow faster, so they become a bigger part of the firm, pulling the beta down toward 0.68."
    },
    {
     "id": "b",
     "text": "Over time, Weston's equity beta will decline toward 0.68, as the soft drink division has a lower growth rate and so will represent a smaller fraction of the firm.",
-    "why": "Soft drinks grow faster (4% vs 3%), and a smaller weight would raise, not lower, the beta."
+    "why": "Wrong. Soft drinks grow FASTER (4% vs. 3%). And if they became smaller, the beta would rise, not fall."
    },
    {
     "id": "c",
     "text": "Over time, Weston's equity beta will rise toward 0.68, as the soft drink division has a higher growth rate and so will represent a larger fraction of the firm.",
-    "why": "The current beta (0.80) is above 0.68, so moving toward 0.68 means declining."
+    "why": "Wrong. Today's beta (about 0.80) is above 0.68, so moving toward 0.68 means falling, not rising."
    },
    {
     "id": "d",
     "text": "Over time, Weston's equity beta will rise toward 1.17, as the soft drink division has a higher growth rate and so will represent a larger fraction of the firm.",
-    "why": "A larger soft-drink weight pulls the beta toward 0.68, not 1.17."
+    "why": "Wrong. A bigger soft drink share pulls the beta toward 0.68, not toward 1.17."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "The firm beta is a value-weighted average of the divisions' betas. Because the soft drink division grows faster, its share of firm value increases, so the firm's beta falls from about 0.80 toward 0.68.",
+  "explanation": "In plain words: the firm's beta is an average of its divisions' betas, weighted by how much each division is worth. Soft drinks (beta 0.68) grow faster (4%) than chemicals (beta 1.17, 3%), so over time soft drinks make up a bigger share of the firm. The average therefore moves toward the soft drink beta: the firm's beta (about 0.80 today) falls toward 0.68. Remember: firm beta = value-weighted average of its parts; the faster-growing part gains weight.",
   "case": "qz-t7-weston"
  },
  {
@@ -654,23 +654,23 @@
    {
     "id": "a",
     "text": "below",
-    "why": "Correct: the yield is the promised return if there is no default; the expected return is much lower for risky debt."
+    "why": "Correct. The yield assumes no default. Because the firm might not pay in full, the expected return is well below 8.2%."
    },
    {
     "id": "b",
     "text": "above",
-    "why": "The expected return of a bond can never exceed its promised yield."
+    "why": "Wrong. A bond can never be expected to pay more than it promises, so the expected return can't be above the yield."
    },
    {
     "id": "c",
     "text": "equal to",
-    "why": "Only for default-free debt are yield and expected return equal."
+    "why": "Wrong. Yield and expected return are only equal for debt that can't default."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "A bond's yield to maturity is its return if every payment is made. With a meaningful default probability, the expected return is well below the yield – here around 3.4–4.3% versus 8.2%.",
+  "explanation": "In plain words: the yield (8.2%) is what lenders get if the firm pays everything it promised. But a risky firm like KB Home might default and pay less, so the return lenders can actually expect on average is much lower – here roughly 3.4% to 4.3%. Remember: for risky debt, expected return < promised yield.",
   "case": "qz-t8-kb"
  },
  {
@@ -776,28 +776,28 @@
    {
     "id": "a",
     "text": "Yes, although some of Microsoft's risk is diversifiable, enough is systematic so that it should have a higher return than the market.",
-    "why": "We cannot tell how much of the 30% is systematic without the correlation or beta."
+    "why": "Wrong. Without knowing beta (or the correlation) we can't say how much of the risk is market risk."
    },
    {
     "id": "b",
     "text": "Yes, higher volatility implies higher risk, so Microsoft is riskier than the market and should therefore have a higher return.",
-    "why": "Only systematic risk is rewarded; volatility includes diversifiable risk."
+    "why": "Wrong. Only market risk is rewarded. Total volatility also includes risk that can be diversified away."
    },
    {
     "id": "c",
     "text": "No, volatility includes diversifiable risk, and so cannot be used to assess the equity cost of capital.",
-    "why": "Correct: the cost of capital depends on beta, not on total volatility."
+    "why": "Correct. Volatility mixes market risk with diversifiable risk, so it can't tell you the cost of capital – beta can."
    },
    {
     "id": "d",
     "text": "There is not enough information in this problem to answer this question definitively.",
-    "why": "The point of the question is that volatility is the wrong measure – the cost of capital is set by beta."
+    "why": "Wrong. The point is that volatility is the wrong measure. The cost of capital is set by beta, so this question has a clear answer."
    }
   ],
   "correct": [
    "c"
   ],
-  "explanation": "The CAPM rewards only systematic (market) risk, measured by beta. Microsoft's 30% volatility includes diversifiable firm-specific risk, so a higher volatility than the market does not imply a higher cost of capital.",
+  "explanation": "In plain words: investors are only paid for risk they can't get rid of by diversifying – market risk, measured by beta. Microsoft's 30% volatility includes a lot of company-specific ups and downs that disappear in a diversified portfolio. So high volatility alone doesn't tell you that the cost of capital is high. Remember: cost of capital depends on beta, not on total volatility.",
   "case": "qz-t8-msft"
  },
  {
@@ -820,28 +820,28 @@
    {
     "id": "a",
     "text": "Microsoft stock would need to have a beta that is equal to 1.",
-    "why": "Correct: r_E = r_f + β (E[R_M] − r_f) equals E[R_M] exactly when β = 1."
+    "why": "Correct. With beta 1 the CAPM gives exactly the market return of 10%."
    },
    {
     "id": "b",
     "text": "Microsoft stock would need to have a volatility that is equal to 20%.",
-    "why": "Volatility does not determine the cost of capital."
+    "why": "Wrong. Volatility doesn't decide the cost of capital – beta does."
    },
    {
     "id": "c",
     "text": "Microsoft stock would need to have a correlation with the market that is equal to 1.",
-    "why": "With ρ = 1 the beta would be 30/20 = 1.5, giving a higher cost of capital."
+    "why": "Wrong. With correlation 1, beta would be 30% / 20% = 1.5, giving a cost of capital above 10%."
    },
    {
     "id": "d",
     "text": "Microsoft stock would need to have a beta that is equal to 0.",
-    "why": "β = 0 gives the risk-free rate, not 10%."
+    "why": "Wrong. Beta 0 gives the risk-free rate, not 10%."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Under the CAPM, r_E = E[R_M] iff β = 1. With σ = 30% and σ_M = 20%, this requires a correlation of ρ = β σ_M/σ = 2/3.",
+  "explanation": "In plain words: the CAPM says cost of equity = r_f + beta × (market return − r_f). If beta is exactly 1, this becomes r_f + market return − r_f = the market return, 10%. So Microsoft needs a beta of 1 – meaning it moves, on average, one-for-one with the market. Remember: beta = 1 → same expected return as the market.",
   "case": "qz-t8-msft"
  },
  {
@@ -864,27 +864,27 @@
    {
     "id": "a",
     "text": "No. The expected return of this portfolio is lower than the S&P 500 because it contains bonds; use the historical excess return of the new index to estimate the risk premium.",
-    "why": "Correct: the risk premium must belong to the chosen market proxy."
+    "why": "Correct. Adding bonds makes the market portfolio safer, so its premium is lower. Estimate it from the new index's own history."
    },
    {
     "id": "b",
     "text": "Yes. The market risk premium is a property of the economy, not of the index used.",
-    "why": "The risk premium is tied to the proxy – betas and premium must refer to the same portfolio."
+    "why": "Wrong. The premium belongs to the specific portfolio used as 'the market' – a different portfolio has a different premium."
    },
    {
     "id": "c",
     "text": "No. The expected return of this portfolio is higher than the S&P 500 because it contains bonds; use the S&P 500 premium plus the bond yield.",
-    "why": "Bonds are less risky than stocks, so the broader portfolio has a lower expected return."
+    "why": "Wrong. Bonds are LESS risky than stocks, so adding them lowers the expected return, not raises it."
    },
    {
     "id": "d",
     "text": "No. The expected return of this portfolio is lower because it contains small stocks; use the risk-free rate as the premium.",
-    "why": "The key difference is the bonds, and a zero premium makes no sense."
+    "why": "Wrong. The key change is adding bonds, and a premium equal to the risk-free rate makes no sense."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "The market risk premium is E[R_M] − r_f of the portfolio you use as the market. Adding bonds lowers the risk and the expected return of the proxy, so its premium is smaller than the S&P 500's. Estimate it from the historical excess return of that broader index (and measure betas against the same index)."
+  "explanation": "In plain words: in the CAPM, the 'market' and its risk premium must belong together. A portfolio of stocks AND bonds is safer than the S&P 500 (only stocks), so it has a lower expected return and a smaller risk premium. You can't reuse the S&P 500 premium. Instead, estimate the premium from the past excess returns of the new, broader index – and measure betas against that same index. Remember: premium and betas must refer to the same market portfolio."
  }
 ]

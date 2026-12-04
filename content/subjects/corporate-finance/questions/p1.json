@@ -18,28 +18,28 @@
       {
         "id": "a",
         "text": "The risk of the two stocks is systematic only.",
-        "why": "Systematic risk would show up in the market portfolio, but the market's volatility here is zero."
+        "why": "Wrong. If the risk were systematic, the market as a whole would fluctuate. But the two stocks cancel each other out, so the market does not move at all."
       },
       {
         "id": "b",
         "text": "The risk of the two stocks is idiosyncratic only.",
-        "why": "Correct: the two stocks' risks cancel exactly in the 50/50 market portfolio, so all of their risk is diversifiable (idiosyncratic)."
+        "why": "Correct. The two stocks always move in opposite directions by the same amount, so in the market (50/50) their movements cancel completely. All their risk can be diversified away – that is idiosyncratic risk."
       },
       {
         "id": "c",
         "text": "The risk of the two stocks is both systematic and idiosyncratic.",
-        "why": "There is no systematic component: the market portfolio has zero volatility, so no risk is left after diversification."
+        "why": "Wrong. There is no systematic part: after combining the two stocks into the market, zero risk is left."
       },
       {
         "id": "d",
         "text": "We do not have enough information to conclude whether the stocks' risk is idiosyncratic and/or systematic.",
-        "why": "Equal market caps, equal volatilities and ρ = −1 are enough to compute the market's volatility (zero) and conclude."
+        "why": "Wrong. The information is enough: same size, same volatility and perfectly opposite movements mean the market's risk is exactly zero."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Systematic risk is the risk of the market portfolio; idiosyncratic risk is the part of a stock's risk that cancels out in the market. Here the market is 50/50 in the two stocks. With equal volatilities and ρ = −1: σ_M = |0.5σ − 0.5σ| = 0, so the market has no risk at all. Every bit of each stock's risk disappears in the market – it is purely idiosyncratic, and each stock's beta is zero."
+    "explanation": "In plain words: systematic risk is the risk you still have when you hold the whole market; idiosyncratic risk is the part that disappears when you diversify. Here the market consists of just these two stocks, 50/50. They have the same volatility and always move in exactly opposite directions (ρ = −1): when one gains 10%, the other loses 10%. Together, the market never moves – its volatility is zero. So nothing is left after diversification: all of the stocks' risk is idiosyncratic. Remember: systematic risk = whatever risk the market portfolio still has."
   },
   {
     "type": "mc",
@@ -60,28 +60,28 @@
       {
         "id": "a",
         "text": "The volatility of a portfolio will differ, depending on the correlation between the securities in the portfolio.",
-        "why": "Correct: the cross term 2x₁x₂ρσ₁σ₂ makes portfolio volatility depend on the correlation – lower correlation, lower volatility."
+        "why": "Correct. Correlation measures how much the stocks move together. If they often move in opposite directions, gains and losses cancel and the portfolio swings less – so volatility depends on correlation."
       },
       {
         "id": "b",
         "text": "We say a portfolio is an efficient portfolio whenever it is possible to find another portfolio that is better in terms of either expected return or volatility.",
-        "why": "This describes an INEFFICIENT portfolio. Efficient means no other portfolio offers a higher return for the same risk (or lower risk for the same return)."
+        "why": "Wrong. This describes an INEFFICIENT portfolio: if you can find a better one, yours is not efficient. Efficient means nothing better exists."
       },
       {
         "id": "c",
         "text": "We can rule out some efficient portfolios because they represent inferior investment choices.",
-        "why": "We rule out INefficient portfolios. Efficient portfolios are the candidates investors choose from."
+        "why": "Wrong. We rule out INefficient portfolios, because a better alternative exists. Efficient portfolios are exactly the ones worth choosing from."
       },
       {
         "id": "d",
         "text": "Correlation between individual assets in a portfolio affects the expected return of a portfolio.",
-        "why": "The expected return is the weighted average of the individual expected returns; correlation does not appear in that formula."
+        "why": "Wrong. The expected return is just the weighted average of the individual expected returns. How the stocks move together does not change that average."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Portfolio variance: σ_P² = x₁²σ₁² + x₂²σ₂² + 2x₁x₂ρσ₁σ₂. The correlation only enters through the cross term, so it affects volatility but not the expected return, which is always the weighted average x₁E[R₁] + x₂E[R₂]. A portfolio is efficient if NO other portfolio is better in both expected return and volatility."
+    "explanation": "In plain words: the expected return of a portfolio is simply the weighted average of the stocks' expected returns – how the stocks move together does not matter for it. The risk (volatility) is different: if stocks do not move in lockstep, their ups and downs partly cancel, so the portfolio is less risky. The lower the correlation, the more they cancel. Remember: correlation changes the risk of a portfolio, never its expected return. An 'efficient' portfolio is one that cannot be beaten: no other portfolio offers more return for the same risk."
   },
   {
     "type": "mc",
@@ -102,28 +102,28 @@
       {
         "id": "a",
         "text": "As we increase the fraction invested in the efficient portfolio, we increase our expected return but not our risk proportionately.",
-        "why": "Volatility rises exactly proportionately: σ = x × σ_T. Return and risk grow together along a straight line."
+        "why": "Wrong. Risk grows exactly in proportion: if you double the share in the risky portfolio, you double the volatility too. Return and risk rise together along a straight line."
       },
       {
         "id": "b",
         "text": "If we increase the fraction invested in the efficient portfolio beyond 100%, we are short selling the risk-free investment.",
-        "why": "Correct: x > 1 means a negative weight 1 − x in the risk-free asset, i.e. borrowing (short selling the risk-free investment) to invest more than 100% in the efficient portfolio."
+        "why": "Correct. Investing more than 100% of your money in the risky portfolio is only possible if you borrow the difference. Borrowing at the risk-free rate is the same as holding a negative amount ('short selling') of the risk-free investment."
       },
       {
         "id": "c",
         "text": "To earn the highest possible expected return for any level of volatility, we must find the portfolio that generates the flattest possible line when combined with the risk-free investment.",
-        "why": "We look for the STEEPEST line (highest Sharpe ratio), which gives the most return per unit of volatility. A flat line is the worst choice."
+        "why": "Wrong. We want the STEEPEST line – the most extra return for each unit of risk. A flat line gives the least return per unit of risk."
       },
       {
         "id": "d",
         "text": "Only aggressive investors should invest in the tangency portfolio.",
-        "why": "All investors hold the tangency portfolio; conservative investors simply combine it with more of the risk-free asset."
+        "why": "Wrong. Every investor holds the tangency portfolio. Cautious investors just combine it with more of the safe asset."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "With a risk-free asset, every portfolio is x in the efficient (tangency) portfolio and 1 − x risk-free: E[R] = r_f + x(E[R_T] − r_f) and σ = xσ_T. Both return and risk scale linearly with x. The best line is the steepest one (highest Sharpe ratio), and everyone holds the tangency portfolio – they only choose x."
+    "explanation": "In plain words: when you can lend or borrow at the risk-free rate, you only need ONE risky portfolio – the best one (the tangency portfolio, with the highest return per unit of risk). Cautious investors put part of their money in it and the rest in the risk-free asset. Bold investors borrow and put more than 100% of their money into it. Return and risk both grow in a straight line with the share you invest. Remember: everyone holds the same risky portfolio; people only differ in how much of it they hold."
   },
   {
     "type": "mc",
@@ -144,33 +144,33 @@
       {
         "id": "a",
         "text": "Since the Sharpe ratio is above one, it offers a good risk-return trade-off.",
-        "why": "The ratio is 0.9, not above one – and 'one' is not a meaningful benchmark anyway."
+        "why": "Wrong. The Sharpe ratio is 0.9, so it is not above one – and 'above one' is not a meaningful test anyway."
       },
       {
         "id": "b",
         "text": "Since the Sharpe ratio is below one, it offers a poor risk-return trade-off.",
-        "why": "Below one does not mean poor: Sharpe ratios are judged relative to alternatives, not against one."
+        "why": "Wrong. A value below one is not automatically poor. Sharpe ratios are compared with other investments, not with the number 1."
       },
       {
         "id": "c",
         "text": "Since the Sharpe ratio is above one, it outperforms the risk-free investment.",
-        "why": "The ratio is 0.9, not above one. Outperforming the risk-free asset only requires a positive ratio."
+        "why": "Wrong. The ratio is 0.9, not above one. To beat the risk-free rate you only need a ratio above zero."
       },
       {
         "id": "d",
         "text": "Since the Sharpe ratio is below one, it underperforms the risk-free investment.",
-        "why": "A ratio of 0.9 is positive: the fund's expected return (12%) is above the risk-free rate (3%)."
+        "why": "Wrong. 0.9 is positive: the fund is expected to earn 12%, which is more than the risk-free 3%."
       },
       {
         "id": "e",
         "text": "Since the Sharpe ratio is positive, it outperforms the risk-free investment.",
-        "why": "Correct: a positive Sharpe ratio (0.9) means E[R] > r_f, so the fund is expected to beat the risk-free investment."
+        "why": "Correct. The ratio is (12% − 3%) / 10% = 0.9 > 0. A positive value means the fund's expected return is above the risk-free rate."
       }
     ],
     "correct": [
       "e"
     ],
-    "explanation": "Sharpe ratio = (E[R] − r_f) / σ = (12% − 3%) / 10% = 0.9. It measures excess return per unit of volatility. There is no threshold at one: the ratio is used to compare investments (higher is better). A positive Sharpe ratio simply means the expected return exceeds the risk-free rate."
+    "explanation": "In plain words: the Sharpe ratio tells you how much return above the safe rate you get for each unit of risk. Here: (12% − 3%) / 10% = 0.9. There is no magic threshold at 1 – you use the Sharpe ratio to compare investments (higher is better). A positive Sharpe ratio simply means the fund is expected to earn more than the risk-free rate. Remember: Sharpe ratio = (expected return − risk-free rate) / volatility."
   },
   {
     "type": "mc",
@@ -191,43 +191,43 @@
       {
         "id": "a",
         "text": "6%",
-        "why": "Correct: slope of the SML = market risk premium = 9% − 3% = 6%."
+        "why": "Correct. The slope of the SML is the extra return per unit of beta, i.e. the market risk premium: 9% − 3% = 6%."
       },
       {
         "id": "b",
         "text": "9%",
-        "why": "9% is the market's expected return; you forgot to subtract the risk-free rate."
+        "why": "Wrong. 9% is the market's total expected return. The slope is the EXTRA return over the risk-free rate: subtract 3%."
       },
       {
         "id": "c",
         "text": "0.25",
-        "why": "0.25 does not follow from the data; the slope is the market risk premium."
+        "why": "Wrong. 0.25 does not come from any correct formula here. The slope is the market risk premium (6%)."
       },
       {
         "id": "d",
         "text": "0.3",
-        "why": "0.3 = (9% − 3%) / 20% is the market's Sharpe ratio – the slope of the CML (return vs. volatility), not of the SML."
+        "why": "Wrong. 0.3 = (9% − 3%) / 20% is the market's Sharpe ratio. It is the slope of a different line (return vs. volatility), not of the SML (return vs. beta)."
       },
       {
         "id": "e",
         "text": "0.45",
-        "why": "0.45 = 9% / 20% divides the total return by volatility – neither the SML slope nor a correct Sharpe ratio."
+        "why": "Wrong. 0.45 = 9% / 20% divides the total return by volatility – that is not a meaningful slope here."
       },
       {
         "id": "f",
         "text": "3",
-        "why": "3 = 9% / 3% is a ratio of returns with no economic meaning here."
+        "why": "Wrong. 3 = 9% / 3% just divides two returns; it has no economic meaning here."
       },
       {
         "id": "g",
         "text": "None of the proposed alternatives is close to the slope of the SML.",
-        "why": "The correct slope (6%) is among the options."
+        "why": "Wrong. The correct slope, 6%, is among the options."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The SML plots expected return against BETA. Its intercept is r_f and its slope is the market risk premium: E[R_M] − r_f = 9% − 3% = 6%. Volatility plays no role here – dividing by σ_M = 20% gives the slope of the CML (Sharpe ratio of the market, 0.3)."
+    "explanation": "In plain words: the security market line (SML) shows which return a stock should earn for a given beta (its market risk). It starts at the risk-free rate (beta 0) and goes up by the market risk premium for each 1 of beta. Market risk premium = market return − risk-free rate = 9% − 3% = 6%. So the slope is 6%. The volatility of 20% is a distractor – it matters for a different line, the capital market line. Remember: SML slope = E[R_M] − r_f."
   },
   {
     "type": "mc",
@@ -248,43 +248,43 @@
       {
         "id": "a",
         "text": "15.6%",
-        "why": "15.6% = 3% + 1.4 × 9% treats 9% (r_f + premium) as the premium – the premium is already 6%."
+        "why": "Wrong. 15.6% = 3% + 1.4 × 9% treats 9% as the premium. But 6% already IS the premium – there is nothing to add."
       },
       {
         "id": "b",
         "text": "13.8%",
-        "why": "13.8% does not follow from the CAPM with these inputs (it would need a beta of 1.8)."
+        "why": "Wrong. 13.8% does not follow from these numbers (it would need a beta of 1.8)."
       },
       {
         "id": "c",
         "text": "11.4%",
-        "why": "Correct: 3% + 1.4 × 6% = 11.4%."
+        "why": "Correct. 3% + 1.4 × 6% = 3% + 8.4% = 11.4%."
       },
       {
         "id": "d",
         "text": "10.2%",
-        "why": "10.2% = 6% + 1.4 × 3% swaps the risk-free rate and the market risk premium."
+        "why": "Wrong. 10.2% = 6% + 1.4 × 3% mixes up the two numbers: beta multiplies the premium (6%), not the risk-free rate."
       },
       {
         "id": "e",
         "text": "8.4%",
-        "why": "8.4% = 1.4 × 6% is only the stock's risk premium; you forgot to add the risk-free rate."
+        "why": "Wrong. 8.4% = 1.4 × 6% is only the extra return for risk. You still have to add the risk-free 3%."
       },
       {
         "id": "f",
         "text": "7.2%",
-        "why": "7.2% = 3% + 1.4 × 3% uses the risk-free rate as the premium."
+        "why": "Wrong. 7.2% = 3% + 1.4 × 3% multiplies beta by the risk-free rate instead of by the market risk premium."
       },
       {
         "id": "g",
         "text": "None of the proposed alternatives is close to the required return.",
-        "why": "11.4% is among the options."
+        "why": "Wrong. The correct value, 11.4%, is among the options."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "CAPM: E[R_i] = r_f + β_i × (E[R_M] − r_f). The question already gives the market risk PREMIUM (6%), so you multiply it directly by beta: 3% + 1.4 × 6% = 3% + 8.4% = 11.4%."
+    "explanation": "In plain words: the CAPM says: required return = risk-free rate + beta × market risk premium. Beta tells you how strongly the stock moves with the market – 1.4 means 40% more than the market. Careful: the question already gives the PREMIUM (6%), not the market return. So: 3% + 1.4 × 6% = 3% + 8.4% = 11.4%. Remember: if you are given the market return, subtract r_f first; if you are given the premium, use it directly."
   },
   {
     "type": "mc",
@@ -305,28 +305,28 @@
       {
         "id": "a",
         "text": "Most investors prefer to buy and hold rather than actively trade.",
-        "why": "Buy-and-hold is exactly what the CAPM implies: the market portfolio rarely changes, so investors trade rarely."
+        "why": "Wrong. Buying and holding is exactly what the CAPM predicts: everyone holds the market, which needs hardly any trading."
       },
       {
         "id": "b",
         "text": "One investor in the market is very large relative to all the others.",
-        "why": "Size differences do not break the model as long as investors are price takers in competitive markets – the question does not say the large investor moves prices."
+        "why": "Wrong. A large investor is no problem as long as he cannot move prices by himself – nothing in the question says he does."
       },
       {
         "id": "c",
         "text": "Very few stocks exist.",
-        "why": "The CAPM does not require many stocks; it works with any number of securities."
+        "why": "Wrong. The CAPM works with any number of stocks, few or many."
       },
       {
         "id": "d",
         "text": "A significant number of investors excludes highly polluting firms from their portfolios.",
-        "why": "Correct: these investors do not choose purely by mean and variance, so they do not hold the efficient (tangency) portfolio – the market portfolio need not be efficient."
+        "why": "Correct. These investors avoid stocks for ethical reasons, not because of return or risk. That breaks the assumption that everyone holds the best (efficient) portfolio."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "The CAPM assumes (1) investors trade at competitive prices and can borrow/lend at r_f, (2) they hold only efficient portfolios – i.e. they care only about expected return and volatility – and (3) they have homogeneous expectations. Then everyone holds the tangency portfolio and it equals the market portfolio. Excluding stocks for non-financial (ethical) reasons breaks assumption 2."
+    "explanation": "In plain words: the CAPM assumes that all investors pick portfolios ONLY by expected return and risk, trade at the same market prices, can borrow and lend at the risk-free rate, and agree on the numbers. Then everybody ends up holding the same best portfolio – the market. If many investors leave out certain stocks for other reasons (e.g. ethics), they no longer choose purely by return and risk, so the market portfolio need not be the best one. Remember: CAPM investors care only about return and volatility."
   },
   {
     "type": "mc",
@@ -347,38 +347,38 @@
       {
         "id": "a",
         "text": "No, negative risk premiums are impossible, there is clearly an error in the estimation.",
-        "why": "Realized excess returns can of course be negative over a decade; there is no 'error' in the data. The point is that one decade is too short to estimate the expectation."
+        "why": "Wrong. Realized returns can easily be negative for a decade – that is not an error. The issue is that ten years is too short to estimate the expected value."
       },
       {
         "id": "b",
         "text": "No, to get a reliable estimate of an expected return we need much more data.",
-        "why": "Correct: ten years of noisy returns give a very imprecise estimate of the expected return – much longer samples are needed."
+        "why": "Correct. Returns are so volatile that ten years of data give a very rough estimate of the expected return. You need much longer data series."
       },
       {
         "id": "c",
         "text": "No, it is generally not advisable to use historical returns to infer the risk premium for the CAPM formula.",
-        "why": "Historical returns ARE a standard way to estimate the premium – but only with long data series."
+        "why": "Wrong. Using historical returns is the standard way to estimate the premium – you just need a long enough history."
       },
       {
         "id": "d",
         "text": "Yes, during this time period the risk premium is negative.",
-        "why": "The REALIZED premium was negative, but the CAPM needs the EXPECTED premium, which investors would never set below zero for bearing market risk."
+        "why": "Wrong. The RESULT in that period was negative, but investors still EXPECTED a positive premium. Nobody would hold risky stocks expecting to earn less than the safe rate."
       },
       {
         "id": "e",
         "text": "Yes, the data shows that the risk premium on the market proxy is negative.",
-        "why": "The data show a negative realized return over one period; that is not the expected risk premium."
+        "why": "Wrong. The data show one bad outcome, not what investors expected. The CAPM needs the expected premium."
       },
       {
         "id": "f",
         "text": "Yes, ten years is a sufficiently long time period to infer a risk premium.",
-        "why": "Ten years is far too short: the standard error of the average return is several percentage points."
+        "why": "Wrong. Ten years is far too short: with such volatile returns the estimate can be off by several percentage points."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "The market risk premium in the CAPM is an EXPECTED (ex-ante) return. Realized returns scatter widely around it: with ~20% annual volatility, a 10-year average has a standard error of about 20%/√10 ≈ 6%. So one bad decade (1999–2009 included two crashes) says little about the expected premium. Historical estimates need long samples – and even then they are imprecise."
+    "explanation": "In plain words: the CAPM needs the EXPECTED market risk premium – what investors expect to earn on average for bearing market risk. What actually happened in one decade can be far from that, because stock returns swing a lot (about ±20% per year). An average over only 10 years is therefore very imprecise (roughly ±6 percentage points). One bad decade with two crashes tells us little about what investors expect. Remember: estimate the premium from long data series, and don't confuse 'what happened' with 'what was expected'."
   },
   {
     "type": "mc",
@@ -399,28 +399,28 @@
       {
         "id": "a",
         "text": "Yes, because stock return correlations are usually positive, Tesla's beta must be above one and thus its cost of equity is larger than 10%.",
-        "why": "A positive correlation is not enough: β = 2ρ is above one only if ρ > 0.5."
+        "why": "Wrong. A positive correlation is not enough. Beta = 2 × correlation, so it is only above one if the correlation exceeds 0.5."
       },
       {
         "id": "b",
         "text": "No, because markets are efficient, Tesla's stock cannot have an expected return higher than the market and thus its equity cost of capital must be below 10%.",
-        "why": "Efficient markets do not cap expected returns at the market's: stocks with β > 1 have higher expected returns than the market."
+        "why": "Wrong. Efficient markets do not limit returns to the market's 10%. Stocks with a beta above 1 should earn more than the market."
       },
       {
         "id": "c",
         "text": "Yes, higher volatility means more risk, so Tesla is riskier than the market and should therefore have an equity cost of capital larger than 10%.",
-        "why": "Total volatility includes diversifiable risk, which is not rewarded. Only systematic risk (beta) is priced."
+        "why": "Wrong. Part of Tesla's volatility is company-specific and disappears in a diversified portfolio. Investors are not rewarded for that part – only for market risk (beta)."
       },
       {
         "id": "d",
         "text": "No, volatility includes diversifiable risk, and so Tesla's beta could be below or above one. Thus, we cannot say whether Tesla's equity cost of capital is larger than 10%.",
-        "why": "Correct: part of Tesla's 40% volatility is diversifiable. β = 2ρ can be below or above one, so the cost of equity can be below or above 10%."
+        "why": "Correct. Some of Tesla's 40% volatility can be diversified away. Its beta (= 2 × correlation) could be above or below one, so its cost of equity could be above or below 10%."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "The cost of capital depends on beta, not on total volatility: β_i = ρ_{i,M} × σ_i / σ_M. Here β = ρ × 40% / 20% = 2ρ. Tesla's beta is above one only if its correlation with the market exceeds 0.5. Without knowing ρ, we cannot say whether its cost of equity is above 10%."
+    "explanation": "In plain words: the cost of capital depends only on the risk you CANNOT diversify away – measured by beta. Total volatility also contains company-specific ups and downs that disappear in a diversified portfolio, and investors are not paid for those. Beta = correlation with the market × (stock volatility / market volatility) = ρ × 40% / 20% = 2ρ. If Tesla's correlation with the market is above 0.5, beta is above 1; otherwise below. Since we don't know the correlation, we cannot say. Remember: high volatility ≠ high beta."
   },
   {
     "type": "mc",
@@ -441,43 +441,43 @@
       {
         "id": "a",
         "text": "8.72%",
-        "why": "8.72% = 0.6 × 12% + 0.4 × 3.8% is the after-tax WACC, not the cost of debt."
+        "why": "Wrong. 8.72% mixes equity and debt costs – it is the after-tax WACC, not the cost of debt."
       },
       {
         "id": "b",
         "text": "5%",
-        "why": "5% is the PRE-tax cost of debt; you forgot the tax deduction of interest."
+        "why": "Wrong. 5% is the cost before tax. Because interest lowers taxes, the true cost after tax is lower."
       },
       {
         "id": "c",
         "text": "12%",
-        "why": "12% is the equity cost of capital."
+        "why": "Wrong. 12% is the cost of equity, not of debt."
       },
       {
         "id": "d",
         "text": "9.2%",
-        "why": "9.2% = 0.6 × 12% + 0.4 × 5% is the pre-tax WACC."
+        "why": "Wrong. 9.2% is the WACC before taxes (a mix of 12% and 5%), not the cost of debt."
       },
       {
         "id": "e",
         "text": "7.08%",
-        "why": "7.08% = 0.4 × 12% + 0.6 × 3.8% is a WACC with the weights swapped."
+        "why": "Wrong. 7.08% is a WACC with the weights of debt and equity swapped."
       },
       {
         "id": "f",
         "text": "3.8%",
-        "why": "Correct: 5% × (1 − 0.24) = 3.8%."
+        "why": "Correct. 5% × (1 − 0.24) = 3.8%: of every 5 euros of interest, 1.20 euros come back as tax savings."
       },
       {
         "id": "g",
         "text": "None of the proposed values is close to the correct solution.",
-        "why": "3.8% is among the options."
+        "why": "Wrong. The correct value, 3.8%, is among the options."
       }
     ],
     "correct": [
       "f"
     ],
-    "explanation": "Interest is tax-deductible, so each euro of interest costs the firm only (1 − τ) euros after tax. After-tax cost of debt = r_D × (1 − τ) = 5% × (1 − 0.24) = 3.8%. The market cap and debt amounts are only needed for the WACC, not for this question."
+    "explanation": "In plain words: interest is a tax-deductible expense. If the firm pays EUR 5 of interest, its taxable profit falls by EUR 5 and it saves 24% × 5 = EUR 1.20 of tax. So the interest really costs only 5 − 1.20 = EUR 3.80. As a rate: 5% × (1 − 0.24) = 3.8%. The market cap and the amount of debt are not needed – they would only matter for the WACC. Remember: after-tax cost of debt = r_D × (1 − tax rate)."
   },
   {
     "type": "mc",
@@ -498,28 +498,28 @@
       {
         "id": "a",
         "text": "The cost of capital of unlevered equity is equal to the cost of capital of levered equity plus a risk premium that depends on the debt-equity ratio.",
-        "why": "Reversed: levered equity is the riskier one, so r_E is above r_U, not the other way round."
+        "why": "Wrong. This is reversed: the equity WITH debt (levered) is riskier, so its cost is higher than that of unlevered equity, not lower."
       },
       {
         "id": "b",
         "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity plus a risk premium that depends on the debt-equity ratio.",
-        "why": "Correct: r_E = r_U + (D/E)(r_U − r_D) – the extra premium grows with D/E."
+        "why": "Correct. Shareholders of a levered firm bear the business risk plus extra risk from the debt. Their required return is r_U plus a premium that grows with the debt-to-equity ratio."
       },
       {
         "id": "c",
         "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity plus a risk premium that depends on the risk of the cash flow stream.",
-        "why": "The premium for leverage depends on D/E (financial risk). The risk of the cash flows is already reflected in r_U."
+        "why": "Wrong. The risk of the business cash flows is already in r_U. The EXTRA premium comes from leverage (the D/E ratio)."
       },
       {
         "id": "d",
         "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity minus a discount that depends on the debt-equity ratio.",
-        "why": "Leverage makes equity riskier, so there is a premium, not a discount."
+        "why": "Wrong. Debt makes equity riskier, so shareholders want a premium, not a discount."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "MM Proposition II (perfect markets): r_E = r_U + (D/E) × (r_U − r_D). Levered equity bears the business risk plus the financial risk from leverage, so its cost of capital is r_U plus a premium that grows with the debt-equity ratio. The WACC stays equal to r_U."
+    "explanation": "In plain words: borrowing makes the shareholders' position riskier. The firm's business risk stays the same, but the debt holders are paid first – so all the ups and downs land on a smaller equity cushion. Shareholders therefore demand a higher return, and the more debt per unit of equity (D/E), the higher it gets. MM Proposition II: r_E = r_U + (D/E) × (r_U − r_D), where r_U is the return on the firm without debt. Remember: more debt → riskier equity → higher cost of equity."
   },
   {
     "type": "mc",
@@ -540,28 +540,28 @@
       {
         "id": "a",
         "text": "In a perfect capital market, the total value of a firm's securities equals the market value of the cash flows generated by its assets.",
-        "why": "True (MM I): the securities together are claims on the asset cash flows, so their total value equals the value of those cash flows."
+        "why": "True statement, so not the answer. Debt and equity together are claims on the same cash flows, so together they are worth exactly what those cash flows are worth."
       },
       {
         "id": "b",
         "text": "Investors can replicate the leverage of a firm by borrowing on their own account (homemade leverage).",
-        "why": "True: investors can borrow on their own account to replicate the firm's leverage, which is why leverage cannot add value."
+        "why": "True statement, so not the answer. Investors can borrow themselves to copy the firm's leverage ('homemade leverage') – that is why leverage cannot add value."
       },
       {
         "id": "c",
         "text": "A leveraged recapitalization raises the share price in a perfect market because debt is cheaper than equity.",
-        "why": "False – so this is the answer: in a perfect market the recap does not change the share price. The cheaper debt is offset by a higher cost of equity (MM II)."
+        "why": "This is the FALSE statement, so it is the answer. In a perfect market a leveraged recap does not raise the share price: debt is cheaper, but it makes equity riskier and more expensive, and the two effects cancel."
       },
       {
         "id": "d",
         "text": "If capital structure matters, it must stem from a market imperfection.",
-        "why": "True: MM shows capital structure is irrelevant in perfect markets, so any effect must come from an imperfection (taxes, distress costs, agency, information)."
+        "why": "True statement, so not the answer. Since capital structure does not matter in a perfect market, any effect must come from an imperfection such as taxes or bankruptcy costs."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "MM I: in perfect markets firm value depends only on the cash flows of the assets, not on how they are split between debt and equity. Investors can create any leverage themselves (homemade leverage), so the firm cannot create value by changing it. A leveraged recap therefore leaves the share price unchanged: debt is cheaper, but the cost of equity rises just enough to offset it.",
+    "explanation": "In plain words: Modigliani–Miller say that in a perfect market, the value of a firm comes only from its business (its cash flows), not from how it is financed. Splitting the same pie into debt and equity does not make the pie bigger. Investors can borrow on their own if they want more leverage, so they won't pay extra for a firm that does it for them. Debt looks cheaper, but borrowing makes the remaining equity riskier and more expensive – the two effects cancel. Remember: in a perfect market, financing cannot create value.",
     "extra": true
   },
   {
@@ -583,28 +583,28 @@
       {
         "id": "a",
         "text": "Its price rises and its expected return falls until the alpha is zero.",
-        "why": "Correct: buying pressure raises the price; with the same expected payoff the expected return falls until it equals the required return (α = 0)."
+        "why": "Correct. Buying pushes the price up. Paying more for the same future payoffs means a lower expected return – until alpha is zero."
       },
       {
         "id": "b",
         "text": "Its price falls and its expected return rises until the alpha is zero.",
-        "why": "Buying pushes the price up, not down."
+        "why": "Wrong. Buying pushes the price UP, not down."
       },
       {
         "id": "c",
         "text": "Its price and its expected return both rise.",
-        "why": "Price and expected return move in opposite directions: paying more for the same cash flows lowers the return."
+        "why": "Wrong. Price and expected return move in opposite directions: paying more for the same cash flows lowers your return."
       },
       {
         "id": "d",
         "text": "Nothing: in efficient markets a positive alpha persists.",
-        "why": "In efficient markets a positive alpha is competed away quickly – that is what efficiency means."
+        "why": "Wrong. In efficient markets such bargains disappear quickly because investors compete for them."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Alpha = expected return − required return (from the SML). A positive alpha means the stock is too cheap for its risk. Investors buy it, which pushes up today's price. With unchanged expected future cash flows, a higher price means a lower expected return – until the alpha is zero and the stock lies on the SML.",
+    "explanation": "In plain words: alpha is the extra return a stock is expected to earn above what its risk requires. A positive alpha means the stock is a bargain. Investors buy it, which pushes its price up. But if you pay more for the same future cash flows, your return gets lower. This continues until the bargain is gone: the expected return equals the required return and alpha is zero. Remember: higher price → lower expected return.",
     "extra": true
   },
   {
@@ -626,28 +626,28 @@
       {
         "id": "a",
         "text": "Existing shareholders lose because earnings are spread over more shares.",
-        "why": "This is the dilution fallacy: the new shareholders pay a fair price, so the cash brought in offsets the extra shares."
+        "why": "Wrong. This is the dilution fallacy: the new shareholders pay a fair price, and that cash exactly makes up for the extra shares."
       },
       {
         "id": "b",
         "text": "Issuing shares at their fair market value does not dilute value; gains or losses come only from the NPV of the investment.",
-        "why": "Correct: issuing at market value is a zero-NPV transaction; value per share only changes with the NPV of the investment."
+        "why": "Correct. A fair-price issue gives the firm cash worth exactly as much as the new shares. Shareholders only gain or lose through the NPV of the investment – here zero."
       },
       {
         "id": "c",
         "text": "The share price falls in proportion to the number of new shares issued.",
-        "why": "The firm's value rises by the cash raised, in proportion to the new shares – the price per share stays the same."
+        "why": "Wrong. The firm's value rises by the cash it receives, so value per share stays the same."
       },
       {
         "id": "d",
         "text": "Earnings per share always rise after an equity issue.",
-        "why": "EPS can rise or fall depending on the project's earnings – but EPS changes do not drive value in perfect markets anyway."
+        "why": "Wrong. EPS can go up or down depending on what the project earns – and in a perfect market EPS changes do not change value anyway."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "In perfect capital markets, new shares issued at the fair market price bring in exactly as much cash as they are worth. Existing shareholders' value per share is unchanged (no dilution). The share price only changes through the NPV of what the money is used for – here NPV = 0, so the price stays the same.",
+    "explanation": "In plain words: if new shareholders pay the fair market price, the firm receives exactly as much cash as the new shares are worth. Existing shareholders lose nothing – the cake gets bigger by exactly the size of the new slices. A common mistake is to think earnings are 'spread over more shares' (dilution), but the new cash offsets that. What changes value is only what the firm does with the money: a project with NPV = 0 adds nothing and loses nothing. Remember: issuing shares at a fair price is a zero-NPV deal.",
     "extra": true
   },
   {
@@ -669,28 +669,28 @@
       {
         "id": "a",
         "text": "A negative portfolio weight; the remaining weights then add up to more than one.",
-        "why": "Correct: the shorted stock gets a negative weight, and the proceeds increase the other positions, so their weights add up to more than one."
+        "why": "Correct. A short position gets a negative weight. Because you invest the cash from the short sale elsewhere, the other weights add up to more than one."
       },
       {
         "id": "b",
         "text": "A weight above one.",
-        "why": "A weight above one is the LONG position financed by a short sale (or borrowing), not the short position itself."
+        "why": "Wrong. A weight above one is the LONG position you buy with the extra cash, not the short position itself."
       },
       {
         "id": "c",
         "text": "A weight of zero, because no own money is invested.",
-        "why": "A short position is a real exposure: if the price rises you lose. Its weight is negative, not zero."
+        "why": "Wrong. A short position is a real bet: if the price rises, you lose. It has a negative weight, not zero."
       },
       {
         "id": "d",
         "text": "A position in the risk-free asset.",
-        "why": "A short in the risk-free asset is borrowing; a short in a stock is a negative weight in that stock."
+        "why": "Wrong. Shorting the risk-free asset means borrowing money. Shorting a stock is a negative weight in that stock."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Portfolio weights are measured relative to your own money and always sum to one. A short sale gives you a negative position (you owe the stock) and cash you can invest elsewhere. Example: EUR 100 own money, short EUR 50 of stock A → weight −0.5; you invest EUR 150 in other assets → weight 1.5. Total: −0.5 + 1.5 = 1.",
+    "explanation": "In plain words: a portfolio weight says which share of your own money sits in each position, and the weights always add up to 1. When you short a stock, you sell a stock you don't own (you owe it). That is a negative position – its weight is negative. The money from the short sale lets you invest more than your own money elsewhere. Example: you have EUR 100, short EUR 50 of stock A (weight −0.5) and invest EUR 150 in stock B (weight 1.5). Total: −0.5 + 1.5 = 1.",
     "extra": true
   },
   {
@@ -1450,28 +1450,28 @@
       {
         "id": "a",
         "text": "Because corporations pay taxes on their profits before interest payments are deducted, interest expenses reduce the amount of corporate tax firms must pay.",
-        "why": "False – so this is the answer: taxes are paid on profits AFTER interest has been deducted. That is exactly why interest lowers the tax bill."
+        "why": "This is the FALSE statement, so it is the answer. Taxes are paid on profits AFTER interest is deducted – that is exactly why interest lowers the tax bill."
       },
       {
         "id": "b",
         "text": "In general, the gain to investors from the tax deductibility of interest payments is referred to as the interest tax shield.",
-        "why": "True: the interest tax shield is the gain from deducting interest – τ_C × interest each year."
+        "why": "True statement, so not the answer. The money investors gain because interest is tax-deductible is called the interest tax shield (tax rate × interest each year)."
       },
       {
         "id": "c",
         "text": "The interest tax shield is the additional amount that a firm would have paid in taxes if it were not levered.",
-        "why": "True: equivalently, it is the extra tax the firm would pay without leverage."
+        "why": "True statement, so not the answer. Seen the other way round: it is the extra tax the firm would pay if it had no debt."
       },
       {
         "id": "d",
         "text": "As Modigliani and Miller made clear in their original work, capital structure does not matter in perfect capital markets. Thus, if capital structure does matter, then it must stem from a market imperfection.",
-        "why": "True: MM shows capital structure is irrelevant in perfect markets, so any effect must come from an imperfection such as taxes."
+        "why": "True statement, so not the answer. In a perfect market financing does not matter, so if it matters in reality, it must be because of an imperfection such as taxes."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The false statement reverses the order: firms pay tax on their profits AFTER interest has been deducted – that is exactly why interest lowers the tax bill. The two definitions of the interest tax shield are correct, and the MM statement is right too: any effect of capital structure must come from an imperfection such as taxes."
+    "explanation": "In plain words: firms first pay interest and THEN pay tax on what is left. Because interest is deducted before tax, more debt means a lower tax bill. The tax saved each year (tax rate × interest) is called the interest tax shield – it is what the firm would have paid in extra tax without debt. Statement a gets the order wrong (taxes 'before interest'), so it is false. Remember: interest is paid before tax, so debt saves taxes."
   },
   {
     "type": "mc",
@@ -1497,28 +1497,28 @@
       {
         "id": "a",
         "text": "The option to convert the bond into stock is valuable, hence its price will be lower and its yield higher.",
-        "why": "A valuable option for the holder RAISES the price investors are willing to pay, which lowers the yield."
+        "why": "Wrong. A right that benefits the investor makes the bond MORE valuable, so its price is higher and its yield lower."
       },
       {
         "id": "b",
         "text": "The option to convert the bond into stock is valuable, hence its price will be higher and its yield lower.",
-        "why": "Correct: investors hold the option to convert the bond into shares. They pay more for this right, so the price is higher and the yield lower."
+        "why": "Correct. The investor gets a valuable right to convert into shares and pays extra for it. A higher price for the same coupons means a lower yield."
       },
       {
         "id": "c",
         "text": "The option to convert stock into bonds is valuable, hence its price will be higher and its yield lower.",
-        "why": "Reversed direction: a convertible bond can be converted into STOCK, not stock into bonds."
+        "why": "Wrong. The conversion goes the other way: you convert the bond INTO shares, not shares into bonds."
       },
       {
         "id": "d",
         "text": "The option to convert the bond into stock is valuable, hence its price will be higher and its yield higher.",
-        "why": "Price and yield move in opposite directions: a higher price for the same promised payments means a lower yield."
+        "why": "Wrong. Price and yield always move in opposite directions: paying more for the same payments means earning a lower yield."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "The investor holds the conversion option (a warrant on the firm's stock). An option is worth something to whoever holds it, so investors pay more for the bond: higher price, lower yield. Converting 'stock into bonds' reverses the direction of the conversion."
+    "explanation": "In plain words: a convertible bond is a normal bond plus a right for the investor to swap it into shares. If the share price rises a lot, the investor converts and profits. Such a right is worth money, so investors pay more for a convertible than for an ordinary bond with the same coupons. A higher price for the same promised payments means a lower yield. Remember: the option belongs to the investor → higher price → lower yield."
   },
   {
     "type": "mc",
@@ -1544,28 +1544,28 @@
       {
         "id": "a",
         "text": "To pay out excess cash and reduce leverage.",
-        "why": "A buyback pays out cash, but it INCREASES leverage: equity falls while debt stays the same."
+        "why": "Wrong. A buyback does pay out cash, but it INCREASES leverage: equity falls while debt stays the same."
       },
       {
         "id": "b",
         "text": "To signal to investors that the stock is overvalued.",
-        "why": "Firms buy back shares when they think the stock is UNDERvalued; buying overvalued shares would destroy value for remaining shareholders."
+        "why": "Wrong. Firms buy back shares when they think the stock is CHEAP. Buying expensive shares would hurt the remaining shareholders."
       },
       {
         "id": "c",
         "text": "To increase voting power at the upcoming annual general meeting.",
-        "why": "Repurchased (treasury) shares carry no votes, so the firm itself gains no voting power."
+        "why": "Wrong. Shares the firm holds itself (treasury shares) cannot vote, so the firm gains no voting power."
       },
       {
         "id": "d",
         "text": "To distribute excess liquidity and optimize the capital structure.",
-        "why": "Correct: a buyback distributes excess cash and, by reducing equity, moves the firm towards a higher (target) leverage."
+        "why": "Correct. The buyback pays out excess cash, and because equity shrinks, the firm moves toward a higher target leverage."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "A buyback pays out excess cash and, because equity falls, raises leverage (not reduces it) – a way to adjust the capital structure. It signals that managers think the stock is UNDERvalued, and repurchased shares carry no votes."
+    "explanation": "In plain words: in a share buyback the firm uses spare cash to buy its own shares. That pays cash out to shareholders, and because equity shrinks while debt stays, the firm becomes more levered – a way to move toward a target capital structure. Managers buy back shares when they think the shares are cheap (undervalued), not expensive. Shares the firm holds itself have no voting rights. Remember: buyback = pay out cash + higher leverage + 'our stock is cheap' signal."
   },
   {
     "type": "short",
@@ -1694,28 +1694,28 @@
       {
         "id": "a",
         "text": "Downside exposure is larger with a short put since the downside is unlimited.",
-        "why": "A short put loses at most the strike price: the share cannot fall below zero."
+        "why": "Wrong. A short put loses at most the strike price, because a share price cannot fall below zero."
       },
       {
         "id": "b",
         "text": "Downside exposure is larger with a short call since the downside is unlimited.",
-        "why": "Correct: the writer of a call must sell at K a share whose price has no ceiling, so the loss −max(S_T − K; 0) is unlimited."
+        "why": "Correct. With a short call you must deliver the share at K, no matter how high its price climbs – and there is no upper limit, so the possible loss is unlimited."
       },
       {
         "id": "c",
         "text": "Downside exposure is larger with a short put since the downside can be as large as the strike price.",
-        "why": "The short put's loss is indeed capped at K – which makes it SMALLER than the unlimited loss of a short call."
+        "why": "Wrong. The short put's loss is indeed capped at K – but that is SMALLER than the unlimited loss of a short call."
       },
       {
         "id": "d",
         "text": "Downside exposure is larger with a short call since the downside can be as large as the strike price.",
-        "why": "The short call is the riskier position, but its loss is not capped at K – it is unlimited."
+        "why": "Wrong. The short call is the riskier position, but its loss is not capped at K – it is unlimited."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Short call payoff = −max(S_T − K; 0): the higher the share price, the bigger the loss, with no limit. Short put payoff = −max(K − S_T; 0): the worst case is S_T = 0, a loss of K. So the short call has more downside exposure.",
+    "explanation": "In plain words: if you SELL (write) an option, you take on the obligation, and your worst case is what the buyer gains. Short call: you must sell the share at the strike price K, however high the market price is. The share price has no upper limit, so your loss has no limit either. Short put: you must buy the share at K. The worst case is that the share becomes worthless – you lose at most K. Remember: short call = unlimited loss; short put = loss of at most the strike price.",
     "pitfalls": [
       "Mixing up the two: the put's loss is limited because a share price cannot become negative."
     ]

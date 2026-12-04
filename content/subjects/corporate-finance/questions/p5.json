@@ -23,48 +23,48 @@
       {
         "id": "a",
         "text": "None of the proposed alternatives is close to your total return.",
-        "why": "4.21% is among the options."
+        "why": "Wrong. The correct value, 4.21%, is among the options."
       },
       {
         "id": "b",
         "text": "0%",
-        "why": "Your position gained value and you received dividends, so the return is not zero."
+        "why": "Wrong. You ended with more money than you started with (and got dividends), so the return isn't zero."
       },
       {
         "id": "c",
         "text": "-3.08%",
-        "why": "Negative returns are wrong: you end with EUR 2,110.23 after investing EUR 2,025."
+        "why": "Wrong. You end with EUR 2,110.23 after paying EUR 2,025 – that's a gain, not a loss."
       },
       {
         "id": "d",
         "text": "3.70%",
-        "why": "3.70% = 2,100 / 2,025 − 1 forgets the EUR 10.23 of dividends."
+        "why": "Wrong. 3.70% = 2,100 / 2,025 − 1 forgets the EUR 10.23 of dividends."
       },
       {
         "id": "e",
         "text": "-4.21%",
-        "why": "The sign is wrong: you end with more money (EUR 2,110.23) than you invested (EUR 2,025)."
+        "why": "Wrong. Right number, wrong sign: you end with MORE money than you paid, so the return is positive."
       },
       {
         "id": "f",
         "text": "3.14%",
-        "why": "3.14% does not follow from the data; after the split you hold 50 shares at EUR 42 plus EUR 10.23 dividends."
+        "why": "Wrong. 3.14% doesn't come out of the numbers. After the split you hold 50 shares at EUR 42, plus EUR 10.23 of dividends."
       },
       {
         "id": "g",
         "text": "4.21%",
-        "why": "Correct: (50 × 42 + 10.23) / (100 × 20.25) − 1 = 2,110.23 / 2,025 − 1 = 4.21%."
+        "why": "Correct. (50 × 42 + 10.23) / (100 × 20.25) − 1 = 2,110.23 / 2,025 − 1 = 4.21%."
       },
       {
         "id": "h",
         "text": "-3.20%",
-        "why": "Negative returns are wrong: you end with EUR 2,110.23 after investing EUR 2,025."
+        "why": "Wrong. You end with EUR 2,110.23 after paying EUR 2,025 – that's a gain, not a loss."
       }
     ],
     "correct": [
       "g"
     ],
-    "explanation": "After the reverse split you hold 100 / 2 = 50 shares worth 50 × 42.00 = EUR 2,100. With the dividends: (2,100 + 10.23) / (100 × 20.25) − 1 = 2,110.23 / 2,025 − 1 = 4.21%.",
+    "explanation": "In plain words: compare what you have at the end with what you paid. You paid 100 × 20.25 = EUR 2,025. A 1:2 reverse split swaps every 2 old shares for 1 new one, so your 100 shares became 50 – but each is now worth more (EUR 42). Your shares are worth 50 × 42 = EUR 2,100, plus EUR 10.23 of dividends = EUR 2,110.23. Return = 2,110.23 / 2,025 − 1 = 4.21%. Remember: after a split, count the shares you actually hold now.",
     "steps": [
       {
         "title": "Shares after the split",
@@ -118,33 +118,33 @@
       {
         "id": "a",
         "text": "When comparing the intertemporal performance of different investments.",
-        "why": "Correct: the CAGR shows the actual compounded growth over a past period, so it is the fair basis to compare historical performance."
+        "why": "Correct. The CAGR shows the real compounded growth over the past period, so it's the fair way to compare how investments performed."
       },
       {
         "id": "b",
         "text": "When determining the short-term performance of an investment.",
-        "why": "For a single short period there is nothing to compound; the simple period return suffices."
+        "why": "Wrong. For one short period there is nothing to compound – the simple return of that period is enough."
       },
       {
         "id": "c",
         "text": "When estimating an investment's expected return over a future horizon.",
-        "why": "The best estimate of next period's expected return is the ARITHMETIC average of past returns."
+        "why": "Wrong. For an expected return next period, the arithmetic average of past returns is the better estimate."
       },
       {
         "id": "d",
         "text": "When estimating the required return of an investment.",
-        "why": "The required return comes from a risk model such as the CAPM, not from the CAGR."
+        "why": "Wrong. The required return comes from a risk model like the CAPM, not from past growth."
       },
       {
         "id": "e",
         "text": "When computing the risk-free rate of return.",
-        "why": "The risk-free rate is read from government bond yields, not computed as a CAGR."
+        "why": "Wrong. The risk-free rate is read off government bond yields; it isn't calculated as a CAGR."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The CAGR (geometric average) describes the actual growth of an investment over a past period, so it is the right measure to compare the historical performance of different investments over time. The arithmetic average is the better estimate of the expected return over the next period."
+    "explanation": "In plain words: the CAGR answers 'by what constant rate per year did my money actually grow?' Example: +50% then −50% gives an arithmetic average of 0%, but you really lost 25% (100 → 150 → 75); the CAGR shows that loss. So to compare how well different investments actually did over the past, use the CAGR. To guess next year's expected return, the arithmetic average of past returns is the better estimate. Remember: CAGR = what really happened over several years; arithmetic average = best guess for one future year."
   },
   {
     "type": "mc",
@@ -170,33 +170,33 @@
       {
         "id": "a",
         "text": "The diversification effect exists when the expected return of a portfolio is lower than the weighted average expected return of the individual stocks that compose it.",
-        "why": "Diversification concerns VOLATILITY. The expected return of a portfolio always equals the weighted average of the expected returns."
+        "why": "Wrong. Diversification lowers volatility, not return. The expected return is always exactly the weighted average."
       },
       {
         "id": "b",
         "text": "The risk premium of an investment represents the excess volatility of an investment relative to the market portfolio.",
-        "why": "A risk premium is an excess RETURN over the risk-free rate, not excess volatility."
+        "why": "Wrong. A risk premium is extra RETURN above the risk-free rate, not extra volatility."
       },
       {
         "id": "c",
         "text": "In finance, the variance of a return is also referred to as its volatility.",
-        "why": "Volatility is the standard deviation – the square root of the variance."
+        "why": "Wrong. Volatility is the square root of the variance (the standard deviation), not the variance itself."
       },
       {
         "id": "d",
         "text": "All statements are false. (Select only in case all other statements are indeed false.)",
-        "why": "One statement is true (perfect positive correlation), so not all are false."
+        "why": "Wrong. Statement e is true, so not all statements are false."
       },
       {
         "id": "e",
         "text": "When two stocks are perfectly and positively correlated, the portfolio volatility equals the weighted average volatility of the two stocks.",
-        "why": "Correct: with ρ = +1 there is no diversification and σ_P = x₁σ₁ + x₂σ₂."
+        "why": "Correct. If the stocks always move exactly together, nothing cancels out, so the portfolio volatility is just the weighted average."
       }
     ],
     "correct": [
       "e"
     ],
-    "explanation": "With ρ = +1 there is no diversification: σp = x1σ1 + x2σ2. The other statements are wrong: diversification concerns volatility, the expected return is always the weighted average; the risk premium is an excess return, not excess volatility; volatility is the standard deviation, the square root of the variance."
+    "explanation": "In plain words: diversification lowers RISK only when stocks don't move perfectly together. If they always move exactly together (correlation +1), combining them doesn't cancel anything – the portfolio's volatility is simply the weighted average. Watch the vocabulary: a portfolio's expected return is always the weighted average; a risk premium is extra RETURN (not extra volatility); volatility is the square root of the variance (the standard deviation), not the variance itself. Remember: correlation +1 → no diversification benefit."
   },
   {
     "type": "mc",
@@ -222,33 +222,33 @@
       {
         "id": "a",
         "text": "Since the Sharpe ratio of the UCL Fund is positive, it underperforms the risk-free asset.",
-        "why": "A positive Sharpe ratio means the fund's expected return is ABOVE the risk-free rate – it outperforms it."
+        "why": "Wrong. A positive Sharpe ratio means the fund is expected to earn MORE than the risk-free rate, not less."
       },
       {
         "id": "b",
         "text": "Since the Sharpe ratio of the UCL Fund is above one, it outperforms the PL Fund.",
-        "why": "UCL's Sharpe ratio is 0.80, which is below one and below PL's 1.00."
+        "why": "Wrong. UCL's Sharpe ratio is 0.80 – below one and below PL's 1.00."
       },
       {
         "id": "c",
         "text": "Since the Sharpe ratio of the UCL Fund is below one, it underperforms the risk-free asset.",
-        "why": "A positive Sharpe ratio (0.80) means UCL beats the risk-free asset; 'below one' is irrelevant for that."
+        "why": "Wrong. UCL's Sharpe ratio is positive, so it beats the risk-free asset. Being below one doesn't change that."
       },
       {
         "id": "d",
         "text": "Since the Sharpe ratio of the UCL Fund is above one, it offers an acceptable risk-return trade-off relative to the PL Fund.",
-        "why": "UCL's Sharpe ratio is 0.80, not above one."
+        "why": "Wrong. UCL's Sharpe ratio is 0.80, not above one."
       },
       {
         "id": "e",
         "text": "Since the Sharpe ratio of the UCL Fund is below one, it offers a poor risk-return trade-off relative to the PL Fund.",
-        "why": "Correct: 0.80 < 1.00, so UCL offers less excess return per unit of risk than the PL Fund."
+        "why": "Correct. UCL: 0.80, PL: 1.00. UCL gives less extra return per unit of risk, so its trade-off is worse."
       }
     ],
     "correct": [
       "e"
     ],
-    "explanation": "Sharpe UCL = (10% − 2%) / 10% = 0.80; Sharpe PL = (14% − 2%) / 12% = 1.00. UCL's ratio is below one and below PL's, so it offers less excess return per unit of risk than the PL Fund. A positive Sharpe ratio means the fund beats the risk-free rate, so both 'underperforms the risk-free asset' statements are wrong.",
+    "explanation": "In plain words: the Sharpe ratio = extra return above the risk-free rate per unit of risk. UCL: (10% − 2%) / 10% = 0.80. PL: (14% − 2%) / 12% = 1.00. UCL gives less extra return per unit of risk than PL, so its trade-off is worse. Note: 'above or below one' isn't a magic threshold – what matters is the comparison. And any POSITIVE Sharpe ratio means the fund is expected to beat the risk-free rate. Remember: compare Sharpe ratios; higher is better.",
     "steps": [
       {
         "title": "Sharpe ratios",
@@ -284,43 +284,43 @@
       {
         "id": "a",
         "text": "0.08",
-        "why": "Correct: slope of the SML = market risk premium = 10% − 2% = 8% = 0.08."
+        "why": "Correct. Slope of the SML = market risk premium = 10% − 2% = 8% = 0.08."
       },
       {
         "id": "b",
         "text": "0.06",
-        "why": "0.06 does not follow from the data; the premium is 10% − 2% = 8%."
+        "why": "Wrong. 0.06 doesn't come out of the numbers; the premium is 10% − 2% = 8%."
       },
       {
         "id": "c",
         "text": "0.3",
-        "why": "0.3 is close to the CML slope (8% / 25% = 0.32), which plots return against volatility – not the SML."
+        "why": "Wrong. 0.3 is close to 8% / 25% = 0.32, the slope of the CML (return vs. volatility) – not the SML."
       },
       {
         "id": "d",
         "text": "0.24",
-        "why": "0.24 does not follow from the data; the slope of the SML is the market risk premium."
+        "why": "Wrong. 0.24 doesn't come out of the numbers; the slope of the SML is the market risk premium."
       },
       {
         "id": "e",
         "text": "None of the proposed alternatives is a good estimate for slope of the SML.",
-        "why": "0.08 is among the options."
+        "why": "Wrong. The correct value, 0.08, is among the options."
       },
       {
         "id": "f",
         "text": "0.42",
-        "why": "0.42 does not follow from the data; the slope of the SML is the market risk premium."
+        "why": "Wrong. 0.42 doesn't come out of the numbers; the slope of the SML is the market risk premium."
       },
       {
         "id": "g",
         "text": "4",
-        "why": "4 = 8% / 2% is a ratio of returns with no meaning here."
+        "why": "Wrong. 4 = 8% / 2% divides two returns – it has no meaning here."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The SML plots expected return against beta; its slope is the market risk premium E(RM) − rf = 10% − 2% = 8% = 0.08. The volatility is irrelevant here – (10% − 2%) / 25% = 0.32 would be the slope of the CML.",
+    "explanation": "In plain words: the security market line (SML) shows the return a stock should earn for its beta. It starts at the risk-free rate (beta 0) and rises by the market risk premium for each 1 of beta. So its slope = market return − risk-free rate = 10% − 2% = 8% = 0.08. The volatility (25%) is a distractor – it belongs to the CML, a different line that plots return against volatility. Remember: SML slope = market risk premium.",
     "pitfalls": [
       "Dividing by the market volatility – that gives the slope of the CML, not of the SML."
     ]
@@ -349,43 +349,43 @@
       {
         "id": "a",
         "text": "1.75",
-        "why": "1.75 would imply an expected return of 2% + 1.75 × 8% = 16%."
+        "why": "Wrong. A beta of 1.75 would give 2% + 1.75 × 8% = 16%, not 12%."
       },
       {
         "id": "b",
         "text": "1.50",
-        "why": "1.50 = 12% / 8% forgets to subtract r_f from the stock's return."
+        "why": "Wrong. 1.50 = 12% / 8% forgets to subtract the risk-free rate from the stock's return first."
       },
       {
         "id": "c",
         "text": "1.25",
-        "why": "Correct: β = (12% − 2%) / (10% − 2%) = 10% / 8% = 1.25."
+        "why": "Correct. (12% − 2%) / (10% − 2%) = 10% / 8% = 1.25."
       },
       {
         "id": "d",
         "text": "1.20",
-        "why": "1.20 = 12% / 10% divides the raw returns without subtracting r_f."
+        "why": "Wrong. 1.20 = 12% / 10% divides the raw returns without subtracting the risk-free rate."
       },
       {
         "id": "e",
         "text": "None of the proposed alternatives is as good estimate for LandMarks' beta.",
-        "why": "1.25 is among the options."
+        "why": "Wrong. The correct value, 1.25, is among the options."
       },
       {
         "id": "f",
         "text": "2.00",
-        "why": "2.00 would imply an expected return of 2% + 2 × 8% = 18%."
+        "why": "Wrong. A beta of 2 would give 2% + 2 × 8% = 18%, not 12%."
       },
       {
         "id": "g",
         "text": "1.00",
-        "why": "A beta of 1 would give the market return of 10%, not 12%."
+        "why": "Wrong. A beta of 1 would give exactly the market return of 10%, not 12%."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "CAPM: 12% = 2% + β × (10% − 2%) → β = 10% / 8% = 1.25.",
+    "explanation": "In plain words: here we run the CAPM backwards. CAPM: expected return = risk-free rate + beta × (market return − risk-free rate). Fill in: 12% = 2% + beta × (10% − 2%), so 10% = beta × 8%, and beta = 10% / 8% = 1.25. Check: 2% + 1.25 × 8% = 12% ✓. Remember: beta = (stock return − r_f) / (market return − r_f).",
     "pitfalls": [
       "Dividing 12% by 10% (gives 1.20) – both returns must be taken in excess of the risk-free rate."
     ]
@@ -414,33 +414,33 @@
       {
         "id": "a",
         "text": "Because stock prices only change very rarely.",
-        "why": "Stock prices change constantly; what matters is that a value-weighted portfolio rebalances itself automatically when prices move."
+        "why": "Wrong. Prices change all the time. The point is that a value-weighted portfolio adjusts itself automatically when prices move."
       },
       {
         "id": "b",
         "text": "Investors should trade very rarely because the market portfolio changes very rarely.",
-        "why": "Correct: the market portfolio is value-weighted, so price changes adjust its weights automatically – trading is only needed when its composition changes."
+        "why": "Correct. Since everyone holds the market and its weights follow prices automatically, you only need to trade when the market's composition changes – which is rare."
       },
       {
         "id": "c",
         "text": "Because investors seek to minimize transaction costs, even though they should trade every period.",
-        "why": "The CAPM does not say investors should trade every period: holding the market requires almost no rebalancing."
+        "why": "Wrong. The CAPM doesn't say you should trade every period – holding the market needs almost no trading."
       },
       {
         "id": "d",
         "text": "The CAPM is about pricing, it implies nothing about trading.",
-        "why": "The CAPM implies that every investor holds the market portfolio (plus r_f) – a clear statement about portfolio choice and trading."
+        "why": "Wrong. The CAPM does say something about trading: everyone holds the market portfolio, which needs almost no trading."
       },
       {
         "id": "e",
         "text": "Because trades take too long to be executed.",
-        "why": "Execution speed is not part of the CAPM's reasoning."
+        "why": "Wrong. How fast trades are executed plays no role in the CAPM."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Under the CAPM every investor holds the market portfolio (combined with the risk-free asset). The market portfolio is value-weighted, so its weights move automatically with prices – investors only need to trade when the composition of the market changes (new issues, buybacks, delistings), which happens rarely."
+    "explanation": "In plain words: the CAPM says everyone holds the market portfolio – every stock in proportion to its market value. When a stock's price goes up, its share of the market goes up automatically, and so does its share of your portfolio. So you don't need to trade when prices change; the portfolio stays 'right' by itself. You only trade when the market itself changes – new shares issued, buybacks, firms leaving the exchange – and that's rare. Remember: a value-weighted portfolio rebalances itself."
   },
   {
     "type": "mc",
@@ -466,28 +466,28 @@
       {
         "id": "a",
         "text": "The best estimate for the cost of debt is a firm's weighted-average yield to maturity across all debt instruments.",
-        "why": "False – so this is the answer: the YTM is the PROMISED return. With default risk the expected return (cost of debt) is lower: r_D ≈ y − p × L."
+        "why": "This is the FALSE statement, so it is the answer. The yield is the PROMISED return. Because the firm might default, lenders expect less – so the yield overstates the cost of debt."
       },
       {
         "id": "b",
         "text": "A firm's equity and debt should be estimated at their market value.",
-        "why": "True: WACC weights use market values, which reflect what investors could get today."
+        "why": "True statement, so not the answer. Weights use market values, because they show what investors could get today."
       },
       {
         "id": "c",
         "text": "The WACC represents the weighted average after-tax return required by the capital providers on the assets of a firm.",
-        "why": "True: the WACC is the weighted average after-tax return capital providers require on the firm's assets."
+        "why": "True statement, so not the answer. That's exactly what the WACC is: the average after-tax return the firm's investors require."
       },
       {
         "id": "d",
         "text": "The cost of equity can be estimated using historical price data, albeit with some error.",
-        "why": "True: the cost of equity can be estimated with historical data (e.g. CAPM beta regressions), with estimation error."
+        "why": "True statement, so not the answer. You can estimate the cost of equity from past prices (e.g. via a beta regression), though with some error."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "The yield to maturity is the promised return, which assumes that all payments are made. With default risk, the expected return to debtholders – the cost of debt – is lower: rD = y − p × L. The YTM is therefore an upper bound, not the best estimate (especially for risky debt).",
+    "explanation": "In plain words: the WACC is the average return all investors (shareholders and lenders) require, using market values as weights. Careful with debt: the yield to maturity is what the firm PROMISES to pay if everything goes well. If there's a chance of default, lenders expect to get less on average: expected return ≈ yield − default probability × loss rate. So the yield overstates the true cost of debt, especially for risky firms. Remember: cost of debt = expected return, not the promised yield.",
     "pitfalls": [
       "Treating the YTM as the expected return – it is only the return if the firm never defaults."
     ]
@@ -516,28 +516,28 @@
       {
         "id": "a",
         "text": "To estimate the NPV of the project, one should discount revenues and costs separately, as they have different risk profiles.",
-        "why": "Correct: revenues move with the market (high beta), fixed costs do not (beta ≈ 0). Different risk → discount each stream at its own rate."
+        "why": "Correct. Revenues move with the economy, fixed costs don't. Because their risk differs, each should be discounted at its own rate."
       },
       {
         "id": "b",
         "text": "The risk of the project is lower than what it would have been with variable costs.",
-        "why": "Fixed costs create operating leverage, which makes the remaining cash flow MORE sensitive to revenues – the project is riskier."
+        "why": "Wrong. Fixed costs don't shrink when revenue falls, so profits swing MORE – the project is riskier."
       },
       {
         "id": "c",
         "text": "The beta of those costs is equal to the beta of the project.",
-        "why": "Fixed costs have a beta near zero; the project beta is higher because of operating leverage."
+        "why": "Wrong. Fixed costs have a beta near zero; the project's beta is higher."
       },
       {
         "id": "d",
         "text": "To estimate the NPV of the project, one should discount its cash flows at the risk-free rate.",
-        "why": "Revenues are risky, so discounting everything at r_f would overstate the NPV. Only the fixed costs are (nearly) risk-free."
+        "why": "Wrong. Revenues are risky, so discounting everything at the risk-free rate would make the project look too good."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Fixed costs do not move with the market (their beta is close to zero), while revenues do. Because the two streams have different risk, they should be discounted at different rates. Fixed costs create operating leverage, which INCREASES the project's beta – so the project is not less risky. The cost beta is not the project beta, and the risk-free rate is the wrong discount rate."
+    "explanation": "In plain words: revenues go up and down with the economy, so they are risky (high beta). Fixed costs are the same whatever happens, so they are almost risk-free (beta ≈ 0). Things with different risk should be discounted at different rates – so discount revenues and costs separately. Also note: fixed costs make the project RISKIER, not safer (operating leverage): if revenue drops 10%, profit drops by much more, because costs don't fall with it. Remember: different risk → different discount rate."
   },
   {
     "type": "mc",
@@ -563,38 +563,38 @@
       {
         "id": "a",
         "text": "7.00%",
-        "why": "7.00% does not result from market-value weights 50/80 and 30/80."
+        "why": "Wrong. 7.00% doesn't come out of the WACC formula with weights 50/80 and 30/80."
       },
       {
         "id": "b",
         "text": "8.12%",
-        "why": "8.12% = 6.25% + 30/80 × 5% is the PRE-tax WACC; you forgot the interest tax deduction."
+        "why": "Wrong. 8.12% forgets that interest saves taxes – it's the WACC before tax."
       },
       {
         "id": "c",
         "text": "7.56%",
-        "why": "Correct: 50/80 × 10% + 30/80 × 5% × 0.7 = 6.25% + 1.31% = 7.56%."
+        "why": "Correct. 50/80 × 10% + 30/80 × 5% × 0.7 = 6.25% + 1.31% = 7.56%."
       },
       {
         "id": "d",
         "text": "7.84%",
-        "why": "7.84% does not result from market-value weights 50/80 and 30/80."
+        "why": "Wrong. 7.84% doesn't come out of the WACC formula with weights 50/80 and 30/80."
       },
       {
         "id": "e",
         "text": "None of the proposed alternatives is close to the WACC.",
-        "why": "7.56% is among the options."
+        "why": "Wrong. The correct value, 7.56%, is among the options."
       },
       {
         "id": "f",
         "text": "7.28%",
-        "why": "7.28% does not result from market-value weights 50/80 and 30/80."
+        "why": "Wrong. 7.28% doesn't come out of the WACC formula with weights 50/80 and 30/80."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "V = 50 + 30 = 80. WACC = 50/80 × 10% + 30/80 × 5% × (1 − 0.30) = 6.25% + 1.3125% = 7.56%.",
+    "explanation": "In plain words: the WACC is the average cost of the firm's money, weighted by market values. Total = 50 + 30 = 80, so 50/80 = 62.5% is equity and 30/80 = 37.5% is debt. Interest saves taxes, so debt really costs 5% × (1 − 0.30) = 3.5%. WACC = 0.625 × 10% + 0.375 × 3.5% = 6.25% + 1.31% = 7.56%. Remember: WACC = E/V × r_E + D/V × r_D × (1 − tax rate).",
     "steps": [
       {
         "title": "Weights",
@@ -636,33 +636,33 @@
       {
         "id": "a",
         "text": "In perfect capital markets, increasing the debt-to-equity ratio of a firm increases its value by the present value of all interest payments.",
-        "why": "In PERFECT markets (no taxes) leverage does not change firm value at all. Even with taxes, only the PV of the tax shield is gained – not all interest."
+        "why": "Wrong. In a perfect market (no taxes) debt doesn't change firm value at all. Even with taxes, only the taxes saved on interest add value – not all the interest."
       },
       {
         "id": "b",
         "text": "In perfect capital markets, the WACC of a firm does not depend on its debt-to-equity ratio, even though its cost of equity rises with leverage.",
-        "why": "Correct: the WACC equals r_U at every leverage; the rising cost of equity offsets the cheaper debt (MM II)."
+        "why": "Correct. The cost of equity rises with debt, but that exactly offsets the cheaper debt, so the WACC stays the same."
       },
       {
         "id": "c",
         "text": "In perfect capital markets, financing choices can help increase the NPV of an investment project.",
-        "why": "In perfect markets financing is a zero-NPV activity; it cannot change a project's NPV."
+        "why": "Wrong. In a perfect market financing neither creates nor destroys value, so it can't raise a project's NPV."
       },
       {
         "id": "d",
         "text": "Because debt is cheaper than equity, replacing equity by debt lowers the WACC in perfect capital markets.",
-        "why": "Cheaper debt makes the remaining equity riskier and more expensive; the WACC stays the same."
+        "why": "Wrong. Adding cheap debt makes equity riskier and more expensive, so the WACC stays the same."
       },
       {
         "id": "e",
         "text": "Increasing leverage lowers the risk of a firm's equity.",
-        "why": "More leverage makes equity RISKIER: the same business risk is borne by a smaller equity cushion."
+        "why": "Wrong. More debt makes equity RISKIER, because the same business risk is carried by less equity."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "MM: without taxes the WACC equals the unlevered cost of capital rU at every leverage. Cheaper debt is exactly offset by the higher cost of equity (MM II: rE = rU + D/E × (rU − rD)). Leverage raises equity risk, and financing cannot change the NPV of a project in perfect markets.",
+    "explanation": "In plain words: in a perfect market (no taxes, no bankruptcy costs), how a firm is financed doesn't change its value or its overall cost of capital (WACC). Debt is cheaper, but borrowing makes the remaining equity riskier – the same business risk now sits on a smaller equity cushion – so equity becomes more expensive. The two effects cancel exactly. Therefore financing can't make a project more valuable either. Remember: in a perfect market, the WACC stays constant no matter how much debt.",
     "extra": true
   },
   {
@@ -684,33 +684,33 @@
       {
         "id": "a",
         "text": "The share price stays at 100kr and AKEI has 80 million shares outstanding after the repurchase.",
-        "why": "Correct: firm value stays 10,000m kr; 2,000m kr buys 20m shares at 100kr; 8,000m kr of equity / 80m shares = 100kr."
+        "why": "Correct. Firm value stays 10,000m kr. 2,000m kr buys 20m shares; the remaining 8,000m kr of equity over 80m shares = 100 kr."
       },
       {
         "id": "b",
         "text": "The share price rises to 125kr, because the same firm value is now spread over 80 million shares.",
-        "why": "Firm value does not stay with the equity: 2,000m kr now belongs to debtholders. Equity is 8,000m kr for 80m shares – still 100kr."
+        "why": "Wrong. You can't spread the whole firm value over the shares – 2,000m kr now belongs to the lenders. Equity is 8,000m kr for 80m shares = 100 kr."
       },
       {
         "id": "c",
         "text": "The share price falls to 80kr, because the new debt reduces the value of equity.",
-        "why": "The debt reduces the TOTAL equity value, but the number of shares falls by the same proportion, so the price stays 100kr."
+        "why": "Wrong. The total equity value does fall, but the number of shares falls by the same proportion, so the price stays 100 kr."
       },
       {
         "id": "d",
         "text": "The share price stays at 100kr and AKEI still has 100 million shares outstanding.",
-        "why": "The firm bought back 20 million shares, so only 80 million remain."
+        "why": "Wrong. The firm bought back 20m shares, so only 80m remain."
       },
       {
         "id": "e",
         "text": "All statements are false. (Select only in case all other statements are indeed false.)",
-        "why": "One statement is correct."
+        "why": "Wrong. Statement a is correct."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "MM I: firm value stays 100 × 100m = 10,000m kr. After the recap, equity = 10,000 − 2,000 = 8,000m kr. AKEI buys back 2,000 / 100 = 20 million shares, leaving 80 million shares: 8,000 / 80 = 100kr. The share price does not change.",
+    "explanation": "In plain words: in a perfect market, borrowing money to buy back shares doesn't change the firm's total value: still 100 × 100m = 10,000m kr. The firm buys back 2,000 / 100 = 20m shares, so 80m remain. Of the 10,000m kr, 2,000m now belongs to the lenders, leaving 8,000m kr of equity. Per share: 8,000 / 80 = 100 kr – the price is unchanged. Remember: a fair-price buyback doesn't change the share price in a perfect market.",
     "steps": [
       {
         "title": "Firm value (MM I)",
@@ -758,33 +758,33 @@
       {
         "id": "a",
         "text": "The stock price of FF01 SA will not be affected by this announcement.",
-        "why": "Higher expected cash flows make the stock more valuable – the price must react."
+        "why": "Wrong. Higher expected cash flows make the stock worth more, so the price must react."
       },
       {
         "id": "b",
         "text": "The stock price of FF01 SA will rise gradually over the next year, giving investors a positive alpha during the whole year.",
-        "why": "In competitive markets investors act immediately; a gradual rise would leave a predictable positive alpha that traders would exploit."
+        "why": "Wrong. If the price rose slowly, everyone could profit by buying right away – so investors do exactly that and the price jumps immediately."
       },
       {
         "id": "c",
         "text": "Investors buy the stock right after the announcement, which raises its price until its alpha is close to zero.",
-        "why": "Correct: at the old price the alpha is positive; buying pushes the price up right away until the alpha is (close to) zero."
+        "why": "Correct. At the old price the stock is a bargain. Investors buy, the price rises, and the bargain (alpha) disappears."
       },
       {
         "id": "d",
         "text": "The stock price of FF01 SA will fall, because its expected return increases.",
-        "why": "Good news raises the price. A higher expected return at the old price is exactly why investors buy."
+        "why": "Wrong. Good news raises the price. The higher expected return at the old price is exactly why investors buy."
       },
       {
         "id": "e",
         "text": "All statements are false. (Select only in case all other statements are indeed false.)",
-        "why": "One statement is correct."
+        "why": "Wrong. Statement c is correct."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Good news creates a positive alpha at the old price. Investors who see it buy the stock; buying raises the price, which lowers the expected return until the alpha is gone. In competitive markets this happens quickly, at the announcement – not gradually over a year.",
+    "explanation": "In plain words: good news means the firm will make more money than expected. At the old price the stock is now a bargain (positive alpha). Investors who see this buy right away, and their buying pushes the price up until the bargain is gone (alpha ≈ 0). In competitive markets this happens quickly, at the announcement – not slowly over a year, because then everyone could easily profit by buying early. Remember: news is priced in fast; alphas don't last.",
     "extra": true
   },
   {
@@ -806,28 +806,28 @@
       {
         "id": "a",
         "text": "The YTM equals the expected return, because it is the return promised by the issuer.",
-        "why": "The YTM is what is PROMISED; with default risk what investors EXPECT to receive is lower."
+        "why": "Wrong. The YTM is what is PROMISED. With a risk of default, what lenders can expect is lower."
       },
       {
         "id": "b",
         "text": "The YTM understates the expected return, because debtholders also receive a default premium on top of it.",
-        "why": "The default premium is already inside the yield; the expected return is the yield MINUS the expected loss."
+        "why": "Wrong. The compensation for default risk is already in the yield. The expected return is the yield MINUS the expected loss."
       },
       {
         "id": "c",
         "text": "The YTM overstates the expected return, because it assumes that all promised payments are made; with default risk the expected return is lower.",
-        "why": "Correct: r_D ≈ y − p × L, so the yield overstates the expected return of risky debt."
+        "why": "Correct. The YTM assumes everything is paid. With default risk you expect less, so the yield overstates the expected return."
       },
       {
         "id": "d",
         "text": "The YTM overstates the expected return only if the bond's beta is negative.",
-        "why": "The gap between yield and expected return comes from default risk, regardless of the sign of the bond's beta."
+        "why": "Wrong. The gap comes from the risk of default, whatever the sign of the bond's beta."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "The YTM is the return if the firm pays everything it promised. With a default probability p and a loss rate L, the expected return is approximately rD = y − p × L, which is lower than the yield.",
+    "explanation": "In plain words: the yield to maturity (YTM) is the return you get if the firm pays every coupon and the full repayment as promised. But a risky firm might default and pay less. So the return you can actually EXPECT on average is lower than the yield: expected return ≈ yield − default probability × loss rate. Remember: for risky bonds, yield = promised return > expected return.",
     "extra": true
   },
   {
@@ -849,38 +849,38 @@
       {
         "id": "a",
         "text": "200.00",
-        "why": "Correct: you sell for 100 × 27 = EUR 2,700 and buy back for 100 × 25 = EUR 2,500 – gain EUR 200."
+        "why": "Correct. Sell for 100 × 27 = 2,700, buy back for 100 × 25 = 2,500 → gain EUR 200."
       },
       {
         "id": "b",
         "text": "-200.00",
-        "why": "The sign is wrong: a short position GAINS when the price falls."
+        "why": "Wrong. The sign is wrong: a short seller GAINS when the price falls."
       },
       {
         "id": "c",
         "text": "0.00",
-        "why": "The price fell by EUR 2, so the short position made money."
+        "why": "Wrong. The price fell by EUR 2, so the short position made money."
       },
       {
         "id": "d",
         "text": "2.00",
-        "why": "EUR 2 is the gain per share; you shorted 100 shares."
+        "why": "Wrong. EUR 2 is the gain per share – you shorted 100 shares."
       },
       {
         "id": "e",
         "text": "-2.00",
-        "why": "This is the gain per share with the wrong sign; the total is +EUR 200."
+        "why": "Wrong. This is the gain per share with the wrong sign; in total you gain EUR 200."
       },
       {
         "id": "f",
         "text": "None of the proposed options is close to your gain.",
-        "why": "EUR 200 is among the options."
+        "why": "Wrong. The correct value, EUR 200, is among the options."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "You receive 100 × 27 = EUR 2,700 when you sell short and pay 100 × 25 = EUR 2,500 to buy the shares back: gain = EUR 200. A short position wins when the price falls.",
+    "explanation": "In plain words: short selling = borrowing shares, selling them now, and buying them back later to return them. You profit if the price falls. Here you sell 100 shares at EUR 27 and receive EUR 2,700. A year later you buy them back at EUR 25 for EUR 2,500. You keep the difference: EUR 200. Remember: a short position gains when the price falls.",
     "pitfalls": [
       "Computing the gain per share (EUR 2) instead of on all 100 shares.",
       "Using the long-position sign: a falling price is a gain for the short seller."
@@ -1700,33 +1700,33 @@
       {
         "id": "a",
         "text": "If the only market friction is the existence of corporate income taxes, increasing the debt-to-equity ratio of a firm will increase its value by an amount equal to the present value of all interest payments.",
-        "why": "Value rises by the PV of the interest TAX SHIELD (τ_C × interest), not by the PV of all interest payments."
+        "why": "Wrong. Debt adds the value of the taxes it SAVES (tax rate × interest), not the value of all interest payments."
       },
       {
         "id": "b",
         "text": "If an optimal capital structure exists, it is the one for which the marginal cost of debt equates the marginal benefit of debt.",
-        "why": "Correct: trade-off theory – increase debt until the marginal tax benefit equals the marginal expected cost of financial distress."
+        "why": "Correct. Keep adding debt as long as the tax saving from one more euro of debt is bigger than the extra cost of possible financial distress; stop where they are equal."
       },
       {
         "id": "c",
         "text": "The tax regime applicable to individual investors (shareholders and debtholders) does not impact the tax-related incentives of debt (at the firm level).",
-        "why": "Personal taxes on interest vs. equity income change the effective tax advantage of debt (τ*), so they do matter."
+        "why": "Wrong. Personal taxes do matter: if investors pay more tax on interest than on shares, the tax advantage of debt gets smaller."
       },
       {
         "id": "d",
         "text": "In perfect capital markets, financing choices can help increase the NPV of an investment project.",
-        "why": "In perfect markets financing is a zero-NPV activity (MM); it cannot raise a project's NPV."
+        "why": "Wrong. In a perfect market financing neither creates nor destroys value, so it can't raise a project's NPV."
       },
       {
         "id": "e",
         "text": "In the presence of bankruptcy costs, increasing leverage allows to hedge existing debtholders against the risk of default of a firm.",
-        "why": "More leverage RAISES the default risk for existing debtholders – it does not hedge them."
+        "why": "Wrong. More debt makes default MORE likely for existing lenders – it doesn't protect them."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Trade-off theory: the optimal debt level is where one more euro of debt adds as much in distress costs as in tax savings. With corporate taxes only, value rises by the PV of the tax shield, not of all interest; personal taxes do matter (they give τ*); in perfect markets financing cannot raise NPV (MM); and more leverage does not hedge debtholders – it raises the default risk."
+    "explanation": "In plain words: debt has a benefit and a cost. Benefit: interest is tax-deductible, so debt saves taxes (the 'tax shield'). Cost: more debt raises the risk of financial trouble or bankruptcy, which is expensive. At first the tax saving wins; with a lot of debt the distress costs grow faster. The best (optimal) amount of debt is where one more euro of debt adds as much cost as it saves in taxes – the 'trade-off theory'. Remember: optimal debt is where the extra benefit equals the extra cost."
   },
   {
     "type": "mc",
@@ -1752,33 +1752,33 @@
       {
         "id": "a",
         "text": "1.02",
-        "why": "1.02 does not follow from TERP = (10,000 + 920) / 110 = 99.27 kr."
+        "why": "Wrong. 1.02 doesn't come out of the calculation; the price after the issue is 99.27 kr."
       },
       {
         "id": "b",
         "text": "0.73",
-        "why": "Correct: right = 100 − 99.27 = 0.73 kr per existing share."
+        "why": "Correct. Price after the issue = 10,920 / 110 = 99.27 kr, so each existing share loses 0.73 kr – the value of the right."
       },
       {
         "id": "c",
         "text": "0.08",
-        "why": "0.08 = (100 − 92) / 100 is the issue discount in percent, not the value of a right."
+        "why": "Wrong. 0.08 = (100 − 92) / 100 is the discount in percent, not the value of a right."
       },
       {
         "id": "d",
         "text": "The firm does not need to rely on an issue right to avoid the dilution effect for its current shareholders.",
-        "why": "Selling new shares below market price transfers value to new shareholders unless existing shareholders get issue rights."
+        "why": "Wrong. Without rights, selling shares below market price hands value from old to new shareholders."
       },
       {
         "id": "e",
         "text": "8.00",
-        "why": "8.00 kr is the discount per NEW share; spread over all 110m shares the price falls only to 99.27 kr."
+        "why": "Wrong. 8 kr is the discount on each NEW share. Spread over all 110m shares, the price only falls to 99.27 kr."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "TERP = (100m × 100 + 10m × 92) / 110m = 10,920 / 110 = 99.2727 kr. Value of the right per existing share = 100 − 99.2727 = 0.73 kr. Without rights, selling below the market price would transfer wealth to the new shareholders."
+    "explanation": "In plain words: if a firm sells new shares below the market price, the new shareholders get a bargain at the expense of the old shareholders. To prevent that, each existing share gets an issue right that is worth exactly the value lost. After the issue the share price is the average of old and new shares: (100m × 100 + 10m × 92) / 110m = 10,920 / 110 = 99.27 kr. Each existing share loses 100 − 99.27 = 0.73 kr, so that's what the right is worth. Remember: right value = old price − price after the issue."
   },
   {
     "type": "mc",
@@ -1804,33 +1804,33 @@
       {
         "id": "a",
         "text": "The stock price of FF01 SA will not be affected by this transaction.",
-        "why": "A dividend increase carries information (signal), so the price is likely to react."
+        "why": "Wrong. A higher dividend tells investors something about managers' expectations, so the price is likely to react."
       },
       {
         "id": "b",
         "text": "The stock price of FF01 SA will most likely increase when the dividend is effectively paid out to shareholders.",
-        "why": "The payment itself is no news: on the ex-dividend date the price FALLS by the dividend."
+        "why": "Wrong. The payout itself is no news. On the ex-dividend date the price actually FALLS by the dividend."
       },
       {
         "id": "c",
         "text": "The stock price of FF01 SA will most likely increase at the announcement of this dividend payment.",
-        "why": "Correct: firms smooth dividends, so the increase signals confidence in future earnings – the price rises at the announcement."
+        "why": "Correct. Firms only raise dividends when they expect profits to support them, so the announcement is good news and the price rises."
       },
       {
         "id": "d",
         "text": "The market will most likely react negatively to the announcement of this transaction, as a dividend payment decreases the stock price of a firm.",
-        "why": "The mechanical price drop happens on the ex-dividend date; the announcement of a higher dividend is usually good news."
+        "why": "Wrong. The mechanical price drop happens on the ex-dividend date. The announcement of a higher dividend is usually good news."
       },
       {
         "id": "e",
         "text": "All statements are false. (Select only in case all other statements are indeed false.)",
-        "why": "One statement is correct."
+        "why": "Wrong. Statement c is correct."
       }
     ],
     "correct": [
       "c"
     ],
-    "explanation": "Firms smooth dividends, so an increase signals that managers expect future earnings to sustain the higher dividend – the price rises at the announcement. The payment itself is not news: the price falls by the dividend on the ex-dividend date, not when it is paid."
+    "explanation": "In plain words: managers hate cutting dividends, so they only raise them if they are confident that future profits will be high enough to keep paying more. That's why raising the dividend is a believable good-news signal – the price tends to rise when the increase is ANNOUNCED. The actual payout is no news: on the day the shares start trading without the dividend (ex-dividend date), the price simply falls by the dividend amount. Remember: announcement = signal; payout = mechanical price drop."
   },
   {
     "type": "mc",
@@ -1856,28 +1856,28 @@
       {
         "id": "a",
         "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM should be lower.",
-        "why": "A lower price for the same promised payments means a HIGHER yield, not a lower one."
+        "why": "Wrong. A lower price for the same payments means a HIGHER yield, not a lower one."
       },
       {
         "id": "b",
         "text": "The option to redeem the bond after maturity is valuable, hence the price of the callable bond should be lower and its YTM higher.",
-        "why": "Early redemption is the issuer's right BEFORE maturity – 'after maturity' makes no sense."
+        "why": "Wrong. The issuer can repay BEFORE maturity – 'after maturity' makes no sense."
       },
       {
         "id": "c",
         "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be higher and its YTM lower.",
-        "why": "The call option belongs to the ISSUER, so investors pay less, not more."
+        "why": "Wrong. The right belongs to the ISSUER, not the investor, so investors pay less, not more."
       },
       {
         "id": "d",
         "text": "The option to redeem the bond before maturity is valuable, hence the price of the callable bond should be lower and its YTM higher.",
-        "why": "Correct: the issuer holds a valuable call option (it redeems early when rates fall), so investors pay less – lower price, higher YTM."
+        "why": "Correct. The issuer holds a valuable right to repay early, so investors pay less: lower price, higher yield."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "The issuer holds the call option (it retires the bond early when rates fall). Investors give the issuer this valuable right, so they pay less for the bond: lower price, higher YTM. Redeeming 'after maturity' makes no sense."
+    "explanation": "In plain words: a callable bond lets the ISSUER repay the bond early – which it will do when interest rates fall, so it can borrow again more cheaply. That's bad for investors: just when their bond is most attractive, it gets taken away. Since the right belongs to the issuer and hurts investors, investors pay less for a callable bond. A lower price for the same promised payments means a higher yield. Remember: issuer holds the option → lower price → higher yield."
   },
   {
     "type": "short",
@@ -2085,38 +2085,38 @@
       {
         "id": "a",
         "text": "2.00",
-        "why": "+2 is the payoff of the BUYER; the seller pays it."
+        "why": "Wrong. +2 is the payoff of the BUYER. The seller is on the other side and pays it."
       },
       {
         "id": "b",
         "text": "-1.00",
-        "why": "−1 = −2 + 1 is the profit including the premium received; the question asks for the payoff."
+        "why": "Wrong. −1 is the profit including the EUR 1 premium. The question asks only for the payoff at maturity."
       },
       {
         "id": "c",
         "text": "0.00",
-        "why": "The call is in the money (27 > 25), so the holder exercises it."
+        "why": "Wrong. The share is worth more than the strike (27 > 25), so the buyer exercises the call."
       },
       {
         "id": "e",
         "text": "1.00",
-        "why": "1 is the premium received, not the payoff."
+        "why": "Wrong. 1 is the premium the seller received at the start, not the payoff at maturity."
       },
       {
         "id": "f",
         "text": "-2.00",
-        "why": "Correct: payoff of a short call = −max(27 − 25; 0) = −EUR 2.00."
+        "why": "Correct. Short call payoff = −max(27 − 25; 0) = −EUR 2.00."
       },
       {
         "id": "d",
         "text": "None of the proposed options is close to the payoff for the investor.",
-        "why": "−2.00 is among the options."
+        "why": "Wrong. The correct value, −2.00, is among the options."
       }
     ],
     "correct": [
       "f"
     ],
-    "explanation": "At maturity the holder exercises (27 > 25) and buys at 25 a share worth 27; the seller pays the difference: payoff = −max(27 − 25; 0) = −2.00. The premium of EUR 1 was received when the call was sold, so the profit is −2 + 1 = −1.00 – but the question asks for the payoff.",
+    "explanation": "In plain words: the investor SOLD (wrote) the call, so they must sell the share at EUR 25 if the buyer wants it. The share is worth EUR 27, so the buyer exercises: the seller hands over something worth 27 and receives only 25 – a payoff of −EUR 2. The EUR 1 premium was received at the start; it counts in the profit (−2 + 1 = −1) but not in the payoff at maturity. Remember: short call payoff = −max(S − K; 0).",
     "pitfalls": [
       "Including the premium: 'payoff' excludes it, 'profit' includes it.",
       "Taking the buyer's side (+2)."

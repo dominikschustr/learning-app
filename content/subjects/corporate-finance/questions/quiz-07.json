@@ -547,28 +547,28 @@
    {
     "id": "a",
     "text": "Trading can be done at current prices.",
-    "why": "Necessary – but not the only assumption."
+    "why": "Wrong. This is needed – but it's not the only assumption, so 'all of the above' is the answer."
    },
    {
     "id": "b",
     "text": "No taxes or transactions costs.",
-    "why": "Necessary – but not the only assumption."
+    "why": "Wrong. This is needed – but it's not the only assumption, so 'all of the above' is the answer."
    },
    {
     "id": "c",
     "text": "You can borrow at the same terms as the leveraged firm.",
-    "why": "Necessary – homemade leverage must replicate the firm's debt."
+    "why": "Wrong. This is needed – but it's not the only assumption, so 'all of the above' is the answer."
    },
    {
     "id": "d",
     "text": "All of the above.",
-    "why": "Correct: the arbitrage relies on perfect capital markets – trading at current prices, no frictions, and borrowing on the firm's terms."
+    "why": "Correct. Trading at current prices, no taxes or transaction costs, and borrowing on the firm's terms are all needed."
    }
   ],
   "correct": [
    "d"
   ],
-  "explanation": "Homemade leverage replicates the levered firm only if investors can trade at current prices without taxes or transaction costs and borrow at the same rate as the firm – the MM perfect-market assumptions.",
+  "explanation": "In plain words: the arbitrage works by copying the levered firm yourself – buying shares and borrowing on your own ('homemade leverage'). That only works if you can trade at today's prices, there are no taxes or transaction costs eating up the profit, and you can borrow on the same terms as the firm. These are exactly the 'perfect market' assumptions of Modigliani–Miller. Remember: homemade leverage needs perfect markets.",
   "case": "qz-t8b-ao"
  }
 ]

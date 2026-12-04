@@ -93,28 +93,28 @@
    {
     "id": "a",
     "text": "Buy Green Leaf, NatSam and HanBel; sell Rebecca Automobile.",
-    "why": "Correct: positive alpha → expected return above the required return → buy; negative alpha → sell."
+    "why": "Correct. Green Leaf, NatSam and HanBel have positive alphas (bargains) → buy. Rebecca has a negative alpha (overpriced) → sell."
    },
    {
     "id": "b",
     "text": "Buy all four stocks – they all have positive expected returns above the risk-free rate.",
-    "why": "What matters is the expected return relative to the CAPM required return, not relative to r_f."
+    "why": "Wrong. Beating the risk-free rate isn't enough. A stock must beat the return its risk requires (CAPM)."
    },
    {
     "id": "c",
     "text": "Buy only HanBel, which has the lowest beta; sell the others.",
-    "why": "Beta alone does not decide – compare the expected return with the required return."
+    "why": "Wrong. Beta alone doesn't tell you what to do. Compare the expected return with the required return (alpha)."
    },
    {
     "id": "d",
     "text": "Sell NatSam (highest volatility) and buy the others.",
-    "why": "Volatility includes diversifiable risk and does not determine the required return."
+    "why": "Wrong. Volatility includes risk you can diversify away; it doesn't decide whether to buy or sell."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Investors buy stocks with positive alpha (they lie above the security market line) and sell those with negative alpha. Buying pressure raises the prices of Green Leaf, NatSam and HanBel until their alphas fall to zero; selling lowers Rebecca's price until its alpha is zero.",
+  "explanation": "In plain words: alpha = expected return − the return the stock should earn for its risk (CAPM). Positive alpha means the stock offers more than it should – a bargain, so buy. Negative alpha means it offers less – overpriced, so sell. Buying pushes the bargains' prices up and selling pushes the overpriced stock's price down, until all alphas are zero. Remember: positive alpha → buy; negative alpha → sell.",
   "case": "qz-t5-q1"
  },
  {
@@ -137,28 +137,28 @@
    {
     "id": "a",
     "text": "Investors should trade very rarely because the market portfolio changes very rarely. (The market portfolio is a value-weighted portfolio and thus requires no additional trading when prices change to maintain the value weights.)",
-    "why": "Correct: a value-weighted portfolio rebalances itself automatically as prices move."
+    "why": "Correct. The market portfolio is weighted by market value, so price changes adjust it automatically. You only trade when the market's composition changes, which is rare."
    },
    {
     "id": "b",
     "text": "Investors should trade every period, but because of transaction costs they will trade less often than that.",
-    "why": "The argument does not rely on transaction costs."
+    "why": "Wrong. The argument has nothing to do with transaction costs."
    },
    {
     "id": "c",
     "text": "Investors have to trade every period because they hold the market and the market changes every period.",
-    "why": "Price changes move the market weights and your weights in exactly the same way – no trade needed."
+    "why": "Wrong. When prices change, your weights and the market's weights change in exactly the same way – no trade needed."
    },
    {
     "id": "d",
     "text": "The CAPM is about pricing, it says nothing about trading.",
-    "why": "The CAPM says everyone holds the market portfolio – which has direct trading implications."
+    "why": "Wrong. The CAPM does say something about trading: everyone holds the market, which needs almost no trading."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Under the CAPM everybody holds the market portfolio. Because it is value-weighted, the weights change automatically with prices, so investors only need to trade when the set of stocks (new issues, repurchases) changes."
+  "explanation": "In plain words: the CAPM says everyone holds the market portfolio – every stock in proportion to its market value. When a stock's price goes up, its share of the market grows, and its share of your portfolio grows by exactly the same amount. So your portfolio stays in line with the market automatically, without trading. You only need to trade when the list of stocks changes (new shares issued, buybacks), and that's rare. Remember: a value-weighted portfolio rebalances itself."
  },
  {
   "type": "short",
@@ -297,28 +297,28 @@
    {
     "id": "a",
     "text": "By investing in the market portfolio, investors (the wolves) can protect themselves from being exploited by investors with better information (the sheep) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the wolves have themselves to blame for this loss.",
-    "why": "Roles reversed: the wolves are the informed traders, the sheep the uninformed."
+    "why": "Wrong. The roles are swapped: the wolves are the informed traders, the sheep the uninformed ones – and it's the sheep who are to blame."
    },
    {
     "id": "b",
     "text": "By investing in the market portfolio, investors (the wolves) can protect themselves from being exploited by investors with better information (the sheep) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the sheep have themselves to blame for this loss.",
-    "why": "Roles reversed in the first part: the uninformed investors are the sheep."
+    "why": "Wrong. The first part swaps the roles: the uninformed investors are the sheep, not the wolves."
    },
    {
     "id": "c",
     "text": "By investing in the market portfolio, investors (the sheep) can protect themselves from being exploited by investors with better information (the wolves) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the wolves have themselves to blame for this loss.",
-    "why": "It is the sheep (the overconfident uninformed investors) who are to blame for their own losses."
+    "why": "Wrong. The sheep (overconfident uninformed investors) have themselves to blame, not the wolves."
    },
    {
     "id": "d",
     "text": "By investing in the market portfolio, investors (the sheep) can protect themselves from being exploited by investors with better information (the wolves) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the sheep have themselves to blame for this loss.",
-    "why": "Correct: uninformed investors (sheep) are protected by holding the market; if they trade actively out of overconfidence, they hurt themselves."
+    "why": "Correct. Uninformed investors (sheep) are protected by holding the market. If they trade actively out of overconfidence, they only hurt themselves."
    }
   ],
   "correct": [
    "d"
   ],
-  "explanation": "Uninformed investors cannot be exploited by informed traders if they hold the market portfolio – they earn the market return. But if they choose to trade actively (e.g. out of overconfidence), they become the counterparties of informed traders and lose; nobody but themselves can prevent that."
+  "explanation": "In plain words: the 'sheep' are uninformed investors, the 'wolves' are investors with better information. If the sheep simply hold the market portfolio (the fence), they earn the market return and the wolves can't take advantage of them. But if sheep leave the fence – trading actively because they overestimate their own skill (overconfidence) – they end up trading against the wolves and lose. That loss is their own fault. Remember: uninformed investors are safe holding the market; trading actively is what exposes them."
  },
  {
   "type": "mc",
@@ -340,27 +340,27 @@
    {
     "id": "a",
     "text": "Choose stocks at random using a random number generator. Since you are not using information yourself, you cannot lose money because you are not making any active decisions.",
-    "why": "A random portfolio deviates from the market, so informed traders can still trade against you."
+    "why": "Wrong. A random portfolio differs from the market, so informed traders can still trade against you."
    },
    {
     "id": "b",
     "text": "Just invest in the stocks that are rated very high by analysts. Analysts are the informed traders so if you do what they do you will make money on their information.",
-    "why": "Public analyst ratings are already in prices, and following them is not the same as having the information."
+    "why": "Wrong. Public analyst ratings are already reflected in prices, so following them gives you no real information advantage."
    },
    {
     "id": "c",
     "text": "Invest in the market portfolio. Because the average investor must hold the market, by investing in the market, you guarantee the average investor return. If the informed traders make higher returns than the average investor, somebody must make lower returns, so by holding the market you can guarantee that it is not you.",
-    "why": "Correct: holding the market guarantees the average (market) return."
+    "why": "Correct. Holding the market gives you the average return. Informed traders' extra gains must come from other active investors, not from you."
    },
    {
     "id": "d",
     "text": "There is nothing you can do, you have to accept a lower return due to your informational disadvantage.",
-    "why": "Holding the market protects you – no lower return is needed."
+    "why": "Wrong. You can protect yourself: hold the market and you get the average return."
    }
   ],
   "correct": [
    "c"
   ],
-  "explanation": "The aggregate of all investors' portfolios is the market. If you hold the market, you earn the average return. The informed traders' gains (positive alpha) must therefore come from other active investors, not from you."
+  "explanation": "In plain words: all investors together own the whole market. So if you hold the market portfolio, you earn exactly the average return. If informed traders earn more than average, someone else must earn less – but it can't be you, because you're getting the average. Remember: holding the market guarantees you the average return – you can't be beaten by better-informed traders."
  }
 ]

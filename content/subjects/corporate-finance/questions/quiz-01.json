@@ -279,23 +279,23 @@
    {
     "id": "a",
     "text": "The geometric average (5.94%)",
-    "why": "Correct: it is the constant annual return that turns €1 into exactly the actual final wealth (1.0594⁴ ≈ 1.2597)."
+    "why": "Correct. 5.94% per year, compounded over four years, gives exactly the wealth you really ended up with (1.0594⁴ ≈ 1.26)."
    },
    {
     "id": "b",
     "text": "The arithmetic average (7.50%)",
-    "why": "It overstates the realized performance because it ignores how losses compound (1.075⁴ ≈ 1.335 instead of 1.260)."
+    "why": "Wrong. 7.50% per year would give 1.075⁴ ≈ 1.34 – more than you actually earned (1.26). It ignores how losses shrink your base."
    },
    {
     "id": "c",
     "text": "Both describe the long-term performance equally well",
-    "why": "They are equal only if returns do not fluctuate; here the arithmetic average is clearly higher."
+    "why": "Wrong. The two are only equal if the return is the same every year. Here returns jump around, so the arithmetic average is clearly higher."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "The geometric average measures the compounded return actually earned over several periods – it describes past performance. The arithmetic average is the better estimate of the expected return in a single future year. The more returns fluctuate, the further apart the two are."
+  "explanation": "In plain words: the geometric average is the constant yearly return that would turn your starting money into exactly the money you actually ended up with. That's why it describes what really happened over several years. The arithmetic average just adds up the yearly returns and divides – it ignores that a loss shrinks the base for later gains. Example: +50% then −50% averages 0%, but EUR 100 → 150 → 75 is a loss. The more returns jump around, the bigger the gap. Remember: past performance → geometric; best guess for next year → arithmetic."
  },
  {
   "type": "short",
@@ -380,7 +380,7 @@
   ],
   "statement": "A higher standard deviation means higher volatility.",
   "answer": true,
-  "explanation": "True: in finance, volatility is the standard deviation of returns – both terms refer to the same risk measure."
+  "explanation": "True. In plain words: in finance, 'volatility' is just another name for the standard deviation of returns – how much returns typically jump around their average. So a higher standard deviation IS a higher volatility. Remember: volatility = standard deviation."
  },
  {
   "type": "tf",
@@ -398,7 +398,7 @@
   ],
   "statement": "The arithmetic mean is always the best measure of long-term compounded performance.",
   "answer": false,
-  "explanation": "False: for the compounded performance actually earned over several years, the geometric average is the right measure. The arithmetic average overstates it whenever returns fluctuate."
+  "explanation": "False. In plain words: to describe what an investment actually earned over several years, use the geometric average (CAGR) – the constant yearly rate that gives the same end result. The arithmetic average overstates it whenever returns go up and down. Example: +50% then −50% averages 0%, but EUR 100 → 150 → 75 is a loss. Remember: long-term past performance → geometric average."
  },
  {
   "type": "tf",
@@ -416,7 +416,7 @@
   ],
   "statement": "Diversification can reduce portfolio risk.",
   "answer": true,
-  "explanation": "True: as long as returns are not perfectly positively correlated (ρ < 1), idiosyncratic fluctuations partly offset each other – the portfolio volatility is below the weighted average of the individual volatilities."
+  "explanation": "True. In plain words: when you hold several stocks that don't move in perfect lockstep, one stock's bad day is partly offset by another's good day. So the portfolio swings less than the stocks do on average. This works whenever the correlation is below +1. Remember: diversification lowers risk unless all stocks move exactly together."
  },
  {
   "type": "tf",
@@ -434,7 +434,7 @@
   ],
   "statement": "If two stocks are perfectly negatively correlated, combining them can potentially eliminate risk.",
   "answer": true,
-  "explanation": "True: with ρ = −1 there are weights (w_A = σ_B/(σ_A + σ_B)) at which the fluctuations cancel exactly and the portfolio volatility is zero."
+  "explanation": "True. In plain words: perfectly negatively correlated stocks (correlation −1) always move in exactly opposite directions. With the right mix – more of the calmer stock, less of the wilder one (w_A = σ_B / (σ_A + σ_B)) – their ups and downs cancel completely, and the portfolio has zero volatility. Remember: correlation −1 → risk can be eliminated entirely."
  },
  {
   "type": "tf",
@@ -452,7 +452,7 @@
   ],
   "statement": "A higher expected return is generally associated with higher risk.",
   "answer": true,
-  "explanation": "True: investors are risk-averse and demand a higher expected return for more (systematic) risk – as the historical ranking T-bills < bonds < stocks shows."
+  "explanation": "True. In plain words: most investors dislike risk, so they only accept more risk if they expect to be paid for it with a higher return. That's why, over the long run, risky stocks have earned more than bonds, and bonds more than short-term government bills. (Strictly, only market risk – which can't be diversified away – is rewarded.) Remember: more (market) risk → higher expected return."
  },
  {
   "type": "tf",
@@ -470,7 +470,7 @@
   ],
   "statement": "Standard deviation measures the dispersion of returns around their mean.",
   "answer": true,
-  "explanation": "True: the standard deviation is the square root of the average squared deviation of returns from their mean."
+  "explanation": "True. In plain words: the standard deviation tells you how far returns typically land from their average. Take each return's distance from the average, square it, average those squares, and take the square root. A small value means returns stay close to the average; a large one means they scatter widely. Remember: standard deviation = typical distance from the mean."
  },
  {
   "type": "short",

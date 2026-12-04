@@ -426,28 +426,28 @@
    {
     "id": "a",
     "text": "In cases (d) and (e) (negative correlation only).",
-    "why": "Too narrow: any correlation below +1 already reduces volatility, including ρ = 0.5 and ρ = 0."
+    "why": "Wrong. Too narrow: even positive correlations below 1 (0.5) and zero correlation already lower the volatility."
    },
    {
     "id": "b",
     "text": "In all of the cases.",
-    "why": "At ρ = +1 the portfolio volatility equals 43% exactly – there is no diversification benefit."
+    "why": "Wrong. At correlation +1 the portfolio is exactly as volatile as each stock (43%) – nothing cancels."
    },
    {
     "id": "c",
     "text": "In cases (b), (c), (d) and (e).",
-    "why": "Correct: whenever ρ < 1, the portfolio volatility is below the 43% of each stock."
+    "why": "Correct. In every case with correlation below +1, the portfolio's volatility is below 43%."
    },
    {
     "id": "d",
     "text": "In none of the cases.",
-    "why": "Wrong – the computed volatilities fall from 43% to 0% as ρ falls."
+    "why": "Wrong. The volatility clearly falls from 43% to 0% as the correlation falls."
    }
   ],
   "correct": [
    "c"
   ],
-  "explanation": "Diversification lowers risk whenever the stocks are not perfectly positively correlated (ρ < 1). Only at ρ = +1 is the portfolio volatility the weighted average of the stock volatilities (here 43%).",
+  "explanation": "In plain words: combining two stocks lowers risk whenever they don't move in perfect lockstep (correlation below +1) – then their ups and downs partly cancel. The lower the correlation, the more they cancel: at −1 they cancel completely (0%). Only at +1 nothing cancels, and the portfolio is exactly as volatile as each stock (43%). Remember: any correlation below +1 brings a diversification benefit.",
   "case": "qz-t2-q4"
  },
  {
@@ -730,23 +730,23 @@
    {
     "id": "a",
     "text": "lower",
-    "why": "Correct: 0.75 × 8.40% + 0.25 × 17.05% = 10.56% > 7.89% – part of the stocks' idiosyncratic risk cancels."
+    "why": "Correct. 7.89% is below the weighted average of 10.56%, because part of the stocks' firm-specific swings cancel out."
    },
    {
     "id": "b",
     "text": "higher",
-    "why": "Combining stocks that are not perfectly correlated can never raise volatility above the weighted average."
+    "why": "Wrong. Combining stocks that don't move in perfect lockstep can never push volatility ABOVE the weighted average."
    },
    {
     "id": "c",
     "text": "equal",
-    "why": "Only with a correlation of +1 would the portfolio volatility equal the weighted average."
+    "why": "Wrong. It would only be equal if the stocks always moved exactly together (correlation +1)."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Because A and B are not perfectly positively correlated, their idiosyncratic fluctuations partly offset each other. The portfolio's volatility is therefore below the weighted average of the two stocks' volatilities.",
+  "explanation": "In plain words: the weighted average volatility of the two stocks is 0.75 × 8.40% + 0.25 × 17.05% = 10.56%. The portfolio's volatility (7.89%) is lower. Why? A and B don't always move together, so some of their firm-specific ups and downs cancel out. Remember: a portfolio is less volatile than the weighted average of its stocks unless they move in perfect lockstep.",
   "case": "qz-t2-q5"
  },
  {
