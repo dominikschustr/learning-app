@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CheckCircle2, ChevronDown, Circle, FileText, Loader2, Sparkles, X } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, Circle, FileText, Loader2, ScrollText, Sparkles, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useCallback, useMemo, useState } from "react";
 import { checkResult, decodeCalc, encodeCalc, fmtResult, isCalc } from "@/lib/calc";
@@ -43,11 +43,26 @@ export function CaseContext({ c }: { c: Case }) {
   );
 }
 
-/** Hervorhebung einer zusätzlich hinzugefügten Klausuraufgabe (steht in keiner Probeklausur). */
-export function ExtraBadge({ className }: { className?: string }) {
-  return (
+/**
+ * Hervorhebung einer Aufgabe, die in keiner Probeklausur steht: „Weitere Klausuraufgabe“ für Originalaufgaben aus einer
+ * echten Klausur, sonst „Zusatzaufgabe“ (selbst erstellt oder an eine Klausur angelehnt).
+ */
+export function ExtraBadge({ q, className }: { q: Pick<Question, "original" | "basis">; className?: string }) {
+  const source = q.basis[0]?.source;
+  return q.original ? (
     <span
-      title="Zusätzlich hinzugefügte Aufgabe – steht in keiner Probeklausur"
+      title={`Originalaufgabe${source ? ` aus „${source}“` : " aus einer Klausur"} – steht nur in keiner Probeklausur der App`}
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white dark:bg-amber-400 dark:text-amber-950",
+        className,
+      )}
+    >
+      <ScrollText className="size-3 shrink-0" />
+      Weitere Klausuraufgabe
+    </span>
+  ) : (
+    <span
+      title="Selbst erstellte Aufgabe im Klausurstil – steht in keiner Probeklausur"
       className={cn(
         "inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-indigo-950",
         className,
@@ -75,7 +90,7 @@ export function QuestionMeta({
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <span className="eyebrow">{label ?? { mc: "Multiple Choice", tf: "True / False", short: "Kurzantwort" }[kind]}</span>
-        {q?.extra && <ExtraBadge />}
+        {q?.extra && <ExtraBadge q={q} />}
         {extra}
       </div>
       {q && <BasisLine basis={q.basis} difficulty={q.difficulty} />}

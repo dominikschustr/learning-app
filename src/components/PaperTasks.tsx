@@ -97,21 +97,28 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
     if (t !== "all") setSelected((cur) => cur.filter((id) => byId.get(id) && typeOf(byId.get(id)!) === t));
     go(chapter, t);
   };
-  // Zusatzaufgaben (in keiner Probeklausur) als eigene, hervorgehobene Gruppe vor den Klausuren
+  // Aufgaben außerhalb der Probeklausuren als eigene, hervorgehobene Gruppen vor den Klausuren: Originalaufgaben aus
+  // weiteren Klausuren (Position = Aufgabe in dieser Klausur) und selbst erstellte Zusatzaufgaben
   const groups = useMemo<Group[]>(() => {
     const caseTitle = new Map(content.cases.map((c) => [c.id, c.title.split(" – ")[0]]));
-    const extraRows = content.questions
-      .filter((q) => q.extra)
-      .map((q, i) => ({
-        key: `extra:${q.id}`,
-        q,
-        slot: `Zusatzaufgabe ${i + 1}`,
-        section: (q.case && caseTitle.get(q.case)) || "",
-        topic: q.topic,
-        points: 0,
-      }));
+    const extras = content.questions.filter((q) => q.extra);
+    const row = (q: Question, slot: string): Row => ({
+      key: `extra:${q.id}`,
+      q,
+      slot,
+      section: (q.case && caseTitle.get(q.case)) || "",
+      topic: q.topic,
+      points: 0,
+    });
+    const originalRows = extras
+      .filter((q) => q.original)
+      .map((q) => row(q, [q.basis[0].source, q.basis[0].ref.split(" – ")[0]].filter(Boolean).join(" · ")));
+    const extraRows = extras.filter((q) => !q.original).map((q, i) => row(q, `Zusatzaufgabe ${i + 1}`));
     return [
-      ...(extraRows.length ? [{ id: "extra", eyebrow: "Zusätzlich hinzugefügt", title: "Zusatzaufgaben", extra: true, rows: extraRows }] : []),
+      ...(originalRows.length
+        ? [{ id: "original", eyebrow: "Aus weiteren Klausuren", title: "Weitere Klausuraufgaben", extra: true, rows: originalRows }]
+        : []),
+      ...(extraRows.length ? [{ id: "extra", eyebrow: "Selbst erstellt", title: "Zusatzaufgaben", extra: true, rows: extraRows }] : []),
       ...papers.map((p, i) => ({ id: p.id, eyebrow: `Klausur ${i + 1}`, title: p.title, extra: false, rows: rowsOf(p, byId) })),
     ];
   }, [papers, byId, content.questions, content.cases]);
@@ -288,11 +295,20 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
           const some = !all && ids.some((id) => sel.has(id));
           const done = ids.filter((id) => st(byId.get(id)!) !== "new").length;
           return (
-            <section key={id} className={cn("card overflow-hidden", extra && "border-indigo-300 ring-1 ring-indigo-300 dark:border-indigo-400/40 dark:ring-indigo-400/40")}>
+            <section
+              key={id}
+              className={cn(
+                "card overflow-hidden",
+                extra &&
+                  (id === "original"
+                    ? "border-amber-300 ring-1 ring-amber-300 dark:border-amber-400/40 dark:ring-amber-400/40"
+                    : "border-indigo-300 ring-1 ring-indigo-300 dark:border-indigo-400/40 dark:ring-indigo-400/40"),
+              )}
+            >
               <header
                 className={cn(
                   "flex items-center gap-3 border-b border-line px-3 py-2.5 sm:px-4",
-                  extra ? "bg-indigo-50 dark:bg-indigo-400/10" : "bg-surface-2/60",
+                  extra ? (id === "original" ? "bg-amber-50 dark:bg-amber-400/10" : "bg-indigo-50 dark:bg-indigo-400/10") : "bg-surface-2/60",
                 )}
               >
                 <Box checked={all} mixed={some} onClick={() => toggle(ids, !all)} label={`Alle Aufgaben von ${title} auswählen`} />
@@ -300,7 +316,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
                   <p
                     className={cn(
                       "text-[0.7rem] font-semibold uppercase tracking-[0.08em]",
-                      extra ? "text-indigo-700 dark:text-indigo-300" : "text-muted",
+                      extra ? (id === "original" ? "text-amber-700 dark:text-amber-300" : "text-indigo-700 dark:text-indigo-300") : "text-muted",
                     )}
                   >
                     {eyebrow}
@@ -381,7 +397,7 @@ export function TaskTable({
               onClick={() => toggle([r.q.id], !on)}
               className={cn(
                 "cursor-pointer border-b border-line/70 align-top transition last:border-0 hover:bg-surface-2/60",
-                r.q.extra && "bg-indigo-50/50 dark:bg-indigo-400/5",
+                r.q.extra && (r.q.original ? "bg-amber-50/50 dark:bg-amber-400/5" : "bg-indigo-50/50 dark:bg-indigo-400/5"),
                 on && "bg-accent/5",
               )}
             >
@@ -399,7 +415,7 @@ export function TaskTable({
                   {r.points > 0 && ` · ${fmtPoints(r.points)} P.`}
                 </span>
                 <span className="block font-semibold leading-snug">{r.topic}</span>
-                {r.q.extra && <ExtraBadge className="mt-1" />}
+                {r.q.extra && <ExtraBadge q={r.q} className="mt-1" />}
                 <span className="mt-0.5 block text-xs text-muted">
                   {TYPE_LABEL(r.q)}
                   <span className="sm:hidden">

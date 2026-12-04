@@ -115,6 +115,11 @@ const base = {
    * Kapitels und steht in der Aufgaben-Tabelle, wird aber überall als „Zusatzaufgabe“ hervorgehoben
    */
   extra: z.boolean().default(false),
+  /**
+   * nur mit extra: die Aufgabe ist eine unveränderte Originalaufgabe aus einer echten Klausur (z. B. Mock-Klausur), die nur
+   * in keiner Probeklausur der App steht – Label „Weitere Klausuraufgabe“ statt „Zusatzaufgabe“
+   */
+  original: z.boolean().default(false),
   /** Check-up-Frage vom Quiz am Ende der Vorlesung – eigener Übungsmodus „Check-up-Fragen“ */
   checkup: z.boolean().default(false),
   /** Multiple-Choice-Set des Kapitels – eigener Übungsmodus „Multiple Choice“, nicht in „Üben“, Kapiteltest und Prüfungssimulation */
@@ -402,6 +407,8 @@ export function checkContent({ subject, questions, cards, cases, papers }: Subje
   for (const q of questions) {
     if (q.paperOnly && !inPapers.has(q.id) && !q.extra) errors.push(`${q.id}: paperOnly, aber in keiner Probeklausur`);
     if (q.extra && !q.paperOnly) errors.push(`${q.id}: Zusatzaufgabe muss paperOnly sein`);
+    if (q.original && !q.extra) errors.push(`${q.id}: original nur für Aufgaben außerhalb der Probeklausuren (extra)`);
+    if (q.original && q.basis[0]?.kind !== "exam") errors.push(`${q.id}: Originalaufgabe braucht als erste Grundlage die Klausur`);
     if (q.extra && inPapers.has(q.id)) errors.push(`${q.id}: Zusatzaufgabe steht schon in einer Probeklausur`);
     if (q.case && !caseIds.has(q.case)) errors.push(`${q.id}: unbekannter Fall "${q.case}"`);
     if (q.type !== "mc") continue;
