@@ -1,0 +1,550 @@
+[
+ {
+  "type": "short",
+  "id": "cf-qz-t4-1",
+  "lecture": "l4",
+  "topic": "Beta and CAPM expected return",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 1"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is Merck's beta with respect to the market? (b) Under the CAPM assumptions, what is its expected return?",
+  "modelAnswer": "β = 0.067\nE[R] = 2.63%",
+  "keyPoints": [
+   "Beta of Merck: 0.067",
+   "Expected return (CAPM): 2.63%"
+  ],
+  "results": [
+   {
+    "label": "Beta of Merck",
+    "value": 0.067,
+    "unit": "",
+    "tol": 0.002
+   },
+   {
+    "label": "Expected return (CAPM)",
+    "value": 2.63,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Beta",
+    "why": "Only the part of Merck's volatility that is correlated with the market counts.",
+    "lines": [
+     "β = ρ × σ_i/σ_M = 0.051 × 18.2/13.8"
+    ],
+    "result": "β = 0.067"
+   },
+   {
+    "title": "CAPM",
+    "lines": [
+     "E[R] = 2.3% + 0.06726 × (7.2% − 2.3%)"
+    ],
+    "result": "E[R] = 2.63%"
+   }
+  ],
+  "case": "qz-t4-q1",
+  "pitfalls": [
+   "Using σ_i/σ_M (1.32) as beta – that ignores the very low correlation."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t4-2a",
+  "lecture": "l4",
+  "topic": "Sharpe ratio of the efficient portfolio",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 2a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is Optima's Sharpe ratio?",
+  "modelAnswer": "SR = 0.670",
+  "keyPoints": [
+   "Sharpe ratio: 0.670"
+  ],
+  "results": [
+   {
+    "label": "Sharpe ratio",
+    "value": 0.67,
+    "unit": "",
+    "tol": 0.002
+   }
+  ],
+  "steps": [
+   {
+    "title": "Sharpe ratio",
+    "lines": [
+     "(19.1% − 4.7%)/21.5%"
+    ],
+    "result": "SR = 0.670"
+   }
+  ],
+  "case": "qz-t4-q2"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t4-2b",
+  "lecture": "l4",
+  "topic": "Required correlation with the efficient portfolio",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 2b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) If eBay's stock has a volatility of 38.9% and an expected return of 9.3%, what must be its correlation with the Optima Fund?",
+  "modelAnswer": "ρ = Sharpe_eBay/Sharpe_Opt\nρ = 0.177",
+  "keyPoints": [
+   "Correlation: 0.177"
+  ],
+  "results": [
+   {
+    "label": "Correlation",
+    "value": 0.177,
+    "unit": "",
+    "tol": 0.002
+   }
+  ],
+  "steps": [
+   {
+    "title": "Required return condition",
+    "lines": [
+     "If Optima is efficient: E[R_i] − r_f = β_i^Opt × (E[R_Opt] − r_f), with β = ρ σ_i/σ_Opt",
+     "⇒ (E[R_i] − r_f)/σ_i = ρ × Sharpe_Opt"
+    ],
+    "result": "ρ = Sharpe_eBay/Sharpe_Opt"
+   },
+   {
+    "title": "Plug in",
+    "lines": [
+     "Sharpe_eBay = (9.3 − 4.7)/38.9 = 0.11825",
+     "ρ = 0.11825/0.66977"
+    ],
+    "result": "ρ = 0.177"
+   }
+  ],
+  "case": "qz-t4-q2"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t4-2c",
+  "lecture": "l4",
+  "topic": "Sharpe ratio implied by correlation",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 2c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) If the eBay Fund has a correlation of 77% with the Optima Fund, what is the Sharpe ratio of the eBay Fund?",
+  "modelAnswer": "SR = 0.516",
+  "keyPoints": [
+   "Sharpe ratio of the eBay Fund: 0.516"
+  ],
+  "results": [
+   {
+    "label": "Sharpe ratio of the eBay Fund",
+    "value": 0.516,
+    "unit": "",
+    "tol": 0.002
+   }
+  ],
+  "steps": [
+   {
+    "title": "Sharpe ratio = ρ × Sharpe of the efficient portfolio",
+    "why": "Any asset's Sharpe ratio equals its correlation with the efficient portfolio times the efficient portfolio's Sharpe ratio.",
+    "lines": [
+     "0.77 × 0.66977"
+    ],
+    "result": "SR = 0.516"
+   }
+  ],
+  "case": "qz-t4-q2"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t4-3a",
+  "lecture": "l4",
+  "topic": "The market as a 50/50 portfolio",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 3a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the expected return and volatility of the market portfolio (which is a 50-50 combination of the two portfolios)?",
+  "modelAnswer": "14.50%\nσ_M = 18.15%",
+  "keyPoints": [
+   "Expected return of the market: 14.50%",
+   "Volatility of the market: 18.15%"
+  ],
+  "results": [
+   {
+    "label": "Expected return of the market",
+    "value": 14.5,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility of the market",
+    "value": 18.15,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Expected return",
+    "lines": [
+     "0.5 × 10% + 0.5 × 19%"
+    ],
+    "result": "14.50%"
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "σ² = 0.5² × 13² + 0.5² × 28² + 2 × 0.5 × 0.5 × 0.5 × 13 × 28",
+     "= 42.25 + 196 + 91 = 329.25 (%²)"
+    ],
+    "result": "σ_M = 18.15%"
+   }
+  ],
+  "case": "qz-t4-q3"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t4-3b",
+  "lecture": "l4",
+  "topic": "Sharpe ratios",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 3b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Calculate the Sharpe ratios of the value stocks, the growth stocks and the market portfolio (market: expected return 14.50%, volatility 18.15%).",
+  "modelAnswer": "0.615, 0.607, 0.689",
+  "keyPoints": [
+   "Sharpe ratio of value stocks: 0.615",
+   "Sharpe ratio of growth stocks: 0.607",
+   "Sharpe ratio of the market: 0.689"
+  ],
+  "results": [
+   {
+    "label": "Sharpe ratio of value stocks",
+    "value": 0.615,
+    "unit": "",
+    "tol": 0.002
+   },
+   {
+    "label": "Sharpe ratio of growth stocks",
+    "value": 0.607,
+    "unit": "",
+    "tol": 0.002
+   },
+   {
+    "label": "Sharpe ratio of the market",
+    "value": 0.689,
+    "unit": "",
+    "tol": 0.002
+   }
+  ],
+  "steps": [
+   {
+    "title": "Sharpe ratios",
+    "lines": [
+     "Value: (10 − 2)/13",
+     "Growth: (19 − 2)/28",
+     "Market: (14.50 − 2)/18.15"
+    ],
+    "result": "0.615, 0.607, 0.689"
+   }
+  ],
+  "case": "qz-t4-q3"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t4-3c",
+  "lecture": "l4",
+  "topic": "Is the market efficient?",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 3c"
+   }
+  ],
+  "single": true,
+  "prompt": "(c) The Sharpe ratios are 0.615 (value), 0.607 (growth) and 0.689 (market). Considering only these three portfolios, which statement is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The CAPM does not hold, that is, the market portfolio is efficient, because the market portfolio is the portfolio with the highest Sharpe ratio.",
+    "why": "Self-contradictory: an efficient market portfolio is exactly what the CAPM predicts."
+   },
+   {
+    "id": "b",
+    "text": "The CAPM does not hold, that is, the market portfolio is not efficient, because the growth portfolio is the portfolio with the lowest Sharpe ratio.",
+    "why": "Efficiency depends on the highest Sharpe ratio, and the market has it."
+   },
+   {
+    "id": "c",
+    "text": "The CAPM holds, that is, the market portfolio is efficient, because the market portfolio is the portfolio with the highest Sharpe ratio.",
+    "why": "Correct: among the three portfolios the market has the highest Sharpe ratio (0.689), consistent with the market being efficient."
+   },
+   {
+    "id": "d",
+    "text": "The CAPM holds, that is, the market portfolio is not efficient, because the market portfolio is the portfolio with the highest Sharpe ratio.",
+    "why": "The CAPM implies that the market portfolio is efficient – 'holds' and 'not efficient' contradict each other."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "The CAPM's central prediction is that the market portfolio is efficient, i.e. has the highest Sharpe ratio. Here 0.689 > 0.615 > 0.607, so (among these portfolios) the market is efficient – diversifying across value and growth beats holding either alone.",
+  "case": "qz-t4-q3"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t4-4",
+  "lecture": "l4",
+  "topic": "Required return and efficiency",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 4",
+    "ref": "Frage 4"
+   }
+  ],
+  "single": true,
+  "prompt": "You have noticed a market investment opportunity that, given your current portfolio, has an expected return that exceeds your required return. What can you conclude about your current portfolio?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Your current portfolio is efficient, but it can be improved.",
+    "why": "If it can be improved, it is by definition not efficient."
+   },
+   {
+    "id": "b",
+    "text": "Your current portfolio is efficient.",
+    "why": "An efficient portfolio leaves no investment with an expected return above its required return."
+   },
+   {
+    "id": "c",
+    "text": "Your current portfolio is not efficient for you but could be efficient for other people.",
+    "why": "Efficiency here is a property of the portfolio (highest Sharpe ratio), not of the person."
+   },
+   {
+    "id": "d",
+    "text": "Your current portfolio is not efficient.",
+    "why": "Correct: buying some of the investment would raise your Sharpe ratio, so your portfolio is not efficient."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "Required return r_i = r_f + β_i^P (E[R_P] − r_f) is the return an investment must offer to be worth adding to portfolio P. If E[R_i] > r_i, adding it raises the Sharpe ratio of P – so P was not efficient."
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t4-5a",
+  "lecture": "l4",
+  "topic": "Same expected return, lowest volatility",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3 & 4",
+    "ref": "Amazon a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What alternative investment has the lowest possible volatility while having the same expected return as Amazon? Give the amounts to sell, borrow and buy, and the volatility of this investment.",
+  "modelAnswer": "x = 1.25\nNo risk-free lending\nσ = 20.0%",
+  "keyPoints": [
+   "Sell Amazon stock ($): $13,000",
+   "Borrow at the risk-free rate ($): $3,250",
+   "Buy the market portfolio ($): $16,250",
+   "Buy the risk-free investment ($): $0",
+   "Volatility: 20.0%"
+  ],
+  "results": [
+   {
+    "label": "Sell Amazon stock ($)",
+    "value": 13000.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Borrow at the risk-free rate ($)",
+    "value": 3250.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Buy the market portfolio ($)",
+    "value": 16250.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Buy the risk-free investment ($)",
+    "value": 0.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Volatility",
+    "value": 20.0,
+    "unit": "%",
+    "tol": 0.05
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weight in the market",
+    "lines": [
+     "Efficient portfolios combine the market with borrowing/lending: E[R] = 6% + x (10% − 6%)",
+     "11% = 6% + 4% x"
+    ],
+    "result": "x = 1.25"
+   },
+   {
+    "title": "Positions",
+    "lines": [
+     "Sell all $13,000 of Amazon",
+     "Market: 1.25 × 13,000 = $16,250",
+     "Borrow: 16,250 − 13,000 = $3,250"
+    ],
+    "result": "No risk-free lending"
+   },
+   {
+    "title": "Volatility",
+    "why": "Same 11% expected return as Amazon, but 20% instead of 39% volatility – Amazon's idiosyncratic risk is not rewarded.",
+    "lines": [
+     "1.25 × 16%"
+    ],
+    "result": "σ = 20.0%"
+   }
+  ],
+  "case": "qz-t4-amzn"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t4-5b",
+  "lecture": "l4",
+  "topic": "Same volatility, highest expected return",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3 & 4",
+    "ref": "Amazon b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What investment has the highest possible expected return while having the same volatility as Amazon? Give the amounts to sell, borrow and buy, and the expected return of this investment.",
+  "modelAnswer": "x = 2.43750\nE[R] = 15.75%",
+  "keyPoints": [
+   "Sell Amazon stock ($): $13,000",
+   "Borrow at the risk-free rate ($): $18,688",
+   "Buy the market portfolio ($): $31,688",
+   "Buy the risk-free investment ($): $0",
+   "Expected return: 15.8%"
+  ],
+  "results": [
+   {
+    "label": "Sell Amazon stock ($)",
+    "value": 13000.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Borrow at the risk-free rate ($)",
+    "value": 18688.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Buy the market portfolio ($)",
+    "value": 31688.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Buy the risk-free investment ($)",
+    "value": 0.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Expected return",
+    "value": 15.8,
+    "unit": "%",
+    "tol": 0.05
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weight in the market",
+    "lines": [
+     "σ = x × 16% = 39%"
+    ],
+    "result": "x = 2.43750"
+   },
+   {
+    "title": "Positions",
+    "lines": [
+     "Sell all $13,000 of Amazon",
+     "Market: 2.43750 × 13,000 = $31,687.5",
+     "Borrow: $18,687.5"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "6% + 2.43750 × (10% − 6%)"
+    ],
+    "result": "E[R] = 15.75%"
+   }
+  ],
+  "case": "qz-t4-amzn"
+ }
+]

@@ -1,0 +1,416 @@
+[
+ {
+  "type": "short",
+  "id": "cf-qz-t9-1",
+  "lecture": "l9",
+  "topic": "Pretax vs. after-tax WACC",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 9",
+    "ref": "Frage 1"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Rogot Instruments makes fine violins and cellos. It has $1.1 million in debt outstanding, equity valued at $2.7 million, and pays corporate income tax at rate 30%. Its cost of equity is 12% and its cost of debt is 6%. (a) What is Rogot's pretax WACC? (b) What is Rogot's (effective after-tax) WACC?",
+  "modelAnswer": "10.26%\n9.74%",
+  "keyPoints": [
+   "Pretax WACC: 10.26%",
+   "After-tax WACC: 9.74%"
+  ],
+  "results": [
+   {
+    "label": "Pretax WACC",
+    "value": 10.26,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "After-tax WACC",
+    "value": 9.74,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "V = 2.7 + 1.1 = $3.8m; E/V = 71.05%, D/V = 28.95%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Pretax WACC",
+    "lines": [
+     "2.7/3.8 × 12% + 1.1/3.8 × 6%"
+    ],
+    "result": "10.26%"
+   },
+   {
+    "title": "After-tax WACC",
+    "why": "The interest tax shield lowers the effective cost of debt to 4.2%.",
+    "lines": [
+     "2.7/3.8 × 12% + 1.1/3.8 × 6% × (1 − 0.30)"
+    ],
+    "result": "9.74%"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t9-2a",
+  "lecture": "l9",
+  "topic": "Firm value and maximum useful debt",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 9",
+    "ref": "Frage 2a–b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) If Colt's free cash flows are expected to grow by 8.8% per year, what is the market value of its equity today? (b) If the interest rate on its debt is 10%, how much can Colt borrow now and still have non-negative net income this coming year?",
+  "modelAnswer": "FCF = $17.10m\nV = $534.37m\nD = $330.00m",
+  "keyPoints": [
+   "Market value of equity ($ million): $534.38 million",
+   "Maximum debt ($ million): $330.00 million"
+  ],
+  "results": [
+   {
+    "label": "Market value of equity ($ million)",
+    "value": 534.38,
+    "unit": "$ m",
+    "tol": 0.05
+   },
+   {
+    "label": "Maximum debt ($ million)",
+    "value": 330.0,
+    "unit": "$ m",
+    "tol": 0.05
+   }
+  ],
+  "steps": [
+   {
+    "title": "Free cash flow",
+    "lines": [
+     "FCF = EBIT (1 − τ) + Depreciation − CapEx and ΔNWC = 33 × 0.7 + 7 − 13"
+    ],
+    "result": "FCF = $17.10m"
+   },
+   {
+    "title": "Value (growing perpetuity)",
+    "lines": [
+     "V = 17.10/(0.12 − 0.088)"
+    ],
+    "result": "V = $534.37m"
+   },
+   {
+    "title": "Debt capacity",
+    "why": "Beyond that, extra interest has no taxable income left to shield.",
+    "lines": [
+     "Net income ≥ 0 ⇔ interest ≤ EBIT: 0.10 × D ≤ 33"
+    ],
+    "result": "D = $330.00m"
+   }
+  ],
+  "case": "qz-t9-colt"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t9-2c",
+  "lecture": "l9",
+  "topic": "No tax benefit beyond EBIT",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 9",
+    "ref": "Frage 2c"
+   }
+  ],
+  "single": true,
+  "prompt": "(c) Colt is worth about $534.37 million and can pay interest of at most its EBIT of $33 million (debt of $330 million at 10%). Is there a tax incentive today for Colt to choose a debt-to-value ratio that exceeds 72%?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, because the firm can always use the interest tax shield from borrowing.",
+    "why": "The tax shield only helps while there is taxable income to offset."
+   },
+   {
+    "id": "b",
+    "text": "Yes, because they can borrow $456 million and use the interest tax shield.",
+    "why": "Interest on $456m ($45.6m) would exceed EBIT; the excess interest shields nothing."
+   },
+   {
+    "id": "c",
+    "text": "No, because the most they should borrow is $330.00 million, which would give the firm a debt-to-value ratio of 61.8%. So, there is no tax incentive to choose a ratio above this.",
+    "why": "Correct: 330/534.38 ≈ 61.8%; any further debt has no tax benefit this year."
+   },
+   {
+    "id": "d",
+    "text": "No, because they could borrow $456 million, which would give the firm a debt-to-value ratio of 72%.",
+    "why": "Borrowing $456m would push interest above EBIT – no extra tax benefit."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Interest is only valuable as a tax shield up to the amount of taxable income. With EBIT of $33m and a 10% rate, debt of $330m already shields all EBIT; that is a D/V of 330/534.38 = 61.8%, so there is no tax reason to go above it, let alone above 72%.",
+  "case": "qz-t9-colt"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t9-4a",
+  "lecture": "l9",
+  "topic": "Value of the tax shield and the price at announcement",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 9",
+    "ref": "Frage 4a–c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the market value of Kurz's existing assets before the announcement? (b) What is the market value of Kurz's assets (including any tax shields) just after the debt is issued, but before the shares are repurchased? (c) What is Kurz's share price just before the share repurchase, and how many shares will Kurz repurchase?",
+  "modelAnswer": "$153.00m\n$164.48m\nP = $9.14\n4.49 million",
+  "keyPoints": [
+   "Value of existing assets ($ million): $153.00 million",
+   "Assets incl. tax shield ($ million): $164.48 million",
+   "Share price before the repurchase ($): $9.14",
+   "Shares repurchased (million): 4.49"
+  ],
+  "results": [
+   {
+    "label": "Value of existing assets ($ million)",
+    "value": 153.0,
+    "unit": "$ m",
+    "tol": 0.02
+   },
+   {
+    "label": "Assets incl. tax shield ($ million)",
+    "value": 164.48,
+    "unit": "$ m",
+    "tol": 0.02
+   },
+   {
+    "label": "Share price before the repurchase ($)",
+    "value": 9.14,
+    "unit": "$",
+    "tol": 0.01
+   },
+   {
+    "label": "Shares repurchased (million)",
+    "value": 4.49,
+    "unit": "",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Existing assets",
+    "lines": [
+     "18m × $8.50"
+    ],
+    "result": "$153.00m"
+   },
+   {
+    "title": "Tax shield of permanent debt",
+    "lines": [
+     "PV(tax shield) = τ_c × D = 0.28 × 41 = $11.48m",
+     "Assets = 153 + 11.48 (the $41m cash is matched by $41m debt)"
+    ],
+    "result": "$164.48m"
+   },
+   {
+    "title": "Share price",
+    "why": "The tax shield's value goes to existing shareholders at the announcement.",
+    "lines": [
+     "Equity = 164.48m (cash 41 + assets 164.48 − debt 41); /18m shares"
+    ],
+    "result": "P = $9.14"
+   },
+   {
+    "title": "Shares repurchased",
+    "lines": [
+     "41/9.1378"
+    ],
+    "result": "4.49 million"
+   }
+  ],
+  "case": "qz-t9-kurz"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t9-4d",
+  "lecture": "l9",
+  "topic": "Market value balance sheet after the repurchase",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 9",
+    "ref": "Frage 4d"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(d) After the debt is issued and $41 million of shares are repurchased at $9.14, what are Kurz's market value balance sheet (assets, debt, equity) and share price?",
+  "modelAnswer": "$164.48m\n$123.48m\n$9.14",
+  "keyPoints": [
+   "Market value of assets ($ million): $164.48 million",
+   "Debt ($ million): $41 million",
+   "Market value of equity ($ million): $123.48 million",
+   "Share price after the repurchase ($): $9.14"
+  ],
+  "results": [
+   {
+    "label": "Market value of assets ($ million)",
+    "value": 164.48,
+    "unit": "$ m",
+    "tol": 0.02
+   },
+   {
+    "label": "Debt ($ million)",
+    "value": 41.0,
+    "unit": "$ m",
+    "tol": 0.5
+   },
+   {
+    "label": "Market value of equity ($ million)",
+    "value": 123.48,
+    "unit": "$ m",
+    "tol": 0.02
+   },
+   {
+    "label": "Share price after the repurchase ($)",
+    "value": 9.14,
+    "unit": "$",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Assets",
+    "lines": [
+     "Existing assets 153 + tax shield 11.48 (cash paid out)"
+    ],
+    "result": "$164.48m"
+   },
+   {
+    "title": "Equity",
+    "lines": [
+     "164.48 − 41"
+    ],
+    "result": "$123.48m"
+   },
+   {
+    "title": "Share price",
+    "why": "The price stays at the announcement price – the repurchase itself is zero-NPV.",
+    "lines": [
+     "123.48/(18 − 4.4869)"
+    ],
+    "result": "$9.14"
+   }
+  ],
+  "case": "qz-t9-kurz"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t9-5a",
+  "lecture": "l9",
+  "topic": "Effect of interest on net income",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 9",
+    "ref": "Frage 5a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) How will net income change? Give the new net income.",
+  "modelAnswer": "−$3.71m\n$16.66m",
+  "keyPoints": [
+   "New net income ($ million): $16.66 million"
+  ],
+  "results": [
+   {
+    "label": "New net income ($ million)",
+    "value": 16.66,
+    "unit": "$ m",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "After-tax interest",
+    "lines": [
+     "Net income falls by interest × (1 − τ) = 5.3 × 0.7"
+    ],
+    "result": "−$3.71m"
+   },
+   {
+    "title": "New net income",
+    "why": "Interest is tax-deductible, so net income falls by less than the interest.",
+    "lines": [
+     "20.37 − 3.71"
+    ],
+    "result": "$16.66m"
+   }
+  ],
+  "case": "qz-t9-grommit"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t9-5b",
+  "lecture": "l9",
+  "topic": "FCF is independent of financing",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 9",
+    "ref": "Frage 5b"
+   }
+  ],
+  "single": true,
+  "prompt": "(b) For the same increase in interest expense, how will free cash flow change?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Free cash flow is not affected by interest expense.",
+    "why": "Correct: FCF is computed from unlevered net income – financing choices do not enter it."
+   },
+   {
+    "id": "b",
+    "text": "Free cash flow increases by the amount of the interest expense.",
+    "why": "Interest does not enter FCF at all."
+   },
+   {
+    "id": "c",
+    "text": "Free cash flow decreases by the amount of the interest expense.",
+    "why": "That would be the cash flow to equity, not the free cash flow."
+   },
+   {
+    "id": "d",
+    "text": "None of the above.",
+    "why": "Option A is correct."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Free cash flow = EBIT (1 − τ) + depreciation − capex − ΔNWC is defined before any payments to debt holders. The tax benefit of interest is captured in the WACC (or APV), not in FCF.",
+  "case": "qz-t9-grommit"
+ }
+]

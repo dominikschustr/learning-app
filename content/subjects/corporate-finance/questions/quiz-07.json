@@ -1,0 +1,574 @@
+[
+ {
+  "type": "short",
+  "id": "cf-qz-t7-2a",
+  "lecture": "l7",
+  "topic": "NPV and value of unlevered equity",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 7",
+    "ref": "Frage 2a–b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the NPV of this project? (b) Suppose that to raise the funds for the initial investment, the project is sold to investors as an all-equity firm. The equity holders will receive the cash flows of the project in one year. How much money can be raised in this way – that is, what is the initial market value of the unlevered equity?",
+  "modelAnswer": "E[FCF] = $157,800\nV_U = $137,217\nNPV = $46,917",
+  "keyPoints": [
+   "NPV ($): $46,917",
+   "Initial value of unlevered equity ($): $137,217"
+  ],
+  "results": [
+   {
+    "label": "NPV ($)",
+    "value": 46917.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Initial value of unlevered equity ($)",
+    "value": 137217.0,
+    "unit": "$",
+    "tol": 1
+   }
+  ],
+  "steps": [
+   {
+    "title": "Expected cash flow",
+    "lines": [
+     "0.5 × 132,900 + 0.5 × 182,700"
+    ],
+    "result": "E[FCF] = $157,800"
+   },
+   {
+    "title": "Value",
+    "lines": [
+     "V_U = 157,800/1.15"
+    ],
+    "result": "V_U = $137,217"
+   },
+   {
+    "title": "NPV",
+    "why": "Selling the project as equity raises V_U; the founders keep the NPV.",
+    "lines": [
+     "137,217 − 90,300"
+    ],
+    "result": "NPV = $46,917"
+   }
+  ],
+  "case": "qz-t7-proj"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t7-2c",
+  "lecture": "l7",
+  "topic": "Levered equity under MM",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 7",
+    "ref": "Frage 2c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) Suppose the initial $90,300 is instead raised by borrowing at the risk-free interest rate. What are the cash flows of the debt and of the levered equity in each state, and what is the initial value of the levered equity according to MM?",
+  "modelAnswer": "$99,330\nE = $46,917",
+  "keyPoints": [
+   "Debt cash flow at date 1 ($): $99,330",
+   "Levered equity cash flow, strong economy ($): $83,370",
+   "Levered equity cash flow, weak economy ($): $33,570",
+   "Initial value of levered equity ($): $46,917"
+  ],
+  "results": [
+   {
+    "label": "Debt cash flow at date 1 ($)",
+    "value": 99330.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Levered equity cash flow, strong economy ($)",
+    "value": 83370.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Levered equity cash flow, weak economy ($)",
+    "value": 33570.0,
+    "unit": "$",
+    "tol": 1
+   },
+   {
+    "label": "Initial value of levered equity ($)",
+    "value": 46917.0,
+    "unit": "$",
+    "tol": 1
+   }
+  ],
+  "steps": [
+   {
+    "title": "Debt",
+    "lines": [
+     "Repay 90,300 × 1.10 in both states"
+    ],
+    "result": "$99,330"
+   },
+   {
+    "title": "Levered equity cash flows",
+    "lines": [
+     "Strong: 182,700 − 99,330 = 83,370",
+     "Weak: 132,900 − 99,330 = 33,570"
+    ],
+    "result": ""
+   },
+   {
+    "title": "MM Proposition I",
+    "why": "With perfect markets the total value of debt plus equity equals V_U.",
+    "lines": [
+     "E = V_U − D = 137,217 − 90,300"
+    ],
+    "result": "E = $46,917"
+   }
+  ],
+  "case": "qz-t7-proj"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-2a",
+  "lecture": "l7",
+  "topic": "Value and cash flows of levered equity",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 2a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the value of the levered equity, and what are its cash flows in the strong and in the weak economy?",
+  "modelAnswer": "E = $367.14\n$633.45\n$566.55 / $366.55",
+  "keyPoints": [
+   "Value of levered equity ($): $367.14",
+   "Cash flow in strong economy ($): $566.55",
+   "Cash flow in weak economy ($): $366.55"
+  ],
+  "results": [
+   {
+    "label": "Value of levered equity ($)",
+    "value": 367.14,
+    "unit": "$",
+    "tol": 0.02
+   },
+   {
+    "label": "Cash flow in strong economy ($)",
+    "value": 566.55,
+    "unit": "$",
+    "tol": 0.02
+   },
+   {
+    "label": "Cash flow in weak economy ($)",
+    "value": 366.55,
+    "unit": "$",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "MM I",
+    "lines": [
+     "E = V_U − D = 982.14 − 615"
+    ],
+    "result": "E = $367.14"
+   },
+   {
+    "title": "Debt repayment",
+    "lines": [
+     "615 × 1.03"
+    ],
+    "result": "$633.45"
+   },
+   {
+    "title": "Equity cash flows",
+    "lines": [
+     "Strong: 1,200 − 633.45",
+     "Weak: 1,000 − 633.45"
+    ],
+    "result": "$566.55 / $366.55"
+   }
+  ],
+  "case": "qz-t8b-ent"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-2b",
+  "lecture": "l7",
+  "topic": "Returns of unlevered and levered equity",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 2b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Unlevered equity is worth $982.14 and pays $1,200 or $1,000; levered equity is worth $367.14 and pays $566.55 or $366.55. What are the returns of unlevered and levered equity in each state, and their expected returns?",
+  "modelAnswer": "22.18% / 1.82% → E = 12.00%\n54.31% / −0.16% → E = 27.08%",
+  "keyPoints": [
+   "Unlevered return, strong: 22.18%",
+   "Unlevered return, weak: 1.82%",
+   "Levered return, strong: 54.31%",
+   "Levered return, weak: −0.16%",
+   "Expected return, unlevered: 12.00%",
+   "Expected return, levered: 27.08%"
+  ],
+  "results": [
+   {
+    "label": "Unlevered return, strong",
+    "value": 22.18,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Unlevered return, weak",
+    "value": 1.82,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Levered return, strong",
+    "value": 54.31,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Levered return, weak",
+    "value": -0.16,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Expected return, unlevered",
+    "value": 12.0,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Expected return, levered",
+    "value": 27.08,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Unlevered",
+    "lines": [
+     "1,200/982.14 − 1 and 1,000/982.14 − 1"
+    ],
+    "result": "22.18% / 1.82% → E = 12.00%"
+   },
+   {
+    "title": "Levered",
+    "why": "Leverage raises the expected return – and the spread between the states.",
+    "lines": [
+     "566.55/367.14 − 1 and 366.55/367.14 − 1"
+    ],
+    "result": "54.31% / −0.16% → E = 27.08%"
+   }
+  ],
+  "case": "qz-t8b-ent"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-2c",
+  "lecture": "l7",
+  "topic": "Risk premium and sensitivity rise with leverage",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 2c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) Using the returns (unlevered 22.18% / 1.82%, levered 54.31% / −0.16%) and r_f = 3%: what are the risk premiums of unlevered and levered equity, and the sensitivity of each to systematic risk (difference of the returns between the strong and the weak state)?",
+  "modelAnswer": "Unlevered: 12.00% − 3%\nLevered: 27.08% − 3%\nUnlevered: 22.18 − (1.82)\nLevered: 54.31 − (−0.16)",
+  "keyPoints": [
+   "Risk premium, unlevered: 9.00%",
+   "Risk premium, levered: 24.08%",
+   "Sensitivity, unlevered: 20.36%",
+   "Sensitivity, levered: 54.48%"
+  ],
+  "results": [
+   {
+    "label": "Risk premium, unlevered",
+    "value": 9.0,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Risk premium, levered",
+    "value": 24.08,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Sensitivity, unlevered",
+    "value": 20.36,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Sensitivity, levered",
+    "value": 54.48,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Risk premiums",
+    "lines": [
+     "Unlevered: 12.00% − 3%",
+     "Levered: 27.08% − 3%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Sensitivities",
+    "why": "Both ratios are about 2.7: levered equity has 2.7 times the risk, so it earns 2.7 times the risk premium – exactly what a fair market requires.",
+    "lines": [
+     "Unlevered: 22.18 − (1.82)",
+     "Levered: 54.31 − (−0.16)"
+    ],
+    "result": ""
+   }
+  ],
+  "case": "qz-t8b-ent"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-2d",
+  "lecture": "l7",
+  "topic": "D/E ratio and WACC with perfect markets",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 2d–e"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(d) What is the debt-to-equity ratio of the levered firm (D = $615, E = $367.14)? (e) What is the firm's WACC (r_E = 27.08%, r_D = 3%)?",
+  "modelAnswer": "1.68\n12.00%",
+  "keyPoints": [
+   "Debt-to-equity ratio: 1.68",
+   "WACC: 12.00%"
+  ],
+  "results": [
+   {
+    "label": "Debt-to-equity ratio",
+    "value": 1.68,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "WACC",
+    "value": 12.0,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "D/E",
+    "lines": [
+     "615/367.14"
+    ],
+    "result": "1.68"
+   },
+   {
+    "title": "WACC",
+    "why": "With perfect markets the WACC equals the unlevered cost of capital (12%) regardless of leverage.",
+    "lines": [
+     "367.14/982.14 × 27.08% + 615/982.14 × 3%"
+    ],
+    "result": "12.00%"
+   }
+  ],
+  "case": "qz-t8b-ent"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-5a",
+  "lecture": "l7",
+  "topic": "MM Proposition I: share price",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 5a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) According to MM Proposition I, what is the stock price for Omega Technology?",
+  "modelAnswer": "$220m\n$8.00",
+  "keyPoints": [
+   "Omega share price ($): $8.00"
+  ],
+  "results": [
+   {
+    "label": "Omega share price ($)",
+    "value": 8.0,
+    "unit": "$",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Firm value",
+    "lines": [
+     "V_Omega = V_Alpha = 10m × $22 = $220m"
+    ],
+    "result": "$220m"
+   },
+   {
+    "title": "Equity value per share",
+    "lines": [
+     "E = 220 − 60 = $160m; 160/20m"
+    ],
+    "result": "$8.00"
+   }
+  ],
+  "case": "qz-t8b-ao"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-5b",
+  "lecture": "l7",
+  "topic": "Arbitrage with homemade leverage",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 5b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Suppose Omega Technology stock currently trades for $11.00 per share. Give an arbitrage that exists today and requires no future cash flow obligations: sell … million shares of Omega at $11, buy … million shares of Alpha at $22, and borrow $… million. What is the arbitrage profit today?",
+  "modelAnswer": "Buy 1m Alpha shares and borrow $6m\nProfit = +$6m",
+  "keyPoints": [
+   "Omega shares sold (millions): 2.00",
+   "Alpha shares bought (millions): 1.00",
+   "Amount borrowed ($ million): $6.00 million",
+   "Arbitrage profit today ($ million): $6.00 million"
+  ],
+  "results": [
+   {
+    "label": "Omega shares sold (millions)",
+    "value": 2.0,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "Alpha shares bought (millions)",
+    "value": 1.0,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "Amount borrowed ($ million)",
+    "value": 6.0,
+    "unit": "$ m",
+    "tol": 0.01
+   },
+   {
+    "label": "Arbitrage profit today ($ million)",
+    "value": 6.0,
+    "unit": "$ m",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Replicate 10% of Omega's equity",
+    "lines": [
+     "Omega equity = Alpha's assets minus $60m of debt",
+     "10% of Omega (2m shares) = 10% of Alpha (1m shares) minus 10% of the debt ($6m)"
+    ],
+    "result": "Buy 1m Alpha shares and borrow $6m"
+   },
+   {
+    "title": "Cash flows today",
+    "why": "Future cash flows cancel: the Alpha shares plus the loan pay exactly what the 2m Omega shares pay.",
+    "lines": [
+     "Sell 2m Omega × $11 = +$22m",
+     "Buy 1m Alpha × $22 = −$22m",
+     "Borrow +$6m"
+    ],
+    "result": "Profit = +$6m"
+   }
+  ],
+  "case": "qz-t8b-ao"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t8b-5c",
+  "lecture": "l7",
+  "topic": "Assumptions behind MM arbitrage",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 5c"
+   }
+  ],
+  "single": true,
+  "prompt": "(c) What assumptions are necessary to exploit this arbitrage opportunity (Omega at $11 vs. the MM value of $8)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Trading can be done at current prices.",
+    "why": "Necessary – but not the only assumption."
+   },
+   {
+    "id": "b",
+    "text": "No taxes or transactions costs.",
+    "why": "Necessary – but not the only assumption."
+   },
+   {
+    "id": "c",
+    "text": "You can borrow at the same terms as the leveraged firm.",
+    "why": "Necessary – homemade leverage must replicate the firm's debt."
+   },
+   {
+    "id": "d",
+    "text": "All of the above.",
+    "why": "Correct: the arbitrage relies on perfect capital markets – trading at current prices, no frictions, and borrowing on the firm's terms."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "Homemade leverage replicates the levered firm only if investors can trade at current prices without taxes or transaction costs and borrow at the same rate as the firm – the MM perfect-market assumptions.",
+  "case": "qz-t8b-ao"
+ }
+]

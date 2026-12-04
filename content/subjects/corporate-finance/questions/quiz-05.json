@@ -1,0 +1,366 @@
+[
+ {
+  "type": "short",
+  "id": "cf-qz-t5-1a",
+  "lecture": "l5",
+  "topic": "Alpha after news",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 5",
+    "ref": "Frage 1a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) At current market prices, which stocks represent buying opportunities? Compute each stock's alpha.",
+  "modelAnswer": "r_i = r_f + β_i (E[R_M] − r_f)\nα = E[R] − r_i",
+  "keyPoints": [
+   "Alpha of Green Leaf: 2.71%",
+   "Alpha of NatSam: 2.14%",
+   "Alpha of HanBel: 4.87%",
+   "Alpha of Rebecca Automobile: −0.78%"
+  ],
+  "results": [
+   {
+    "label": "Alpha of Green Leaf",
+    "value": 2.71,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Alpha of NatSam",
+    "value": 2.14,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Alpha of HanBel",
+    "value": 4.87,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Alpha of Rebecca Automobile",
+    "value": -0.78,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Required return (CAPM)",
+    "lines": [
+     "Green Leaf: 4% + 1.43 × (7% − 4%) = 8.29%",
+     "NatSam: 4% + 1.62 × (7% − 4%) = 8.86%",
+     "HanBel: 4% + 0.71 × (7% − 4%) = 6.13%",
+     "Rebecca Automobile: 4% + 1.26 × (7% − 4%) = 7.78%"
+    ],
+    "result": "r_i = r_f + β_i (E[R_M] − r_f)"
+   },
+   {
+    "title": "Alpha",
+    "why": "Volatility is irrelevant – only beta determines the required return.",
+    "lines": [
+     "Green Leaf: 11% − 8.29% = 2.71%",
+     "NatSam: 11% − 8.86% = 2.14%",
+     "HanBel: 11% − 6.13% = 4.87%",
+     "Rebecca Automobile: 7% − 7.78% = −0.78%"
+    ],
+    "result": "α = E[R] − r_i"
+   }
+  ],
+  "case": "qz-t5-q1"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t5-1b",
+  "lecture": "l5",
+  "topic": "Buy or sell based on alpha",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 5",
+    "ref": "Frage 1b"
+   }
+  ],
+  "single": true,
+  "prompt": "(b) The alphas are Green Leaf +2.71%, NatSam +2.14%, HanBel +4.87%, Rebecca Automobile −0.78%. Which stocks should investors buy, and which should they sell?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Buy Green Leaf, NatSam and HanBel; sell Rebecca Automobile.",
+    "why": "Correct: positive alpha → expected return above the required return → buy; negative alpha → sell."
+   },
+   {
+    "id": "b",
+    "text": "Buy all four stocks – they all have positive expected returns above the risk-free rate.",
+    "why": "What matters is the expected return relative to the CAPM required return, not relative to r_f."
+   },
+   {
+    "id": "c",
+    "text": "Buy only HanBel, which has the lowest beta; sell the others.",
+    "why": "Beta alone does not decide – compare the expected return with the required return."
+   },
+   {
+    "id": "d",
+    "text": "Sell NatSam (highest volatility) and buy the others.",
+    "why": "Volatility includes diversifiable risk and does not determine the required return."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Investors buy stocks with positive alpha (they lie above the security market line) and sell those with negative alpha. Buying pressure raises the prices of Green Leaf, NatSam and HanBel until their alphas fall to zero; selling lowers Rebecca's price until its alpha is zero.",
+  "case": "qz-t5-q1"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t5-2",
+  "lecture": "l5",
+  "topic": "Trading under the CAPM",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 5",
+    "ref": "Frage 2"
+   }
+  ],
+  "single": true,
+  "prompt": "Why does the CAPM imply that investors should trade very rarely?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Investors should trade very rarely because the market portfolio changes very rarely. (The market portfolio is a value-weighted portfolio and thus requires no additional trading when prices change to maintain the value weights.)",
+    "why": "Correct: a value-weighted portfolio rebalances itself automatically as prices move."
+   },
+   {
+    "id": "b",
+    "text": "Investors should trade every period, but because of transaction costs they will trade less often than that.",
+    "why": "The argument does not rely on transaction costs."
+   },
+   {
+    "id": "c",
+    "text": "Investors have to trade every period because they hold the market and the market changes every period.",
+    "why": "Price changes move the market weights and your weights in exactly the same way – no trade needed."
+   },
+   {
+    "id": "d",
+    "text": "The CAPM is about pricing, it says nothing about trading.",
+    "why": "The CAPM says everyone holds the market portfolio – which has direct trading implications."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Under the CAPM everybody holds the market portfolio. Because it is value-weighted, the weights change automatically with prices, so investors only need to trade when the set of stocks (new issues, repurchases) changes."
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t5-3a",
+  "lecture": "l5",
+  "topic": "Alpha of informed and passive investors",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 5",
+    "ref": "Frage 3a–b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What alpha do the informed traders make? (b) What alpha do the passive investors make?",
+  "modelAnswer": "α = 1.96%\nα = 0%",
+  "keyPoints": [
+   "Alpha of informed traders: 1.96%",
+   "Alpha of passive investors: 0.00%"
+  ],
+  "results": [
+   {
+    "label": "Alpha of informed traders",
+    "value": 1.96,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Alpha of passive investors",
+    "value": 0.0,
+    "unit": "%",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Informed traders",
+    "lines": [
+     "Required return = 6% + 1.51 × (10% − 6%) = 12.04%",
+     "α = 14% − 12.04%"
+    ],
+    "result": "α = 1.96%"
+   },
+   {
+    "title": "Passive investors",
+    "lines": [
+     "They hold the market: β = 1, E[R] = 10% = required return"
+    ],
+    "result": "α = 0%"
+   }
+  ],
+  "case": "qz-t5-q3"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t5-3c",
+  "lecture": "l5",
+  "topic": "Fad followers lose to informed traders",
+  "difficulty": 3,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 5",
+    "ref": "Frage 3c–d"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) What is the expected return of the fad followers? (d) What alpha do the fad followers make?",
+  "modelAnswer": "E[R_fad] = 9.82%\nr_fad = 6% + 0.9768 × 4% = 9.91%\nα = −0.09%",
+  "keyPoints": [
+   "Expected return of fad followers: 9.82%",
+   "Alpha of fad followers: −0.09%"
+  ],
+  "results": [
+   {
+    "label": "Expected return of fad followers",
+    "value": 9.82,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Alpha of fad followers",
+    "value": -0.09,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "All investors together hold the market",
+    "lines": [
+     "10% = 0.44 × E[R_fad] + 0.54 × 10% + 0.02 × 14%",
+     "E[R_fad] = (10 − 5.4 − 0.28)/0.44"
+    ],
+    "result": "E[R_fad] = 9.82%"
+   },
+   {
+    "title": "Beta of the fad followers",
+    "lines": [
+     "1 = 0.44 × β_fad + 0.54 × 1 + 0.02 × 1.51",
+     "β_fad = 0.9768"
+    ],
+    "result": "r_fad = 6% + 0.9768 × 4% = 9.91%"
+   },
+   {
+    "title": "Alpha",
+    "why": "The aggregate alpha is zero: what the informed traders gain (2% × 1.96%) the fad followers lose (44% × −0.09%).",
+    "lines": [
+     "9.82% − 9.91%"
+    ],
+    "result": "α = −0.09%"
+   }
+  ],
+  "case": "qz-t5-q3"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t5-4",
+  "lecture": "l5",
+  "topic": "Sheep, wolves and the market portfolio",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 5",
+    "ref": "Frage 4"
+   }
+  ],
+  "single": true,
+  "prompt": "Explain what the following sentence means: The market portfolio is a fence that protects the sheep from the wolves, but nothing can protect the sheep from themselves.",
+  "options": [
+   {
+    "id": "a",
+    "text": "By investing in the market portfolio, investors (the wolves) can protect themselves from being exploited by investors with better information (the sheep) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the wolves have themselves to blame for this loss.",
+    "why": "Roles reversed: the wolves are the informed traders, the sheep the uninformed."
+   },
+   {
+    "id": "b",
+    "text": "By investing in the market portfolio, investors (the wolves) can protect themselves from being exploited by investors with better information (the sheep) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the sheep have themselves to blame for this loss.",
+    "why": "Roles reversed in the first part: the uninformed investors are the sheep."
+   },
+   {
+    "id": "c",
+    "text": "By investing in the market portfolio, investors (the sheep) can protect themselves from being exploited by investors with better information (the wolves) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the wolves have themselves to blame for this loss.",
+    "why": "It is the sheep (the overconfident uninformed investors) who are to blame for their own losses."
+   },
+   {
+    "id": "d",
+    "text": "By investing in the market portfolio, investors (the sheep) can protect themselves from being exploited by investors with better information (the wolves) than they have themselves. By choosing not to invest in the market portfolio, investors expose themselves to being exploited. If they do this because of overconfidence, they will lose money. Hence, the sheep have themselves to blame for this loss.",
+    "why": "Correct: uninformed investors (sheep) are protected by holding the market; if they trade actively out of overconfidence, they hurt themselves."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "Uninformed investors cannot be exploited by informed traders if they hold the market portfolio – they earn the market return. But if they choose to trade actively (e.g. out of overconfidence), they become the counterparties of informed traders and lose; nobody but themselves can prevent that."
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t5-5",
+  "lecture": "l5",
+  "topic": "Uninformed investors: hold the market",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 5",
+    "ref": "Frage 5"
+   }
+  ],
+  "single": true,
+  "prompt": "You know that there are informed traders in the stock market, but you are uninformed. Describe an investment strategy that guarantees that you will not lose money to the informed traders and explain why it works.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Choose stocks at random using a random number generator. Since you are not using information yourself, you cannot lose money because you are not making any active decisions.",
+    "why": "A random portfolio deviates from the market, so informed traders can still trade against you."
+   },
+   {
+    "id": "b",
+    "text": "Just invest in the stocks that are rated very high by analysts. Analysts are the informed traders so if you do what they do you will make money on their information.",
+    "why": "Public analyst ratings are already in prices, and following them is not the same as having the information."
+   },
+   {
+    "id": "c",
+    "text": "Invest in the market portfolio. Because the average investor must hold the market, by investing in the market, you guarantee the average investor return. If the informed traders make higher returns than the average investor, somebody must make lower returns, so by holding the market you can guarantee that it is not you.",
+    "why": "Correct: holding the market guarantees the average (market) return."
+   },
+   {
+    "id": "d",
+    "text": "There is nothing you can do, you have to accept a lower return due to your informational disadvantage.",
+    "why": "Holding the market protects you – no lower return is needed."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "The aggregate of all investors' portfolios is the market. If you hold the market, you earn the average return. The informed traders' gains (positive alpha) must therefore come from other active investors, not from you."
+ }
+]

@@ -1,0 +1,347 @@
+[
+ {
+  "type": "short",
+  "id": "cf-qz-t3-1a",
+  "lecture": "l3",
+  "topic": "Leverage: expected return and volatility",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3",
+    "ref": "Frage 1a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the expected return and volatility (standard deviation) of your investment?",
+  "modelAnswer": "x = 1.16\nE[R] = 15.12%\nσ = 27.84%",
+  "keyPoints": [
+   "Expected return: 15.12%",
+   "Volatility: 27.84%"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 15.12,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility",
+    "value": 27.84,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "x_J = 464,000/400,000 = 1.16, x_rf = −0.16 (borrowing)"
+    ],
+    "result": "x = 1.16"
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "E[R] = r_f + x (E[R_J] − r_f) = 7% + 1.16 × (14% − 7%)"
+    ],
+    "result": "E[R] = 15.12%"
+   },
+   {
+    "title": "Volatility",
+    "why": "Borrowing is risk-free, so volatility scales with the weight in J.",
+    "lines": [
+     "σ = x σ_J = 1.16 × 24%"
+    ],
+    "result": "σ = 27.84%"
+   }
+  ],
+  "case": "qz-t3-q1"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t3-1b",
+  "lecture": "l3",
+  "topic": "Leverage: realized returns",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3",
+    "ref": "Frage 1b–c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "What return do you realize on your $400,000 (b) if J goes up 19% over the year, and (c) if J falls by 30% over the year?",
+  "modelAnswer": "20.92%\n−35.92%",
+  "keyPoints": [
+   "Realized return if J rises 19%: 20.92%",
+   "Realized return if J falls 30%: −35.92%"
+  ],
+  "results": [
+   {
+    "label": "Realized return if J rises 19%",
+    "value": 20.92,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Realized return if J falls 30%",
+    "value": -35.92,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "J up 19%",
+    "lines": [
+     "464,000 × 1.19 = 552,160; repay 64,000 × 1.07 = 68,480",
+     "(552,160 − 68,480)/400,000 − 1"
+    ],
+    "result": "20.92%"
+   },
+   {
+    "title": "J down 30%",
+    "why": "Leverage magnifies both gains and losses: 1.16 × R_J − 0.16 × 7%.",
+    "lines": [
+     "464,000 × 0.70 = 324,800; repay 68,480",
+     "(324,800 − 68,480)/400,000 − 1"
+    ],
+    "result": "−35.92%"
+   }
+  ],
+  "case": "qz-t3-q1"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t3-2",
+  "lecture": "l3",
+  "topic": "Why everyone holds the tangent portfolio",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3",
+    "ref": "Frage 2"
+   }
+  ],
+  "single": true,
+  "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum possible expected return. Explain why, when a risk-free asset exists, all investors will choose to hold the same portfolio of risky stocks.",
+  "options": [
+   {
+    "id": "a",
+    "text": "All investors will do the same thing—that is, they will maximize their expected returns—so they will all hold the same portfolio.",
+    "why": "Investors do not simply maximize expected return; they trade off return against volatility differently."
+   },
+   {
+    "id": "b",
+    "text": "All investors will do the same thing—that is, they will minimize their volatilities—so they will all hold the same portfolio.",
+    "why": "Minimizing volatility would lead everyone to the risk-free asset, not to a common risky portfolio."
+   },
+   {
+    "id": "c",
+    "text": "Investors who want to maximize their expected return for a given level of volatility will pick portfolios that maximize their Sharpe ratio. The set of portfolios that does this is a combination of a risk-free asset and a single portfolio of risky assets—the tangential portfolio.",
+    "why": "Correct: the best risk–return line is the one through the tangent portfolio; investors only differ in how much they combine it with lending or borrowing."
+   },
+   {
+    "id": "d",
+    "text": "When a risk-free asset exists, it provides a safe investment opportunity. Given this safe investment opportunity, investors who maximize their expected returns for a given level of volatility will pick the same expected return and, hence, the same portfolio.",
+    "why": "Investors pick different expected returns (different points on the line) – but the same risky portfolio."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "With a risk-free asset, every efficient portfolio lies on the line from r_f through the risky portfolio with the highest Sharpe ratio (the tangent portfolio). Risk preferences only decide how much to put into the risk-free asset; the mix of risky stocks is the same for everyone."
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t3-3",
+  "lecture": "l3",
+  "topic": "Levered position in the market portfolio",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3",
+    "ref": "Frage 3"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You have $175,000 to invest. You choose to put $225,000 into the market by borrowing $50,000. (a) If the risk-free interest rate is 6% and the market expected return is 7%, what is the expected return of your investment? (b) If the market volatility is 15%, what is the volatility of your investment?",
+  "modelAnswer": "x = 1.2857\nE[R] = 7.29%\nσ = 19.29%",
+  "keyPoints": [
+   "Expected return: 7.29%",
+   "Volatility: 19.29%"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 7.29,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility",
+    "value": 19.29,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weight in the market",
+    "lines": [
+     "x = 225,000/175,000"
+    ],
+    "result": "x = 1.2857"
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "6% + 1.2857 × (7% − 6%)"
+    ],
+    "result": "E[R] = 7.29%"
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "1.2857 × 15%"
+    ],
+    "result": "σ = 19.29%"
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t3-4",
+  "lecture": "l3",
+  "topic": "Recommend the fund with the highest Sharpe ratio",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3",
+    "ref": "Frage 4"
+   }
+  ],
+  "single": true,
+  "prompt": "Assume the risk-free rate is 4%. You are a financial advisor and must choose one fund to recommend to each of your clients: Fund A (expected return 10%, volatility 4%), Fund B (13%, 18%) or Fund C (7%, 4%). Your clients will combine it with risk-free borrowing and lending depending on their desired level of risk. Which fund would you recommend (without knowing your clients' risk preferences)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fund A",
+    "why": "Correct: Sharpe ratio (10 − 4)/4 = 1.50, the highest – combined with borrowing it beats B at every level of risk."
+   },
+   {
+    "id": "b",
+    "text": "Fund B",
+    "why": "Highest expected return, but Sharpe ratio only (13 − 4)/18 = 0.50; a levered position in A gives more return for the same risk."
+   },
+   {
+    "id": "c",
+    "text": "Fund C",
+    "why": "Same volatility as A but a lower return: Sharpe ratio (7 − 4)/4 = 0.75."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "When clients can borrow and lend at r_f, the best single fund is the one with the highest Sharpe ratio – every client then picks their risk level along that fund's capital allocation line. Fund A: 1.50, Fund B: 0.50, Fund C: 0.75."
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t3-5a",
+  "lecture": "l3",
+  "topic": "Correlation and expected return",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3",
+    "ref": "Frage 5a"
+   }
+  ],
+  "single": true,
+  "prompt": "(a) Would the expected return of the portfolio rise or fall?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rise.",
+    "why": "Correlation does not enter the expected return."
+   },
+   {
+    "id": "b",
+    "text": "Cannot tell from the information provided.",
+    "why": "We can tell: E[R_P] = 0.5 × 4% + 0.5 × 14% = 9% regardless of correlation."
+   },
+   {
+    "id": "c",
+    "text": "Remain the same.",
+    "why": "Correct: the expected return is the weighted average of the stocks' expected returns – correlation plays no role."
+   },
+   {
+    "id": "d",
+    "text": "Fall.",
+    "why": "Correlation does not enter the expected return."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "E[R_P] = Σ w_i E[R_i] depends only on weights and expected returns. A higher correlation changes the risk, not the expected return.",
+  "case": "qz-t3-q5"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t3-5b",
+  "lecture": "l3",
+  "topic": "Correlation and volatility",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 3",
+    "ref": "Frage 5b"
+   }
+  ],
+  "single": true,
+  "prompt": "(b) Would the volatility of the portfolio rise or fall?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cannot tell from the information provided.",
+    "why": "The direction is clear from the variance formula."
+   },
+   {
+    "id": "b",
+    "text": "Rise.",
+    "why": "Correct: the covariance term 2 w_1 w_2 ρ σ_1 σ_2 grows with ρ, so the portfolio variance rises."
+   },
+   {
+    "id": "c",
+    "text": "Remain the same.",
+    "why": "Correlation enters the portfolio variance through the covariance term."
+   },
+   {
+    "id": "d",
+    "text": "Fall.",
+    "why": "A higher correlation means less diversification, not more."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "σ_P² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂. With positive weights, a higher ρ increases the last term, so the stocks offset each other less and the portfolio becomes riskier.",
+  "case": "qz-t3-q5"
+ }
+]

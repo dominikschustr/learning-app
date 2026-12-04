@@ -1,0 +1,976 @@
+[
+ {
+  "type": "short",
+  "id": "cf-qz-t2-1a",
+  "lecture": "l2",
+  "topic": "Zero-risk portfolio with ρ = −1",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 1a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Calculate the portfolio weights of Intel and Coca-Cola that remove all risk.",
+  "modelAnswer": "w_I = σ_C/(σ_I + σ_C)\nw_I = 41.46%, w_C = 58.54%",
+  "keyPoints": [
+   "Weight of Intel: 41.46%",
+   "Weight of Coca-Cola: 58.54%"
+  ],
+  "results": [
+   {
+    "label": "Weight of Intel",
+    "value": 41.46,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Weight of Coca-Cola",
+    "value": 58.54,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Condition for zero risk",
+    "why": "With perfect negative correlation the two stocks always move in opposite directions, so the right mix cancels all fluctuations.",
+    "lines": [
+     "With ρ = −1: σ_P = |w_I σ_I − w_C σ_C|",
+     "Set w_I × 24 = w_C × 17 with w_I + w_C = 1"
+    ],
+    "result": "w_I = σ_C/(σ_I + σ_C)"
+   },
+   {
+    "title": "Weights",
+    "lines": [
+     "w_I = 17/(24 + 17) = 17/41",
+     "w_C = 24/41"
+    ],
+    "result": "w_I = 41.46%, w_C = 58.54%"
+   }
+  ],
+  "case": "qz-t2-q1",
+  "pitfalls": [
+   "Using w_I = σ_I/(σ_I + σ_C) – the riskier stock gets the smaller weight."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-1b",
+  "lecture": "l2",
+  "topic": "No-arbitrage risk-free rate",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 1b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) If there are no arbitrage opportunities, what is the risk-free rate of interest in this economy?",
+  "modelAnswer": "r_f = 15.12%",
+  "keyPoints": [
+   "Risk-free rate: 15.12%"
+  ],
+  "results": [
+   {
+    "label": "Risk-free rate",
+    "value": 15.12,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Riskless portfolio",
+    "lines": [
+     "The zero-risk portfolio puts 41.46% in Intel and 58.54% in Coca-Cola (σ_P = 0)."
+    ],
+    "result": ""
+   },
+   {
+    "title": "Its return must equal r_f",
+    "why": "A riskless portfolio must earn the risk-free rate – otherwise you could borrow at one rate and invest at the other (arbitrage).",
+    "lines": [
+     "r_f = 0.4146 × 28% + 0.5854 × 6%"
+    ],
+    "result": "r_f = 15.12%"
+   }
+  ],
+  "case": "qz-t2-q1"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-2a",
+  "lecture": "l2",
+  "topic": "Portfolio weights and expected return",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 2a–b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What are the portfolio weights of the three stocks in your portfolio? (b) What is the expected return of your portfolio?",
+  "modelAnswer": "Total = $1,045,600\nE[R_P] = 9.61%",
+  "keyPoints": [
+   "Weight of Apple: 28.75%",
+   "Weight of Cisco: 22.95%",
+   "Weight of Colgate-Palmolive: 48.30%",
+   "Expected return of the portfolio: 9.61%"
+  ],
+  "results": [
+   {
+    "label": "Weight of Apple",
+    "value": 28.75,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Weight of Cisco",
+    "value": 22.95,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Weight of Colgate-Palmolive",
+    "value": 48.3,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Expected return of the portfolio",
+    "value": 9.61,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Market values",
+    "lines": [
+     "Apple 600 × $501 = $300,600",
+     "Cisco 10,000 × $24 = $240,000",
+     "Colgate 5,000 × $101 = $505,000"
+    ],
+    "result": "Total = $1,045,600"
+   },
+   {
+    "title": "Weights",
+    "why": "Portfolio weights are value weights, not numbers of shares.",
+    "lines": [
+     "Apple: 300,600/1,045,600 = 28.75%",
+     "Cisco: 240,000/1,045,600 = 22.95%",
+     "Colgate-Palmolive: 505,000/1,045,600 = 48.30%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "0.2875 × 12% + 0.2295 × 10% + 0.4830 × 8%"
+    ],
+    "result": "E[R_P] = 9.61%"
+   }
+  ],
+  "case": "qz-t2-q2"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-2c",
+  "lecture": "l2",
+  "topic": "Weights drift with prices",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 2c–d"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Suppose the price of Apple stock goes up by $20, Cisco rises by $4, and Colgate-Palmolive falls by $10 (you keep the same numbers of shares). (c) What are the new portfolio weights? (d) Assuming the stocks' expected returns remain the same, what is the expected return of the portfolio at the new prices?",
+  "modelAnswer": "Total = $1,047,600\nE[R_P] = 9.73%",
+  "keyPoints": [
+   "New weight of Apple: 29.84%",
+   "New weight of Cisco: 26.73%",
+   "New weight of Colgate-Palmolive: 43.43%",
+   "New expected return: 9.73%"
+  ],
+  "results": [
+   {
+    "label": "New weight of Apple",
+    "value": 29.84,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "New weight of Cisco",
+    "value": 26.73,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "New weight of Colgate-Palmolive",
+    "value": 43.43,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "New expected return",
+    "value": 9.73,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "New market values",
+    "lines": [
+     "Apple 600 × $521 = $312,600",
+     "Cisco 10,000 × $28 = $280,000",
+     "Colgate 5,000 × $91 = $455,000"
+    ],
+    "result": "Total = $1,047,600"
+   },
+   {
+    "title": "New weights",
+    "why": "Without trading, the weights move with prices: winners gain weight, losers lose weight.",
+    "lines": [
+     "Apple: 312,600/1,047,600 = 29.84%",
+     "Cisco: 280,000/1,047,600 = 26.73%",
+     "Colgate-Palmolive: 455,000/1,047,600 = 43.43%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "New expected return",
+    "lines": [
+     "0.2984 × 12% + 0.2673 × 10% + 0.4343 × 8%"
+    ],
+    "result": "E[R_P] = 9.73%"
+   }
+  ],
+  "case": "qz-t2-q2"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-3",
+  "lecture": "l2",
+  "topic": "Long–short portfolio",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 3"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Johnson & Johnson has an expected return of 5% and a volatility of 11%; Walgreens Boots Alliance has an expected return of 14% and a volatility of 20%; their correlation is 19%. Calculate (a) the expected return and (b) the volatility of a portfolio that consists of a long position of $8,000 in Johnson & Johnson and a short position of $3,000 in Walgreens.",
+  "modelAnswer": "w = 1.6 and −0.6\nE[R_P] = −0.40%\nσ_P = 19.33%",
+  "keyPoints": [
+   "Expected return: −0.40%",
+   "Volatility: 19.33%"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": -0.4,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility",
+    "value": 19.33,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights",
+    "why": "A short position gets a negative weight; the weights still sum to 1 (relative to your own money).",
+    "lines": [
+     "Net investment = 8,000 − 3,000 = $5,000",
+     "w_JNJ = 8,000/5,000 = 1.6, w_WBA = −3,000/5,000 = −0.6"
+    ],
+    "result": "w = 1.6 and −0.6"
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "1.6 × 5% + (−0.6) × 14% = 8% − 8.4%"
+    ],
+    "result": "E[R_P] = −0.40%"
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "σ² = 1.6² × 11² + 0.6² × 20² + 2 × 1.6 × (−0.6) × 0.19 × 11 × 20",
+     "σ² = 309.76 + 144.00 − 80.26 = 373.50 (%²)"
+    ],
+    "result": "σ_P = 19.33%"
+   }
+  ],
+  "pitfalls": [
+   "Dividing by the gross position (11,000) instead of the net investment (5,000)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-4a",
+  "lecture": "l2",
+  "topic": "Two-stock portfolio volatility for different correlations",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 4a–e"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Compute the volatility of the 50/50 portfolio if the correlation between the stocks is (a) +1.00, (b) 0.50, (c) 0.00, (d) −0.50 and (e) −1.00.",
+  "modelAnswer": "σ_P = 43% × √((1 + ρ)/2)",
+  "keyPoints": [
+   "Volatility at ρ = +1.00: 43.00%",
+   "Volatility at ρ = 0.50: 37.24%",
+   "Volatility at ρ = 0.00: 30.41%",
+   "Volatility at ρ = −0.50: 21.50%",
+   "Volatility at ρ = −1.00: 0.00%"
+  ],
+  "results": [
+   {
+    "label": "Volatility at ρ = +1.00",
+    "value": 43.0,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility at ρ = 0.50",
+    "value": 37.24,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility at ρ = 0.00",
+    "value": 30.41,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility at ρ = −0.50",
+    "value": 21.5,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Volatility at ρ = −1.00",
+    "value": 0.0,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Formula",
+    "lines": [
+     "σ_P² = 0.5² × 43² + 0.5² × 43² + 2 × 0.5 × 0.5 × ρ × 43 × 43 = 43² × (1 + ρ)/2"
+    ],
+    "result": "σ_P = 43% × √((1 + ρ)/2)"
+   },
+   {
+    "title": "Plug in",
+    "lines": [
+     "ρ = +1.00: 43 × √(1.00) = 43.00%",
+     "ρ = 0.50: 43 × √(0.75) = 37.24%",
+     "ρ = 0.00: 43 × √(0.50) = 30.41%",
+     "ρ = −0.50: 43 × √(0.25) = 21.50%",
+     "ρ = −1.00: 43 × √(0.00) = 0.00%"
+    ],
+    "result": ""
+   }
+  ],
+  "case": "qz-t2-q4"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t2-4f",
+  "lecture": "l2",
+  "topic": "Diversification benefit",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 4f"
+   }
+  ],
+  "single": true,
+  "prompt": "Both stocks have a volatility of 43%; the 50/50 portfolio has a volatility of 43.00% (ρ = +1), 37.24% (ρ = 0.5), 30.41% (ρ = 0), 21.50% (ρ = −0.5) and 0.00% (ρ = −1). In which of the cases is the volatility lower than that of the original stocks?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In cases (d) and (e) (negative correlation only).",
+    "why": "Too narrow: any correlation below +1 already reduces volatility, including ρ = 0.5 and ρ = 0."
+   },
+   {
+    "id": "b",
+    "text": "In all of the cases.",
+    "why": "At ρ = +1 the portfolio volatility equals 43% exactly – there is no diversification benefit."
+   },
+   {
+    "id": "c",
+    "text": "In cases (b), (c), (d) and (e).",
+    "why": "Correct: whenever ρ < 1, the portfolio volatility is below the 43% of each stock."
+   },
+   {
+    "id": "d",
+    "text": "In none of the cases.",
+    "why": "Wrong – the computed volatilities fall from 43% to 0% as ρ falls."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Diversification lowers risk whenever the stocks are not perfectly positively correlated (ρ < 1). Only at ρ = +1 is the portfolio volatility the weighted average of the stock volatilities (here 43%).",
+  "case": "qz-t2-q4"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-5a",
+  "lecture": "l2",
+  "topic": "Realized portfolio returns",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 5a"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the return each year of the 75/25 portfolio?",
+  "modelAnswer": "R_P,t = 0.75 R_A,t + 0.25 R_B,t",
+  "keyPoints": [
+   "Portfolio return 2010: −1.00%",
+   "Portfolio return 2011: 15.50%",
+   "Portfolio return 2012: 10.75%",
+   "Portfolio return 2013: −3.75%",
+   "Portfolio return 2014: −1.75%",
+   "Portfolio return 2015: 8.25%"
+  ],
+  "results": [
+   {
+    "label": "Portfolio return 2010",
+    "value": -1.0,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Portfolio return 2011",
+    "value": 15.5,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Portfolio return 2012",
+    "value": 10.75,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Portfolio return 2013",
+    "value": -3.75,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Portfolio return 2014",
+    "value": -1.75,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Portfolio return 2015",
+    "value": 8.25,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Yearly portfolio return",
+    "lines": [
+     "2010: 0.75 × -9% + 0.25 × 23% = −1.00%",
+     "2011: 0.75 × 16% + 0.25 × 14% = 15.50%",
+     "2012: 0.75 × 3% + 0.25 × 34% = 10.75%",
+     "2013: 0.75 × -3% + 0.25 × -6% = −3.75%",
+     "2014: 0.75 × 1% + 0.25 × -10% = −1.75%",
+     "2015: 0.75 × 5% + 0.25 × 18% = 8.25%"
+    ],
+    "result": "R_P,t = 0.75 R_A,t + 0.25 R_B,t"
+   }
+  ],
+  "case": "qz-t2-q5"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-5b",
+  "lecture": "l2",
+  "topic": "Average return and volatility from realized returns",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 5b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) The portfolio returned −1.00%, 15.50%, 10.75%, −3.75%, −1.75%, 8.25% in 2010–2015. Compute its average return, its variance (as a decimal, 5 decimals) and its standard deviation.",
+  "modelAnswer": "R̄ = 4.67%\nVar = 0.00623\nSD = 7.89%",
+  "keyPoints": [
+   "Average return: 4.67%",
+   "Variance (decimal): 0.00623",
+   "Standard deviation: 7.89%"
+  ],
+  "results": [
+   {
+    "label": "Average return",
+    "value": 4.67,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Variance (decimal)",
+    "value": 0.00623,
+    "unit": "",
+    "tol": 2e-05
+   },
+   {
+    "label": "Standard deviation",
+    "value": 7.89,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Average",
+    "lines": [
+     "(−1.00 + 15.50 + 10.75 + −3.75 + −1.75 + 8.25)/6"
+    ],
+    "result": "R̄ = 4.67%"
+   },
+   {
+    "title": "Sample variance",
+    "why": "Historical variance divides by T − 1.",
+    "lines": [
+     "Var = Σ(R_t − R̄)²/(T − 1) with T = 6",
+     "= 62.2667 (%²)/10,000"
+    ],
+    "result": "Var = 0.00623"
+   },
+   {
+    "title": "Standard deviation",
+    "lines": [
+     "√0.00623"
+    ],
+    "result": "SD = 7.89%"
+   }
+  ],
+  "case": "qz-t2-q5"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t2-5c",
+  "lecture": "l2",
+  "topic": "Portfolio variance via Eq. 11.8",
+  "difficulty": 3,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 5c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) Show that (i) the average return of the portfolio equals the (weighted) average of the two stocks' average returns, and (ii) the portfolio volatility from Eq. 11.8 (Var = w_A²σ_A² + w_B²σ_B² + 2w_Aw_B Cov) is the same as computed from the yearly portfolio returns. Give the average returns, the standard deviations of A and B and their covariance (as decimals, 5 decimals), the portfolio variance and volatility.",
+  "modelAnswer": "Same as the portfolio's average return (i)\nCov = 0.00118\nVar = 0.00623 → σ_P = 7.89% (ii)",
+  "keyPoints": [
+   "Average return of A: 2.17%",
+   "Average return of B: 12.17%",
+   "Weighted average of the averages: 4.67%",
+   "Standard deviation of A (decimal): 0.08400",
+   "Standard deviation of B (decimal): 0.17046",
+   "Covariance A, B (decimal): 0.00118",
+   "Portfolio variance (Eq. 11.8): 0.00623",
+   "Portfolio volatility: 7.89%"
+  ],
+  "results": [
+   {
+    "label": "Average return of A",
+    "value": 2.17,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Average return of B",
+    "value": 12.17,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Weighted average of the averages",
+    "value": 4.67,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Standard deviation of A (decimal)",
+    "value": 0.084,
+    "unit": "",
+    "tol": 2e-05
+   },
+   {
+    "label": "Standard deviation of B (decimal)",
+    "value": 0.17046,
+    "unit": "",
+    "tol": 2e-05
+   },
+   {
+    "label": "Covariance A, B (decimal)",
+    "value": 0.00118,
+    "unit": "",
+    "tol": 2e-05
+   },
+   {
+    "label": "Portfolio variance (Eq. 11.8)",
+    "value": 0.00623,
+    "unit": "",
+    "tol": 2e-05
+   },
+   {
+    "label": "Portfolio volatility",
+    "value": 7.89,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Average returns",
+    "lines": [
+     "R̄_A = 13/6 = 2.17%, R̄_B = 73/6 = 12.17%",
+     "0.75 × 2.17 + 0.25 × 12.17 = 4.67%"
+    ],
+    "result": "Same as the portfolio's average return (i)"
+   },
+   {
+    "title": "Stock volatilities",
+    "lines": [
+     "σ_A = √(Σ(R_A − R̄_A)²/5) = 0.08400",
+     "σ_B = 0.17046"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Covariance",
+    "lines": [
+     "Cov = Σ(R_A − R̄_A)(R_B − R̄_B)/(T − 1)"
+    ],
+    "result": "Cov = 0.00118"
+   },
+   {
+    "title": "Eq. 11.8",
+    "why": "The formula gives exactly the variance of the yearly portfolio returns from (b).",
+    "lines": [
+     "Var = 0.75² × 0.08400² + 0.25² × 0.17046² + 2 × 0.75 × 0.25 × 0.00118"
+    ],
+    "result": "Var = 0.00623 → σ_P = 7.89% (ii)"
+   }
+  ],
+  "case": "qz-t2-q5"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t2-5d",
+  "lecture": "l2",
+  "topic": "Why diversification lowers volatility",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 2",
+    "ref": "Frage 5d"
+   }
+  ],
+  "single": true,
+  "prompt": "(d) Stock A has a volatility of 8.40%, stock B 17.05%; the 75/25 portfolio has a volatility of 7.89%. Complete: “The portfolio has a … volatility than the average volatility of the two stocks because some of the idiosyncratic risk of the stocks in the portfolio is diversified away.”",
+  "options": [
+   {
+    "id": "a",
+    "text": "lower",
+    "why": "Correct: 0.75 × 8.40% + 0.25 × 17.05% = 10.56% > 7.89% – part of the stocks' idiosyncratic risk cancels."
+   },
+   {
+    "id": "b",
+    "text": "higher",
+    "why": "Combining stocks that are not perfectly correlated can never raise volatility above the weighted average."
+   },
+   {
+    "id": "c",
+    "text": "equal",
+    "why": "Only with a correlation of +1 would the portfolio volatility equal the weighted average."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Because A and B are not perfectly positively correlated, their idiosyncratic fluctuations partly offset each other. The portfolio's volatility is therefore below the weighted average of the two stocks' volatilities.",
+  "case": "qz-t2-q5"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-ab-09",
+  "lecture": "l2",
+  "topic": "Mean, standard deviation and covariance of two stocks",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "Aufgabenblatt Übung (Test 2)",
+    "ref": "Aufgabe 9"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Berechne für beide Aktien den arithmetischen Mittelwert und die Sample Standard Deviation sowie die Sample Covariance der beiden Aktien (als Dezimalzahl).",
+  "modelAnswer": "s_A = 8.41%, s_B = 13.87%\nCov = 0.00873",
+  "keyPoints": [
+   "Mean of A: 5.20%",
+   "Mean of B: 11.00%",
+   "Standard deviation of A: 8.41%",
+   "Standard deviation of B: 13.87%",
+   "Covariance A, B (decimal): 0.00873"
+  ],
+  "results": [
+   {
+    "label": "Mean of A",
+    "value": 5.2,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Mean of B",
+    "value": 11.0,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Standard deviation of A",
+    "value": 8.41,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Standard deviation of B",
+    "value": 13.87,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Covariance A, B (decimal)",
+    "value": 0.00873,
+    "unit": "",
+    "tol": 2e-05
+   }
+  ],
+  "steps": [
+   {
+    "title": "Mittelwerte",
+    "lines": [
+     "R̄_A = 26/5 = 5.20%",
+     "R̄_B = 55/5 = 11.00%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Standardabweichungen",
+    "lines": [
+     "s_A² = Σ(R_A − R̄_A)²/4 = 70.70 (%²)",
+     "s_B² = 192.50 (%²)"
+    ],
+    "result": "s_A = 8.41%, s_B = 13.87%"
+   },
+   {
+    "title": "Kovarianz",
+    "why": "Positive Kovarianz: Die Aktien bewegen sich tendenziell gemeinsam. In Dezimalzahlen: %²/10,000.",
+    "lines": [
+     "(4.8)(9.0) + (−10.2)(−21.0) + (9.8)(14.0) + (2.8)(−6.0) + (−7.2)(4.0)",
+     "= 349.00 (%²); /4 = 87.25 (%²)"
+    ],
+    "result": "Cov = 0.00873"
+   }
+  ],
+  "case": "qz-ab-09"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-ab-10",
+  "lecture": "l2",
+  "topic": "Expected portfolio return",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "Aufgabenblatt Übung (Test 2)",
+    "ref": "Aufgabe 10"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Du investierst 40 % in Stock A (Expected Return 8 %) und 60 % in Stock B (Expected Return 14 %). Berechne den Expected Portfolio Return E(R_P) = w_A E(R_A) + w_B E(R_B).",
+  "modelAnswer": "E(R_P) = 11.60%",
+  "keyPoints": [
+   "Expected portfolio return: 11.60%"
+  ],
+  "results": [
+   {
+    "label": "Expected portfolio return",
+    "value": 11.6,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Gewichteter Durchschnitt",
+    "why": "Die erwartete Portfoliorendite ist immer der gewichtete Durchschnitt – anders als die Volatilität.",
+    "lines": [
+     "0.4 × 8% + 0.6 × 14% = 3.2% + 8.4%"
+    ],
+    "result": "E(R_P) = 11.60%"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-ab-11",
+  "lecture": "l2",
+  "topic": "Covariance, portfolio variance and volatility",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "Aufgabenblatt Übung (Test 2)",
+    "ref": "Aufgabe 11 a–c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Berechne (a) die Kovarianz Cov(A, B) = ρ_AB σ_A σ_B, (b) die Portfoliovarianz σ_P² = w_A²σ_A² + w_B²σ_B² + 2w_Aw_B Cov(A, B) und (c) die Portfolio-Standardabweichung (Varianz und Kovarianz als Dezimalzahl).",
+  "modelAnswer": "Cov = 0.000777\nσ_P² = 0.02202\nσ_P = 14.84%",
+  "keyPoints": [
+   "Covariance (decimal): 0.000777",
+   "Portfolio variance (decimal): 0.02202",
+   "Portfolio standard deviation: 14.84%"
+  ],
+  "results": [
+   {
+    "label": "Covariance (decimal)",
+    "value": 0.000777,
+    "unit": "",
+    "tol": 5e-06
+   },
+   {
+    "label": "Portfolio variance (decimal)",
+    "value": 0.02202,
+    "unit": "",
+    "tol": 2e-05
+   },
+   {
+    "label": "Portfolio standard deviation",
+    "value": 14.84,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Kovarianz",
+    "lines": [
+     "0.019 × 0.132 × 0.310"
+    ],
+    "result": "Cov = 0.000777"
+   },
+   {
+    "title": "Varianz",
+    "lines": [
+     "0.6² × 0.132² = 0.006273",
+     "0.4² × 0.310² = 0.015376",
+     "2 × 0.6 × 0.4 × 0.000777 = 0.000373"
+    ],
+    "result": "σ_P² = 0.02202"
+   },
+   {
+    "title": "Standardabweichung",
+    "lines": [
+     "√0.02202"
+    ],
+    "result": "σ_P = 14.84%"
+   }
+  ],
+  "case": "qz-ab-11"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-ab-11d",
+  "lecture": "l2",
+  "topic": "Why diversification lowers risk",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "Aufgabenblatt Übung (Test 2)",
+    "ref": "Aufgabe 11 d"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(d) Erkläre, warum die Diversifikation hier das Risiko reduziert (σ_P = 14.84 % gegenüber dem gewichteten Durchschnitt 0.6 × 13.2 % + 0.4 × 31.0 % = 20.32 %).",
+  "modelAnswer": "Die beiden Aktien sind fast unkorreliert (ρ = 0.019). Ihre unsystematischen Schwankungen treten daher weitgehend unabhängig auf und gleichen sich im Portfolio teilweise aus: Der Kovarianzterm ist nahezu null. Deshalb liegt die Portfoliovolatilität (14.84 %) deutlich unter dem gewichteten Durchschnitt der Einzelvolatilitäten (20.32 %) – nur bei ρ = +1 wären beide gleich.",
+  "keyPoints": [
+   "Korrelation fast null → Kovarianzterm ≈ 0",
+   "Unsystematische Schwankungen heben sich teilweise auf",
+   "σ_P (14.84 %) < gewichteter Durchschnitt (20.32 %); gleich nur bei ρ = 1"
+  ],
+  "steps": [
+   {
+    "title": "Answer",
+    "lines": [],
+    "result": "Die beiden Aktien sind fast unkorreliert (ρ = 0.019). Ihre unsystematischen Schwankungen treten daher weitgehend unabhängig auf und gleichen sich im Portfolio teilweise aus: Der Kovarianzterm ist nahezu null. Deshalb liegt die Portfoliovolatilität (14.84 %) deutlich unter dem gewichteten Durchschnitt der Einzelvolatilitäten (20.32 %) – nur bei ρ = +1 wären beide gleich."
+   }
+  ],
+  "case": "qz-ab-11"
+ }
+]

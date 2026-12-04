@@ -1,0 +1,392 @@
+[
+ {
+  "type": "mc",
+  "id": "cf-qz-t10-1a",
+  "lecture": "l10",
+  "topic": "Announcement of a payout change",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 1a"
+   }
+  ],
+  "single": true,
+  "prompt": "(a) If the board went ahead with this plan, what would happen to the value of Kay Industries upon the announcement of a change in policy?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's difficult to tell because the price reaction depends on investor preferences.",
+    "why": "With perfect markets investors can create any payout pattern themselves, so preferences do not matter."
+   },
+   {
+    "id": "b",
+    "text": "The value of Kay would remain the same.",
+    "why": "Correct: announcing a different timing of the same $100m does not change the value of the firm's assets."
+   },
+   {
+    "id": "c",
+    "text": "The value of Kay would rise by $100 million.",
+    "why": "Nothing is created – the $100m is already part of Kay's value."
+   },
+   {
+    "id": "d",
+    "text": "The value of Kay would fall by $100 million.",
+    "why": "The value only falls when the cash actually leaves the firm (ex-dividend)."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "With perfect capital markets, payout policy is irrelevant (MM). Paying $7m a year forever or $100m now has the same present value at 7%, so the announcement does not change the value of Kay.",
+  "case": "qz-t10-kay"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t10-1b",
+  "lecture": "l10",
+  "topic": "Ex-dividend price drop",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 1b"
+   }
+  ],
+  "single": true,
+  "prompt": "(b) What would happen to the value of Kay Industries on the ex-dividend date of the one-time dividend?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The value of Kay would rise by $100 million.",
+    "why": "Paying out cash cannot raise the value of the firm."
+   },
+   {
+    "id": "b",
+    "text": "It's difficult to tell because the price reaction depends on investor preferences.",
+    "why": "The drop equals the cash paid out."
+   },
+   {
+    "id": "c",
+    "text": "The value of Kay would fall by $100 million.",
+    "why": "Correct: on the ex-dividend date the $100m leaves the firm, and the share price falls by the dividend."
+   },
+   {
+    "id": "d",
+    "text": "The value of Kay would remain the same.",
+    "why": "The firm loses $100m of assets when it pays the dividend."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "On the ex-dividend date the firm's value falls by exactly the cash paid out ($100m). Shareholders receive that $100m as dividend, so their total wealth is unchanged.",
+  "case": "qz-t10-kay"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t10-1c",
+  "lecture": "l10",
+  "topic": "Payout irrelevance",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 1c"
+   }
+  ],
+  "single": true,
+  "prompt": "(c) Given these price reactions, will this decision benefit investors?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It will neither benefit nor hurt investors.",
+    "why": "Correct: share value falls by $100m, but investors receive $100m in cash."
+   },
+   {
+    "id": "b",
+    "text": "It's difficult to tell because the price reaction depends on investor preferences.",
+    "why": "Investors can undo any payout choice with homemade dividends."
+   },
+   {
+    "id": "c",
+    "text": "It will benefit investors.",
+    "why": "No value is created by changing the timing of payouts in perfect markets."
+   },
+   {
+    "id": "d",
+    "text": "It will hurt investors.",
+    "why": "No value is destroyed either."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "MM payout irrelevance: in perfect capital markets, the firm's payout policy does not change shareholder wealth. Investors who prefer the old pattern can invest the $100m in T-bills themselves.",
+  "case": "qz-t10-kay"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t10-2",
+  "lecture": "l10",
+  "topic": "Mechanisms for share repurchases",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 2"
+   }
+  ],
+  "single": false,
+  "prompt": "Describe the different mechanisms available to a firm for repurchasing shares. Select all correct descriptions.",
+  "options": [
+   {
+    "id": "a",
+    "text": "In an open market repurchase, the firm repurchases the shares in the open market. This is the most common mechanism in the United States.",
+    "why": "Correct: the most common way to buy back shares."
+   },
+   {
+    "id": "b",
+    "text": "In a tender offer, the firm announces the intention to all shareholders to repurchase a fixed number of shares for a fixed price, conditional on shareholders agreeing to tender their shares. If not enough shares are tendered, the deal can be cancelled.",
+    "why": "Correct: the offer is conditional and can be cancelled."
+   },
+   {
+    "id": "c",
+    "text": "In a tender offer, the firm announces the intention to repurchase a fixed number of shares for a fixed price, conditional on shareholders agreeing to tender their shares. Even if not enough shares are tendered, the firm is obligated to repurchase the shares that are tendered.",
+    "why": "Wrong: if not enough shares are tendered, the firm may cancel the offer."
+   },
+   {
+    "id": "d",
+    "text": "A targeted repurchase is similar to a tender offer except that it is not open to all shareholders; only specific shareholders can tender their shares in a targeted repurchase.",
+    "why": "Correct: a targeted repurchase buys shares from specific shareholders (e.g. a large holder)."
+   }
+  ],
+  "correct": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "Three mechanisms: (1) open market repurchase, (2) tender offer – a fixed price offered to all shareholders, which may be cancelled if too few shares are tendered (a Dutch auction is a variant), (3) targeted repurchase from specific shareholders."
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t10-3a",
+  "lecture": "l10",
+  "topic": "Dividend increase as good news",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 3a"
+   }
+  ],
+  "single": true,
+  "prompt": "(a) Under which conditions can an increase in the dividend payment be interpreted as a signal of good news?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By increasing dividends managers signal that they have cash to pay out, which is good news.",
+    "why": "Having cash today says little about the future; the signal is about sustainable earnings."
+   },
+   {
+    "id": "b",
+    "text": "Raising dividends gives investors more cash, so the stock price increases, which is good news.",
+    "why": "In perfect markets the price falls by the dividend; more cash today is not value creation."
+   },
+   {
+    "id": "c",
+    "text": "By increasing dividends managers signal higher future growth prospects, which is good news.",
+    "why": "Higher payouts can even indicate fewer growth opportunities."
+   },
+   {
+    "id": "d",
+    "text": "By increasing dividends managers signal that they believe that future earnings will be high enough to maintain the new dividend payment.",
+    "why": "Correct: managers smooth dividends and only raise them when they expect to sustain them."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "Firms are reluctant to cut dividends, so they raise them only when they are confident that future earnings will support the higher level. A dividend increase therefore signals management's positive view of future earnings.",
+  "case": "qz-t10-signal"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t10-3b",
+  "lecture": "l10",
+  "topic": "Dividend increase as bad news",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 3b"
+   }
+  ],
+  "single": true,
+  "prompt": "(b) Under which conditions can an increase in the dividend payment be interpreted as a signal of bad news?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Raising dividends means paying out more cash, leaving less cash in the firm, and thus reducing value, which is bad news.",
+    "why": "Paying out cash reduces firm value but not shareholder wealth in perfect markets."
+   },
+   {
+    "id": "b",
+    "text": "Raising dividends requires borrowing money and increasing debt, which is bad news.",
+    "why": "Dividends need not be financed with debt."
+   },
+   {
+    "id": "c",
+    "text": "Raising dividends signals that the firm does not have any positive NPV investment opportunities, which is bad news.",
+    "why": "Correct: a growth firm that starts paying out may be signalling that its investment opportunities are drying up."
+   },
+   {
+    "id": "d",
+    "text": "Raising dividends for no reason signals management's desire to manipulate investors, which is a waste of managerial resources, which is bad news.",
+    "why": "This is not the standard signalling argument."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "If a firm raises its dividend because it has run out of positive-NPV projects, investors learn that future growth will be lower – bad news, even though the payout itself is higher.",
+  "case": "qz-t10-signal"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t10-4",
+  "lecture": "l10",
+  "topic": "Share price after a dividend or a repurchase",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 4"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is KMS's current stock price? (b) If KMS distributes $44 million as a dividend, what will its share price be after the dividend is paid? (c) If instead KMS distributes $44 million as a share repurchase, what will its share price be once the shares are repurchased? (d) What will its new market debt-equity ratio be after either transaction?",
+  "modelAnswer": "P = $16.65\nP = $14.45 (cum-dividend investors also get $2.20)\nP = $16.65\nD/E = 0.90",
+  "keyPoints": [
+   "Current share price ($): $16.65",
+   "Price after the dividend ($): $14.45",
+   "Price after the repurchase ($): $16.65",
+   "Debt-equity ratio after either: 0.90"
+  ],
+  "results": [
+   {
+    "label": "Current share price ($)",
+    "value": 16.65,
+    "unit": "$",
+    "tol": 0.01
+   },
+   {
+    "label": "Price after the dividend ($)",
+    "value": 14.45,
+    "unit": "$",
+    "tol": 0.01
+   },
+   {
+    "label": "Price after the repurchase ($)",
+    "value": 16.65,
+    "unit": "$",
+    "tol": 0.01
+   },
+   {
+    "label": "Debt-equity ratio after either",
+    "value": 0.9,
+    "unit": "",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Equity",
+    "lines": [
+     "E = 593 − 260 = $333m; /20m shares"
+    ],
+    "result": "P = $16.65"
+   },
+   {
+    "title": "Dividend",
+    "lines": [
+     "$44m paid out: E = 289; /20m shares"
+    ],
+    "result": "P = $14.45 (cum-dividend investors also get $2.20)"
+   },
+   {
+    "title": "Repurchase",
+    "why": "A repurchase at the fair price leaves the share price unchanged.",
+    "lines": [
+     "Buy 44/16.65 = 2.64m shares; E = 289; /17.36m shares"
+    ],
+    "result": "P = $16.65"
+   },
+   {
+    "title": "D/E",
+    "lines": [
+     "260/289 in both cases"
+    ],
+    "result": "D/E = 0.90"
+   }
+  ],
+  "case": "qz-t10-kms"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t10-5",
+  "lecture": "l10",
+  "topic": "Repurchases as a positive signal",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 10",
+    "ref": "Frage 5"
+   }
+  ],
+  "single": true,
+  "prompt": "Why is an announcement of a share repurchase considered a positive signal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By choosing to do a share repurchase, management credibly signals that it believes the stock is undervalued.",
+    "why": "Correct: managers who buy back stock put money behind their view that the shares are cheap."
+   },
+   {
+    "id": "b",
+    "text": "Share repurchases reduce dilution, which is a good thing for investors.",
+    "why": "Fewer shares at a fair price do not create value."
+   },
+   {
+    "id": "c",
+    "text": "Share repurchases are a capital structure decision. According to Modigliani-Miller, financial policy should not matter; therefore, even when markets are not perfect, share repurchases should not affect value, hence they are neither a positive or negative signal.",
+    "why": "MM irrelevance needs perfect markets; with asymmetric information, repurchases carry a signal."
+   },
+   {
+    "id": "d",
+    "text": "Share repurchases increase demand for the stock. By the law of supply and demand, when demand increases, prices must rise, which is good news.",
+    "why": "In efficient markets the price reflects value, not the firm's own demand."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Managers have better information than investors. Buying back stock is profitable for remaining shareholders only if the price is below the true value, so a repurchase announcement credibly signals that management believes the stock is undervalued – the price typically rises on the announcement."
+ }
+]

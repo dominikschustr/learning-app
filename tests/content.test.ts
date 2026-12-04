@@ -184,7 +184,8 @@ describe("Corporate Finance", () => {
       expect(formulas, l.id).toContain(l.id);
       expect(summary.items.filter((i) => i.lecture === l.id && i.calc).length, l.id).toBeGreaterThanOrEqual(5);
     }
-    expect(summary.items.some((i) => i.type !== "short")).toBe(false);
+    // Multiple Choice und True/False nur in den Übungsaufgaben (eigener Modus), nicht beim Üben
+    expect(summary.items.some((i) => i.type !== "short" && !i.quiz)).toBe(false);
   });
 
   it("Probeklausuren haben 20 Punkte wie die echte Klausur, Ergebnisse von Rechenaufgaben sind endlich", () => {
@@ -192,6 +193,20 @@ describe("Corporate Finance", () => {
       expect(paperItems(p).reduce((s, i) => s + i.points, 0), p.id).toBeCloseTo(20, 6);
     }
     for (const q of cf.questions) if (q.type === "short") for (const r of q.results) expect(Number.isFinite(r.value), q.id).toBe(true);
+  });
+
+  it("Übungsaufgaben: in Kapitelreihenfolge, jede mit Quelle, Rechenaufgaben mit Lösungsweg", () => {
+    const quiz = cf.questions.filter((q) => q.quiz);
+    expect(quiz.length).toBeGreaterThanOrEqual(100);
+    const order = cf.subject.lectures.map((l) => l.id);
+    const idx = quiz.map((q) => order.indexOf(q.lecture));
+    expect(idx).toEqual([...idx].sort((a, b) => a - b));
+    for (const q of quiz) {
+      expect(q.basis[0]?.kind, q.id).toBe("quiz");
+      expect(q.paperOnly || q.extra || q.mcSet || q.checkup, q.id).toBe(false);
+      if (q.type === "short") expect(q.steps.length, q.id).toBeGreaterThan(0);
+      if (q.type === "mc" && q.single) expect(q.correct, q.id).toHaveLength(1);
+    }
   });
 });
 

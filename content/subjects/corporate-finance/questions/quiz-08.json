@@ -1,0 +1,471 @@
+[
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-1",
+  "lecture": "l8",
+  "topic": "Leverage and equity beta (with cash)",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 1"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Indell stock has a current market value of $170 million and a beta of 1.80. Indell currently has risk-free debt as well. The firm decides to change its capital structure by issuing $35.96 million in additional risk-free debt, and then using this $35.96 million plus another $13 million in cash to repurchase stock. With perfect capital markets, what will be the beta of Indell stock after this transaction?",
+  "modelAnswer": "E = $121.04m\nβ_E = 2.53",
+  "keyPoints": [
+   "New equity beta: 2.53"
+  ],
+  "results": [
+   {
+    "label": "New equity beta",
+    "value": 2.53,
+    "unit": "",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Equity after the repurchase",
+    "lines": [
+     "Repurchase = 35.96 + 13 = $48.96m",
+     "E = 170 − 48.96"
+    ],
+    "result": "E = $121.04m"
+   },
+   {
+    "title": "Beta of equity",
+    "why": "Paying out cash removes a zero-beta asset and adding risk-free debt adds a zero-beta claim – both raise the equity beta.",
+    "lines": [
+     "Risk-free debt and cash both have beta 0, and the operating assets are unchanged",
+     "⇒ β_E × E stays constant: 1.80 × 170 = β_E,new × 121.04"
+    ],
+    "result": "β_E = 2.53"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the $13 million of cash: using cash also makes the equity riskier."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-3a",
+  "lecture": "l8",
+  "topic": "Equity beta and cost of equity after a recap",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 3a–b"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the beta of Yerba stock after this transaction? (b) What is the expected return of Yerba stock after this transaction?",
+  "modelAnswer": "D/E = 0.55/0.45\nβ_E = 2.00\nr_E = 29.33%",
+  "keyPoints": [
+   "Equity beta after: 2.00",
+   "Expected return of equity after: 29.33%"
+  ],
+  "results": [
+   {
+    "label": "Equity beta after",
+    "value": 2.0,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "Expected return of equity after",
+    "value": 29.33,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "Repurchase 55% of the stock with debt: D/V = 55%, E/V = 45%"
+    ],
+    "result": "D/E = 0.55/0.45"
+   },
+   {
+    "title": "Beta",
+    "lines": [
+     "β_E = β_U × V/E = 0.90/0.45 (risk-free debt)"
+    ],
+    "result": "β_E = 2.00"
+   },
+   {
+    "title": "MM II",
+    "lines": [
+     "r_E = r_U + D/E (r_U − r_D) = 16.5% + 0.55/0.45 × (16.5% − 6%)"
+    ],
+    "result": "r_E = 29.33%"
+   }
+  ],
+  "case": "qz-t8b-yerba"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-3c",
+  "lecture": "l8",
+  "topic": "EPS after the recapitalization",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 3c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) Suppose that before this transaction, Yerba expects earnings per share this coming year of $5, with a forward P/E ratio (that is, the share price divided by the expected earnings for the coming year) of 9. What is Yerba's expected earnings per share after this transaction?",
+  "modelAnswer": "P = $45 (unchanged by the recap under MM)\n$1.485\nEPS = $7.81",
+  "keyPoints": [
+   "EPS after the transaction ($): $7.81"
+  ],
+  "results": [
+   {
+    "label": "EPS after the transaction ($)",
+    "value": 7.81,
+    "unit": "$",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Price per share",
+    "lines": [
+     "P = 9 × $5"
+    ],
+    "result": "P = $45 (unchanged by the recap under MM)"
+   },
+   {
+    "title": "Interest per original share",
+    "lines": [
+     "Debt per original share = 55% × $45 = $24.75; interest 6% × 24.75"
+    ],
+    "result": "$1.485"
+   },
+   {
+    "title": "New EPS",
+    "lines": [
+     "(5 − 1.485)/0.45 remaining shares per original share"
+    ],
+    "result": "EPS = $7.81"
+   }
+  ],
+  "case": "qz-t8b-yerba"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t8b-3d",
+  "lecture": "l8",
+  "topic": "Does the higher EPS benefit shareholders?",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 3d"
+   }
+  ],
+  "single": true,
+  "prompt": "(d) EPS rises from $5.00 to $7.81. Does this change benefit shareholders?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No. Shareholders do not benefit: although EPS rises, the risk of the equity has increased, so the share price is unchanged.",
+    "why": "Correct: the higher expected EPS is exactly offset by the higher cost of equity."
+   },
+   {
+    "id": "b",
+    "text": "You cannot tell – it depends on the shareholders' risk preferences.",
+    "why": "Under MM the value per share is unchanged for every shareholder."
+   },
+   {
+    "id": "c",
+    "text": "No. Shareholders do not benefit because the cash flows are actually the same.",
+    "why": "The cash flows to equity do change (interest is paid) – but so does their risk."
+   },
+   {
+    "id": "d",
+    "text": "Yes. Shareholders benefit because EPS is higher.",
+    "why": "This is the EPS fallacy – higher EPS with higher risk leaves value unchanged."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Leverage raises expected EPS but also the riskiness of EPS. With perfect markets the higher expected earnings are discounted at a higher cost of equity, so the share price stays at $45 – shareholders are not better off.",
+  "case": "qz-t8b-yerba"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-3e",
+  "lecture": "l8",
+  "topic": "Forward P/E after the recapitalization",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 3e"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(e) The share price stays at $45 and expected EPS after the transaction is $7.81. What is Yerba's forward P/E ratio after this transaction?",
+  "modelAnswer": "P/E = 5.76",
+  "keyPoints": [
+   "Forward P/E after: 5.76"
+  ],
+  "results": [
+   {
+    "label": "Forward P/E after",
+    "value": 5.76,
+    "unit": "",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "P/E",
+    "lines": [
+     "45/7.8111"
+    ],
+    "result": "P/E = 5.76"
+   }
+  ],
+  "case": "qz-t8b-yerba"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t8b-3f",
+  "lecture": "l8",
+  "topic": "Why the P/E ratio falls",
+  "difficulty": 1,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 3f"
+   }
+  ],
+  "single": true,
+  "prompt": "(f) The forward P/E falls from 9 to 5.76. Is this change in the P/E ratio reasonable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is reasonable. P/E has gone down because risk has gone up.",
+    "why": "Correct: riskier earnings are capitalized at a higher cost of equity, so investors pay less per dollar of expected earnings."
+   },
+   {
+    "id": "b",
+    "text": "It is reasonable. P/E has gone down because risk has gone down.",
+    "why": "Leverage increases the equity's risk."
+   },
+   {
+    "id": "c",
+    "text": "It is not reasonable and reflects the value loss of the recapitalization.",
+    "why": "Under MM there is no value loss – the price is still $45."
+   },
+   {
+    "id": "d",
+    "text": "You cannot tell. It depends on shareholders' risk preferences. P/E has gone down, but risk has also changed, some shareholders will be better off, some will be worse off.",
+    "why": "No shareholder is better or worse off – the price is unchanged."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "P/E = price/EPS. Leverage raises EPS but also the cost of equity (from 16.5% to 29.33%), so the market capitalizes each dollar of expected earnings at a lower multiple.",
+  "case": "qz-t8b-yerba"
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-4a",
+  "lecture": "l8",
+  "topic": "ROE and the equity premium with more capital",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 4a–c"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is Levered Bank's expected ROE with 1.6% equity? (b) What will its expected ROE be after it increases its equity to 3.2%? (c) Consider the difference between ROE and the cost of debt: what is this “premium” before and after the increase in equity?",
+  "modelAnswer": "ROE = 12.225%\nROE = 8.163%\n8.125% → 4.063%",
+  "keyPoints": [
+   "ROE with 1.6% equity: 12.23%",
+   "ROE with 3.2% equity: 8.16%",
+   "Premium before: 8.13%",
+   "Premium after: 4.06%"
+  ],
+  "results": [
+   {
+    "label": "ROE with 1.6% equity",
+    "value": 12.23,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "ROE with 3.2% equity",
+    "value": 8.16,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Premium before",
+    "value": 8.13,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Premium after",
+    "value": 4.06,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "MM II",
+    "lines": [
+     "r_E = r_A + D/E (r_A − r_D)"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Before",
+    "lines": [
+     "D/E = 98.4/1.6 = 61.5",
+     "4.23% + 61.5 × 0.13%"
+    ],
+    "result": "ROE = 12.225%"
+   },
+   {
+    "title": "After",
+    "lines": [
+     "D/E = 96.8/3.2 = 30.25",
+     "4.23% + 30.25 × 0.13%"
+    ],
+    "result": "ROE = 8.163%"
+   },
+   {
+    "title": "Premium over the cost of debt",
+    "why": "The premium (r_E − r_D = V/E × (r_A − r_D)) halves when the equity share doubles.",
+    "lines": [
+     "12.225 − 4.1 and 8.163 − 4.1"
+    ],
+    "result": "8.125% → 4.063%"
+   }
+  ],
+  "case": "qz-t8b-bank",
+  "pitfalls": [
+   "The market capitalization and market-to-book ratio are not needed."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-qz-t8b-4d",
+  "lecture": "l8",
+  "topic": "Volatility of ROE",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 4d"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(d) Suppose the return on Levered Bank's assets has a volatility of 0.21%. What is the volatility of Levered Bank's ROE before and after the increase in equity?",
+  "modelAnswer": "13.125% → 6.5625%",
+  "keyPoints": [
+   "ROE volatility before: 13.13%",
+   "ROE volatility after: 6.56%"
+  ],
+  "results": [
+   {
+    "label": "ROE volatility before",
+    "value": 13.13,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "ROE volatility after",
+    "value": 6.56,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "Risk-free debt: σ_E = σ_A × V/E",
+    "lines": [
+     "Before: 0.21% × 100/1.6 = 0.21% × 62.5",
+     "After: 0.21% × 100/3.2 = 0.21% × 31.25"
+    ],
+    "result": "13.125% → 6.5625%"
+   }
+  ],
+  "case": "qz-t8b-bank"
+ },
+ {
+  "type": "mc",
+  "id": "cf-qz-t8b-4e",
+  "lecture": "l8",
+  "topic": "Lower ROE ≠ less attractive",
+  "difficulty": 2,
+  "quiz": true,
+  "basis": [
+   {
+    "kind": "quiz",
+    "source": "MyLab Test 8 (Part B)",
+    "ref": "Frage 4e"
+   }
+  ],
+  "single": true,
+  "prompt": "(e) Does the reduction in Levered Bank's ROE after the increase in equity reduce its attractiveness to shareholders?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No, premium and risk both fall by half.",
+    "why": "Correct: shareholders get half the premium for half the risk – a fair trade with perfect markets."
+   },
+   {
+    "id": "b",
+    "text": "Yes, the premium falls by half while the risk stays the same.",
+    "why": "The ROE volatility also halves (13.13% → 6.56%)."
+   },
+   {
+    "id": "c",
+    "text": "No, the premium stays the same while the risk falls by half.",
+    "why": "The premium falls from 8.13% to 4.06%."
+   },
+   {
+    "id": "d",
+    "text": "Yes, premium and risk both fall by half.",
+    "why": "When return and risk fall in proportion, shareholders are not worse off."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Doubling the equity share halves both the equity premium (8.13% → 4.06%) and the ROE volatility (13.13% → 6.56%). The risk–return trade-off is unchanged, so with perfect capital markets the lower ROE does not make the bank less attractive.",
+  "case": "qz-t8b-bank"
+ }
+]
