@@ -9,12 +9,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 1"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 1"
    }
   ],
   "verb": "calculate",
-  "prompt": "Du kaufst eine Aktie zu €160. Nach einem Jahr liegt der Kurs bei €178. Während des Jahres erhältst du eine Dividende von €5. Berechne (a) den Capital Gain Return, (b) die Dividend Yield und (c) den Total Return.",
+  "prompt": "You buy a stock for €160. After one year the share price is €178. During the year you receive a dividend of €5. Calculate (a) the capital gain return, (b) the dividend yield and (c) the total return.",
   "modelAnswer": "R_CG = 11.250%\nDY = 3.125%\nR = 14.375%",
   "keyPoints": [
    "Capital gain return: 11.25%",
@@ -44,7 +44,7 @@
   "steps": [
    {
     "title": "Capital gain return",
-    "why": "Kursgewinn relativ zum Kaufpreis.",
+    "why": "Price gain relative to the purchase price.",
     "lines": [
      "R_CG = (P₁ − P₀)/P₀ = (178 − 160)/160 = 18/160"
     ],
@@ -52,7 +52,7 @@
    },
    {
     "title": "Dividend yield",
-    "why": "Die Dividende wird auf den Kaufpreis P₀ bezogen, nicht auf den Endkurs.",
+    "why": "The dividend is divided by the purchase price P₀, not by the year-end price.",
     "lines": [
      "DY = Div₁/P₀ = 5/160"
     ],
@@ -67,7 +67,7 @@
    }
   ],
   "pitfalls": [
-   "Die Dividende durch den Endkurs €178 teilen – Bezugsgröße ist immer der Kaufpreis P₀."
+   "Dividing the dividend by the year-end price of €178 – the base is always the purchase price P₀."
   ]
  },
  {
@@ -80,13 +80,13 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 2"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 2"
    }
   ],
   "verb": "calculate",
-  "prompt": "Du besitzt 100 Aktien zu einem Kurs von €2 pro Aktie. Während des Jahres zahlt das Unternehmen eine Dividende von €0.10 pro ursprünglicher Aktie und führt einen 5:1 Reverse Stock Split durch. Am Jahresende liegt der Aktienkurs bei €11. (a) Wie viele Aktien besitzt du nach dem Split? (b) Wie hoch ist der Endwert deiner Aktien ohne Dividenden? (c) Wie hoch ist dein Total Return inklusive Dividenden?",
-  "modelAnswer": "20 Aktien\n€220.00\n€10.00\nR = 15.00%",
+  "prompt": "You own 100 shares at a price of €2 per share. During the year the company pays a dividend of €0.10 per original share and carries out a 5:1 reverse stock split. At the end of the year the share price is €11. (a) How many shares do you own after the split? (b) What is the end value of your shares, excluding dividends? (c) What is your total return including dividends?",
+  "modelAnswer": "20 shares\n€220.00\n€10.00\nR = 15.00%",
   "keyPoints": [
    "Shares after the split: 20",
    "End value of the shares (€): €220.00",
@@ -116,10 +116,10 @@
    {
     "title": "Shares after the split",
     "lines": [
-     "5:1 reverse split: 5 alte Aktien werden zu 1 neuen",
+     "5:1 reverse split: 5 old shares become 1 new share",
      "100/5 = 20"
     ],
-    "result": "20 Aktien"
+    "result": "20 shares"
    },
    {
     "title": "End value without dividends",
@@ -131,22 +131,22 @@
    {
     "title": "Dividends received",
     "lines": [
-     "100 ursprüngliche Aktien × €0.10"
+     "100 original shares × €0.10"
     ],
     "result": "€10.00"
    },
    {
     "title": "Total return",
-    "why": "Der Split ändert den Wert nicht – nur die Stückzahl. Man vergleicht Gesamtwert am Ende (inkl. Dividenden) mit dem Anfangswert.",
+    "why": "The split changes only the number of shares, not their value. Compare the total value at the end (including dividends) with the initial value.",
     "lines": [
-     "Anfangswert = 100 × €2 = €200",
+     "Initial value = 100 × €2 = €200",
      "R = (220 + 10 − 200)/200 = 30/200"
     ],
     "result": "R = 15.00%"
    }
   ],
   "pitfalls": [
-   "Den Endkurs €11 mit dem Anfangskurs €2 vergleichen (+450 %) – nach dem Split ist eine neue Aktie 5 alte wert, man muss den Gesamtwert vergleichen."
+   "Comparing the €11 year-end price with the €2 initial price (+450%) – after the split one new share is worth 5 old ones, so compare total values."
   ]
  },
  {
@@ -159,12 +159,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 3"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 3"
    }
   ],
   "verb": "calculate",
-  "prompt": "Du investierst €5,000. Nach 6 Monaten ist deine Investition €5,400 wert. Berechne (a) den Holding Period Return für die 6 Monate und (b) den Annualized Return mit R_annualized = (1 + R_period)^(1/t) − 1, t = Haltedauer in Jahren.",
+  "prompt": "You invest €5,000. After 6 months your investment is worth €5,400. Calculate (a) the holding period return for the 6 months and (b) the annualized return, using R_annualized = (1 + R_period)^(1/t) − 1 with t = holding period in years.",
   "modelAnswer": "HPR = 8.00%\nR_annual = 16.64%",
   "keyPoints": [
    "Holding period return (6 months): 8.00%",
@@ -194,15 +194,15 @@
    },
    {
     "title": "Annualized return",
-    "why": "Annualisieren mit Zinseszins: zwei Halbjahre à 8 % ergeben mehr als 16 %.",
+    "why": "Annualize with compounding: two half-years at 8% each give more than 16%.",
     "lines": [
-     "t = 0.5 Jahre → (1.08)^(1/0.5) − 1 = 1.08² − 1"
+     "t = 0.5 years → (1.08)^(1/0.5) − 1 = 1.08² − 1"
     ],
     "result": "R_annual = 16.64%"
    }
   ],
   "pitfalls": [
-   "Einfach verdoppeln (16 %) – das ignoriert den Zinseszins."
+   "Simply doubling to 16% – that ignores compounding."
   ]
  },
  {
@@ -215,12 +215,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 4 a–b"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 4 a–b"
    }
   ],
   "verb": "calculate",
-  "prompt": "Eine Aktie erzielt über vier Jahre folgende Returns: +20 %, −15 %, +30 %, −5 %. Berechne (a) den Arithmetic Average Return und (b) den Geometric Average Return R_G = [(1 + R₁)(1 + R₂)(1 + R₃)(1 + R₄)]^(1/4) − 1.",
+  "prompt": "A stock earns the following returns over four years: +20%, −15%, +30%, −5%. Calculate (a) the arithmetic average return and (b) the geometric average return R_G = [(1 + R₁)(1 + R₂)(1 + R₃)(1 + R₄)]^(1/4) − 1.",
   "modelAnswer": "R̄ = 7.50%\nR_G = 5.94%",
   "keyPoints": [
    "Arithmetic average return: 7.50%",
@@ -250,7 +250,7 @@
    },
    {
     "title": "Geometric average",
-    "why": "Der geometrische Durchschnitt ist die konstante jährliche Rendite, die zum selben Endvermögen führt.",
+    "why": "The geometric average is the constant annual return that leads to the same final wealth.",
     "lines": [
      "1.20 × 0.85 × 1.30 × 0.95 = 1.2597",
      "R_G = 1.2597^(1/4) − 1"
@@ -269,33 +269,33 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 4 c"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 4 c"
    }
   ],
   "single": true,
-  "prompt": "Eine Aktie erzielt über vier Jahre +20 %, −15 %, +30 %, −5 % (arithmetischer Durchschnitt 7.50 %, geometrischer Durchschnitt 5.94 %). Welcher Durchschnitt beschreibt die tatsächliche langfristige Performance besser?",
+  "prompt": "A stock earns +20%, −15%, +30%, −5% over four years (arithmetic average 7.50%, geometric average 5.94%). Which average better describes the actual long-term performance?",
   "options": [
    {
     "id": "a",
-    "text": "Der geometrische Durchschnitt (5.94 %)",
-    "why": "Richtig: Er ist die konstante Jahresrendite, die aus €1 genau das tatsächliche Endvermögen macht (1.0594⁴ ≈ 1.2597)."
+    "text": "The geometric average (5.94%)",
+    "why": "Correct: it is the constant annual return that turns €1 into exactly the actual final wealth (1.0594⁴ ≈ 1.2597)."
    },
    {
     "id": "b",
-    "text": "Der arithmetische Durchschnitt (7.50 %)",
-    "why": "Er überschätzt die erzielte Wertentwicklung, weil er den Zinseszinseffekt von Verlusten ignoriert (1.075⁴ ≈ 1.335 statt 1.260)."
+    "text": "The arithmetic average (7.50%)",
+    "why": "It overstates the realized performance because it ignores how losses compound (1.075⁴ ≈ 1.335 instead of 1.260)."
    },
    {
     "id": "c",
-    "text": "Beide beschreiben die langfristige Performance gleich gut",
-    "why": "Nur bei Renditen ohne Schwankung sind beide gleich; hier liegt der arithmetische Durchschnitt deutlich darüber."
+    "text": "Both describe the long-term performance equally well",
+    "why": "They are equal only if returns do not fluctuate; here the arithmetic average is clearly higher."
    }
   ],
   "correct": [
    "a"
   ],
-  "explanation": "Der geometrische Durchschnitt misst die tatsächlich über mehrere Perioden erzielte (verzinste) Rendite – er beschreibt die vergangene Performance. Der arithmetische Durchschnitt ist dagegen der bessere Schätzer für die erwartete Rendite eines einzelnen künftigen Jahres. Je stärker die Renditen schwanken, desto weiter liegen beide auseinander."
+  "explanation": "The geometric average measures the compounded return actually earned over several periods – it describes past performance. The arithmetic average is the better estimate of the expected return in a single future year. The more returns fluctuate, the further apart the two are."
  },
  {
   "type": "short",
@@ -307,12 +307,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 5"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 5"
    }
   ],
   "verb": "calculate",
-  "prompt": "Du kaufst eine Anleihe für €1,000. Nach einem Jahr beträgt ihr Marktwert €1,030, und du hast einen Coupon von €40 erhalten. Berechne (a) den Capital Gain Return, (b) die Coupon Yield und (c) den Total Return.",
+  "prompt": "You buy a bond for €1,000. After one year its market value is €1,030 and you have received a coupon of €40. Calculate (a) the capital gain return, (b) the coupon yield and (c) the total return.",
   "modelAnswer": "3.00%\n4.00%\n7.00%",
   "keyPoints": [
    "Capital gain return: 3.00%",
@@ -356,7 +356,7 @@
    },
    {
     "title": "Total return",
-    "why": "Wie bei Aktien: Total Return = laufender Ertrag (Coupon statt Dividende) + Kursänderung.",
+    "why": "As for stocks: total return = income (coupon instead of dividend) + price change.",
     "lines": [
      "(40 + 1,030 − 1,000)/1,000 = 3% + 4%"
     ],
@@ -374,13 +374,13 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 6 a"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 6 a"
    }
   ],
   "statement": "A higher standard deviation means higher volatility.",
   "answer": true,
-  "explanation": "Richtig: Volatilität ist in Finance gerade die Standardabweichung der Renditen – beide Begriffe meinen dasselbe Risikomaß."
+  "explanation": "True: in finance, volatility is the standard deviation of returns – both terms refer to the same risk measure."
  },
  {
   "type": "tf",
@@ -392,13 +392,13 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 6 b"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 6 b"
    }
   ],
   "statement": "The arithmetic mean is always the best measure of long-term compounded performance.",
   "answer": false,
-  "explanation": "Falsch: Für die tatsächlich erzielte, verzinste Performance über mehrere Jahre ist der geometrische Durchschnitt das richtige Maß. Der arithmetische Durchschnitt überschätzt sie, sobald die Renditen schwanken."
+  "explanation": "False: for the compounded performance actually earned over several years, the geometric average is the right measure. The arithmetic average overstates it whenever returns fluctuate."
  },
  {
   "type": "tf",
@@ -410,13 +410,13 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 6 c"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 6 c"
    }
   ],
   "statement": "Diversification can reduce portfolio risk.",
   "answer": true,
-  "explanation": "Richtig: Solange die Renditen nicht perfekt positiv korreliert sind (ρ < 1), gleichen sich unsystematische Schwankungen teilweise aus – die Portfoliovolatilität liegt unter dem gewichteten Durchschnitt der Einzelvolatilitäten."
+  "explanation": "True: as long as returns are not perfectly positively correlated (ρ < 1), idiosyncratic fluctuations partly offset each other – the portfolio volatility is below the weighted average of the individual volatilities."
  },
  {
   "type": "tf",
@@ -428,13 +428,13 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 6 d"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 6 d"
    }
   ],
   "statement": "If two stocks are perfectly negatively correlated, combining them can potentially eliminate risk.",
   "answer": true,
-  "explanation": "Richtig: Bei ρ = −1 gibt es Gewichte (w_A = σ_B/(σ_A + σ_B)), bei denen sich die Schwankungen exakt aufheben und die Portfoliovolatilität null ist."
+  "explanation": "True: with ρ = −1 there are weights (w_A = σ_B/(σ_A + σ_B)) at which the fluctuations cancel exactly and the portfolio volatility is zero."
  },
  {
   "type": "tf",
@@ -446,13 +446,13 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 6 e"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 6 e"
    }
   ],
   "statement": "A higher expected return is generally associated with higher risk.",
   "answer": true,
-  "explanation": "Richtig: Investoren sind risikoavers und verlangen für mehr (systematisches) Risiko eine höhere erwartete Rendite – das zeigt auch die historische Rangfolge T-Bills < Anleihen < Aktien."
+  "explanation": "True: investors are risk-averse and demand a higher expected return for more (systematic) risk – as the historical ranking T-bills < bonds < stocks shows."
  },
  {
   "type": "tf",
@@ -464,13 +464,13 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 6 f"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 6 f"
    }
   ],
   "statement": "Standard deviation measures the dispersion of returns around their mean.",
   "answer": true,
-  "explanation": "Richtig: Die Standardabweichung ist die Wurzel der durchschnittlichen quadrierten Abweichung der Renditen von ihrem Mittelwert."
+  "explanation": "True: the standard deviation is the square root of the average squared deviation of returns from their mean."
  },
  {
   "type": "short",
@@ -482,12 +482,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 8"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 8"
    }
   ],
   "verb": "calculate",
-  "prompt": "Eine Aktie erzielt folgende jährliche Returns: −4.40 %, +27.80 %, +11.60 %, +3.90 %. Berechne (a) den Arithmetic Average Return, (b) die Sample Variance s² = Σ(R_t − R̄)²/(T − 1) (als Dezimalzahl) und (c) die Sample Standard Deviation s = √s².",
+  "prompt": "A stock earns the following annual returns: −4.40%, +27.80%, +11.60%, +3.90%. Calculate (a) the arithmetic average return, (b) the sample variance s² = Σ(R_t − R̄)²/(T − 1) (as a decimal) and (c) the sample standard deviation s = √s².",
   "modelAnswer": "R̄ = 9.725%\nΣ = 563.67 (%²)\ns² = 0.01879\ns = 13.71%",
   "keyPoints": [
    "Arithmetic average return: 9.73%",
@@ -534,7 +534,7 @@
    },
    {
     "title": "Sample variance",
-    "why": "Durch T − 1 teilen, weil der Mittelwert selbst aus den Daten geschätzt ist. In Dezimalzahlen: %² / 10,000.",
+    "why": "Divide by T − 1 because the mean itself is estimated from the data. As a decimal: %² / 10,000.",
     "lines": [
      "s² = 563.67/(4 − 1) = 187.89 (%²)"
     ],
@@ -549,8 +549,8 @@
    }
   ],
   "pitfalls": [
-   "Durch T = 4 statt T − 1 = 3 teilen.",
-   "Varianz in %² und als Dezimalzahl verwechseln (187.89 %² = 0.01879)."
+   "Dividing by T = 4 instead of T − 1 = 3.",
+   "Mixing up the variance in %² and as a decimal (187.89 %² = 0.01879)."
   ]
  }
 ]

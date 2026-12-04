@@ -10,7 +10,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 1a"
+    "ref": "Question 1a"
    }
   ],
   "verb": "calculate",
@@ -69,7 +69,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 1b"
+    "ref": "Question 1b"
    }
   ],
   "verb": "calculate",
@@ -116,7 +116,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 2a–b"
+    "ref": "Question 2a–b"
    }
   ],
   "verb": "calculate",
@@ -195,7 +195,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 2c–d"
+    "ref": "Question 2c–d"
    }
   ],
   "verb": "calculate",
@@ -274,7 +274,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 3"
+    "ref": "Question 3"
    }
   ],
   "verb": "calculate",
@@ -339,7 +339,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 4a–e"
+    "ref": "Question 4a–e"
    }
   ],
   "verb": "calculate",
@@ -417,7 +417,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 4f"
+    "ref": "Question 4f"
    }
   ],
   "single": true,
@@ -461,7 +461,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 5a"
+    "ref": "Question 5a"
    }
   ],
   "verb": "calculate",
@@ -540,7 +540,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 5b"
+    "ref": "Question 5b"
    }
   ],
   "verb": "calculate",
@@ -609,7 +609,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 5c"
+    "ref": "Question 5c"
    }
   ],
   "verb": "calculate",
@@ -721,7 +721,7 @@
    {
     "kind": "quiz",
     "source": "MyLab Test 2",
-    "ref": "Frage 5d"
+    "ref": "Question 5d"
    }
   ],
   "single": true,
@@ -759,12 +759,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 9"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 9"
    }
   ],
   "verb": "calculate",
-  "prompt": "Berechne für beide Aktien den arithmetischen Mittelwert und die Sample Standard Deviation sowie die Sample Covariance der beiden Aktien (als Dezimalzahl).",
+  "prompt": "Calculate the arithmetic mean and the sample standard deviation of each stock, and the sample covariance of the two stocks (as a decimal).",
   "modelAnswer": "s_A = 8.41%, s_B = 13.87%\nCov = 0.00873",
   "keyPoints": [
    "Mean of A: 5.20%",
@@ -807,7 +807,7 @@
   ],
   "steps": [
    {
-    "title": "Mittelwerte",
+    "title": "Means",
     "lines": [
      "R̄_A = 26/5 = 5.20%",
      "R̄_B = 55/5 = 11.00%"
@@ -815,7 +815,7 @@
     "result": ""
    },
    {
-    "title": "Standardabweichungen",
+    "title": "Standard deviations",
     "lines": [
      "s_A² = Σ(R_A − R̄_A)²/4 = 70.70 (%²)",
      "s_B² = 192.50 (%²)"
@@ -823,8 +823,8 @@
     "result": "s_A = 8.41%, s_B = 13.87%"
    },
    {
-    "title": "Kovarianz",
-    "why": "Positive Kovarianz: Die Aktien bewegen sich tendenziell gemeinsam. In Dezimalzahlen: %²/10,000.",
+    "title": "Covariance",
+    "why": "Positive covariance: the stocks tend to move together. As a decimal: %²/10,000.",
     "lines": [
      "(4.8)(9.0) + (−10.2)(−21.0) + (9.8)(14.0) + (2.8)(−6.0) + (−7.2)(4.0)",
      "= 349.00 (%²); /4 = 87.25 (%²)"
@@ -844,12 +844,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 10"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 10"
    }
   ],
   "verb": "calculate",
-  "prompt": "Du investierst 40 % in Stock A (Expected Return 8 %) und 60 % in Stock B (Expected Return 14 %). Berechne den Expected Portfolio Return E(R_P) = w_A E(R_A) + w_B E(R_B).",
+  "prompt": "You invest 40% in stock A (expected return 8%) and 60% in stock B (expected return 14%). Calculate the expected portfolio return E(R_P) = w_A E(R_A) + w_B E(R_B).",
   "modelAnswer": "E(R_P) = 11.60%",
   "keyPoints": [
    "Expected portfolio return: 11.60%"
@@ -864,8 +864,8 @@
   ],
   "steps": [
    {
-    "title": "Gewichteter Durchschnitt",
-    "why": "Die erwartete Portfoliorendite ist immer der gewichtete Durchschnitt – anders als die Volatilität.",
+    "title": "Weighted average",
+    "why": "The expected portfolio return is always the weighted average – unlike the volatility.",
     "lines": [
      "0.4 × 8% + 0.6 × 14% = 3.2% + 8.4%"
     ],
@@ -883,12 +883,12 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 11 a–c"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 11 a–c"
    }
   ],
   "verb": "calculate",
-  "prompt": "Berechne (a) die Kovarianz Cov(A, B) = ρ_AB σ_A σ_B, (b) die Portfoliovarianz σ_P² = w_A²σ_A² + w_B²σ_B² + 2w_Aw_B Cov(A, B) und (c) die Portfolio-Standardabweichung (Varianz und Kovarianz als Dezimalzahl).",
+  "prompt": "Calculate (a) the covariance Cov(A, B) = ρ_AB σ_A σ_B, (b) the portfolio variance σ_P² = w_A²σ_A² + w_B²σ_B² + 2w_Aw_B Cov(A, B) and (c) the portfolio standard deviation (variance and covariance as decimals).",
   "modelAnswer": "Cov = 0.000777\nσ_P² = 0.02202\nσ_P = 14.84%",
   "keyPoints": [
    "Covariance (decimal): 0.000777",
@@ -917,14 +917,14 @@
   ],
   "steps": [
    {
-    "title": "Kovarianz",
+    "title": "Covariance",
     "lines": [
      "0.019 × 0.132 × 0.310"
     ],
     "result": "Cov = 0.000777"
    },
    {
-    "title": "Varianz",
+    "title": "Variance",
     "lines": [
      "0.6² × 0.132² = 0.006273",
      "0.4² × 0.310² = 0.015376",
@@ -933,7 +933,7 @@
     "result": "σ_P² = 0.02202"
    },
    {
-    "title": "Standardabweichung",
+    "title": "Standard deviation",
     "lines": [
      "√0.02202"
     ],
@@ -952,23 +952,23 @@
   "basis": [
    {
     "kind": "quiz",
-    "source": "Aufgabenblatt Übung (Test 2)",
-    "ref": "Aufgabe 11 d"
+    "source": "Exercise sheet (Test 2)",
+    "ref": "Exercise 11 d"
    }
   ],
   "verb": "explain",
-  "prompt": "(d) Erkläre, warum die Diversifikation hier das Risiko reduziert (σ_P = 14.84 % gegenüber dem gewichteten Durchschnitt 0.6 × 13.2 % + 0.4 × 31.0 % = 20.32 %).",
-  "modelAnswer": "Die beiden Aktien sind fast unkorreliert (ρ = 0.019). Ihre unsystematischen Schwankungen treten daher weitgehend unabhängig auf und gleichen sich im Portfolio teilweise aus: Der Kovarianzterm ist nahezu null. Deshalb liegt die Portfoliovolatilität (14.84 %) deutlich unter dem gewichteten Durchschnitt der Einzelvolatilitäten (20.32 %) – nur bei ρ = +1 wären beide gleich.",
+  "prompt": "(d) Explain why diversification reduces risk here (σ_P = 14.84% versus the weighted average 0.6 × 13.2% + 0.4 × 31.0% = 20.32%).",
+  "modelAnswer": "The two stocks are almost uncorrelated (ρ = 0.019). Their idiosyncratic fluctuations therefore occur largely independently and partly offset each other in the portfolio: the covariance term is close to zero. That is why the portfolio volatility (14.84%) is well below the weighted average of the individual volatilities (20.32%) – only with ρ = +1 would the two be equal.",
   "keyPoints": [
-   "Korrelation fast null → Kovarianzterm ≈ 0",
-   "Unsystematische Schwankungen heben sich teilweise auf",
-   "σ_P (14.84 %) < gewichteter Durchschnitt (20.32 %); gleich nur bei ρ = 1"
+   "Correlation close to zero → covariance term ≈ 0",
+   "Idiosyncratic fluctuations partly cancel out",
+   "σ_P (14.84%) < weighted average (20.32%); equal only if ρ = 1"
   ],
   "steps": [
    {
     "title": "Answer",
     "lines": [],
-    "result": "Die beiden Aktien sind fast unkorreliert (ρ = 0.019). Ihre unsystematischen Schwankungen treten daher weitgehend unabhängig auf und gleichen sich im Portfolio teilweise aus: Der Kovarianzterm ist nahezu null. Deshalb liegt die Portfoliovolatilität (14.84 %) deutlich unter dem gewichteten Durchschnitt der Einzelvolatilitäten (20.32 %) – nur bei ρ = +1 wären beide gleich."
+    "result": "The two stocks are almost uncorrelated (ρ = 0.019). Their idiosyncratic fluctuations therefore occur largely independently and partly offset each other in the portfolio: the covariance term is close to zero. That is why the portfolio volatility (14.84%) is well below the weighted average of the individual volatilities (20.32%) – only with ρ = +1 would the two be equal."
    }
   ],
   "case": "qz-ab-11"
