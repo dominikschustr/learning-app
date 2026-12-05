@@ -11,7 +11,7 @@ import { addDays, dayKey, weekKey } from "./utils";
  * - Lesezeichen: pro Frage/Karte gewinnt das zuletzt gesetzte oder entfernte.
  * - Eigene Klausurtermine: pro Fach gewinnt der zuletzt eingetragene.
  * - Fokus-Stunde: pro Woche gewinnt der frühere Start, damit sie nur einmal läuft.
- * - Wochen-Challenge: abgeholte Aufgaben je Woche werden vereinigt (nichts doppelt abholbar).
+ * - Wochen-Challenge und Tageschallenge: abgeholte Aufgaben je Woche bzw. Tag werden vereinigt (nichts doppelt abholbar).
  */
 
 /** xpDays: XP je Tag (seit der Wochenliga; ältere Zähler haben es nicht). */
@@ -46,6 +46,8 @@ export type SyncData<E extends ExamLike = ExamLike> = {
   focus?: FocusLog;
   /** Wochen-Challenge: Woche → abgeholte Aufgaben; fehlt in älteren Cloud-Ständen */
   weekly?: Record<string, string[]>;
+  /** Tageschallenge: Tag → abgeholte Aufgaben; fehlt in älteren Cloud-Ständen */
+  daily?: Record<string, string[]>;
 };
 
 /** Abgeholte Aufgaben der Wochen-Challenge je Woche vereinigen. */
@@ -142,5 +144,7 @@ export function mergeSync<E extends ExamLike>(local: SyncData<E>, remote: SyncDa
     examDates: mergeRecord(local.examDates ?? {}, remote.examDates ?? {}, (x, y) => (y.at > x.at ? y : x)),
     focus: mergeFocus(local.focus, remote.focus),
     weekly: mergeWeekly(local.weekly, remote.weekly),
+    // gleiche Regel: abgeholte Aufgaben je Tag vereinigen
+    daily: mergeWeekly(local.daily, remote.daily),
   };
 }

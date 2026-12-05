@@ -6,6 +6,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { addFocusXp, bestFocusXp, focusMultiplier, startFocusRun, type FocusLog } from "./focus";
 import { ACHIEVEMENTS, levelInfo, type AchievementDef } from "./gamification";
 import { claimableXp, completedWeeks, weeklyState } from "./weekly";
+import { claimableDailyXp, completedDays, dailyState, type DailyContent } from "./daily";
 import { leagueWins, PODIUM_PRIZES, podiumId } from "./ranking";
 import { mergeSync, totals, type Counter, type ExamDate, type Mark, type SyncData } from "./merge";
 import { review, type ItemState } from "./srs";
@@ -87,6 +88,8 @@ type Data = {
   focus: FocusLog;
   /** Wochen-Challenge: Woche → abgeholte Aufgaben (inkl. "all" für den Wochenbonus), siehe weekly.ts */
   weekly: Record<string, string[]>;
+  /** Tageschallenge: Tag → abgeholte Aufgaben (inkl. "all" für den Tagesbonus), siehe daily.ts */
+  daily: Record<string, string[]>;
 };
 
 /** xp: tatsächlich gutgeschriebene XP (in der Fokus-Stunde verdoppelt); boosted: Fokus-Bonus war aktiv */
@@ -127,6 +130,8 @@ type Actions = {
   startFocus(): boolean;
   /** Holt die Bonus-XP einer erledigten Wochenaufgabe (oder den Wochenbonus "all") ab; null = nichts abzuholen. */
   claimWeekly(id: string): AnswerEvent | null;
+  /** Holt die Bonus-XP einer erledigten Tagesaufgabe (oder den Tagesbonus "all") ab; null = nichts abzuholen. */
+  claimDaily(id: string, content: DailyContent): AnswerEvent | null;
   /** Holt die Prämie der Wochenliga der Vorwoche ab (Platz 1–3); null, wenn schon abgeholt oder ungültig. */
   claimPodium(week: string, place: number, prize: number): AnswerEvent | null;
   /** Übernimmt einen zusammengeführten Stand aus der Synchronisation. */
@@ -156,6 +161,7 @@ const initial: Data = {
   examDates: {},
   focus: {},
   weekly: {},
+  daily: {},
 };
 
 function nextStreak(streak: Streak, now: number): Streak {
@@ -173,7 +179,7 @@ export function visibleStreak(streak: Streak, now: number): number {
 }
 
 type AchievementInput = Pick<Data, "activity" | "cards" | "items" | "bestCombo" | "dailyGoal" | "streak" | "exams" | "blitzBest" | "xp"> &
-  Partial<Pick<Data, "achievements" | "focus" | "weekly">>;
+  Partial<Pick<Data, "achievements" | "focus" | "weekly" | "daily">>;
 
 /** Achievements, die die Rangliste freischaltet (nicht aus dem eigenen Lernstand berechenbar). */
 export const BOARD_ACHIEVEMENTS = ["rank-overtake", "rank-podium", "rank-week-podium", "rank-day-1"] as const;
@@ -213,6 +219,9 @@ export function achievementProgress(d: AchievementInput, now: number): Record<st
     "level-15": levelInfo(d.xp).level,
     "weekly-1": completedWeeks(d.weekly),
     "weekly-4": completedWeeks(d.weekly),
+    "daily-1": completedDays(d.daily),
+    "daily-7": completedDays(d.daily),
+    "daily-30": completedDays(d.daily),
     "league-win": leagueWins(d.weekly),
     "league-win-3": leagueWins(d.weekly),
     ...Object.fromEntries(BOARD_ACHIEVEMENTS.map((id) => [id, d.achievements?.[id] ? 1 : 0])),
@@ -262,6 +271,7 @@ export function syncSnapshot(s: Data): SyncData<ExamRecord> {
     examDates: s.examDates,
     focus: s.focus,
     weekly: s.weekly,
+    daily: s.daily,
   };
 }
 
@@ -446,6 +456,15 @@ export const useApp = create<AppState>()(
           return commit({ weekly }, xp, 0, false);
         },
 
+        claimDaily(id, content) {
+          const s = get();
+          const state = dailyState(s, content, s.daily, Date.now());
+          const xp = claimableDailyXp(state, id);
+          if (xp === null) return null;
+          const daily = { ...s.daily, [state.day]: [...(s.daily[state.day] ?? []), id].sort() };
+          return commit({ daily }, xp, 0, false);
+        },
+
         claimPodium(week, place, prize) {
           const s = get();
           const now = Date.now();
@@ -471,6 +490,7 @@ export const useApp = create<AppState>()(
             examDates: data.examDates ?? get().examDates,
             focus: data.focus ?? get().focus,
             weekly: data.weekly ?? get().weekly,
+            daily: data.daily ?? get().daily,
             deviceId: get().deviceId || data.deviceId,
           });
         },

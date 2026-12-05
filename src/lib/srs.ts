@@ -14,6 +14,8 @@ export type ItemState = {
   lastSeen: number;
   /** Beim allerersten Versuch richtig? (fehlt bei Ständen von vor dieser Erfassung) */
   firstCorrect?: boolean;
+  /** Zeitpunkt (ms) der allerersten Bearbeitung (fehlt bei Ständen von vor dieser Erfassung) */
+  firstSeen?: number;
 };
 
 const MINUTE = 60_000;
@@ -41,6 +43,7 @@ export function review(prev: ItemState | undefined, correct: boolean, now: numbe
     lastCorrect: correct,
     lastSeen: now,
     firstCorrect: prev ? firstTry(prev) : correct,
+    ...(prev ? (prev.firstSeen !== undefined ? { firstSeen: prev.firstSeen } : {}) : { firstSeen: now }),
   };
 }
 

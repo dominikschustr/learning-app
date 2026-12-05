@@ -14,6 +14,7 @@ import { useNow } from "@/lib/useNow";
 import { alpha, cn, dayKey } from "@/lib/utils";
 import { FocusCard } from "./FocusHour";
 import { Heatmap } from "./Heatmap";
+import { DailyChallenge } from "./DailyChallenge";
 import { WeeklyChallenge } from "./WeeklyChallenge";
 import { Icon } from "./Icon";
 import { ReminderPrompt } from "./ReminderSettings";
@@ -162,6 +163,8 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
       </section>
 
       <FocusCard href={focusKey ? planOf.get(focusKey)?.href : undefined} />
+
+      <DailyChallenge summaries={summaries} />
 
       <WeeklyChallenge />
 
