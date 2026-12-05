@@ -22,8 +22,6 @@ export type PaperSlot = {
   partTitle: string;
   instructions: string;
   section: string;
-  /** Arbeitsanweisung der Aufgabe (Abschnitt), falls vorhanden */
-  sectionInstructions?: string;
   letter: string;
   points: number;
 };
@@ -41,7 +39,6 @@ export function paperSlots(paper: Paper | undefined): Map<string, PaperSlot> {
           partTitle: part.title,
           instructions: part.instructions,
           section: part.sections[i.section].title,
-          sectionInstructions: part.sections[i.section].instructions,
           letter: i.letter,
           points: i.points,
         },

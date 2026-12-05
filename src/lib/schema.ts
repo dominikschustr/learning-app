@@ -85,8 +85,6 @@ export const PaperSchema = z.object({
           .array(
             z.object({
               title: z.string().default(""),
-              /** Arbeitsanweisung der Aufgabe wie im Klausurbogen, z. B. „Calculate … and select the correct proposition(s)“ */
-              instructions: z.string().default(""),
               items: z.array(z.object({ q: id, points: z.number().positive() })).min(1),
             }),
           )
@@ -109,6 +107,8 @@ const base = {
   lecture: id,
   /** konkretes Thema der Aufgabe, z. B. „IAS 38 – research vs. development costs“ (Aufgabentabelle der Probeklausuren) */
   topic: z.string().default(""),
+  /** Arbeitsanweisung wie im Klausurbogen, fett vor der Frage, z. B. „Q3: Calculate the sales sub-variances and select …“ */
+  instruction: z.string().default(""),
   case: id.optional(),
   /** nur in Probeklausuren, nicht beim Üben, in Kapiteltests oder der Readiness */
   paperOnly: z.boolean().default(false),

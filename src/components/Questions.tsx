@@ -97,6 +97,9 @@ export function QuestionMeta({
         {extra}
       </div>
       {q && <BasisLine basis={q.basis} difficulty={q.difficulty} />}
+      {q?.instruction && (
+        <p className="mt-4 whitespace-pre-line text-base font-bold leading-snug sm:mt-5 sm:text-lg">{q.instruction}</p>
+      )}
     </div>
   );
 }
