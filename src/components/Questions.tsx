@@ -129,7 +129,7 @@ export function MCView({
           </span>
         }
       />
-      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
+      <h2 className="mt-2 whitespace-pre-line text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
         <FormulaText text={q.prompt} />
       </h2>
       <div className="mt-4 grid gap-2 sm:mt-6 sm:gap-2.5">
@@ -219,7 +219,7 @@ export function TFView({
     <div>
       {context && <CaseContext c={context} />}
       <QuestionMeta kind="tf" q={q} />
-      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
+      <h2 className="mt-2 whitespace-pre-line text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
         <FormulaText text={q.statement} />
       </h2>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6">
@@ -287,7 +287,7 @@ export function ShortInput({
           </span>
         }
       />
-      <h2 className="mt-2 text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
+      <h2 className="mt-2 whitespace-pre-line text-lg font-semibold leading-snug sm:mt-3 sm:text-2xl">
         <FormulaText text={q.prompt} />
       </h2>
       <textarea

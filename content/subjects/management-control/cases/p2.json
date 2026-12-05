@@ -13,20 +13,19 @@
     "id": "air-utopia-2024",
     "title": "Air Utopia (case 2024) – O/CPV framework proposed by a group of students",
     "text": [
+      "Hereafter is an O/CPV framework that a group of students has proposed for Air Utopia case study (version 2024) (as the performance model to construct Mr Hope’s steering dashboard). Based on your knowledge of both the principles of constructing O/CPV frameworks and of Air Utopia’s context, strategy and priorities, analyse in detail the proposed O/CPV framework. More precisely:",
       "Reminder of the case (version 2024, CEO Mr Hope): after the Board meeting, four priorities were validated for the coming year: (1) decarbonisation – reduce net kerosene-related CO2 emissions by 10% within three years (biofuel: 1% SAF on long- and medium-haul flights, eco-piloting, re-programming of trajectories, carbon offsetting for frequent flyers); (2) improve profitability in the short term in order to reduce debt in the medium term (ticket prices +15% long-haul, +10% medium-haul); (3) rationalise the hub, first by reducing connection times; (4) develop the presence on social networks (dedicated team of 1 director and 8 community managers, €1m budget).",
-      "The Board rejected the hiring of airport terminal staff (flight attendants of the 8 closed medium-haul routes will be retrained instead) and limited the fleet renewal to 8 A350s and 2 A320s. The cost-cutting plan on ground handling and on-board services has been abandoned as inconsistent with a traditional airline asking its customers to pay more. Load factors and on-board service levels are considered satisfactory and are not priorities. The steering dashboard must contain at most 30 indicators.",
-      "Here is the O/CPV framework a group of students has proposed for Mr Hope's steering dashboard.",
-      "Objectives of the proposed framework: O1: Cost-cutting in ground handling and on-board services; O2: Improve profitability; O3: Reduce net kerosene-related CO2 emissions by 10% within three years; O4: Increase the aircraft load factor."
+      "The Board rejected the hiring of airport terminal staff (flight attendants of the 8 closed medium-haul routes will be retrained instead) and limited the fleet renewal to 8 A350s and 2 A320s. The cost-cutting plan on ground handling and on-board services has been abandoned as inconsistent with a traditional airline asking its customers to pay more. Load factors and on-board service levels are considered satisfactory and are not priorities. The steering dashboard must contain at most 30 indicators."
     ],
     "tables": [
       {
-        "caption": "Proposed O/CPV framework (× = the CPV contributes to the objective)",
+        "caption": "Proposed O/CPV framework",
         "head": [
-          "CPV",
-          "O1",
-          "O2",
-          "O3",
-          "O4"
+          "",
+          "Objective 1: Cost-cutting in ground handling and on-board services",
+          "Objective 2: Improve profitability",
+          "Objective 3: Reduce net kerosene-related CO2 emissions by 10% within three years",
+          "Objective 4: Increase the aircraft load factor"
         ],
         "rows": [
           [
@@ -121,43 +120,14 @@
     "id": "alpenstein",
     "title": "Alpenstein Outdoor – tents and sleeping bags division",
     "text": [
-      "Alpenstein is a group producing outdoor equipment, organised in three divisions by product line (camping, climbing, clothing). Each division designs, manufactures and sells its products. Since the group's stock-exchange listing, headquarters only keeps the management of financing (debt and equity) and the treasury. Each division manager decides on the division's investments (new production lines, warehouses) within a multi-year envelope agreed with the group, manages the division's stocks of fabric and finished goods – which are significant, because sales are very seasonal – and negotiates payment terms with retailers.",
-      "The camping division makes tents (T) and sleeping bags (S) in two plants. Its products are sold to sports retailers by eight regional sales offices. Sales representatives canvass retailers and take orders on the basis of the division's price list: they are not allowed to grant discounts and have no say in delivery dates or payment terms, which are set by the division's customer service. Each regional office has a small travel and entertainment budget.",
-      "You are the controller of the camping division and have the following figures for the year (material = technical fabric, measured in kg)."
+      "Alpenstein is a group producing outdoor equipment, organised in three divisions by product line (camping, climbing, clothing). Each division designs, manufactures and sells its products. Since the group's stock-exchange listing, headquarters only keeps the management of financing (debt and equity) and the treasury. Each division manager decides on the division's investments (new production lines, warehouses) within a multi-year envelope agreed with the group, manages the division's stocks of finished goods – which are significant, because sales are very seasonal – and negotiates payment terms with retailers.",
+      "The camping division makes tents (T) and sleeping bags (S) in two plants. Each plant manager is responsible for the production staff, energy, maintenance and the consumption of technical fabric. The plants order the fabric themselves from the suppliers selected by the division and hold the stocks of fabric, which are large because fabric is bought well before the season. Finished products are transferred to the division's warehouses at standard cost; investments in the plants are decided by the division manager.",
+      "The products are sold to sports retailers by eight regional sales offices. Sales representatives canvass retailers and take orders on the basis of the division's price list: they are not allowed to grant discounts and have no say in delivery dates or payment terms, which are set by the division's customer service.",
+      "You are the Controller of the camping division and have the following income statement and information at your disposal (material = technical fabric)."
     ],
     "tables": [
       {
-        "caption": "Income statement (in €)",
-        "head": [
-          "",
-          "Budget T+S",
-          "Actual T+S"
-        ],
-        "rows": [
-          [
-            "Revenues",
-            "1,720,000",
-            "1,758,500"
-          ],
-          [
-            "Material costs",
-            "324,000",
-            "339,485"
-          ],
-          [
-            "Other operating costs",
-            "1,150,000",
-            "1,182,000"
-          ],
-          [
-            "Operating income",
-            "246,000",
-            "237,015"
-          ]
-        ]
-      },
-      {
-        "caption": "Operating data",
+        "caption": "(in €)",
         "head": [
           "",
           "Budget T",
@@ -167,32 +137,128 @@
         ],
         "rows": [
           [
-            "Volumes (units)",
+            "Revenues",
+            "1,000,000",
+            "720,000",
+            "988,000",
+            "770,500"
+          ],
+          [
+            "Material costs",
+            "144,000",
+            "180,000",
+            "135,470",
+            "204,015"
+          ],
+          [
+            "Direct labor costs",
+            "512,000",
+            "307,200",
+            "514,140",
+            "331,650"
+          ],
+          [
+            "Indirect manufacturing costs",
+            "144,000",
+            "135,000",
+            "142,120",
+            "147,400"
+          ],
+          [
+            "Overhead costs",
+            "93,750",
+            "56,250",
+            "96,045",
+            "61,955"
+          ],
+          [
+            "Total costs",
+            "893,750",
+            "678,450",
+            "887,775",
+            "745,020"
+          ],
+          [
+            "Net income",
+            "106,250",
+            "41,550",
+            "100,225",
+            "25,480"
+          ]
+        ]
+      },
+      {
+        "caption": "* Division management costs, prorated to direct labor time.",
+        "head": [
+          "",
+          "Budget T",
+          "Budget S",
+          "Actual T",
+          "Actual S"
+        ],
+        "rows": [
+          [
+            "Volumes",
             "4,000",
             "6,000",
             "3,800",
             "6,700"
           ],
           [
-            "Unit selling price (€)",
-            "250",
-            "120",
-            "260",
-            "115"
+            "Unit selling price",
+            "250 €",
+            "120 €",
+            "260 €",
+            "115 €"
           ],
           [
-            "Material per unit (kg)",
-            "3",
-            "1.5",
-            "3.1",
-            "1.45"
+            "Material/unit",
+            "3 kg",
+            "1.5 kg",
+            "3.1 kg",
+            "1.45 kg"
           ],
           [
-            "Cost per kg of material (€)",
-            "12",
-            "20",
-            "11.5",
-            "21"
+            "Labor hours/unit",
+            "4 h",
+            "1.6 h",
+            "4.1 h",
+            "1.5 h"
+          ],
+          [
+            "Machine time/unit",
+            "0.8 h",
+            "0.5 h",
+            "0.85 h",
+            "0.5 h"
+          ],
+          [
+            "Cost/kg of material",
+            "12 €",
+            "20 €",
+            "11.5 €",
+            "21 €"
+          ],
+          [
+            "Cost / labor h",
+            "32 €",
+            "32 €",
+            "33 €",
+            "33 €"
+          ],
+          [
+            "Indirect manufacturing costs/machine h",
+            "45 €",
+            "45 €",
+            "44 €",
+            "44 €"
+          ],
+          [
+            "Overhead costs*",
+            "150,000",
+            "",
+            "158,000",
+            ""
           ]
         ]
       }

@@ -12,20 +12,19 @@
     "id": "stet-ocpv",
     "title": "STET Sportswear – O/CPV framework proposed by a junior controller",
     "text": [
+      "Hereafter is an O/CPV framework that a group of students has proposed for the STET case study (as the performance model to construct the managing director’s steering dashboard for 20n+1). Based on your knowledge of both the principles of constructing O/CPV frameworks and of STET’s context, strategy and priorities, analyse in detail the proposed O/CPV framework. More precisely:",
       "Reminder of the case: STET makes sweatsuits, Bermuda shorts and – since 20n-1 – parkas made of a high-tech waterproof fabric, sold to sporting goods stores across France. It is positioned on the medium-range segment, with little room for manoeuvre on prices. After a very bad year 20n (operating margin of 14.4%), the managing director's main goal for 20n+1 is to raise the operating margin to 18%. Top management and the sales department agreed to maintain market shares of 25% for Bermuda shorts and 20% for sweatsuits, and to raise the market share of parkas from 10% to 12%.",
-      "Two action plans were decided: (1) a new incentive system for the salesforce – basic salaries −8%, two additional salespeople, and a bonus of 2.2% of sales (1.4% in the past); (2) outsourcing of parka assembly, so that the assembly workshop's capacity can be dedicated to Bermuda shorts and sweatsuits. Managers pay close attention to production costs (fabric) and want to monitor the contribution margin month by month.",
-      "A junior controller has proposed the following O/CPV framework as the basis of the managing director's steering dashboard for 20n+1.",
-      "Objectives of the proposed framework: O1: Increase sales revenue; O2: Reach an operating margin of 18% in 20n+1; O3: Increase the market share of parkas to 12%; O4: Cut selling prices to win market share."
+      "Two action plans were decided: (1) a new incentive system for the salesforce – basic salaries −8%, two additional salespeople, and a bonus of 2.2% of sales (1.4% in the past); (2) outsourcing of parka assembly, so that the assembly workshop's capacity can be dedicated to Bermuda shorts and sweatsuits. Managers pay close attention to production costs (fabric) and want to monitor the contribution margin month by month."
     ],
     "tables": [
       {
-        "caption": "Proposed O/CPV framework (× = the CPV contributes to the objective)",
+        "caption": "Proposed O/CPV framework",
         "head": [
-          "CPV",
-          "O1",
-          "O2",
-          "O3",
-          "O4"
+          "",
+          "Objective 1: Increase sales revenue",
+          "Objective 2: Reach an operating margin of 18% in 20n+1",
+          "Objective 3: Increase the market share of parkas to 12%",
+          "Objective 4: Cut selling prices to win market share"
         ],
         "rows": [
           [
@@ -108,41 +107,11 @@
     "text": [
       "Cafés Lacroix sells roasted coffee in 1-kg bags to cafés, hotels and offices. The group has one roasting plant, which produces two blends: Espresso (E) and Filter (F). Green coffee is bought by the central purchasing department at headquarters, which also manages price hedging on the coffee markets. The plant roasts to order, within 48 hours of the orders transmitted by the agencies, so it holds no stock of finished products; the green coffee it uses is delivered every week by headquarters. The plant manager is responsible for the roasting staff, energy and maintenance, and for the quantity of green coffee used per bag (roasting losses). Investments in roasters are decided and financed by headquarters.",
       "Sales are made by twelve regional agencies. Each agency manager sets discounts within a range of 0 to 15% of the catalogue price, negotiates payment terms with customers (up to 45 days), holds a local stock of bags and coffee machines lent to customers, and manages the agency's staff, vans and premises. The agencies do not know the production cost of the coffee they sell. Agency investments (premises, vans) are decided by headquarters.",
-      "You are the controller of the coffee business and have the following figures for the year (material = green coffee, in kg per bag)."
+      "You are the Controller of the coffee business and have the following income statement and information at your disposal (material = green coffee)."
     ],
     "tables": [
       {
-        "caption": "Income statement (in €)",
-        "head": [
-          "",
-          "Budget E+F",
-          "Actual E+F"
-        ],
-        "rows": [
-          [
-            "Revenues",
-            "1,320,000",
-            "1,340,600"
-          ],
-          [
-            "Material costs",
-            "508,400",
-            "537,600"
-          ],
-          [
-            "Other operating costs",
-            "640,000",
-            "652,000"
-          ],
-          [
-            "Operating income",
-            "171,600",
-            "151,000"
-          ]
-        ]
-      },
-      {
-        "caption": "Operating data",
+        "caption": "(in €)",
         "head": [
           "",
           "Budget E",
@@ -152,32 +121,128 @@
         ],
         "rows": [
           [
-            "Volumes (units)",
+            "Revenues",
+            "900,000",
+            "420,000",
+            "851,000",
+            "489,600"
+          ],
+          [
+            "Material costs",
+            "350,000",
+            "158,400",
+            "336,720",
+            "200,880"
+          ],
+          [
+            "Direct labor costs",
+            "225,000",
+            "108,000",
+            "199,640",
+            "139,500"
+          ],
+          [
+            "Indirect manufacturing costs",
+            "150,000",
+            "72,000",
+            "138,736",
+            "83,520"
+          ],
+          [
+            "Overhead costs",
+            "81,081",
+            "38,919",
+            "74,172",
+            "51,828"
+          ],
+          [
+            "Total costs",
+            "806,081",
+            "377,319",
+            "749,268",
+            "475,728"
+          ],
+          [
+            "Net income",
+            "93,919",
+            "42,681",
+            "101,732",
+            "13,872"
+          ]
+        ]
+      },
+      {
+        "caption": "* Division management costs, prorated to direct labor time.",
+        "head": [
+          "",
+          "Budget E",
+          "Budget F",
+          "Actual E",
+          "Actual F"
+        ],
+        "rows": [
+          [
+            "Volumes",
             "50,000",
             "30,000",
             "46,000",
             "36,000"
           ],
           [
-            "Unit selling price (€)",
-            "18",
-            "14",
-            "18.5",
-            "13.6"
+            "Unit selling price",
+            "18 €",
+            "14 €",
+            "18.5 €",
+            "13.6 €"
           ],
           [
-            "Material per unit (kg)",
-            "1.25",
-            "1.2",
-            "1.22",
-            "1.24"
+            "Material/unit",
+            "1.25 kg",
+            "1.2 kg",
+            "1.22 kg",
+            "1.24 kg"
           ],
           [
-            "Cost per kg of material (€)",
-            "5.6",
-            "4.4",
-            "6",
-            "4.5"
+            "Labor hours/unit",
+            "0.15 h",
+            "0.12 h",
+            "0.14 h",
+            "0.125 h"
+          ],
+          [
+            "Machine time/unit",
+            "0.05 h",
+            "0.04 h",
+            "0.052 h",
+            "0.04 h"
+          ],
+          [
+            "Cost/kg of material",
+            "5.6 €",
+            "4.4 €",
+            "6 €",
+            "4.5 €"
+          ],
+          [
+            "Cost / labor h",
+            "30 €",
+            "30 €",
+            "31 €",
+            "31 €"
+          ],
+          [
+            "Indirect manufacturing costs/machine h",
+            "60 €",
+            "60 €",
+            "58 €",
+            "58 €"
+          ],
+          [
+            "Overhead costs*",
+            "120,000",
+            "",
+            "126,000",
+            ""
           ]
         ]
       }

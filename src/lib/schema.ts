@@ -85,6 +85,8 @@ export const PaperSchema = z.object({
           .array(
             z.object({
               title: z.string().default(""),
+              /** Arbeitsanweisung der Aufgabe wie im Klausurbogen, z. B. „Calculate … and select the correct proposition(s)“ */
+              instructions: z.string().default(""),
               items: z.array(z.object({ q: id, points: z.number().positive() })).min(1),
             }),
           )

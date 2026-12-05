@@ -6,7 +6,7 @@
     "difficulty": 3,
     "verb": "explain",
     "topic": "Goal vs. line-of-action indicators",
-    "prompt": "The article mentions several indicators. List those related to a goal and those related to a main line of action. You can indicate the arguments or hypotheses justifying your answer. (5 points)",
+    "prompt": "The article mentions several indicators. List those related to a goal and those related to a main line of action. (5 points)\nYou can indicate the arguments or hypotheses justifying your answer. A relevant argument can mitigate a misclassification, and vice versa.",
     "modelAnswer": "The two goals are value creation for shareholders and becoming an international brand. Indicators related to a goal: share of sales outside France (46%) and sales growth (+11%) for the international/growth goal; net income growth (+18%), presented by the chairwoman as the measure of value creation (see Q2). Indicators related to lines of action: share of direct online sales (27%), number of brand stores opened abroad (9), product return rate (4.2% – lever for online profitability and customer experience), Net Promoter Score (61 – brand lever, not presented as a goal). 1 point per correctly classified and justified indicator, max. 5.",
     "keyPoints": [
       "Goals: shareholder value creation and internationalisation",
@@ -31,7 +31,7 @@
     "difficulty": 3,
     "verb": "explain",
     "topic": "Net income vs. value creation",
-    "prompt": "Does net income growth seem to you to be well chosen to measure the value-creation objective as expressed in the article? Justify your answer. (4 points)",
+    "prompt": "Does the net income growth seem to you to be well chosen in view of the objectives as they are expressed in the article? (4 points)",
     "modelAnswer": "No. Net income is an accounting profitability measure: it ignores the cost of the capital used to generate it (equity has a cost) and the capital invested – here €25m in a new foundry, partly financed by debt. Net income can grow while value is destroyed if the return on capital stays below its cost. Value creation should be measured internally by EVA = NOPAT − WACC × capital employed (or ROCE compared with WACC), externally by MVA or TSR. Using net income for bonuses may also push managers to over-invest. 2 points for the inconsistency, 2 points for the correct indicators.",
     "keyPoints": [
       "Not consistent: net income ≠ value creation",
@@ -134,7 +134,7 @@
     "difficulty": 3,
     "verb": "explain",
     "topic": "Responsibility centre – subsidiaries",
-    "prompt": "What is the most relevant type of responsibility centre to qualify the country subsidiaries? 1) Cost centre 2) Revenue centre 3) Profit centre 4) Investment centre. Explain your answer (2 lines max). (3 points)",
+    "prompt": "What is the most relevant type of responsibility centre to qualify the country subsidiaries? Explain your answer (2 lines max) (3 points)\n1- Cost centre\n2- Revenue centre\n3- Profit centre\n4- Investment centre",
     "modelAnswer": "Answer 3 – profit centre. The subsidiaries act on revenues (retail prices, promotions, dealers) and on their costs (stores' staff, rent, local marketing; the bikes at a transfer price), but not on assets: store openings, stocks (central warehouse) and payment terms are decided by headquarters. Their indicator should be a contribution/operating profit after the transfer price.",
     "keyPoints": [
       "Profit centre",
@@ -157,14 +157,15 @@
     "lecture": "s1b",
     "difficulty": 3,
     "verb": "explain",
-    "topic": "Responsibility centre – R&D",
-    "prompt": "What is the most relevant type of responsibility centre to qualify the central R&D department? 1) Cost centre 2) Revenue centre 3) Profit centre 4) Investment centre. Explain your answer (2 lines max). (2 points)",
-    "modelAnswer": "Answer 1 – cost centre (a discretionary-cost centre). R&D only incurs costs, within a budget set by the executive committee; it generates no revenue and does not decide on investments. Because there is no clear input–output relationship, it is evaluated on respecting its budget, complemented by non-financial indicators (projects delivered, time-to-market).",
+    "topic": "Responsibility centre – plant (transfer price)",
+    "prompt": "What is the most relevant type of responsibility centre to qualify the manufacturing plant? Explain your answer (2 lines max). (2 points)\n1- Cost centre\n2- Hybrid cost centre\n3- Profit centre\n4- Investment centre",
+    "modelAnswer": "Answer 1 – cost centre. Although the plant invoices the subsidiaries, it controls neither the transfer price (set by headquarters at standard cost + 10%) nor the volumes (orders from the subsidiaries): a 'margin' would be artificial, so it is not a profit centre. It holds no stock (aluminium delivered just in time, finished bikes at the central warehouse), does not buy the aluminium and does not decide on investments, so it is not a hybrid cost centre either. It should be evaluated on its production costs (staff, energy, aluminium consumption valued at standard prices).",
     "keyPoints": [
-      "Cost centre (discretionary)",
-      "Only costs, budget set by the executive committee",
-      "No revenues, no investment decisions",
-      "Complement with non-financial indicators"
+      "Cost centre",
+      "Transfer price and volumes not controlled → no real profit centre",
+      "No stocks (JIT, central warehouse) → not hybrid",
+      "No purchasing, no investments",
+      "Evaluate on production costs / consumption at standard prices"
     ],
     "case": "veloria",
     "basis": [
@@ -181,9 +182,9 @@
     "lecture": "s78",
     "difficulty": 2,
     "topic": "Sales mix sub-variance",
-    "statement": "The overall sales variance is favourable, which shows that the sales mix developed in line with the budget.",
-    "answer": false,
-    "explanation": "False. Overall = 2,253,000 − 2,240,000 = +13,000 € (fav.), but the mix sub-variance is strongly unfavourable: e-bikes (higher budget price) fell from 40% to 35.7% of the units sold. Mix: C (1,350 − 1,260) × 600 = +54,000; E (750 − 840) × 1,900 = −171,000 → −117,000 €.",
+    "statement": "The change in the sales mix explains a decrease in sales revenues by more than 5%, in comparison to the budget.",
+    "answer": true,
+    "explanation": "True. Mix sub-variance at budgeted prices: C (1,350 − 1,260) × 600 = +54,000; E (750 − 840) × 1,900 = −171,000 → −117,000 €, i.e. −5.2% of the budgeted sales (2,240,000 €). Overall, actual sales are still 0.6% above budget (+13,000 €) thanks to volume (+112,000 €) and price (+18,000 €).",
     "case": "veloria",
     "basis": [
       {
@@ -198,10 +199,10 @@
     "id": "tf-p4-02",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Sales volume vs. mix",
-    "statement": "In absolute value, the unfavourable mix sub-variance is larger than the favourable volume sub-variance.",
-    "answer": true,
-    "explanation": "True. Volume: 2,100 bikes at the budget mix → 1,260 C and 840 E; volume = 60 × 600 + 40 × 1,900 = +112,000 €. Mix = −117,000 €, i.e. larger in absolute value.",
+    "topic": "Sales mix vs. volume",
+    "statement": "The change in the sales mix is unfavourable, because the overall volumes sold have decreased in comparison to the budget.",
+    "answer": false,
+    "explanation": "False. Overall volumes increased by 5% (2,100 vs 2,000 bikes), which drives the favourable volume sub-variance (+112,000 €). The mix is unfavourable because e-bikes, which have the higher budgeted price (1,900 vs 600), fell from 40% to 35.7% of the bikes sold.",
     "case": "veloria",
     "basis": [
       {
@@ -216,10 +217,10 @@
     "id": "tf-p4-03",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Sales price sub-variance",
-    "statement": "The price sub-variance is favourable overall, although city bikes were sold €20 below the budgeted price.",
-    "answer": true,
-    "explanation": "True. City bikes: (580 − 600) × 1,350 = −27,000 €; e-bikes: (1,960 − 1,900) × 750 = +45,000 €. Overall +18,000 € (fav.).",
+    "topic": "Sales volume sub-variance",
+    "statement": "The favourable volume sub-variance (+112,000 €) means that both products sold more units than budgeted.",
+    "answer": false,
+    "explanation": "False. The volume sub-variance is computed on the total volume (+5%) at the budget mix: 1,260 C and 840 E → 60 × 600 + 40 × 1,900 = +112,000 €. E-bikes actually sold fewer units (750 vs 800); the shift between products is captured by the mix sub-variance.",
     "case": "veloria",
     "basis": [
       {
@@ -234,10 +235,10 @@
     "id": "tf-p4-04",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Sales volume sub-variance",
-    "statement": "The favourable volume sub-variance (+€112,000) means that both products sold more units than budgeted.",
+    "topic": "Sales price vs. mix",
+    "statement": "The unfavourable sales mix sub-variance is explained by the decrease in the actual selling price of city bikes, in comparison to the budgeted price.",
     "answer": false,
-    "explanation": "False. The volume sub-variance is computed on total volume (+5%) at the budget mix. E-bikes actually sold fewer units (750 vs 800); the shift between products is captured by the mix sub-variance.",
+    "explanation": "False. The lower price of city bikes (580 vs 600) impacts the price sub-variance (−27,000 € on C; overall +18,000 € thanks to e-bikes, +45,000 €), not the mix sub-variance, which is computed at budgeted prices.",
     "case": "veloria",
     "basis": [
       {
@@ -252,10 +253,10 @@
     "id": "tf-p4-05",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material sub-variances (E)",
-    "statement": "For e-bikes, the material variance is close to zero (+€580), so none of its sub-variances is significant.",
-    "answer": false,
-    "explanation": "False. E-bikes: volume +3,040, mix (750 − 840) × 19 × 4 = −6,840 (fav.), yield 750 × (18.6 − 19) × 4 = −1,200 (fav.), price 750 × 18.6 × 0.4 = +5,580 (unfav.). Significant sub-variances offset each other – an overall variance close to zero must still be broken down.",
+    "topic": "Material mix vs. price (E)",
+    "statement": "The change in the mix of products sold is the main factor in the raw material cost variance of e-bikes and its effect compensates that of the increase in the per kilogram cost of aluminium.",
+    "answer": true,
+    "explanation": "True. Material cost variance for e-bikes: 61,380 − 60,800 = +580 €. Sub-variances (positive = unfavourable): volume 40 × 19 × 4 = +3,040, mix (750 − 840) × 19 × 4 = −6,840, yield 750 × (18.6 − 19) × 4 = −1,200, price 750 × 18.6 × (4.4 − 4) = +5,580. The mix (−6,840 €) is the largest and compensates the price increase (+5,580 €).",
     "case": "veloria",
     "basis": [
       {
@@ -270,10 +271,10 @@
     "id": "tf-p4-06",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material price variance",
-    "statement": "Overall, the aluminium price variance explains more than two thirds of the unfavourable material cost variance.",
-    "answer": true,
-    "explanation": "True. Total material variance = 147,510 − 128,000 = +19,510 € (unfav.). Price = 1,350 × 14.5 × 0.4 + 750 × 18.6 × 0.4 = 7,830 + 5,580 = +13,410 € = 69%.",
+    "topic": "Material yield vs. price (total)",
+    "statement": "When we look at the variances on the cost of raw material overall (Total C+E), the yield variance compensates the price variance.",
+    "answer": false,
+    "explanation": "False. Total yield variance = 1,350 × 0.5 × 4 − 1,200 = +2,700 − 1,200 = +1,500 € – unfavourable, so it adds to the unfavourable price variance (7,830 + 5,580 = +13,410 €) instead of compensating it.",
     "case": "veloria",
     "basis": [
       {
@@ -288,10 +289,10 @@
     "id": "tf-p4-07",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material sub-variances (C)",
-    "statement": "For city bikes, all four material sub-variances are unfavourable.",
+    "topic": "Material sub-variances ranking",
+    "statement": "Among all the sub-variances on the cost of raw material and per product (C and E), the most unfavourable one is the price variance related to the production of city bikes.",
     "answer": true,
-    "explanation": "True. City bikes: volume 60 × 14 × 4 = +3,360; mix 90 × 14 × 4 = +5,040; yield 1,350 × 0.5 × 4 = +2,700; price 1,350 × 14.5 × 0.4 = +7,830 – total +18,930 € (unfav.).",
+    "explanation": "True. City bikes: volume 60 × 14 × 4 = +3,360, mix 90 × 14 × 4 = +5,040, yield 1,350 × 0.5 × 4 = +2,700, price 1,350 × 14.5 × 0.4 = +7,830. E-bikes: at most +5,580 (price). The price variance on C (+7,830 €) is the most unfavourable – but aluminium is bought by central purchasing, so it is not the plant's responsibility.",
     "case": "veloria",
     "basis": [
       {
@@ -306,10 +307,10 @@
     "id": "tf-p4-08",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material mix vs. price",
-    "statement": "The favourable material mix variance shows that the purchasing department negotiated better aluminium prices.",
+    "topic": "Material mix vs. price (E)",
+    "statement": "With regards to the production cost of e-bikes, the favourable mix variance does not offset the unfavourable price variance.",
     "answer": false,
-    "explanation": "False. The mix variance (−1,800 € overall) only reflects the change in the product mix sold (fewer e-bikes, which use more aluminium). Purchasing performance appears in the price variance, which is unfavourable (+13,410 €: 4.40 € instead of 4.00 € per kg).",
+    "explanation": "False. E-bikes: mix −6,840 € (fav.) vs price +5,580 € (unfav.) – the mix more than offsets it (total variance on E only +580 €).",
     "case": "veloria",
     "basis": [
       {

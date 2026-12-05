@@ -418,7 +418,10 @@ function SlotHeader({ slot }: { slot: PaperSlot }) {
   return (
     <div className="mb-4 rounded-2xl border border-line bg-surface px-4 py-3">
       <p className="text-sm font-semibold">{slot.partTitle}</p>
-      {slot.instructions && <p className="mt-0.5 text-xs text-muted">{slot.instructions}</p>}
+      {slot.instructions && <p className="mt-0.5 whitespace-pre-line text-xs text-muted">{slot.instructions}</p>}
+      {slot.sectionInstructions && (
+        <p className="mt-2 whitespace-pre-line text-sm font-medium text-ink-2">{slot.sectionInstructions}</p>
+      )}
     </div>
   );
 }

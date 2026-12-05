@@ -6,7 +6,7 @@
     "difficulty": 3,
     "verb": "explain",
     "topic": "Goal vs. line-of-action indicators",
-    "prompt": "The article mentions several indicators. List those related to a goal and those related to a main line of action. You can indicate the arguments or hypotheses justifying your answer. (5 points)",
+    "prompt": "The article mentions several indicators. List those related to a goal and those related to a main line of action. (5 points)\nYou can indicate the arguments or hypotheses justifying your answer. A relevant argument can mitigate a misclassification, and vice versa.",
     "modelAnswer": "The two goals are debt reduction (leverage below 3× EBITDA) and growth faster than the market. Indicators related to a goal: net debt / EBITDA (4.1×, target < 3×), revenue growth (+9%), RevPAR growth (+6%, accepted as a growth indicator; can also be argued as a lever since it combines price and occupancy); the EBITDA margin rate is presented by the CFO as the goal indicator for debt reduction (see Q2). Indicators related to lines of action: occupancy rate (78%), share of direct bookings (38% – lever to cut commissions and improve margin), guest satisfaction (8.7/10 – not presented as a goal), energy consumption per room night (−12% – cost lever). 1 point per correctly classified and justified indicator, max. 5.",
     "keyPoints": [
       "Goals: debt reduction and growth",
@@ -31,7 +31,7 @@
     "difficulty": 3,
     "verb": "explain",
     "topic": "Relevance of the EBITDA margin for debt reduction",
-    "prompt": "Does the EBITDA margin rate seem to you to be well chosen to steer the debt-reduction objective as expressed in the article? Justify your answer. (4 points)",
+    "prompt": "Does the EBITDA margin rate seem to you to be well chosen in view of the objectives as they are expressed in the article? (4 points)",
     "modelAnswer": "Only partially – rather no. EBITDA can be used as a proxy of operating cash flow, and leverage is expressed as net debt / EBITDA, so the choice is not absurd. But (1) a margin rate measures profitability relative to sales, not the cash actually available to repay debt; (2) debt is repaid with free cash flow, i.e. after capital expenditure (the €40m renovation programme!), working capital, taxes and interest, which EBITDA ignores; (3) the objective is itself expressed as a ratio (net debt / EBITDA < 3), which should be the goal indicator. Better: net debt / EBITDA and free cash flow (or change in net debt). 2 points for the inconsistency, 2 points for the right indicators.",
     "keyPoints": [
       "EBITDA is a cash proxy – but a margin rate measures profitability",
@@ -133,14 +133,14 @@
     "lecture": "s1b",
     "difficulty": 3,
     "verb": "explain",
-    "topic": "Responsibility centre – plant",
-    "prompt": "What is the most relevant type of responsibility centre to qualify the roasting plant? 1) Cost centre 2) Revenue centre 3) Profit centre 4) Investment centre. Explain your answer (2 lines max). (3 points)",
-    "modelAnswer": "Answer 1 – cost centre. The plant controls its production costs (staff, energy, maintenance, green coffee consumption per bag) but not revenues (it roasts to order for the agencies), not its investments and not the purchase price of green coffee (central purchasing). It holds no finished stock. Its cost indicator should therefore exclude the price of green coffee (controllability principle).",
+    "topic": "Responsibility centre – agencies",
+    "prompt": "What is the most relevant type of responsibility centre to qualify the regional agencies? Explain your answer (2 lines max) (3 points)\n1- Cost centre\n2- Revenue centre\n3- Profit centre\n4- Investment centre",
+    "modelAnswer": "Answer 3 – profit centre. Agencies act on revenues (volumes, discounts) and on their direct costs (staff, vans, premises), but not on investments, which are decided at headquarters. Nuances: they do not control production costs (their indicator should be a contribution after their own costs), but they do control short-term assets (stocks, receivables through payment terms) – a charge on working capital should be considered.",
     "keyPoints": [
-      "Cost centre",
-      "Controls production costs and consumption, not revenues",
-      "No investments, no finished stock",
-      "Green coffee price not controllable → exclude price effects"
+      "Profit centre",
+      "Control revenues (discounts) and direct costs",
+      "No investments; production cost unknown/uncontrolled",
+      "Nuance: they manage stocks and receivables → charge on working capital"
     ],
     "case": "lacroix",
     "basis": [
@@ -157,14 +157,15 @@
     "lecture": "s1b",
     "difficulty": 3,
     "verb": "explain",
-    "topic": "Responsibility centre – agencies",
-    "prompt": "What is the most relevant type of responsibility centre to qualify the regional agencies? 1) Cost centre 2) Revenue centre 3) Profit centre 4) Investment centre. Explain your answer (2 lines max). (2 points)",
-    "modelAnswer": "Answer 3 – profit centre. Agencies act on revenues (volumes, discounts) and on their direct costs (staff, vans, premises), but not on investments, which are decided at headquarters. Nuances: they do not control production costs (their indicator should be a contribution after their own costs), but they do control short-term assets (stocks, receivables through payment terms) – a charge on working capital should be considered.",
+    "topic": "Responsibility centre – plant",
+    "prompt": "What is the most relevant type of responsibility centre to qualify the roasting plant? Explain your answer (2 lines max). (2 points)\n1- Cost centre\n2- Hybrid cost centre\n3- Profit centre\n4- Investment centre",
+    "modelAnswer": "Answer 1 – cost centre. The plant controls its production costs (roasting staff, energy, maintenance, green coffee consumption per bag) but not revenues (it roasts to order for the agencies), not its investments and not the purchase price of green coffee (central purchasing). It holds no stock of finished products and its green coffee is delivered weekly by headquarters, so it is not a hybrid cost centre either. Its cost indicator should exclude the price of green coffee (controllability principle).",
     "keyPoints": [
-      "Profit centre",
-      "Control revenues (discounts) and direct costs",
-      "No investments; production cost unknown/uncontrolled",
-      "Nuance: they manage stocks and receivables → charge on working capital"
+      "Cost centre",
+      "Controls production costs incl. green coffee consumption",
+      "No revenues, no investments, no purchase price (central purchasing)",
+      "No finished stock, weekly deliveries → not hybrid",
+      "Controllability: exclude the green coffee price"
     ],
     "case": "lacroix",
     "basis": [
@@ -180,10 +181,10 @@
     "id": "tf-p3-01",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Sales volume sub-variance",
-    "statement": "Actual revenue is about 1.6% above budget, and the volume sub-variance alone represents more than 150% of this overall variance.",
+    "topic": "Sales mix sub-variance",
+    "statement": "Actual sales revenues are about 1.6% above the budget, but without the change in the sales mix they would have been more than 3% above the budget.",
     "answer": true,
-    "explanation": "True. Overall = 1,340,600 − 1,320,000 = +20,600 € (+1.56%). Volume: total 82,000 bags at the budget mix (62.5% / 37.5%) → 51,250 E and 30,750 F; volume = 1,250 × 18 + 750 × 14 = +33,000 € = 160% of the overall variance.",
+    "explanation": "True. Overall = 1,340,600 − 1,320,000 = +20,600 € (+1.56%). Mix sub-variance = −21,000 € (unfav.). Without it: 20,600 + 21,000 = 41,600 €, i.e. +3.15% of the budget (= volume +33,000 € + price +8,600 €).",
     "case": "lacroix",
     "basis": [
       {
@@ -199,9 +200,9 @@
     "lecture": "s78",
     "difficulty": 2,
     "topic": "Sales mix sub-variance",
-    "statement": "The mix sub-variance is unfavourable because Filter, the blend with the lower budgeted price, represents a larger share of actual sales than in the budget.",
+    "statement": "The change in the sales mix is unfavourable, because Filter, the blend with the lower budgeted price, represents a larger share of actual sales than in the budget.",
     "answer": true,
-    "explanation": "True. Filter rose from 37.5% to 43.9% of the bags sold. Mix: E (46,000 − 51,250) × 18 = −94,500; F (36,000 − 30,750) × 14 = +73,500 → −21,000 € (unfav.).",
+    "explanation": "True. Filter rose from 37.5% to 43.9% of the bags sold. Mix (at budgeted prices): E (46,000 − 51,250) × 18 = −94,500; F (36,000 − 30,750) × 14 = +73,500 → −21,000 € (unfav.).",
     "case": "lacroix",
     "basis": [
       {
@@ -216,10 +217,10 @@
     "id": "tf-p3-03",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Sales price sub-variance",
-    "statement": "The favourable price sub-variance on Espresso (+€23,000) is explained by the fact that more Espresso bags were sold than budgeted.",
+    "topic": "Sales volume sub-variance",
+    "statement": "The favourable volume sub-variance explains less than 80% of the overall variance in sales revenue, in comparison to the budget.",
     "answer": false,
-    "explanation": "False. Fewer Espresso bags were sold (46,000 vs 50,000). The price sub-variance comes from the higher selling price: (18.5 − 18) × 46,000 = +23,000 €. Volumes affect the volume and mix sub-variances.",
+    "explanation": "False. Total volume 82,000 bags (+2.5%) at the budget mix (62.5% / 37.5%) → 51,250 E and 30,750 F: volume = 1,250 × 18 + 750 × 14 = +33,000 €, i.e. 160% of the overall variance (+20,600 €) – it is partly offset by the unfavourable mix.",
     "case": "lacroix",
     "basis": [
       {
@@ -234,10 +235,10 @@
     "id": "tf-p3-04",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Sales sub-variances",
-    "statement": "Without the price sub-variance, actual revenue would have been below budget.",
-    "answer": false,
-    "explanation": "False. Volume + mix = 33,000 − 21,000 = +12,000 € (fav.): revenue would still be above budget. The price sub-variance (+8,600 €: E +23,000, F −14,400) adds to it.",
+    "topic": "Sales price sub-variance",
+    "statement": "The favourable price sub-variance is explained by the increase in the actual selling price of Espresso, which more than offsets the lower selling price of Filter.",
+    "answer": true,
+    "explanation": "True. Espresso: (18.5 − 18) × 46,000 = +23,000 €; Filter: (13.6 − 14) × 36,000 = −14,400 €. Price sub-variance = +8,600 € (fav.).",
     "case": "lacroix",
     "basis": [
       {
@@ -252,10 +253,10 @@
     "id": "tf-p3-05",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material price variance & controllability",
-    "statement": "Overall, the green coffee price variance is the main cause of the unfavourable material cost variance – and the plant manager cannot be held responsible for it.",
+    "topic": "Material mix vs. price (E)",
+    "statement": "The change in the mix of products sold is the main factor in the raw material cost variance of Espresso and its effect compensates that of the increase in the per kilogram cost of green coffee used.",
     "answer": true,
-    "explanation": "True. Total material variance = 537,600 − 508,400 = +29,200 € (unfav.), of which price = +26,912 € (E 46,000 × 1.22 × 0.40 = 22,448; F 36,000 × 1.24 × 0.10 = 4,464). Green coffee is bought by central purchasing, so under the controllability principle the price variance is not the plant's responsibility.",
+    "explanation": "True. Material cost variance for Espresso: 336,720 − 350,000 = −13,280 € (fav.). Sub-variances (positive = unfavourable): volume 1,250 × 1.25 × 5.6 = +8,750, mix (46,000 − 51,250) × 1.25 × 5.6 = −36,750, yield 46,000 × (1.22 − 1.25) × 5.6 = −7,728, price 46,000 × 1.22 × (6 − 5.6) = +22,448. The mix (−36,750 €) is the largest and compensates the unfavourable price variance (+22,448 €).",
     "case": "lacroix",
     "basis": [
       {
@@ -270,10 +271,10 @@
     "id": "tf-p3-06",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material mix vs. price (E)",
-    "statement": "For Espresso, the favourable mix variance more than offsets the unfavourable price variance.",
+    "topic": "Material price variance (total)",
+    "statement": "When we look at the variances on the cost of raw material overall (Total E+F), the price variance is the main cause of the unfavourable variance – and the plant manager cannot be held responsible for it.",
     "answer": true,
-    "explanation": "True. Espresso: mix (46,000 − 51,250) × 1.25 × 5.6 = −36,750 € (fav.) vs price +22,448 € (unfav.).",
+    "explanation": "True. Total material variance = 537,600 − 508,400 = +29,200 € (unfav.), of which price = +26,912 € (E 22,448 + F 36,000 × 1.24 × 0.10 = 4,464); volume +12,710, mix −9,030, yield −1,392. Green coffee is bought by central purchasing, so under the controllability principle the price variance is not the plant's responsibility.",
     "case": "lacroix",
     "basis": [
       {
@@ -288,10 +289,10 @@
     "id": "tf-p3-07",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material sub-variances (F)",
-    "statement": "For Filter, all four material sub-variances (volume, mix, yield, price) are unfavourable.",
-    "answer": true,
-    "explanation": "True. Filter: volume 750 × 1.2 × 4.4 = +3,960; mix 5,250 × 1.2 × 4.4 = +27,720; yield 36,000 × (1.24 − 1.2) × 4.4 = +6,336; price 36,000 × 1.24 × 0.1 = +4,464 – all unfavourable (total +42,480 €).",
+    "topic": "Material sub-variances ranking",
+    "statement": "Among all the sub-variances on the cost of raw material and per product (E and F), the most unfavourable one is the price variance related to the production of Espresso.",
+    "answer": false,
+    "explanation": "False. The price variance on Espresso is +22,448 € (unfav.), but the mix variance on Filter is higher: (36,000 − 30,750) × 1.2 × 4.4 = +27,720 € (unfav.).",
     "case": "lacroix",
     "basis": [
       {
@@ -306,10 +307,10 @@
     "id": "tf-p3-08",
     "lecture": "s78",
     "difficulty": 2,
-    "topic": "Material yield (total)",
-    "statement": "Overall, the yield variance is unfavourable: the plant used more green coffee per bag than budgeted.",
-    "answer": false,
-    "explanation": "False. Espresso used less (1.22 vs 1.25 kg): −7,728 € (fav.); Filter more (1.24 vs 1.2 kg): +6,336 € (unfav.). Total yield = −1,392 € (fav.).",
+    "topic": "Material sub-variances (F)",
+    "statement": "With regards to the production cost of Filter, all four raw material sub-variances (volume, mix, yield, price) are unfavourable.",
+    "answer": true,
+    "explanation": "True. Filter: volume 750 × 1.2 × 4.4 = +3,960; mix 5,250 × 1.2 × 4.4 = +27,720; yield 36,000 × (1.24 − 1.2) × 4.4 = +6,336; price 36,000 × 1.24 × 0.1 = +4,464 – all unfavourable (total +42,480 €).",
     "case": "lacroix",
     "basis": [
       {
