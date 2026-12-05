@@ -1162,9 +1162,7 @@
     "pitfalls": [
       "Averaging the equity betas – the firms have very different leverage.",
       "Using D/(D + E) instead of E/(D + E) as the multiplier."
-    ],
-    "extra": true,
-    "original": true
+    ]
   },
   {
     "type": "short",
@@ -1206,9 +1204,7 @@
     ],
     "pitfalls": [
       "Using D/V = 0.5 in place of D/E = 1 (gives 0.766)."
-    ],
-    "extra": true,
-    "original": true
+    ]
   },
   {
     "type": "short",
@@ -1275,9 +1271,7 @@
     ],
     "pitfalls": [
       "Using Zeta's share price (EUR 22) for Omicron."
-    ],
-    "extra": true,
-    "original": true
+    ]
   },
   {
     "type": "short",
@@ -1301,9 +1295,7 @@
       "Borrowing at the firm's rate, short sales, no frictions"
     ],
     "case": "p2-zeta",
-    "paperOnly": true,
-    "extra": true,
-    "original": true
+    "paperOnly": true
   },
   {
     "type": "short",
@@ -1371,9 +1363,7 @@
     ],
     "pitfalls": [
       "Starting MM II from the old r_E (15%) instead of r_U (12%)."
-    ],
-    "extra": true,
-    "original": true
+    ]
   },
   {
     "type": "mc",
@@ -1823,14 +1813,12 @@
     "basis": [
       {
         "kind": "exam",
-        "source": "Final exam 2022/23",
-        "ref": "Second paper · Multiple choice question 15"
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 15 – positions that gain when the price falls"
       }
     ],
     "single": true,
     "paperOnly": true,
-    "extra": true,
-    "original": true,
     "prompt": "Which of the following positions benefits if the stock price decreases?",
     "options": [
       {
@@ -1875,8 +1863,8 @@
     "basis": [
       {
         "kind": "exam",
-        "source": "Final exam 2022/23",
-        "ref": "Second paper · Exercise 7 – short put"
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Exercise 7 – short put"
       }
     ],
     "verb": "calculate",
@@ -1943,8 +1931,6 @@
       "Drawing the long put (falling line above zero).",
       "Letting the line go below −15: the stock price cannot be negative."
     ],
-    "paperOnly": true,
-    "extra": true,
-    "original": true
+    "paperOnly": true
   }
 ]

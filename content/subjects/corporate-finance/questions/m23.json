@@ -1,6 +1,538 @@
 [
   {
     "type": "mc",
+    "id": "cf-m23-mc01",
+    "lecture": "l1",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 1 – variance"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L1",
+        "ref": "Variance and volatility"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which of the following statements is FALSE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The variance increases with the magnitude of the deviations from the mean.",
+        "why": "True statement, so not the answer. Bigger deviations → bigger squared deviations → bigger variance."
+      },
+      {
+        "id": "b",
+        "text": "The variance is the expected squared deviation from the mean.",
+        "why": "True statement, so not the answer. That is exactly the definition of the variance."
+      },
+      {
+        "id": "c",
+        "text": "In finance, the standard deviation of a return is also referred to as its volatility.",
+        "why": "True statement, so not the answer. Volatility = standard deviation of returns."
+      },
+      {
+        "id": "d",
+        "text": "If the return is riskless and never deviates from its mean, the variance is equal to one.",
+        "why": "This is the FALSE statement, so it is the answer. With no deviations at all, every squared deviation is 0 – the variance is ZERO, not one."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "In plain words: the variance measures how far returns spread around their average. You take each deviation from the mean, square it, and average these squares. The bigger the deviations, the bigger the variance; its square root, the standard deviation, is called volatility in finance. A riskless return never deviates from its mean, so every deviation is 0 and the variance is 0. Remember: no risk → variance 0 (not 1)."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc02",
+    "lecture": "l2",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 2 – diversifiable risk"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L2",
+        "ref": "Systematic and idiosyncratic risk"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which of the following is NOT a diversifiable risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The risk that the European Central Bank raises its interest rates.",
+        "why": "Correct. An ECB rate hike hits almost all firms at the same time – that is market-wide (systematic) risk, which diversification cannot remove."
+      },
+      {
+        "id": "b",
+        "text": "The risk of a product liability lawsuit.",
+        "why": "Wrong. A lawsuit hits one firm – firm-specific risk that averages out in a large portfolio."
+      },
+      {
+        "id": "c",
+        "text": "The risk that the CEO is killed in a plane crash.",
+        "why": "Wrong. This hits only one firm – firm-specific risk that diversification removes."
+      },
+      {
+        "id": "d",
+        "text": "The risk of a key employee being hired away by a competitor.",
+        "why": "Wrong. This concerns one firm only – firm-specific risk that diversification removes."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "In plain words: diversification works for risks that hit single firms (a lawsuit, losing the CEO or a key employee). In a large portfolio, bad luck at one firm is offset by good luck at others. It does NOT work for risks that hit the whole economy at once, such as a central bank raising interest rates: all stocks move in the same direction, so nothing cancels out. Remember: firm-specific news → diversifiable; economy-wide news → systematic."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc03",
+    "lecture": "l3",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 3 – efficient portfolios"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L3",
+        "ref": "Efficient portfolios and the efficient frontier"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which of the following statements is FALSE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When stocks are perfectly positively correlated, the set of portfolios is identified graphically by a straight line between them in the volatility - expected return space.",
+        "why": "True statement, so not the answer. With ρ = +1 nothing cancels out, so both return and volatility are weighted averages – a straight line."
+      },
+      {
+        "id": "b",
+        "text": "An investor seeking high returns and low volatility should only invest in an efficient portfolio.",
+        "why": "True statement, so not the answer. An inefficient portfolio can always be beaten on both return and risk."
+      },
+      {
+        "id": "c",
+        "text": "When the correlation between securities is less than 1, the volatility of the portfolio is reduced due to diversification.",
+        "why": "True statement, so not the answer. Correlation below 1 means some movements cancel out."
+      },
+      {
+        "id": "d",
+        "text": "Efficient portfolios can be easily ranked, because investors will choose the one with the highest expected returns.",
+        "why": "This is the FALSE statement, so it is the answer. Along the efficient frontier, more return always comes with more risk – which one is best depends on each investor's taste for risk."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "In plain words: an efficient portfolio cannot be beaten – no other portfolio has a higher return for the same risk. But efficient portfolios differ: those with a higher expected return also have a higher volatility. Which one an investor picks depends on how much risk he or she is willing to take, so there is no single 'best' efficient portfolio without a risk-free asset. With ρ = +1 the combinations lie on a straight line; with ρ < 1 diversification bends the line to the left. Remember: efficient portfolios trade return against risk – you cannot rank them by return alone."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc04",
+    "lecture": "l3",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 4 – everyone holds the same risky portfolio"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L3",
+        "ref": "Tangency portfolio and the capital market line"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum possible expected return. Explain why, when a risk-free asset exists, all investors will choose to hold the same portfolio of risky stocks.",
+    "options": [
+      {
+        "id": "a",
+        "text": "When a risk-free asset exists, it provides a safe investment opportunity. Given this safe investment opportunity, investors who maximize their expected returns for a given level of volatility will pick the same expected return and, hence, the same portfolio.",
+        "why": "Wrong. Investors do NOT pick the same expected return – conservative and aggressive investors end up at different points of the line."
+      },
+      {
+        "id": "b",
+        "text": "All investors will do the same thing that is, they will maximize their expected returns so they will all hold the same portfolio.",
+        "why": "Wrong. Maximizing the return alone is not the reason; investors care about return AND risk."
+      },
+      {
+        "id": "c",
+        "text": "All investors will do the same thing that is, they will minimize their volatilities so they will all hold the same portfolio.",
+        "why": "Wrong. Minimizing volatility alone would mean holding only the risk-free asset."
+      },
+      {
+        "id": "d",
+        "text": "Investors who want to maximize their expected return for a given level of volatility will pick portfolios that maximize their Sharpe ratio. The set of portfolios that does this is a combination of a risk-free asset and a single portfolio of the risky assets.",
+        "why": "Correct. The best risky portfolio is the one with the highest Sharpe ratio (the tangency portfolio). Everyone combines it with the risk-free asset; only the mix differs."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "In plain words: once you can borrow and lend at the risk-free rate, every portfolio you can build is a straight line from the risk-free asset through some risky portfolio. The steepest line – the highest Sharpe ratio – is the best for everyone, because it gives the most return per unit of risk. So all investors hold the SAME risky portfolio (the tangency portfolio). They only differ in how much they put into it versus the risk-free asset: careful investors lend, bold investors borrow. Remember: same risky portfolio for all – different mixes with the risk-free asset."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc05",
+    "lecture": "l4",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 5 – improving a portfolio"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L4",
+        "ref": "Improving a portfolio: required return"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "You have identified a stock that, given your current portfolio, has an expected return that exceeds your required return. That stock is currently not part of your portfolio and its Sharpe ratio is lower than the Sharpe ratio of your portfolio. What can you conclude about your current portfolio?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Your current portfolio is not efficient because its Sharpe ratio can be increased by adding a long position in the stock to your portfolio.",
+        "why": "Correct. Expected return above the required return → buying some of the stock raises your portfolio's Sharpe ratio, so your portfolio is not yet efficient."
+      },
+      {
+        "id": "b",
+        "text": "Your current portfolio is not efficient because its Sharpe ratio can be increased by adding a short position in the stock to your portfolio.",
+        "why": "Wrong. You would short a stock whose expected return is BELOW its required return. Here it is above, so you buy."
+      },
+      {
+        "id": "c",
+        "text": "Your current portfolio is efficient because its Sharpe ratio is higher than the one of the stock.",
+        "why": "Wrong. Comparing Sharpe ratios ignores diversification: a stock with a lower Sharpe ratio can still improve the portfolio."
+      },
+      {
+        "id": "d",
+        "text": "Your current portfolio is efficient because the expected return on the stock exceeds the required return that you calculated using your current portfolio.",
+        "why": "Wrong. That is exactly the sign that the portfolio is NOT efficient – it can be improved by buying the stock."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "In plain words: the required return of a stock is what it must earn to compensate for the risk it adds to YOUR portfolio: r_f + β (relative to your portfolio) × (E[R_P] − r_f). If the stock offers more than that, adding a bit of it raises your portfolio's Sharpe ratio – so your current portfolio cannot be efficient. The stock's own Sharpe ratio does not matter, because part of its risk is diversified away inside the portfolio. Remember: expected return > required return → buy; expected return < required return → sell (or short)."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc06",
+    "lecture": "l4",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 6 – CAPM expected return"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L4",
+        "ref": "The CAPM and the security market line"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Suppose the risk-free rate is 2% and the expected market return is 6%. The stock of Company XY has a beta with respect to the market of 1.4. Under the CAPM assumptions, what is the expected return on the stock of Company XY?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4.8%",
+        "why": "Wrong. 4.8% does not follow from the CAPM here."
+      },
+      {
+        "id": "b",
+        "text": "5.6%",
+        "why": "Wrong. 5.6% = 1.4 × 4% is only the stock's risk premium – you still have to add the risk-free 2%."
+      },
+      {
+        "id": "c",
+        "text": "7.6%",
+        "why": "Correct. Premium = 6% − 2% = 4%; expected return = 2% + 1.4 × 4% = 7.6%."
+      },
+      {
+        "id": "d",
+        "text": "8.4%",
+        "why": "Wrong. 8.4% = 1.4 × 6% multiplies beta by the market RETURN and forgets the risk-free rate."
+      },
+      {
+        "id": "e",
+        "text": "10.4%",
+        "why": "Wrong. 10.4% = 2% + 1.4 × 6% uses the market return instead of the market risk premium (6% − 2%)."
+      },
+      {
+        "id": "f",
+        "text": "None of the proposed alternatives is close the expected return.",
+        "why": "Wrong. The correct value, 7.6%, is among the options."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "In plain words: the CAPM says expected return = risk-free rate + beta × market risk premium. Careful: you are given the expected market RETURN (6%), so first compute the premium: 6% − 2% = 4%. Then: 2% + 1.4 × 4% = 2% + 5.6% = 7.6%. A beta above 1 means the stock moves more than the market, so it must earn more than the market's 6%. Remember: market return − r_f = premium; then r_f + β × premium."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc07",
+    "lecture": "l5",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 7 – underdiversification"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L5",
+        "ref": "Individual investor behavior: underdiversification"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which concept listed below is UNABLE to explain the tendency of individual investors to hold underdiversified portfolios?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Familiarity bias.",
+        "why": "Wrong. Familiarity bias – investing in what you know (your employer, local firms) – is a classic reason for holding too few stocks."
+      },
+      {
+        "id": "b",
+        "text": "Disposition effect.",
+        "why": "Correct. The disposition effect is about WHEN investors sell (keeping losers, selling winners), not about how many stocks they hold."
+      },
+      {
+        "id": "c",
+        "text": "Relative wealth concerns (“Keeping up with the Joneses” type preferences).",
+        "why": "Wrong. Investors who care about doing as well as their neighbours hold the same few local stocks as them – that explains underdiversification."
+      },
+      {
+        "id": "d",
+        "text": "All of the proposed options explain why investors hold underdiversified portfolios.",
+        "why": "Wrong. One of them – the disposition effect – explains a different pattern."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "In plain words: many private investors hold only a handful of stocks. Two reasons from the lecture: familiarity bias (people prefer firms they know, such as their employer or local companies) and relative wealth concerns (if your neighbours hold local stocks, you hold them too so you don't fall behind). The disposition effect is a different bias: the tendency to sell winners too early and hang on to losers too long. It is about trading, not about diversification. Remember: disposition effect = selling winners, keeping losers."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc08",
+    "lecture": "l8",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 8 – asset betas"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L8",
+        "ref": "Beta of an industry"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which of the following statements is TRUE for asset betas?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Asset betas are expected to vary greatly within firms in the same industry.",
+        "why": "Wrong. Firms in the same industry have similar business risk, so their asset betas tend to be similar – that is why we can use comparables."
+      },
+      {
+        "id": "b",
+        "text": "Businesses that are less sensitive to market and economic conditions tend to have higher asset betas than more cyclical industries.",
+        "why": "Wrong. It is the other way round: less sensitivity to the economy means LOWER beta."
+      },
+      {
+        "id": "c",
+        "text": "Businesses that are less sensitive to market and economic conditions tend to have lower asset betas than more cyclical industries.",
+        "why": "Correct. Defensive businesses (utilities, food) move less with the economy, so their asset betas are low; cyclical ones (cars, airlines) have high asset betas."
+      },
+      {
+        "id": "d",
+        "text": "A and B are correct.",
+        "why": "Wrong. Both A and B are false."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "In plain words: the asset (unlevered) beta measures the market risk of the business itself, without the effect of debt. Firms in the same industry face the same economic forces, so their asset betas are similar – that is why we estimate a firm's beta from comparable firms. Businesses that sell things people buy in good and bad times (utilities, food) have low asset betas; cyclical businesses (cars, luxury goods, airlines) have high ones. Remember: more cyclical → higher asset beta; same industry → similar asset beta."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc09",
+    "lecture": "l4",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 9 – volatility vs. beta"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L4",
+        "ref": "Beta and the correlation with the market"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Suppose the market portfolio has an expected return of 10% and a volatility of 20%, and Microsoft's stock has a volatility of 15%. Given that its volatility is lower than the one of the market, should we expect Microsoft to have an equity cost of capital that is lower than 10%?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, because a correlation cannot exceed one, Microsoft's beta must be below one and thus its cost of equity is lower than the expected return on the market.",
+        "why": "Correct. β = ρ × 15% / 20% ≤ 0.75 < 1, so Microsoft's cost of equity must be below the market's 10%."
+      },
+      {
+        "id": "b",
+        "text": "No, volatility includes diversifiable risk, and so it cannot be used to assess the equity cost of capital.",
+        "why": "Wrong. This is true for a stock MORE volatile than the market. Here the low volatility caps beta below one."
+      },
+      {
+        "id": "c",
+        "text": "Yes, lower volatility means lower risk, so Microsoft is less risky than the market and should therefore have a lower return.",
+        "why": "Wrong reasoning. Volatility alone is not what is priced – the right argument is that beta = ρ × σ_i / σ_M can be at most 0.75."
+      },
+      {
+        "id": "d",
+        "text": "There is not enough information in this problem to answer whether Microsoft has a higher or lower cost of capital than 10%.",
+        "why": "Wrong. The information is enough: since a correlation cannot exceed 1, beta is at most 0.75."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "In plain words: only market risk (beta) is rewarded. Beta = correlation with the market × (stock volatility / market volatility) = ρ × 15% / 20% = 0.75ρ. A correlation can never be larger than 1, so Microsoft's beta is at most 0.75 – whatever the correlation. A beta below 1 means a cost of capital below the market's 10%. Careful: the reasoning only works in this direction. A stock MORE volatile than the market can have a beta above or below 1. Remember: beta ≤ σ_stock / σ_market."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc10",
+    "lecture": "l6",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 10 – after-tax WACC"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L6",
+        "ref": "The weighted average cost of capital"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Pata Negra S.A. has a debt-to-equity ratio of 50%. Suppose that Pata Negra's equity cost of capital is 8%, its debt cost of capital is 3%, and the corporate tax rate is 35%. What is Pata Negra's after-tax weighted average cost of capital?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4.98%",
+        "why": "Wrong. 4.98% uses 50%/50% as weights. D/E = 0.5 means D/V = 1/3 and E/V = 2/3."
+      },
+      {
+        "id": "b",
+        "text": "5.5%",
+        "why": "Wrong. 5.5% = 50% × 8% + 50% × 3% uses the wrong weights and forgets the tax."
+      },
+      {
+        "id": "c",
+        "text": "5.98%",
+        "why": "Correct. E/V = 2/3, D/V = 1/3: 2/3 × 8% + 1/3 × 3% × (1 − 0.35) = 5.33% + 0.65% = 5.98%."
+      },
+      {
+        "id": "d",
+        "text": "6.33%",
+        "why": "Wrong. 6.33% is the WACC BEFORE tax – it forgets that interest is tax-deductible."
+      },
+      {
+        "id": "e",
+        "text": "None of the proposed values is close to the correct solution.",
+        "why": "Wrong. The correct value, 5.98%, is among the options."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "In plain words: first turn the debt-to-equity ratio into weights. D/E = 0.5 means EUR 1 of debt for every EUR 2 of equity, so D/V = 1/3 and E/V = 2/3. Interest is tax-deductible, so debt really costs 3% × (1 − 0.35) = 1.95%. WACC = 2/3 × 8% + 1/3 × 1.95% = 5.33% + 0.65% = 5.98%. Remember: D/E is not D/V – convert first: D/V = (D/E) / (1 + D/E)."
+  },
+  {
+    "type": "mc",
+    "id": "cf-m23-mc11",
+    "lecture": "l8",
+    "difficulty": 1,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Question 11 – leverage in perfect markets"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L8",
+        "ref": "MM Proposition II and the WACC"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Assuming perfect capital markets, which of the following statements is CORRECT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A firm's cost of capital depends on its capital structure and is equal to its asset cost of capital only if the firm is unlevered.",
+        "why": "Wrong. In a perfect market the WACC equals the asset cost of capital for EVERY capital structure."
+      },
+      {
+        "id": "b",
+        "text": "As a firm increases its debt-to-equity ratio, its equity beta increases, but its asset or unlevered beta usually decreases.",
+        "why": "Wrong. The equity beta rises, but the asset beta stays the same – it depends only on the business, not on the financing."
+      },
+      {
+        "id": "c",
+        "text": "Although debt has a lower cost of capital than equity, leverage does not lower a firm's cost of capital.",
+        "why": "Correct. More cheap debt makes equity riskier and more expensive; the two effects cancel exactly, so the WACC stays at r_U."
+      },
+      {
+        "id": "d",
+        "text": "Leverage can increase earnings per share and therefore tends to increase share prices.",
+        "why": "Wrong. Higher EPS come with higher risk; in a perfect market the share price does not change."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "In plain words: debt looks cheap, but every euro of debt makes the remaining equity riskier, so shareholders demand a higher return (MM Proposition II). In a perfect market these two effects cancel out exactly: the overall cost of capital (WACC) stays equal to the cost of capital of the assets, whatever the mix. The asset beta does not change either – only the equity beta rises. And higher earnings per share do not raise the share price, because they come with more risk. Remember: perfect market → capital structure changes nothing about value or WACC."
+  },
+  {
+    "type": "mc",
     "id": "cf-m23-mc12",
     "lecture": "l9",
     "difficulty": 2,
@@ -49,9 +581,7 @@
     "correct": [
       "e"
     ],
-    "explanation": "In plain words: interest is deducted before taxes are calculated. So a firm with debt pays less tax than an identical firm without debt. The tax saved each year (tax rate × interest) is called the interest tax shield. That saving is the ONLY reason the levered firm is worth more: V_L = V_U + PV(interest tax shield). The debt itself or the interest payments don't add value – they just split the pie differently between lenders and shareholders. Remember: debt adds value only through the taxes it saves.",
-    "extra": true,
-    "original": true
+    "explanation": "In plain words: interest is deducted before taxes are calculated. So a firm with debt pays less tax than an identical firm without debt. The tax saved each year (tax rate × interest) is called the interest tax shield. That saving is the ONLY reason the levered firm is worth more: V_L = V_U + PV(interest tax shield). The debt itself or the interest payments don't add value – they just split the pie differently between lenders and shareholders. Remember: debt adds value only through the taxes it saves."
   },
   {
     "type": "mc",
@@ -98,9 +628,7 @@
     "correct": [
       "d"
     ],
-    "explanation": "In plain words: managers hate cutting dividends, because the market punishes cuts hard. So they only raise the regular dividend when they are confident that future profits will be high enough to keep paying it. That's why a dividend increase is believable good news: it reveals what managers expect. The payout itself doesn't make shareholders richer – the share price drops by the dividend on the payout day. Remember: dividend increase = managers expect earnings to stay high.",
-    "extra": true,
-    "original": true
+    "explanation": "In plain words: managers hate cutting dividends, because the market punishes cuts hard. So they only raise the regular dividend when they are confident that future profits will be high enough to keep paying it. That's why a dividend increase is believable good news: it reveals what managers expect. The payout itself doesn't make shareholders richer – the share price drops by the dividend on the payout day. Remember: dividend increase = managers expect earnings to stay high."
   },
   {
     "type": "mc",
@@ -147,9 +675,256 @@
     "correct": [
       "d"
     ],
-    "explanation": "In plain words: covenants are rules written into a bond contract that limit what the firm may do – for example, not paying out all its cash or not taking on more senior debt. These rules make it more likely that bondholders get repaid, so the bond is safer. Safer bonds need to pay less interest. So the issuer accepts the restrictions because they make borrowing cheaper. Remember: covenants = issuer gives up some freedom, gets a lower interest rate.",
-    "extra": true,
-    "original": true
+    "explanation": "In plain words: covenants are rules written into a bond contract that limit what the firm may do – for example, not paying out all its cash or not taking on more senior debt. These rules make it more likely that bondholders get repaid, so the bond is safer. Safer bonds need to pay less interest. So the issuer accepts the restrictions because they make borrowing cheaper. Remember: covenants = issuer gives up some freedom, gets a lower interest rate."
+  },
+  {
+    "type": "short",
+    "id": "cf-m23-01a",
+    "lecture": "l1",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Exercise 1a – TotalEnergies"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L1",
+        "ref": "Adjusted close and total return"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) What was the stock's total return between 31 October 2021 and 31 October 2022, and what was the capital gain? (TotalEnergies did no stock split in the past five years, so the adjusted close only reflects dividend payments.)",
+    "modelAnswer": "Total return (adjusted close): 54.77 / 47.40 − 1 = 15.55%.\nCapital gain (close): 54.77 / 50.11 − 1 = 9.30%.\nThe difference of about 6.25 percentage points comes from the dividends.",
+    "keyPoints": [
+      "Total return: 15.5485 %",
+      "Capital gain: 9.2995 %"
+    ],
+    "results": [
+      {
+        "label": "Total return",
+        "value": 15.5485,
+        "unit": "%"
+      },
+      {
+        "label": "Capital gain",
+        "value": 9.2995,
+        "unit": "%"
+      }
+    ],
+    "case": "m23-total",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Total return: use the adjusted close",
+        "why": "The adjusted close already includes the dividends (reinvested), so its change is the total return.",
+        "lines": [
+          "54.77 / 47.40 = 1.1555",
+          "1.1555 − 1"
+        ],
+        "result": "Total return = 15.55%"
+      },
+      {
+        "title": "Capital gain: use the close",
+        "why": "The capital gain is only the change in the actual share price, without dividends.",
+        "lines": [
+          "54.77 / 50.11 = 1.0930",
+          "1.0930 − 1"
+        ],
+        "result": "Capital gain = 9.30%"
+      },
+      {
+        "title": "Check",
+        "lines": [
+          "15.55% − 9.30% ≈ 6.25% = return from dividends"
+        ]
+      }
+    ],
+    "pitfalls": [
+      "Using the adjusted close for the capital gain – that mixes the dividends into the price change.",
+      "Using the close for the total return – that leaves out the dividends."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-m23-01b",
+    "lecture": "l1",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Exercise 1b – TotalEnergies"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L1",
+        "ref": "Adjusted close and the geometric average"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(b) Use the adjusted close to calculate the return over the last four years, from 31 October 2018 to 31 October 2022. What is the annualized return (geometric average of returns) over this period?",
+    "modelAnswer": "Four-year return: 54.77 / 45.38 − 1 = 20.69%.\nAnnualized: (1.2069)^(1/4) − 1 = 4.81% per year.",
+    "keyPoints": [
+      "Four-year return: 20.6919 %",
+      "Annualized return: 4.8141 %"
+    ],
+    "results": [
+      {
+        "label": "Four-year return",
+        "value": 20.6919,
+        "unit": "%"
+      },
+      {
+        "label": "Annualized return",
+        "value": 4.8141,
+        "unit": "%"
+      }
+    ],
+    "case": "m23-total",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Four-year total return",
+        "why": "With the adjusted close, the whole period's total return is simply end value / start value − 1.",
+        "lines": [
+          "54.77 / 45.38 = 1.2069",
+          "1.2069 − 1"
+        ],
+        "result": "Four-year return = 20.69%"
+      },
+      {
+        "title": "Annualize with the geometric average",
+        "why": "Which constant yearly return would grow 1 into 1.2069 in four years?",
+        "lines": [
+          "(1.2069)^(1/4) = 1.0481",
+          "1.0481 − 1"
+        ],
+        "result": "Annualized return = 4.81%"
+      }
+    ],
+    "pitfalls": [
+      "Dividing 20.69% by 4 (= 5.17%) – that ignores compounding.",
+      "Using the close (58.60 → 54.77 = −6.54%) – that ignores four years of dividends."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-m23-02a",
+    "lecture": "l3",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Exercise 2a – hedge fund on margin"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L3",
+        "ref": "Leverage: buying on margin"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) What is the return realized by the hedge fund on its own capital?",
+    "modelAnswer": "Per EUR 100 invested: EUR 50 own capital, EUR 50 borrowed at 2%.\nGain on the stock: 15% × 100 = 15; interest: 2% × 50 = 1.\nReturn on own capital: (15 − 1) / 50 = 28%.\nEquivalent: 2 × 15% − 1 × 2% = 28%.",
+    "keyPoints": [
+      "Return on own capital: 28 %"
+    ],
+    "results": [
+      {
+        "label": "Return on own capital",
+        "value": 28.0,
+        "unit": "%"
+      }
+    ],
+    "case": "m23-margin",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Set up the position",
+        "why": "The fund puts in EUR 50 of its own money per EUR 100 of stock and borrows the other EUR 50.",
+        "lines": [
+          "Stock position: 100",
+          "Own capital: 50",
+          "Loan: 50 at 2%"
+        ]
+      },
+      {
+        "title": "Profit after interest",
+        "lines": [
+          "Gain on the stock: 15% × 100 = 15",
+          "Interest: 2% × 50 = 1",
+          "Profit: 15 − 1 = 14"
+        ]
+      },
+      {
+        "title": "Return on own capital",
+        "lines": [
+          "14 / 50"
+        ],
+        "result": "Return = 28.00%"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the interest: 2 × 15% = 30%.",
+      "Dividing the profit by the whole position (14 / 100 = 14%) instead of by the fund's own capital."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-m23-02b",
+    "lecture": "l3",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock-Klausur 2022/23",
+        "ref": "Exercise 2b – volatility of the levered position"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L3",
+        "ref": "Leverage: buying on margin"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(b) The volatility of the stock is 20%. What is the volatility of the hedge fund's levered position from the previous question?",
+    "modelAnswer": "The fund holds 200% of its capital in the stock and −100% in the (riskless) loan.\nVolatility = 2 × 20% = 40%.",
+    "keyPoints": [
+      "Volatility: 40 %"
+    ],
+    "results": [
+      {
+        "label": "Volatility",
+        "value": 40.0,
+        "unit": "%"
+      }
+    ],
+    "case": "m23-margin",
+    "paperOnly": true,
+    "steps": [
+      {
+        "title": "Portfolio weights",
+        "why": "Relative to its own capital, the fund holds the stock twice over and is short the risk-free asset once.",
+        "lines": [
+          "w_stock = 100 / 50 = 2",
+          "w_risk-free = −50 / 50 = −1"
+        ]
+      },
+      {
+        "title": "Volatility",
+        "why": "The loan is riskless, so only the stock contributes risk – scaled by its weight.",
+        "lines": [
+          "σ = 2 × 20%"
+        ],
+        "result": "Volatility = 40.00%"
+      }
+    ],
+    "pitfalls": [
+      "Keeping 20%: leverage doubles not only the expected return but also the risk."
+    ]
   },
   {
     "type": "short",
@@ -198,8 +973,6 @@
     ],
     "case": "m23-schneider",
     "paperOnly": true,
-    "extra": true,
-    "original": true,
     "steps": [
       {
         "title": "Announcement",
@@ -247,8 +1020,6 @@
       "With corporate taxes on interest, paying out helps slightly"
     ],
     "case": "m23-schneider",
-    "paperOnly": true,
-    "extra": true,
-    "original": true
+    "paperOnly": true
   }
 ]
