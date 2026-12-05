@@ -10,6 +10,7 @@ import { claimableDailyXp, completedDays, dailyState, type DailyContent } from "
 import { leagueWins, PODIUM_PRIZES, podiumId } from "./ranking";
 import { mergeSync, totals, type Counter, type ExamDate, type Mark, type SyncData } from "./merge";
 import { review, type ItemState } from "./srs";
+import type { CaseMarks, TextSpan } from "./textmarks";
 import { addDays, dayKey, itemKey, randomId, weekKey } from "./utils";
 
 export type ExamAnswer =
@@ -90,6 +91,8 @@ type Data = {
   weekly: Record<string, string[]>;
   /** Tageschallenge: Tag → abgeholte Aufgaben (inkl. "all" für den Tagesbonus), siehe daily.ts */
   daily: Record<string, string[]>;
+  /** Textmarker in Fallbeschreibungen je Fall (Schlüssel: itemKey(Fach, Fall-id)), siehe textmarks.ts */
+  caseMarks: Record<string, CaseMarks>;
 };
 
 /** xp: tatsächlich gutgeschriebene XP (in der Fokus-Stunde verdoppelt); boosted: Fokus-Bonus war aktiv */
@@ -124,6 +127,8 @@ type Actions = {
   unlockBoardAchievements(ids: string[]): AchievementDef[];
   setDailyGoal(goal: number): void;
   toggleMark(key: string): void;
+  /** Speichert die Textmarker eines Falls (Schlüssel: itemKey(Fach, Fall-id)); [] entfernt alle. */
+  setCaseMarks(key: string, spans: TextSpan[]): void;
   /** Eigener Klausurtermin (JJJJ-MM-TT); "" setzt auf den Termin aus den Inhalten zurück. */
   setExamDate(subjectId: string, date: string): void;
   /** Startet die Fokus-Stunde dieser Woche; false, wenn sie schon genutzt wurde. */
@@ -162,6 +167,7 @@ const initial: Data = {
   focus: {},
   weekly: {},
   daily: {},
+  caseMarks: {},
 };
 
 function nextStreak(streak: Streak, now: number): Streak {
@@ -272,6 +278,7 @@ export function syncSnapshot(s: Data): SyncData<ExamRecord> {
     focus: s.focus,
     weekly: s.weekly,
     daily: s.daily,
+    caseMarks: s.caseMarks,
   };
 }
 
@@ -436,6 +443,10 @@ export const useApp = create<AppState>()(
           set({ marks: { ...marks, [key]: { on: !marks[key]?.on, at: Date.now() } } });
         },
 
+        setCaseMarks(key, spans) {
+          set({ caseMarks: { ...get().caseMarks, [key]: { spans, at: Date.now() } } });
+        },
+
         setExamDate(subjectId, date) {
           set({ examDates: { ...get().examDates, [subjectId]: { date, at: Date.now() } } });
         },
@@ -491,6 +502,7 @@ export const useApp = create<AppState>()(
             focus: data.focus ?? get().focus,
             weekly: data.weekly ?? get().weekly,
             daily: data.daily ?? get().daily,
+            caseMarks: data.caseMarks ?? get().caseMarks,
             deviceId: get().deviceId || data.deviceId,
           });
         },

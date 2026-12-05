@@ -2,13 +2,15 @@
 
 import { Check, CheckCircle2, ChevronDown, Circle, FileText, Loader2, ScrollText, Sparkles, X } from "lucide-react";
 import { motion } from "motion/react";
+import { useParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { checkResult, decodeCalc, encodeCalc, fmtResult, isCalc } from "@/lib/calc";
 import type { Case, MCQuestion, Question, ShortQuestion, TFQuestion } from "@/lib/schema";
 import { shortPassed, type OptionVerdict } from "@/lib/scoring";
 import type { ShortGrade } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { cn, itemKey } from "@/lib/utils";
 import { FormulaText } from "./FormulaText";
+import { MarkableText } from "./MarkableText";
 import { BasisLine, DataTable, SolutionSteps } from "./Solution";
 import { Button } from "./ui";
 
@@ -20,8 +22,12 @@ export function useCaseOf(cases: Case[]) {
   return useCallback((q: Question) => (q.case ? byId.get(q.case) : undefined), [byId]);
 }
 
-/** Fallbeschreibung mit Tabellen über einer Frage, wie in der Prüfung. */
+/**
+ * Fallbeschreibung mit Tabellen über einer Frage, wie in der Prüfung. Im Text lassen sich Stellen markieren; die
+ * Markierungen gehören zum Fall (Fach + Fall-id), stehen also bei jeder Aufgabe zu diesem Fall an derselben Stelle.
+ */
 export function CaseContext({ c }: { c: Case }) {
+  const { id: subjectId = "" } = useParams<{ id?: string }>() ?? {};
   return (
     <details open className="group mb-4 rounded-2xl border border-line bg-surface-2/60 sm:mb-6">
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm font-semibold sm:px-4 sm:py-3">
@@ -30,14 +36,11 @@ export function CaseContext({ c }: { c: Case }) {
         <ChevronDown className="size-4 shrink-0 text-muted transition group-open:rotate-180" />
       </summary>
       <div className="space-y-3 border-t border-line px-3 pb-3 pt-2.5 text-[13px] leading-relaxed text-ink-2 sm:space-y-4 sm:px-4 sm:pb-4 sm:pt-3 sm:text-sm">
-        {c.text.map((p, i) => (
-          <p key={i} className="whitespace-pre-line">
-            <FormulaText text={p} />
-          </p>
-        ))}
-        {c.tables.map((t, i) => (
-          <DataTable key={i} t={t} />
-        ))}
+        <MarkableText storeKey={itemKey(subjectId, c.id)} paragraphs={c.text}>
+          {c.tables.map((t, i) => (
+            <DataTable key={i} t={t} />
+          ))}
+        </MarkableText>
       </div>
     </details>
   );
