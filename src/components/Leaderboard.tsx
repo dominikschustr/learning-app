@@ -329,10 +329,16 @@ function Avatar({ row, state, size = "md" }: { row: Row; state?: Presence; size?
       <span
         className={cn(
           "grid size-full place-items-center rounded-[35%] font-bold",
-          size === "md" ? "text-sm" : "text-xs ring-2 ring-good",
+          size === "md" ? "text-sm" : "text-xs",
         )}
-        // Deckend auf der Fläche, damit gestapelte Bilder nicht durchscheinen
-        style={{ background: `linear-gradient(${alpha(color, 0.16)}, ${alpha(color, 0.16)}), var(--surface)`, color }}
+        // Deckend auf der Fläche, damit gestapelte Bilder nicht durchscheinen.
+        // Klein (gestapelt, online): grüner Rand, dahinter ein Spalt in Seitenfarbe,
+        // der das darunterliegende Bild sauber abschneidet, statt dass die Ränder sich kreuzen.
+        style={{
+          background: `linear-gradient(${alpha(color, 0.16)}, ${alpha(color, 0.16)}), var(--surface)`,
+          color,
+          ...(size === "sm" && { boxShadow: "0 0 0 2px var(--good), 0 0 0 4px var(--bg)" }),
+        }}
         aria-hidden
       >
         {row.name.slice(0, 1).toUpperCase()}
@@ -363,7 +369,7 @@ function OnlineStrip({ rows, myId, now }: { rows: Row[]; myId: string | null; no
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-sm">
       {online.length > 0 ? (
         <span className="flex min-w-0 items-center gap-2.5">
-          <span className="flex shrink-0 -space-x-2">
+          <span className="flex shrink-0 -space-x-1 pl-1">
             {online.slice(0, 4).map((r) => (
               <Avatar key={r.id} row={r} size="sm" />
             ))}
