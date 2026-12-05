@@ -289,11 +289,12 @@ export function PaperList({ content }: { content: SubjectContent }) {
                         onClick={() => toggle(ids, !all)}
                         className="shrink-0 font-semibold text-ink-2 underline-offset-2 hover:underline"
                       >
-                        {all ? "Auswahl aufheben" : "Alle auswählen"}
+                        {all ? "Auswahl aufheben" : `Alle auswählen · ${ids.length}`}
                       </button>
                     </div>
                     <div className="border-t border-line">
                       <TaskTable
+                        selectAll
                         rows={rows}
                         subjectId={subject.id}
                         color={subject.color}

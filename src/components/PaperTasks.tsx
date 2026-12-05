@@ -358,6 +358,7 @@ export function TaskTable({
   toggle,
   practiceHref,
   lectures,
+  selectAll = false,
 }: {
   rows: Row[];
   subjectId: string;
@@ -366,16 +367,25 @@ export function TaskTable({
   toggle: (ids: string[], on: boolean) => void;
   practiceHref: (ids: string[]) => string;
   lectures: { id: string; title: string }[];
+  /** Kästchen im Tabellenkopf, das alle Aufgaben der Tabelle aus- bzw. abwählt (wenn darüber keins steht) */
+  selectAll?: boolean;
 }) {
   const items = useApp((s) => s.items);
   const highlights = useHighlightIndex();
   const highlightedBy = (q: Question) => highlights.get(markKey("q", subjectId, q.id)) ?? [];
   const lectureOf = new Map(lectures.map((l) => [l.id, l.title]));
+  const ids = [...new Set(rows.map((r) => r.q.id))];
+  const all = ids.length > 0 && ids.every((id) => sel.has(id));
+  const some = !all && ids.some((id) => sel.has(id));
   return (
     <table className="w-full table-fixed border-collapse text-sm">
       <thead className="max-sm:hidden">
         <tr className="border-b border-line text-left text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-muted">
-          <th className="w-11 py-2 pl-3 sm:pl-4" />
+          <th className="w-11 py-2 pl-3 align-middle sm:pl-4">
+            {selectAll && (
+              <Box checked={all} mixed={some} onClick={() => toggle(ids, !all)} label={all ? "Auswahl aufheben" : "Alle Aufgaben auswählen"} />
+            )}
+          </th>
           <th className="w-[11rem] py-2 pr-3 font-semibold">Aufgabe</th>
           <th className="py-2 pr-3 font-semibold">Thema</th>
           <th className="w-16 py-2 pr-3 font-semibold">Kapitel</th>
