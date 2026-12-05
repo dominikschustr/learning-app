@@ -68,55 +68,60 @@
     "difficulty": 2,
     "basis": [
       {
-        "kind": "exam",
-        "source": "Altklausur 2023/24 (Mod. A)",
-        "ref": "MC 5 – slope of the CML"
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 5 (slope of the CML)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L3",
+        "ref": "The capital market line"
       }
     ],
     "single": true,
     "paperOnly": true,
-    "prompt": "Suppose that the market portfolio has an expected return of 9% and a volatility of 20%. The risk-free rate is 3%. What is the slope of the capital market line (CML)?",
+    "prompt": "Suppose that the market portfolio has an expected return of 10% and a volatility of 16%. The risk-free rate is 2%. What is the slope of the capital market line (CML)?",
     "options": [
       {
         "id": "a",
-        "text": "6%",
-        "why": "Wrong. 6% = 9% − 3% is the market risk premium – the slope of the SML (against beta), not of the CML."
+        "text": "8%",
+        "why": "Wrong. 8% = 10% − 2% is the market risk premium – the slope of the SML (against beta), not of the CML."
       },
       {
         "id": "b",
-        "text": "9%",
-        "why": "Wrong. 9% is just the market's expected return."
+        "text": "10%",
+        "why": "Wrong. 10% is just the market's expected return."
       },
       {
         "id": "c",
-        "text": "0.25",
-        "why": "Wrong. 0.25 does not come out of any correct formula here."
+        "text": "0.125",
+        "why": "Wrong. 0.125 = 2% / 16% divides the risk-free rate by the volatility – it has no meaning here."
       },
       {
         "id": "d",
-        "text": "0.3",
-        "why": "Correct. (9% − 3%) / 20% = 0.3 extra return per unit of volatility."
+        "text": "0.5",
+        "why": "Correct. (10% − 2%) / 16% = 0.5 extra return per unit of volatility."
       },
       {
         "id": "e",
-        "text": "0.45",
-        "why": "Wrong. 0.45 = 9% / 20% forgets to subtract the risk-free rate first."
+        "text": "0.625",
+        "why": "Wrong. 0.625 = 10% / 16% forgets to subtract the risk-free rate first."
       },
       {
         "id": "f",
-        "text": "3",
-        "why": "Wrong. 3 = 9% / 3% divides two returns – it has no meaning here."
+        "text": "5",
+        "why": "Wrong. 5 = 10% / 2% divides two returns – it has no meaning here."
       },
       {
         "id": "g",
         "text": "None of the proposed alternatives is close to the slope of the CML.",
-        "why": "Wrong. The correct value, 0.3, is among the options."
+        "why": "Wrong. The correct value, 0.5, is among the options."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "In plain words: the capital market line (CML) shows the best possible mixes of the safe asset and the market portfolio, plotted as return against VOLATILITY. Its slope = how much extra return you get for each extra unit of volatility = (market return − risk-free rate) / market volatility = (9% − 3%) / 20% = 0.3. This is the market's Sharpe ratio. Don't mix it up with the SML, which plots return against beta and has slope 6%. Remember: CML slope = Sharpe ratio of the market."
+    "explanation": "In plain words: the capital market line (CML) shows the best possible mixes of the safe asset and the market portfolio, plotted as return against VOLATILITY. Its slope = extra return per unit of volatility = (market return − risk-free rate) / market volatility = (10% − 2%) / 16% = 0.5. This is the market's Sharpe ratio. Don't mix it up with the SML, which plots return against BETA and has slope 8% (the market risk premium). Remember: CML slope = Sharpe ratio of the market."
   },
   {
     "type": "mc",
@@ -1315,5 +1320,634 @@
       "Placing the kink at the current price (125) instead of the strike (120)."
     ],
     "paperOnly": true
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc02",
+    "lecture": "l3",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 1 (systematic vs. idiosyncratic risk)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L3",
+        "ref": "Systematic and idiosyncratic risk"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Assume that an economy has only two risky stocks with the same market capitalization and the same volatility of 25%. Their returns are perfectly positively correlated (ρ = +1). Which statement on idiosyncratic and systematic risk is CORRECT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The risk of the two stocks is idiosyncratic only.",
+        "why": "Wrong. Idiosyncratic risk disappears when you diversify – but here combining the stocks removes nothing, because they always move together."
+      },
+      {
+        "id": "b",
+        "text": "The risk of the two stocks is systematic only.",
+        "why": "Correct. The market (50/50) moves exactly like each stock, with the same 25% volatility. Nothing can be diversified away, so all the risk is market (systematic) risk."
+      },
+      {
+        "id": "c",
+        "text": "The risk of the two stocks is both systematic and idiosyncratic.",
+        "why": "Wrong. There is no idiosyncratic part: holding the whole market leaves you with exactly the same 25% risk."
+      },
+      {
+        "id": "d",
+        "text": "We do not have enough information to conclude whether the stocks' risk is idiosyncratic and/or systematic.",
+        "why": "Wrong. Same size, same volatility and perfect positive correlation are enough: the market's risk equals each stock's risk."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "In plain words: systematic risk is the risk that is still there when you hold the whole market; idiosyncratic risk is the part that disappears through diversification. Here the market consists of just these two stocks, 50/50, and they always move exactly together (ρ = +1). So the market moves exactly like each stock – it also has 25% volatility. Diversifying removes nothing: all of the stocks' risk is systematic, and each stock has a beta of 1. Compare the mirror case ρ = −1: then the stocks cancel out, the market has no risk at all, and all risk is idiosyncratic. Remember: systematic risk = the risk the market portfolio still has."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc03",
+    "lecture": "l2",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 2 (portfolio risk and efficiency)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L2",
+        "ref": "Diversification and efficient portfolios"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which of the following statements is FALSE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Adding a stock whose correlation with the portfolio is below +1 can reduce the portfolio's volatility.",
+        "why": "True statement, so not the answer. If the new stock does not move in lockstep with the portfolio, some ups and downs cancel out."
+      },
+      {
+        "id": "b",
+        "text": "A portfolio is efficient if no other portfolio offers a higher expected return with the same or lower volatility.",
+        "why": "True statement, so not the answer. That is exactly the definition of an efficient portfolio: nothing better exists."
+      },
+      {
+        "id": "c",
+        "text": "The expected return of a portfolio is the weighted average of the expected returns of the stocks in it.",
+        "why": "True statement, so not the answer. Correlation plays no role for the expected return – it is always the weighted average."
+      },
+      {
+        "id": "d",
+        "text": "If two stocks are perfectly positively correlated, combining them reduces the portfolio's volatility below the weighted average of their volatilities.",
+        "why": "This is the FALSE statement, so it is the answer. With ρ = +1 nothing cancels out: the portfolio's volatility is exactly the weighted average."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "In plain words: diversification works because stocks do not always move together – one stock's bad day is partly offset by another's good day. That only lowers RISK, never the expected return, which is always the weighted average of the stocks' expected returns. And it only works if the correlation is below +1: if two stocks always move exactly together, combining them changes nothing, and the portfolio's volatility is just the weighted average. An efficient portfolio is one that cannot be beaten – no other portfolio gives more return for the same risk. Remember: correlation below +1 → diversification; correlation +1 → no benefit."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc04",
+    "lecture": "l3",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 3 (combining the risk-free asset and the efficient portfolio)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L3",
+        "ref": "Borrowing and lending at the risk-free rate"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "The tangency (efficient) portfolio has an expected return of 11% and a volatility of 18%. The risk-free rate is 3%, and you can borrow and lend at this rate. You invest 125% of your wealth in the tangency portfolio, financing the extra 25% by borrowing at the risk-free rate. What are the expected return and the volatility of your position?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Expected return 13.0%, volatility 22.5%",
+        "why": "Correct. 3% + 1.25 × (11% − 3%) = 13.0%, and the risk scales with the share invested: 1.25 × 18% = 22.5%."
+      },
+      {
+        "id": "b",
+        "text": "Expected return 13.75%, volatility 22.5%",
+        "why": "Wrong. 13.75% = 1.25 × 11% forgets that you pay 3% interest on the 25% you borrowed."
+      },
+      {
+        "id": "c",
+        "text": "Expected return 13.0%, volatility 18.0%",
+        "why": "Wrong. Borrowing to invest more also raises the risk: the volatility grows to 1.25 × 18% = 22.5%."
+      },
+      {
+        "id": "d",
+        "text": "Expected return 9.0%, volatility 13.5%",
+        "why": "Wrong. These are the numbers for investing only 75% in the tangency portfolio (lending 25%), not 125%."
+      },
+      {
+        "id": "e",
+        "text": "None of the proposed alternatives is close.",
+        "why": "Wrong. The correct value, 13.0% with 22.5% volatility, is among the options."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "In plain words: when you combine the best risky portfolio with the safe asset, return and risk grow in a straight line with the share x you put into the risky part. Expected return = r_f + x × (E[R_T] − r_f); volatility = x × σ_T. Investing 125% means borrowing 25% at the risk-free rate – that is the same as holding −25% of the risk-free asset (short selling it). Here: 3% + 1.25 × 8% = 13.0% and 1.25 × 18% = 22.5%. Remember: leverage raises return and risk by the same factor."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc06",
+    "lecture": "l4",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 6 (CAPM required return)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L4",
+        "ref": "The CAPM and the security market line"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Suppose the risk-free rate is 2.5% and the expected return on the market portfolio is 8.5%. The stock of Nordlicht Energie AG has a beta of 0.8. Under the CAPM, what is the required return on the stock?",
+    "options": [
+      {
+        "id": "a",
+        "text": "9.3%",
+        "why": "Wrong. 9.3% = 2.5% + 0.8 × 8.5% uses the market RETURN instead of the market risk premium (8.5% − 2.5%)."
+      },
+      {
+        "id": "b",
+        "text": "8.5%",
+        "why": "Wrong. 8.5% would need a beta of exactly 1. With beta 0.8 the stock is less risky than the market."
+      },
+      {
+        "id": "c",
+        "text": "7.3%",
+        "why": "Correct. Premium = 8.5% − 2.5% = 6%; required return = 2.5% + 0.8 × 6% = 7.3%."
+      },
+      {
+        "id": "d",
+        "text": "6.8%",
+        "why": "Wrong. 6.8% = 0.8 × 8.5% forgets the risk-free rate and uses the market return instead of the premium."
+      },
+      {
+        "id": "e",
+        "text": "4.8%",
+        "why": "Wrong. 4.8% = 0.8 × 6% is only the stock's risk premium – you still have to add the risk-free 2.5%."
+      },
+      {
+        "id": "f",
+        "text": "4.5%",
+        "why": "Wrong. 4.5% = 2.5% + 0.8 × 2.5% multiplies beta by the risk-free rate instead of the market risk premium."
+      },
+      {
+        "id": "g",
+        "text": "None of the proposed alternatives is close to the required return.",
+        "why": "Wrong. The correct value, 7.3%, is among the options."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "In plain words: the CAPM says required return = risk-free rate + beta × market risk premium. Careful – this time you are given the market RETURN (8.5%), not the premium. So first compute the premium: 8.5% − 2.5% = 6%. Then: 2.5% + 0.8 × 6% = 2.5% + 4.8% = 7.3%. A beta below 1 means the stock moves less than the market, so it needs to earn less than the market's 8.5%. Remember: if you are given the market return, subtract r_f first; if you are given the premium, use it directly."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc07",
+    "lecture": "l4",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 7 (CAPM assumptions)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L4",
+        "ref": "The CAPM assumptions"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Which of the following is NOT one of the assumptions of the CAPM?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Investors can buy and sell all securities at competitive market prices, without taxes or transaction costs, and can borrow and lend at the risk-free rate.",
+        "why": "This IS a CAPM assumption, so not the answer: frictionless trading and borrowing/lending at r_f."
+      },
+      {
+        "id": "b",
+        "text": "Investors hold only efficient portfolios of traded securities – portfolios with the highest expected return for a given volatility.",
+        "why": "This IS a CAPM assumption, so not the answer: everyone chooses only by expected return and risk."
+      },
+      {
+        "id": "c",
+        "text": "Investors have homogeneous expectations regarding the volatilities, correlations and expected returns of securities.",
+        "why": "This IS a CAPM assumption, so not the answer: all investors agree on the numbers."
+      },
+      {
+        "id": "d",
+        "text": "Investors prefer stocks of companies from their home country.",
+        "why": "Correct – this is NOT a CAPM assumption. A 'home bias' would make investors deviate from the efficient market portfolio, which contradicts the CAPM."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "In plain words: the CAPM rests on three assumptions. (1) Trading is frictionless: competitive prices, no taxes or transaction costs, borrowing and lending at the risk-free rate. (2) Investors care only about expected return and volatility and hold efficient portfolios. (3) Everyone agrees on expected returns, volatilities and correlations. Then all investors hold the same best portfolio – the market. Any preference that has nothing to do with return and risk (home bias, ethical exclusions …) breaks the second assumption. Remember: CAPM investors choose ONLY by return and risk."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc08",
+    "lecture": "l6",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 8 (estimating the market risk premium)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L6",
+        "ref": "Estimating the market risk premium"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "A colleague estimates the market risk premium from the last five years of DAX returns, which beat the risk-free rate by an average of 14% per year. The DAX has an annual volatility of about 20%. What is the main problem with using 14% as the market risk premium in the CAPM?",
+    "options": [
+      {
+        "id": "a",
+        "text": "There is no problem: the most recent data are always the best estimate of the expected premium.",
+        "why": "Wrong. Five years are far too few: with 20% volatility per year the average is very imprecise."
+      },
+      {
+        "id": "b",
+        "text": "Five years of such volatile returns give a very imprecise estimate (standard error of roughly 20% / √5 ≈ 9%); a much longer history or a forward-looking approach is needed.",
+        "why": "Correct. The estimate could easily be off by ±9 percentage points – one good half-decade tells you little about what investors expect."
+      },
+      {
+        "id": "c",
+        "text": "Historical returns can never be used to estimate a risk premium.",
+        "why": "Wrong. Historical averages are a standard method – they just need a long enough history."
+      },
+      {
+        "id": "d",
+        "text": "The estimate is too low because the DAX ignores dividends.",
+        "why": "Wrong. The DAX is a performance (total return) index – dividends are already reinvested."
+      },
+      {
+        "id": "e",
+        "text": "The premium must actually be negative, because high past returns mean low future returns.",
+        "why": "Wrong. Investors expect a positive premium for bearing market risk; a good past does not make it negative."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "In plain words: the CAPM needs the EXPECTED market risk premium – what investors expect to earn on average for bearing market risk. A few years of actual returns can be far from that, because stock returns swing a lot. The precision of an average is roughly volatility / √(number of years): 20% / √5 ≈ 9%. So '14%' could just as well be 5% or 23%. Use a long history (decades) or a forward-looking (fundamental) approach. Remember: don't confuse what happened in a few years with what investors expect."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc09",
+    "lecture": "l4",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 9 (volatility vs. beta)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L4",
+        "ref": "Beta and the correlation with the market"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "The market portfolio has an expected return of 8% and a volatility of 15%; the risk-free rate is 2%. The stock of the utility VersorgerNord AG has a volatility of only 12%. Under the CAPM, can we say whether VersorgerNord's equity cost of capital is below 8%?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, volatility includes diversifiable risk, so VersorgerNord's beta could be below or above one; we cannot say.",
+        "why": "Wrong. This reasoning works for a stock that is MORE volatile than the market – here the volatility caps the beta below one."
+      },
+      {
+        "id": "b",
+        "text": "Yes: beta = correlation × 12% / 15% can be at most 0.8, so the cost of equity is at most 2% + 0.8 × 6% = 6.8% – below 8%.",
+        "why": "Correct. A correlation can never exceed 1, so the beta is at most 0.8 and the cost of equity must be below the market's 8%."
+      },
+      {
+        "id": "c",
+        "text": "Yes, because a less volatile stock always has a lower beta than any more volatile stock.",
+        "why": "Wrong. Beta also depends on the correlation: a very volatile stock with low correlation can have a smaller beta than a calm stock."
+      },
+      {
+        "id": "d",
+        "text": "No, because in efficient markets every stock earns the market return of 8%.",
+        "why": "Wrong. Efficient markets do not give every stock the market return – each stock earns what its beta requires."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "In plain words: only market risk (beta) is rewarded. Beta = correlation with the market × (stock volatility / market volatility) = ρ × 12% / 15% = 0.8ρ. A correlation can never be larger than 1, so this beta is at most 0.8 – whatever the correlation. With beta ≤ 0.8, the CAPM cost of equity is at most 2% + 0.8 × (8% − 2%) = 6.8%, clearly below 8%. Careful: the trick only works in this direction. A stock MORE volatile than the market can have a beta above or below 1, depending on the correlation. Remember: beta ≤ σ_stock / σ_market."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc10",
+    "lecture": "l6",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 10 (cost of capital)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L6",
+        "ref": "The weighted average cost of capital"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Birra Bergamo S.p.A. has a market capitalization of EUR 450 million and EUR 150 million of debt. Its equity cost of capital is 11%, its (pre-tax) debt cost of capital is 6%, and the corporate tax rate is 25%. Birra Bergamo's after-tax WACC is closest to:",
+    "options": [
+      {
+        "id": "a",
+        "text": "9.75%",
+        "why": "Wrong. 9.75% = 0.75 × 11% + 0.25 × 6% is the WACC BEFORE tax – it forgets that interest saves taxes."
+      },
+      {
+        "id": "b",
+        "text": "9.38%",
+        "why": "Correct. 0.75 × 11% + 0.25 × 6% × (1 − 0.25) = 8.25% + 1.125% = 9.375% ≈ 9.38%."
+      },
+      {
+        "id": "c",
+        "text": "6.13%",
+        "why": "Wrong. 6.13% swaps the weights: equity is 75% of the firm's value, not 25%."
+      },
+      {
+        "id": "d",
+        "text": "4.50%",
+        "why": "Wrong. 4.50% = 6% × (1 − 0.25) is only the after-tax cost of debt, not the WACC."
+      },
+      {
+        "id": "e",
+        "text": "11.00%",
+        "why": "Wrong. 11% is the cost of equity alone; the cheaper debt lowers the average."
+      },
+      {
+        "id": "f",
+        "text": "None of the proposed values is close to the correct solution.",
+        "why": "Wrong. The correct value, 9.38%, is among the options."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "In plain words: the WACC is the average cost of all the firm's money, weighted by market values. Total value = 450 + 150 = 600, so 75% equity and 25% debt. Interest is tax-deductible, so debt really costs 6% × (1 − 0.25) = 4.5%. WACC = 0.75 × 11% + 0.25 × 4.5% = 8.25% + 1.125% = 9.375%. Remember: WACC = E/V × r_E + D/V × r_D × (1 − tax rate)."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc11",
+    "lecture": "l8",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, MC 11 (Modigliani–Miller Proposition II)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L8",
+        "ref": "MM Proposition II"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "In a perfect capital market, the unlevered cost of capital of Alpenbahn AG is 9%. The firm borrows at the risk-free rate of 5% and changes its capital structure to a debt-equity ratio of 0.6. Which statement is CORRECT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its equity cost of capital becomes 11.4% and its WACC stays at 9%.",
+        "why": "Correct. r_E = 9% + 0.6 × (9% − 5%) = 11.4%; in a perfect market the WACC stays at r_U = 9%."
+      },
+      {
+        "id": "b",
+        "text": "Its equity cost of capital becomes 12.0% and its WACC stays at 9%.",
+        "why": "Wrong. 12% = 9% + 0.6 × 5% multiplies by the cost of debt instead of the gap r_U − r_D = 4%."
+      },
+      {
+        "id": "c",
+        "text": "Its equity cost of capital becomes 11.4% and its WACC falls below 9% because debt is cheaper.",
+        "why": "Wrong. Without taxes, the cheaper debt is exactly offset by the more expensive equity – the WACC stays at 9%."
+      },
+      {
+        "id": "d",
+        "text": "Its equity cost of capital becomes 14.4% and its WACC stays at 9%.",
+        "why": "Wrong. 14.4% = 9% + 0.6 × 9% multiplies by r_U instead of the gap r_U − r_D = 4%."
+      },
+      {
+        "id": "e",
+        "text": "Its equity cost of capital stays at 9% and its WACC falls to 7.5%.",
+        "why": "Wrong. More debt makes equity riskier, so its cost must rise; and the WACC does not fall in a perfect market."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "In plain words: borrowing makes shareholders' position riskier – the same business risk now sits on a smaller equity cushion – so they demand more. MM Proposition II: r_E = r_U + D/E × (r_U − r_D) = 9% + 0.6 × (9% − 5%) = 9% + 2.4% = 11.4%. In a perfect market (no taxes), the overall WACC does not change: with D/V = 0.375 and E/V = 0.625, WACC = 0.625 × 11.4% + 0.375 × 5% = 9%. Remember: the premium is D/E times the GAP between r_U and r_D, and the WACC stays at r_U."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc12-o",
+    "lecture": "l9",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, Question 12 (interest tax shield)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L9",
+        "ref": "The interest tax deduction and the value of the tax shield"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Rheinwerk AG takes on EUR 200 million of permanent debt at an interest rate of 5%; the corporate tax rate is 30%. Assume the only market imperfection is corporate taxes (no costs of financial distress). By how much does the debt increase the value of the firm?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EUR 60 million",
+        "why": "Correct. The annual tax saving is 30% × 5% × 200 = EUR 3 million forever; its present value at 5% is 3 / 0.05 = EUR 60 million (= τ × D)."
+      },
+      {
+        "id": "b",
+        "text": "EUR 3 million",
+        "why": "Wrong. EUR 3 million is the tax saved in ONE year. Permanent debt saves this every year, so take the present value of all years."
+      },
+      {
+        "id": "c",
+        "text": "EUR 10 million",
+        "why": "Wrong. EUR 10 million is the annual interest payment. The interest goes to the lenders; only the tax SAVED on it adds value."
+      },
+      {
+        "id": "d",
+        "text": "EUR 200 million",
+        "why": "Wrong. The debt itself does not add value – it only splits the firm differently between lenders and shareholders."
+      },
+      {
+        "id": "e",
+        "text": "EUR 140 million",
+        "why": "Wrong. 140 = 200 × (1 − 0.3) has no meaning here. The gain is τ × D = 0.3 × 200."
+      },
+      {
+        "id": "f",
+        "text": "None of the proposed values is close to the correct solution.",
+        "why": "Wrong. The correct value, EUR 60 million, is among the options."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "In plain words: interest is deducted before taxes are calculated, so a firm with debt pays less tax. Each year Rheinwerk saves 30% × (5% × 200) = EUR 3 million – the interest tax shield. With permanent debt this saving goes on forever, and it is about as safe as the interest payments, so we discount it at the debt rate: PV = 3 / 0.05 = EUR 60 million. Shortcut for permanent debt: PV(tax shield) = τ × D = 0.3 × 200 = 60. So V_L = V_U + 60. Remember: debt adds value only through the taxes it saves."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc14-o",
+    "lecture": "l10",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, Question 14 (share buyback)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L10",
+        "ref": "Share repurchases vs. dividends in perfect markets"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "Kuhn Maschinenbau AG has 10 million shares outstanding at a price of EUR 50 per share, including EUR 50 million of excess cash. Instead of paying a special dividend of EUR 5 per share, it uses the cash to buy back shares at the market price. Assuming perfect capital markets, what is the share price right after the repurchase?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EUR 50",
+        "why": "Correct. The firm pays EUR 50 million for 1 million shares at EUR 50. Equity of EUR 450 million / 9 million shares = EUR 50 – the price does not change."
+      },
+      {
+        "id": "b",
+        "text": "EUR 45",
+        "why": "Wrong. EUR 45 is the price after the special DIVIDEND (ex-dividend). In a buyback, the shareholders who sell get the cash and the remaining shares keep their value."
+      },
+      {
+        "id": "c",
+        "text": "EUR 55.56",
+        "why": "Wrong. 500 / 9 forgets that the EUR 50 million of cash has left the firm: equity is only EUR 450 million."
+      },
+      {
+        "id": "d",
+        "text": "EUR 55",
+        "why": "Wrong. The buyback does not create value – the price only stays where it was."
+      },
+      {
+        "id": "e",
+        "text": "None of the proposed values is close to the correct solution.",
+        "why": "Wrong. The correct value, EUR 50, is among the options."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "In plain words: before the buyback the firm is worth 10m × EUR 50 = EUR 500 million, including EUR 50 million of cash. It spends the cash to buy 50 / 50 = 1 million shares at the fair price. Afterwards: EUR 450 million of equity for 9 million shares = EUR 50 per share – unchanged. Compare the dividend: every shareholder gets EUR 5 in cash and the share falls to EUR 45, so wealth is also unchanged. In a perfect market, a buyback and a dividend leave shareholders equally well off. Remember: buyback at a fair price → share price unchanged; dividend → price falls by the dividend."
+  },
+  {
+    "type": "mc",
+    "id": "cf-p4-mc15-opt",
+    "lecture": "l12",
+    "difficulty": 2,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "im Stil von Final exam 2023/24, Multiple choice question 15 (downside of a short option position)"
+      },
+      {
+        "kind": "slides",
+        "source": "Folien L12",
+        "ref": "The seller's side: the mirror image"
+      }
+    ],
+    "single": true,
+    "paperOnly": true,
+    "prompt": "You sell (write) a put option on a stock with a strike price of EUR 40 and receive a premium of EUR 3. At maturity, what is the largest possible loss of this position, including the premium received?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EUR 3",
+        "why": "Wrong. EUR 3 is the premium you RECEIVED. Your loss can be much larger if the share price collapses."
+      },
+      {
+        "id": "b",
+        "text": "EUR 37",
+        "why": "Correct. In the worst case the share becomes worthless: you must buy it for EUR 40, it is worth 0, and you keep the EUR 3 premium → loss 40 − 3 = EUR 37."
+      },
+      {
+        "id": "c",
+        "text": "EUR 40",
+        "why": "Wrong. EUR 40 is the worst payoff at maturity, but you also keep the EUR 3 premium, so the total loss is EUR 37."
+      },
+      {
+        "id": "d",
+        "text": "EUR 43",
+        "why": "Wrong. The premium reduces your loss – you received it – so subtract it, don't add it."
+      },
+      {
+        "id": "e",
+        "text": "Unlimited",
+        "why": "Wrong. That is true for a short CALL. A share price cannot fall below zero, so a short put's loss is capped."
+      },
+      {
+        "id": "f",
+        "text": "None of the proposed values is close to the correct solution.",
+        "why": "Wrong. The correct value, EUR 37, is among the options."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "In plain words: when you sell a put, you promise to BUY the share at the strike price (EUR 40) if the buyer wants to sell. The worst case is that the share becomes worthless: you pay EUR 40 for something worth nothing. Payoff = −max(40 − S; 0) = −40. But you received a EUR 3 premium at the start, so the total loss is 40 − 3 = EUR 37. Compare: a short CALL has an unlimited loss, because a share price has no upper limit. Remember: short put → loss at most strike − premium; short call → unlimited loss."
   }
 ]
