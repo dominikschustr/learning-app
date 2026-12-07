@@ -32,8 +32,28 @@ export const BOX_MASTERY = [0, 0.2, 0.7, 0.85, 0.95, 1];
 
 export const MAX_BOX = 5;
 
-export function review(prev: ItemState | undefined, correct: boolean, now: number): ItemState {
-  const box = correct ? Math.min(MAX_BOX, prev && prev.box > 0 ? prev.box + 1 : 2) : 1;
+/** Bewertung wie in Anki: nochmal (nicht gewusst), schwer (Box bleibt), gut (eine Box hoch), einfach (zwei Boxen hoch). */
+export type Grade = "again" | "hard" | "good" | "easy";
+
+/** Box nach einer Bewertung. Ungesehen: schwer → 1, gut → 2, einfach → 3. */
+export function nextBox(prev: ItemState | undefined, grade: Grade): number {
+  const b = prev && prev.box > 0 ? prev.box : 0;
+  if (grade === "again") return 1;
+  if (grade === "hard") return Math.max(1, b);
+  if (grade === "good") return b ? Math.min(MAX_BOX, b + 1) : 2;
+  return Math.min(MAX_BOX, b ? b + 2 : 3);
+}
+
+/** Wartezeit bis zur nächsten Wiederholung, kurz: „10 Min“, „1 Tag“, „3 Tage“. */
+export function intervalLabel(box: number): string {
+  const ms = BOX_INTERVALS[box];
+  if (ms < DAY) return `${Math.round(ms / MINUTE)} Min`;
+  const d = Math.round(ms / DAY);
+  return d === 1 ? "1 Tag" : `${d} Tage`;
+}
+
+export function review(prev: ItemState | undefined, correct: boolean, now: number, grade?: Grade): ItemState {
+  const box = nextBox(prev, grade ?? (correct ? "good" : "again"));
   return {
     box,
     due: now + BOX_INTERVALS[box],

@@ -9,7 +9,7 @@ import { claimableXp, completedWeeks, weeklyState } from "./weekly";
 import { claimableDailyXp, completedDays, dailyState, type DailyContent } from "./daily";
 import { leagueWins, PODIUM_PRIZES, podiumId } from "./ranking";
 import { mergeSync, totals, type Counter, type ExamDate, type Mark, type SyncData } from "./merge";
-import { review, type ItemState } from "./srs";
+import { review, type Grade, type ItemState } from "./srs";
 import type { CaseMarks, TextSpan } from "./textmarks";
 import { addDays, dayKey, itemKey, randomId, weekKey } from "./utils";
 
@@ -114,7 +114,8 @@ type Actions = {
     /** false: zählt für XP/Aktivität, verändert aber nicht die Spaced-Repetition-Box. */
     srs?: boolean;
   }): AnswerEvent;
-  reviewCard(input: { subjectId: string; cardId: string; known: boolean; xp: number }): AnswerEvent;
+  /** grade: Bewertung wie in Anki (Standard: gewusst = gut, nicht gewusst = nochmal) */
+  reviewCard(input: { subjectId: string; cardId: string; known: boolean; xp: number; grade?: Grade }): AnswerEvent;
   bonusXp(xp: number): AnswerEvent;
   startExam(exam: ActiveExam): void;
   updateExam(patch: Partial<ActiveExam>): void;
@@ -388,10 +389,10 @@ export const useApp = create<AppState>()(
           return commit(patch, xp, 1);
         },
 
-        reviewCard({ subjectId, cardId, known, xp }) {
+        reviewCard({ subjectId, cardId, known, xp, grade }) {
           const s = get();
           const key = itemKey(subjectId, cardId);
-          return commit({ cards: { ...s.cards, [key]: review(s.cards[key], known, Date.now()) } }, xp, 1);
+          return commit({ cards: { ...s.cards, [key]: review(s.cards[key], known, Date.now(), grade) } }, xp, 1);
         },
 
         bonusXp(xp) {
