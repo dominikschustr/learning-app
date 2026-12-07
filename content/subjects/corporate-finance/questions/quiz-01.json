@@ -187,22 +187,45 @@
   "steps": [
    {
     "title": "Holding period return",
+    "why": "The holding period return is the gain relative to what you invested, for the period you held the investment.",
     "lines": [
-     "HPR = 5,400/5,000 − 1"
+     "HPR = end value / start value − 1",
+     "HPR = 5,400 / 5,000 − 1 = 1.08 − 1"
     ],
-    "result": "HPR = 8.00%"
+    "result": "HPR = 8.00% (for 6 months)"
+   },
+   {
+    "title": "Holding period in years",
+    "why": "The formula needs t in years.",
+    "lines": [
+     "t = 6 / 12 = 0.5"
+    ],
+    "result": ""
    },
    {
     "title": "Annualized return",
-    "why": "Annualize with compounding: two half-years at 8% each give more than 16%.",
+    "why": "Annualizing with compounding asks: what yearly return gives the same growth? Half a year at 8% repeated twice gives 8% on the original amount plus 8% on the first half-year's gain.",
     "lines": [
-     "t = 0.5 years → (1.08)^(1/0.5) − 1 = 1.08² − 1"
+     "R_annual = (1 + 0.08)^(1/0.5) − 1 = 1.08² − 1",
+     "1.08² = 1.1664"
     ],
     "result": "R_annual = 16.64%"
+   },
+   {
+    "title": "Check in euros",
+    "why": "",
+    "lines": [
+     "5,000 × 1.08 = 5,400 after 6 months",
+     "5,400 × 1.08 = 5,832 after 12 months",
+     "5,832 / 5,000 − 1 = 16.64% ✓"
+    ],
+    "result": ""
    }
   ],
   "pitfalls": [
-   "Simply doubling to 16% – that ignores compounding."
+   "Simply doubling to 16% – that ignores compounding.",
+   "Using t = 6 instead of t = 0.5 years (1.08^(1/6) − 1 = 1.29%).",
+   "Computing the gain in euros (EUR 400) instead of the return in %."
   ]
  },
  {
@@ -243,20 +266,40 @@
   "steps": [
    {
     "title": "Arithmetic average",
+    "why": "Add the four returns and divide by four.",
     "lines": [
-     "(20 − 15 + 30 − 5)/4 = 30/4"
+     "R̄ = (20% − 15% + 30% − 5%) / 4 = 30% / 4"
     ],
     "result": "R̄ = 7.50%"
    },
    {
-    "title": "Geometric average",
-    "why": "The geometric average is the constant annual return that leads to the same final wealth.",
+    "title": "Growth factors",
+    "why": "For the geometric average, turn each return into a growth factor 1 + R and multiply them: that is how much EUR 1 grows to over the four years.",
     "lines": [
-     "1.20 × 0.85 × 1.30 × 0.95 = 1.2597",
-     "R_G = 1.2597^(1/4) − 1"
+     "1.20 × 0.85 × 1.30 × 0.95",
+     "= 1.02 × 1.30 × 0.95 = 1.326 × 0.95 = 1.2597"
+    ],
+    "result": "EUR 1 grows to EUR 1.2597"
+   },
+   {
+    "title": "Geometric average",
+    "why": "The geometric average is the constant yearly return that leads to the same final wealth: take the 4th root.",
+    "lines": [
+     "R_G = 1.2597^(1/4) − 1 = 1.0594 − 1"
     ],
     "result": "R_G = 5.94%"
+   },
+   {
+    "title": "Why the geometric average is lower",
+    "why": "Losses hurt more than gains of the same size help: after −15% you need +17.6% to get back. The more the returns swing, the bigger the gap between the two averages. Use the arithmetic average to estimate next year's expected return and the geometric average to describe past performance.",
+    "lines": [],
+    "result": ""
    }
+  ],
+  "pitfalls": [
+   "Multiplying the returns instead of the growth factors (1 + R).",
+   "Dividing the total growth by four (25.97% / 4 = 6.49%) instead of taking the 4th root.",
+   "Thinking the two averages should be equal – they are equal only if the return is the same every year."
   ]
  },
  {

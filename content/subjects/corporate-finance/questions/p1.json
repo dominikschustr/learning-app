@@ -923,16 +923,43 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Weighted average of the expected returns",
+        "title": "Weights from part (a)",
+        "why": "With ρ = −1 the two stocks move exactly against each other, and the portfolio's volatility is |xA σA − xB σB|. It is zero when the weighted volatilities are equal.",
+        "lines": [
+          "xA × 15% = xB × 30% with xA + xB = 1",
+          "xA = σB / (σA + σB) = 30 / 45 = 2/3",
+          "xB = 1 − 2/3 = 1/3"
+        ],
+        "result": "xA = 2/3, xB = 1/3"
+      },
+      {
+        "title": "Check: the volatility is zero",
+        "why": "",
+        "lines": [
+          "σ_P = |2/3 × 15% − 1/3 × 30%| = |10% − 10%| = 0"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Expected return",
+        "why": "The expected return of a portfolio is always the weighted average of the expected returns – whatever the correlation.",
         "lines": [
           "E = 2/3 × 8% + 1/3 × 12%",
           "E = 5.33% + 4.00%"
         ],
-        "result": "Expected return = 9.33% (and the portfolio is risk-free)"
+        "result": "Expected return = 9.33%"
+      },
+      {
+        "title": "Interpretation",
+        "why": "The portfolio is risk-free but earns 9.33%. Without arbitrage, the risk-free rate would have to be 9.33% too – otherwise you could borrow at the lower rate and invest in this portfolio.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Using equal weights (10%) instead of the weights from part (a)."
+      "Using equal weights (10%) instead of the weights from part (a).",
+      "Swapping the weights (1/3 in A, 2/3 in B = 10.67%) – the less volatile stock gets the larger weight.",
+      "Thinking the correlation changes the expected return – it only affects the risk."
     ]
   },
   {
@@ -1096,23 +1123,51 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Fundamental approach (Gordon growth model)",
-        "why": "If dividends grow at a constant rate forever, P₀ = Div₁ / (r − g). Solved for r: expected return = dividend yield + growth rate.",
+        "title": "Fundamental approach",
+        "why": "Instead of looking at past returns, derive the expected return from today's prices and expected dividends. If dividends grow at a constant rate forever, the constant-growth (Gordon) model holds.",
         "lines": [
-          "r_M = Div₁ / P₀ + g",
+          "P₀ = Div₁ / (r − g)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Solve for the return",
+        "why": "Rearranged, the expected return is the dividend yield plus the growth rate: you earn the dividend now and a price that grows with the dividends.",
+        "lines": [
+          "r − g = Div₁ / P₀",
+          "r = Div₁ / P₀ + g"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Plug in the market data",
+        "why": "",
+        "lines": [
+          "Dividend yield Div₁ / P₀ = 4%",
+          "Growth rate g = 2%",
           "r_M = 4% + 2%"
         ],
         "result": "Expected market return = 6.00%"
       },
       {
-        "title": "Bonus: implied market risk premium",
+        "title": "Implied market risk premium",
+        "why": "This is what part (b) builds on: the premium is the expected market return minus the risk-free rate.",
         "lines": [
-          "6% − 1% = 5%"
-        ]
+          "E(R_M) − rf = 6% − 1% = 5%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Limits",
+        "why": "The estimate is only as good as the growth assumption: with g = 3% instead of 2% the market return would be 7%.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Adding the risk-free rate as well (4% + 2% + 1%)."
+      "Adding the risk-free rate as well (4% + 2% + 1%).",
+      "Using the growth rate alone or the dividend yield alone as the expected return.",
+      "Treating 4% as the yield on last year's dividend and growing it (6.08%) – the exercise takes 4% as the expected dividend yield."
     ]
   },
   {
@@ -1167,25 +1222,52 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Weights",
+        "title": "Market values of equity and debt",
+        "why": "Weights are based on market values: the market capitalization for equity and the value of the debt.",
         "lines": [
-          "V = E + D = 300 + 200 = 500",
-          "E / V = 300 / 500 = 3/5",
-          "D / V = 200 / 500 = 2/5"
-        ]
+          "E = 300",
+          "D = 200",
+          "V = E + D = 500"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Weights",
+        "why": "",
+        "lines": [
+          "E / V = 300 / 500 = 3/5 = 60%",
+          "D / V = 200 / 500 = 2/5 = 40%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Why the weighted average",
+        "why": "In perfect capital markets (no taxes) the capital structure does not change the risk of the firm's assets. The return on the assets is shared between shareholders and debt holders, so the cost of capital of the firm is the weighted average of what each group requires.",
+        "lines": [
+          "r_U = E/V × r_E + D/V × r_D"
+        ],
+        "result": ""
       },
       {
         "title": "Cost of capital",
-        "why": "Perfect capital markets (no taxes) → the cost of capital is the weighted average of equity and debt costs.",
+        "why": "",
         "lines": [
           "r_U = 3/5 × 7% + 2/5 × 3%",
           "r_U = 4.2% + 1.2%"
         ],
         "result": "Cost of capital = 5.40%"
+      },
+      {
+        "title": "Interpretation",
+        "why": "5.4% is the cost of capital of the firm as a whole, i.e. an average of the university and the hospital divisions. A single division can be riskier or safer than this average.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Using D/E = 2/3 as the debt weight."
+      "Using D/E = 2/3 as the debt weight.",
+      "Taking the cost of equity (7%) as the firm's cost of capital – the debt is cheaper and finances 40% of the firm.",
+      "Adding a tax shield – there are no taxes in perfect capital markets."
     ]
   },
   {
@@ -1602,44 +1684,73 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "How the auction works",
+        "why": "All winning bidders pay the same price: the highest price at which the bids together cover all shares offered. So add up the demand from the highest price downwards.",
+        "lines": [],
+        "result": ""
+      },
+      {
         "title": "Cumulative demand",
+        "why": "",
+        "lines": [],
         "table": {
           "head": [
-            "Price",
+            "Price (EUR)",
+            "Bids",
             "Cumulative shares"
           ],
           "rows": [
             [
               "50.00",
+              "100,000",
               "100,000"
             ],
             [
               "49.60",
+              "200,000",
               "300,000"
             ],
             [
               "49.50",
+              "200,000",
               "500,000"
             ],
             [
               "49.40",
+              "500,000",
               "1,000,000"
             ],
             [
               "49.10",
+              "500,000",
               "1,500,000"
             ]
           ]
-        }
+        },
+        "result": ""
       },
       {
-        "title": "Offer price",
-        "why": "Highest price at which cumulative demand ≥ shares offered.",
-        "result": "EUR 49.40"
+        "title": "Find the clearing price",
+        "why": "At EUR 49.50 the bids cover only half of the shares. At EUR 49.40 they reach exactly 1 million – the first price at which all shares can be sold.",
+        "lines": [
+          "49.50: 500,000 < 1,000,000",
+          "49.40: 1,000,000 ≥ 1,000,000"
+        ],
+        "result": "Offer price = EUR 49.40"
+      },
+      {
+        "title": "What the bidders pay",
+        "why": "Everyone who bid EUR 49.40 or more gets shares at EUR 49.40 – including those who bid EUR 50.00.",
+        "lines": [
+          "Proceeds = 1,000,000 × 49.40 = EUR 49.4m"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Stopping at 49.50 – only 500,000 shares are demanded there."
+      "Stopping at 49.50 – only 500,000 shares are demanded there.",
+      "Going down to 49.10 – a lower price than needed would leave money on the table.",
+      "Letting each bidder pay their own bid – in this auction all winners pay the clearing price."
     ]
   },
   {

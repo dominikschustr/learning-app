@@ -50,28 +50,77 @@
   ],
   "steps": [
    {
-    "title": "Required return (CAPM)",
+    "title": "Only beta counts",
+    "why": "The CAPM holds, so each stock's required return depends only on its beta. Volatility is irrelevant – the diversifiable part of the risk is not rewarded.",
     "lines": [
-     "Green Leaf: 4% + 1.43 × (7% − 4%) = 8.29%",
-     "NatSam: 4% + 1.62 × (7% − 4%) = 8.86%",
-     "HanBel: 4% + 0.71 × (7% − 4%) = 6.13%",
-     "Rebecca Automobile: 4% + 1.26 × (7% − 4%) = 7.78%"
+     "r_i = r_f + β_i × (E[R_M] − r_f) = 4% + β_i × 3%"
     ],
-    "result": "r_i = r_f + β_i (E[R_M] − r_f)"
+    "result": ""
    },
    {
-    "title": "Alpha",
-    "why": "Volatility is irrelevant – only beta determines the required return.",
+    "title": "Required returns",
+    "why": "",
     "lines": [
-     "Green Leaf: 11% − 8.29% = 2.71%",
-     "NatSam: 11% − 8.86% = 2.14%",
-     "HanBel: 11% − 6.13% = 4.87%",
-     "Rebecca Automobile: 7% − 7.78% = −0.78%"
+     "Green Leaf: 4% + 1.43 × 3% = 8.29%",
+     "NatSam: 4% + 1.62 × 3% = 8.86%",
+     "HanBel: 4% + 0.71 × 3% = 6.13%",
+     "Rebecca Automobile: 4% + 1.26 × 3% = 7.78%"
     ],
-    "result": "α = E[R] − r_i"
+    "result": ""
+   },
+   {
+    "title": "Alphas",
+    "why": "Alpha is the expected return minus the required return.",
+    "lines": [],
+    "table": {
+     "head": [
+      "Stock",
+      "E[R]",
+      "Required",
+      "α"
+     ],
+     "rows": [
+      [
+       "Green Leaf",
+       "11%",
+       "8.29%",
+       "+2.71%"
+      ],
+      [
+       "NatSam",
+       "11%",
+       "8.86%",
+       "+2.14%"
+      ],
+      [
+       "HanBel",
+       "11%",
+       "6.13%",
+       "+4.87%"
+      ],
+      [
+       "Rebecca Automobile",
+       "7%",
+       "7.78%",
+       "−0.78%"
+      ]
+     ]
+    },
+    "result": ""
+   },
+   {
+    "title": "Buying opportunities",
+    "why": "A positive alpha means the stock offers more than its risk requires – it is cheap at today's price. Rebecca Automobile offers less and should be sold.",
+    "lines": [],
+    "result": "Buy Green Leaf, NatSam and HanBel (HanBel most attractive)"
    }
   ],
-  "case": "qz-t5-q1"
+  "case": "qz-t5-q1",
+  "pitfalls": [
+   "Ranking the stocks by volatility – only beta determines the required return.",
+   "Using the market return 7% instead of the premium 3% in the CAPM.",
+   "Computing alpha as required minus expected return (sign reversed)."
+  ]
  },
  {
   "type": "mc",
@@ -197,22 +246,42 @@
   ],
   "steps": [
    {
-    "title": "Informed traders",
+    "title": "(a) Required return of the informed traders",
+    "why": "",
     "lines": [
-     "Required return = 6% + 1.51 × (10% − 6%) = 12.04%",
+     "r = r_f + β × (E[R_M] − r_f)",
+     "r = 6% + 1.51 × (10% − 6%) = 6% + 6.04% = 12.04%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "(a) Alpha of the informed traders",
+    "why": "Their portfolio is expected to earn 14%, more than its beta requires.",
+    "lines": [
      "α = 14% − 12.04%"
     ],
     "result": "α = 1.96%"
    },
    {
-    "title": "Passive investors",
+    "title": "(b) Alpha of the passive investors",
+    "why": "Passive investors hold the market portfolio. Its beta is 1 by definition, so it earns exactly the required return.",
     "lines": [
-     "They hold the market: β = 1, E[R] = 10% = required return"
+     "β = 1 → required return = 6% + 1 × 4% = 10% = E[R_M]"
     ],
     "result": "α = 0%"
+   },
+   {
+    "title": "Who pays for the informed traders' alpha?",
+    "why": "The market as a whole has an alpha of 0. If the informed traders earn a positive alpha and the passive investors earn zero, the fad followers must earn a negative alpha.",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t5-q3"
+  "case": "qz-t5-q3",
+  "pitfalls": [
+   "Using the market return 10% instead of the premium 4% in the CAPM.",
+   "Giving the passive investors a positive alpha because the market rises – alpha is measured relative to the market."
+  ]
  },
  {
   "type": "short",

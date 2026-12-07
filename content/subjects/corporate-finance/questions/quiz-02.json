@@ -37,25 +37,38 @@
   "steps": [
    {
     "title": "Condition for zero risk",
-    "why": "With perfect negative correlation the two stocks always move in opposite directions, so the right mix cancels all fluctuations.",
+    "why": "With perfect negative correlation the two stocks always move in opposite directions. The portfolio's volatility is then |w_I σ_I − w_C σ_C|, which is zero when both stocks' weighted volatilities are equal.",
     "lines": [
-     "With ρ = −1: σ_P = |w_I σ_I − w_C σ_C|",
-     "Set w_I × 24 = w_C × 17 with w_I + w_C = 1"
+     "σ_P = |w_I × 24% − w_C × 17%| = 0",
+     "w_I × 24 = w_C × 17, with w_I + w_C = 1"
     ],
-    "result": "w_I = σ_C/(σ_I + σ_C)"
+    "result": ""
    },
    {
-    "title": "Weights",
+    "title": "Solve for the weights",
+    "why": "Replace w_C by 1 − w_I.",
     "lines": [
-     "w_I = 17/(24 + 17) = 17/41",
-     "w_C = 24/41"
+     "24 w_I = 17 (1 − w_I)",
+     "41 w_I = 17",
+     "w_I = σ_C / (σ_I + σ_C) = 17 / 41",
+     "w_C = σ_I / (σ_I + σ_C) = 24 / 41"
     ],
     "result": "w_I = 41.46%, w_C = 58.54%"
+   },
+   {
+    "title": "Check",
+    "why": "The riskier stock (Intel) gets the smaller weight.",
+    "lines": [
+     "0.4146 × 24% = 9.95%",
+     "0.5854 × 17% = 9.95% → difference 0 ✓"
+    ],
+    "result": ""
    }
   ],
   "case": "qz-t2-q1",
   "pitfalls": [
-   "Using w_I = σ_I/(σ_I + σ_C) – the riskier stock gets the smaller weight."
+   "Using w_I = σ_I/(σ_I + σ_C) – the riskier stock gets the smaller weight.",
+   "Looking at the expected returns – for zero risk only the volatilities matter."
   ]
  },
  {
@@ -88,22 +101,34 @@
   ],
   "steps": [
    {
-    "title": "Riskless portfolio",
+    "title": "The riskless portfolio from (a)",
+    "why": "With 41.46% in Intel and 58.54% in Coca-Cola the portfolio has no risk at all.",
     "lines": [
-     "The zero-risk portfolio puts 41.46% in Intel and 58.54% in Coca-Cola (σ_P = 0)."
+     "w_I = 17/41 = 0.4146, w_C = 24/41 = 0.5854, σ_P = 0"
     ],
     "result": ""
    },
    {
-    "title": "Its return must equal r_f",
-    "why": "A riskless portfolio must earn the risk-free rate – otherwise you could borrow at one rate and invest at the other (arbitrage).",
+    "title": "Its expected return",
+    "why": "The expected return of a portfolio is the weighted average of the expected returns.",
     "lines": [
-     "r_f = 0.4146 × 28% + 0.5854 × 6%"
+     "E(R_P) = 0.4146 × 28% + 0.5854 × 6%",
+     "E(R_P) = 11.61% + 3.51% = 15.12%"
     ],
+    "result": ""
+   },
+   {
+    "title": "No arbitrage: it must equal r_f",
+    "why": "Two riskless investments must earn the same return. If r_f were lower, you could borrow at r_f and invest in the portfolio for a sure profit; if it were higher, you would short the portfolio and lend at r_f.",
+    "lines": [],
     "result": "r_f = 15.12%"
    }
   ],
-  "case": "qz-t2-q1"
+  "case": "qz-t2-q1",
+  "pitfalls": [
+   "Taking the simple average of the returns (17%) – use the zero-risk weights from (a).",
+   "Thinking a riskless portfolio can earn more than r_f – that would be an arbitrage."
+  ]
  },
  {
   "type": "short",
@@ -386,25 +411,73 @@
   ],
   "steps": [
    {
-    "title": "Formula",
+    "title": "Start from the two-stock formula",
+    "why": "Both stocks have the same volatility (43%) and the same weight (0.5), so the formula simplifies.",
     "lines": [
-     "σ_P² = 0.5² × 43² + 0.5² × 43² + 2 × 0.5 × 0.5 × ρ × 43 × 43 = 43² × (1 + ρ)/2"
+     "σ_P² = 0.5² × 43² + 0.5² × 43² + 2 × 0.5 × 0.5 × ρ × 43 × 43",
+     "σ_P² = 43² × (0.25 + 0.25 + 0.5 ρ) = 43² × (1 + ρ) / 2"
     ],
-    "result": "σ_P = 43% × √((1 + ρ)/2)"
+    "result": "σ_P = 43% × √((1 + ρ) / 2)"
    },
    {
-    "title": "Plug in",
-    "lines": [
-     "ρ = +1.00: 43 × √(1.00) = 43.00%",
-     "ρ = 0.50: 43 × √(0.75) = 37.24%",
-     "ρ = 0.00: 43 × √(0.50) = 30.41%",
-     "ρ = −0.50: 43 × √(0.25) = 21.50%",
-     "ρ = −1.00: 43 × √(0.00) = 0.00%"
-    ],
+    "title": "Plug in each correlation",
+    "why": "",
+    "lines": [],
+    "table": {
+     "head": [
+      "ρ",
+      "(1 + ρ) / 2",
+      "√",
+      "σ_P"
+     ],
+     "rows": [
+      [
+       "+1.00",
+       "1.00",
+       "1.0000",
+       "43.00%"
+      ],
+      [
+       "0.50",
+       "0.75",
+       "0.8660",
+       "37.24%"
+      ],
+      [
+       "0.00",
+       "0.50",
+       "0.7071",
+       "30.41%"
+      ],
+      [
+       "−0.50",
+       "0.25",
+       "0.5000",
+       "21.50%"
+      ],
+      [
+       "−1.00",
+       "0.00",
+       "0.0000",
+       "0.00%"
+      ]
+     ]
+    },
+    "result": ""
+   },
+   {
+    "title": "What the numbers show",
+    "why": "With ρ = +1 there is no diversification: the portfolio is as risky as each stock. The lower the correlation, the more the stocks offset each other, until with ρ = −1 all risk disappears.",
+    "lines": [],
     "result": ""
    }
   ],
-  "case": "qz-t2-q4"
+  "case": "qz-t2-q4",
+  "pitfalls": [
+   "Taking the weighted average of the volatilities (43%) for every correlation – true only for ρ = +1.",
+   "Forgetting the square root and reporting the variance factor.",
+   "Plugging ρ in without the factor 2 in the covariance term."
+  ]
  },
  {
   "type": "mc",
@@ -515,19 +588,77 @@
   ],
   "steps": [
    {
-    "title": "Yearly portfolio return",
+    "title": "Portfolio return each year",
+    "why": "The portfolio is rebalanced to 75/25 each year, so each year's return is the weighted average of the two stocks' returns in that year.",
     "lines": [
-     "2010: 0.75 × -9% + 0.25 × 23% = −1.00%",
-     "2011: 0.75 × 16% + 0.25 × 14% = 15.50%",
-     "2012: 0.75 × 3% + 0.25 × 34% = 10.75%",
-     "2013: 0.75 × -3% + 0.25 × -6% = −3.75%",
-     "2014: 0.75 × 1% + 0.25 × -10% = −1.75%",
-     "2015: 0.75 × 5% + 0.25 × 18% = 8.25%"
+     "R_P,t = 0.75 × R_A,t + 0.25 × R_B,t"
     ],
-    "result": "R_P,t = 0.75 R_A,t + 0.25 R_B,t"
+    "result": ""
+   },
+   {
+    "title": "Year by year",
+    "why": "",
+    "lines": [],
+    "table": {
+     "head": [
+      "Year",
+      "0.75 × R_A",
+      "0.25 × R_B",
+      "R_P"
+     ],
+     "rows": [
+      [
+       "2010",
+       "0.75 × −9% = −6.75%",
+       "0.25 × 23% = 5.75%",
+       "−1.00%"
+      ],
+      [
+       "2011",
+       "0.75 × 16% = 12.00%",
+       "0.25 × 14% = 3.50%",
+       "15.50%"
+      ],
+      [
+       "2012",
+       "0.75 × 3% = 2.25%",
+       "0.25 × 34% = 8.50%",
+       "10.75%"
+      ],
+      [
+       "2013",
+       "0.75 × −3% = −2.25%",
+       "0.25 × −6% = −1.50%",
+       "−3.75%"
+      ],
+      [
+       "2014",
+       "0.75 × 1% = 0.75%",
+       "0.25 × −10% = −2.50%",
+       "−1.75%"
+      ],
+      [
+       "2015",
+       "0.75 × 5% = 3.75%",
+       "0.25 × 18% = 4.50%",
+       "8.25%"
+      ]
+     ]
+    },
+    "result": ""
+   },
+   {
+    "title": "Interpretation",
+    "why": "In 2010 and 2014 the two stocks moved in opposite directions, so the portfolio return lies between them and is much calmer than stock B alone – diversification at work.",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t2-q5"
+  "case": "qz-t2-q5",
+  "pitfalls": [
+   "Swapping the weights (0.25 on A, 0.75 on B).",
+   "Losing the minus signs of the negative returns."
+  ]
  },
  {
   "type": "short",
@@ -864,13 +995,35 @@
   ],
   "steps": [
    {
-    "title": "Weighted average",
-    "why": "The expected portfolio return is always the weighted average – unlike the volatility.",
+    "title": "Weights",
+    "why": "",
     "lines": [
-     "0.4 × 8% + 0.6 × 14% = 3.2% + 8.4%"
+     "w_A = 0.4, w_B = 0.6",
+     "Check: 0.4 + 0.6 = 1 ✓"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Contribution of each stock",
+    "why": "Each stock contributes its weight times its expected return.",
+    "lines": [
+     "A: 0.4 × 8% = 3.2%",
+     "B: 0.6 × 14% = 8.4%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Expected portfolio return",
+    "why": "The expected portfolio return is always the weighted average of the expected returns – unlike the volatility, which also depends on the correlation.",
+    "lines": [
+     "E(R_P) = 3.2% + 8.4%"
     ],
     "result": "E(R_P) = 11.60%"
    }
+  ],
+  "pitfalls": [
+   "Using equal weights ((8% + 14%) / 2 = 11%).",
+   "Swapping the weights (0.6 × 8% + 0.4 × 14% = 10.4%)."
   ]
  },
  {

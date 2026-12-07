@@ -240,22 +240,43 @@
     ],
     "steps": [
       {
-        "title": "Choose the beta",
-        "why": "The competitor has no debt, so its equity beta equals its asset beta – and that is the beta of the business (your project).",
+        "title": "Why use the competitor",
+        "why": "The cost of capital of a project depends on the risk of the project's cash flows, not on who runs it. A listed firm in the same business has observable returns and shows that risk.",
         "lines": [
-          "β_project = β_E = 0.75"
-        ]
+          "Comparable: listed online-marketing firm, no debt, β_E = 0.75"
+        ],
+        "result": ""
       },
       {
-        "title": "Cost of capital (CAPM)",
+        "title": "Equity beta or asset beta?",
+        "why": "The project needs the asset (unlevered) beta, i.e. the risk of the business itself. Without debt the firm's assets belong entirely to the shareholders, so equity beta and asset beta are the same.",
         "lines": [
-          "r = 3% + 0.75 × 5.5% = 3% + 4.125%"
+          "β_U = E/V × β_E + D/V × β_D",
+          "D = 0 → E/V = 1 → β_U = β_E = 0.75"
+        ],
+        "result": "Project beta = 0.75"
+      },
+      {
+        "title": "Cost of capital with the CAPM",
+        "why": "",
+        "lines": [
+          "r = rf + β × (E(R_M) − rf)",
+          "r = 3% + 0.75 × 5.5%",
+          "r = 3% + 4.125% = 7.125%"
         ],
         "result": "Project cost of capital = 7.13%"
+      },
+      {
+        "title": "How to use it",
+        "why": "Discount the start-up's expected free cash flows at 7.13% – this is the cost of capital of the business before any financing effects.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Levering or unlevering the beta although the comparable has no debt."
+      "Levering or unlevering the beta although the comparable has no debt.",
+      "Reading 5.5% as the market return (3% + 0.75 × 2.5% = 4.88%) – it is the market risk premium.",
+      "Using the market beta of 1 because the start-up has no listed shares – that ignores the risk of the business."
     ]
   },
   {

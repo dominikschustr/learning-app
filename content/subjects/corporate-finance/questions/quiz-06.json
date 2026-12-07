@@ -104,15 +104,34 @@
   ],
   "steps": [
    {
-    "title": "CAPM with the comparable's beta",
+    "title": "Why Harburtin",
+    "why": "The project's cost of capital depends on the risk of the packaging business. Harburtin specializes in exactly this business, so its beta shows that risk.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Asset beta",
+    "why": "Harburtin has no debt, so its equity beta is also its asset beta. The project is financed with equity only, so no relevering is needed either.",
     "lines": [
-     "Harburtin is all-equity: β_U = β_E = 0.87",
-     "r = 5% + 0.87 × 6%"
+     "β_U = β_E = 0.87"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Cost of capital (CAPM)",
+    "why": "",
+    "lines": [
+     "r = r_f + β_U × market risk premium",
+     "r = 5% + 0.87 × 6% = 5% + 5.22%"
     ],
     "result": "r = 10.22%"
    }
   ],
-  "case": "qz-t7-harb"
+  "case": "qz-t7-harb",
+  "pitfalls": [
+   "Unlevering a beta that has no debt in it.",
+   "Treating 6% as the market return (5% + 0.87 × 1% = 5.87%) – it is the premium."
+  ]
  },
  {
   "type": "short",
@@ -211,21 +230,49 @@
   ],
   "steps": [
    {
-    "title": "Equity cost of capital",
+    "title": "Equity cost of capital (CAPM)",
+    "why": "",
     "lines": [
      "r_E = 5% + 1 × 6%"
     ],
     "result": "r_E = 11.00%"
    },
    {
-    "title": "Unlevered cost of capital",
+    "title": "Market values",
+    "why": "Weights use market values: the equity's market capitalization and the debt.",
     "lines": [
-     "r_U = 224/327 × 11% + 103/327 × 4.1%"
+     "E = $16 × 14m = $224m",
+     "D = $103m",
+     "V = 224 + 103 = $327m"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Weights",
+    "why": "",
+    "lines": [
+     "E/V = 224 / 327 = 0.6850",
+     "D/V = 103 / 327 = 0.3150"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Unlevered cost of capital",
+    "why": "r_U is the return on the firm's assets: the weighted average of what equity and debt holders require, with the pre-tax cost of debt.",
+    "lines": [
+     "r_U = E/V × r_E + D/V × r_D",
+     "r_U = 0.6850 × 11% + 0.3150 × 4.1%",
+     "r_U = 7.54% + 1.29%"
     ],
     "result": "r_U = 8.83%"
    }
   ],
-  "case": "qz-t7-harb"
+  "case": "qz-t7-harb",
+  "pitfalls": [
+   "Weighting with the share price ($16) instead of the market value of equity ($224m).",
+   "Using D/E (0.46) instead of D/V as the debt weight.",
+   "Taking r_E = 11% as the cost of capital of the business – Thurbinar's equity is levered."
+  ]
  },
  {
   "type": "mc",
@@ -308,21 +355,33 @@
   ],
   "steps": [
    {
-    "title": "Thurbinar average",
+    "title": "Why average",
+    "why": "Each estimate contains estimation error: betas are noisy, and the cost of debt can be measured in different ways. Averaging several estimates reduces the error.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Average of the two Thurbinar estimates",
+    "why": "Part (c) used the yield as cost of debt (8.83%), part (d) the CAPM with a debt beta (9.11%).",
     "lines": [
-     "(9.11% + 8.83%)/2"
+     "(9.11% + 8.83%) / 2 = 17.94% / 2"
     ],
     "result": "8.97%"
    },
    {
-    "title": "Final estimate",
+    "title": "Average with Harburtin",
+    "why": "Give the two comparable firms equal weight.",
     "lines": [
-     "(8.97% + 10.22%)/2"
+     "(8.97% + 10.22%) / 2 = 19.19% / 2 = 9.595%"
     ],
-    "result": "9.59%"
+    "result": "Cost of capital of the project ≈ 9.6%"
    }
   ],
-  "case": "qz-t7-harb"
+  "case": "qz-t7-harb",
+  "pitfalls": [
+   "Averaging all three numbers at once ((9.11 + 8.83 + 10.22) / 3 = 9.39%) – that gives Thurbinar two votes.",
+   "Averaging Thurbinar's levered cost of equity (11%) instead of its unlevered cost of capital."
+  ]
  },
  {
   "type": "short",
@@ -375,23 +434,64 @@
   ],
   "steps": [
    {
-    "title": "Cost of capital (CAPM with asset betas)",
+    "title": "One cost of capital per division",
+    "why": "The two divisions have different risk. Each must be discounted at the cost of capital of its own business – using the asset betas. Weston has no debt, so no unlevering is needed.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Cost of capital (CAPM)",
+    "why": "",
     "lines": [
-     "Soft drinks: 3% + 0.68 × 6%",
-     "Chemicals: 3% + 1.17 × 6%"
+     "Soft drinks: 3% + 0.68 × 6% = 3% + 4.08% = 7.08%",
+     "Chemicals: 3% + 1.17 × 6% = 3% + 7.02% = 10.02%"
     ],
     "result": "7.08% and 10.02%"
    },
    {
-    "title": "Growing perpetuities",
+    "title": "Value as a growing perpetuity",
+    "why": "Each division's free cash flow grows at a constant rate forever: V = FCF₁ / (r − g).",
     "lines": [
-     "Soft drinks: 69/(0.0708 − 0.04)",
-     "Chemicals: 53/(0.1002 − 0.03)"
+     "Soft drinks: 69 / (7.08% − 4%) = 69 / 0.0308 = 2,240.3",
+     "Chemicals: 53 / (10.02% − 3%) = 53 / 0.0702 = 755.0"
     ],
+    "table": {
+     "head": [
+      "Division",
+      "β_U",
+      "r",
+      "g",
+      "FCF",
+      "Value ($m)"
+     ],
+     "rows": [
+      [
+       "Soft drinks",
+       "0.68",
+       "7.08%",
+       "4%",
+       "69",
+       "2,240.3"
+      ],
+      [
+       "Chemicals",
+       "1.17",
+       "10.02%",
+       "3%",
+       "53",
+       "755.0"
+      ]
+     ]
+    },
     "result": "V = $2,240.3m and $755.0m"
    }
   ],
-  "case": "qz-t7-weston"
+  "case": "qz-t7-weston",
+  "pitfalls": [
+   "Using one firm-wide cost of capital for both divisions.",
+   "Forgetting to subtract the growth rate in the denominator (69 / 0.0708 = 974.6).",
+   "Writing r − g in percent points (69 / 3.08 = 22.4) – use decimals."
+  ]
  },
  {
   "type": "short",
@@ -430,22 +530,52 @@
   ],
   "steps": [
    {
-    "title": "Value-weighted beta",
-    "why": "All-equity firm: the equity beta is the value-weighted average of the divisions' asset betas.",
+    "title": "Total value",
+    "why": "",
     "lines": [
-     "β = (2,240.3 × 0.68 + 755.0 × 1.17)/2,995.2"
+     "V = 2,240.3 + 755.0 = 2,995.3"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Weights of the divisions",
+    "why": "",
+    "lines": [
+     "Soft drinks: 2,240.3 / 2,995.3 = 0.748",
+     "Chemicals: 755.0 / 2,995.3 = 0.252"
+    ],
+    "result": ""
+   },
+   {
+    "title": "(b) Equity beta",
+    "why": "A firm's asset beta is the value-weighted average of the betas of its parts. Weston has no debt, so its equity beta equals its asset beta.",
+    "lines": [
+     "β = 0.748 × 0.68 + 0.252 × 1.17",
+     "β = 0.5086 + 0.2949"
     ],
     "result": "β = 0.8035"
    },
    {
-    "title": "Cost of capital",
+    "title": "(c) Cost of capital",
+    "why": "",
     "lines": [
-     "3% + 0.8035 × 6%"
+     "r = 3% + 0.8035 × 6% = 3% + 4.82%",
+     "Check: 0.748 × 7.08% + 0.252 × 10.02% = 5.30% + 2.53% = 7.82% ✓"
     ],
     "result": "r = 7.82%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "7.82% is right for the firm as a whole, but too low for a chemicals project (10.02%) and too high for a soft drink project (7.08%).",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t7-weston"
+  "case": "qz-t7-weston",
+  "pitfalls": [
+   "Taking the simple average of the betas ((0.68 + 1.17) / 2 = 0.925) – weight by value.",
+   "Weighting by the free cash flows instead of the values."
+  ]
  },
  {
   "type": "mc",
@@ -565,13 +695,31 @@
   ],
   "steps": [
    {
-    "title": "CAPM with the comparable's beta",
-    "why": "An all-equity comparable's equity beta is its asset beta.",
+    "title": "Why Harburtin",
+    "why": "The cost of capital of the plant depends on the risk of the packaging business. Harburtin specializes in it, so its beta is a good estimate of that risk.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Asset beta",
+    "why": "Harburtin is all-equity, so its equity beta is its asset beta; the project is also all-equity, so the beta can be used as it is.",
     "lines": [
-     "r = 4% + 0.85 × 5%"
+     "β_U = β_E = 0.85"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Cost of capital (CAPM)",
+    "why": "",
+    "lines": [
+     "r = 4% + 0.85 × 5% = 4% + 4.25%"
     ],
     "result": "r = 8.25%"
    }
+  ],
+  "pitfalls": [
+   "Unlevering or relevering although there is no debt anywhere.",
+   "Treating 5% as the market return instead of the premium."
   ]
  },
  {
@@ -611,19 +759,43 @@
   ],
   "steps": [
    {
-    "title": "Default-adjusted yield",
-    "why": "In a recession use the recession default rate.",
+    "title": "Why not the yield?",
+    "why": "The yield of 8.2% is the promised return. Because KB Home may default, investors expect less. The cost of debt is the expected return.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "(a) Default probability and loss rate",
+    "why": "The bond is priced in a recession, so use the recession default rate for BB bonds.",
     "lines": [
-     "Recession → BB default rate 8%; loss rate 60%",
-     "r_D = y − p × L = 8.2% − 8% × 60%"
+     "BB in a recession: p = 8%",
+     "Loss rate L = 60%",
+     "Expected loss = 8% × 60% = 4.8%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "(a) Expected return",
+    "why": "",
+    "lines": [
+     "r_D = y − p × L = 8.2% − 4.8%"
     ],
     "result": "r_D = 3.40%"
    },
    {
-    "title": "CAPM",
+    "title": "(b) Debt beta",
+    "why": "Use the beta by rating. The maturity correction applies only to investment-grade bonds; BB is below investment grade.",
     "lines": [
-     "BB bond: β_D = 0.17 (no maturity correction below investment grade)",
-     "r_D = 3.4% + 0.17 × 5.4%"
+     "BB bond: β_D = 0.17"
+    ],
+    "result": ""
+   },
+   {
+    "title": "(b) Expected return with the CAPM",
+    "why": "",
+    "lines": [
+     "r_D = r_f + β_D × market risk premium",
+     "r_D = 3.4% + 0.17 × 5.4% = 3.4% + 0.92%"
     ],
     "result": "r_D = 4.32%"
    }
@@ -631,7 +803,8 @@
   "case": "qz-t8-kb",
   "pitfalls": [
    "Using the average default rate (2.2%) although the bond is priced in a recession.",
-   "Applying the 5–10-year maturity beta (0.06) to a BB bond."
+   "Applying the 5–10-year maturity beta (0.06) to a BB bond.",
+   "Using the yield of 8.2% as the cost of debt."
   ]
  },
  {
@@ -731,30 +904,76 @@
   ],
   "steps": [
    {
+    "title": "The market portfolio is value-weighted",
+    "why": "The market portfolio holds every stock in proportion to its total market value. So first compute each stock's market capitalization.",
+    "lines": [],
+    "result": ""
+   },
+   {
     "title": "Market capitalizations",
+    "why": "",
     "lines": [
      "A: $10 × 10m = $100m",
      "B: $20 × 12m = $240m",
      "C: $8 × 3m = $24m",
      "D: $50 × 1m = $50m",
-     "E: $45 × 20m = $900m"
+     "E: $45 × 20m = $900m",
+     "Total = 100 + 240 + 24 + 50 + 900"
     ],
     "result": "Total = $1,314m"
    },
    {
-    "title": "Value weights",
-    "why": "The market portfolio is value-weighted.",
-    "lines": [
-     "A: 100/1,314 = 7.61%",
-     "B: 240/1,314 = 18.26%",
-     "C: 24/1,314 = 1.83%",
-     "D: 50/1,314 = 3.81%",
-     "E: 900/1,314 = 68.49%"
-    ],
+    "title": "Weights",
+    "why": "",
+    "lines": [],
+    "table": {
+     "head": [
+      "Stock",
+      "Market cap ($m)",
+      "Weight"
+     ],
+     "rows": [
+      [
+       "A",
+       "100",
+       "100 / 1,314 = 7.61%"
+      ],
+      [
+       "B",
+       "240",
+       "240 / 1,314 = 18.26%"
+      ],
+      [
+       "C",
+       "24",
+       "24 / 1,314 = 1.83%"
+      ],
+      [
+       "D",
+       "50",
+       "50 / 1,314 = 3.81%"
+      ],
+      [
+       "E",
+       "900",
+       "900 / 1,314 = 68.49%"
+      ],
+      [
+       "Total",
+       "1,314",
+       "100%"
+      ]
+     ]
+    },
     "result": ""
    }
   ],
-  "case": "qz-t8-mkt"
+  "case": "qz-t8-mkt",
+  "pitfalls": [
+   "Weighting by the share price ($50 for D) – a high price says nothing about the firm's size.",
+   "Weighting by the number of shares.",
+   "Giving each stock 20% – the market portfolio is not equally weighted."
+  ]
  },
  {
   "type": "mc",

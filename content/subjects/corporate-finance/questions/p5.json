@@ -1051,14 +1051,46 @@
     "case": "p5-lorna",
     "steps": [
       {
-        "title": "Solve for the weight",
+        "title": "Set up the equation",
+        "why": "The expected return of a portfolio is the weighted average of the expected returns. Call the weight of Lorna w; the rest, 1 − w, goes into Shore.",
         "lines": [
-          "18% = w × 15% + (1 − w) × 20%",
+          "E(R_P) = w × 15% + (1 − w) × 20% = 18%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Solve for w",
+        "why": "",
+        "lines": [
+          "18% = 20% − w × (20% − 15%)",
           "18% = 20% − 5% × w",
           "w = 2% / 5% = 0.40"
         ],
+        "result": "Weight Lorna = 0.40"
+      },
+      {
+        "title": "Weights and amounts",
+        "why": "",
+        "lines": [
+          "Shore: 1 − 0.40 = 0.60",
+          "Lorna: 0.40 × 10,000 = EUR 4,000",
+          "Shore: 0.60 × 10,000 = EUR 6,000"
+        ],
         "result": "Lorna 0.40 (EUR 4,000), Shore 0.60 (EUR 6,000)"
+      },
+      {
+        "title": "Check",
+        "why": "18% lies between 15% and 20%, closer to Shore – so Shore gets more weight.",
+        "lines": [
+          "0.40 × 15% + 0.60 × 20% = 6% + 12% = 18% ✓"
+        ],
+        "result": ""
       }
+    ],
+    "pitfalls": [
+      "Mixing up the weights (0.6 in Lorna gives 17%).",
+      "Using the correlation of −1 – it matters for the volatility, not for the expected return.",
+      "Reporting the amounts (4,000 / 6,000) when the weights are asked, or vice versa without both."
     ]
   },
   {
@@ -1418,20 +1450,72 @@
     "case": "p5-clubmed",
     "steps": [
       {
-        "title": "Firm value",
-        "why": "MM I: V_L = V_U in perfect capital markets.",
-        "result": "V = EUR 8 bn"
+        "title": "What the recapitalization changes",
+        "why": "Club Med borrows EUR 2bn and uses the money to buy back EUR 2bn of its shares. The assets – hotels, operations, cash flows – stay exactly the same; only the split between debt and equity changes.",
+        "lines": [],
+        "result": ""
       },
       {
-        "title": "Equity",
+        "title": "Firm value (MM Proposition I)",
+        "why": "In perfect capital markets the value of a firm is the value of its assets' cash flows. How these cash flows are divided between debt and equity holders does not change their total.",
+        "lines": [
+          "V_L = V_U = 8"
+        ],
+        "result": "Firm value = EUR 8bn (unchanged)"
+      },
+      {
+        "title": "Equity value",
+        "why": "Debt and equity together are worth the firm value, so equity is what is left after the debt.",
         "lines": [
           "E = V − D = 8 − 2"
         ],
-        "result": "E = EUR 6 bn"
+        "result": "Equity value = EUR 6bn"
+      },
+      {
+        "title": "Shareholders' wealth",
+        "why": "Equity falls by EUR 2bn, but the shareholders who sold received EUR 2bn in cash. Since the buyback is at the fair price, the share price does not change either.",
+        "lines": [],
+        "table": {
+          "head": [
+            "EUR bn",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "Debt",
+              "0",
+              "2"
+            ],
+            [
+              "Equity",
+              "8",
+              "6"
+            ],
+            [
+              "Firm value",
+              "8",
+              "8"
+            ],
+            [
+              "Cash paid to shareholders",
+              "–",
+              "2"
+            ],
+            [
+              "Shareholder wealth",
+              "8",
+              "6 + 2 = 8"
+            ]
+          ]
+        },
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Adding the debt to the firm value (EUR 10 bn) – the bonds only replace equity."
+      "Adding the debt to the firm value (EUR 10bn) – the bonds only replace equity.",
+      "Leaving equity at EUR 8bn – EUR 2bn of it was bought back.",
+      "Thinking the shareholders lose EUR 2bn – they received it in cash."
     ],
     "extra": true
   },
@@ -1591,20 +1675,45 @@
     "case": "p5-ghost",
     "steps": [
       {
-        "title": "What happens",
-        "why": "Positive alpha → investors buy → price rises → expected return falls until it equals the required return."
+        "title": "Starting point from part (a)",
+        "why": "Required return from the CAPM and expected return from the analysts.",
+        "lines": [
+          "Required: r = 2% + 1.3 × (6% − 2%) = 7.20%",
+          "Expected: (64 + 1) / 60 − 1 = 8.33%",
+          "Alpha = 8.33% − 7.20% = 1.13%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "What happens in a competitive market",
+        "why": "A positive alpha means the stock offers more than its risk requires. Investors buy it; buying pushes the price up today, and a higher price lowers the expected return. This continues until the alpha is gone.",
+        "lines": [
+          "Buy → P₀ rises → (P₁ + Div₁) / P₀ − 1 falls → until it equals 7.20%"
+        ],
+        "result": ""
       },
       {
         "title": "Zero-alpha price",
+        "why": "Alpha is zero when the expected payoff, discounted at the required return, equals today's price.",
         "lines": [
-          "P0 = E(P1 + Div1) / (1 + r)",
-          "P0 = 65 / 1.072"
+          "P₀ = (E(P₁) + Div₁) / (1 + r)",
+          "P₀ = (64 + 1) / 1.072 = 65 / 1.072"
         ],
-        "result": "P0 = EUR 60.63"
+        "result": "P₀ = EUR 60.63"
+      },
+      {
+        "title": "Check",
+        "why": "",
+        "lines": [
+          "65 / 60.63 − 1 = 7.20% = required return → alpha = 0 ✓"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Discounting at the expected return of the analysts (gives back EUR 60)."
+      "Discounting at the expected return of the analysts (gives back EUR 60).",
+      "Forgetting the dividend (64 / 1.072 = 59.70).",
+      "Thinking the price falls – a positive alpha attracts buyers and pushes the price up."
     ],
     "extra": true
   },
@@ -1914,21 +2023,40 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "Where the value comes from",
+        "why": "The recapitalization changes only the financing: the assets stay the same. With taxes, debt creates value because interest is tax-deductible – the interest tax shield.",
+        "lines": [],
+        "result": ""
+      },
+      {
         "title": "Yearly tax shield",
+        "why": "",
         "lines": [
-          "0.25 × 5% × 2bn = 0.025bn"
-        ]
+          "Interest = 5% × 2bn = 0.1bn per year",
+          "Tax shield = 25% × 0.1bn = 0.025bn per year"
+        ],
+        "result": "EUR 25m of taxes saved every year"
       },
       {
         "title": "Present value",
+        "why": "The bonds are perpetual, so the shield is a perpetuity; it is as risky as the bonds, so discount it at 5%.",
         "lines": [
-          "0.025 / 0.05 = 0.5bn = 0.25 × 2bn"
+          "PV = 0.025bn / 5% = 0.5bn",
+          "Shortcut for permanent debt: τ_C × D = 25% × 2bn = 0.5bn"
         ],
-        "result": "+EUR 0.5bn"
+        "result": "PV(tax shield) = EUR 0.5bn"
+      },
+      {
+        "title": "Impact on firm value",
+        "why": "V_L = V_U + PV(tax shield): the firm becomes EUR 0.5bn more valuable. The gain goes to the shareholders, because the bondholders pay a fair price for their bonds.",
+        "lines": [],
+        "result": "Firm value rises by EUR 0.5bn"
       }
     ],
     "pitfalls": [
-      "Thinking the repurchase cancels the effect – the debt stays, so does the tax shield."
+      "Thinking the repurchase cancels the effect – the debt stays, so does the tax shield.",
+      "Counting only one year's shield (EUR 0.025bn) – the debt is permanent.",
+      "Using the PV of all interest payments (2bn) – only the tax saved on interest creates value."
     ]
   },
   {
@@ -1995,41 +2123,73 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "How the auction works",
+        "why": "All winning bidders pay the same price: the highest price at which the bids together cover the 1 million shares. Add up the demand from the highest price downwards.",
+        "lines": [],
+        "result": ""
+      },
+      {
         "title": "Cumulative demand",
+        "why": "",
+        "lines": [],
         "table": {
           "head": [
-            "Price",
+            "Price (EUR)",
+            "Bids",
             "Cumulative shares"
           ],
           "rows": [
             [
               "60.00",
+              "100,000",
               "100,000"
             ],
             [
               "59.60",
+              "200,000",
               "300,000"
             ],
             [
               "59.50",
+              "200,000",
               "500,000"
             ],
             [
               "59.20",
+              "500,000",
               "1,000,000"
             ],
             [
               "59.10",
+              "500,000",
               "1,500,000"
             ]
           ]
-        }
+        },
+        "result": ""
       },
       {
-        "title": "Issue price",
-        "why": "Highest price at which cumulative demand ≥ 1 million shares.",
-        "result": "EUR 59.20"
+        "title": "Find the clearing price",
+        "why": "At EUR 59.50 only half of the shares are covered. At EUR 59.20 demand reaches exactly 1 million.",
+        "lines": [
+          "59.50: 500,000 < 1,000,000",
+          "59.20: 1,000,000 ≥ 1,000,000"
+        ],
+        "result": "Issue price = EUR 59.20"
+      },
+      {
+        "title": "What the bidders pay",
+        "why": "Every bidder at EUR 59.20 or above gets shares and pays EUR 59.20 – also those who bid EUR 60.",
+        "lines": [
+          "Proceeds = 1,000,000 × 59.20 = EUR 59.2m"
+        ],
+        "result": ""
       }
+    ],
+    "pitfalls": [
+      "Stopping at 59.50 – only 500,000 shares are demanded there.",
+      "Going down to 59.10 – that price would raise less money than necessary.",
+      "Letting each bidder pay their own bid – all winners pay the clearing price."
     ]
   },
   {

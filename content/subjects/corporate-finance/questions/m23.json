@@ -786,27 +786,73 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "Why the adjusted close",
+        "why": "The close only shows the price. The adjusted close also accounts for dividends and stock splits, so its change is the total return a shareholder actually earned.",
+        "lines": [],
+        "result": ""
+      },
+      {
         "title": "Four-year total return",
-        "why": "With the adjusted close, the whole period's total return is simply end value / start value − 1.",
+        "why": "With the adjusted close, the return over the whole period is simply end value / start value − 1.",
         "lines": [
           "54.77 / 45.38 = 1.2069",
-          "1.2069 − 1"
+          "1.2069 − 1 = 0.2069"
         ],
         "result": "Four-year return = 20.69%"
       },
       {
         "title": "Annualize with the geometric average",
-        "why": "Which constant yearly return would grow 1 into 1.2069 in four years?",
+        "why": "Which constant yearly return grows 1 into 1.2069 in four years? Take the fourth root.",
         "lines": [
-          "(1.2069)^(1/4) = 1.0481",
-          "1.0481 − 1"
+          "(1 + r)^4 = 1.2069",
+          "1 + r = 1.2069^(1/4) = 1.0481",
+          "r = 1.0481 − 1"
         ],
         "result": "Annualized return = 4.81%"
+      },
+      {
+        "title": "Check with the yearly returns",
+        "why": "The yearly returns multiply to the same four-year return. Their arithmetic average (12.41%) is much higher than the geometric one because the returns swing strongly – a −37.75% year needs +60.6% just to break even.",
+        "lines": [
+          "0.9473 × 0.6225 × 1.7713 × 1.1555 = 1.2069 ✓",
+          "1.0481^4 = 1.2069 ✓"
+        ],
+        "table": {
+          "head": [
+            "Year to 31/10",
+            "Adj. close",
+            "Return"
+          ],
+          "rows": [
+            [
+              "2019",
+              "42.99 / 45.38",
+              "−5.27%"
+            ],
+            [
+              "2020",
+              "26.76 / 42.99",
+              "−37.75%"
+            ],
+            [
+              "2021",
+              "47.40 / 26.76",
+              "+77.13%"
+            ],
+            [
+              "2022",
+              "54.77 / 47.40",
+              "+15.55%"
+            ]
+          ]
+        },
+        "result": ""
       }
     ],
     "pitfalls": [
       "Dividing 20.69% by 4 (= 5.17%) – that ignores compounding.",
-      "Using the close (58.60 → 54.77 = −6.54%) – that ignores four years of dividends."
+      "Using the close (58.60 → 54.77 = −6.54%) – that ignores four years of dividends.",
+      "Taking the arithmetic average of the yearly returns (12.41%) – the question asks for the geometric average."
     ]
   },
   {
@@ -906,24 +952,47 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Portfolio weights",
-        "why": "Relative to its own capital, the fund holds the stock twice over and is short the risk-free asset once.",
+        "title": "The fund's position",
+        "why": "For every EUR 50 of its own capital, the fund buys EUR 100 of the stock and borrows EUR 50.",
         "lines": [
           "w_stock = 100 / 50 = 2",
-          "w_risk-free = −50 / 50 = −1"
-        ]
+          "w_loan = −50 / 50 = −1",
+          "Check: 2 + (−1) = 1"
+        ],
+        "result": "200% in the stock, −100% in the risk-free asset"
       },
       {
-        "title": "Volatility",
-        "why": "The loan is riskless, so only the stock contributes risk – scaled by its weight.",
+        "title": "Volatility of a portfolio with a risk-free asset",
+        "why": "The loan is risk-free: its volatility is 0 and it has no covariance with the stock. In the variance formula only the stock term is left.",
         "lines": [
-          "σ = 2 × 20%"
+          "Var = w_stock² × σ_stock² + w_loan² × 0 + 2 × w_stock × w_loan × 0",
+          "σ_P = |w_stock| × σ_stock"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Plug in",
+        "why": "",
+        "lines": [
+          "σ_P = 2 × 20%"
         ],
         "result": "Volatility = 40.00%"
+      },
+      {
+        "title": "Return and risk scale together",
+        "why": "Leverage doubles the excess return and the volatility. The return per unit of risk (Sharpe ratio) stays the same – borrowing does not make the stock a better investment, only a bigger bet.",
+        "lines": [
+          "Return from (a): 2 × 15% − 1 × 2% = 28%",
+          "Sharpe ratio stock: (15% − 2%) / 20% = 0.65",
+          "Sharpe ratio fund: (28% − 2%) / 40% = 0.65"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Keeping 20%: leverage doubles not only the expected return but also the risk."
+      "Keeping 20%: leverage doubles not only the expected return but also the risk.",
+      "Using the weight 0.5 (the share of own capital) instead of 2 – weights are measured relative to the fund's own capital.",
+      "Subtracting something for the loan – risk-free debt adds no volatility."
     ]
   },
   {

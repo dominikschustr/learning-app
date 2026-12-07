@@ -1032,19 +1032,63 @@
     "case": "p6-aurora",
     "steps": [
       {
-        "title": "Weights",
+        "title": "Total investment",
+        "why": "",
         "lines": [
-          "12,000 / 20,000 = 0.60",
-          "8,000 / 20,000 = 0.40"
-        ]
+          "12,000 + 8,000 = 20,000"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Portfolio weights",
+        "why": "A weight is the share of the total amount invested in each stock.",
+        "lines": [
+          "Aurora: 12,000 / 20,000 = 0.60",
+          "Borealis: 8,000 / 20,000 = 0.40",
+          "Check: 0.60 + 0.40 = 1 ✓"
+        ],
+        "result": "Weights: Aurora 0.60, Borealis 0.40"
       },
       {
         "title": "Expected return",
+        "why": "The expected return of a portfolio is the weighted average of the expected returns; the correlation plays no role here.",
         "lines": [
-          "0.60 × 9% + 0.40 × 14%"
+          "E(R_P) = 0.60 × 9% + 0.40 × 14%"
         ],
-        "result": "11.00%"
+        "table": {
+          "head": [
+            "Stock",
+            "Weight",
+            "E(R)",
+            "Contribution"
+          ],
+          "rows": [
+            [
+              "Aurora SE",
+              "0.60",
+              "9%",
+              "5.40%"
+            ],
+            [
+              "Borealis ASA",
+              "0.40",
+              "14%",
+              "5.60%"
+            ],
+            [
+              "Portfolio",
+              "1.00",
+              "",
+              "11.00%"
+            ]
+          ]
+        },
+        "result": "Expected return = 11.00%"
       }
+    ],
+    "pitfalls": [
+      "Using equal weights (11.5%) – weight by the amounts invested.",
+      "Bringing in the correlation of 0.2 – it only matters for the volatility."
     ]
   },
   {
@@ -1150,16 +1194,43 @@
     "case": "p6-funds",
     "steps": [
       {
-        "title": "Sharpe ratios",
+        "title": "Which measure?",
+        "why": "If you can borrow and lend at the risk-free rate, you can scale any fund's risk up or down. What matters is how much excess return you get per unit of volatility – the Sharpe ratio, the slope of the line from the risk-free asset through the fund.",
         "lines": [
-          "North: 8% / 16% = 0.5000",
-          "South: 12% / 28% = 0.4286"
+          "Sharpe ratio = (E(R) − rf) / σ"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Fund North",
+        "why": "",
+        "lines": [
+          "(11% − 3%) / 16% = 8% / 16%"
+        ],
+        "result": "Sharpe ratio North = 0.5000"
+      },
+      {
+        "title": "Fund South",
+        "why": "",
+        "lines": [
+          "(15% − 3%) / 28% = 12% / 28%"
+        ],
+        "result": "Sharpe ratio South = 0.4286"
+      },
+      {
+        "title": "Decision",
+        "why": "North has the steeper line, so it offers more expected return at every level of risk. Even if you want South's high return, borrowing to invest in North gets you there with less risk.",
+        "lines": [
+          "Target 15% with North: weight in North = (15% − 3%) / 8% = 1.5",
+          "Volatility = 1.5 × 16% = 24% < 28% (South)"
         ],
         "result": "Choose Fund North"
       }
     ],
     "pitfalls": [
-      "Choosing South because of its higher expected return – with borrowing, the Sharpe ratio decides."
+      "Choosing South because of its higher expected return – with borrowing, the Sharpe ratio decides.",
+      "Forgetting to subtract the risk-free rate (11/16 = 0.69 vs 15/28 = 0.54).",
+      "Comparing expected return per unit of variance instead of volatility."
     ]
   },
   {
@@ -1391,24 +1462,85 @@
     "steps": [
       {
         "title": "Four-factor model",
+        "why": "Each factor adds its premium times Lumière's beta with that factor. A negative beta lowers the required return.",
         "lines": [
-          "2% + 1.1 × 6% = 8.6%",
-          "+ 0.6 × 2% = +1.2%",
-          "− 0.4 × 3% = −1.2%",
-          "+ 0.2 × 4% = +0.8%"
+          "r = rf + β_MKT × MKT + β_SMB × SMB + β_HML × HML + β_PR1YR × PR1YR"
         ],
-        "result": "9.40%"
+        "result": ""
+      },
+      {
+        "title": "Factor by factor",
+        "why": "",
+        "lines": [
+          "r = 2% + 6.6% + 1.2% − 1.2% + 0.8%"
+        ],
+        "table": {
+          "head": [
+            "Factor",
+            "Beta",
+            "Premium",
+            "Contribution"
+          ],
+          "rows": [
+            [
+              "Risk-free rate",
+              "",
+              "",
+              "2.0%"
+            ],
+            [
+              "Market (MKT)",
+              "1.1",
+              "6%",
+              "+6.6%"
+            ],
+            [
+              "Size (SMB)",
+              "0.6",
+              "2%",
+              "+1.2%"
+            ],
+            [
+              "Value (HML)",
+              "−0.4",
+              "3%",
+              "−1.2%"
+            ],
+            [
+              "Momentum (PR1YR)",
+              "0.2",
+              "4%",
+              "+0.8%"
+            ],
+            [
+              "Total",
+              "",
+              "",
+              "9.4%"
+            ]
+          ]
+        },
+        "result": "Four-factor required return = 9.40%"
       },
       {
         "title": "CAPM",
+        "why": "The CAPM only uses the market factor.",
         "lines": [
-          "2% + 1.1 × 6%"
+          "r = 2% + 1.1 × 6% = 2% + 6.6%"
         ],
-        "result": "8.60%"
+        "result": "CAPM required return = 8.60%"
+      },
+      {
+        "title": "Why the two differ",
+        "why": "Lumière behaves like a small stock (positive SMB beta) and a past winner (positive momentum beta); both earn extra premiums. Its negative HML beta (a growth stock) lowers the required return. Net, the extra factors add 0.8 points.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Ignoring the negative sign of the HML beta (growth stock)."
+      "Ignoring the negative sign of the HML beta (growth stock) – gives 11.8%.",
+      "Adding the risk-free rate to each factor premium – it is added only once.",
+      "Using a different market beta in the CAPM – here it is also 1.1."
     ]
   },
   {
@@ -1455,16 +1587,32 @@
     "case": "p6-lumiere",
     "steps": [
       {
-        "title": "Alphas",
+        "title": "Definition of alpha",
+        "why": "Alpha is the expected return minus the required return of the model.",
         "lines": [
-          "10% − 9.40% = 0.60%",
-          "10% − 8.60% = 1.40%"
-        ]
+          "α = E(R) − r_required"
+        ],
+        "result": ""
       },
       {
-        "title": "Which to trust?",
-        "why": "Size, value and momentum have beaten the CAPM. A model that includes them explains part of what the CAPM calls alpha."
+        "title": "Alphas",
+        "why": "",
+        "lines": [
+          "Four-factor: 10% − 9.40% = 0.60%",
+          "CAPM: 10% − 8.60% = 1.40%"
+        ],
+        "result": "Alpha four-factor = 0.60%, alpha CAPM = 1.40%"
+      },
+      {
+        "title": "Which alpha to trust?",
+        "why": "Size, value and momentum portfolios have earned returns the CAPM cannot explain, so the market portfolio is probably not exactly efficient. Lumière is exposed to size and momentum; the CAPM counts the reward for that exposure as 'alpha'. The four-factor model prices it, so its alpha of 0.60% is the more reliable estimate of a true mispricing.",
+        "lines": [],
+        "result": "Trust the four-factor alpha (0.60%)"
       }
+    ],
+    "pitfalls": [
+      "Thinking the bigger alpha is the better one – much of the CAPM alpha is just a factor premium.",
+      "Computing alpha as required minus expected return (sign reversed)."
     ]
   },
   {
@@ -1507,23 +1655,41 @@
     "case": "p6-fjord",
     "steps": [
       {
-        "title": "Cost of debt",
-        "why": "The yield is the promised return; subtract the expected loss.",
-        "lines": [
-          "6% − 0.02 × 0.50"
-        ],
-        "result": "5.00%"
+        "title": "Why not simply the yield?",
+        "why": "The yield to maturity of 6% is the return investors get if Fjord pays everything as promised. With a chance of default, the expected return is lower – and the cost of debt is the expected return.",
+        "lines": [],
+        "result": ""
       },
       {
-        "title": "Cost of equity",
+        "title": "Expected loss",
+        "why": "Each year 2% of such bonds default, and investors lose 50% in a default.",
         "lines": [
-          "2.5% + 1.3 × 5%"
+          "Expected loss = default probability × loss rate = 2% × 50% = 1%"
         ],
-        "result": "9.00%"
+        "result": ""
+      },
+      {
+        "title": "Cost of debt",
+        "why": "",
+        "lines": [
+          "r_D = yield − expected loss = 6% − 1%"
+        ],
+        "result": "Cost of debt = 5.00%"
+      },
+      {
+        "title": "Cost of equity (CAPM)",
+        "why": "",
+        "lines": [
+          "r_E = rf + β_E × market risk premium",
+          "r_E = 2.5% + 1.3 × 5% = 2.5% + 6.5%"
+        ],
+        "result": "Cost of equity = 9.00%"
       }
     ],
     "pitfalls": [
-      "Using the yield of 6% as the cost of debt."
+      "Using the yield of 6% as the cost of debt – it is the promised, not the expected return.",
+      "Subtracting the full default probability (6% − 2% = 4%) – investors only lose 50% in default.",
+      "Using the after-tax cost of debt here – taxes come in only when computing the WACC."
     ]
   },
   {

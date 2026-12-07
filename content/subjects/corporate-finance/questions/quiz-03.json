@@ -97,24 +97,51 @@
   ],
   "steps": [
    {
-    "title": "J up 19%",
+    "title": "Your position",
+    "why": "You invest your own $400,000 plus $64,000 of borrowed money. At the end of the year you must repay the loan with interest, whatever J does.",
     "lines": [
-     "464,000 × 1.19 = 552,160; repay 64,000 × 1.07 = 68,480",
-     "(552,160 − 68,480)/400,000 − 1"
+     "Invested: 400,000 + 64,000 = 464,000",
+     "Repay: 64,000 × 1.07 = 68,480"
     ],
-    "result": "20.92%"
+    "result": ""
    },
    {
-    "title": "J down 30%",
-    "why": "Leverage magnifies both gains and losses: 1.16 × R_J − 0.16 × 7%.",
+    "title": "(b) J rises 19%",
+    "why": "",
     "lines": [
-     "464,000 × 0.70 = 324,800; repay 68,480",
-     "(324,800 − 68,480)/400,000 − 1"
+     "Portfolio: 464,000 × 1.19 = 552,160",
+     "After repaying: 552,160 − 68,480 = 483,680",
+     "Return: 483,680 / 400,000 − 1 = 20.92%"
     ],
-    "result": "−35.92%"
+    "result": "Realized return = 20.92%"
+   },
+   {
+    "title": "(c) J falls 30%",
+    "why": "",
+    "lines": [
+     "Portfolio: 464,000 × 0.70 = 324,800",
+     "After repaying: 324,800 − 68,480 = 256,320",
+     "Return: 256,320 / 400,000 − 1 = −35.92%"
+    ],
+    "result": "Realized return = −35.92%"
+   },
+   {
+    "title": "Shortcut with weights",
+    "why": "Relative to your own money you hold 116% in J and −16% in the loan. Leverage magnifies both gains and losses.",
+    "lines": [
+     "w_J = 464 / 400 = 1.16, w_loan = −64 / 400 = −0.16",
+     "(b) 1.16 × 19% − 0.16 × 7% = 22.04% − 1.12% = 20.92% ✓",
+     "(c) 1.16 × (−30%) − 0.16 × 7% = −34.80% − 1.12% = −35.92% ✓"
+    ],
+    "result": ""
    }
   ],
-  "case": "qz-t3-q1"
+  "case": "qz-t3-q1",
+  "pitfalls": [
+   "Forgetting the interest on the loan (gives 22.04% and −34.80%).",
+   "Dividing by $464,000 instead of your own $400,000.",
+   "Thinking the loss is limited to J's −30% – with leverage you lose more."
+  ]
  },
  {
   "type": "mc",

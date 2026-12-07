@@ -269,22 +269,68 @@
   ],
   "steps": [
    {
-    "title": "Unlevered",
+    "title": "Where the payoffs come from",
+    "why": "Unlevered equity gets the whole project cash flow. Levered equity gets what is left after repaying the loan with interest.",
     "lines": [
-     "1,200/982.14 − 1 and 1,000/982.14 − 1"
+     "Loan repayment: 615 × 1.03 = 633.45",
+     "Levered: 1,200 − 633.45 = 566.55 and 1,000 − 633.45 = 366.55"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Unlevered returns",
+    "why": "",
+    "lines": [
+     "Strong: 1,200 / 982.14 − 1 = 22.18%",
+     "Weak: 1,000 / 982.14 − 1 = 1.82%",
+     "Expected: (22.18% + 1.82%) / 2 = 12.00%"
     ],
     "result": "22.18% / 1.82% → E = 12.00%"
    },
    {
-    "title": "Levered",
-    "why": "Leverage raises the expected return – and the spread between the states.",
+    "title": "Levered returns",
+    "why": "",
     "lines": [
-     "566.55/367.14 − 1 and 366.55/367.14 − 1"
+     "Strong: 566.55 / 367.14 − 1 = 54.31%",
+     "Weak: 366.55 / 367.14 − 1 = −0.16%",
+     "Expected: (54.31% − 0.16%) / 2 = 27.08%"
     ],
     "result": "54.31% / −0.16% → E = 27.08%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Leverage raises the expected return – and the spread between the states. The unlevered expected return of 12% is exactly r_f + risk premium = 3% + 9%.",
+    "lines": [],
+    "table": {
+     "head": [
+      "",
+      "Strong",
+      "Weak",
+      "Expected"
+     ],
+     "rows": [
+      [
+       "Unlevered equity",
+       "22.18%",
+       "1.82%",
+       "12.00%"
+      ],
+      [
+       "Levered equity",
+       "54.31%",
+       "−0.16%",
+       "27.08%"
+      ]
+     ]
+    },
+    "result": ""
    }
   ],
-  "case": "qz-t8b-ent"
+  "case": "qz-t8b-ent",
+  "pitfalls": [
+   "Forgetting the interest when computing the levered payoffs (1,200 − 615).",
+   "Dividing the levered payoffs by the unlevered value $982.14 instead of $367.14."
+  ]
  },
  {
   "type": "short",
@@ -338,23 +384,37 @@
   "steps": [
    {
     "title": "Risk premiums",
+    "why": "The risk premium is the expected return minus the risk-free rate.",
     "lines": [
-     "Unlevered: 12.00% − 3%",
-     "Levered: 27.08% − 3%"
+     "Unlevered: 12.00% − 3% = 9.00%",
+     "Levered: 27.08% − 3% = 24.08%"
     ],
     "result": ""
    },
    {
-    "title": "Sensitivities",
-    "why": "Both ratios are about 2.7: levered equity has 2.7 times the risk, so it earns 2.7 times the risk premium – exactly what a fair market requires.",
+    "title": "Sensitivities to systematic risk",
+    "why": "The sensitivity measures how strongly the return reacts to the state of the economy: the return in the strong state minus the return in the weak state.",
     "lines": [
-     "Unlevered: 22.18 − (1.82)",
-     "Levered: 54.31 − (−0.16)"
+     "Unlevered: 22.18% − 1.82% = 20.36%",
+     "Levered: 54.31% − (−0.16%) = 54.48% (with unrounded returns)"
     ],
     "result": ""
+   },
+   {
+    "title": "Compare the ratios",
+    "why": "Levered equity is 2.68 times as sensitive and earns 2.68 times the risk premium. Leverage raises the risk premium exactly in proportion to the risk – nothing is gained, as a fair market requires.",
+    "lines": [
+     "Sensitivity: 54.48 / 20.36 = 2.68",
+     "Risk premium: 24.08 / 9.00 = 2.68"
+    ],
+    "result": "Risk premium and risk rise by the same factor"
    }
   ],
-  "case": "qz-t8b-ent"
+  "case": "qz-t8b-ent",
+  "pitfalls": [
+   "Subtracting −0.16% wrongly (54.31 − 0.16 = 54.15) – minus a negative number is a plus.",
+   "Forgetting to subtract r_f from the expected returns."
+  ]
  },
  {
   "type": "short",
@@ -393,22 +453,46 @@
   ],
   "steps": [
    {
-    "title": "D/E",
+    "title": "(d) Debt-to-equity ratio",
+    "why": "",
     "lines": [
-     "615/367.14"
+     "D/E = 615 / 367.14"
     ],
-    "result": "1.68"
+    "result": "D/E = 1.68"
    },
    {
-    "title": "WACC",
-    "why": "With perfect markets the WACC equals the unlevered cost of capital (12%) regardless of leverage.",
+    "title": "Weights for the WACC",
+    "why": "Firm value = debt + equity = the value of unlevered equity.",
     "lines": [
-     "367.14/982.14 × 27.08% + 615/982.14 × 3%"
+     "V = 615 + 367.14 = 982.14",
+     "E/V = 367.14 / 982.14 = 0.3738",
+     "D/V = 615 / 982.14 = 0.6262"
     ],
-    "result": "12.00%"
+    "result": ""
+   },
+   {
+    "title": "(e) WACC",
+    "why": "",
+    "lines": [
+     "WACC = E/V × r_E + D/V × r_D",
+     "WACC = 0.3738 × 27.08% + 0.6262 × 3% = 10.12% + 1.88%"
+    ],
+    "result": "WACC = 12.00%"
+   },
+   {
+    "title": "Why the WACC equals 12%",
+    "why": "With perfect markets the WACC equals the unlevered cost of capital regardless of leverage (MM II): cheap debt is offset exactly by more expensive equity.",
+    "lines": [
+     "Check with MM II: r_E = r_U + D/E × (r_U − r_D) = 12% + 1.68 × 9% = 27.08% ✓"
+    ],
+    "result": ""
    }
   ],
-  "case": "qz-t8b-ent"
+  "case": "qz-t8b-ent",
+  "pitfalls": [
+   "Using D/E as the debt weight in the WACC instead of D/V.",
+   "Expecting the WACC to fall because debt is cheaper – in perfect markets it stays at r_U."
+  ]
  },
  {
   "type": "short",
@@ -440,21 +524,43 @@
   ],
   "steps": [
    {
-    "title": "Firm value",
+    "title": "MM Proposition I",
+    "why": "Alpha and Omega have identical assets and identical cash flows. In perfect markets, firm value depends only on the assets, not on how they are financed – so both firms are worth the same.",
     "lines": [
-     "V_Omega = V_Alpha = 10m × $22 = $220m"
+     "V_Omega = V_Alpha"
     ],
-    "result": "$220m"
+    "result": ""
    },
    {
-    "title": "Equity value per share",
+    "title": "Value of Alpha",
+    "why": "Alpha has no debt, so its firm value is its market capitalization.",
     "lines": [
-     "E = 220 − 60 = $160m; 160/20m"
+     "V_Alpha = 10m × $22 = $220m"
     ],
-    "result": "$8.00"
+    "result": "V_Omega = $220m"
+   },
+   {
+    "title": "Omega's equity",
+    "why": "Equity is firm value minus debt.",
+    "lines": [
+     "E_Omega = 220 − 60 = $160m"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Share price",
+    "why": "",
+    "lines": [
+     "P_Omega = 160m / 20m shares"
+    ],
+    "result": "$8.00 per share"
    }
   ],
-  "case": "qz-t8b-ao"
+  "case": "qz-t8b-ao",
+  "pitfalls": [
+   "Setting Omega's share price equal to Alpha's ($22) – Omega has more shares and debt.",
+   "Forgetting to subtract the debt (220 / 20 = $11)."
+  ]
  },
  {
   "type": "short",
@@ -507,25 +613,71 @@
   ],
   "steps": [
    {
-    "title": "Replicate 10% of Omega's equity",
+    "title": "Is Omega mispriced?",
+    "why": "By MM I Omega's shares should be worth $8 (part a). At $11 they are too expensive: sell Omega and build the same payoff more cheaply yourself.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Replicate Omega's equity (homemade leverage)",
+    "why": "Omega's equity = Alpha's assets minus $60m of debt. Holding 10% of Omega (2m of 20m shares) is the same as holding 10% of Alpha (1m of 10m shares) and owing 10% of the debt ($6m).",
     "lines": [
-     "Omega equity = Alpha's assets minus $60m of debt",
-     "10% of Omega (2m shares) = 10% of Alpha (1m shares) minus 10% of the debt ($6m)"
+     "2m Omega shares ≙ 1m Alpha shares − $6m loan"
     ],
-    "result": "Buy 1m Alpha shares and borrow $6m"
+    "result": "Sell 2m Omega, buy 1m Alpha, borrow $6m"
    },
    {
     "title": "Cash flows today",
-    "why": "Future cash flows cancel: the Alpha shares plus the loan pay exactly what the 2m Omega shares pay.",
+    "why": "",
     "lines": [
      "Sell 2m Omega × $11 = +$22m",
      "Buy 1m Alpha × $22 = −$22m",
-     "Borrow +$6m"
+     "Borrow = +$6m",
+     "Total = +$6m"
     ],
-    "result": "Profit = +$6m"
+    "result": "Arbitrage profit today = +$6m"
+   },
+   {
+    "title": "Cash flows in the future",
+    "why": "The future cash flows cancel: what you owe on the Omega shares you sold short is exactly covered by your Alpha shares minus your loan repayment.",
+    "lines": [],
+    "table": {
+     "head": [
+      "Position",
+      "Today",
+      "Future"
+     ],
+     "rows": [
+      [
+       "Short 2m Omega",
+       "+22",
+       "−10% × (cash flow − debt payments)"
+      ],
+      [
+       "Long 1m Alpha",
+       "−22",
+       "+10% × cash flow"
+      ],
+      [
+       "Borrow (10% of the debt)",
+       "+6",
+       "−10% × debt payments"
+      ],
+      [
+       "Total",
+       "+6",
+       "0"
+      ]
+     ]
+    },
+    "result": ""
    }
   ],
-  "case": "qz-t8b-ao"
+  "case": "qz-t8b-ao",
+  "pitfalls": [
+   "Buying Omega because its price is higher – the expensive asset is the one to sell.",
+   "Forgetting the loan: buying 1m Alpha without borrowing does not replicate levered Omega equity."
+  ]
  },
  {
   "type": "mc",

@@ -31,24 +31,44 @@
     ],
     "steps": [
       {
-        "title": "The CAPM formula",
-        "why": "Required return = risk-free rate + beta × market risk premium. The market risk premium is E(R_M) − rf.",
+        "title": "Read the inputs carefully",
+        "why": "The exercise gives the market risk premium (E(R_M) − rf) directly, not the expected market return.",
         "lines": [
-          "E(R) = rf + β × (E(R_M) − rf)"
-        ]
+          "rf = 2.5%",
+          "β = 1.3",
+          "E(R_M) − rf = 5.5%  (so E(R_M) = 8%)"
+        ],
+        "result": ""
       },
       {
-        "title": "Plug in",
+        "title": "The CAPM",
+        "why": "Investors are only compensated for systematic risk, which beta measures. The stock's risk premium is beta times the market risk premium.",
         "lines": [
-          "rf = 2.5%, β = 1.3, market risk premium = 5.5%",
-          "E(R) = 2.5% + 1.3 × 5.5%",
+          "E(R) = rf + β × (E(R_M) − rf)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Risk premium of the stock",
+        "why": "A beta of 1.3 means 30% more systematic risk than the market, so the stock earns 1.3 times the market premium.",
+        "lines": [
+          "β × (E(R_M) − rf) = 1.3 × 5.5% = 7.15%"
+        ],
+        "result": "Risk premium = 7.15%"
+      },
+      {
+        "title": "Required return",
+        "why": "Add the compensation for waiting (rf) and for risk (the premium).",
+        "lines": [
           "E(R) = 2.5% + 7.15%"
         ],
         "result": "Required return = 9.65%"
       }
     ],
     "pitfalls": [
-      "Multiplying beta with E(R_M) instead of the premium – here the premium (5.5%) is already given."
+      "Reading 5.5% as the expected market return (2.5% + 1.3 × 3% = 6.40%) – here 5.5% is already the premium.",
+      "Multiplying beta with the whole market return (1.3 × 8% = 10.4%) – beta scales only the premium.",
+      "Forgetting to add the risk-free rate (7.15%)."
     ]
   },
   {
@@ -207,18 +227,52 @@
     ],
     "steps": [
       {
-        "title": "Solve the CAPM for beta",
+        "title": "Write down the CAPM",
+        "why": "The CAPM links the expected return to beta. Here the return is known and beta is unknown.",
         "lines": [
           "E(R) = rf + β × (E(R_M) − rf)",
-          "12% = 4% + β × (12.5% − 4%)",
-          "12% − 4% = β × 8.5%",
-          "β = 8% / 8.5%"
+          "12% = 4% + β × (12.5% − 4%)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Market risk premium",
+        "why": "Beta scales the premium of the market over the risk-free rate, not the market return itself.",
+        "lines": [
+          "E(R_M) − rf = 12.5% − 4% = 8.5%"
+        ],
+        "result": "Market risk premium = 8.5%"
+      },
+      {
+        "title": "Risk premium of the stock",
+        "why": "The part of the expected return above the risk-free rate is the compensation for systematic risk.",
+        "lines": [
+          "E(R) − rf = 12% − 4% = 8%"
+        ],
+        "result": "Stock's risk premium = 8%"
+      },
+      {
+        "title": "Solve for beta",
+        "why": "Beta is the stock's premium relative to the market's premium.",
+        "lines": [
+          "β = (E(R) − rf) / (E(R_M) − rf)",
+          "β = 8% / 8.5% = 0.9412"
         ],
         "result": "Beta = 0.9412"
+      },
+      {
+        "title": "Sanity check",
+        "why": "The stock is expected to earn slightly less than the market (12% < 12.5%), so its beta must be slightly below 1.",
+        "lines": [
+          "4% + 0.9412 × 8.5% = 4% + 8% = 12% ✓"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Dividing by E(R_M) = 12.5% instead of the market risk premium 8.5%."
+      "Dividing by E(R_M) = 12.5% instead of the market risk premium 8.5% (8 / 12.5 = 0.64).",
+      "Forgetting to subtract rf from the stock's return (12 / 8.5 = 1.41).",
+      "Dividing the two returns directly (12 / 12.5 = 0.96) – beta compares premiums, not returns."
     ]
   },
   {
@@ -477,21 +531,43 @@
     ],
     "steps": [
       {
-        "title": "CAPM with a negative beta",
+        "title": "Market risk premium",
+        "why": "The expected market return is given, so first compute the premium over the risk-free rate.",
         "lines": [
-          "Market risk premium = 9% − 3% = 6%",
-          "E(R) = 3% + (−0.25) × 6%",
-          "E(R) = 3% − 1.5%"
+          "E(R_M) − rf = 9% − 3% = 6%"
+        ],
+        "result": "Market risk premium = 6%"
+      },
+      {
+        "title": "Risk premium of the stock",
+        "why": "Beta multiplies the market premium. With a negative beta the premium becomes negative.",
+        "lines": [
+          "β × (E(R_M) − rf) = (−0.25) × 6% = −1.5%"
+        ],
+        "result": "Stock's risk premium = −1.5%"
+      },
+      {
+        "title": "Required return",
+        "why": "",
+        "lines": [
+          "E(R) = rf + β × (E(R_M) − rf)",
+          "E(R) = 3% + (−1.5%)"
         ],
         "result": "Required return = 1.50%"
       },
       {
-        "title": "Why below the risk-free rate?",
-        "why": "A negative beta means the stock tends to rise when the market falls. It acts like insurance for the portfolio, so investors accept an expected return even below the risk-free rate."
+        "title": "Why it can be below the risk-free rate",
+        "why": "A negative beta means the stock tends to move against the market: if the market does 10 percentage points worse than expected, the stock tends to do about 2.5 points better. Held in a diversified portfolio it works like insurance and lowers the portfolio's risk, so investors accept an expected return below the risk-free rate – just as you pay a premium for insurance.",
+        "lines": [
+          "Market 10 points below expectation → stock about +0.25 × 10 = 2.5 points above expectation"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Dropping the minus sign (result 4.5%)."
+      "Dropping the minus sign (3% + 1.5% = 4.5%).",
+      "Multiplying beta with the market return instead of the premium (3% − 0.25 × 9% = 0.75%).",
+      "Calling a return below rf an arbitrage: the CAPM only pays for systematic risk, and this stock reduces it."
     ]
   },
   {

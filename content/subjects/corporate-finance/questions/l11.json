@@ -129,24 +129,95 @@
     "case": "l11-rounds",
     "steps": [
       {
-        "title": "Post-money and new share",
+        "title": "Starting point: ownership after Series A (part a)",
+        "why": "Every round dilutes the earlier owners, so start from the stakes before Series B.",
         "lines": [
-          "60 = 45 + 15",
-          "15 / 60 = 25%"
-        ]
+          "Founders vs angels: 2m / 2.5m = 80%, 0.5m / 2.5m = 20%",
+          "Series A post-money = 12 + 8 = 20 → VC fund 8 / 20 = 40%, old owners 60%",
+          "Founders = 80% × 60% = 48%, angels = 20% × 60% = 12%"
+        ],
+        "result": "Before Series B: founders 48%, angels 12%, Series A fund 40%"
       },
       {
-        "title": "Dilution",
-        "why": "The old owners keep 75% of the firm in the same proportions as before.",
+        "title": "Post-money valuation",
+        "why": "The pre-money valuation is what the firm is worth before the new cash comes in; the new money is added on top.",
         "lines": [
-          "48% × 0.75 = 36%",
-          "36% × 60 = 21.6"
+          "Post-money = pre-money + new money",
+          "Post-money = 45 + 15 = 60"
         ],
-        "result": "Founders 36%, worth EUR 21.6m"
+        "result": "Post-money valuation = EUR 60m"
+      },
+      {
+        "title": "Share of the new investors",
+        "why": "The new investors own the fraction of the post-money value that their money represents.",
+        "lines": [
+          "New investors' share = 15 / 60 = 0.25"
+        ],
+        "result": "New investors' share = 25%"
+      },
+      {
+        "title": "Dilution of all old owners",
+        "why": "The old owners together keep 75% of the firm, in the same proportions as before. So every old stake is multiplied by 0.75 – nobody loses 25 percentage points.",
+        "lines": [
+          "Founders: 48% × 0.75 = 36%"
+        ],
+        "table": {
+          "head": [
+            "Owner",
+            "Before Series B",
+            "× 0.75",
+            "After Series B"
+          ],
+          "rows": [
+            [
+              "Founders",
+              "48%",
+              "",
+              "36%"
+            ],
+            [
+              "Angels",
+              "12%",
+              "",
+              "9%"
+            ],
+            [
+              "Series A fund",
+              "40%",
+              "",
+              "30%"
+            ],
+            [
+              "Series B investors",
+              "–",
+              "",
+              "25%"
+            ],
+            [
+              "Total",
+              "100%",
+              "",
+              "100%"
+            ]
+          ]
+        },
+        "result": "Founders' stake = 36%"
+      },
+      {
+        "title": "Value of the founders' shares",
+        "why": "Value = stake × post-money valuation. Compare it with the value before the round: the new investors pay a fair price, so the founders' stake shrinks but its value does not.",
+        "lines": [
+          "After: 36% × 60 = 21.6",
+          "Before: 48% × 45 (pre-money) = 21.6"
+        ],
+        "result": "Founders' shares are worth EUR 21.6m – a smaller slice of a bigger cake"
       }
     ],
     "pitfalls": [
-      "Subtracting 25 percentage points from the founders' stake instead of scaling all old stakes by 0.75."
+      "Subtracting 25 percentage points from the founders' stake (48% − 25% = 23%) instead of scaling all old stakes by 0.75.",
+      "Dividing by the pre-money valuation (15 / 45 = 33.3%) – the new investors' share is based on the post-money value.",
+      "Valuing the founders' stake with the pre-money valuation (36% × 45 = 16.2) – after the round the firm is worth 60.",
+      "Thinking dilution destroys the founders' wealth: at a fair price the value of their shares stays at EUR 21.6m."
     ]
   },
   {
@@ -281,19 +352,78 @@
     "case": "l11-auction",
     "steps": [
       {
-        "title": "First-day return",
+        "title": "Offer price from part (a)",
+        "why": "In an auction IPO all winning bidders pay the same price: the highest price at which the cumulative demand covers the 1.2 million shares offered.",
         "lines": [
-          "33.55 / 30.50 − 1"
+          "At 31.00 only 800,000 shares are demanded – not enough",
+          "At 30.50 the demand reaches 1,300,000 ≥ 1,200,000"
         ],
-        "result": "10.00%"
+        "table": {
+          "head": [
+            "Price (EUR)",
+            "Cumulative shares"
+          ],
+          "rows": [
+            [
+              "32.00",
+              "150,000"
+            ],
+            [
+              "31.50",
+              "400,000"
+            ],
+            [
+              "31.00",
+              "800,000"
+            ],
+            [
+              "30.50",
+              "1,300,000"
+            ]
+          ]
+        },
+        "result": "Offer price = EUR 30.50"
+      },
+      {
+        "title": "First-day return",
+        "why": "The first-day return is what an IPO investor earns by buying at the offer price and selling at the first closing price.",
+        "lines": [
+          "First-day return = P_close / P_offer − 1",
+          "= 33.55 / 30.50 − 1 = 1.1000 − 1"
+        ],
+        "result": "First-day return = 10.00%"
       },
       {
         "title": "Money left on the table",
+        "why": "The market values each share at EUR 33.55, but Brevo sold it for EUR 30.50. The difference on every share sold goes to the IPO investors instead of the firm.",
         "lines": [
-          "1.2m × 3.05"
+          "Underpricing per share = 33.55 − 30.50 = 3.05",
+          "Money left on the table = 1.2m × 3.05 = 3.66m"
         ],
-        "result": "EUR 3.66m"
+        "result": "Money left on the table = EUR 3.66m"
+      },
+      {
+        "title": "Put it in perspective",
+        "why": "Underpricing is a cost of going public on top of the underwriter's spread.",
+        "lines": [
+          "Gross proceeds = 1.2m × 30.50 = 36.6m",
+          "Underwriter's spread = 7% × 36.6m = 2.562m",
+          "Total cost ≈ 2.562m + 3.66m = 6.22m"
+        ],
+        "result": "Underpricing costs Brevo more than the underwriter's fee"
+      },
+      {
+        "title": "Why IPOs are underpriced",
+        "why": "Winner's curse: uninformed investors get many shares exactly in the bad IPOs, so they only take part if IPOs are underpriced on average. The underwriter also prefers a lower price because it reduces the risk of unsold shares.",
+        "lines": [],
+        "result": ""
       }
+    ],
+    "pitfalls": [
+      "Taking the highest bid (EUR 32) as the offer price – everyone pays the clearing price of EUR 30.50.",
+      "Dividing by the closing price ((33.55 − 30.50) / 33.55 = 9.09%) – returns are measured on the price paid.",
+      "Multiplying the underpricing by all bids (1.3m or more) – only the 1.2 million shares sold count.",
+      "Deducting the underwriter's spread from the money left on the table – it is a separate cost."
     ]
   },
   {
@@ -403,21 +533,79 @@
     ],
     "steps": [
       {
-        "title": "Value after the issue",
+        "title": "Before the issue",
+        "why": "The firm's only asset is worth EUR 200 and is shared by 40 shares.",
         "lines": [
-          "200 + 120 = 320",
-          "320 / 80 shares"
+          "P = 200 / 40 = 5"
         ],
-        "result": "EUR 4.00"
+        "result": "Share price before = EUR 5"
+      },
+      {
+        "title": "Cash raised",
+        "why": "The firm keeps the cash, so the firm's value rises by exactly the amount raised.",
+        "lines": [
+          "New money = 40 new shares × 3 = 120",
+          "Firm value after = 200 + 120 = 320"
+        ],
+        "result": "Firm value after the issue = EUR 320"
+      },
+      {
+        "title": "Price after the issue",
+        "why": "Old and new shares are identical claims, so they must trade at the same price.",
+        "lines": [
+          "Shares after = 40 + 40 = 80",
+          "P = 320 / 80 = 4"
+        ],
+        "result": "Share price after the issue = EUR 4.00"
       },
       {
         "title": "Who gains, who loses",
+        "why": "Selling shares below their value of EUR 5 hands part of the old shareholders' wealth to the new ones. The firm as a whole creates no value – the gains and losses add up to zero.",
         "lines": [
-          "Old: 40 × 4 = 160 vs 200 → −40",
-          "New: 160 − 120 = +40"
+          "Old: 40 × 4 = 160 instead of 200 → −40",
+          "New: shares worth 40 × 4 = 160 for 120 paid → +40"
         ],
-        "result": "Old shareholders lose EUR 40"
+        "table": {
+          "head": [
+            "",
+            "Before / paid",
+            "After",
+            "Change"
+          ],
+          "rows": [
+            [
+              "Old shareholders (40 shares)",
+              "200",
+              "160",
+              "−40"
+            ],
+            [
+              "New shareholders (40 shares)",
+              "120",
+              "160",
+              "+40"
+            ],
+            [
+              "Total",
+              "320",
+              "320",
+              "0"
+            ]
+          ]
+        },
+        "result": "Old shareholders lose EUR 40 (EUR 1 per share)"
+      },
+      {
+        "title": "How to avoid the transfer",
+        "why": "In a rights offer the new shares are offered to the old shareholders first. If they buy them, the 'gain' of the new shareholders goes to themselves, and the low issue price no longer matters.",
+        "lines": [],
+        "result": ""
       }
+    ],
+    "pitfalls": [
+      "Leaving the price at EUR 5 – the new shares are sold below value, so the price must fall.",
+      "Forgetting the EUR 120 of new cash (200 / 80 = 2.50) – the firm keeps the money.",
+      "Reporting the loss per share (EUR 1) when the total loss of the old shareholders (EUR 40) is asked."
     ]
   },
   {

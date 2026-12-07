@@ -36,24 +36,42 @@
   ],
   "steps": [
    {
-    "title": "Beta",
-    "why": "Only the part of Merck's volatility that is correlated with the market counts.",
+    "title": "Beta from correlation and volatilities",
+    "why": "Beta measures only the part of Merck's risk that moves with the market: the correlation picks that part out of Merck's total volatility, scaled by the market's volatility.",
     "lines": [
-     "β = ρ × σ_i/σ_M = 0.051 × 18.2/13.8"
+     "β = ρ × σ_i / σ_M"
+    ],
+    "result": ""
+   },
+   {
+    "title": "(a) Compute beta",
+    "why": "",
+    "lines": [
+     "β = 0.051 × 18.2% / 13.8%",
+     "β = 0.051 × 1.3188 = 0.0673"
     ],
     "result": "β = 0.067"
    },
    {
-    "title": "CAPM",
+    "title": "(b) Expected return under the CAPM",
+    "why": "",
     "lines": [
-     "E[R] = 2.3% + 0.06726 × (7.2% − 2.3%)"
+     "Market risk premium = 7.2% − 2.3% = 4.9%",
+     "E[R] = 2.3% + 0.0673 × 4.9% = 2.3% + 0.33%"
     ],
     "result": "E[R] = 2.63%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Merck is quite volatile (18.2%), but almost none of that risk is related to the market (ρ = 0.051). Diversified investors can get rid of it, so they require barely more than the risk-free rate.",
+    "lines": [],
+    "result": ""
    }
   ],
   "case": "qz-t4-q1",
   "pitfalls": [
-   "Using σ_i/σ_M (1.32) as beta – that ignores the very low correlation."
+   "Using σ_i/σ_M (1.32) as beta – that ignores the very low correlation.",
+   "Multiplying beta with the market return 7.2% instead of the premium 4.9%."
   ]
  },
  {
@@ -86,14 +104,41 @@
   ],
   "steps": [
    {
-    "title": "Sharpe ratio",
+    "title": "What the Sharpe ratio measures",
+    "why": "The Sharpe ratio is the excess return over the risk-free rate per unit of volatility – the reward for each unit of risk.",
     "lines": [
-     "(19.1% − 4.7%)/21.5%"
+     "SR = (E[R] − r_f) / σ"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Excess return",
+    "why": "",
+    "lines": [
+     "19.1% − 4.7% = 14.4%"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Sharpe ratio",
+    "why": "",
+    "lines": [
+     "SR = 14.4% / 21.5%"
     ],
     "result": "SR = 0.670"
+   },
+   {
+    "title": "Why it matters",
+    "why": "If no portfolio has a higher Sharpe ratio, Optima is the efficient (tangent) portfolio. Every other asset's required return can then be measured against Optima – that is what parts (b) and (c) use.",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t4-q2"
+  "case": "qz-t4-q2",
+  "pitfalls": [
+   "Forgetting to subtract the risk-free rate (19.1 / 21.5 = 0.888).",
+   "Dividing by the variance instead of the volatility."
+  ]
  },
  {
   "type": "short",
@@ -125,23 +170,45 @@
   ],
   "steps": [
    {
-    "title": "Required return condition",
+    "title": "Condition if Optima is efficient",
+    "why": "If Optima is the efficient portfolio, every asset's risk premium equals its beta with Optima times Optima's risk premium. The beta can be written as ρ × σ_i / σ_Opt.",
     "lines": [
-     "If Optima is efficient: E[R_i] − r_f = β_i^Opt × (E[R_Opt] − r_f), with β = ρ σ_i/σ_Opt",
-     "⇒ (E[R_i] − r_f)/σ_i = ρ × Sharpe_Opt"
+     "E[R_i] − r_f = β_i × (E[R_Opt] − r_f)",
+     "β_i = ρ × σ_i / σ_Opt"
     ],
-    "result": "ρ = Sharpe_eBay/Sharpe_Opt"
+    "result": ""
    },
    {
-    "title": "Plug in",
+    "title": "Rearrange to Sharpe ratios",
+    "why": "Divide both sides by σ_i: an asset's Sharpe ratio equals its correlation with the efficient portfolio times the efficient portfolio's Sharpe ratio.",
     "lines": [
-     "Sharpe_eBay = (9.3 − 4.7)/38.9 = 0.11825",
-     "ρ = 0.11825/0.66977"
+     "(E[R_i] − r_f) / σ_i = ρ × (E[R_Opt] − r_f) / σ_Opt",
+     "ρ = Sharpe_eBay / Sharpe_Opt"
+    ],
+    "result": ""
+   },
+   {
+    "title": "eBay's Sharpe ratio",
+    "why": "",
+    "lines": [
+     "Sharpe_eBay = (9.3% − 4.7%) / 38.9% = 4.6 / 38.9 = 0.1183"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Required correlation",
+    "why": "",
+    "lines": [
+     "ρ = 0.1183 / 0.6698"
     ],
     "result": "ρ = 0.177"
    }
   ],
-  "case": "qz-t4-q2"
+  "case": "qz-t4-q2",
+  "pitfalls": [
+   "Inverting the ratio (Sharpe_Opt / Sharpe_eBay = 5.66) – a correlation cannot exceed 1.",
+   "Forgetting to subtract r_f in eBay's Sharpe ratio (9.3 / 38.9 = 0.239)."
+  ]
  },
  {
   "type": "short",
@@ -173,15 +240,33 @@
   ],
   "steps": [
    {
-    "title": "Sharpe ratio = ρ × Sharpe of the efficient portfolio",
-    "why": "Any asset's Sharpe ratio equals its correlation with the efficient portfolio times the efficient portfolio's Sharpe ratio.",
+    "title": "The rule from part (b)",
+    "why": "If Optima is efficient, any asset's Sharpe ratio is its correlation with Optima times Optima's Sharpe ratio. The part of an asset's risk that is not correlated with Optima earns no reward.",
     "lines": [
-     "0.77 × 0.66977"
+     "Sharpe_i = ρ_i,Opt × Sharpe_Opt"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Plug in",
+    "why": "",
+    "lines": [
+     "Sharpe_eBay Fund = 0.77 × 0.6698"
     ],
     "result": "SR = 0.516"
+   },
+   {
+    "title": "Check",
+    "why": "The Sharpe ratio is below Optima's (0.670), as it must be: no portfolio beats the efficient one, and only a correlation of 1 would match it.",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t4-q2"
+  "case": "qz-t4-q2",
+  "pitfalls": [
+   "Dividing by the correlation (0.6698 / 0.77 = 0.87) – that would beat the efficient portfolio.",
+   "Using the correlation itself (0.77) as the Sharpe ratio."
+  ]
  },
  {
   "type": "short",
@@ -220,22 +305,67 @@
   ],
   "steps": [
    {
-    "title": "Expected return",
+    "title": "Weights",
+    "why": "The two groups contain all stocks and have equal total value, so the market portfolio is 50% value and 50% growth.",
     "lines": [
-     "0.5 × 10% + 0.5 × 19%"
+     "w_V = 0.5, w_G = 0.5"
     ],
-    "result": "14.50%"
+    "result": ""
    },
    {
-    "title": "Volatility",
+    "title": "Expected return of the market",
+    "why": "",
     "lines": [
-     "σ² = 0.5² × 13² + 0.5² × 28² + 2 × 0.5 × 0.5 × 0.5 × 13 × 28",
-     "= 42.25 + 196 + 91 = 329.25 (%²)"
+     "E[R_M] = 0.5 × 10% + 0.5 × 19%"
+    ],
+    "result": "E[R_M] = 14.50%"
+   },
+   {
+    "title": "Variance – term by term",
+    "why": "Here we compute in percent, so the variance comes out in %².",
+    "lines": [
+     "σ_M² = 42.25 + 196 + 91 = 329.25 (%²)"
+    ],
+    "table": {
+     "head": [
+      "Term",
+      "Calculation",
+      "Value (%²)"
+     ],
+     "rows": [
+      [
+       "w_V² σ_V²",
+       "0.5² × 13²",
+       "42.25"
+      ],
+      [
+       "w_G² σ_G²",
+       "0.5² × 28²",
+       "196.00"
+      ],
+      [
+       "2 w_V w_G ρ σ_V σ_G",
+       "2 × 0.5 × 0.5 × 0.5 × 13 × 28",
+       "91.00"
+      ]
+     ]
+    },
+    "result": ""
+   },
+   {
+    "title": "Volatility of the market",
+    "why": "",
+    "lines": [
+     "σ_M = √329.25 = 18.15"
     ],
     "result": "σ_M = 18.15%"
    }
   ],
-  "case": "qz-t4-q3"
+  "case": "qz-t4-q3",
+  "pitfalls": [
+   "Averaging the volatilities ((13% + 28%) / 2 = 20.5%) – correct only if ρ = 1.",
+   "Mixing units: if you work in decimals (0.13, 0.28) the variance is 0.032925, not 329.25."
+  ]
  },
  {
   "type": "short",
@@ -281,16 +411,59 @@
   ],
   "steps": [
    {
-    "title": "Sharpe ratios",
+    "title": "Sharpe ratio",
+    "why": "Excess return over the risk-free rate (2%) per unit of volatility.",
     "lines": [
-     "Value: (10 − 2)/13",
-     "Growth: (19 − 2)/28",
-     "Market: (14.50 − 2)/18.15"
+     "SR = (E[R] − r_f) / σ"
     ],
-    "result": "0.615, 0.607, 0.689"
+    "result": ""
+   },
+   {
+    "title": "Each portfolio",
+    "why": "",
+    "lines": [],
+    "table": {
+     "head": [
+      "Portfolio",
+      "E[R] − r_f",
+      "σ",
+      "Sharpe ratio"
+     ],
+     "rows": [
+      [
+       "Value stocks",
+       "10% − 2% = 8%",
+       "13%",
+       "0.615"
+      ],
+      [
+       "Growth stocks",
+       "19% − 2% = 17%",
+       "28%",
+       "0.607"
+      ],
+      [
+       "Market",
+       "14.5% − 2% = 12.5%",
+       "18.15%",
+       "0.689"
+      ]
+     ]
+    },
+    "result": "Value 0.615, growth 0.607, market 0.689"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The market has a higher Sharpe ratio than either part on its own: because ρ = 0.5 < 1, combining the two reduces risk more than it reduces return. Diversification improves the risk–return trade-off.",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t4-q3"
+  "case": "qz-t4-q3",
+  "pitfalls": [
+   "Forgetting to subtract the risk-free rate.",
+   "Using the weighted average of the volatilities (20.5%) for the market instead of 18.15%."
+  ]
  },
  {
   "type": "mc",

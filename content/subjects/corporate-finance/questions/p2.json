@@ -816,24 +816,63 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Weights",
+        "title": "Total investment",
+        "why": "",
         "lines": [
-          "Total = 2,000 + 1,000 = 3,000",
+          "2,000 + 1,000 = 3,000"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Portfolio weights",
+        "why": "A weight is the share of the total amount invested in each stock.",
+        "lines": [
           "xA = 2,000 / 3,000 = 2/3",
           "xB = 1,000 / 3,000 = 1/3"
-        ]
+        ],
+        "result": ""
       },
       {
         "title": "Expected return",
+        "why": "The expected return of a portfolio is the weighted average of the expected returns. The correlation and the volatilities play no role here.",
         "lines": [
-          "E = 2/3 × 8% + 1/3 × 20%",
-          "E = 5.33% + 6.67%"
+          "E = xA × E(RA) + xB × E(RB)",
+          "E = 2/3 × 8% + 1/3 × 20%"
         ],
+        "table": {
+          "head": [
+            "Stock",
+            "Weight",
+            "E(R)",
+            "Contribution"
+          ],
+          "rows": [
+            [
+              "A",
+              "2/3",
+              "8%",
+              "5.33%"
+            ],
+            [
+              "B",
+              "1/3",
+              "20%",
+              "6.67%"
+            ],
+            [
+              "Portfolio",
+              "1",
+              "",
+              "12.00%"
+            ]
+          ]
+        },
         "result": "Expected return = 12.00%"
       }
     ],
     "pitfalls": [
-      "Using equal weights (14%) – weight by the amounts invested."
+      "Using equal weights (14%) – weight by the amounts invested.",
+      "Bringing in the correlation of 0.4 – it matters for the volatility, not for the expected return."
     ]
   },
   {
@@ -865,25 +904,68 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Variance – term by term",
-        "why": "Var = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
+        "title": "The formula",
+        "why": "With a correlation below 1 the stocks partly offset each other, so the volatility is not simply the weighted average. Use the variance of a two-stock portfolio.",
         "lines": [
-          "xA² σA² = (2/3)² × 0.25² = 0.4444 × 0.0625 = 0.02778",
-          "xB² σB² = (1/3)² × 0.50² = 0.1111 × 0.25 = 0.02778",
-          "2 xA xB ρ σA σB = 2 × (2/3) × (1/3) × 0.4 × 0.25 × 0.50 = 0.02222",
+          "Var = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
+          "Weights from (a): xA = 2/3, xB = 1/3"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Variance – term by term",
+        "why": "Work in decimals (25% = 0.25) to avoid mixing units.",
+        "lines": [
           "Var = 0.02778 + 0.02778 + 0.02222 = 0.07778"
-        ]
+        ],
+        "table": {
+          "head": [
+            "Term",
+            "Calculation",
+            "Value"
+          ],
+          "rows": [
+            [
+              "xA² σA²",
+              "(2/3)² × 0.25² = 0.4444 × 0.0625",
+              "0.02778"
+            ],
+            [
+              "xB² σB²",
+              "(1/3)² × 0.50² = 0.1111 × 0.25",
+              "0.02778"
+            ],
+            [
+              "2 xA xB ρ σA σB",
+              "2 × 2/3 × 1/3 × 0.4 × 0.25 × 0.50",
+              "0.02222"
+            ]
+          ]
+        },
+        "result": "Variance = 0.07778"
       },
       {
         "title": "Volatility",
+        "why": "The volatility is the square root of the variance.",
         "lines": [
           "σ = √0.07778 = 0.2789"
         ],
         "result": "Volatility = 27.89%"
+      },
+      {
+        "title": "Diversification effect",
+        "why": "The weighted average of the volatilities would be 33.33%. Because ρ = 0.4 < 1, the portfolio is 5.44 percentage points less volatile.",
+        "lines": [
+          "2/3 × 25% + 1/3 × 50% = 33.33%",
+          "33.33% − 27.89% = 5.44 points"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Taking the weighted average of the volatilities (33.33%) – correct only if ρ = 1."
+      "Taking the weighted average of the volatilities (33.33%) – correct only if ρ = 1.",
+      "Forgetting the factor 2 in the covariance term (Var = 0.06667 → 25.82%).",
+      "Forgetting the square root and reporting the variance (7.78%) as volatility."
     ]
   },
   {
@@ -1143,16 +1225,69 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "Why unlever first",
+        "why": "The comparables have very different leverage (Music Star D/E = 2, VivaMo D/E = 0.09). Leverage raises the equity beta, so the equity betas mix business risk and financial risk. The asset beta keeps only the business risk.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "The formula",
+        "why": "No taxes and zero debt betas: the asset beta is the equity beta weighted with the equity share of firm value.",
+        "lines": [
+          "β_U = E/(D + E) × β_E + D/(D + E) × β_D",
+          "β_D = 0 → β_U = E/(D + E) × β_E"
+        ],
+        "result": ""
+      },
+      {
         "title": "Unlever each comparable",
-        "why": "With zero debt betas: β_U = E / (D + E) × β_E. Use the debt and equity values from the table.",
+        "why": "Use the debt and equity values from the table.",
         "lines": [
           "Music Star: 50 / (100 + 50) × 1.20 = 0.3333 × 1.20 = 0.4000",
           "Virtuoso: 200 / (75 + 200) × 0.80 = 0.7273 × 0.80 = 0.5818",
           "VivaMo: 110 / (10 + 110) × 0.60 = 0.9167 × 0.60 = 0.5500"
-        ]
+        ],
+        "table": {
+          "head": [
+            "Firm",
+            "β_E",
+            "D",
+            "E",
+            "E/(D + E)",
+            "β_U"
+          ],
+          "rows": [
+            [
+              "Music Star",
+              "1.20",
+              "100",
+              "50",
+              "0.3333",
+              "0.4000"
+            ],
+            [
+              "Virtuoso Instruments",
+              "0.80",
+              "75",
+              "200",
+              "0.7273",
+              "0.5818"
+            ],
+            [
+              "VivaMo",
+              "0.60",
+              "10",
+              "110",
+              "0.9167",
+              "0.5500"
+            ]
+          ]
+        },
+        "result": ""
       },
       {
         "title": "Average asset beta",
+        "why": "The private firm is in the same business, so its asset beta is estimated as the average of the comparables' asset betas.",
         "lines": [
           "(0.4000 + 0.5818 + 0.5500) / 3 = 1.5318 / 3"
         ],
@@ -1160,8 +1295,9 @@
       }
     ],
     "pitfalls": [
-      "Averaging the equity betas – the firms have very different leverage.",
-      "Using D/(D + E) instead of E/(D + E) as the multiplier."
+      "Averaging the equity betas (0.87) – the firms have very different leverage.",
+      "Using D/(D + E) instead of E/(D + E) as the multiplier.",
+      "Unlevering with the private firm's D/E of 1 – each comparable is unlevered with its own debt and equity."
     ]
   },
   {
@@ -1194,16 +1330,34 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Relever with the private firm's D/E = 1",
+        "title": "Asset beta from part (a)",
+        "why": "The asset beta is the risk of the business. Now add back the financial risk of the private firm's own leverage.",
         "lines": [
-          "β_E = β_U × (1 + D/E)",
+          "β_U = 0.5106"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Relevering formula",
+        "why": "With zero debt beta, all the business risk is carried by the equity. The less equity there is per unit of assets, the riskier it becomes: β_E = β_U × V/E = β_U × (1 + D/E).",
+        "lines": [
+          "β_E = β_U × (1 + D/E)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Plug in D/E = 1",
+        "why": "A D/E of 1 means half of the firm is financed with debt, so the equity carries the business risk on half the capital – its beta doubles.",
+        "lines": [
           "β_E = 0.5106 × (1 + 1) = 0.5106 × 2"
         ],
         "result": "Equity beta = 1.0212"
       }
     ],
     "pitfalls": [
-      "Using D/V = 0.5 in place of D/E = 1 (gives 0.766)."
+      "Using D/V = 0.5 in place of D/E = 1 (gives 0.766).",
+      "Dividing by (1 + D/E) as when unlevering (gives 0.255) – relevering must raise the beta.",
+      "Averaging the comparables' equity betas instead of relevering the asset beta."
     ]
   },
   {
@@ -1551,22 +1705,41 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "Where the value comes from",
+        "why": "Interest is tax-deductible. Every euro of interest lowers the tax bill by τ_C euros – that is the interest tax shield. Everything else stays the same, so the new loan adds the present value of these savings.",
+        "lines": [],
+        "result": ""
+      },
+      {
         "title": "Yearly tax shield",
+        "why": "",
         "lines": [
-          "Interest = 2% × 5bn = 0.1bn",
-          "Shield = 30% × 0.1bn = 0.03bn per year"
-        ]
+          "Interest = 2% × 5bn = 0.1bn per year",
+          "Tax shield = 30% × 0.1bn = 0.03bn per year"
+        ],
+        "result": "EUR 30m of taxes saved every year"
       },
       {
         "title": "Present value",
+        "why": "The bond is perpetual, so the shield is a perpetuity. It is as risky as the loan, so discount it at the loan's rate of 2%.",
         "lines": [
-          "0.03 / 2% = 1.5bn = τ_C × D"
+          "PV = 0.03bn / 2% = 1.5bn"
         ],
-        "result": "+EUR 1.5bn"
+        "result": "PV(tax shield) = EUR 1.5bn"
+      },
+      {
+        "title": "Shortcut for permanent debt",
+        "why": "The interest rate cancels out: PV = τ_C × r_D × D / r_D = τ_C × D.",
+        "lines": [
+          "PV = 30% × 5bn = 1.5bn"
+        ],
+        "result": "The loan raises firm value by EUR 1.5bn"
       }
     ],
     "pitfalls": [
-      "Adding the PV of all interest payments (5bn)."
+      "Adding the PV of all interest payments (5bn) – only the tax saved on the interest creates value.",
+      "Counting only one year's shield (EUR 0.03bn) – the debt is permanent, so is the shield.",
+      "Discounting the shield at a different rate (e.g. the cost of equity) although it is as risky as the loan."
     ]
   },
   {
@@ -1631,17 +1804,52 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Theoretical ex-rights price",
-        "why": "Old value plus money raised, spread over all shares: per block of 1 old + 3 new shares.",
+        "title": "Look at one block of shares",
+        "why": "Each existing share comes with the right to buy three new shares. So consider one old share plus the three new shares it can buy: after the issue they are four identical shares.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "Value of the block after the issue",
+        "why": "In perfect markets the old share keeps its value of EUR 4.296, and the firm receives EUR 1.17 for every new share.",
         "lines": [
-          "P = (1 × 4.296 + 3 × 1.17) / 4",
-          "= 7.806 / 4"
+          "1 old share: 4.296",
+          "Cash raised: 3 × 1.17 = 3.51",
+          "Total: 4.296 + 3.51 = 7.806"
         ],
-        "result": "EUR 1.9515"
+        "result": ""
+      },
+      {
+        "title": "Theoretical ex-rights price",
+        "why": "The value is spread over the four shares.",
+        "lines": [
+          "P = (1 × 4.296 + 3 × 1.17) / 4 = 7.806 / 4"
+        ],
+        "result": "Share price after the rights issue = EUR 1.9515"
+      },
+      {
+        "title": "Check for the whole firm",
+        "why": "The same price follows from firm-wide totals.",
+        "lines": [
+          "Shares after = 643m × 4 = 2,572m",
+          "Value = 643m × 4.296 + 643m × 3 × 1.17 = 2,762.3m + 2,256.9m = 5,019.2m",
+          "5,019.2m / 2,572m = 1.9515 ✓"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Why shareholders do not lose",
+        "why": "The price falls a lot, but the right is worth exactly the difference: a shareholder who sells the right gets 4.296 − 1.9515 = 2.3445, and one who exercises pays 3 × 1.17 for shares worth 3 × 1.9515. Either way, wealth stays the same.",
+        "lines": [
+          "Value of the rights per old share = 3 × (1.9515 − 1.17) = 2.3445"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Using 3 old shares for 1 new one – here each existing share gives the right to buy three new shares."
+      "Using 3 old shares for 1 new one – here each existing share gives the right to buy three new shares.",
+      "Averaging the two prices with equal weight ((4.296 + 1.17) / 2 = 2.733) – there are three new shares per old share.",
+      "Concluding that shareholders lose 55% of their wealth – the rights make up for the price drop."
     ]
   },
   {

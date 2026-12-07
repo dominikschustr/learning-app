@@ -29,25 +29,44 @@
   ],
   "steps": [
    {
-    "title": "Equity after the repurchase",
+    "title": "Size of the repurchase",
+    "why": "The repurchase is financed with the new debt and with cash.",
     "lines": [
-     "Repurchase = 35.96 + 13 = $48.96m",
+     "Repurchase = 35.96 + 13 = $48.96m"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Equity after the repurchase",
+    "why": "In perfect markets the shares are bought back at a fair price, so equity falls by the amount spent.",
+    "lines": [
      "E = 170 − 48.96"
     ],
     "result": "E = $121.04m"
    },
    {
-    "title": "Beta of equity",
-    "why": "Paying out cash removes a zero-beta asset and adding risk-free debt adds a zero-beta claim – both raise the equity beta.",
+    "title": "What stays the same",
+    "why": "The equity holders bear all the risk of the operating assets, because risk-free debt and cash both have a beta of 0. The operating assets do not change, so the euro amount of systematic risk borne by the equity, β_E × E, stays the same.",
     "lines": [
-     "Risk-free debt and cash both have beta 0, and the operating assets are unchanged",
-     "⇒ β_E × E stays constant: 1.80 × 170 = β_E,new × 121.04"
+     "β_E × E + β_D × D = β_A × A + β_cash × cash",
+     "β_D = β_cash = 0 → β_E × E = β_A × A = constant"
+    ],
+    "result": ""
+   },
+   {
+    "title": "New equity beta",
+    "why": "",
+    "lines": [
+     "1.80 × 170 = β_E,new × 121.04",
+     "β_E,new = 306 / 121.04"
     ],
     "result": "β_E = 2.53"
    }
   ],
   "pitfalls": [
-   "Forgetting the $13 million of cash: using cash also makes the equity riskier."
+   "Forgetting the $13 million of cash: using cash also makes the equity riskier.",
+   "Assuming the beta stays at 1.80 – less equity has to carry the same risk.",
+   "Subtracting only the new debt (170 − 35.96) from equity."
   ]
  },
  {
@@ -237,14 +256,33 @@
   ],
   "steps": [
    {
-    "title": "P/E",
+    "title": "Forward P/E",
+    "why": "The forward P/E compares today's share price with next year's expected earnings per share.",
     "lines": [
-     "45/7.8111"
+     "Forward P/E = P / expected EPS"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Plug in",
+    "why": "The price stays at $45 (perfect markets: the recapitalization does not change the share price). Expected EPS after the recapitalization is $7.81.",
+    "lines": [
+     "P/E = 45 / 7.81"
     ],
     "result": "P/E = 5.76"
+   },
+   {
+    "title": "Why the P/E falls",
+    "why": "Leverage raises the expected EPS, but it also makes the earnings riskier. Investors require a higher return on the levered equity and therefore pay less per dollar of expected earnings. A lower P/E here signals more risk, not a cheaper stock.",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t8b-yerba"
+  "case": "qz-t8b-yerba",
+  "pitfalls": [
+   "Inverting the ratio (7.81 / 45 = 0.17).",
+   "Reading the lower P/E as a bargain – the shares are riskier, not undervalued."
+  ]
  },
  {
   "type": "mc",
@@ -414,15 +452,44 @@
   ],
   "steps": [
    {
-    "title": "Risk-free debt: σ_E = σ_A × V/E",
+    "title": "How leverage scales risk",
+    "why": "The bank's assets earn R_A, and the debt rate is fixed at 4.1%. Every fluctuation in the asset return therefore falls entirely on the equity, which is only a small part of the capital.",
     "lines": [
-     "Before: 0.21% × 100/1.6 = 0.21% × 62.5",
-     "After: 0.21% × 100/3.2 = 0.21% × 31.25"
+     "R_E = R_A + D/E × (R_A − r_D)",
+     "r_D fixed → σ_E = (1 + D/E) × σ_A = V/E × σ_A"
     ],
-    "result": "13.125% → 6.5625%"
+    "result": ""
+   },
+   {
+    "title": "Before: 1.6% equity",
+    "why": "",
+    "lines": [
+     "V/E = 100 / 1.6 = 62.5",
+     "σ_E = 0.21% × 62.5"
+    ],
+    "result": "ROE volatility before = 13.125% ≈ 13.13%"
+   },
+   {
+    "title": "After: 3.2% equity",
+    "why": "",
+    "lines": [
+     "V/E = 100 / 3.2 = 31.25",
+     "σ_E = 0.21% × 31.25"
+    ],
+    "result": "ROE volatility after = 6.5625% ≈ 6.56%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Doubling the equity share halves the leverage factor and therefore halves the risk of the shareholders' return. That is why higher capital requirements make banks safer – and, in perfect markets, lower the return shareholders require.",
+    "lines": [],
+    "result": ""
    }
   ],
-  "case": "qz-t8b-bank"
+  "case": "qz-t8b-bank",
+  "pitfalls": [
+   "Using D/E (61.5) instead of V/E (62.5) as the multiplier.",
+   "Leaving the volatility unchanged – less leverage means less risk for the equity."
+  ]
  },
  {
   "type": "mc",

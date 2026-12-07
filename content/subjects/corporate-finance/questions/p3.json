@@ -785,26 +785,44 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "Why the adjusted close",
+        "why": "The close shows only the price. Lumen paid dividends, and the adjusted close builds them in as if they were reinvested in the share. Its change is the total return of a shareholder.",
+        "lines": [],
+        "result": ""
+      },
+      {
         "title": "Return over four years",
-        "why": "Adjusted prices already contain all reinvested dividends, so you can compare the first and the last adjusted price directly – no need to chain yearly returns.",
+        "why": "With adjusted prices you can compare the first and the last value directly – no need to chain yearly returns.",
         "lines": [
-          "49.20 / 36.12 − 1 = 1.3621 − 1"
+          "49.20 / 36.12 = 1.3621",
+          "1.3621 − 1 = 0.3621"
         ],
         "result": "Return over four years = 36.21%"
       },
       {
         "title": "Geometric average",
-        "why": "4th root of the growth factor (4 years).",
+        "why": "Find the constant yearly return that turns 1 into 1.3621 over four years: take the 4th root of the growth factor.",
         "lines": [
-          "1.3621^(1/4) = 1.0803",
-          "1.0803 − 1"
+          "(1 + r)^4 = 1.3621",
+          "1 + r = 1.3621^(1/4) = 1.0803",
+          "r = 1.0803 − 1"
         ],
         "result": "Geometric average = 8.03% per year"
+      },
+      {
+        "title": "Check",
+        "why": "",
+        "lines": [
+          "1.0803^4 = 1.3621 ✓",
+          "With the close only: 49.20 / 42.00 − 1 = 17.14% – the dividends make up the rest"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
       "Using the normal close (49.20 / 42.00) – that ignores the dividends.",
-      "Dividing 36.21% by 4 instead of taking the 4th root."
+      "Dividing 36.21% by 4 (9.05%) instead of taking the 4th root.",
+      "Counting five years because the table has five dates – there are four years between them."
     ]
   },
   {
@@ -1177,24 +1195,50 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Beta",
+        "title": "Beta from volatility and correlation",
+        "why": "Beta measures only the part of Kappa's risk that moves with the market: the correlation picks that part out of the total volatility, scaled by the market's volatility.",
         "lines": [
-          "β = ρ × σ_K / σ_M = 0.6 × 30% / 18%",
-          "β = 0.6 × 1.6667"
+          "β = Cov(R_K, R_M) / σ_M² = ρ × σ_K / σ_M"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Compute beta",
+        "why": "",
+        "lines": [
+          "β = 0.6 × 30% / 18%",
+          "β = 0.6 × 1.6667 = 1.00"
         ],
         "result": "Beta = 1.00"
       },
       {
-        "title": "Required return (CAPM)",
+        "title": "Market risk premium",
+        "why": "",
         "lines": [
-          "Market risk premium = 9% − 3% = 6%",
+          "E(R_M) − rf = 9% − 3% = 6%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Required return (CAPM)",
+        "why": "With a beta of 1 Kappa has the same systematic risk as the market, so it must earn the market return.",
+        "lines": [
+          "r = rf + β × (E(R_M) − rf)",
           "r = 3% + 1.0 × 6%"
         ],
         "result": "Required return = 9.00%"
+      },
+      {
+        "title": "Note on total risk",
+        "why": "Kappa is much more volatile than the market (30% vs 18%), but its correlation with the market is only 0.6: much of its risk is diversifiable and not rewarded. The analyst's 11% would mean an alpha of 2%.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Using σ_K / σ_M = 1.67 as beta without the correlation."
+      "Using σ_K / σ_M = 1.67 as beta without the correlation.",
+      "Using the correlation alone (0.6) as beta.",
+      "Putting the analyst's 11% into the CAPM – the required return comes from beta, not from forecasts."
     ]
   },
   {
@@ -1348,22 +1392,50 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Unlevered cost of capital",
-        "why": "Same weights, but with the pre-tax cost of debt – r_U is the return on the assets.",
+        "title": "What r_U measures",
+        "why": "The unlevered cost of capital is the return required on Orion's assets – what investors would require if the firm had no debt. It is the weighted average of the returns of all investors, with the pre-tax cost of debt.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "Weights",
+        "why": "",
         "lines": [
-          "r_U = 0.6 × 11% + 0.4 × 5%",
-          "r_U = 6.6% + 2.0%"
+          "V = 600 + 400 = 1,000",
+          "E/V = 0.6",
+          "D/V = 0.4"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Unlevered cost of capital",
+        "why": "",
+        "lines": [
+          "r_U = E/V × r_E + D/V × r_D",
+          "r_U = 0.6 × 11% + 0.4 × 5% = 6.6% + 2.0%"
         ],
         "result": "r_U = 8.60%"
       },
       {
+        "title": "Compare with the WACC",
+        "why": "The WACC uses the after-tax cost of debt: it includes the value of the interest tax shield.",
+        "lines": [
+          "WACC = 0.6 × 11% + 0.4 × 5% × (1 − 25%) = 6.6% + 1.5% = 8.10%",
+          "Difference: 0.4 × 5% × 25% = 0.5 points = tax shield"
+        ],
+        "result": ""
+      },
+      {
         "title": "Which rate for an all-equity project?",
-        "why": "The WACC contains the interest tax shield. A project financed with equity only has no tax shield, so it must be discounted at r_U.",
-        "result": "Use 8.60%, not the WACC of 8.10%"
+        "why": "A project financed only with equity generates no interest and therefore no tax shield. Discounting it at the WACC would credit it with a benefit it does not have and make it look too valuable.",
+        "lines": [],
+        "result": "Use r_U = 8.60%, not the WACC of 8.10%"
       }
     ],
     "pitfalls": [
-      "Using the WACC for a project that is not financed with debt."
+      "Using the WACC for a project that is not financed with debt.",
+      "Using the after-tax cost of debt in r_U (gives the WACC of 8.10%).",
+      "Using the cost of equity (11%) for the all-equity project – Orion's equity is levered and riskier than the assets."
     ]
   },
   {

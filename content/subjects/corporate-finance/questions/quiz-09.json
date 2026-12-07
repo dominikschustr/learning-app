@@ -352,22 +352,44 @@
   ],
   "steps": [
    {
-    "title": "After-tax interest",
+    "title": "Extra interest",
+    "why": "",
     "lines": [
-     "Net income falls by interest × (1 − τ) = 5.3 × 0.7"
+     "Interest expense rises by $5.3m"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Tax saving on the interest",
+    "why": "Interest is tax-deductible: taxable income falls by $5.3m, so taxes fall by 30% of that.",
+    "lines": [
+     "Tax saving = 30% × 5.3 = 1.59"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Change in net income",
+    "why": "Net income falls by the interest minus the tax saving, i.e. by the after-tax interest.",
+    "lines": [
+     "Δ Net income = −5.3 × (1 − 30%) = −5.3 + 1.59 = −3.71"
     ],
     "result": "−$3.71m"
    },
    {
     "title": "New net income",
-    "why": "Interest is tax-deductible, so net income falls by less than the interest.",
+    "why": "",
     "lines": [
      "20.37 − 3.71"
     ],
     "result": "$16.66m"
    }
   ],
-  "case": "qz-t9-grommit"
+  "case": "qz-t9-grommit",
+  "pitfalls": [
+   "Subtracting the full interest (20.37 − 5.3 = 15.07) – the tax saving offsets part of it.",
+   "Subtracting only the tax saving (20.37 − 1.59).",
+   "Adjusting the free cash flow ($10.19m) instead of net income."
+  ]
  },
  {
   "type": "mc",

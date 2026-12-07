@@ -44,23 +44,49 @@
     ],
     "steps": [
       {
-        "title": "Ex-dividend price",
-        "why": "A buyer on the ex-date no longer receives the dividend. If the price fell by less, buying the day before and selling the day after would be free money.",
+        "title": "What changes on the ex-dividend date",
+        "why": "Whoever owns the share before the ex-dividend date receives the dividend; whoever buys on or after it does not. The day before, the price of EUR 50 therefore pays for two things: the share and the claim to EUR 2.50 in cash.",
         "lines": [
-          "P_ex = 50 − 2.50"
+          "Cum-dividend: share + dividend claim = 50",
+          "Ex-dividend: share only"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Ex-dividend price",
+        "why": "In a perfect market the price falls by exactly the dividend. If it fell by less, you could buy the day before, collect the dividend and sell the day after at a profit; if it fell by more, the opposite trade would pay.",
+        "lines": [
+          "P_ex = P_cum − Div",
+          "P_ex = 50 − 2.50 = 47.50",
+          "Check – shareholder wealth: 47.50 (share) + 2.50 (cash) = 50, unchanged"
         ],
         "result": "P_ex = EUR 47.50"
       },
       {
-        "title": "Ratios",
+        "title": "Dividend yield",
+        "why": "The dividend yield relates the dividend to the price you pay for the share. The question asks for the cum-dividend price, i.e. EUR 50.",
         "lines": [
-          "Dividend yield = 2.50 / 50 = 5%",
-          "Payout ratio = 2.50 / 4 = 62.5%"
-        ]
+          "Dividend yield = Div / P_cum",
+          "Dividend yield = 2.50 / 50 = 0.05"
+        ],
+        "result": "Dividend yield = 5.00%"
+      },
+      {
+        "title": "Payout ratio",
+        "why": "The payout ratio is the share of earnings paid out as dividend; the rest is retained in the firm.",
+        "lines": [
+          "Payout ratio = Div / EPS",
+          "Payout ratio = 2.50 / 4 = 0.625",
+          "Retained per share = 4 − 2.50 = 1.50 (37.5%)"
+        ],
+        "result": "Payout ratio = 62.50%"
       }
     ],
     "pitfalls": [
-      "Letting the price fall on the payment date – it falls on the ex-dividend date."
+      "Letting the price fall on the payment date – it falls on the ex-dividend date.",
+      "Using the ex-dividend price for the yield (2.50 / 47.50 = 5.26%) – the question asks for the cum-dividend price.",
+      "Inverting the payout ratio (4 / 2.50 = 160%) – it is dividend over earnings.",
+      "Thinking shareholders lose EUR 2.50: the price drop is exactly offset by the cash they receive."
     ]
   },
   {
@@ -111,27 +137,103 @@
     "case": "l10-sunvale",
     "steps": [
       {
-        "title": "(a) Dividend",
+        "title": "Split today's equity value",
+        "why": "Before the payout the share price of EUR 30 stands for two things: the operating business and the spare cash. Splitting the value shows what leaves the firm with the payout.",
         "lines": [
-          "Div = 15 / 5 = 3 per share",
-          "Equity after = 150 − 15 = 135; 5m shares",
-          "P = 135 / 5"
+          "Cash per share = 15 / 5 = 3",
+          "Operating business = 150 − 15 = 135, per share 135 / 5 = 27"
         ],
-        "result": "(a) EUR 27"
+        "table": {
+          "head": [
+            "",
+            "Total (EUR m)",
+            "Per share (EUR)"
+          ],
+          "rows": [
+            [
+              "Operating business",
+              "135",
+              "27"
+            ],
+            [
+              "Spare cash",
+              "15",
+              "3"
+            ],
+            [
+              "Equity",
+              "150",
+              "30"
+            ]
+          ]
+        },
+        "result": "EUR 30 = EUR 27 business + EUR 3 cash per share"
       },
       {
-        "title": "(b) Repurchase",
-        "why": "The firm buys at the market price of EUR 30.",
+        "title": "(a) Dividend of EUR 15m",
+        "why": "The cash goes to the shareholders, the number of shares stays at 5 million. Only the business is left in the firm.",
         "lines": [
-          "Shares bought = 15 / 30 = 0.5m",
-          "Shares left = 4.5m",
-          "P = 135 / 4.5"
+          "Div = 15m / 5m shares = 3 per share",
+          "Equity after = 150 − 15 = 135",
+          "P = 135 / 5 = 27  (= 30 − 3)",
+          "Shareholder wealth: 27 + 3 = 30"
         ],
-        "result": "(b) 0.5m shares, price EUR 30"
+        "result": "(a) Price after the dividend = EUR 27"
+      },
+      {
+        "title": "(b) How many shares are bought back",
+        "why": "In a perfect market the firm buys at the fair price of EUR 30 – the announcement does not move the price, because paying out cash that earns only the market rate has zero NPV.",
+        "lines": [
+          "Shares repurchased = 15m / 30 = 0.5m",
+          "Shares left = 5m − 0.5m = 4.5m"
+        ],
+        "result": "(b) 0.5 million shares repurchased"
+      },
+      {
+        "title": "(b) Price after the repurchase",
+        "why": "Cash and shares fall in the same proportion (both by 10%), so the value per share does not change.",
+        "lines": [
+          "Equity after = 150 − 15 = 135",
+          "P = 135 / 4.5 = 30"
+        ],
+        "result": "(b) Price after the repurchase = EUR 30"
+      },
+      {
+        "title": "Compare the two payouts",
+        "why": "Modigliani–Miller: in perfect markets the form of the payout does not matter for shareholder wealth. A dividend lowers the price, a repurchase lowers the number of shares.",
+        "lines": [],
+        "table": {
+          "head": [
+            "",
+            "Dividend",
+            "Repurchase"
+          ],
+          "rows": [
+            [
+              "Price after",
+              "27",
+              "30"
+            ],
+            [
+              "Shares outstanding",
+              "5.0m",
+              "4.5m"
+            ],
+            [
+              "Wealth per original share",
+              "27 + 3 cash = 30",
+              "30 (kept) or 30 cash (sold)"
+            ]
+          ]
+        },
+        "result": "Both payouts leave every shareholder with EUR 30 per share"
       }
     ],
     "pitfalls": [
-      "'Fewer shares, so the price must rise' – the firm also has less cash, the effects cancel exactly."
+      "'Fewer shares, so the price must rise' – the firm also has less cash, the effects cancel exactly.",
+      "Dividing the old equity by the new number of shares (150 / 4.5 = 33.33) – the EUR 15m cash has left the firm.",
+      "Repurchasing at the post-dividend price of EUR 27 (15 / 27 = 0.56m shares) – the buyback happens at EUR 30.",
+      "Concluding that the dividend makes shareholders poorer: they hold EUR 27 in shares plus EUR 3 in cash."
     ]
   },
   {

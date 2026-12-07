@@ -424,26 +424,49 @@
     "paperOnly": true,
     "steps": [
       {
+        "title": "Positions",
+        "why": "A short sale means you sell shares you have borrowed: you receive EUR 2,500 and invest it, together with your own EUR 5,000, in Pernod Ricard.",
+        "lines": [
+          "Own money: 5,000",
+          "Short Carrefour: +2,500 cash",
+          "Long Pernod Ricard: 5,000 + 2,500 = 7,500"
+        ],
+        "result": ""
+      },
+      {
         "title": "Weights on your own money",
-        "why": "Divide each position by your own capital (EUR 5,000). The short sale gets a negative weight.",
+        "why": "Portfolio weights are measured relative to your own capital (EUR 5,000). The short position gets a negative weight; the weights still add up to 1.",
         "lines": [
           "Pernod Ricard: 7,500 / 5,000 = 1.5",
           "Carrefour: −2,500 / 5,000 = −0.5",
-          "Check: 1.5 − 0.5 = 1 ✓"
+          "Check: 1.5 + (−0.5) = 1 ✓"
         ],
         "result": "Weights: Pernod 1.5, Carrefour −0.5"
       },
       {
         "title": "Expected return",
+        "why": "The weighted average still applies. The short position costs you Carrefour's expected return of 3%.",
         "lines": [
           "E(R) = 1.5 × 13% + (−0.5) × 3%",
           "E(R) = 19.5% − 1.5%"
         ],
         "result": "Expected return = 18.00%"
+      },
+      {
+        "title": "Check in euros",
+        "why": "",
+        "lines": [
+          "Gain on Pernod: 7,500 × 13% = 975",
+          "Cost of short: 2,500 × 3% = 75",
+          "Net: 900 / 5,000 = 18% ✓"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Dividing by the gross position (10,000) instead of your own money."
+      "Dividing by the gross position (10,000) instead of your own money.",
+      "Giving the short position a positive weight (1.5 × 13% + 0.5 × 3% = 21%).",
+      "Using 7,500 as the total, so that the weights do not add up to 1."
     ]
   },
   {
@@ -477,25 +500,65 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Variance – term by term",
+        "title": "The formula",
+        "why": "Same variance formula as for any two-stock portfolio – the negative weight is simply plugged in.",
         "lines": [
-          "1.5² × 0.25² = 2.25 × 0.0625 = 0.140625",
-          "(−0.5)² × 0.20² = 0.25 × 0.04 = 0.010000",
-          "2 × 1.5 × (−0.5) × 0.25 × 0.25 × 0.20 = −0.018750",
+          "Var = x_P² σ_P² + x_C² σ_C² + 2 x_P x_C ρ σ_P σ_C",
+          "x_P = 1.5, x_C = −0.5, ρ = 0.25"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Variance – term by term",
+        "why": "Squared weights are always positive. The cross term turns negative because one weight is negative: the short position partly hedges the long one.",
+        "lines": [
           "Var = 0.140625 + 0.010000 − 0.018750 = 0.131875"
-        ]
+        ],
+        "table": {
+          "head": [
+            "Term",
+            "Calculation",
+            "Value"
+          ],
+          "rows": [
+            [
+              "x_P² σ_P²",
+              "1.5² × 0.25² = 2.25 × 0.0625",
+              "0.140625"
+            ],
+            [
+              "x_C² σ_C²",
+              "(−0.5)² × 0.20² = 0.25 × 0.04",
+              "0.010000"
+            ],
+            [
+              "2 x_P x_C ρ σ_P σ_C",
+              "2 × 1.5 × (−0.5) × 0.25 × 0.25 × 0.20",
+              "−0.018750"
+            ]
+          ]
+        },
+        "result": "Variance = 0.131875"
       },
       {
         "title": "Volatility",
+        "why": "",
         "lines": [
           "σ = √0.131875 = 0.3631"
         ],
         "result": "Volatility = 36.31%"
+      },
+      {
+        "title": "Interpretation",
+        "why": "The leveraged position in Pernod alone would have a volatility of 1.5 × 25% = 37.5%. Because the two stocks are positively correlated, the short sale removes a little of that risk – the expected return of 18% comes with much more risk than either stock on its own.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
       "Making the second term negative: (−0.5)² = +0.25.",
-      "Forgetting that the cross term turns negative because one weight is negative."
+      "Forgetting that the cross term turns negative because one weight is negative.",
+      "Forgetting the square root and reporting 13.19% as the volatility."
     ]
   },
   {
@@ -773,17 +836,41 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Growing perpetuity",
-        "why": "A cash flow that starts next year and grows at g forever is worth FCF₁ / (r − g).",
+        "title": "Identify the cash-flow pattern",
+        "why": "The free cash flow starts next year at EUR 15m and grows at 5% per year forever: a growing perpetuity.",
         "lines": [
-          "V = 15 / (7% − 5%)",
-          "V = 15 / 0.02"
+          "FCF₁ = 15, g = 5%, r = 7%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Why the cost of capital is 7%",
+        "why": "Blüthner is all-equity financed, so its cost of capital is the return its shareholders require: r_U = 7%.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "Value with the growing-perpetuity formula",
+        "why": "",
+        "lines": [
+          "V = FCF₁ / (r − g)",
+          "V = 15 / (7% − 5%) = 15 / 0.02"
         ],
         "result": "Firm value = EUR 750m"
+      },
+      {
+        "title": "Check",
+        "why": "Investors earn the cash yield plus the growth: together exactly the cost of capital.",
+        "lines": [
+          "15 / 750 + 5% = 2% + 5% = 7% ✓"
+        ],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Growing the first cash flow once more (15 × 1.05) – FCF₁ is already next year's cash flow."
+      "Growing the first cash flow once more (15 × 1.05) – FCF₁ is already next year's cash flow.",
+      "Using a simple perpetuity (15 / 7% = 214m) – the cash flow grows.",
+      "Writing r − g as 7 − 5 = 2 instead of 0.02 (gives 7.5 instead of 750)."
     ],
     "extra": true
   },
@@ -1126,24 +1213,76 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Interest equal to EBIT",
-        "why": "With interest = EBIT, taxable income and net income are zero.",
+        "title": "When is net income zero?",
+        "why": "Interest is deducted before tax. If interest equals EBIT, taxable income is zero, so taxes and net income are zero too. Any more interest would make net income negative.",
         "lines": [
-          "D × 4% = 20",
-          "D = 20 / 0.04"
+          "Net income = (EBIT − interest) × (1 − τ_C) ≥ 0 → interest ≤ EBIT"
         ],
-        "result": "D = EUR 500m"
+        "result": ""
       },
       {
-        "title": "Tax shield",
+        "title": "Maximum debt",
+        "why": "",
         "lines": [
-          "τ_C × interest = 35% × 20"
+          "Interest = r_D × D = EBIT",
+          "D × 4% = 20",
+          "D = 20 / 0.04 = 500"
         ],
-        "result": "EUR 7m"
+        "result": "Maximum debt = EUR 500m"
+      },
+      {
+        "title": "Tax shield this year",
+        "why": "The tax shield is the tax saved because of the interest. Interest is deductible up to 100% of EBIT, so all EUR 20m count.",
+        "lines": [
+          "Tax shield = τ_C × interest = 35% × 20"
+        ],
+        "table": {
+          "head": [
+            "EUR m",
+            "All equity",
+            "D = 500"
+          ],
+          "rows": [
+            [
+              "EBIT",
+              "20",
+              "20"
+            ],
+            [
+              "Interest",
+              "0",
+              "−20"
+            ],
+            [
+              "Taxable income",
+              "20",
+              "0"
+            ],
+            [
+              "Tax (35%)",
+              "−7",
+              "0"
+            ],
+            [
+              "Net income",
+              "13",
+              "0"
+            ]
+          ]
+        },
+        "result": "Tax shield = EUR 7m"
+      },
+      {
+        "title": "Interpretation",
+        "why": "With D = 500 Blüthner pays no corporate tax at all this year: the shield equals the whole tax bill of EUR 7m.",
+        "lines": [],
+        "result": ""
       }
     ],
     "pitfalls": [
-      "Computing the PV of the tax shield (τ_C D) – the question asks for this year's shield."
+      "Computing the PV of the tax shield (τ_C D) – the question asks for this year's shield.",
+      "Using the free cash flow (15) instead of EBIT (20) – interest is deducted from EBIT.",
+      "Taxing the interest limit: D × 4% = 20 × (1 − 35%) – the limit is EBIT before tax."
     ]
   },
   {

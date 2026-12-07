@@ -345,24 +345,75 @@
     "case": "l8-bikes",
     "steps": [
       {
+        "title": "Why unlever first",
+        "why": "Debt makes equity riskier: the more leverage, the higher the equity beta, even if the business is the same. The three firms have different D/E, so their equity betas are not comparable. The asset beta removes leverage and shows only the risk of the business.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "The formula",
+        "why": "No taxes and risk-free debt (β_D = 0): the asset beta is the equity beta weighted with the equity share E/V. Since E/V = 1 / (1 + D/E), this is the same as dividing by (1 + D/E).",
+        "lines": [
+          "β_U = E/V × β_E + D/V × β_D",
+          "β_D = 0 → β_U = E/V × β_E = β_E / (1 + D/E)"
+        ],
+        "result": ""
+      },
+      {
         "title": "Unlever each comparable",
-        "why": "The comparables have different leverage, so their equity betas are not comparable. Strip out the leverage first: β_U = β_E / (1 + D/E).",
+        "why": "",
         "lines": [
           "Velo A: 1.30 / (1 + 0.60) = 1.30 / 1.60 = 0.8125",
           "Velo B: 0.90 / (1 + 0.20) = 0.90 / 1.20 = 0.7500",
           "Velo C: 1.50 / (1 + 1.00) = 1.50 / 2.00 = 0.7500"
-        ]
+        ],
+        "table": {
+          "head": [
+            "Firm",
+            "β_E",
+            "D/E",
+            "1 + D/E",
+            "β_U"
+          ],
+          "rows": [
+            [
+              "Velo A",
+              "1.30",
+              "0.60",
+              "1.60",
+              "0.8125"
+            ],
+            [
+              "Velo B",
+              "0.90",
+              "0.20",
+              "1.20",
+              "0.7500"
+            ],
+            [
+              "Velo C",
+              "1.50",
+              "1.00",
+              "2.00",
+              "0.7500"
+            ]
+          ]
+        },
+        "result": "Asset betas: 0.8125, 0.7500, 0.7500"
       },
       {
         "title": "Industry asset beta",
+        "why": "Average the asset betas. The equity betas differ mainly because of leverage; after unlevering the three firms look very similar.",
         "lines": [
-          "(0.8125 + 0.7500 + 0.7500) / 3 = 2.3125 / 3"
+          "(0.8125 + 0.7500 + 0.7500) / 3 = 2.3125 / 3 = 0.7708"
         ],
         "result": "Industry asset beta = 0.7708"
       }
     ],
     "pitfalls": [
-      "Averaging the equity betas (1.23) – always average the asset betas."
+      "Averaging the equity betas (1.23) – always average the asset betas.",
+      "Multiplying instead of dividing (1.30 × 1.60) – unlevering must lower the beta.",
+      "Using the private firm's target D/E of 0.5 to unlever the comparables – each comparable is unlevered with its own D/E."
     ]
   },
   {
