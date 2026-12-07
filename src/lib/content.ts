@@ -220,7 +220,7 @@ function summaryOf({ subject, questions, cards, papers }: SubjectContent): Omit<
         mcSet: q.mcSet,
         quiz: q.quiz,
       })),
-    cards: cards.map((c) => ({ id: c.id, lecture: c.lecture })),
+    cards: cards.map((c) => ({ id: c.id, lecture: c.lecture, ...(c.deck && { deck: c.deck }) })),
     texts: getTexts(subject.id).map((t) => t.lecture),
     frameworks: [...new Set(getFrameworks(subject.id).map((f) => f.lecture))],
     formulas: [...new Set(getFormulas(subject.id).map((f) => f.lecture))],

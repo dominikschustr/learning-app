@@ -13,6 +13,7 @@ import {
   FileText,
   History,
   Info,
+  KeyRound,
   Layers,
   LayoutGrid,
   ListChecks,
@@ -42,7 +43,7 @@ import { PaperChoice, type PaperChoiceTarget } from "./PaperChoice";
 import { fmtPoints } from "./Papers";
 import { useMobile } from "@/lib/useMobile";
 import { useNow } from "@/lib/useNow";
-import { statusCounts } from "@/lib/srs";
+import { isDue, statusCounts } from "@/lib/srs";
 import { alpha, cn, itemKey, pct } from "@/lib/utils";
 import { Bar, ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
 
@@ -531,13 +532,29 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
   const quiz = set((i) => i.quiz);
   const mc = set((i) => i.mcSet);
   const hasTf = summary.items.some((i) => i.type === "tf");
+  // Karten mit eigenem Deck (z. B. „Key Frameworks“) haben im Training eine eigene Kachel
+  const now = useNow();
+  const cardMeta = (cs: SubjectSummary["cards"]) => {
+    const states = cs.map((c) => s.cards[itemKey(subject.id, c.id)]);
+    return `${states.filter((x) => isDue(x, now)).length} fällig · ${states.filter((x) => !x).length} neu`;
+  };
+  const decks = [...new Set(summary.cards.flatMap((c) => (c.deck ? [c.deck] : [])))];
+  const plainCards = summary.cards.filter((c) => !c.deck);
 
   const groups: { title: string; modes: { href: string; icon: typeof Layers; title: string; meta: string; note?: string }[] }[] = [
     {
       title: "Wiederholen",
       modes: [
         { href: `${base}/practice?mode=due`, icon: RotateCcw, title: "Wiederholung", meta: st.due ? `${st.due} fällig` : "nichts fällig" },
-        { href: `${base}/cards`, icon: Layers, title: "Karteikarten", meta: `${st.cardsDue} fällig · ${st.cardsNew} neu` },
+        ...(plainCards.length
+          ? [{ href: `${base}/cards`, icon: Layers, title: "Karteikarten", meta: decks.length ? cardMeta(plainCards) : `${st.cardsDue} fällig · ${st.cardsNew} neu` }]
+          : []),
+        ...decks.map((d) => ({
+          href: `${base}/cards?deck=${encodeURIComponent(d)}`,
+          icon: KeyRound,
+          title: d,
+          meta: cardMeta(summary.cards.filter((c) => c.deck === d)),
+        })),
         { href: `${base}/practice?mode=weak`, icon: Target, title: "Schwächen", meta: st.seen ? "unsicherste Fragen" : "nach ein paar Fragen" },
         ...(mine.size
           ? [{ href: `${base}/practice?mode=marked`, icon: Bookmark, title: "Meine markierten", meta: fragen(mine.size) }]

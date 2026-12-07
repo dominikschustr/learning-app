@@ -211,7 +211,14 @@ export const QuestionSchema = z.discriminatedUnion("type", [
   ShortQuestionSchema,
 ]);
 
-export const CardSchema = z.object({ id, lecture: id, front: z.string().min(1), back: z.string().min(1) });
+export const CardSchema = z.object({
+  id,
+  lecture: id,
+  front: z.string().min(1),
+  back: z.string().min(1),
+  /** Eigenes Deck im Training (z. B. „Key Frameworks“): dort getrennt von den übrigen Karten, im Kapitel mit ihnen zusammen */
+  deck: z.string().min(1).optional(),
+});
 
 /** Originaltext eines Key-Messages-Dokuments (erzeugt von scripts/import_texts.py). */
 export const TextSchema = z.object({
@@ -367,7 +374,7 @@ export type SubjectSummary = {
   subject: Subject;
   /** ohne paperOnly-Fragen; calc = Rechenaufgabe mit automatisch geprüften Ergebnissen; checkup = Check-up-Fragen vom Ende der Vorlesung; mcSet = Multiple-Choice-Set des Kapitels; quiz = Quiz des Kapitels */
   items: { id: string; type: QuestionType; lecture: string; calc: boolean; checkup: boolean; mcSet: boolean; quiz: boolean }[];
-  cards: { id: string; lecture: string }[];
+  cards: { id: string; lecture: string; deck?: string }[];
   /** Kapitel, für die ein Lesetext hinterlegt ist */
   texts: string[];
   /** Kapitel, für die Framework-Steckbriefe hinterlegt sind */

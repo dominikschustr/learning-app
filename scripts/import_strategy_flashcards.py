@@ -1,7 +1,7 @@
 """Strategy-Karteikarten aus der CSV in die App übernehmen.
 
 Liest „05_Strategy Kopie/Strategy_Flashcards.csv“ (Spalten: Vorderseite, Rückseite, Deck) und schreibt
-content/subjects/strategy/cards/flashcards.json. Die Vorderseite beginnt mit „[NN Thema]“; NN ist die
+content/subjects/strategy/cards/flashcards.json als Deck „Key Frameworks“. Die Vorderseite beginnt mit „[NN Thema]“; NN ist die
 Vorlesung des Kurses, daraus wird das App-Kapitel (f1–f9). Die ids hängen an der Frage, nicht an der
 Zeile: Neu ordnen der CSV lässt den Lernstand stehen, eine umformulierte Frage zählt als neue Karte.
 
@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "05_Strategy Kopie" / "Strategy_Flashcards.csv"
 OUT = ROOT / "content" / "subjects" / "strategy" / "cards" / "flashcards.json"
+DECK = "Key Frameworks"  # eigene Kachel im Training, getrennt von den übrigen Karten
 
 # Vorlesung des Kurses → Kapitel der App. Vorlesungen ohne eigenes Kapitel gehen ins nächstliegende.
 BY_LECTURE = {
@@ -61,7 +62,7 @@ def main() -> None:
             if cid in seen:
                 sys.exit(f"Zeile {n}: Frage doppelt: {question[:60]}")
             seen.add(cid)
-            cards.append({"id": cid, "lecture": lecture, "front": question, "back": back})
+            cards.append({"id": cid, "lecture": lecture, "front": question, "back": back, "deck": DECK})
 
     cards.sort(key=lambda c: int(c["lecture"][1:]))  # stabil: innerhalb eines Kapitels CSV-Reihenfolge
     OUT.write_text(json.dumps(cards, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

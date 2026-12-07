@@ -39,6 +39,7 @@ export function Flashcards({
   const hydrated = useHydrated();
   const params = useSearchParams();
   const lecture = params.get("lecture") ?? undefined;
+  const deckName = params.get("deck") ?? undefined;
   const raw = params.get("filter") ?? (params.get("marked") === "1" ? "marked" : null);
   const filter: DeckFilter | undefined = raw === "new" || raw === "wrong" || raw === "marked" ? raw : undefined;
   const [run, setRun] = useState<{ n: number; only?: Card[] }>({ n: 0 });
@@ -46,10 +47,11 @@ export function Flashcards({
   if (!hydrated) return <Skeleton className="h-96" />;
   return (
     <Deck
-      key={`${lecture}-${filter}-${run.n}`}
+      key={`${lecture}-${deckName}-${filter}-${run.n}`}
       content={content}
       formulas={formulas}
       lecture={lecture}
+      deckName={deckName}
       filter={filter}
       only={run.only}
       onRestart={(only) => setRun((r) => ({ n: r.n + 1, only }))}
@@ -61,6 +63,7 @@ function Deck({
   content,
   formulas,
   lecture,
+  deckName,
   filter,
   only,
   onRestart,
@@ -68,6 +71,8 @@ function Deck({
   content: SubjectContent;
   formulas: Record<string, RenderedFormula>;
   lecture?: string;
+  /** eigenes Deck (Karten mit `deck`); ohne Deck und ohne Kapitel nur die übrigen Karten, im Kapitel alle */
+  deckName?: string;
   /** nur neue, zuletzt nicht gewusste oder markierte Karten */
   filter?: DeckFilter;
   only?: Card[];
@@ -84,7 +89,9 @@ function Deck({
     const now = Date.now();
     const st = (c: Card) => states[itemKey(subject.id, c.id)];
     const marks = markedIds(useApp.getState().marks, "c", subject.id);
-    const pool = content.cards.filter((c) => !lecture || c.lecture === lecture);
+    const pool = content.cards.filter(
+      (c) => (!lecture || c.lecture === lecture) && (deckName ? c.deck === deckName : lecture || filter === "marked" || !c.deck),
+    );
     if (filter === "marked") return shuffle(pool.filter((c) => marks.has(c.id)));
     if (filter === "new") return shuffle(pool.filter((c) => !st(c))).slice(0, DECK_SIZE);
     if (filter === "wrong") return shuffle(pool.filter((c) => itemStatus(st(c)) === "wrong"));
@@ -208,7 +215,7 @@ function Deck({
       <SessionBar exitHref={home} progress={index / deck.length} xp={xp} color={subject.color} />
       <div className="mb-4 flex items-center justify-between gap-3 text-xs text-muted">
         <span className="min-w-0">
-          {filter ? FILTER_TITLE[filter] : "Karteikarten"} · {lectureTitle}
+          {filter ? FILTER_TITLE[filter] : (deckName ?? "Karteikarten")} · {lectureTitle}
         </span>
         <span className="flex shrink-0 items-center gap-2">
           <span className="tabular-nums">
