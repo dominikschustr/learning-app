@@ -975,22 +975,80 @@
     "paperOnly": true,
     "steps": [
       {
-        "title": "Announcement",
-        "why": "In perfect markets a change in payout policy does not change firm value (MM).",
-        "result": "Price stays at USD 10"
+        "title": "Split today's firm value into its parts",
+        "why": "The market capitalization covers everything the firm owns. Schneider owns two things: its operating business and USD 100 million of Treasury securities. Splitting the value up shows what leaves the firm when the securities are paid out.",
+        "table": {
+          "caption": "Value today (before any announcement)",
+          "head": [
+            "",
+            "Total (USD m)",
+            "Per share (USD)"
+          ],
+          "rows": [
+            [
+              "Operating business",
+              "500 − 100 = 400",
+              "400 / 50 = 8"
+            ],
+            [
+              "Treasury securities (cash)",
+              "100",
+              "100 / 50 = 2"
+            ],
+            [
+              "Whole firm",
+              "500",
+              "500 / 50 = 10"
+            ]
+          ]
+        },
+        "lines": [
+          "P = Market cap / Shares = 500m / 50m = 10"
+        ],
+        "result": "Share price today: USD 10"
       },
       {
-        "title": "Ex-dividend date",
+        "title": "Announcement: why the price does not move",
+        "why": "In perfect markets (no taxes, no transaction costs, no information effects) Modigliani–Miller says payout policy does not change firm value. The plan only changes how the USD 100m reaches shareholders – as a one-time dividend now instead of being held in the firm. The Treasury securities earn the market rate of 2 %, so they are a zero-NPV investment: holding them or paying them out is worth the same 100m. The operating business is not affected at all. Nothing about the value of the firm's assets changes, so the price on the announcement stays where it is.",
         "lines": [
-          "Div = 100 / 50 = 2",
-          "P_ex = 10 − 2 = 8",
-          "Value = 500 − 100 = 400"
+          "Value of assets after the announcement = 400 + 100 = 500m (unchanged)",
+          "P = 500m / 50m = 10"
         ],
-        "result": "USD 8 per share, USD 400m"
+        "result": "Price at the announcement: USD 10"
+      },
+      {
+        "title": "Size of the one-time dividend",
+        "why": "The firm sells the Treasury securities at their market value (USD 100m) and pays out all of the proceeds. Divide by the number of shares to get the dividend per share. Careful: the 2 % interest (2m a year, USD 0.04 per share) is the old regular dividend – the one-time dividend pays out the securities themselves.",
+        "lines": [
+          "Div = 100m / 50m shares = 2"
+        ],
+        "result": "One-time dividend: USD 2 per share"
+      },
+      {
+        "title": "Ex-dividend date: the price falls by the dividend",
+        "why": "From the ex-dividend date, buyers of the stock no longer receive the dividend. The USD 2 of cash per share has left the firm, so the share is worth exactly that much less. In perfect markets the price drops by the full dividend (no taxes on dividends). The check confirms it: what is left is only the operating business.",
+        "lines": [
+          "P_ex = P_cum − Div = 10 − 2 = 8",
+          "Check: operating business per share = 400m / 50m = 8"
+        ],
+        "result": "Price on the ex-dividend date: USD 8"
+      },
+      {
+        "title": "Firm value after the dividend",
+        "why": "The firm value falls by the cash paid out, because the Treasury securities are gone. Shareholders lose nothing: they hold a USD 8 share plus USD 2 of cash – USD 10, as before (this is part (b)).",
+        "lines": [
+          "V_ex = 500 − 100 = 400",
+          "or: V_ex = P_ex × Shares = 8 × 50m = 400m",
+          "Shareholder wealth per share = 8 + 2 = 10 (unchanged)"
+        ],
+        "result": "Firm value: USD 400m"
       }
     ],
     "pitfalls": [
-      "Letting the price rise at the announcement – in perfect markets only information about value moves it."
+      "Letting the price rise at the announcement – in perfect markets only information about value moves it, and paying out zero-NPV securities changes no value.",
+      "Keeping the price at USD 10 on the ex-dividend date – the USD 2 of cash per share has left the firm, so the price falls by exactly the dividend.",
+      "Mixing up totals and per-share figures: the dividend is USD 100m in total, but 100m / 50m = USD 2 per share.",
+      "Using the 2 % interest (USD 2m, i.e. USD 0.04 per share) as the dividend – that is the old regular payout, not the one-time dividend of the securities."
     ]
   },
   {
