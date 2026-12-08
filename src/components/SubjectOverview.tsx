@@ -175,11 +175,9 @@ function Inner({ summary }: { summary: SubjectSummary }) {
                 {second.label}
               </ButtonLink>
             )}
-            {st.seen > 0 && (
-              <ButtonLink variant="secondary" href={`${base}/insights`}>
-                <ChartNoAxesColumn className="size-4" /> Fehleranalyse
-              </ButtonLink>
-            )}
+            <ButtonLink variant="secondary" href={`${base}/insights`}>
+              <ChartNoAxesColumn className="size-4" /> Fehleranalyse
+            </ButtonLink>
           </div>
         </div>
       </section>
