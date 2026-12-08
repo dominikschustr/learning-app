@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Bookmark, PartyPopper, RotateCcw, Sigma, SkipFor
 import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { shortAttempt } from "@/lib/attempts";
 import { answerXp } from "@/lib/gamification";
 import { gradeShortAnswer, selfGrade } from "@/lib/grade";
 import { cloudConfigured } from "@/lib/cloud";
@@ -12,7 +13,7 @@ import { MODE_TITLE, buildQueue, optionOrder, type PracticeMode } from "@/lib/qu
 import type { Question, SubjectContent } from "@/lib/schema";
 import type { RenderedFormula } from "@/lib/tex";
 import { gradeMC, gradeTF, shortPassed, toggleOption, type MCResult } from "@/lib/scoring";
-import { markKey, useApp, useHydrated, type ShortGrade } from "@/lib/store";
+import { markKey, useApp, useHydrated, type AttemptDetail, type ShortGrade } from "@/lib/store";
 import { announce, celebrate } from "@/lib/toast";
 import { refreshNow } from "@/lib/useNow";
 import { cn, pct } from "@/lib/utils";
@@ -51,7 +52,7 @@ const EMPTY: Partial<Record<PracticeMode, [string, string]>> = {
   papers: ["Keine Klausuraufgaben", "In den Probeklausuren gibt es zu diesem Kapitel keine Aufgaben."],
 };
 
-const MODES: PracticeMode[] = ["smart", "due", "weak", "lecture", "marked", "new", "wrong", "checkup", "mc", "quiz", "papers", "others"];
+const MODES: PracticeMode[] = ["smart", "due", "weak", "lecture", "marked", "new", "wrong", "checkup", "mc", "quiz", "papers", "others", "pick"];
 
 export function Practice({
   content,
@@ -94,7 +95,7 @@ export function Practice({
       papers={papers}
       mode={mode}
       lecture={lecture}
-      ids={mode === "papers" && picked ? picked.split(",").filter(Boolean) : undefined}
+      ids={(mode === "papers" || mode === "pick") && picked ? picked.split(",").filter(Boolean) : undefined}
       random={random}
       fromPaper={fromPaper}
       typeFilter={typeFilter}
@@ -190,12 +191,29 @@ function Session({
   const entry = queue[index];
   const done = index >= queue.length;
 
+  // Antwortdauer fürs Versuchs-Log: ab Anzeige der Frage bis zum Abschicken (ohne Wartezeit auf die KI-Bewertung)
+  const shownAt = useRef(0);
+  const submittedAt = useRef<number | null>(null);
+  useEffect(() => {
+    shownAt.current = Date.now();
+    submittedAt.current = null;
+  }, [entry]);
+
   const finish = useCallback(
-    (correct: boolean) => {
+    (correct: boolean, detail: Omit<AttemptDetail, "m" | "ms"> = {}) => {
       const { q, retry } = entry;
       const newCombo = correct ? combo + 1 : 0;
       const xp = retry ? (correct ? 2 : 0) : answerXp({ correct, difficulty: q.difficulty, combo: newCombo });
-      const event = answer({ subjectId: subject.id, itemId: q.id, correct, xp, combo: newCombo, srs: !retry });
+      const ms = (submittedAt.current ?? Date.now()) - shownAt.current;
+      const event = answer({
+        subjectId: subject.id,
+        itemId: q.id,
+        correct,
+        xp,
+        combo: newCombo,
+        srs: !retry,
+        detail: { m: retry ? "retry" : "practice", ...(shownAt.current && ms > 0 ? { ms } : {}), ...detail },
+      });
       announce(event);
       refreshNow();
       setCombo(newCombo);
@@ -227,15 +245,16 @@ function Session({
       if (!selected.length) return;
       const r = gradeMC(q, selected);
       setMc(r);
-      finish(r.correct);
+      finish(r.correct, { sel: selected });
     } else if (q.type === "short") {
       if (pending) return;
+      submittedAt.current = Date.now();
       setPending(true);
       const g = await gradeShortAnswer(q, text, caseOf(q));
       setPending(false);
       if (g) {
         setShortGrade(g);
-        finish(shortPassed(g));
+        finish(shortPassed(g), shortAttempt(q, g, text));
       } else {
         setRevealed(true); // Selbstbewertung anzeigen
       }
@@ -246,7 +265,7 @@ function Session({
     (v: boolean) => {
       if (!entry || entry.q.type !== "tf" || revealed) return;
       setTf(v);
-      finish(gradeTF(entry.q.answer, v));
+      finish(gradeTF(entry.q.answer, v), { tf: v });
     },
     [entry, revealed, finish],
   );
@@ -489,7 +508,7 @@ function Session({
                 onSelfGrade={(hit) => {
                   const g = selfGrade(q, hit);
                   setShortGrade(g);
-                  finish(shortPassed(g));
+                  finish(shortPassed(g), shortAttempt(q, g, text));
                 }}
               />
             )}

@@ -141,5 +141,9 @@ export function gradeExam(exam: ActiveExam, byId: Map<string, Question>, now: nu
     partial,
     shortGrades: {},
     ...(exam.paper ? { paper: exam.paper, points: exam.points } : {}),
+    minutes: exam.minutes,
+    answeredSec: Object.fromEntries(
+      Object.entries(exam.answeredAt ?? {}).map(([id, t]) => [id, Math.max(0, Math.round((t - exam.startedAt) / 1000))]),
+    ),
   };
 }

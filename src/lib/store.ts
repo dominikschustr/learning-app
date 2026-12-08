@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { addFocusXp, bestFocusXp, focusMultiplier, startFocusRun, type FocusLog } from "./focus";
+import { addAttempt, fitAttempts, type Attempt } from "./attempts";
 import { ACHIEVEMENTS, levelInfo, type AchievementDef } from "./gamification";
 import { claimableXp, completedWeeks, weeklyState } from "./weekly";
 import { claimableDailyXp, completedDays, dailyState, type DailyContent } from "./daily";
@@ -41,6 +42,8 @@ export type ActiveExam = {
   /** gesetzt = feste Probeklausur (Punkte statt Anzahl richtiger Fragen) */
   paper?: string;
   points?: Record<string, number>;
+  /** Frage-id → Zeitpunkt (ms) der letzten Änderung der Antwort, für die Fehleranalyse */
+  answeredAt?: Record<string, number>;
 };
 
 export type ExamRecord = {
@@ -60,6 +63,10 @@ export type ExamRecord = {
   paper?: string;
   /** Frage-id → erreichbare Punkte (nur bei Probeklausuren) */
   points?: Record<string, number>;
+  /** Zeitlimit in Minuten (fehlt bei älteren Tests) */
+  minutes?: number;
+  /** Frage-id → Sekunden seit Start, als die Antwort zuletzt geändert wurde (fehlt bei älteren Tests) */
+  answeredSec?: Record<string, number>;
 };
 
 export type Streak = { current: number; best: number; lastDay: string | null };
@@ -93,7 +100,12 @@ type Data = {
   daily: Record<string, string[]>;
   /** Textmarker in Fallbeschreibungen je Fall (Schlüssel: itemKey(Fach, Fall-id)), siehe textmarks.ts */
   caseMarks: Record<string, CaseMarks>;
+  /** Versuchs-Log beim Üben (Klausuren stehen vollständig in exams), siehe attempts.ts */
+  attempts: Attempt[];
 };
+
+/** Details eines Versuchs fürs Versuchs-Log (Fach, Frage, Zeitpunkt und Ergebnis ergänzt answer()). */
+export type AttemptDetail = Omit<Attempt, "id" | "s" | "q" | "at" | "ok">;
 
 /** xp: tatsächlich gutgeschriebene XP (in der Fokus-Stunde verdoppelt); boosted: Fokus-Bonus war aktiv */
 export type AnswerEvent = {
@@ -113,6 +125,8 @@ type Actions = {
     combo?: number;
     /** false: zählt für XP/Aktivität, verändert aber nicht die Spaced-Repetition-Box. */
     srs?: boolean;
+    /** gesetzt = Versuch kommt ins Versuchs-Log (Fehleranalyse) */
+    detail?: AttemptDetail;
   }): AnswerEvent;
   /** grade: Bewertung wie in Anki (Standard: gewusst = gut, nicht gewusst = nochmal) */
   reviewCard(input: { subjectId: string; cardId: string; known: boolean; xp: number; grade?: Grade }): AnswerEvent;
@@ -169,6 +183,7 @@ const initial: Data = {
   weekly: {},
   daily: {},
   caseMarks: {},
+  attempts: [],
 };
 
 function nextStreak(streak: Streak, now: number): Streak {
@@ -280,7 +295,19 @@ export function syncSnapshot(s: Data): SyncData<ExamRecord> {
     weekly: s.weekly,
     daily: s.daily,
     caseMarks: s.caseMarks,
+    attempts: s.attempts,
   };
+}
+
+/** Obergrenze für den hochgeladenen Lernstand (Firestore erlaubt knapp 1 MB, cloud.ts bricht bei 900.000 ab). */
+const SYNC_BUDGET = 850_000;
+
+/** Stand zum Hochladen: das Versuchs-Log wird gekürzt (älteste zuerst), falls der Stand sonst zu groß würde. */
+export function fitForUpload<E extends ExamRecord>(snap: SyncData<E>): SyncData<E> {
+  const log = snap.attempts ?? [];
+  const rest = JSON.stringify({ ...snap, attempts: [] }).length;
+  const attempts = fitAttempts(log, rest, SYNC_BUDGET);
+  return attempts.length === log.length ? snap : { ...snap, attempts };
 }
 
 export { mergeSync };
@@ -381,11 +408,15 @@ export const useApp = create<AppState>()(
       return {
         ...initial,
 
-        answer({ subjectId, itemId, correct, xp, combo = 0, srs = true }) {
+        answer({ subjectId, itemId, correct, xp, combo = 0, srs = true, detail }) {
           const s = get();
+          const now = Date.now();
           const key = itemKey(subjectId, itemId);
           const patch: Partial<Data> = { bestCombo: Math.max(s.bestCombo, combo) };
-          if (srs) patch.items = { ...s.items, [key]: review(s.items[key], correct, Date.now()) };
+          if (srs) patch.items = { ...s.items, [key]: review(s.items[key], correct, now) };
+          if (detail) {
+            patch.attempts = addAttempt(s.attempts, { id: randomId(6), s: subjectId, q: itemId, at: now, ok: correct, ...detail });
+          }
           return commit(patch, xp, 1);
         },
 
@@ -408,7 +439,15 @@ export const useApp = create<AppState>()(
         },
         setExamAnswer(questionId, answer) {
           const a = get().activeExam;
-          if (a) set({ activeExam: { ...a, answers: { ...a.answers, [questionId]: answer } } });
+          if (a) {
+            set({
+              activeExam: {
+                ...a,
+                answers: { ...a.answers, [questionId]: answer },
+                answeredAt: { ...a.answeredAt, [questionId]: Date.now() },
+              },
+            });
+          }
         },
         finishExam(record) {
           set({ exams: [...get().exams, record], activeExam: null });
@@ -504,6 +543,7 @@ export const useApp = create<AppState>()(
             weekly: data.weekly ?? get().weekly,
             daily: data.daily ?? get().daily,
             caseMarks: data.caseMarks ?? get().caseMarks,
+            attempts: data.attempts ?? get().attempts,
             deviceId: get().deviceId || data.deviceId,
           });
         },

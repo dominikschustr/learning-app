@@ -1,3 +1,4 @@
+import { mergeAttempts, type Attempt } from "./attempts";
 import { mergeFocus, type FocusLog } from "./focus";
 import type { ItemState } from "./srs";
 import type { CaseMarks } from "./textmarks";
@@ -14,6 +15,7 @@ import { addDays, dayKey, weekKey } from "./utils";
  * - Fokus-Stunde: pro Woche gewinnt der frühere Start, damit sie nur einmal läuft.
  * - Wochen-Challenge und Tageschallenge: abgeholte Aufgaben je Woche bzw. Tag werden vereinigt (nichts doppelt abholbar).
  * - Textmarker in Fallbeschreibungen: pro Fall gewinnt der zuletzt geänderte Stand.
+ * - Versuchs-Log: Einträge beider Geräte werden vereinigt (gleiche id nur einmal).
  */
 
 /** xpDays: XP je Tag (seit der Wochenliga; ältere Zähler haben es nicht). */
@@ -52,6 +54,8 @@ export type SyncData<E extends ExamLike = ExamLike> = {
   daily?: Record<string, string[]>;
   /** Textmarker je Fall; fehlt in älteren Cloud-Ständen */
   caseMarks?: Record<string, CaseMarks>;
+  /** Versuchs-Log für die Fehleranalyse; fehlt in älteren Cloud-Ständen */
+  attempts?: Attempt[];
 };
 
 /** Abgeholte Aufgaben der Wochen-Challenge je Woche vereinigen. */
@@ -151,5 +155,6 @@ export function mergeSync<E extends ExamLike>(local: SyncData<E>, remote: SyncDa
     // gleiche Regel: abgeholte Aufgaben je Tag vereinigen
     daily: mergeWeekly(local.daily, remote.daily),
     caseMarks: mergeRecord(local.caseMarks ?? {}, remote.caseMarks ?? {}, (x, y) => (y.at > x.at ? y : x)),
+    attempts: mergeAttempts(local.attempts, remote.attempts),
   };
 }

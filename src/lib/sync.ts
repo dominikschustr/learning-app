@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { getIdToken, useAuth } from "./auth";
 import { cloudConfigured, progressGet, progressPut } from "./cloud";
 import type { SyncData } from "./merge";
-import { mergeSync, syncSnapshot, useApp, withDevice, type ExamRecord } from "./store";
+import { fitForUpload, mergeSync, syncSnapshot, useApp, withDevice, type ExamRecord } from "./store";
 
 /**
  * Synchronisation des Lernstands mit dem Konto: Cloud-Stand holen, mit dem lokalen zusammenführen, hochladen.
@@ -73,13 +73,15 @@ async function syncOnce(): Promise<boolean> {
         applying = false;
       }
 
-      if (remote.data && JSON.stringify(mergeSync(remote.data, merged)) === JSON.stringify(mergeSync(remote.data, remote.data))) {
+      // Versuchs-Log notfalls kürzen, damit der Stand in ein Firestore-Dokument passt (lokal bleibt alles)
+      const upload = fitForUpload(merged);
+      if (remote.data && JSON.stringify(mergeSync(remote.data, upload)) === JSON.stringify(mergeSync(remote.data, remote.data))) {
         // Cloud enthält bereits alles – nichts hochzuladen
         useSync.setState({ status: "idle", lastSync: Date.now() });
         return true;
       }
 
-      const etag = await progressPut(uid, token, { ...merged, deviceId: "cloud" }, remote.etag);
+      const etag = await progressPut(uid, token, { ...upload, deviceId: "cloud" }, remote.etag);
       if (etag === null) continue; // anderes Gerät war schneller → neu laden und zusammenführen
       useSync.setState({ status: "idle", lastSync: Date.now() });
       return true;

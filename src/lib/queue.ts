@@ -2,7 +2,7 @@ import { inOwnSet, type Question } from "./schema";
 import { isDue, itemStatus, weakness, type ItemState } from "./srs";
 import { itemKey, shuffle } from "./utils";
 
-export type PracticeMode = "smart" | "due" | "weak" | "lecture" | "marked" | "new" | "wrong" | "checkup" | "mc" | "quiz" | "papers" | "others";
+export type PracticeMode = "smart" | "due" | "weak" | "lecture" | "marked" | "new" | "wrong" | "checkup" | "mc" | "quiz" | "papers" | "others" | "pick";
 
 export const MODE_TITLE: Record<PracticeMode, string> = {
   smart: "Empfohlene Session",
@@ -17,6 +17,7 @@ export const MODE_TITLE: Record<PracticeMode, string> = {
   quiz: "Quiz",
   papers: "Klausuraufgaben",
   others: "Von anderen markiert",
+  pick: "Gezielt üben",
 };
 
 const SESSION_SIZE = 12;
@@ -35,7 +36,7 @@ export function buildQueue(opts: {
   marked?: Set<string>;
   /** Fragen der Probeklausuren in fester Reihenfolge (für mode "papers") */
   papers?: Question[];
-  /** gezielt ausgewählte Klausuraufgaben (mode "papers", aus der Aufgabentabelle) – in dieser Reihenfolge */
+  /** gezielt ausgewählte Aufgaben (mode "papers" aus der Aufgabentabelle, mode "pick" aus der Fehleranalyse) – in dieser Reihenfolge */
   ids?: string[];
   /** mode "papers": zufällige Reihenfolge statt Klausurreihenfolge (Teilaufgaben eines Falls bleiben zusammen) */
   random?: boolean;
@@ -77,6 +78,12 @@ export function buildQueue(opts: {
       // alle Aufgaben der Probeklausuren zu diesem Kapitel, in Klausurreihenfolge (Teilfragen a, b bleiben zusammen)
       const qs = (opts.papers ?? []).filter((q) => !opts.lecture || q.lecture === opts.lecture);
       return opts.random ? groupCases(shuffle(qs), qs) : qs;
+    }
+    case "pick": {
+      // aus der Fehleranalyse: genau diese Fragen (Übungsfragen und Klausuraufgaben), Teilfragen eines Falls zusammen
+      const byId = new Map(unique([...opts.questions, ...(opts.papers ?? [])]).map((q) => [q.id, q]));
+      const qs = unique((opts.ids ?? []).flatMap((id) => byId.get(id) ?? []));
+      return groupCases(qs, qs);
     }
     case "marked":
     case "others": {

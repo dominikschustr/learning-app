@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ChartNoAxesColumn,
   ArrowLeft,
   ArrowRight,
   Bookmark,
@@ -172,6 +173,11 @@ function Inner({ summary }: { summary: SubjectSummary }) {
             {second && (
               <ButtonLink variant="secondary" href={second.href}>
                 {second.label}
+              </ButtonLink>
+            )}
+            {st.seen > 0 && (
+              <ButtonLink variant="secondary" href={`${base}/insights`}>
+                <ChartNoAxesColumn className="size-4" /> Fehleranalyse
               </ButtonLink>
             )}
           </div>

@@ -168,7 +168,15 @@ function Run({
       seen.current.add(q.id);
       const xp = correct ? XP.blitzCorrect * (newCombo >= 5 ? 2 : 1) : 0;
       events.current.push(
-        useApp.getState().answer({ subjectId: subject.id, itemId: q.id, correct, xp, combo: newCombo, srs: first }),
+        useApp.getState().answer({
+          subjectId: subject.id,
+          itemId: q.id,
+          correct,
+          xp,
+          combo: newCombo,
+          srs: first,
+          detail: { m: "blitz", tf: v },
+        }),
       );
       const entry = { q, correct };
       logRef.current = [...logRef.current, entry];
