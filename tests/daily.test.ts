@@ -23,7 +23,7 @@ const YESTERDAY = NOW - 86_400_000;
 const summary = (id: string, items: SubjectSummary["items"], paperItems: SubjectSummary["paperItems"] = []) =>
   ({ subject: { id }, items, paperItems, cards: [] }) as unknown as SubjectSummary;
 
-const q = (id: string, lecture: string, calc = false) => ({ id, type: "mc" as const, lecture, calc, checkup: false, mcSet: false, quiz: false });
+const q = (id: string, lecture: string, calc = false) => ({ id, type: "mc" as const, lecture, calc, checkup: false, mcSet: false, quiz: false, tutorial: false });
 
 const CONTENT: DailyContent = dailyContent([
   summary("cf", [q("q1", "l1"), q("q2", "l1", true), q("q3", "l2", true), q("q4", "l3")], [{ id: "p1", lecture: "l2" }]),

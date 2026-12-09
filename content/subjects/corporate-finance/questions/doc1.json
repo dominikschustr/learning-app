@@ -1,0 +1,1588 @@
+[
+  {
+    "type": "short",
+    "id": "cf-d1-p1-e1",
+    "lecture": "l1",
+    "topic": "Arithmetic vs. geometric average return",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Two years ago, you bought a stock of the company Return Ltd for 24.375€. During the first year, the stock had a return of 80%. Unfortunately, the stock price fell by 51% during the second year.\n\nCompute the average annual return of the stock (arithmetic and geometric average). Calculate also the total return of the stock over the two years.",
+    "modelAnswer": "Arithmetic average = (80% − 51%)/2 = 14.50%\nTotal return = 1.80 × 0.49 − 1 = −11.8%\nGeometric average = √0.882 − 1 = -6.09%",
+    "keyPoints": [
+      "Arithmetic average: 14.50%",
+      "Geometric average: -6.09%",
+      "Total return over two years: -11.8%"
+    ],
+    "results": [
+      {
+        "label": "Arithmetic average",
+        "value": 14.5,
+        "unit": "%",
+        "tol": 0.02
+      },
+      {
+        "label": "Geometric average",
+        "value": -6.09,
+        "unit": "%",
+        "tol": 0.02
+      },
+      {
+        "label": "Total return over two years",
+        "value": -11.8,
+        "unit": "%",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Arithmetic average",
+        "why": "The simple mean of the yearly returns – it ignores compounding.",
+        "lines": [
+          "R̄ = (R₁ + R₂) / 2 = (80% + (−51%)) / 2 = 29% / 2"
+        ],
+        "result": "14.50%"
+      },
+      {
+        "title": "Total return",
+        "why": "Returns compound: after year 1 you have 1.80 per € invested, the 51% loss then applies to that larger amount.",
+        "lines": [
+          "(1 + R₁)(1 + R₂) − 1 = 1.80 × 0.49 − 1 = 0.882 − 1"
+        ],
+        "result": "−11.8%"
+      },
+      {
+        "title": "Geometric average",
+        "why": "The constant yearly return that would turn 1€ into the same end value (0.882€) after two years.",
+        "lines": [
+          "R_G = [(1 + R₁)(1 + R₂)]^{1/2} − 1 = 0.882^{1/2} − 1 = 0.9391 − 1"
+        ],
+        "result": "-6.09% per year"
+      },
+      {
+        "title": "Check with the price",
+        "why": "The purchase price is not needed for the averages, but it confirms the total return.",
+        "lines": [
+          "24.375 × 1.80 = 43.875€ after year 1",
+          "43.875 × 0.49 = 21.50€ after year 2",
+          "21.50 / 24.375 − 1 = −11.8%"
+        ],
+        "result": "You lost money although the arithmetic average is +14.5%"
+      }
+    ],
+    "pitfalls": [
+      "Reporting the arithmetic average (+14.5%) as the investor's actual yearly performance – the stock lost 11.8% in total.",
+      "Adding the returns (80% − 51% = 29%) to get the total return instead of compounding them."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p1-e2",
+    "lecture": "l1",
+    "topic": "One-year return: dividend yield + capital gain",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "You can invest in one of the two following stocks, each is worth 100€ today:\n- Stock A, which will pay a dividend of 3.60€ and should be worth 108.40€ in one year;\n- Stock B, which will pay a dividend of 4.80€ and should be worth 107.20€ in one year.\n\nWhich stock offers the better return? Compute both returns.",
+    "modelAnswer": "R_A = (3.60 + 8.40)/100 = 12%\nR_B = (4.80 + 7.20)/100 = 12%\nSame return of 12%",
+    "keyPoints": [
+      "Return A = 12%",
+      "Return B = 12%",
+      "Same total return – only the split between dividend and capital gain differs"
+    ],
+    "results": [
+      {
+        "label": "Return of stock A",
+        "value": 12,
+        "unit": "%"
+      },
+      {
+        "label": "Return of stock B",
+        "value": 12,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Formula",
+        "why": "The total return counts both cash you receive (dividend) and the change in price.",
+        "lines": [
+          "R = (Div₁ + P₁ − P₀) / P₀ = dividend yield + capital gain rate"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Stock A",
+        "why": "",
+        "lines": [
+          "Dividend yield = 3.60 / 100 = 3.6%",
+          "Capital gain = (108.40 − 100) / 100 = 8.4%"
+        ],
+        "result": "R_A = 12%"
+      },
+      {
+        "title": "Stock B",
+        "why": "",
+        "lines": [
+          "Dividend yield = 4.80 / 100 = 4.8%",
+          "Capital gain = (107.20 − 100) / 100 = 7.2%"
+        ],
+        "result": "R_B = 12%"
+      },
+      {
+        "title": "Conclusion",
+        "why": "Both stocks give the same total return – they only split it differently between dividend and price gain.",
+        "lines": [],
+        "result": "Neither is better: both return 12%"
+      }
+    ],
+    "pitfalls": [
+      "Choosing B because of the higher dividend – what counts is the total return."
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "cf-d1-p1-e3",
+    "lecture": "l1",
+    "topic": "Risk premium of a security",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 3"
+      }
+    ],
+    "single": true,
+    "prompt": "The return of a stock in excess of the 90-day Treasury bill is called the ________ of the security.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Risk premium",
+        "why": "Correct. Excess return over the risk-free rate = what investors earn for bearing the security's risk."
+      },
+      {
+        "id": "b",
+        "text": "Dividend",
+        "why": "Wrong. The dividend is a cash payment, only one part of the return."
+      },
+      {
+        "id": "c",
+        "text": "Capital gain",
+        "why": "Wrong. The capital gain is the price change, again only one part of the return."
+      },
+      {
+        "id": "d",
+        "text": "Market risk premium",
+        "why": "Wrong. That is the excess return of the whole MARKET portfolio, not of a single security."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "The Treasury bill is (almost) risk-free. Whatever a stock earns above it is the reward for bearing risk – its risk premium. The market risk premium is the same idea for the market portfolio as a whole."
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p1-e4-1",
+    "lecture": "l1",
+    "topic": "Holding-period return with dividends",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 4 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "1. Calculate the return (in %) over the two years of each of these stocks assuming that any dividends are not reinvested (return over the holding period of the stocks).",
+    "modelAnswer": "A: (56.5 + 4 − 50)/50 = 21%\nB: (24 − 25)/25 = −4%",
+    "keyPoints": [
+      "Two-year return of A: 21%",
+      "Two-year return of B: −4%"
+    ],
+    "results": [
+      {
+        "label": "Two-year return of A",
+        "value": 21,
+        "unit": "%"
+      },
+      {
+        "label": "Two-year return of B",
+        "value": -4,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Holding-period return",
+        "why": "Dividends that are not reinvested are simply added to what you get back.",
+        "lines": [
+          "R = (P_end + dividends − P_start) / P_start"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Stock A",
+        "why": "",
+        "lines": [
+          "(56.5 + 4 − 50) / 50 = 10.5 / 50"
+        ],
+        "result": "21%"
+      },
+      {
+        "title": "Stock B",
+        "why": "",
+        "lines": [
+          "(24 − 25) / 25 = −1 / 25"
+        ],
+        "result": "−4%"
+      }
+    ],
+    "pitfalls": [],
+    "case": "d1-p1-e4"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p1-e4-2",
+    "lecture": "l1",
+    "topic": "Annual returns",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 4 · Question 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "2. Calculate the annual return (in %) of stock A and stock B for 2015 and 2016.",
+    "modelAnswer": "A: 2015 = 5/50 = 10%, 2016 = (1.5 + 4)/55 = 10%\nB: 2015 = −5/25 = −20%, 2016 = 4/20 = 20%",
+    "keyPoints": [
+      "A in 2015: 10%",
+      "A in 2016: 10%",
+      "B in 2015: −20%",
+      "B in 2016: 20%"
+    ],
+    "results": [
+      {
+        "label": "A in 2015",
+        "value": 10,
+        "unit": "%"
+      },
+      {
+        "label": "A in 2016",
+        "value": 10,
+        "unit": "%"
+      },
+      {
+        "label": "B in 2015",
+        "value": -20,
+        "unit": "%"
+      },
+      {
+        "label": "B in 2016",
+        "value": 20,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Formula",
+        "why": "Year 2015 runs from the price on 01/01/2015 to the price on 01/01/2016; the dividend of December 31st belongs to that year.",
+        "lines": [
+          "R_t = (P_{t+1} + Div_t − P_t) / P_t"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Stock A",
+        "why": "",
+        "lines": [
+          "2015: (55 + 0 − 50) / 50 = 10%",
+          "2016: (56.5 + 4 − 55) / 55 = 5.5 / 55 = 10%"
+        ],
+        "result": "10% and 10%"
+      },
+      {
+        "title": "Stock B",
+        "why": "",
+        "lines": [
+          "2015: (20 − 25) / 25 = −20%",
+          "2016: (24 − 20) / 20 = +20%"
+        ],
+        "result": "−20% and +20%"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the 4€ dividend in 2016 for stock A (gives only 2.7%).",
+      "Using the 2017 price as the start of 2016."
+    ],
+    "case": "d1-p1-e4"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p1-e4-3",
+    "lecture": "l1",
+    "topic": "Arithmetic average return",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 4 · Question 3"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "3. Calculate the arithmetic average return of stock A and stock B over these two years.",
+    "modelAnswer": "A: (10% + 10%)/2 = 10%\nB: (−20% + 20%)/2 = 0%",
+    "keyPoints": [
+      "Arithmetic average A: 10%",
+      "Arithmetic average B: 0%"
+    ],
+    "results": [
+      {
+        "label": "Arithmetic average A",
+        "value": 10,
+        "unit": "%"
+      },
+      {
+        "label": "Arithmetic average B",
+        "value": 0,
+        "unit": "%",
+        "tol": 0.05
+      }
+    ],
+    "steps": [
+      {
+        "title": "Stock A",
+        "why": "",
+        "lines": [
+          "(10% + 10%) / 2"
+        ],
+        "result": "10%"
+      },
+      {
+        "title": "Stock B",
+        "why": "",
+        "lines": [
+          "(−20% + 20%) / 2"
+        ],
+        "result": "0%"
+      }
+    ],
+    "pitfalls": [],
+    "case": "d1-p1-e4"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p1-e4-4",
+    "lecture": "l1",
+    "topic": "Geometric average return",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 4 · Question 4"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "4. Calculate the geometric average of these returns for both stocks.",
+    "modelAnswer": "A: √(1.1 × 1.1) − 1 = 10%\nB: √(0.8 × 1.2) − 1 = -2.02%",
+    "keyPoints": [
+      "Geometric average A: 10%",
+      "Geometric average B: -2.02%"
+    ],
+    "results": [
+      {
+        "label": "Geometric average A",
+        "value": 10,
+        "unit": "%"
+      },
+      {
+        "label": "Geometric average B",
+        "value": -2.02,
+        "unit": "%",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Formula",
+        "why": "",
+        "lines": [
+          "R_G = [(1 + R₁)(1 + R₂)]^{1/2} − 1"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Stock A",
+        "why": "",
+        "lines": [
+          "(1.10 × 1.10)^{1/2} − 1 = 1.21^{1/2} − 1"
+        ],
+        "result": "10%"
+      },
+      {
+        "title": "Stock B",
+        "why": "",
+        "lines": [
+          "(0.80 × 1.20)^{1/2} − 1 = 0.96^{1/2} − 1 = 0.9798 − 1"
+        ],
+        "result": "-2.02%"
+      },
+      {
+        "title": "Interpretation",
+        "why": "B's arithmetic average is 0%, but an investor actually lost money (−4% over two years): a −20% year followed by +20% does not get you back. The more volatile the returns, the further the geometric average falls below the arithmetic one. For A both averages coincide because the returns did not vary.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Thinking B broke even because the arithmetic average is 0%."
+    ],
+    "case": "d1-p1-e4"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p1-e4-5",
+    "lecture": "l2",
+    "topic": "Expected return of a two-stock portfolio",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 1 – Risk and Return",
+        "ref": "Exercise 4 · Question 5"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "5. You expect that stock A will experience a total return of 10% in 2017, whereas stock B will experience a total performance of 20%. You decide to form a portfolio which invests 5000€ in stock A and 5000€ in stock B. Calculate the return of this portfolio.",
+    "modelAnswer": "E[R_P] = 0.5 × 10% + 0.5 × 20% = 15%",
+    "keyPoints": [
+      "Expected portfolio return: 15%"
+    ],
+    "results": [
+      {
+        "label": "Expected portfolio return",
+        "value": 15,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Weights",
+        "why": "",
+        "lines": [
+          "x_A = 5,000 / 10,000 = 50%",
+          "x_B = 5,000 / 10,000 = 50%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Weighted average",
+        "why": "The expected return of a portfolio is the value-weighted average of the expected returns of its stocks.",
+        "lines": [
+          "E[R_P] = x_A E[R_A] + x_B E[R_B] = 0.5 × 10% + 0.5 × 20%"
+        ],
+        "result": "15%"
+      }
+    ],
+    "pitfalls": [],
+    "case": "d1-p1-e4"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p2-e1-1",
+    "lecture": "l2",
+    "topic": "Volatility of a portfolio of uncorrelated stocks",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 1 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "1. What is the annual risk (i.e. the volatility) of this portfolio, considering that Stock A has a volatility of 15%, and Stock B a volatility of 30% and that these two stocks are uncorrelated?",
+    "modelAnswer": "Var = 0.25 × 0.0225 + 0.25 × 0.09 = 0.028125\nσ = 16.77%",
+    "keyPoints": [
+      "Portfolio volatility: 16.77%"
+    ],
+    "results": [
+      {
+        "label": "Portfolio volatility",
+        "value": 16.77,
+        "unit": "%",
+        "tol": 0.03
+      }
+    ],
+    "steps": [
+      {
+        "title": "Formula",
+        "why": "Uncorrelated means ρ = 0, so the covariance term drops out.",
+        "lines": [
+          "Var(R_P) = x_A² σ_A² + x_B² σ_B² + 2 x_A x_B ρ σ_A σ_B"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Plug in",
+        "why": "",
+        "lines": [
+          "Var = 0.5² × 15%² + 0.5² × 30%² + 0",
+          "= 0.25 × 0.0225 + 0.25 × 0.09 = 0.005625 + 0.0225 = 0.028125"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Volatility",
+        "why": "",
+        "lines": [
+          "σ_P = √0.028125"
+        ],
+        "result": "16.77%"
+      },
+      {
+        "title": "Diversification",
+        "why": "The weighted average of the two volatilities would be 22.5%. Because the stocks are uncorrelated, the portfolio is much less risky (16.77%).",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Averaging the volatilities (22.5%) – volatility is not additive.",
+      "Forgetting to square the weights."
+    ],
+    "case": "d1-p2-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p2-e1-2",
+    "lecture": "l3",
+    "topic": "Leverage: borrowing to buy more of a stock",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 1 · Question 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "2. You wish to obtain an expected return above 17%. Your financial advisor has explained that this is achievable if you borrow 5000€ at an annual rate of 5% (in addition to your capital of 10 000€) and that you invest that sum in Stock B. Compute the expected return of this new portfolio.",
+    "modelAnswer": "x_A = 0.5, x_B = 1.0, x_rf = −0.5\nE[R] = 0.5 × 10% + 1 × 20% − 0.5 × 5% = 22.5%",
+    "keyPoints": [
+      "Expected return: 22.5%"
+    ],
+    "results": [
+      {
+        "label": "Expected return",
+        "value": 22.5,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Positions",
+        "why": "",
+        "lines": [
+          "Stock A: 5,000€",
+          "Stock B: 5,000€ + 5,000€ borrowed = 10,000€",
+          "Loan: −5,000€",
+          "Own capital: 10,000€"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Weights (relative to your own capital)",
+        "why": "Borrowing is a negative weight in the risk-free asset; the weights still add up to 1.",
+        "lines": [
+          "x_A = 5,000/10,000 = 0.5",
+          "x_B = 10,000/10,000 = 1.0",
+          "x_rf = −5,000/10,000 = −0.5"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Expected return",
+        "why": "",
+        "lines": [
+          "E[R_P] = 0.5 × 10% + 1.0 × 20% − 0.5 × 5% = 5% + 20% − 2.5%"
+        ],
+        "result": "22.5% (> 17%)"
+      },
+      {
+        "title": "In euros",
+        "why": "",
+        "lines": [
+          "Expected gain = 500 + 2,000 − 250 (interest) = 2,250€ on 10,000€ of own capital = 22.5%"
+        ],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Dividing by 15,000€ (total invested) instead of your own 10,000€.",
+      "Forgetting to subtract the interest on the loan."
+    ],
+    "case": "d1-p2-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p2-e1-3",
+    "lecture": "l3",
+    "topic": "Volatility of a levered portfolio",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 1 · Question 3"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "3. Compute the volatility of the portfolio described in the previous question (5,000€ in A, 10,000€ in B financed with 10,000€ of own capital and a 5,000€ loan at 5%).",
+    "modelAnswer": "Var = 0.25 × 0.0225 + 1 × 0.09 = 0.095625\nσ = 30.92%",
+    "keyPoints": [
+      "Portfolio volatility: 30.92%"
+    ],
+    "results": [
+      {
+        "label": "Portfolio volatility",
+        "value": 30.92,
+        "unit": "%",
+        "tol": 0.03
+      }
+    ],
+    "steps": [
+      {
+        "title": "Risk-free borrowing adds no risk",
+        "why": "The loan has a fixed rate, so it has zero volatility and zero covariance with the stocks.",
+        "lines": [
+          "Var(R_P) = x_A² σ_A² + x_B² σ_B²  (ρ = 0, σ_rf = 0)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Plug in",
+        "why": "",
+        "lines": [
+          "Var = 0.5² × 0.15² + 1.0² × 0.30² = 0.005625 + 0.09 = 0.095625"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Volatility",
+        "why": "",
+        "lines": [
+          "σ_P = √0.095625"
+        ],
+        "result": "30.92%"
+      },
+      {
+        "title": "Comparison",
+        "why": "The expected return rises from 15% to 22.5%, but the risk almost doubles (16.77% → 30.92%): leverage amplifies risk.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Using weights relative to 15,000€ (1/3 and 2/3) – the return and risk are on your own 10,000€."
+    ],
+    "case": "d1-p2-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p2-e1-4",
+    "lecture": "l3",
+    "topic": "Diversification vs. Sharpe ratio",
+    "difficulty": 3,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 1 · Question 4"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "4. To benefit from the effect of diversification, you wish to increase the portfolio weight on Stock A in the portfolio described in Question 2 (5,000€ in A, 10,000€ in B, 5,000€ borrowed at 5%). Is this a good idea, considering that Stocks A and B are uncorrelated?",
+    "modelAnswer": "Yes, up to a point. Because A and B are uncorrelated, shifting weight toward A lowers the risk of the stock mix (diversification). The right yardstick when you can borrow at 5% is the Sharpe ratio of the risky mix: A has (10 − 5)/15 = 0.33, B has (20 − 5)/30 = 0.50. The current risky mix (1/3 A, 2/3 B) has a Sharpe ratio of 0.566. The best (tangent) mix of two uncorrelated stocks puts about 57% in A and 43% in B (Sharpe ratio 0.601). So raising A's share of the stock portfolio from 33% toward ~57% – and borrowing a bit more to keep the 22.5% target – gives the same expected return at lower volatility (about 29.1% instead of 30.92%). If you only add A without more borrowing, risk falls but so does the expected return (A earns just 10%), possibly below the 17% target. Beyond ~57% A, the Sharpe ratio falls again.",
+    "keyPoints": [
+      "Uncorrelated stocks: more weight on A lowers the risk of the stock mix (diversification)",
+      "Judge by the Sharpe ratio: A 0.33, B 0.50; current mix 0.566",
+      "Optimal (tangent) mix ≈ 57% A / 43% B with Sharpe ratio ≈ 0.60",
+      "Good idea up to that mix, combined with borrowing to keep the target return; A alone lowers the expected return"
+    ],
+    "steps": [
+      {
+        "title": "Sharpe ratios of the single stocks",
+        "why": "With risk-free borrowing and lending, investors should hold the risky mix with the highest Sharpe ratio and set the risk level through borrowing.",
+        "lines": [
+          "A: (10% − 5%) / 15% = 0.33",
+          "B: (20% − 5%) / 30% = 0.50"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Current stock mix",
+        "why": "",
+        "lines": [
+          "Weights in the stock part: A = 5/15 = 1/3, B = 10/15 = 2/3",
+          "E = 1/3 × 10% + 2/3 × 20% = 16.67%",
+          "σ = √((1/3)² × 15%² + (2/3)² × 30%²) = 20.62%",
+          "Sharpe = (16.67% − 5%) / 20.62% = 0.566"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Best (tangent) mix of two uncorrelated stocks",
+        "why": "With zero correlation the optimal weights are proportional to excess return divided by variance.",
+        "lines": [
+          "x_A ∝ (E[R_A] − r_f)/σ_A² = 5/225, x_B ∝ (E[R_B] − r_f)/σ_B² = 15/900",
+          "x_A = 0.571, x_B = 0.429",
+          "E = 14.29%, σ = 15.45%, Sharpe = 0.601"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Conclusion",
+        "why": "Raising A's share of the stocks toward ~57% improves the risk–return trade-off. Keeping the 22.5% target then needs a little more borrowing, but the volatility drops to about 29.1%.",
+        "lines": [],
+        "result": "Good idea – up to about 57% A in the stock part, combined with leverage"
+      }
+    ],
+    "pitfalls": [
+      "Looking only at volatility: the minimum-variance mix (80% A) is not optimal when you can borrow – it sacrifices too much return.",
+      "Ignoring that more A without more borrowing lowers the expected return below the 17% target."
+    ],
+    "case": "d1-p2-e1"
+  },
+  {
+    "type": "mc",
+    "id": "cf-d1-p2-e2a",
+    "lecture": "l2",
+    "topic": "Why portfolios are less risky",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 2 · Statement 1"
+      }
+    ],
+    "single": true,
+    "prompt": "The variance of a portfolio of stocks tends to be lower than the variance of an individual stock due to ________.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The diversification effect.",
+        "why": "Correct. Independent (firm-specific) risks partly cancel out when you combine stocks."
+      },
+      {
+        "id": "b",
+        "text": "The systematic risk.",
+        "why": "Wrong. Systematic risk is the part that does NOT diversify away."
+      },
+      {
+        "id": "c",
+        "text": "The market risk.",
+        "why": "Wrong. Market risk is systematic – it stays in every portfolio."
+      },
+      {
+        "id": "d",
+        "text": "The covariance.",
+        "why": "Wrong. Covariance measures co-movement; only a low covariance (correlation < 1) creates the benefit, not covariance as such."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Combining stocks that do not move perfectly together lets their idiosyncratic ups and downs offset each other, so the portfolio varies less than a typical single stock."
+  },
+  {
+    "type": "mc",
+    "id": "cf-d1-p2-e2b",
+    "lecture": "l2",
+    "topic": "Expected return of a portfolio",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 2 · Statement 2"
+      }
+    ],
+    "single": true,
+    "prompt": "The expected return of a portfolio is defined as the ________ of the expected returns of its constituents.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Arithmetic average",
+        "why": "Wrong. A simple average would give every stock the same weight, regardless of how much you invested."
+      },
+      {
+        "id": "b",
+        "text": "Weighted average",
+        "why": "Correct. E[R_P] = Σ x_i E[R_i], with x_i = share of the portfolio value invested in stock i."
+      },
+      {
+        "id": "c",
+        "text": "Geometric average",
+        "why": "Wrong. The geometric average compounds returns over time; it is not used to combine stocks."
+      },
+      {
+        "id": "d",
+        "text": "Simple average",
+        "why": "Wrong. Same problem as the arithmetic average: the weights matter."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "The portfolio's expected return is the value-weighted average: each stock's expected return counts in proportion to the money invested in it."
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p2-e3-1",
+    "lecture": "l2",
+    "topic": "Two-stock portfolio with correlation",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 3 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Question 1: Compute the expected return of an investor who invests 80% of his portfolio in Stock A and the remainder in Stock B. What is the risk of this portfolio?",
+    "modelAnswer": "E = 0.8 × 12% + 0.2 × 18% = 13.2%\nVar = 23.04 + 5.76 + 3.456 = 32.256 %²\nσ = 5.68%",
+    "keyPoints": [
+      "Expected return: 13.2%",
+      "Volatility: 5.68%"
+    ],
+    "results": [
+      {
+        "label": "Expected return",
+        "value": 13.2,
+        "unit": "%"
+      },
+      {
+        "label": "Volatility",
+        "value": 5.68,
+        "unit": "%",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Expected return",
+        "why": "",
+        "lines": [
+          "E[R_P] = 0.8 × 12% + 0.2 × 18% = 9.6% + 3.6%"
+        ],
+        "result": "13.2%"
+      },
+      {
+        "title": "Variance",
+        "why": "Working in percent: 6% → 6, so the variance comes out in %².",
+        "lines": [
+          "Var = x_A² σ_A² + x_B² σ_B² + 2 x_A x_B ρ σ_A σ_B",
+          "= 0.8² × 6² + 0.2² × 12² + 2 × 0.8 × 0.2 × 0.15 × 6 × 12",
+          "= 23.04 + 5.76 + 3.456 = 32.256 (in %²)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Volatility",
+        "why": "",
+        "lines": [
+          "σ_P = √32.256"
+        ],
+        "result": "5.68%"
+      },
+      {
+        "title": "Diversification",
+        "why": "The weighted average of the volatilities would be 7.2%; thanks to the low correlation the portfolio risk is only 5.68% – even below Stock A's own 6%, while the expected return is higher than A's.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the factor 2 in the covariance term.",
+      "Mixing percent (6) and decimals (0.12) in one formula."
+    ],
+    "case": "d1-p2-e3"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p2-e3-2",
+    "lecture": "l3",
+    "topic": "Portfolio with a risk-free asset",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 2 – Optimal Portfolio Choice",
+        "ref": "Exercise 3 · Question 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "Mr. Marko prefers to invest in a portfolio invested to 10% in Stock A, 30% in Stock B and to 60% in the risk-free asset, which has a return of 6%.\n\nQuestion 2: Compute the expected return and the volatility of this new portfolio.",
+    "modelAnswer": "E = 1.2% + 5.4% + 3.6% = 10.2%\nVar = 0.36 + 12.96 + 0.648 = 13.968 %²\nσ = 3.74%",
+    "keyPoints": [
+      "Expected return: 10.2%",
+      "Volatility: 3.74%"
+    ],
+    "results": [
+      {
+        "label": "Expected return",
+        "value": 10.2,
+        "unit": "%"
+      },
+      {
+        "label": "Volatility",
+        "value": 3.74,
+        "unit": "%",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Expected return",
+        "why": "",
+        "lines": [
+          "E = 0.1 × 12% + 0.3 × 18% + 0.6 × 6% = 1.2% + 5.4% + 3.6%"
+        ],
+        "result": "10.2%"
+      },
+      {
+        "title": "Variance",
+        "why": "Only the risky positions contribute to the variance, with their weights in the TOTAL portfolio.",
+        "lines": [
+          "Risk-free asset: σ = 0 and no covariance with A or B",
+          "Var = 0.1² × 6² + 0.3² × 12² + 2 × 0.1 × 0.3 × 0.15 × 6 × 12",
+          "= 0.36 + 12.96 + 0.648 = 13.968 (in %²)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Volatility",
+        "why": "",
+        "lines": [
+          "σ = √13.968"
+        ],
+        "result": "3.74%"
+      }
+    ],
+    "pitfalls": [
+      "Re-scaling the risky weights to 25%/75% before computing the variance and then forgetting to multiply by 40%."
+    ],
+    "case": "d1-p2-e3"
+  },
+  {
+    "type": "mc",
+    "id": "cf-d1-p3-e1a",
+    "lecture": "l4",
+    "topic": "Beta of a cyclical stock",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 1 · Renault"
+      }
+    ],
+    "single": true,
+    "prompt": "Is the beta of Renault larger or smaller than 1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Larger than 1",
+        "why": "Correct. Renault amplifies the market's moves: it rises more in the boom and falls much more in the crash."
+      },
+      {
+        "id": "b",
+        "text": "Smaller than 1",
+        "why": "Wrong. A stock that swings more than the index in the same direction has a beta above 1."
+      },
+      {
+        "id": "c",
+        "text": "Exactly 1",
+        "why": "Wrong. A beta of 1 would mean Renault moves one-for-one with the index – it clearly moves more."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Beta measures how strongly a stock reacts to market movements. Car makers are cyclical: when the economy (and the market) booms, people buy new cars; in a recession they postpone the purchase, and high fixed costs plus debt magnify the effect on profits. The chart confirms it – Renault rises above and falls far below the SBF 120. Beta > 1.",
+    "shuffle": false,
+    "case": "d1-p3-e1"
+  },
+  {
+    "type": "mc",
+    "id": "cf-d1-p3-e1b",
+    "lecture": "l4",
+    "topic": "Beta of a defensive stock",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 1 · Aventis"
+      }
+    ],
+    "single": true,
+    "prompt": "Is the beta of Aventis larger or smaller than 1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Larger than 1",
+        "why": "Wrong. Aventis barely follows the market's boom and crash – that is the sign of a low beta."
+      },
+      {
+        "id": "b",
+        "text": "Smaller than 1",
+        "why": "Correct. Pharma demand hardly depends on the business cycle, so Aventis reacts only weakly to market moves."
+      },
+      {
+        "id": "c",
+        "text": "Exactly 1",
+        "why": "Wrong. A beta of 1 would mean Aventis moves one-for-one with the index – it moves much less."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "People need medicine in good and bad times, so a pharmaceutical company's sales and profits depend little on the economy. Its price moves are mostly firm-specific (drug approvals, patents), which is diversifiable risk. In the chart Aventis drifts with small swings and does not join the 2007 rally or the 2008 crash to the same extent. Beta < 1 (a defensive stock).",
+    "shuffle": false,
+    "case": "d1-p3-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e2-1",
+    "lecture": "l4",
+    "topic": "Required return with the CAPM",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 2 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "1. What is the required return on Stock A?",
+    "modelAnswer": "r = 5% + 2 × 6% = 17%",
+    "keyPoints": [
+      "Required return: 17%"
+    ],
+    "results": [
+      {
+        "label": "Required return",
+        "value": 17,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "CAPM",
+        "why": "The market risk premium (6%) is already E[R_M] − r_f, so it is multiplied by beta directly.",
+        "lines": [
+          "r_A = r_f + β_A × (E[R_M] − r_f) = 5% + 2 × 6%"
+        ],
+        "result": "17%"
+      }
+    ],
+    "pitfalls": [
+      "Subtracting the risk-free rate from the 6% again – it is already a premium."
+    ],
+    "case": "d1-p3-e2"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e2-2",
+    "lecture": "l4",
+    "topic": "Valuing a stock with constant dividends",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 2 · Question 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "2. You wish to value Stock A by discounting its future dividends. The next dividend will be of 4€ and will be paid in one year. The dividends are assumed to be constant (until infinity). Calculate the price of Stock A.",
+    "modelAnswer": "P = 4 / 0.17 = 23.53€",
+    "keyPoints": [
+      "Price of Stock A: 23.53€"
+    ],
+    "results": [
+      {
+        "label": "Price of Stock A",
+        "value": 23.53,
+        "unit": "€",
+        "tol": 0.05
+      }
+    ],
+    "steps": [
+      {
+        "title": "Discount rate",
+        "why": "The CAPM tells you the return investors require for Stock A's risk – that is the rate to discount its dividends.",
+        "lines": [
+          "Required return from the CAPM: r = 17%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Perpetuity",
+        "why": "A constant dividend forever, first paid in one year, is a perpetuity.",
+        "lines": [
+          "P₀ = Div / r = 4 / 0.17"
+        ],
+        "result": "23.53€"
+      }
+    ],
+    "pitfalls": [
+      "Discounting at the risk-free rate (5%) – the dividends are risky."
+    ],
+    "case": "d1-p3-e2"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e3-1",
+    "lecture": "l4",
+    "topic": "Cost of equity with the CAPM",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 3 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "1. Compute the required return on the stocks of Biogen, considering that the return on the treasury bills is 6.4% and the market risk premium 6%.",
+    "modelAnswer": "r_E = 6.4% + 1.7 × 6% = 16.6%",
+    "keyPoints": [
+      "Required return: 16.6%"
+    ],
+    "results": [
+      {
+        "label": "Required return",
+        "value": 16.6,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "CAPM",
+        "why": "",
+        "lines": [
+          "r_E = 6.4% + 1.70 × 6% = 6.4% + 10.2%"
+        ],
+        "result": "16.6%"
+      },
+      {
+        "title": "No debt",
+        "why": "Biogen is all-equity financed, so this is also its cost of capital (WACC = r_E).",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [],
+    "case": "d1-p3-e3"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e3-2",
+    "lecture": "l4",
+    "topic": "Effect of a higher risk-free rate",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 3 · Question 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "2. What would be the effect of an increase to 7.5% of the Treasury bill return on Biogen's cost of equity? (Assume the market risk premium stays at 6%.)",
+    "modelAnswer": "r_E = 7.5% + 10.2% = 17.7% → +1.1 percentage points",
+    "keyPoints": [
+      "New cost of equity: 17.7%",
+      "Change: +1.1 percentage points"
+    ],
+    "results": [
+      {
+        "label": "New cost of equity",
+        "value": 17.7,
+        "unit": "%"
+      },
+      {
+        "label": "Change",
+        "value": 1.1,
+        "unit": "percentage points",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "New CAPM return",
+        "why": "",
+        "lines": [
+          "r_E = 7.5% + 1.70 × 6% = 7.5% + 10.2%"
+        ],
+        "result": "17.7%"
+      },
+      {
+        "title": "Change",
+        "why": "With the premium unchanged, the risk-free rate shifts the whole security market line upward – the cost of equity rises one-for-one.",
+        "lines": [
+          "17.7% − 16.6%"
+        ],
+        "result": "+1.1 percentage points"
+      }
+    ],
+    "pitfalls": [
+      "Multiplying the rise in the risk-free rate by beta – beta only scales the premium."
+    ],
+    "case": "d1-p3-e3"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e4",
+    "lecture": "l4",
+    "topic": "Implied beta from the CAPM",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 4"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "The expected return of the Chambersburg Forging Co. is 12%. The risk-free rate is 4% and the expected market return is 12.5%.\n\nCompute the beta of the stock of Chambersburg.",
+    "modelAnswer": "β = (12 − 4)/(12.5 − 4) = 8/8.5 = 0.941",
+    "keyPoints": [
+      "Beta: 0.941"
+    ],
+    "results": [
+      {
+        "label": "Beta",
+        "value": 0.941,
+        "unit": "",
+        "tol": 0.003
+      }
+    ],
+    "steps": [
+      {
+        "title": "Solve the CAPM for beta",
+        "why": "",
+        "lines": [
+          "E[R] = r_f + β (E[R_M] − r_f)  ⇒  β = (E[R] − r_f) / (E[R_M] − r_f)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Plug in",
+        "why": "",
+        "lines": [
+          "β = (12% − 4%) / (12.5% − 4%) = 8% / 8.5%"
+        ],
+        "result": "β = 0.941"
+      }
+    ],
+    "pitfalls": [
+      "Dividing by the market return (12.5%) instead of the market risk premium (8.5%)."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e5-1",
+    "lecture": "l4",
+    "topic": "CAPM with an expected market return",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 5 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "1. Compute the expected return on the stocks of Genting.",
+    "modelAnswer": "E[R] = 3.88% + 1.15 × (5.95% − 3.88%) = 6.26%",
+    "keyPoints": [
+      "Expected return: 6.26%"
+    ],
+    "results": [
+      {
+        "label": "Expected return",
+        "value": 6.26,
+        "unit": "%",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Market risk premium",
+        "why": "Here the market RETURN is given, so first compute the premium.",
+        "lines": [
+          "E[R_M] − r_f = 5.95% − 3.88% = 2.07%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "CAPM",
+        "why": "",
+        "lines": [
+          "E[R] = 3.88% + 1.15 × 2.07% = 3.88% + 2.38%"
+        ],
+        "result": "6.26%"
+      }
+    ],
+    "pitfalls": [
+      "Multiplying beta with 5.95% (the market return) instead of the premium 2.07%."
+    ],
+    "case": "d1-p3-e5"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e5-2",
+    "lecture": "l6",
+    "topic": "Choice of market index for beta",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 5 · Question 2"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "2. As a foreign investor, what objections could you have regarding the use of a beta with respect to the Malaysian stock market? If you think that this procedure is not very appropriate, how would you modify the beta used?",
+    "modelAnswer": "The CAPM beta should measure risk relative to the portfolio the investor actually holds. A beta against the Malaysian index only fits a purely local investor holding the Malaysian market. A globally diversified foreign investor holds a world portfolio, so part of the Malaysia-specific risk is diversifiable for them. The Malaysian index is also small and concentrated in a few sectors, may be thinly traded, and Genting itself is a big part of it, which distorts the regression. Better: estimate beta against a global (world) market index such as the MSCI World and use a consistent global risk-free rate and market risk premium (same currency). Alternatively use a bottom-up beta: unlevered betas of international comparable firms in plantations and hotels, weighted by the value of each business, then relevered at Genting's debt ratio.",
+    "keyPoints": [
+      "Beta must be measured against the investor's market portfolio – for a foreign, diversified investor that is a global portfolio",
+      "Local index: small, concentrated, possibly illiquid; Genting is a large part of it",
+      "Fix: regress on a world index (e.g. MSCI World) with consistent r_f and premium (same currency)",
+      "Or: bottom-up beta from global comparables per business segment (plantations, hotels), weighted and relevered"
+    ],
+    "steps": [
+      {
+        "title": "What beta should measure",
+        "why": "In the CAPM, beta is the sensitivity to the market portfolio of the marginal investor. Using the wrong market gives the wrong risk premium.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "Problems of the Malaysian index",
+        "why": "",
+        "lines": [
+          "Not the portfolio of a diversified foreign investor",
+          "Few large firms and sectors dominate",
+          "Thin trading biases betas",
+          "Genting is itself a large weight in the index"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Better approach",
+        "why": "",
+        "lines": [
+          "Beta against a global index (MSCI World), with r_f and premium in the same currency",
+          "Or bottom-up: average unlevered betas of global plantation and hotel firms, weighted by segment value, relevered at Genting's D/E"
+        ],
+        "result": ""
+      }
+    ],
+    "pitfalls": [],
+    "case": "d1-p3-e5"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e6a",
+    "lecture": "l4",
+    "topic": "Required return and alpha",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 6 · a)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "(a) Compute the return required by the CAPM for Fenway's stock and the alpha implied by the analyst's forecast.",
+    "modelAnswer": "r = 4% + 1.5 × 8% = 16%\nα = 15% − 16% = −1%",
+    "keyPoints": [
+      "Required return (CAPM): 16%",
+      "Alpha: −1%"
+    ],
+    "results": [
+      {
+        "label": "Required return (CAPM)",
+        "value": 16,
+        "unit": "%"
+      },
+      {
+        "label": "Alpha",
+        "value": -1,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "CAPM required return",
+        "why": "",
+        "lines": [
+          "r = 4% + 1.5 × 8% = 4% + 12%"
+        ],
+        "result": "16%"
+      },
+      {
+        "title": "Alpha",
+        "why": "Alpha is the difference between what the analyst expects and what investors require for that beta.",
+        "lines": [
+          "α = expected return − required return = 15% − 16%"
+        ],
+        "result": "α = −1%"
+      }
+    ],
+    "pitfalls": [],
+    "case": "d1-p3-e6"
+  },
+  {
+    "type": "mc",
+    "id": "cf-d1-p3-e6b",
+    "lecture": "l4",
+    "topic": "Over- or undervalued in the CAPM",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 6 · b)"
+      }
+    ],
+    "single": true,
+    "prompt": "(b) Does this analyst consider the Fenway stocks over- or undervalued in a CAPM framework?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Overvalued",
+        "why": "Correct. The expected return (15%) is below the CAPM return (16%): negative alpha, the price is too high."
+      },
+      {
+        "id": "b",
+        "text": "Undervalued",
+        "why": "Wrong. Undervalued stocks offer MORE than the CAPM requires (positive alpha)."
+      },
+      {
+        "id": "c",
+        "text": "Fairly valued",
+        "why": "Wrong. Fair value would mean the expected return equals the CAPM return of 16%."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "A stock whose expected return lies below the security market line (α < 0) does not compensate for its beta – its price is too high. Investors would sell it, pushing the price down until the expected return rises to 16%.",
+    "shuffle": false,
+    "case": "d1-p3-e6"
+  },
+  {
+    "type": "short",
+    "id": "cf-d1-p3-e7",
+    "lecture": "l4",
+    "topic": "Beta of a portfolio with a risk-free asset",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 1 · Part 3 – The CAPM",
+        "ref": "Exercise 7"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "You construct a portfolio invested to 60% in Fast Semiconductor stocks, which have a beta of 2.25, and to 40% in the risk-free asset.\n\nWhat is the beta of your portfolio?",
+    "modelAnswer": "β_P = 0.6 × 2.25 + 0.4 × 0 = 1.35",
+    "keyPoints": [
+      "Portfolio beta: 1.35"
+    ],
+    "results": [
+      {
+        "label": "Portfolio beta",
+        "value": 1.35,
+        "unit": "",
+        "tol": 0.005
+      }
+    ],
+    "steps": [
+      {
+        "title": "Beta is a weighted average",
+        "why": "",
+        "lines": [
+          "β_P = Σ x_i β_i",
+          "β_rf = 0"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Plug in",
+        "why": "",
+        "lines": [
+          "β_P = 0.6 × 2.25 + 0.4 × 0"
+        ],
+        "result": "1.35"
+      }
+    ],
+    "pitfalls": []
+  }
+]

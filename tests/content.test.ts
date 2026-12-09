@@ -184,8 +184,8 @@ describe("Corporate Finance", () => {
       expect(formulas, l.id).toContain(l.id);
       expect(summary.items.filter((i) => i.lecture === l.id && i.calc).length, l.id).toBeGreaterThanOrEqual(5);
     }
-    // Multiple Choice und True/False nur in den Übungsaufgaben (eigener Modus), nicht beim Üben
-    expect(summary.items.some((i) => i.type !== "short" && !i.quiz)).toBe(false);
+    // Multiple Choice und True/False nur in den Übungsaufgaben und Übungsblättern (eigene Modi), nicht beim Üben
+    expect(summary.items.some((i) => i.type !== "short" && !i.quiz && !i.tutorial)).toBe(false);
   });
 
   it("Probeklausuren haben 20 Punkte wie die echte Klausur, Ergebnisse von Rechenaufgaben sind endlich", () => {
@@ -206,6 +206,23 @@ describe("Corporate Finance", () => {
       expect(q.paperOnly || q.extra || q.mcSet || q.checkup, q.id).toBe(false);
       if (q.type === "short") expect(q.steps.length, q.id).toBeGreaterThan(0);
       if (q.type === "mc" && q.single) expect(q.correct, q.id).toHaveLength(1);
+    }
+  });
+
+  it("Übungsblätter: Document 1 und 2 vollständig, jede Aufgabe mit Quelle und Lösungsweg", () => {
+    const tut = cf.questions.filter((q) => q.tutorial);
+    expect(tut.length).toBe(47);
+    expect(cf.subject.quizTable).toBe(true);
+    const sources = [...new Set(tut.map((q) => q.basis[0].source))];
+    expect(sources).toHaveLength(7);
+    for (const s of sources) expect(s).toMatch(/^Document [12] · Part \d – /);
+    for (const q of tut) {
+      expect(q.basis[0].kind, q.id).toBe("case");
+      expect(q.basis[0].ref, q.id).not.toBe("");
+      expect(q.topic, q.id).not.toBe("");
+      expect(q.quiz || q.paperOnly || q.mcSet, q.id).toBe(false);
+      if (q.type === "short") expect(q.steps.length, q.id).toBeGreaterThan(0);
+      if (q.type === "mc") expect(q.correct, q.id).toHaveLength(1);
     }
   });
 });

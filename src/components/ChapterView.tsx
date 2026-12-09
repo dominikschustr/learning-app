@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ClipboardCheck, FileText, Layers, LayoutGrid, ListChecks, MessageCircleQuestion, ScrollText, Sigma, Trophy, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ClipboardCheck, FileText, Layers, LayoutGrid, ListChecks, MessageCircleQuestion, NotebookPen, ScrollText, Sigma, Trophy, Users } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -12,6 +12,7 @@ import { chapterBests, examScore, markedIds, useApp, useHydrated } from "@/lib/s
 import { useMobile } from "@/lib/useMobile";
 import { useNow } from "@/lib/useNow";
 import { statusCounts, type ItemState, type ItemStatus } from "@/lib/srs";
+import { taskSetHref } from "@/lib/tasksets";
 import { alpha, cn, itemKey, pct } from "@/lib/utils";
 import { PaperChoice, type PaperChoiceTarget } from "./PaperChoice";
 import { Bar, ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
@@ -74,7 +75,9 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
   const mcStatus = statusCounts(mcSet.map((i) => s.items[itemKey(subject.id, i.id)]));
   const quiz = summary.items.filter((i) => i.lecture === chapterId && i.quiz);
   const quizStatus = statusCounts(quiz.map((i) => s.items[itemKey(subject.id, i.id)]));
-  // „Üben“ ohne Multiple-Choice-Set und Quiz – die haben eigene Kacheln
+  const tutorial = summary.items.filter((i) => i.lecture === chapterId && i.tutorial);
+  const tutorialStatus = statusCounts(tutorial.map((i) => s.items[itemKey(subject.id, i.id)]));
+  // „Üben“ ohne Multiple-Choice-Set, Quiz und Übungsblätter – die haben eigene Kacheln
   const practicePool = summary.items.filter((i) => i.lecture === chapterId && !inOwnSet(i));
   const practiceSeen = practicePool.filter((i) => s.items[itemKey(subject.id, i.id)]).length;
   const paperQs = summary.paperItems.filter((i) => i.lecture === chapterId);
@@ -143,11 +146,22 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
     ...(quiz.length && subject.quizScope === "chapter"
       ? [
           {
-            href: `${base}/practice?mode=quiz&lecture=${chapterId}`,
+            href: subject.quizTable ? taskSetHref(subject.id, "quiz", chapterId) : `${base}/practice?mode=quiz&lecture=${chapterId}`,
             icon: MessageCircleQuestion,
             title: subject.quizLabel,
             meta: `${quizStatus.first + quizStatus.recovered}/${quiz.length} richtig`,
             note: subject.quizNote,
+          },
+        ]
+      : []),
+    ...(tutorial.length
+      ? [
+          {
+            href: taskSetHref(subject.id, "tutorial", chapterId),
+            icon: NotebookPen,
+            title: subject.tutorialLabel,
+            meta: `${tutorialStatus.first + tutorialStatus.recovered}/${tutorial.length} richtig`,
+            note: subject.tutorialNote,
           },
         ]
       : []),

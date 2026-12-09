@@ -2,7 +2,7 @@ import { inOwnSet, type Question } from "./schema";
 import { isDue, itemStatus, weakness, type ItemState } from "./srs";
 import { itemKey, shuffle } from "./utils";
 
-export type PracticeMode = "smart" | "due" | "weak" | "lecture" | "marked" | "new" | "wrong" | "checkup" | "mc" | "quiz" | "papers" | "others" | "pick";
+export type PracticeMode = "smart" | "due" | "weak" | "lecture" | "marked" | "new" | "wrong" | "checkup" | "mc" | "quiz" | "tutorial" | "papers" | "others" | "pick";
 
 export const MODE_TITLE: Record<PracticeMode, string> = {
   smart: "Empfohlene Session",
@@ -15,6 +15,7 @@ export const MODE_TITLE: Record<PracticeMode, string> = {
   checkup: "Check-up-Fragen",
   mc: "Multiple Choice",
   quiz: "Quiz",
+  tutorial: "Übungsblätter",
   papers: "Klausuraufgaben",
   others: "Von anderen markiert",
   pick: "Gezielt üben",
@@ -69,6 +70,9 @@ export function buildQueue(opts: {
     case "quiz":
       // Quiz der Kapitel – immer alle, in der Reihenfolge des Quiz (Kapitel für Kapitel, Frage 1, 2, …)
       return questions.filter((q) => q.quiz);
+    case "tutorial":
+      // Übungsblätter – alle Aufgaben in der Reihenfolge der Blätter (Teilaufgaben eines Falls bleiben zusammen)
+      return questions.filter((q) => q.tutorial);
     case "papers": {
       if (opts.ids?.length) {
         // in der Aufgabentabelle ausgewählt: genau diese Aufgaben, in der Reihenfolge der Auswahl

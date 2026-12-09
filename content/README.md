@@ -88,6 +88,14 @@ MC-Optionen werden überall gemischt, auch in Quiz und Probeklausuren. Sammelopt
 „statement 2“. `"shuffle": false` nur, wenn die Reihenfolge wirklich fest sein muss.
 
 Mit `"quizNote"` in `subject.json` bekommt die Quiz-Kachel eine Zusatzzeile (Accounting: „Aufgaben der Graded Quizzes“).
+Mit `"quizTable": true` öffnet die Quiz-Kachel stattdessen eine **Aufgaben-Tabelle** (`/s/<fach>/tasks?set=quiz`) wie bei den
+Klausuraufgaben: nach Kapitel, Fragetyp und Stand filtern, einzelne Aufgaben auswählen und üben, oder alle der Reihe nach.
+Gruppiert wird nach Kapitel, die Position ist `basis[0].source · basis[0].ref` (Corporate Finance: „MyLab Test 3 · Question 1a“).
+
+**Übungsblätter:** Fragen mit `"tutorial": true` (z. B. `questions/doc1.json`) bilden einen eigenen Bereich „Übungsblätter“
+(Titel `tutorialLabel`, Zusatzzeile `tutorialNote` in `subject.json`) mit derselben Aufgaben-Tabelle (`?set=tutorial`). Sie kommen
+nicht in „Üben“, Kapiteltest und Prüfungssimulation. Gruppiert wird nach `basis[0].source` – „Document 1 · Part 1 – Risk and Return“
+wird zur Überschrift „Document 1“ mit dem Titel „Part 1 – Risk and Return“; `basis[0].ref` („Exercise 4 · Question 2“) ist die Position.
 
 **Stand eines Fachs** (Prozent auf Startseite und Fachseite): Prognose aus den Übungsfragen (Sicherheit je Fragetyp,
 gewichtet wie das Prüfungsformat). Hat das Fach Probeklausuren, zählen sie zu 30 % mit – je Klausur der Anteil

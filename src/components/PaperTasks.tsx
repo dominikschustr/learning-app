@@ -4,7 +4,7 @@ import { Bookmark, Check, Minus, Play, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { paperItems, type Paper, type Question, type SubjectContent } from "@/lib/schema";
+import { paperItems, type Paper, type Question, type Subject, type SubjectContent } from "@/lib/schema";
 import { itemStatus, type ItemStatus } from "@/lib/srs";
 import { useHighlightIndex, whoText } from "@/lib/highlights";
 import { markKey, useApp } from "@/lib/store";
@@ -25,7 +25,7 @@ export type Row = {
   points: number;
 };
 
-type Group = { id: string; eyebrow: string; title: string; extra: boolean; rows: Row[] };
+export type Group = { id: string; eyebrow: string; title: string; extra: boolean; rows: Row[] };
 
 type StatusFilter = "all" | "open" | "done" | "wrong" | "marked" | "others";
 
@@ -69,34 +69,7 @@ export function rowsOf(paper: Paper, byId: Map<string, Question>): Row[] {
 
 /** Alle Aufgaben der Probeklausuren als Tabelle: Thema, Kapitel, Stand – einzeln oder als Auswahl üben. */
 export function PaperTasks({ content, papers }: { content: SubjectContent; papers: Paper[] }) {
-  const { subject } = content;
-  const items = useApp((s) => s.items);
-  const highlights = useHighlightIndex();
-  const highlightedBy = (q: Question) => highlights.get(markKey("q", subject.id, q.id)) ?? [];
-  // Kapitelfilter steht in der URL (?lecture=t2): so öffnet die Kapitel-Auswahl die Tabelle vorgefiltert,
-  // und „Zurück“ aus dem Üben landet wieder beim selben Filter
-  const params = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const fromUrl = params.get("lecture");
-  const chapter = subject.lectures.some((l) => l.id === fromUrl) ? fromUrl! : "all";
-  const typeParam = params.get("type");
-  const type = TYPES.some(([k]) => k === typeParam) ? (typeParam as TypeFilter) : "all";
-  const go = (c: string, t: TypeFilter | "all") =>
-    router.replace(
-      `${pathname}?view=tasks${c === "all" ? "" : `&lecture=${c}`}${t === "all" ? "" : `&type=${t}`}`,
-      { scroll: false },
-    );
-  const setChapter = (c: string) => go(c, type);
-  const [status, setStatus] = useState<StatusFilter>("all");
-  const [selected, setSelected] = useState<string[]>([]);
-
   const byId = useMemo(() => new Map(content.questions.map((q) => [q.id, q])), [content.questions]);
-  const setType = (t: TypeFilter | "all") => {
-    // Auswahl auf den neuen Fragetyp beschränken, damit keine unsichtbaren Aufgaben mitgeübt werden
-    if (t !== "all") setSelected((cur) => cur.filter((id) => byId.get(id) && typeOf(byId.get(id)!) === t));
-    go(chapter, t);
-  };
   // Aufgaben außerhalb der Probeklausuren als eigene, hervorgehobene Gruppen vor den Klausuren: Originalaufgaben aus
   // weiteren Klausuren (Position = Aufgabe in dieser Klausur) und selbst erstellte Zusatzaufgaben
   const groups = useMemo<Group[]>(() => {
@@ -122,6 +95,66 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
       ...papers.map((p, i) => ({ id: p.id, eyebrow: `Klausur ${i + 1}`, title: p.title, extra: false, rows: rowsOf(p, byId) })),
     ];
   }, [papers, byId, content.questions, content.cases]);
+  const subjectId = content.subject.id;
+  return (
+    <TaskBrowser
+      subject={content.subject}
+      groups={groups}
+      query="view=tasks"
+      practiceHref={(ids, chapter, type) =>
+        `/s/${subjectId}/practice?mode=papers&q=${ids.join(",")}${chapter === "all" ? "" : `&lecture=${chapter}`}${type === "all" ? "" : `&type=${type}`}`
+      }
+    />
+  );
+}
+
+/**
+ * Aufgaben in Gruppen als Tabelle mit Kapitel-, Fragetyp- und Standfilter, Auswahl und „Auswahl üben“ – für die
+ * Klausuraufgaben und für Aufgabensätze aus der Vorlesung (Übungsaufgaben, Übungsblätter).
+ */
+export function TaskBrowser({
+  subject,
+  groups,
+  query,
+  practiceHref: hrefFor,
+  showPoints = true,
+}: {
+  subject: Subject;
+  groups: Group[];
+  /** fester Teil der URL dieser Ansicht, z. B. „view=tasks“ oder „set=quiz“ (Filter werden angehängt) */
+  query: string;
+  /** Link zum Üben der Auswahl; chapter bzw. type sind „all“, wenn nicht gefiltert */
+  practiceHref: (ids: string[], chapter: string, type: string) => string;
+  /** Spalte „Punkte“ (nur sinnvoll für Klausuraufgaben) */
+  showPoints?: boolean;
+}) {
+  const items = useApp((s) => s.items);
+  const highlights = useHighlightIndex();
+  const highlightedBy = (q: Question) => highlights.get(markKey("q", subject.id, q.id)) ?? [];
+  // Kapitelfilter steht in der URL (?lecture=t2): so öffnet die Kapitel-Auswahl die Tabelle vorgefiltert,
+  // und „Zurück“ aus dem Üben landet wieder beim selben Filter
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const fromUrl = params.get("lecture");
+  const chapter = subject.lectures.some((l) => l.id === fromUrl) ? fromUrl! : "all";
+  const typeParam = params.get("type");
+  const type = TYPES.some(([k]) => k === typeParam) ? (typeParam as TypeFilter) : "all";
+  const go = (c: string, t: TypeFilter | "all") =>
+    router.replace(
+      `${pathname}?${query}${c === "all" ? "" : `&lecture=${c}`}${t === "all" ? "" : `&type=${t}`}`,
+      { scroll: false },
+    );
+  const setChapter = (c: string) => go(c, type);
+  const [status, setStatus] = useState<StatusFilter>("all");
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const byId = useMemo(() => new Map(groups.flatMap((g) => g.rows).map((r) => [r.q.id, r.q])), [groups]);
+  const setType = (t: TypeFilter | "all") => {
+    // Auswahl auf den neuen Fragetyp beschränken, damit keine unsichtbaren Aufgaben mitgeübt werden
+    if (t !== "all") setSelected((cur) => cur.filter((id) => byId.get(id) && typeOf(byId.get(id)!) === t));
+    go(chapter, t);
+  };
 
   const st = (q: Question) => itemStatus(items[itemKey(subject.id, q.id)]);
   const passes = (r: Row) => {
@@ -168,8 +201,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
   // Üben in Tabellenreihenfolge, jede Frage einmal
   const order = unique.map((q) => q.id);
   const pickedInOrder = order.filter((id) => sel.has(id));
-  const practiceHref = (ids: string[]) =>
-    `/s/${subject.id}/practice?mode=papers&q=${ids.join(",")}${chapter === "all" ? "" : `&lecture=${chapter}`}${type === "all" ? "" : `&type=${type}`}`;
+  const practiceHref = (ids: string[]) => hrefFor(ids, chapter, type);
 
   const visible = groups.map((g) => ({ ...g, rows: g.rows.filter(passes) })).filter((g) => g.rows.length);
   // „Alle auswählen“ gilt für alles, was der aktuelle Filter zeigt (jede Frage einmal)
@@ -335,6 +367,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
                 toggle={toggle}
                 practiceHref={practiceHref}
                 lectures={subject.lectures}
+                showPoints={showPoints}
               />
             </section>
           );
@@ -359,6 +392,7 @@ export function TaskTable({
   practiceHref,
   lectures,
   selectAll = false,
+  showPoints = true,
 }: {
   rows: Row[];
   subjectId: string;
@@ -369,6 +403,8 @@ export function TaskTable({
   lectures: { id: string; title: string }[];
   /** Kästchen im Tabellenkopf, das alle Aufgaben der Tabelle aus- bzw. abwählt (wenn darüber keins steht) */
   selectAll?: boolean;
+  /** Spalte „Punkte“ zeigen */
+  showPoints?: boolean;
 }) {
   const items = useApp((s) => s.items);
   const highlights = useHighlightIndex();
@@ -389,7 +425,7 @@ export function TaskTable({
           <th className="w-[11rem] py-2 pr-3 font-semibold">Aufgabe</th>
           <th className="py-2 pr-3 font-semibold">Thema</th>
           <th className="w-16 py-2 pr-3 font-semibold">Kapitel</th>
-          <th className="w-14 py-2 pr-3 text-right font-semibold">Punkte</th>
+          {showPoints && <th className="w-14 py-2 pr-3 text-right font-semibold">Punkte</th>}
           <th className="w-[9.5rem] py-2 pr-2 font-semibold">Stand</th>
           <th className="w-[5.5rem] py-2 pr-3" />
         </tr>
@@ -452,9 +488,11 @@ export function TaskTable({
                   {code(lecture)}
                 </span>
               </td>
-              <td className="w-14 py-3 pr-3 text-right tabular-nums text-ink-2 max-sm:hidden">
-                {r.points > 0 ? fmtPoints(r.points) : "–"}
-              </td>
+              {showPoints && (
+                <td className="w-14 py-3 pr-3 text-right tabular-nums text-ink-2 max-sm:hidden">
+                  {r.points > 0 ? fmtPoints(r.points) : "–"}
+                </td>
+              )}
               <td className="w-[9.5rem] py-3 pr-2 max-sm:hidden">
                 <StatusLabel color={status.color} label={status.label} seen={s?.seen ?? 0} />
               </td>

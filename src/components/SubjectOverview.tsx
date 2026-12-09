@@ -19,6 +19,7 @@ import {
   LayoutGrid,
   ListChecks,
   MessageCircleQuestion,
+  NotebookPen,
   Pencil,
   Play,
   RotateCcw,
@@ -45,6 +46,7 @@ import { fmtPoints } from "./Papers";
 import { useMobile } from "@/lib/useMobile";
 import { useNow } from "@/lib/useNow";
 import { isDue, statusCounts } from "@/lib/srs";
+import { taskSetHref } from "@/lib/tasksets";
 import { alpha, cn, itemKey, pct } from "@/lib/utils";
 import { Bar, ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
 
@@ -534,6 +536,7 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
   };
   const checkup = set((i) => i.checkup);
   const quiz = set((i) => i.quiz);
+  const tutorial = set((i) => i.tutorial);
   const mc = set((i) => i.mcSet);
   const hasTf = summary.items.some((i) => i.type === "tf");
   // Karten mit eigenem Deck (z. B. „Key Frameworks“) haben im Training eine eigene Kachel
@@ -586,7 +589,27 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
       title: "Aus der Vorlesung",
       modes: [
         ...(quiz.n
-          ? [{ href: `${base}/practice?mode=quiz`, icon: MessageCircleQuestion, title: subject.quizLabel, meta: quiz.meta, note: subject.quizNote }]
+          ? [
+              {
+                // mit Aufgaben-Tabelle: einzelne Aufgaben wählen wie bei den Klausuraufgaben
+                href: subject.quizTable ? taskSetHref(subject.id, "quiz") : `${base}/practice?mode=quiz`,
+                icon: MessageCircleQuestion,
+                title: subject.quizLabel,
+                meta: quiz.meta,
+                note: subject.quizNote,
+              },
+            ]
+          : []),
+        ...(tutorial.n
+          ? [
+              {
+                href: taskSetHref(subject.id, "tutorial"),
+                icon: NotebookPen,
+                title: subject.tutorialLabel,
+                meta: tutorial.meta,
+                note: subject.tutorialNote,
+              },
+            ]
           : []),
         ...(checkup.n
           ? [{ href: `${base}/practice?mode=checkup`, icon: ClipboardCheck, title: "Check-up-Fragen", meta: checkup.meta }]

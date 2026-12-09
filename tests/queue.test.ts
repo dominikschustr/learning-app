@@ -20,6 +20,7 @@ const pool: Question[] = Array.from({ length: 40 }, (_, i) => ({
   checkup: i % 10 === 0,
   mcSet: false,
   quiz: false,
+  tutorial: false,
   basis: [],
 }));
 
@@ -70,6 +71,22 @@ describe("buildQueue – Quiz", () => {
     for (let run = 0; run < 20; run++) {
       const q = buildQueue({ mode: "lecture", subjectId: "s", questions: withQuiz, items: {}, now: 0, lecture: "a" });
       expect(q.some((x) => x.quiz)).toBe(false);
+    }
+  });
+});
+
+describe("buildQueue – Übungsblätter", () => {
+  const withTut = pool.map((q, i) => ({ ...q, tutorial: i >= 10 && i <= 12 }));
+
+  it("zieht alle Übungsblatt-Aufgaben in Reihenfolge, „Üben“ lässt sie aus", () => {
+    expect(buildQueue({ mode: "tutorial", subjectId: "s", questions: withTut, items: {}, now: 0 }).map((q) => q.id)).toEqual([
+      "tf-10",
+      "tf-11",
+      "tf-12",
+    ]);
+    for (let run = 0; run < 20; run++) {
+      const q = buildQueue({ mode: "lecture", subjectId: "s", questions: withTut, items: {}, now: 0, lecture: "a" });
+      expect(q.some((x) => x.tutorial)).toBe(false);
     }
   });
 });

@@ -38,6 +38,12 @@ export const SubjectSchema = z.object({
   quizLabel: z.string().min(1).default("Quiz"),
   /** „subject“: das Quiz nur als eine gemeinsame Übung des Fachs, keine Quiz-Kacheln auf den Kapitelseiten */
   quizScope: z.enum(["chapter", "subject"]).default("chapter"),
+  /** true: die Quiz-Kachel öffnet eine Aufgaben-Tabelle (wie bei den Klausuraufgaben), aus der man einzelne Aufgaben wählt */
+  quizTable: z.boolean().default(false),
+  /** Titel des Bereichs mit Übungsblatt-Aufgaben (Fragen mit `tutorial: true`), z. B. „Übungsblätter“ */
+  tutorialLabel: z.string().min(1).default("Übungsblätter"),
+  /** Zusatzzeile auf der Kachel der Übungsblätter, z. B. woher die Aufgaben stammen */
+  tutorialNote: z.string().optional(),
   lectures: z.array(LectureSchema).min(1),
   examFormat: ExamFormatSchema,
 });
@@ -128,6 +134,11 @@ const base = {
   mcSet: z.boolean().default(false),
   /** Quizfrage der Vorlesung (Online-Quiz je Kapitel) – eigener Übungsmodus „Quiz“ in Originalreihenfolge, nicht in „Üben“, Kapiteltest und Prüfungssimulation */
   quiz: z.boolean().default(false),
+  /**
+   * Aufgabe von einem Übungsblatt der Vorlesung (z. B. Reader-Dokumente) – eigener Bereich mit Aufgaben-Tabelle, gruppiert nach
+   * `basis[0].source`; nicht in „Üben“, Kapiteltest und Prüfungssimulation
+   */
+  tutorial: z.boolean().default(false),
   /** Woran die Aufgabe orientiert ist: Altklausur, Vorlesungsfolien oder Übungsfall der Vorlesung */
   basis: z.array(BasisSchema).default([]),
 };
@@ -372,8 +383,8 @@ export type SubjectContent = {
 /** Leichte Übersicht für Dashboard/Readiness, ohne Fragetexte. */
 export type SubjectSummary = {
   subject: Subject;
-  /** ohne paperOnly-Fragen; calc = Rechenaufgabe mit automatisch geprüften Ergebnissen; checkup = Check-up-Fragen vom Ende der Vorlesung; mcSet = Multiple-Choice-Set des Kapitels; quiz = Quiz des Kapitels */
-  items: { id: string; type: QuestionType; lecture: string; calc: boolean; checkup: boolean; mcSet: boolean; quiz: boolean }[];
+  /** ohne paperOnly-Fragen; calc = Rechenaufgabe mit automatisch geprüften Ergebnissen; checkup = Check-up-Fragen vom Ende der Vorlesung; mcSet = Multiple-Choice-Set des Kapitels; quiz = Quiz des Kapitels; tutorial = Übungsblatt-Aufgabe */
+  items: { id: string; type: QuestionType; lecture: string; calc: boolean; checkup: boolean; mcSet: boolean; quiz: boolean; tutorial: boolean }[];
   cards: { id: string; lecture: string; deck?: string }[];
   /** Kapitel, für die ein Lesetext hinterlegt ist */
   texts: string[];
@@ -419,6 +430,9 @@ export function checkContent({ subject, questions, cards, cases, papers }: Subje
     if (q.original && !q.extra) errors.push(`${q.id}: original nur für Aufgaben außerhalb der Probeklausuren (extra)`);
     if (q.original && q.basis[0]?.kind !== "exam") errors.push(`${q.id}: Originalaufgabe braucht als erste Grundlage die Klausur`);
     if (q.extra && inPapers.has(q.id)) errors.push(`${q.id}: Zusatzaufgabe steht schon in einer Probeklausur`);
+    if (q.tutorial && (q.quiz || q.mcSet || q.paperOnly)) errors.push(`${q.id}: tutorial nicht zusammen mit quiz, mcSet oder paperOnly`);
+    if (q.tutorial && !q.basis[0]?.source) errors.push(`${q.id}: Übungsblatt-Aufgabe braucht basis (Quelle für die Aufgaben-Tabelle)`);
+    if (q.quiz && subject.quizTable && !q.basis[0]?.source) errors.push(`${q.id}: quizTable braucht basis bei jeder Quizfrage`);
     if (q.case && !caseIds.has(q.case)) errors.push(`${q.id}: unbekannter Fall "${q.case}"`);
     if (q.type !== "mc") continue;
     if (q.single && q.correct.length !== 1) errors.push(`${q.id}: single braucht genau eine richtige Option`);
@@ -441,9 +455,9 @@ export function checkContent({ subject, questions, cards, cases, papers }: Subje
   return errors;
 }
 
-/** Eigenes Set mit eigenem Übungsmodus (Multiple-Choice-Set, Quiz) – nicht in „Üben“, Kapiteltest und Prüfungssimulation. */
-export function inOwnSet(q: { mcSet: boolean; quiz: boolean }): boolean {
-  return q.mcSet || q.quiz;
+/** Eigenes Set mit eigenem Übungsmodus (Multiple-Choice-Set, Quiz, Übungsblätter) – nicht in „Üben“, Kapiteltest und Prüfungssimulation. */
+export function inOwnSet(q: { mcSet: boolean; quiz: boolean; tutorial?: boolean }): boolean {
+  return q.mcSet || q.quiz || !!q.tutorial;
 }
 
 /** Alle Fragen einer Probeklausur in Reihenfolge, mit Teil, Aufgabe und Teilfrage-Buchstabe. */

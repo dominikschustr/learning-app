@@ -219,6 +219,7 @@ function summaryOf({ subject, questions, cards, papers }: SubjectContent): Omit<
         checkup: q.checkup,
         mcSet: q.mcSet,
         quiz: q.quiz,
+        tutorial: q.tutorial,
       })),
     cards: cards.map((c) => ({ id: c.id, lecture: c.lecture, ...(c.deck && { deck: c.deck }) })),
     texts: getTexts(subject.id).map((t) => t.lecture),

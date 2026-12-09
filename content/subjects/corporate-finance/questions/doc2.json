@@ -1,0 +1,1173 @@
+[
+  {
+    "type": "mc",
+    "id": "cf-d2-p1-e1",
+    "lecture": "l6",
+    "topic": "Project beta vs. firm beta",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 1 – Weighted Average Cost of Capital",
+        "ref": "Exercise 1"
+      }
+    ],
+    "single": true,
+    "prompt": "If the project's risk is different from that of the firm as a whole, the appropriate value for beta is the beta for the ________, not the beta for the ________.",
+    "options": [
+      {
+        "id": "a",
+        "text": "firm; project",
+        "why": "Wrong. That is exactly the wrong way round."
+      },
+      {
+        "id": "b",
+        "text": "firm's equity; firm's debt",
+        "why": "Wrong. The question is about which business risk to use, not about equity vs. debt."
+      },
+      {
+        "id": "c",
+        "text": "project; firm",
+        "why": "Correct. The discount rate must reflect the risk of the cash flows being valued – the project's."
+      },
+      {
+        "id": "d",
+        "text": "project; market",
+        "why": "Wrong. The market beta is 1 by definition; the alternative the question has in mind is the firm's beta."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "The cost of capital depends on the risk of the investment, not on who undertakes it. If a project is riskier (or safer) than the firm's average activity, use a beta that fits the project, e.g. from comparable single-business firms.",
+    "shuffle": false
+  },
+  {
+    "type": "mc",
+    "id": "cf-d2-p1-e2",
+    "lecture": "l7",
+    "topic": "Business risk vs. financial risk",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 1 – Weighted Average Cost of Capital",
+        "ref": "Exercise 2"
+      }
+    ],
+    "single": true,
+    "prompt": "A firm financed entirely with equity is said to be subject to ________, while the stockholders of a levered firm are also subject to ________.",
+    "options": [
+      {
+        "id": "a",
+        "text": "financial risk; business risk",
+        "why": "Wrong. The order is reversed: financial risk comes from debt."
+      },
+      {
+        "id": "b",
+        "text": "systematic risk; idiosyncratic risk",
+        "why": "Wrong. Both kinds exist with or without debt; leverage is not what separates them."
+      },
+      {
+        "id": "c",
+        "text": "business risk; interest rate risk",
+        "why": "Wrong. The extra risk from debt is called financial risk."
+      },
+      {
+        "id": "d",
+        "text": "business risk; financial risk",
+        "why": "Correct. All shareholders bear the risk of the operations; leverage adds financial risk on top."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Business risk is the risk of the firm's assets and operations – it is there even without debt. When the firm borrows, the fixed debt payments come first, so the remaining equity cash flows swing more: shareholders of a levered firm additionally bear financial risk.",
+    "shuffle": false
+  },
+  {
+    "type": "mc",
+    "id": "cf-d2-p1-e3",
+    "lecture": "l6",
+    "topic": "Using the WACC for every project",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 1 – Weighted Average Cost of Capital",
+        "ref": "Exercise 3"
+      }
+    ],
+    "single": true,
+    "prompt": "Which of the following is FALSE with regards to using the WACC in capital budgeting decisions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Each project should be evaluated using a discount rate that is appropriate for its riskiness.",
+        "why": "True statement – this is the principle."
+      },
+      {
+        "id": "b",
+        "text": "The WACC is calculated by multiplying the weights of the firm's various securities by the cost of that security and then adding up the products.",
+        "why": "True statement – that is the definition of the WACC."
+      },
+      {
+        "id": "c",
+        "text": "It will cause the firm no problems if the project in question has the same average riskiness as the firm's other assets.",
+        "why": "True statement – for an average-risk project (financed like the firm) the WACC is the right rate."
+      },
+      {
+        "id": "d",
+        "text": "It may cause the firm to reject high risk positive NPV projects.",
+        "why": "FALSE – this is the answer. For high-risk projects the WACC is too LOW a rate, so the firm accepts too many of them (even negative-NPV ones); it does not reject them."
+      },
+      {
+        "id": "e",
+        "text": "It will likely cause the firm to pass up low risk positive NPV investments.",
+        "why": "True statement – for low-risk projects the WACC is too high, so good safe projects look unattractive."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "explanation": "Using one WACC for everything discounts risky projects too little and safe projects too much. The firm therefore tends to accept risky projects (including bad ones) and reject safe ones (including good ones). Rejecting high-risk positive-NPV projects is the opposite of what happens.",
+    "shuffle": false
+  },
+  {
+    "type": "mc",
+    "id": "cf-d2-p2-e1",
+    "lecture": "l8",
+    "topic": "WACC in the perfect MM world",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 2 – Modigliani-Miller and Capital Structure",
+        "ref": "Exercise 1"
+      }
+    ],
+    "single": true,
+    "prompt": "In the perfect Modigliani–Miller world without corporate taxes and bankruptcy costs, the overall cost of capital ________ as the debt/equity ratio increases.",
+    "options": [
+      {
+        "id": "a",
+        "text": "increases",
+        "why": "Wrong. The rising cost of equity is exactly offset by the larger weight of cheap debt."
+      },
+      {
+        "id": "b",
+        "text": "decreases",
+        "why": "Wrong. That happens only with corporate taxes (interest tax shield)."
+      },
+      {
+        "id": "c",
+        "text": "remains constant",
+        "why": "Correct. MM II: r_E rises linearly with D/E so that the WACC stays equal to r_U."
+      },
+      {
+        "id": "d",
+        "text": "none of the above",
+        "why": "Wrong. 'Remains constant' is the MM result."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Without taxes, firm value does not depend on leverage (MM I). Cheap debt raises the risk of equity, and r_E = r_U + D/E (r_U − r_D) rises just enough to keep the weighted average equal to r_U.",
+    "shuffle": false
+  },
+  {
+    "type": "mc",
+    "id": "cf-d2-p2-e2",
+    "lecture": "l9",
+    "topic": "Value of leverage with taxes",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 2 – Modigliani-Miller and Capital Structure",
+        "ref": "Exercise 2"
+      }
+    ],
+    "single": true,
+    "prompt": "The amount by which the value of a levered firm exceeds the value of an unlevered firm with the same assets is equal to the ________.",
+    "options": [
+      {
+        "id": "a",
+        "text": "present value of its interest tax shield",
+        "why": "Correct. MM I with taxes: V_L = V_U + PV(interest tax shield)."
+      },
+      {
+        "id": "b",
+        "text": "value of its debt",
+        "why": "Wrong. Debt replaces equity – only the tax saving on interest adds value (τ_C × D with permanent debt)."
+      },
+      {
+        "id": "c",
+        "text": "value of growth opportunities",
+        "why": "Wrong. Both firms have the same assets and the same growth opportunities."
+      },
+      {
+        "id": "d",
+        "text": "present value of its interest payments",
+        "why": "Wrong. The interest payments are the value of the debt; only the TAX saved on them adds value."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Interest is tax deductible, so a levered firm pays less tax and its investors receive more in total. The extra value is the present value of those tax savings: V_L = V_U + PV(ITS), which equals τ_C × D for permanent debt.",
+    "shuffle": false
+  },
+  {
+    "type": "mc",
+    "id": "cf-d2-p2-e3",
+    "lecture": "l9",
+    "topic": "WACC with corporate taxes",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 2 – Modigliani-Miller and Capital Structure",
+        "ref": "Exercise 3"
+      }
+    ],
+    "single": true,
+    "prompt": "With corporate taxes and no bankruptcy costs, the overall cost of capital ________ as the debt/equity ratio increases.",
+    "options": [
+      {
+        "id": "a",
+        "text": "increases",
+        "why": "Wrong. Debt is cheaper after tax, so more debt lowers the average."
+      },
+      {
+        "id": "b",
+        "text": "decreases",
+        "why": "Correct. r_WACC = r_U − τ_C × D/(D+E) × r_D: the more debt, the lower the WACC."
+      },
+      {
+        "id": "c",
+        "text": "remains constant",
+        "why": "Wrong. That is the result WITHOUT taxes."
+      },
+      {
+        "id": "d",
+        "text": "none of the above",
+        "why": "Wrong. With taxes the WACC falls."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "The interest tax shield makes debt cheaper after tax (r_D(1 − τ_C)). As the debt share rises, the WACC falls – which is why firm value rises with leverage in the MM world with taxes.",
+    "shuffle": false
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p3-e1-1",
+    "lecture": "l9",
+    "topic": "Unlevering a beta with taxes",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 3 – Levering and Unlevering Betas",
+        "ref": "Exercise 1 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "1. Estimate the unlevered beta for Time Warner.",
+    "modelAnswer": "β_U = 1.61 / (1 + 0.6 × 1) = 1.006",
+    "keyPoints": [
+      "Unlevered beta: 1.006"
+    ],
+    "results": [
+      {
+        "label": "Unlevered beta",
+        "value": 1.006,
+        "unit": "",
+        "tol": 0.005
+      }
+    ],
+    "steps": [
+      {
+        "title": "Formula with taxes (β_D = 0)",
+        "why": "Debt is assumed riskless (β_D = 0). With corporate taxes, the tax shield makes the debt less 'expensive' in risk terms, hence the factor (1 − τ_C).",
+        "lines": [
+          "β_E = β_U × (1 + (1 − τ_C) × D/E)",
+          "⇔ β_U = β_E / (1 + (1 − τ_C) × D/E)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Leverage",
+        "why": "",
+        "lines": [
+          "D/E = 10 / 10 = 1"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Unlever",
+        "why": "",
+        "lines": [
+          "β_U = 1.61 / (1 + 0.6 × 1) = 1.61 / 1.6"
+        ],
+        "result": "β_U = 1.006"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the (1 − τ_C) factor when a tax rate is given.",
+      "Using D/(D + E) = 0.5 instead of D/E = 1."
+    ],
+    "case": "d2-p3-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p3-e1-2",
+    "lecture": "l9",
+    "topic": "Relevering at lower leverage",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 3 – Levering and Unlevering Betas",
+        "ref": "Exercise 1 · Question 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "2. Estimate the effect of reducing the debt to equity ratio by 10% each year for the next two years on the beta of the stock (i.e. D/E falls by 10 percentage points per year: from 100% to 90%, then to 80%).",
+    "modelAnswer": "β_U = 1.0063\nYear 1: 1.0063 × 1.54 = 1.550\nYear 2: 1.0063 × 1.48 = 1.489",
+    "keyPoints": [
+      "Beta after year 1: 1.550",
+      "Beta after year 2: 1.489"
+    ],
+    "results": [
+      {
+        "label": "Beta after year 1",
+        "value": 1.55,
+        "unit": "",
+        "tol": 0.006
+      },
+      {
+        "label": "Beta after year 2",
+        "value": 1.489,
+        "unit": "",
+        "tol": 0.006
+      }
+    ],
+    "steps": [
+      {
+        "title": "Unlevered beta stays the same",
+        "why": "Paying down debt changes the financing, not the business – the asset beta is unchanged.",
+        "lines": [
+          "β_U = 1.0063"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Year 1 (D/E = 90%)",
+        "why": "",
+        "lines": [
+          "β_E = 1.0063 × (1 + 0.6 × 0.9) = 1.0063 × 1.54"
+        ],
+        "result": "1.550"
+      },
+      {
+        "title": "Year 2 (D/E = 80%)",
+        "why": "",
+        "lines": [
+          "β_E = 1.0063 × (1 + 0.6 × 0.8) = 1.0063 × 1.48"
+        ],
+        "result": "1.489"
+      },
+      {
+        "title": "Interpretation",
+        "why": "Less debt means less financial risk for shareholders: the equity beta falls from 1.61 to about 1.55 and then 1.49.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Lowering the unlevered beta – only the leverage part changes.",
+      "Reading '10% each year' as a relative cut (90%, 81%) gives 1.550 and 1.495 – nearly the same; state your interpretation."
+    ],
+    "case": "d2-p3-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p3-e2-1",
+    "lecture": "l9",
+    "topic": "Unlevered beta of Chrysler",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 3 – Levering and Unlevering Betas",
+        "ref": "Exercise 2 · Question 1"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "1. Estimate the unlevered beta of the firm.",
+    "modelAnswer": "E = 17.75; D/E = 0.7324\nβ_U = 1.05 / (1 + 0.64 × 0.7324) = 0.715",
+    "keyPoints": [
+      "Unlevered beta: 0.715"
+    ],
+    "results": [
+      {
+        "label": "Unlevered beta",
+        "value": 0.715,
+        "unit": "",
+        "tol": 0.005
+      }
+    ],
+    "steps": [
+      {
+        "title": "Market value of equity",
+        "why": "",
+        "lines": [
+          "E = 355 million × $50 = $17.75 billion"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Leverage",
+        "why": "",
+        "lines": [
+          "D/E = 13 / 17.75 = 0.7324"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Unlever",
+        "why": "",
+        "lines": [
+          "β_E = β_U × (1 + (1 − τ_C) × D/E)",
+          "β_U = 1.05 / (1 + 0.64 × 0.7324) = 1.05 / 1.4687"
+        ],
+        "result": "β_U = 0.715"
+      }
+    ],
+    "pitfalls": [
+      "Using the book value of equity or forgetting to multiply shares by the price."
+    ],
+    "case": "d2-p3-e2"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p3-e2-2",
+    "lecture": "l9",
+    "topic": "Cash and the unlevered beta",
+    "difficulty": 3,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 3 – Levering and Unlevering Betas",
+        "ref": "Exercise 2 · Question 2"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "2. Estimate the effect of paying out a special dividend of $5 billion on this unlevered beta.",
+    "modelAnswer": "w_cash = 8/30.75 = 26.0% → β_op = 0.7149/0.7398 = 0.966\nAfter: w_cash = 3/25.75 = 11.65% → β_U = 0.966 × 0.8835 = 0.854",
+    "keyPoints": [
+      "Unlevered beta of the operating assets: 0.966",
+      "Unlevered beta after the dividend: 0.854"
+    ],
+    "results": [
+      {
+        "label": "Unlevered beta of the operating assets",
+        "value": 0.966,
+        "unit": "",
+        "tol": 0.005
+      },
+      {
+        "label": "Unlevered beta after the dividend",
+        "value": 0.854,
+        "unit": "",
+        "tol": 0.005
+      }
+    ],
+    "steps": [
+      {
+        "title": "Cash dilutes the unlevered beta",
+        "why": "The unlevered beta of 0.715 is the average of the risky operations and the riskless cash. Paying out cash removes a zero-beta asset.",
+        "lines": [
+          "β_U(firm) = (1 − w_cash) × β_U(operations) + w_cash × 0"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Weight of cash before",
+        "why": "",
+        "lines": [
+          "w_cash = 8 / (13 + 17.75) = 8 / 30.75 = 26.0%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Beta of the operating assets",
+        "why": "",
+        "lines": [
+          "β_op = 0.7149 / (1 − 0.2602) = 0.7149 / 0.7398"
+        ],
+        "result": "0.966"
+      },
+      {
+        "title": "After the dividend",
+        "why": "",
+        "lines": [
+          "Cash = 8 − 5 = 3; firm value = 30.75 − 5 = 25.75",
+          "w_cash = 3 / 25.75 = 11.65%",
+          "β_U = 0.9663 × (1 − 0.1165)"
+        ],
+        "result": "0.854"
+      },
+      {
+        "title": "Effect",
+        "why": "The unlevered beta RISES from 0.715 to 0.854: less riskless cash, so the firm's assets as a whole are riskier.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Saying the unlevered beta does not change – it does, because cash (β = 0) leaves the firm.",
+      "Netting the cash against debt and then also adjusting for cash (double counting)."
+    ],
+    "case": "d2-p3-e2"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p3-e2-3",
+    "lecture": "l9",
+    "topic": "Equity beta after a special dividend",
+    "difficulty": 3,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 3 – Levering and Unlevering Betas",
+        "ref": "Exercise 2 · Question 3"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "3. Estimate the beta for Chrysler after the special dividend.",
+    "modelAnswer": "E = 12.75, D/E = 1.0196\nβ_E = 0.8537 × (1 + 0.64 × 1.0196) = 1.411",
+    "keyPoints": [
+      "Equity beta after the dividend: 1.411"
+    ],
+    "results": [
+      {
+        "label": "Equity beta after the dividend",
+        "value": 1.411,
+        "unit": "",
+        "tol": 0.006
+      }
+    ],
+    "steps": [
+      {
+        "title": "New equity value",
+        "why": "The dividend is paid out of the shareholders' value; the debt of $13 billion stays.",
+        "lines": [
+          "E = 17.75 − 5 = $12.75 billion"
+        ],
+        "result": ""
+      },
+      {
+        "title": "New leverage",
+        "why": "",
+        "lines": [
+          "D/E = 13 / 12.75 = 1.0196"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Relever",
+        "why": "",
+        "lines": [
+          "β_E = 0.8537 × (1 + 0.64 × 1.0196) = 0.8537 × 1.6525"
+        ],
+        "result": "1.411"
+      },
+      {
+        "title": "Interpretation",
+        "why": "Two effects push the beta up from 1.05: the remaining assets are riskier (less cash) and leverage is higher (smaller equity).",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [],
+    "case": "d2-p3-e2"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p3-e3a",
+    "lecture": "l9",
+    "topic": "Bottom-up beta from comparables",
+    "difficulty": 3,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 3 – Levering and Unlevering Betas",
+        "ref": "Exercise 3 · a)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "a) Estimate the beta for the private firm.",
+    "modelAnswer": "Unlevered betas: 0.900, 1.180, 1.034, 0.688, 1.011\nAverage β_U = 0.963\nβ = 0.963 × (1 + 2/3 × 0.3) = 1.155",
+    "keyPoints": [
+      "Average unlevered beta: 0.963",
+      "Beta of the private firm: 1.155"
+    ],
+    "results": [
+      {
+        "label": "Average unlevered beta",
+        "value": 0.963,
+        "unit": "",
+        "tol": 0.006
+      },
+      {
+        "label": "Beta of the private firm",
+        "value": 1.155,
+        "unit": "",
+        "tol": 0.008
+      }
+    ],
+    "steps": [
+      {
+        "title": "Unlever each comparable",
+        "why": "Each public firm's equity beta mixes business risk and its own leverage. Unlevering removes the leverage so the business risks become comparable.",
+        "lines": [
+          "β_U = β_E / (1 + (1 − 1/3) × D/E)"
+        ],
+        "result": "",
+        "table": {
+          "head": [
+            "Firm",
+            "β_E",
+            "D/E",
+            "β_U"
+          ],
+          "rows": [
+            [
+              "Black & Decker",
+              "1.40",
+              "83.3%",
+              "0.900"
+            ],
+            [
+              "Fedders Corp.",
+              "1.20",
+              "2.5%",
+              "1.180"
+            ],
+            [
+              "Maytag Corp.",
+              "1.20",
+              "24.0%",
+              "1.034"
+            ],
+            [
+              "National Presto",
+              "0.70",
+              "2.7%",
+              "0.688"
+            ],
+            [
+              "Whirlpool",
+              "1.50",
+              "72.5%",
+              "1.011"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Average",
+        "why": "",
+        "lines": [
+          "β_U = (0.900 + 1.180 + 1.034 + 0.688 + 1.011) / 5"
+        ],
+        "result": "0.963"
+      },
+      {
+        "title": "Relever at the private firm's D/E",
+        "why": "",
+        "lines": [
+          "β = 0.963 × (1 + 2/3 × 0.30) = 0.963 × 1.20"
+        ],
+        "result": "1.155"
+      },
+      {
+        "title": "Shortcut",
+        "why": "Unlevering the average beta with the average D/E gives practically the same result.",
+        "lines": [
+          "Average β_E = 1.20, average D/E = 37% → β_U = 1.20 / (1 + 2/3 × 0.37) = 0.963"
+        ],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Averaging the LEVERED betas and using them directly – they reflect the comparables' leverage, not the private firm's.",
+      "Relevering with the comparables' average D/E instead of the private firm's 30%."
+    ],
+    "case": "d2-p3-e3"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p3-e3b",
+    "lecture": "l9",
+    "topic": "Limits of comparable-firm betas",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 3 – Levering and Unlevering Betas",
+        "ref": "Exercise 3 · b)"
+      }
+    ],
+    "verb": "explain",
+    "prompt": "b) What concerns, if any, would you have about using betas of comparable firms?",
+    "modelAnswer": "The comparables are only partly comparable: they differ in size, product mix and diversification (Black & Decker also makes power tools, National Presto small appliances and other products), so their business risk may differ from the private firm's. Their betas are regression estimates with large standard errors (Fedders and National Presto look very different), so averaging helps but a small sample of five firms is still noisy. The method assumes riskless debt and that the market D/E of the comparables is right; the private firm's 30% may be a book ratio. Finally, beta only captures market risk for a diversified investor – the owner of a private firm is often undiversified and bears total risk, so a beta-based cost of equity may understate the return they require.",
+    "keyPoints": [
+      "Comparables differ in size, product mix and diversification → business risk may not match",
+      "Betas are noisy estimates; only five firms; large differences between them",
+      "Assumes riskless debt and consistent (market) leverage measures; private firm's D/E may be a book value",
+      "Private owner is often undiversified: beta (market risk only) understates the risk they bear"
+    ],
+    "steps": [
+      {
+        "title": "Are the firms really comparable?",
+        "why": "The bottom-up method assumes that the comparables have the same business risk as the private firm.",
+        "lines": [
+          "Different size, product mix and diversification (power tools, small appliances, air conditioners …)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "How reliable are the betas?",
+        "why": "Regression betas are noisy; averaging reduces the error but does not remove it with so few firms.",
+        "lines": [
+          "Unlevered betas range from 0.69 to 1.18",
+          "Only five firms – large standard errors"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Assumptions of the unlevering",
+        "why": "",
+        "lines": [
+          "Debt assumed riskless (β_D = 0)",
+          "Market D/E for the comparables, but the private firm's 30% may be a book ratio"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Who is the investor?",
+        "why": "Beta measures only market risk for a diversified investor. A private owner who has most of their wealth in the firm bears total risk, so the beta-based cost of equity may be too low for them.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [],
+    "case": "d2-p3-e3"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p4-e1a",
+    "lecture": "l8",
+    "topic": "Growing perpetuity: firm and share value",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 4 – Capital Structure and Valuation",
+        "ref": "Exercise 1 · a)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "a) What is the value of Solpad and what is the value of one share? What is the dividend yield and the expected capital gain?",
+    "modelAnswer": "V = 10/(0.15 − 0.05) = 100 million → 100€ per share\nDividend yield = 10%, capital gain = 5%",
+    "keyPoints": [
+      "Value of Solpad: 100 million",
+      "Value of one share: 100€",
+      "Dividend yield: 10%",
+      "Expected capital gain: 5%"
+    ],
+    "results": [
+      {
+        "label": "Value of Solpad",
+        "value": 100,
+        "unit": "million"
+      },
+      {
+        "label": "Value of one share",
+        "value": 100,
+        "unit": "€"
+      },
+      {
+        "label": "Dividend yield",
+        "value": 10,
+        "unit": "%"
+      },
+      {
+        "label": "Expected capital gain",
+        "value": 5,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Growing perpetuity",
+        "why": "The free cash flow of 10 million (next year) grows at 5% forever; shareholders require 15%.",
+        "lines": [
+          "V = FCF₁ / (r − g) = 10 / (0.15 − 0.05)"
+        ],
+        "result": "V = 100 million"
+      },
+      {
+        "title": "Per share",
+        "why": "",
+        "lines": [
+          "P = 100 million / 1 million shares"
+        ],
+        "result": "100€"
+      },
+      {
+        "title": "Split of the 15% return",
+        "why": "With constant growth the price grows at g, so the required return splits into dividend yield + growth: 10% + 5% = 15%.",
+        "lines": [
+          "Dividend yield = Div₁ / P₀ = 10 / 100 = 10%",
+          "Capital gain = g = 5%"
+        ],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Discounting at 15% without subtracting growth (gives 66.7 million)."
+    ],
+    "case": "d2-p4-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p4-e1b",
+    "lecture": "l8",
+    "topic": "Share buyback with debt",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 4 – Capital Structure and Valuation",
+        "ref": "Exercise 1 · b)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "b) How many shares will the company be able to buy back? What will be the cash flow after interest payments and what dividend will the company be able to pay out per share?",
+    "modelAnswer": "400,000 shares bought at 100€; 600,000 remain\nInterest 2 million → 8 million to equity\nDPS = 8/0.6 = 13.33€",
+    "keyPoints": [
+      "Shares bought back: 400,000",
+      "Cash flow after interest: 8 million",
+      "Dividend per share: 13.33€"
+    ],
+    "results": [
+      {
+        "label": "Shares bought back",
+        "value": 400000,
+        "unit": "shares"
+      },
+      {
+        "label": "Cash flow after interest",
+        "value": 8,
+        "unit": "million"
+      },
+      {
+        "label": "Dividend per share",
+        "value": 13.33,
+        "unit": "€",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Buyback",
+        "why": "In a perfect market the price does not change on the recap (no taxes → no value created), so the firm buys at 100€.",
+        "lines": [
+          "Shares = 40 million / 100€ = 400,000",
+          "Remaining shares = 1,000,000 − 400,000 = 600,000"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Cash flow to equity",
+        "why": "",
+        "lines": [
+          "Interest = 5% × 40 million = 2 million",
+          "10 − 2 = 8 million"
+        ],
+        "result": "8 million"
+      },
+      {
+        "title": "Dividend per share",
+        "why": "",
+        "lines": [
+          "8 million / 600,000 shares"
+        ],
+        "result": "13.33€ (before: 10€)"
+      }
+    ],
+    "pitfalls": [],
+    "case": "d2-p4-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p4-e1c",
+    "lecture": "l8",
+    "topic": "Share price after a recap (no taxes)",
+    "difficulty": 2,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 4 – Capital Structure and Valuation",
+        "ref": "Exercise 1 · c)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "c) What is the value of a share after this recapitalization?",
+    "modelAnswer": "V_L = V_U = 100 million; E = 60 million; P = 60/0.6 = 100€ (unchanged)",
+    "keyPoints": [
+      "Value of one share: 100€"
+    ],
+    "results": [
+      {
+        "label": "Value of one share",
+        "value": 100,
+        "unit": "€"
+      }
+    ],
+    "steps": [
+      {
+        "title": "MM Proposition I (no taxes)",
+        "why": "Without taxes or other frictions, changing the financing does not change the value of the firm's cash flows.",
+        "lines": [
+          "V_L = V_U = 100 million"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Equity after the recap",
+        "why": "",
+        "lines": [
+          "E = V − D = 100 − 40 = 60 million",
+          "P = 60 million / 600,000"
+        ],
+        "result": "100€"
+      },
+      {
+        "title": "Why the higher dividend does not raise the price",
+        "why": "The dividend per share rises from 10€ to 13.33€, but the shares are now riskier (financial risk), so shareholders require a higher return (MM II: r_E = r_U + D/E (r_U − r_D)). The two effects cancel; the price stays at 100€.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Valuing the higher dividend at the old 15% required return – the cost of equity rises with leverage."
+    ],
+    "case": "d2-p4-e1"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p4-e2a",
+    "lecture": "l8",
+    "topic": "Equity, debt and enterprise value",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 4 – Capital Structure and Valuation",
+        "ref": "Exercise 2 · a)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "a) What is the value of this company's equity? What is the value of the debt? What is therefore the company value (i.e. enterprise value)?",
+    "modelAnswer": "E = 30/0.15 = 200; D = 5/0.05 = 100; V = 300 million €",
+    "keyPoints": [
+      "Value of equity: 200 million €",
+      "Value of debt: 100 million €",
+      "Enterprise value: 300 million €"
+    ],
+    "results": [
+      {
+        "label": "Value of equity",
+        "value": 200,
+        "unit": "million €"
+      },
+      {
+        "label": "Value of debt",
+        "value": 100,
+        "unit": "million €"
+      },
+      {
+        "label": "Enterprise value",
+        "value": 300,
+        "unit": "million €"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Equity: perpetuity of dividends",
+        "why": "All profit is paid out and stays constant → a perpetuity discounted at the cost of equity.",
+        "lines": [
+          "E = 30 / 0.15"
+        ],
+        "result": "200 million €"
+      },
+      {
+        "title": "Debt: perpetuity of interest",
+        "why": "",
+        "lines": [
+          "Interest = 5% × 100 = 5 million",
+          "D = 5 / 0.05"
+        ],
+        "result": "100 million €"
+      },
+      {
+        "title": "Enterprise value",
+        "why": "",
+        "lines": [
+          "V = E + D = 200 + 100"
+        ],
+        "result": "300 million €"
+      }
+    ],
+    "pitfalls": [],
+    "case": "d2-p4-e2"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p4-e2b",
+    "lecture": "l8",
+    "topic": "WACC without taxes",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 4 – Capital Structure and Valuation",
+        "ref": "Exercise 2 · b)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "b) What is the company's WACC?",
+    "modelAnswer": "WACC = 2/3 × 15% + 1/3 × 5% = 11.67%",
+    "keyPoints": [
+      "WACC: 11.67%"
+    ],
+    "results": [
+      {
+        "label": "WACC",
+        "value": 11.67,
+        "unit": "%",
+        "tol": 0.02
+      }
+    ],
+    "steps": [
+      {
+        "title": "Weights",
+        "why": "",
+        "lines": [
+          "E/V = 200/300 = 2/3",
+          "D/V = 100/300 = 1/3"
+        ],
+        "result": ""
+      },
+      {
+        "title": "WACC (no taxes)",
+        "why": "",
+        "lines": [
+          "WACC = 2/3 × 15% + 1/3 × 5% = 10% + 1.67%"
+        ],
+        "result": "11.67%"
+      }
+    ],
+    "pitfalls": [
+      "Using book values or the 50/50 split of 'equity profit' and 'debt' instead of market values."
+    ],
+    "case": "d2-p4-e2"
+  },
+  {
+    "type": "short",
+    "id": "cf-d2-p4-e2c",
+    "lecture": "l8",
+    "topic": "DCF with FCF and WACC",
+    "difficulty": 1,
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "case",
+        "source": "Document 2 · Part 4 – Capital Structure and Valuation",
+        "ref": "Exercise 2 · c)"
+      }
+    ],
+    "verb": "calculate",
+    "prompt": "c) If we assume that depreciation is equal to capital expenditures (i.e. no net investments) and that working capital remains constant, the company's Free Cash Flow can be calculated as net profit + interest. Please value the firm by discounting the Free Cash Flow to the Firm at the company's WACC. Does this result correspond to the values obtained in the previous questions?",
+    "modelAnswer": "FCF = 30 + 5 = 35; V = 35 / 11.67% = 300 million € = E + D ✓",
+    "keyPoints": [
+      "Free cash flow to the firm: 35 million €",
+      "Firm value: 300 million €"
+    ],
+    "results": [
+      {
+        "label": "Free cash flow to the firm",
+        "value": 35,
+        "unit": "million €"
+      },
+      {
+        "label": "Firm value",
+        "value": 300,
+        "unit": "million €",
+        "tol": 0.5
+      }
+    ],
+    "steps": [
+      {
+        "title": "Free cash flow",
+        "why": "No taxes, no net investment: everything the firm earns goes to its investors – dividends to shareholders and interest to lenders.",
+        "lines": [
+          "FCF = net profit + interest = 30 + 5"
+        ],
+        "result": "35 million €"
+      },
+      {
+        "title": "Discount at the WACC",
+        "why": "",
+        "lines": [
+          "V = 35 / 0.11667"
+        ],
+        "result": "300 million €"
+      },
+      {
+        "title": "Check",
+        "why": "Yes – it matches E + D = 300 million €. Discounting the total cash flow at the WACC gives the same firm value as valuing equity and debt separately.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [],
+    "case": "d2-p4-e2"
+  }
+]

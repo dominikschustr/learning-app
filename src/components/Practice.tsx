@@ -10,6 +10,7 @@ import { gradeShortAnswer, selfGrade } from "@/lib/grade";
 import { cloudConfigured } from "@/lib/cloud";
 import { currentMarkIndex, highlightedIn, splitMarks, toggleQuestionMark, useHighlights } from "@/lib/highlights";
 import { MODE_TITLE, buildQueue, optionOrder, type PracticeMode } from "@/lib/queue";
+import { TASK_SETS, taskSetHref, type TaskSet } from "@/lib/tasksets";
 import type { Question, SubjectContent } from "@/lib/schema";
 import type { RenderedFormula } from "@/lib/tex";
 import { gradeMC, gradeTF, shortPassed, toggleOption, type MCResult } from "@/lib/scoring";
@@ -49,10 +50,11 @@ const EMPTY: Partial<Record<PracticeMode, [string, string]>> = {
   checkup: ["Keine Check-up-Fragen", "Für diese Auswahl sind keine Check-up-Fragen aus den Vorlesungen hinterlegt."],
   mc: ["Keine Multiple-Choice-Fragen", "Für diese Auswahl ist kein Multiple-Choice-Set hinterlegt."],
   quiz: ["Kein Quiz", "Für diese Auswahl ist kein Quiz hinterlegt."],
+  tutorial: ["Keine Übungsblatt-Aufgaben", "Für diese Auswahl sind keine Aufgaben aus den Übungsblättern hinterlegt."],
   papers: ["Keine Klausuraufgaben", "In den Probeklausuren gibt es zu diesem Kapitel keine Aufgaben."],
 };
 
-const MODES: PracticeMode[] = ["smart", "due", "weak", "lecture", "marked", "new", "wrong", "checkup", "mc", "quiz", "papers", "others", "pick"];
+const MODES: PracticeMode[] = ["smart", "due", "weak", "lecture", "marked", "new", "wrong", "checkup", "mc", "quiz", "tutorial", "papers", "others", "pick"];
 
 export function Practice({
   content,
@@ -75,6 +77,8 @@ export function Practice({
   const fromPaper = params.get("paper") ?? undefined;
   // Fragetyp-Filter der Aufgabentabelle, damit „Zurück“ ihn beibehält
   const typeFilter = params.get("type") ?? undefined;
+  // aus der Aufgaben-Tabelle eines Aufgabensatzes (Übungsaufgaben, Übungsblätter) gestartet → zurück zu dieser Tabelle
+  const fromSet = TASK_SETS.find((s) => s === params.get("from"));
   const random = params.get("order") === "random";
   const [run, setRun] = useState(0);
   // Markierte Fragen: erst starten, wenn die Liste der Lerngruppe da ist (oder nicht geladen werden kann)
@@ -98,6 +102,7 @@ export function Practice({
       ids={(mode === "papers" || mode === "pick") && picked ? picked.split(",").filter(Boolean) : undefined}
       random={random}
       fromPaper={fromPaper}
+      fromSet={fromSet}
       typeFilter={typeFilter}
       onRestart={() => setRun((r) => r + 1)}
     />
@@ -115,6 +120,7 @@ function Session({
   ids,
   random,
   fromPaper,
+  fromSet,
   typeFilter,
 }: {
   content: SubjectContent;
@@ -128,6 +134,8 @@ function Session({
   ids?: string[];
   random?: boolean;
   fromPaper?: string;
+  /** Aufgabensatz, aus dessen Tabelle die Session gestartet wurde */
+  fromSet?: TaskSet;
   /** Fragetyp-Filter der Aufgabentabelle (z. B. „mc“) */
   typeFilter?: string;
 }) {
@@ -135,7 +143,9 @@ function Session({
   const caseOf = useCaseOf(content.cases);
   const base = `/s/${subject.id}`;
   // aus der Aufgabentabelle gestartet → zurück zur Tabelle
-  const home = ids && fromPaper
+  const home = fromSet
+    ? taskSetHref(subject.id, fromSet, lecture, typeFilter)
+    : ids && fromPaper
     ? `${base}/exam?open=${fromPaper}#paper-${fromPaper}`
     : ids
     ? `${base}/exam?view=tasks${lecture ? `&lecture=${lecture}` : ""}${typeFilter ? `&type=${typeFilter}` : ""}`
@@ -434,7 +444,13 @@ function Session({
 
       <div className="mb-4 flex items-center justify-between gap-3 text-xs text-muted">
         <span className="min-w-0 truncate">
-          {only ? "Fehler wiederholen" : mode === "quiz" ? subject.quizLabel : MODE_TITLE[mode]} · {lectureTitle}
+          {only
+            ? "Fehler wiederholen"
+            : mode === "quiz" || fromSet === "quiz"
+              ? subject.quizLabel
+              : mode === "tutorial" || fromSet === "tutorial"
+                ? subject.tutorialLabel
+                : MODE_TITLE[mode]} · {lectureTitle}
         </span>
         <span className="flex shrink-0 items-center gap-2">
           <span className="tabular-nums">
