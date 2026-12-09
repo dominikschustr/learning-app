@@ -1,0 +1,766 @@
+[
+  {
+    "type": "tf",
+    "id": "tf-p9-01",
+    "lecture": "s06",
+    "difficulty": 1,
+    "topic": "A/B testing – when it is the right method",
+    "statement": "NovaRetail, a fashion retailer, wants to test if adding a \"Reserve in Store\" button on its website increases purchases. The company shows the new version to half of its visitors and the original version to the other half, then compares conversion rates between the two groups. Using an A/B test in this case is an appropriate method to determine whether the new feature improves conversions.",
+    "answer": true,
+    "explanation": "True. This is a textbook A/B test: one change (the button), random split of visitors into a control (original page) and a treatment group (new page), and one measurable outcome (conversion rate). Because the groups differ only in the button, a significant difference in conversion can be attributed to the feature.",
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part A, Statement 1"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-p9-02",
+    "lecture": "s04",
+    "difficulty": 2,
+    "topic": "Sentiment analysis vs brand equity",
+    "statement": "A start-up wants to analyse customer reviews to measure brand equity. A sufficient method for that purpose is sentiment analysis, assuming that a higher proportion of positive mentions directly indicates stronger brand equity.",
+    "answer": false,
+    "explanation": "False. Sentiment analysis captures short-term attitudes or emotions in what people write. Brand equity is a broader construct that also includes brand awareness, loyalty and perceived quality, so a share of positive mentions alone is not a sufficient measure of it.",
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part A, Statement 2"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-p9-03",
+    "lecture": "s05",
+    "difficulty": 1,
+    "topic": "Segmentation bases – behavioural vs psychographic",
+    "statement": "ModoCasa, a smart-home appliance company, is segmenting its customers based on how often they use and update connected devices such as smart thermostats, air purifiers, and voice assistants. The data show clear differences in both usage frequency and purchasing recency. The marketing team decides to combine these indicators to cluster customers and design tailored retention campaigns. This segmentation approach is an example of psychographic segmentation, since it captures attitudes and lifestyles rather than behaviours.",
+    "answer": false,
+    "explanation": "False. Usage frequency and purchase recency are observed behaviours, so this is behavioural segmentation. Psychographic segmentation would use values, interests, attitudes or lifestyle.",
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part A, Statement 3"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-01",
+    "lecture": "s04",
+    "case": "volterra-listening",
+    "difficulty": 1,
+    "single": true,
+    "topic": "Social listening – share of positive sentiment",
+    "prompt": "Which platform recorded the higher share of positive sentiment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "YouTube"
+      },
+      {
+        "id": "b",
+        "text": "LinkedIn"
+      },
+      {
+        "id": "c",
+        "text": "Equal"
+      },
+      {
+        "id": "d",
+        "text": "Cannot determine"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Share of positive sentiment = positive mentions / total mentions. YouTube: 780 / 1,200 = 65%. LinkedIn: 660 / 900 = 73.3%. LinkedIn is higher – its posts also drew proportionally fewer negative mentions (10% vs 15%).",
+    "steps": [
+      {
+        "title": "Positive share per platform",
+        "why": "Compare shares, not absolute counts – the platforms have different numbers of mentions.",
+        "lines": [
+          "YouTube: 780 / (780 + 240 + 180) = 780 / 1,200 = 65.0%",
+          "LinkedIn: 660 / (660 + 150 + 90) = 660 / 900 = 73.3%"
+        ],
+        "result": "LinkedIn has the higher share of positive sentiment"
+      }
+    ],
+    "pitfalls": [
+      "Comparing absolute positive mentions (780 > 660) instead of shares"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 1 – Q1"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-02",
+    "lecture": "s04",
+    "case": "volterra-listening",
+    "difficulty": 1,
+    "single": true,
+    "topic": "Social listening – conversational depth",
+    "prompt": "Which platform shows greater conversational depth?",
+    "options": [
+      {
+        "id": "a",
+        "text": "YouTube"
+      },
+      {
+        "id": "b",
+        "text": "LinkedIn"
+      },
+      {
+        "id": "c",
+        "text": "Both equal"
+      },
+      {
+        "id": "d",
+        "text": "None drives conversation"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "Conversational depth is read from the average number of comments per post: 34 on YouTube vs 22 on LinkedIn. The videos sparked longer discussion threads, even though LinkedIn has the better sentiment and engagement rate.",
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 1 – Q2"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-03",
+    "lecture": "s04",
+    "case": "volterra-listening",
+    "difficulty": 2,
+    "single": true,
+    "topic": "Social listening – choosing a platform for advocacy",
+    "prompt": "If Volterra's goal shifts from brand awareness toward building advocacy and trust among professionals, which platform should the brand focus on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "YouTube, for scale and entertainment value"
+      },
+      {
+        "id": "b",
+        "text": "LinkedIn, for high positive sentiment and engagement rate"
+      },
+      {
+        "id": "c",
+        "text": "YouTube, because comments are longer"
+      },
+      {
+        "id": "d",
+        "text": "Both platforms equally"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Advocacy and trust need a favourable, engaged audience, not maximum reach. LinkedIn combines the highest positive-sentiment share (73.3%) with the strongest engagement rate (4.5%) in a professional context. YouTube's larger reach serves awareness, which is no longer the goal.",
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 1 – Q3"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-04",
+    "lecture": "s04",
+    "case": "volterra-listening",
+    "difficulty": 3,
+    "single": true,
+    "topic": "Social listening – change in engagement-to-reach",
+    "prompt": "Halfway through the campaign, Volterra's team noticed that the LinkedIn engagement rate dropped by 15%, while YouTube engagement increased by 20%, both relative to the rates reported in the table. Assuming reach on both platforms remained constant, which platform ended the campaign with the higher engagement-to-reach ratio, and what does this suggest about evolving audience behaviour?",
+    "options": [
+      {
+        "id": "a",
+        "text": "YouTube: the lift in interaction intensity points to audiences gravitating toward immersive video; LinkedIn's mid-campaign cooling suggests message saturation among professionals."
+      },
+      {
+        "id": "b",
+        "text": "LinkedIn: even with a dip, interactions per impression remained stronger on the professional network; YouTube's growth signals momentum, but credibility-led content is converting better per exposure."
+      },
+      {
+        "id": "c",
+        "text": "YouTube: the apparent improvement stems mainly from a reach contraction, while LinkedIn likely held steady; audience appetite for long-form video remained unchanged."
+      },
+      {
+        "id": "d",
+        "text": "LinkedIn: comment depth is greater than on YouTube, indicating more meaningful discussion on the professional platform while video interactions stayed superficial."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "New rates: YouTube 2.8% × 1.20 = 3.36%; LinkedIn 4.5% × 0.85 = 3.825%. With constant reach the rates are directly comparable, so LinkedIn still ends higher. YouTube gained momentum, but the professional, credibility-led content on LinkedIn still produced more interaction per exposure. The other LinkedIn option is wrong because comment depth is higher on YouTube (34 vs 22), and reach is assumed constant, so no reach contraction.",
+    "steps": [
+      {
+        "title": "Apply the relative changes",
+        "why": "\"Dropped by 15%\" and \"increased by 20%\" are relative to the table rates, not percentage points.",
+        "lines": [
+          "YouTube: 2.8% × 1.20 = 3.36%",
+          "LinkedIn: 4.5% × 0.85 = 3.825%"
+        ],
+        "result": "LinkedIn 3.825% > YouTube 3.36%"
+      }
+    ],
+    "pitfalls": [
+      "Subtracting percentage points (4.5 − 15 or 2.8 + 20) instead of applying relative changes",
+      "Picking the LinkedIn option that argues with comment depth – YouTube has more comments per post"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 1 – Q4"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-05",
+    "lecture": "s06",
+    "case": "nordicair-viu",
+    "difficulty": 3,
+    "single": true,
+    "topic": "Value-in-use with replacement and downtime costs",
+    "prompt": "What is the value-in-use (VIU) of the new filter produced by AeroClean Technologies (rounded to the nearest integer)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "€ 80"
+      },
+      {
+        "id": "b",
+        "text": "€ 93"
+      },
+      {
+        "id": "c",
+        "text": "€ 97"
+      },
+      {
+        "id": "d",
+        "text": "€ 143"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "Set NordicAir's annual cost with the old filter equal to the annual cost with the new one and solve for the price per new filter. Old: 500 × €40 × 3 + 3 stops × €1,200 = €60,000 + €3,600 = €63,600. New: 500 × VIU × 1.3 + 1.3 stops × €600 = 650 × VIU + €780. VIU = (63,600 − 780) / 650 = €96.65 ≈ €97.",
+    "steps": [
+      {
+        "title": "Annual cost of the incumbent filter",
+        "why": "Filter purchases plus downtime: three replacements, each one batch and one ground stop.",
+        "lines": [
+          "Filters: 500 × €40 × 3 = €60,000",
+          "Stops: 3 × €1,200 = €3,600",
+          "Total: €63,600 per aircraft and year"
+        ]
+      },
+      {
+        "title": "Annual cost of the new filter",
+        "why": "1.3 replacements per year; each stop costs 50% less (€600).",
+        "lines": [
+          "Filters: 500 × VIU × 1.3 = 650 × VIU",
+          "Stops: 1.3 × €600 = €780"
+        ]
+      },
+      {
+        "title": "Indifference price",
+        "why": "VIU = price at which the customer is indifferent between old and new.",
+        "lines": [
+          "650 × VIU + 780 = 63,600",
+          "VIU = 62,820 / 650 = €96.65"
+        ],
+        "result": "VIU ≈ €97 per filter"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the downtime costs (→ 60,000 / 650 = €92.3, close to the €93 distractor)",
+      "Using €1,200 per stop for the new filter instead of €600",
+      "Using 12/9 = 1.33 replacements – the exam explicitly says 1.3"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 2 – Q1"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-06",
+    "lecture": "s06",
+    "case": "nordicair-viu",
+    "difficulty": 1,
+    "single": true,
+    "topic": "Value-in-use – purchase recommendation",
+    "prompt": "If the new filter sells at €60 per unit, what is your recommendation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Purchase the new AeroClean filters."
+      },
+      {
+        "id": "b",
+        "text": "Do not purchase the new filters."
+      },
+      {
+        "id": "c",
+        "text": "Cannot decide without discount rate."
+      },
+      {
+        "id": "d",
+        "text": "Postpone purchase until cost decreases."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "explanation": "The VIU (≈ €97) is the maximum NordicAir could pay and still be no worse off. At €60 the price is well below the VIU, so NordicAir gains about €37 per filter (the official slide rounds this to about €35) – purchase. All costs are annual, so no discount rate is needed.",
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 2 – Q2"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-07",
+    "lecture": "s06",
+    "case": "nordicair-viu",
+    "difficulty": 2,
+    "single": true,
+    "topic": "Value-in-use – effect of higher downtime costs",
+    "prompt": "Assume that in the following year, ground-handling costs rise by 25%. How does this affect the VIU of the new filter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "VIU decreases, making the new filters less attractive."
+      },
+      {
+        "id": "b",
+        "text": "VIU increases, strengthening the business case for the new filters."
+      },
+      {
+        "id": "c",
+        "text": "VIU remains the same."
+      },
+      {
+        "id": "d",
+        "text": "Insufficient data."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "explanation": "Higher downtime costs make a filter that needs fewer and shorter stops more valuable. Old stops now cost €1,500 and new stops €750, so the saving per stop grows from €600 to €750. Old: 60,000 + 3 × 1,500 = €64,500. New: 650 × VIU + 1.3 × 750 = 650 × VIU + €975. VIU = 63,525 / 650 = €97.73 – higher than before.",
+    "steps": [
+      {
+        "title": "Recalculate with €1,500 / €750 per stop",
+        "lines": [
+          "Old: 60,000 + 3 × 1,500 = 64,500",
+          "New: 650 × VIU + 1.3 × 750 = 650 × VIU + 975",
+          "VIU = (64,500 − 975) / 650 = €97.73"
+        ],
+        "result": "VIU rises from €96.65 to €97.73"
+      }
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 2 – Q3"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-08",
+    "lecture": "s06",
+    "case": "nordicair-viu",
+    "difficulty": 1,
+    "single": true,
+    "topic": "Value-in-use – implication for the sales pitch",
+    "prompt": "What strategic insight should AeroClean's sales team draw from this analysis?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compete on lowest unit price only."
+      },
+      {
+        "id": "b",
+        "text": "Position filters as eco-friendly innovation."
+      },
+      {
+        "id": "c",
+        "text": "Emphasize total cost-of-ownership and downtime savings in negotiations."
+      },
+      {
+        "id": "d",
+        "text": "Focus on increasing the margin per filter."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "explanation": "VIU shows that the customer benefit lies in lower total cost of ownership – fewer replacements and shorter, cheaper ground stops – not in the unit price. The new filter costs 50% more per unit, so a unit-price comparison would hide its value; selling on total cost and downtime savings makes it visible.",
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part B, Exercise 2 – Q4"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-01",
+    "lecture": "s07",
+    "case": "orion-conjoint",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Conjoint – attribute importance",
+    "prompt": "For Segment A (Daily Commuters), which attribute is the most important? Show your calculations.",
+    "modelAnswer": "Importance of an attribute = range of its part-worths (highest − lowest level).\nMotor power 0.6 − 0 = 0.6; frame 0.4 − 0 = 0.4; battery range 1.0 − 0 = 1.0; price 0 − (−1.4) = 1.4. Sum of ranges = 3.4.\nRelative importance: motor 0.6/3.4 = 17.6%, frame 11.8%, battery 29.4%, price 1.4/3.4 = 41.2%.\nPrice has the largest range and is the most important attribute for Daily Commuters.",
+    "keyPoints": [
+      "Method: range of part-worths per attribute",
+      "Ranges 0.6 / 0.4 / 1.0 / 1.4 (sum 3.4)",
+      "Price is most important (41.2%)"
+    ],
+    "results": [
+      {
+        "label": "Range of price (importance)",
+        "value": 1.4
+      },
+      {
+        "label": "Relative importance of price",
+        "value": 41.2,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Range per attribute",
+        "why": "The more utility an attribute can swing between its best and worst level, the more it matters to the choice.",
+        "lines": [
+          "Motor power: 0.6 − 0 = 0.6",
+          "Frame: 0.4 − 0 = 0.4",
+          "Battery range: 1.0 − 0 = 1.0",
+          "Price: 0 − (−1.4) = 1.4"
+        ]
+      },
+      {
+        "title": "Relative importance",
+        "lines": [
+          "Sum = 0.6 + 0.4 + 1.0 + 1.4 = 3.4",
+          "Price 1.4 / 3.4 = 41.2% · battery 29.4% · motor 17.6% · frame 11.8%"
+        ],
+        "result": "Price is the most important attribute"
+      }
+    ],
+    "pitfalls": [
+      "Taking the highest single part-worth (battery 90 km = 1.0) instead of the range",
+      "Including the intercept – it is not an attribute"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part C, Mini case Orion Bikes – Q1"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-02",
+    "lecture": "s07",
+    "case": "orion-conjoint",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Conjoint – best configuration and total utility per segment",
+    "prompt": "Which product configuration would you recommend for each segment, and what is the difference in their total perceived value?",
+    "modelAnswer": "Pick the level with the highest part-worth for every attribute and add the intercept.\nSegment A: 350 W (0.6) + carbon (0.4) + 90 km (1.0) + €1,800 (0) + intercept 1.8 = 3.8.\nSegment B: 350 W (0.9) + carbon (0.6) + 90 km (0.7) + €1,800 (0) + intercept 2.2 = 4.4.\nDifference: 4.4 − 3.8 = 0.6. Both segments prefer the same configuration – high performance, carbon frame, long range at the lowest price – but Weekend Enthusiasts value it more.",
+    "keyPoints": [
+      "Same best configuration for both: 350 W, carbon, 90 km, €1,800",
+      "Segment A total 3.8",
+      "Segment B total 4.4",
+      "Difference 0.6 in favour of Segment B"
+    ],
+    "results": [
+      {
+        "label": "Total utility Segment A",
+        "value": 3.8
+      },
+      {
+        "label": "Total utility Segment B",
+        "value": 4.4
+      },
+      {
+        "label": "Difference (B − A)",
+        "value": 0.6
+      }
+    ],
+    "steps": [
+      {
+        "title": "Best level per attribute",
+        "why": "Additive model: total utility = intercept + sum of the chosen part-worths.",
+        "table": {
+          "head": [
+            "",
+            "Segment A",
+            "Segment B"
+          ],
+          "rows": [
+            [
+              "Intercept",
+              "1.8",
+              "2.2"
+            ],
+            [
+              "350 W",
+              "0.6",
+              "0.9"
+            ],
+            [
+              "Carbon fibre",
+              "0.4",
+              "0.6"
+            ],
+            [
+              "90 km",
+              "1.0",
+              "0.7"
+            ],
+            [
+              "€1,800",
+              "0",
+              "0"
+            ],
+            [
+              "Total",
+              "3.8",
+              "4.4"
+            ]
+          ]
+        },
+        "result": "Difference 4.4 − 3.8 = 0.6"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the intercept",
+      "Assuming the segments need different configurations – the best levels are identical"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part C, Mini case Orion Bikes – Q2"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-03",
+    "lecture": "s07",
+    "case": "orion-conjoint",
+    "difficulty": 3,
+    "verb": "calculate",
+    "topic": "Conjoint – interpolating a price utility",
+    "prompt": "Orion plans to raise the price of the Daily Commuter configuration from €1,800 to €2,050. Assuming a linear relationship between price and utility, calculate the new price utility at €2,050 and the total perceived value of the configuration after the increase. Is this value still above the minimum acceptable level of 3.2? What are the implications?",
+    "modelAnswer": "Between €1,800 (utility 0) and €2,200 (utility −0.7) utility falls linearly. €250 is 250 / 400 = 0.625 of that interval, so the price utility at €2,050 is −0.7 × 0.625 = −0.4375.\nTotal perceived value: 3.8 − 0.4375 = 3.3625 ≈ 3.36.\n3.36 > 3.2, so the configuration stays above the minimum acceptable level: Orion can raise the price and earn €250 more per bike without losing acceptance among Daily Commuters. The buffer is small (0.16): the threshold is reached at a utility of −0.6, i.e. at about €1,800 + 0.6/0.7 × 400 ≈ €2,143, so further increases would be risky for this price-sensitive segment.",
+    "keyPoints": [
+      "Interpolation: 250/400 = 0.625 of the interval",
+      "New price utility −0.4375",
+      "New total value ≈ 3.36",
+      "Above 3.2 → price increase acceptable, but little headroom"
+    ],
+    "results": [
+      {
+        "label": "Price utility at €2,050",
+        "value": -0.4375,
+        "tol": 0.005
+      },
+      {
+        "label": "Total perceived value after increase",
+        "value": 3.3625,
+        "tol": 0.01
+      }
+    ],
+    "steps": [
+      {
+        "title": "Linear interpolation of the price utility",
+        "why": "Utility drops by 0.7 over €400 (€1,800 → €2,200).",
+        "lines": [
+          "Share of interval: (2,050 − 1,800) / (2,200 − 1,800) = 250 / 400 = 0.625",
+          "Utility: 0 + 0.625 × (−0.7) = −0.4375"
+        ]
+      },
+      {
+        "title": "New total value",
+        "lines": [
+          "3.8 − 0.4375 = 3.3625 ≈ 3.36"
+        ],
+        "result": "3.36 > 3.2"
+      },
+      {
+        "title": "Implication",
+        "why": "The threshold is met, but price is the most important attribute for this segment.",
+        "lines": [
+          "Max. price at 3.2: utility −0.6 → 1,800 + (0.6 / 0.7) × 400 ≈ €2,143"
+        ],
+        "result": "Increase to €2,050 is acceptable; little room above it"
+      }
+    ],
+    "pitfalls": [
+      "Using the utility of the next price level (−0.7 at €2,200) instead of interpolating",
+      "Subtracting the price utility from the intercept only instead of the full configuration value 3.8"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part C, Mini case Orion Bikes – Q3"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-04",
+    "lecture": "s09",
+    "case": "orion-regression",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Regression – forecast with significant coefficients and a dummy",
+    "prompt": "Orion wants to forecast monthly sales for a non-peak period. It plans to set the average price at €2,000, invest €8,000 in Search Ads and €5,000 in Social Ads. Based on the estimated coefficients, calculate the expected sales volume for the month.",
+    "modelAnswer": "Only use significant coefficients (p < 0.05). Price (b1, p = 0.12) is not significant and is left out; Season = 0 in a non-peak month.\nSales = 1,050 + 0.45 × 8,000 + 1.20 × 5,000 + 1,500 × 0 = 1,050 + 3,600 + 6,000 = 10,650 units.",
+    "keyPoints": [
+      "Price excluded (p = 0.12 > 0.05)",
+      "Season dummy = 0",
+      "Sales = 10,650 units"
+    ],
+    "results": [
+      {
+        "label": "Expected sales (units)",
+        "value": 10650
+      }
+    ],
+    "steps": [
+      {
+        "title": "Select the coefficients",
+        "why": "As in the course's Adidas exercise, non-significant coefficients are treated as zero.",
+        "lines": [
+          "b1 Price: p = 0.12 → not significant, drop",
+          "b4 Season: off-season → dummy 0"
+        ]
+      },
+      {
+        "title": "Plug in",
+        "lines": [
+          "1,050 + 0.45 × 8,000 + 1.20 × 5,000 + 1,500 × 0",
+          "= 1,050 + 3,600 + 6,000 = 10,650"
+        ],
+        "result": "10,650 e-bikes"
+      }
+    ],
+    "pitfalls": [
+      "Including price: 10,650 − 0.08 × 2,000 = 10,490 – the course solution drops it because p = 0.12",
+      "Adding the season coefficient (1,500) in a non-peak month"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part C, Mini case Orion Bikes – Q4"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-05",
+    "lecture": "s09",
+    "case": "orion-regression",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Regression – effect of reallocating the ad budget",
+    "prompt": "In a non-peak month, Orion plans to reallocate budget without changing total spend: it moves €3,000 from Search Ads to Social Ads (SearchAds −€3,000; SocialAds +€3,000). Using the regression coefficients, what is the expected net change in monthly sales from this reallocation?",
+    "modelAnswer": "Search Ads: 0.45 × (−3,000) = −1,350 units. Social Ads: 1.20 × (+3,000) = +3,600 units.\nNet change: 3,600 − 1,350 = +2,250 units per month. Both coefficients are significant, so the reallocation is expected to raise sales; each euro moved yields 1.20 − 0.45 = 0.75 extra units.",
+    "keyPoints": [
+      "−1,350 units from Search Ads",
+      "+3,600 units from Social Ads",
+      "Net +2,250 units"
+    ],
+    "results": [
+      {
+        "label": "Net change in monthly sales (units)",
+        "value": 2250
+      }
+    ],
+    "steps": [
+      {
+        "title": "Marginal effects",
+        "why": "With other variables constant, a change in X changes sales by b × ΔX; the intercept and season do not change.",
+        "lines": [
+          "SearchAds: 0.45 × (−3,000) = −1,350",
+          "SocialAds: 1.20 × 3,000 = +3,600",
+          "Net: +2,250 (= 3,000 × (1.20 − 0.45))"
+        ],
+        "result": "+2,250 units"
+      }
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part C, Mini case Orion Bikes – Q5"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-06",
+    "lecture": "s07",
+    "case": "orion-full",
+    "difficulty": 3,
+    "verb": "explain",
+    "topic": "Launch decision – combining conjoint and regression",
+    "prompt": "Orion must choose between two launch scenarios. Scenario 1: launch the Daily Commuter configuration (€1,800, 350 W, carbon, 90 km) supported mainly by Search Ads (€8,000/month). Scenario 2: launch the Weekend Enthusiast configuration (€1,800, 350 W, carbon, 90 km) supported mainly by Social Ads (€8,000/month). Which scenario should Orion prioritise, and why? Integrate evidence from both the conjoint and the regression analysis.",
+    "modelAnswer": "Scenario 2.\nConjoint: Weekend Enthusiasts perceive a higher total value for the same configuration (4.4 vs 3.8) and react less strongly to price (price range 1.0 vs 1.4), so preference and willingness to pay are stronger in Segment B.\nRegression: Social Ads (b = 1.20) generate almost three times the sales per euro of Search Ads (b = 0.45); both are significant. €8,000 in Social Ads ≈ 9,600 units of modelled lift vs ≈ 3,600 for Search Ads.\nIntegration: Scenario 2 targets the segment with the stronger product preference and uses the more effective channel. Segment A is more price-sensitive and would need heavier, less efficient Search Ads support for the same result.\nCaveat: the regression is based on existing models and is not segment-specific, so the channel–segment link is an assumption worth testing (e.g. A/B test of the launch campaign).",
+    "keyPoints": [
+      "Recommend Scenario 2",
+      "Conjoint: Segment B total value 4.4 > 3.8, less price-sensitive",
+      "Regression: SocialAds 1.20 vs SearchAds 0.45 per €",
+      "Integration: higher preference + more effective channel",
+      "Caveat: regression on existing models, not segment-specific"
+    ],
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Mock exam 2026/27",
+        "ref": "Part C, Mini case Orion Bikes – Q6"
+      }
+    ]
+  }
+]
