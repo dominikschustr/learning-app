@@ -198,7 +198,7 @@ function UsageCard() {
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-muted">Gezählt wird, solange die App offen ist und du etwas tust – nach 5 Minuten ohne Eingabe pausiert die Messung (außer während einer laufenden Klausur).</p>
+      <p className="mt-3 text-xs text-muted">Gezählt wird, solange die App offen ist und du etwas tust – nach 5 Minuten ohne Eingabe pausiert die Messung (außer während einer laufenden Klausur oder des Fokus-Timers).</p>
     </section>
   );
 }

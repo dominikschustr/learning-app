@@ -9,6 +9,7 @@ import { useSync } from "@/lib/sync";
 import { useNow } from "@/lib/useNow";
 import { cn } from "@/lib/utils";
 import { FocusPill } from "./FocusHour";
+import { FocusTimer } from "./FocusTimer";
 import { Logo } from "./Logo";
 
 export function Header() {
@@ -30,6 +31,7 @@ export function Header() {
 
         <div className={cn("ml-auto flex items-center gap-1 transition-opacity sm:gap-1.5", hydrated ? "opacity-100" : "opacity-0")}>
           <FocusPill />
+          <FocusTimer />
           <span
             title={`${days} Tage Streak`}
             className={cn(

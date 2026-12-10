@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { FOCUS_MS, FOCUS_MULTIPLIER, focusState, type FocusState } from "@/lib/focus";
 import { useApp, useHydrated } from "@/lib/store";
+import { useTimer } from "@/lib/timer";
 import { celebrate, useToasts } from "@/lib/toast";
 import { refreshNow, useNow, useSecondNow } from "@/lib/useNow";
 import { cn, formatClock } from "@/lib/utils";
@@ -190,6 +191,8 @@ export function FocusCard({ href }: { href?: string }) {
 /** Countdown in der Kopfleiste, solange die Fokus-Stunde läuft; meldet ihr Ende. */
 export function FocusPill() {
   const f = useFocus();
+  // Läuft zugleich der Fokus-Timer, reicht auf schmalen Handys dessen Anzeige (2× steht in der Lernleiste)
+  const timerOn = useTimer((s) => s.endsAt !== null || s.pausedLeft !== null);
   const prev = useRef<FocusState | null>(null);
 
   useEffect(() => {
@@ -211,7 +214,10 @@ export function FocusPill() {
     <Link
       href="/"
       title={`Fokus-Stunde: doppelte XP bis ${time(f.endsAt)} Uhr`}
-      className="focus-border inline-flex h-9 items-center sm:h-8 gap-1 rounded-full px-2.5 text-sm font-bold [--focus-fill:var(--bg)]"
+      className={cn(
+        "focus-border inline-flex h-9 items-center sm:h-8 gap-1 rounded-full px-2.5 text-sm font-bold [--focus-fill:var(--bg)]",
+        timerOn && "max-[399px]:hidden",
+      )}
     >
       <Zap className="size-3.5 text-flame" fill="currentColor" />
       <span className="focus-text">{FOCUS_MULTIPLIER}×</span>

@@ -8,6 +8,7 @@ import { startAutoPublish } from "@/lib/leaderboard";
 import { refreshReminder } from "@/lib/push";
 import { useApp, useHydrated } from "@/lib/store";
 import { startAutoSync } from "@/lib/sync";
+import { useTimer } from "@/lib/timer";
 import { useToasts } from "@/lib/toast";
 import { startUsageTracking } from "@/lib/usage";
 import { AuthScreen } from "./AuthScreen";
@@ -22,6 +23,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     void useAuth.persist.rehydrate();
     void useApp.persist.rehydrate();
     void useHighlights.persist.rehydrate();
+    void useTimer.persist.rehydrate();
   }, []);
   // Automatische Synchronisation erst, wenn der lokale Stand geladen ist
   useEffect(() => (hydrated ? startAutoSync() : undefined), [hydrated]);

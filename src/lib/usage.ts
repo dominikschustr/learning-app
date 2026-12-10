@@ -2,12 +2,13 @@
 
 import type { Counter } from "./merge";
 import { useApp } from "./store";
+import { useTimer } from "./timer";
 import { dayKey, weekKey } from "./utils";
 
 /**
  * Lernzeit: wie lange die App aktiv genutzt wurde. Gezählt wird, solange die App sichtbar ist und in den letzten
- * IDLE_MS etwas passiert ist (Tippen, Klicken, Scrollen) – oder eine Klausur läuft und nicht pausiert ist (langes Lesen
- * eines Falls ohne Eingabe). Jedes Gerät zählt in seinem Zähler je Tag (counters[…].timeDays), die Summe ist die Lernzeit.
+ * IDLE_MS etwas passiert ist (Tippen, Klicken, Scrollen) – oder eine Klausur bzw. der Fokus-Timer läuft und nicht
+ * pausiert ist (langes Lesen eines Falls ohne Eingabe). Jedes Gerät zählt in seinem Zähler je Tag (counters[…].timeDays), die Summe ist die Lernzeit.
  */
 
 export const IDLE_MS = 5 * 60 * 1000;
@@ -36,8 +37,9 @@ export function startUsageTracking(): () => void {
     const dt = Math.min(now - lastTick, 2 * TICK_MS);
     lastTick = now;
     const exam = useApp.getState().activeExam;
-    const active =
-      document.visibilityState === "visible" && (now - lastInput < IDLE_MS || (!!exam && !exam.pausedAt));
+    const timer = useTimer.getState();
+    const busy = (!!exam && !exam.pausedAt) || (timer.endsAt !== null && timer.endsAt > now);
+    const active = document.visibilityState === "visible" && (now - lastInput < IDLE_MS || busy);
     if (active) pending += dt / 1000;
     if (now - lastFlush >= FLUSH_MS) flush();
   };
