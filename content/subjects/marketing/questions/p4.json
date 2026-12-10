@@ -88,6 +88,29 @@
         "source": "Folien S9",
         "ref": "Seite 47 – First Step: Visualisation of the Observation"
       }
+    ],
+    "steps": [
+      {
+        "title": "Keep only significant variables",
+        "why": "Only coefficients with p < 0.05 enter the forecast. Price (p = 0.210) and app users (p = 0.074) are not significant – the 3.80 € and the 1,500 app users are ignored.",
+        "lines": [
+          "Significant: intercept, temperature (0.012), promo (0.001), weekend (0.000)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Insert the values",
+        "why": "Saturday → weekend = 1; promotion → promo = 1; temperature = 20.",
+        "lines": [
+          "Revenue = 820 + (−6.5) × 20 + 140 × 1 + 260 × 1",
+          "  = 820 − 130 + 140 + 260"
+        ],
+        "result": "Forecast revenue = 1,090 €"
+      }
+    ],
+    "pitfalls": [
+      "Adding the non-significant price and app users: − 95 × 3.80 + 12 × 15 gives 909 € (app users are in hundreds: 1,500 = 15)",
+      "Ignoring the negative sign of temperature (1,220 €) or forgetting the weekend dummy (830 €)"
     ]
   },
   {
@@ -218,6 +241,27 @@
         "source": "Folien S6",
         "ref": "Seite 23 – Calculating VIU (ESCP chips)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Lamps per position and year",
+        "why": "A halogen lamp lasts 6 months, so every position needs 2 lamps per year.",
+        "lines": [
+          "12 months / 6 months = 2 lamps"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Annual purchase cost",
+        "why": "",
+        "lines": [
+          "600 positions × 2 lamps × 4 € = 4,800 €"
+        ],
+        "result": "Annual cost of halogen lamps = 4,800 €"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the replacement after 6 months (2,400 €) or counting 4 changes per year (9,600 €)"
     ]
   },
   {
@@ -261,6 +305,27 @@
         "source": "Folien S6",
         "ref": "Seite 24 – Calculating VIU – Questions"
       }
+    ],
+    "steps": [
+      {
+        "title": "How many halogen lamps does one LED replace?",
+        "why": "Compare over the LED's whole life: it lasts 2 years, a halogen lamp lasts 6 months.",
+        "lines": [
+          "24 months / 6 months = 4 halogen lamps"
+        ],
+        "result": ""
+      },
+      {
+        "title": "VIU = cost of the replaced lamps",
+        "why": "",
+        "lines": [
+          "VIU = 4 × 4 € = 16 €"
+        ],
+        "result": "VIU (lamps only) = 16 €"
+      }
+    ],
+    "pitfalls": [
+      "Comparing only one year (2 × 4 € = 8 €) although the LED lasts two years"
     ]
   },
   {
@@ -304,6 +369,36 @@
         "source": "Folien S6",
         "ref": "Seite 23 – Calculating VIU (ESCP chips)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Electricity saving per year",
+        "why": "The LED uses less electricity than the halogen lamp it replaces.",
+        "lines": [
+          "20 € − 5 € = 15 € per year"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Saving over the LED's life",
+        "why": "VIU is always calculated over the lifetime of the new product: 2 years.",
+        "lines": [
+          "15 € × 2 years = 30 €"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Add to the material value",
+        "why": "",
+        "lines": [
+          "VIU = 16 € + 30 € = 46 €"
+        ],
+        "result": "VIU including electricity = 46 €"
+      }
+    ],
+    "pitfalls": [
+      "Counting the saving for one year only (16 + 15 = 31 €)",
+      "Counting the full halogen electricity without subtracting the LED's own 5 € (16 + 40 = 56 €)"
     ]
   },
   {
@@ -347,6 +442,30 @@
         "source": "Folien S6",
         "ref": "Seite 24 – Calculating VIU – Questions"
       }
+    ],
+    "steps": [
+      {
+        "title": "Replacements over 2 years",
+        "why": "Every replacement costs 2 € of labour – for halogen AND for LED.",
+        "lines": [
+          "Halogen: 4 replacements × 2 € = 8 €",
+          "LED: 1 replacement × 2 € = 2 €",
+          "Labour saving: 8 € − 2 € = 6 €"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Add up all value components",
+        "why": "Material value + electricity saving + labour saving, all over the LED's 2-year life.",
+        "lines": [
+          "VIU = 16 € + 30 € + 6 € = 52 €"
+        ],
+        "result": "VIU including electricity and labour = 52 €"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting that installing the LED also costs 2 € (16 + 30 + 8 = 54 €)",
+      "Counting the labour saving for one year only"
     ]
   },
   {
@@ -572,6 +691,79 @@
         "source": "Folien S8",
         "ref": "Seite 33 – Case Maru Batting Centre – Question 4"
       }
+    ],
+    "steps": [
+      {
+        "title": "Set up the formula",
+        "why": "Monthly margin = 60% of the monthly fee. With a monthly retention rate Rr, a customer stays on average 1 / (1 − Rr) months. CLV = margin × lifetime − acquisition cost.",
+        "lines": [
+          "CLV = (fee × 0.6) × 1 / (1 − Rr) − CAC"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Calculate per segment",
+        "why": "",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "Segment",
+            "Margin",
+            "Lifetime (months)",
+            "Margin × lifetime",
+            "CAC",
+            "CLV"
+          ],
+          "rows": [
+            [
+              "Students",
+              "25 × 0.6 = 15 €",
+              "1 / (1 − 0.80) = 5",
+              "15 × 5 = 75 €",
+              "40 €",
+              "35 €"
+            ],
+            [
+              "Young professionals",
+              "45 × 0.6 = 27 €",
+              "1 / (1 − 0.90) = 10",
+              "27 × 10 = 270 €",
+              "120 €",
+              "150 €"
+            ],
+            [
+              "Families",
+              "60 × 0.6 = 36 €",
+              "1 / (1 − 0.75) = 4",
+              "36 × 4 = 144 €",
+              "100 €",
+              "44 €"
+            ],
+            [
+              "Seniors",
+              "35 × 0.6 = 21 €",
+              "1 / (1 − 0.95) = 20",
+              "21 × 20 = 420 €",
+              "150 €",
+              "270 €"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Compare",
+        "why": "The 95% retention gives seniors a 20-month lifetime – four times that of students – which outweighs the highest acquisition cost.",
+        "lines": [
+          "Seniors 270 € > Young professionals 150 € > Families 44 € > Students 35 €"
+        ],
+        "result": "Seniors are the most valuable segment"
+      }
+    ],
+    "pitfalls": [
+      "Using the full fee instead of the 60% margin",
+      "Using Rr itself as the lifetime or 1 / Rr instead of 1 / (1 − Rr)",
+      "Forgetting to subtract the acquisition cost"
     ]
   },
   {
@@ -600,6 +792,90 @@
         "source": "Folien S7",
         "ref": "Seite 17 – Conjoint Analysis"
       }
+    ],
+    "steps": [
+      {
+        "title": "Rule",
+        "why": "Additive model: total utility = baseline + part-worth of the chosen level of each attribute. For the best combination, take the level with the highest part-worth per attribute (0 = reference level).",
+        "lines": [
+          "Price: 39 € (0.00) is the best level in every segment – all other prices are negative"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Best level per attribute and total utility",
+        "why": "",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "",
+            "Students",
+            "Young professionals",
+            "Families",
+            "Seniors"
+          ],
+          "rows": [
+            [
+              "Baseline",
+              "3.10",
+              "3.60",
+              "4.00",
+              "3.80"
+            ],
+            [
+              "Opening hours",
+              "24/7: 1.60",
+              "24/7: 1.90",
+              "24/7: 0.20",
+              "6–22 h: 0.00"
+            ],
+            [
+              "Training",
+              "Group: 0.80",
+              "Coaching: 1.70",
+              "Group: 1.40",
+              "Coaching: 2.60"
+            ],
+            [
+              "App",
+              "Plans: 1.20",
+              "Plans: 0.80",
+              "Plans: 0.50",
+              "Plans: 0.30"
+            ],
+            [
+              "Price",
+              "39 €: 0.00",
+              "39 €: 0.00",
+              "39 €: 0.00",
+              "39 €: 0.00"
+            ],
+            [
+              "Total utility",
+              "6.70",
+              "8.00",
+              "6.10",
+              "6.70"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Calculations",
+        "why": "",
+        "lines": [
+          "Students: 3.10 + 1.60 + 0.80 + 1.20 + 0 = 6.70",
+          "Young professionals: 3.60 + 1.90 + 1.70 + 0.80 + 0 = 8.00",
+          "Families: 4.00 + 0.20 + 1.40 + 0.50 + 0 = 6.10",
+          "Seniors: 3.80 + 0 + 2.60 + 0.30 + 0 = 6.70"
+        ],
+        "result": "Seniors are the only segment that prefers standard hours (24/7 is negative for them, −0.30)"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the baseline utility",
+      "Choosing 24/7 for seniors – a negative part-worth means the reference level (6 am–10 pm) is better"
     ]
   },
   {
@@ -629,6 +905,84 @@
         "source": "Folien S7",
         "ref": "Seite 17 – Conjoint Analysis"
       }
+    ],
+    "steps": [
+      {
+        "title": "Rule",
+        "why": "Importance of an attribute = range of its part-worths (highest − lowest level). Relative importance = range / sum of all ranges of that segment. Include the reference level (0) in the range.",
+        "lines": [
+          "Example Students, price: 0 − (−3.40) = 3.40",
+          "Example Seniors, opening hours: 0 − (−0.30) = 0.30"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Ranges and relative importance",
+        "why": "Range of the part-worths, in brackets its share of the sum of ranges (relative importance).",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "Attribute",
+            "Students",
+            "Young professionals",
+            "Families",
+            "Seniors"
+          ],
+          "rows": [
+            [
+              "Opening hours",
+              "1.60 (23%)",
+              "1.90 (33%)",
+              "0.20 (4%)",
+              "0.30 (7%)"
+            ],
+            [
+              "Training",
+              "0.80 (11%)",
+              "1.70 (30%)",
+              "1.40 (30%)",
+              "2.60 (62%)"
+            ],
+            [
+              "App",
+              "1.20 (17%)",
+              "0.80 (14%)",
+              "0.50 (11%)",
+              "0.30 (7%)"
+            ],
+            [
+              "Price",
+              "3.40 (49%)",
+              "1.30 (23%)",
+              "2.60 (55%)",
+              "1.00 (24%)"
+            ],
+            [
+              "Sum of ranges",
+              "7.00",
+              "5.70",
+              "4.70",
+              "4.20"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Read off the largest range per segment",
+        "why": "",
+        "lines": [
+          "Students: price 3.40 (49%)",
+          "Young professionals: opening hours 1.90 (33%)",
+          "Families: price 2.60 (55%)",
+          "Seniors: training 2.60 (62%) – personal coaching is the key"
+        ],
+        "result": "Students and families are price-driven, young professionals want 24/7 access, seniors want coaching"
+      }
+    ],
+    "pitfalls": [
+      "Taking the highest single part-worth instead of the range",
+      "Forgetting the reference level 0 when a part-worth is negative"
     ]
   },
   {

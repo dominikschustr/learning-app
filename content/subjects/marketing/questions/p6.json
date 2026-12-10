@@ -40,6 +40,30 @@
         "source": "Folien S2",
         "ref": "Seite 9 – Customer Experience (CX) Metrics"
       }
+    ],
+    "steps": [
+      {
+        "title": "Assign the groups",
+        "why": "NPS scale 0–10: detractors 0–6, passives 7–8, promoters 9–10.",
+        "lines": [
+          "Promoters: 200 / 400 = 50%",
+          "Passives: 120 / 400 = 30% (not used)",
+          "Detractors: 80 / 400 = 20%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "NPS = % promoters − % detractors",
+        "why": "",
+        "lines": [
+          "NPS = 50 − 20 = +30"
+        ],
+        "result": "NPS = +30"
+      }
+    ],
+    "pitfalls": [
+      "Reporting only the promoters (+50) or adding the passives (+80)",
+      "Subtracting the wrong way round (detractors − promoters)"
     ]
   },
   {
@@ -83,6 +107,28 @@
         "source": "Folien S2",
         "ref": "Seite 10 – CSAT"
       }
+    ],
+    "steps": [
+      {
+        "title": "Who counts as satisfied?",
+        "why": "CSAT = share of respondents choosing the top two scores (4 and 5 on a 1–5 scale).",
+        "lines": [
+          "Satisfied: 180 (score 4) + 120 (score 5) = 300"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Divide by all respondents",
+        "why": "",
+        "lines": [
+          "CSAT = 300 / 400 × 100 = 75%"
+        ],
+        "result": "CSAT = 75%"
+      }
+    ],
+    "pitfalls": [
+      "Counting only score 4 (45%) or only score 5 (30%)",
+      "Including the neutral score 3 (90%)"
     ]
   },
   {
@@ -175,6 +221,63 @@
         "source": "Folien S7",
         "ref": "Seite 29 – Exercise ESCP Merch (conjoint)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Total utility per offer",
+        "why": "Additive model: add the respondent's partial benefit of each level of an offer.",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "Offer",
+            "Range",
+            "Helmet",
+            "Insurance",
+            "Price",
+            "Total"
+          ],
+          "rows": [
+            [
+              "A",
+              "60 km: 20",
+              "no: 0",
+              "basic: 0",
+              "39 €: −30",
+              "−10"
+            ],
+            [
+              "B",
+              "40 km: 12",
+              "yes: 6",
+              "full: 10",
+              "29 €: −14",
+              "14"
+            ],
+            [
+              "C",
+              "20 km: 0",
+              "yes: 6",
+              "full: 10",
+              "19 €: 0",
+              "16"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Pick the highest total",
+        "why": "",
+        "lines": [
+          "A = 20 + 0 + 0 − 30 = −10",
+          "B = 12 + 6 + 10 − 14 = 14",
+          "C = 0 + 6 + 10 + 0 = 16"
+        ],
+        "result": "Offer C has the highest utility (16) – the low price outweighs the short range"
+      }
+    ],
+    "pitfalls": [
+      "Ignoring the negative price part-worths – then A (longest range) looks best"
     ]
   },
   {
@@ -283,6 +386,27 @@
         "source": "Folien S7",
         "ref": "Seite 27 – Creating Product Profiles"
       }
+    ],
+    "steps": [
+      {
+        "title": "Count the levels per attribute",
+        "why": "",
+        "lines": [
+          "Range 3 · Helmet 2 · Insurance 2 · Price 3"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Multiply (full factorial design)",
+        "why": "Every level of one attribute can be combined with every level of every other attribute.",
+        "lines": [
+          "3 × 2 × 2 × 3 = 36"
+        ],
+        "result": "36 different profiles"
+      }
+    ],
+    "pitfalls": [
+      "Adding the levels (3 + 2 + 2 + 3 = 10) instead of multiplying them"
     ]
   },
   {
@@ -404,7 +528,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "Significant variables only: 40.2 + 2.8 × 10 − 3.5 × 3 = 40.2 + 28 − 10.5 = 57.7 k€. South (n.s.) and influencer posts (n.s.) are left out (60.1 adds the posts; 56.5 adds South).",
+    "explanation": "Significant variables only: 40.2 + 2.8 × 10 − 3.5 × 3 = 40.2 + 28 − 10.5 = 57.7 k€. South (n.s.) and influencer posts (n.s.) are left out (56.5 adds South; 60.1 adds the posts and South; 68.2 adds the delivery-time effect instead of subtracting it).",
     "single": true,
     "basis": [
       {
@@ -417,6 +541,29 @@
         "source": "Folien S10",
         "ref": "Seite 21 – Exercise 2: Grocery Shopping"
       }
+    ],
+    "steps": [
+      {
+        "title": "Keep only significant variables",
+        "why": "Only coefficients with p < 0.05 are used. Influencer posts (p = 0.180) and Region South (p = 0.640) are not significant, so the 4 posts and the South dummy drop out – the forecast equals that of the baseline region.",
+        "lines": [
+          "Significant: intercept, SEA (0.000), delivery time (0.004), Region North (0.031 – not relevant for the South)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Insert the values",
+        "why": "",
+        "lines": [
+          "Revenue = 40.2 + 2.8 × 10 + (−3.5) × 3",
+          "  = 40.2 + 28 − 10.5"
+        ],
+        "result": "Forecast = 57.7 k€"
+      }
+    ],
+    "pitfalls": [
+      "Adding the South dummy (−1.2 → 56.5 k€) or the posts and the South dummy (+3.6 − 1.2 → 60.1 k€)",
+      "Adding instead of subtracting the delivery-time effect (68.2 k€)"
     ]
   },
   {
@@ -523,6 +670,71 @@
         "source": "Folien S5",
         "ref": "Seite 18 – Company’s Strengths and Competences"
       }
+    ],
+    "steps": [
+      {
+        "title": "Weighted score = Σ weight × rating",
+        "why": "Multiply every driver's rating by its weight and add up. The weights sum to 1, so the score stays on the 1–5 scale.",
+        "lines": [],
+        "result": "C1 = 4.4, C2 = 4.0 – both highly attractive",
+        "table": {
+          "head": [
+            "Driver",
+            "Weight",
+            "C1",
+            "C2"
+          ],
+          "rows": [
+            [
+              "Segment size",
+              "0.3",
+              "0.3 × 3 = 0.9",
+              "0.3 × 4 = 1.2"
+            ],
+            [
+              "Purchase intention",
+              "0.4",
+              "0.4 × 5 = 2.0",
+              "0.4 × 4 = 1.6"
+            ],
+            [
+              "Subscription potential",
+              "0.3",
+              "0.3 × 5 = 1.5",
+              "0.3 × 4 = 1.2"
+            ],
+            [
+              "Score",
+              "1.0",
+              "4.4",
+              "4.0"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Second dimension: Lumo's competitive strength",
+        "why": "The score only gives the attractiveness axis of the GE/McKinsey matrix. The other axis is Lumo's strength in serving each segment.",
+        "lines": [
+          "C1 Tech enthusiasts value AI features (6.6) – Lumo's core strength → high strength",
+          "C2 Families need ease of installation (6.7) and privacy (5.1) – Lumo must still improve here → medium strength"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Position and strategy",
+        "why": "",
+        "lines": [
+          "C1: high attractiveness × high strength → invest / build a preemptive position",
+          "C2: high attractiveness × medium strength → expand selectively, close the gaps",
+          "Check the result with a sensitivity analysis using other weights"
+        ],
+        "result": "Prioritise C1, develop C2 selectively"
+      }
+    ],
+    "pitfalls": [
+      "Averaging the ratings without weights",
+      "Placing segments in the matrix from attractiveness alone – the competitive-strength axis is missing"
     ]
   },
   {

@@ -73,6 +73,29 @@
         "source": "Mock exam 2023/24 & 2025/26",
         "ref": "Exercise 1 – Predictive model (Adidas) b)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Write down both customers with the dummy codes",
+        "why": "Gender: male = 0, female = 1. Channel: offline = 0, online = 1. A dummy only adds its coefficient when it is 1. Age is disregarded, all other variables are equal for both.",
+        "lines": [
+          "Male, online: β0 + 12.7 × 0 + (−23.1) × 1 = β0 − 23.1",
+          "Female, offline: β0 + 12.7 × 1 + (−23.1) × 0 = β0 + 12.7"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Subtract",
+        "why": "The intercept β0 is the same for both and cancels out.",
+        "lines": [
+          "(β0 + 12.7) − (β0 − 23.1) = 12.7 + 23.1 = 35.8"
+        ],
+        "result": "Female/offline spends 35.8 € more than male/online"
+      }
+    ],
+    "pitfalls": [
+      "Adding the coefficients with their signs (12.7 − 23.1 = −10.4) instead of taking the difference between the two customers",
+      "Looking at only one dummy (12.7 or 23.1) – both gender and channel differ between the two customers"
     ]
   },
   {
@@ -111,6 +134,29 @@
         "source": "Mock exam 2023/24 & 2025/26",
         "ref": "Exercise 1 – Predictive model (Adidas) c)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Keep only significant variables",
+        "why": "A variable enters the forecast only if p < 0.05. Duration (p = 0.567) and social (p = 0.832) are not significant, so the customer's 37 days and her social-media follow are ignored.",
+        "lines": [
+          "Significant: intercept (0.000), gender (0.002), age (0.030), channel (0.004)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Insert the customer's values",
+        "why": "Female → gender = 1; 24 years → age = 24; online → channel = 1.",
+        "lines": [
+          "Y = 52.3 + 12.7 × 1 + 1.4 × 24 + (−23.1) × 1",
+          "  = 52.3 + 12.7 + 33.6 − 23.1"
+        ],
+        "result": "Forecast transaction value = 75.50 €"
+      }
+    ],
+    "pitfalls": [
+      "Including the non-significant variables: + 12.2 × 37 + 27.6 gives 554.50 €",
+      "Forgetting the intercept 52.3 (gives 23.20 €, or 502.20 € if all variables are used)"
     ]
   },
   {

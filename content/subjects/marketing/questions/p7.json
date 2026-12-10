@@ -180,6 +180,29 @@
         "source": "Sample exam 2019/20",
         "ref": "Part A, Frage 5"
       }
+    ],
+    "steps": [
+      {
+        "title": "Annual cost today",
+        "why": "Old rings are changed every 3 months → 4 changes per year.",
+        "lines": [
+          "150 × 4 × $6 = $3,600"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Set the new ring's annual cost equal",
+        "why": "The new ring lasts twice as long (6 months) → 2 changes per year. At the VIU the plant is indifferent.",
+        "lines": [
+          "150 × 2 × VIU = $3,600",
+          "VIU = $3,600 / 300 = $12",
+          "Short cut: one new ring replaces 2 old rings → 2 × $6 = $12"
+        ],
+        "result": "VIU = $12"
+      }
+    ],
+    "pitfalls": [
+      "Keeping 4 changes per year for the new ring – it lasts twice as long, so only 2 changes are needed"
     ]
   },
   {
@@ -216,6 +239,26 @@
         "source": "Sample exam 2019/20",
         "ref": "Part A, Frage 6"
       }
+    ],
+    "steps": [
+      {
+        "title": "Share of A",
+        "why": "In the course version, the purchase probability is A's utility divided by the sum of all utilities.",
+        "lines": [
+          "Sum: 5 + 3 + 7 + 10 = 25",
+          "P(A) = 5 / 25 = 0.20"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Compare with the options",
+        "why": "0.20 is not listed. (The textbook logit formula e^U / Σ e^U gives an even smaller value, about 0.006 – also not listed.)",
+        "lines": [],
+        "result": "“None of the above”"
+      }
+    ],
+    "pitfalls": [
+      "Dividing by the number of brands or by the largest utility instead of the sum of utilities"
     ]
   },
   {
@@ -261,6 +304,69 @@
         "source": "Sample exam 2019/20",
         "ref": "Question B.1 – Product portfolio a)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Relative values",
+        "why": "Relative market share = own share / competitor's share; relative growth = own growth / competitor's growth. Above 1 counts as high.",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "Product",
+            "Relative market share",
+            "Relative growth"
+          ],
+          "rows": [
+            [
+              "A",
+              "65 / 16 = 4.06 (high)",
+              "40 / 30 = 1.33 (high)"
+            ],
+            [
+              "B",
+              "73 / 22 = 3.32 (high)",
+              "28 / 79 = 0.35 (low)"
+            ],
+            [
+              "C",
+              "12 / 84 = 0.14 (low)",
+              "78 / 29 = 2.69 (high)"
+            ],
+            [
+              "D",
+              "23 / 89 = 0.26 (low)",
+              "15 / 74 = 0.20 (low)"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Classify in the BCG matrix",
+        "why": "Share high + growth high = Star; share high + growth low = Cash cow; share low + growth high = Question mark; both low = Dog.",
+        "lines": [
+          "A: Star",
+          "B: Cash cow",
+          "C: Question mark",
+          "D: Dog"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Strategy per product",
+        "why": "",
+        "lines": [
+          "A (Star): invest to defend leadership and keep growing",
+          "B (Cash cow): maintain/harvest, use its cash to fund A and C",
+          "C (Question mark): invest selectively to build share – or divest if it cannot become a star",
+          "D (Dog): harvest or divest"
+        ],
+        "result": "A Star, B Cash cow, C Question mark, D Dog"
+      }
+    ],
+    "pitfalls": [
+      "Dividing competitor by own share (inverts the classification)",
+      "Using absolute shares (e.g. 65 > 50) instead of the ratio to the competitor"
     ]
   },
   {
@@ -389,6 +495,38 @@
         "source": "Sample exam 2019/20",
         "ref": "Question B.3 – Retention and survival a) + b)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Retention rate per period",
+        "why": "Retention rate = share of customers kept = 1 − lost / customers in the period.",
+        "lines": [
+          "Rr1 = 1 − 25,000 / 300,000 = 91.67%",
+          "Rr2 = 1 − 75,000 / 225,000 = 66.67%",
+          "Rr3 = 1 − 100,000 / 125,000 = 20%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Survival rate in period 3",
+        "why": "Survival rate = share of the original customers still active = product of the retention rates (with Sr1 = Rr1).",
+        "lines": [
+          "Sr1 = 91.67%",
+          "Sr2 = 91.67% × 66.67% = 61.11%",
+          "Sr3 = 61.11% × 20% = 12.22%"
+        ],
+        "result": "Rr1 = 91.67%, Sr3 = 12.22%"
+      },
+      {
+        "title": "Interpretation",
+        "why": "Only about one in eight customers of the original group is still active in period 3 – a sharp decline in a segment that brings 30% of revenues, so retention measures are urgent.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Using lost / customers (that is the churn rate)",
+      "Taking Rr3 (20%) as the survival rate – survival chains all periods"
     ]
   },
   {

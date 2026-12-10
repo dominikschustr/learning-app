@@ -968,6 +968,88 @@
         "source": "Sample exam 2019/20",
         "ref": "Mini case Polkaly d)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Rule",
+        "why": "Additive model: total utility = baseline + part-worth of the chosen level of each attribute. Take the level with the highest part-worth per attribute; if all other levels are negative, the reference level (0) is best.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "Best level per attribute",
+        "why": "",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "",
+            "Consultancy",
+            "Education",
+            "Public Sector",
+            "Retail"
+          ],
+          "rows": [
+            [
+              "Baseline",
+              "2.84",
+              "4.18",
+              "5.23",
+              "3.17"
+            ],
+            [
+              "Live chat",
+              "Side window: 0",
+              "In-window: 1.24",
+              "Side window: 0",
+              "In-window: 2.92"
+            ],
+            [
+              "Breakout groups",
+              "Limited: 1.81",
+              "Unlimited: 2.94",
+              "No groups: 0",
+              "Limited: 1.25"
+            ],
+            [
+              "Max participants",
+              "50: 2.31",
+              "100: 1.59",
+              "50: 1.92",
+              "50: 2.01"
+            ],
+            [
+              "Price",
+              "30: 0",
+              "30: 0",
+              "30: 0",
+              "30: 0"
+            ],
+            [
+              "Total utility",
+              "6.96",
+              "9.95",
+              "7.15",
+              "9.35"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Calculations",
+        "why": "",
+        "lines": [
+          "Consultancy: 2.84 + 0 + 1.81 + 2.31 + 0 = 6.96",
+          "Education: 4.18 + 1.24 + 2.94 + 1.59 + 0 = 9.95",
+          "Public Sector: 5.23 + 0 + 0 + 1.92 + 0 = 7.15",
+          "Retail: 3.17 + 2.92 + 1.25 + 2.01 + 0 = 9.35"
+        ],
+        "result": "The lowest price (30) is best everywhere; the segments differ in chat, groups and participants"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the baseline utility",
+      "Choosing a level with a negative part-worth (e.g. groups for the public sector) – the reference level 0 is better"
     ]
   },
   {
@@ -997,6 +1079,84 @@
         "source": "Sample exam 2019/20",
         "ref": "Mini case Polkaly e)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Rule",
+        "why": "Importance = range of an attribute's part-worths (highest − lowest level, including the reference level 0). Relative importance = range / sum of the segment's ranges.",
+        "lines": [
+          "Example Public Sector, price: 0 − (−3.72) = 3.72",
+          "Example Public Sector, breakout groups: 0 − (−1.08) = 1.08"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Ranges and relative importance",
+        "why": "Range of the part-worths, in brackets its share of the sum of ranges (relative importance).",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "Attribute",
+            "Consultancy",
+            "Education",
+            "Public Sector",
+            "Retail"
+          ],
+          "rows": [
+            [
+              "Live chat",
+              "0.23 (3%)",
+              "1.24 (15%)",
+              "0.089 (1%)",
+              "2.92 (40%)"
+            ],
+            [
+              "Breakout groups",
+              "1.81 (27%)",
+              "2.94 (35%)",
+              "1.08 (16%)",
+              "1.25 (17%)"
+            ],
+            [
+              "Max participants",
+              "2.31 (35%)",
+              "1.59 (19%)",
+              "1.92 (28%)",
+              "2.01 (27%)"
+            ],
+            [
+              "Price",
+              "2.24 (34%)",
+              "2.71 (32%)",
+              "3.72 (55%)",
+              "1.21 (16%)"
+            ],
+            [
+              "Sum of ranges",
+              "6.59",
+              "8.48",
+              "6.81",
+              "7.39"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Most important feature per segment",
+        "why": "",
+        "lines": [
+          "Consultancy: max participants 2.31 (35%)",
+          "Education: breakout groups 2.94 (35%)",
+          "Public Sector: price 3.72 (55%)",
+          "Retail: live chat 2.92 (40%)"
+        ],
+        "result": "Consultancy → participants, Education → breakout groups, Public Sector → price, Retail → live chat"
+      }
+    ],
+    "pitfalls": [
+      "Taking the highest part-worth instead of the range – for the public sector all non-price levels are small or negative",
+      "Ignoring the reference level 0 when computing the range"
     ]
   },
   {

@@ -21,6 +21,84 @@
         "source": "Mock exam (Revision Session)",
         "ref": "Mini case Ralph × Fortnite a)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Rule",
+        "why": "Relative importance = range of an attribute's part-worths (best − worst level, the reference level counts as 0) divided by the sum of all ranges of that cluster.",
+        "lines": [
+          "Example Cluster 1, target: 0.56 − (−0.97) = 1.53",
+          "Example Cluster 4, price: 0.97 − (−0.45) = 1.42"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Ranges and relative importance",
+        "why": "Range of the part-worths, in brackets its share of the sum of ranges (relative importance).",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "Attribute",
+            "Cluster 1",
+            "Cluster 2",
+            "Cluster 3",
+            "Cluster 4"
+          ],
+          "rows": [
+            [
+              "Outlet",
+              "0.19 (7%)",
+              "0.65 (13%)",
+              "0.36 (10%)",
+              "0.02 (1%)"
+            ],
+            [
+              "Design",
+              "0.45 (16%)",
+              "1.10 (22%)",
+              "0.65 (19%)",
+              "0.96 (26%)"
+            ],
+            [
+              "Target",
+              "1.53 (56%)",
+              "1.35 (26%)",
+              "1.74 (50%)",
+              "1.24 (34%)"
+            ],
+            [
+              "Price",
+              "0.56 (21%)",
+              "2.01 (39%)",
+              "0.76 (22%)",
+              "1.42 (39%)"
+            ],
+            [
+              "Sum of ranges",
+              "2.73",
+              "5.11",
+              "3.51",
+              "3.64"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Most important feature per cluster",
+        "why": "",
+        "lines": [
+          "Cluster 1: target (gender design) 1.53 (56%)",
+          "Cluster 2: price 2.01 (39%)",
+          "Cluster 3: target 1.74 (50%)",
+          "Cluster 4: price 1.42 (39%)"
+        ],
+        "result": "Clusters 1 and 3 are driven by the target/gender design, clusters 2 and 4 by price"
+      }
+    ],
+    "pitfalls": [
+      "Measuring the range only against the reference level (e.g. Cluster 1 price = 0.32 instead of 0.32 − (−0.24) = 0.56)",
+      "Ranking by the highest single part-worth instead of the range"
     ]
   },
   {
@@ -44,6 +122,81 @@
         "source": "Mock exam (Revision Session)",
         "ref": "Mini case Ralph × Fortnite b)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Pick the part-worths of the product",
+        "why": "Product: virtual and offline, classic polo (reference level = 0), gender neutral, €100. Total utility = intercept + part-worths of these levels.",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "",
+            "Cluster 1",
+            "Cluster 2",
+            "Cluster 3",
+            "Cluster 4"
+          ],
+          "rows": [
+            [
+              "Intercept",
+              "1.21",
+              "2.15",
+              "3.02",
+              "1.07"
+            ],
+            [
+              "Virtual and offline",
+              "0.19",
+              "0.65",
+              "0.36",
+              "0.02"
+            ],
+            [
+              "Polo",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "Gender neutral",
+              "0.56",
+              "1.35",
+              "1.62",
+              "−0.12"
+            ],
+            [
+              "€100",
+              "−0.24",
+              "−1.13",
+              "−0.76",
+              "−0.45"
+            ],
+            [
+              "Total utility",
+              "1.72",
+              "3.02",
+              "4.24",
+              "0.52"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Calculations",
+        "why": "",
+        "lines": [
+          "C1 = 1.21 + 0.19 + 0 + 0.56 − 0.24 = 1.72",
+          "C2 = 2.15 + 0.65 + 0 + 1.35 − 1.13 = 3.02",
+          "C3 = 3.02 + 0.36 + 0 + 1.62 − 0.76 = 4.24",
+          "C4 = 1.07 + 0.02 + 0 − 0.12 − 0.45 = 0.52"
+        ],
+        "result": "Cluster 3 has the highest utility (4.24) and is the best target – it also values the gender-neutral design most"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the intercept or the negative price part-worth"
     ]
   },
   {
@@ -67,6 +220,37 @@
         "source": "Mock exam (Revision Session)",
         "ref": "Mini case Ralph × Fortnite c)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Recalculate with the €150 part-worths",
+        "why": "Only the price level changes; everything else stays as in the previous question.",
+        "lines": [
+          "C1 = 1.21 + 0.19 + 0.56 + 0.32 = 2.28",
+          "C2 = 2.15 + 0.65 + 1.35 − 2.01 = 2.14",
+          "C3 = 3.02 + 0.36 + 1.62 − 0.37 = 4.63",
+          "C4 = 1.07 + 0.02 − 0.12 + 0.97 = 1.94"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Compare with €100",
+        "why": "For Cluster 3 the utility loss at €150 (−0.37) is smaller than at €100 (−0.76).",
+        "lines": [
+          "Cluster 3: 4.24 → 4.63 (+0.39)",
+          "Cluster 2: 3.02 → 2.14 – the price-sensitive cluster drops sharply"
+        ],
+        "result": "Cluster 3 remains the ideal target, and its utility even rises"
+      },
+      {
+        "title": "Is the price increase a good idea?",
+        "why": "Yes, for Cluster 3: they perceive more value at €150. For a brand with a traditional, sophisticated image a higher price signals quality, and Ralph earns a higher margin.",
+        "lines": [],
+        "result": ""
+      }
+    ],
+    "pitfalls": [
+      "Assuming a higher price always lowers utility – the part-worths show that €150 is preferred over €100 by Cluster 3"
     ]
   }
 ]

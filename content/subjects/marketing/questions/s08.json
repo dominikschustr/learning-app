@@ -631,6 +631,47 @@
         "source": "Klausur 2019/20",
         "ref": "Question B.2 – Customer value of two segments a)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Monthly margin in month 1",
+        "why": "Monthly margin = margin per transaction × monthly shopping frequency.",
+        "lines": [
+          "€100 × 2 = €200"
+        ],
+        "result": "Option a is correct"
+      },
+      {
+        "title": "Retention rates",
+        "why": "Retention rate = customers kept / customers at the beginning of the month = (beginning − lost) / beginning.",
+        "lines": [
+          "Month 2: (1,000 − 400) / 1,000 = 600 / 1,000 = 60%",
+          "Month 3: (600 − 480) / 600 = 120 / 600 = 20%"
+        ],
+        "result": "Option b is correct"
+      },
+      {
+        "title": "Survival rates",
+        "why": "Survival rate = share of the original customers still active = product of all retention rates so far.",
+        "lines": [
+          "Month 2: 100% × 60% = 60%",
+          "Month 3: 60% × 20% = 12%"
+        ],
+        "result": "Option c is correct, option e (20%) confuses survival with retention"
+      },
+      {
+        "title": "Profit in month 3",
+        "why": "Monthly profit = monthly margin × survival rate; cumulative profit = previous cumulative + this month.",
+        "lines": [
+          "Profit month 3: €600 × 12% = €72",
+          "Cumulative: €550 + €72 = €622"
+        ],
+        "result": "Option d is correct → a, b, c and d"
+      }
+    ],
+    "pitfalls": [
+      "Using the retention rate (20%) instead of the survival rate (12%) for the profit",
+      "Computing retention as lost / beginning (that is the churn rate)"
     ]
   },
   {
@@ -670,6 +711,36 @@
         "source": "Klausur 2019/20",
         "ref": "Question B.2 – Customer value of two segments b)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Profit in month 2",
+        "why": "Monthly profit = monthly margin × survival rate (no acquisition cost after month 1).",
+        "lines": [
+          "€1,200 × 70% = €840",
+          "Check: cumulative €100 + €840 = €940 ✓ (matches the table)"
+        ],
+        "result": "Option a is correct"
+      },
+      {
+        "title": "Cumulative profit in month 3",
+        "why": "Add the month-3 profit from the table.",
+        "lines": [
+          "€940 + €980 = €1,920"
+        ],
+        "result": "Option b is correct"
+      },
+      {
+        "title": "Compare the segments over three months",
+        "why": "Segment A ends with €622 (previous question).",
+        "lines": [
+          "Segment B €1,920 > Segment A €622"
+        ],
+        "result": "Segment B is preferable (c). Its higher retention and margins more than compensate the higher acquisition cost, so d is wrong."
+      }
+    ],
+    "pitfalls": [
+      "Choosing the segment with the lower acquisition cost – what counts is the cumulative profit over the lifetime"
     ]
   },
   {
@@ -964,6 +1035,68 @@
         "source": "Sample exam 2019/20",
         "ref": "Mini case Polkaly c)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Formula",
+        "why": "Profit per year = 80% of revenue (20% overhead). Over the whole lifetime, minus the one-off acquisition cost.",
+        "lines": [
+          "CLV = annual revenue × 0.8 × lifetime − acquisition cost"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Calculate per segment",
+        "why": "",
+        "lines": [],
+        "result": "",
+        "table": {
+          "head": [
+            "Segment",
+            "Revenue × 0.8 × lifetime",
+            "− CAC",
+            "CLV"
+          ],
+          "rows": [
+            [
+              "Consultancy",
+              "5,000 × 0.8 × 2 = 8,000",
+              "1,000",
+              "7,000"
+            ],
+            [
+              "Education",
+              "3,000 × 0.8 × 5 = 12,000",
+              "1,500",
+              "10,500"
+            ],
+            [
+              "Public Sector",
+              "2,000 × 0.8 × 3 = 4,800",
+              "2,000",
+              "2,800"
+            ],
+            [
+              "Retail",
+              "2,500 × 0.8 × 1 = 2,000",
+              "1,000",
+              "1,000"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Compare",
+        "why": "Education has a lower annual revenue than Consultancy but keeps clients for 5 years.",
+        "lines": [
+          "Alternative way: Rr = 1 − 1 / lifetime (50% / 80% / 66.7% / 0%), CLV = revenue × 0.8 × 1 / (1 − Rr) − CAC → same results"
+        ],
+        "result": "Education has the highest CLV (10,500) and is the most attractive segment"
+      }
+    ],
+    "pitfalls": [
+      "Forgetting the 20% overhead",
+      "Comparing annual revenues only – Consultancy looks best, but Education wins over the lifetime"
     ]
   },
   {

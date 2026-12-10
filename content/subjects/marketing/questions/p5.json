@@ -429,6 +429,27 @@
         "source": "Folien S4",
         "ref": "Seite 41 – Team Activity: Sentiment Analysis"
       }
+    ],
+    "steps": [
+      {
+        "title": "Formula",
+        "why": "Sentiment ratio = positive mentions / negative mentions (given in the case). A value above 1 means more positive than negative talk.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "Calculate",
+        "why": "",
+        "lines": [
+          "AirNova: 9,000 / 15,000 = 0.6",
+          "SkyLine: 10,500 / 3,500 = 3.0"
+        ],
+        "result": "AirNova 0.6 and SkyLine 3.0 – SkyLine is talked about far more positively despite fewer mentions"
+      }
+    ],
+    "pitfalls": [
+      "Inverting the ratio (negative / positive gives 1.67 and 0.33)",
+      "Dividing positive mentions by the total volume (0.15 and 0.30) – that is the share of positive mentions"
     ]
   },
   {
@@ -501,6 +522,49 @@
         "source": "Folien S8",
         "ref": "Seite 24 – Example: Consider MadCool has 1,000"
       }
+    ],
+    "steps": [
+      {
+        "title": "Formulas",
+        "why": "Retention rate = (customers at beginning − lost) / customers at beginning. Survival rate = previous survival rate × this month's retention rate. Monthly profit = monthly margin × survival rate. Cumulative profit = previous cumulative + monthly profit.",
+        "lines": [],
+        "result": ""
+      },
+      {
+        "title": "Instagram: retention and survival",
+        "why": "",
+        "lines": [
+          "Rr month 2 = (2,000 − 1,000) / 2,000 = 50%",
+          "Rr month 3 = (1,000 − 600) / 1,000 = 40%",
+          "Survival month 2 = 100% × 50% = 50%",
+          "Survival month 3 = 50% × 40% = 20%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Instagram: profits",
+        "why": "",
+        "lines": [
+          "Month 2: €36 × 50% = €18.00",
+          "Month 3: €36 × 20% = €7.20",
+          "Cumulative: €8 → €8 + €18 = €26 → €26 + €7.20 = €33.20"
+        ],
+        "result": "Instagram cumulative profit after 3 months = €33.20"
+      },
+      {
+        "title": "Referral: missing values",
+        "why": "",
+        "lines": [
+          "Survival month 3 = 80% × 80% = 64%",
+          "Profit month 3: €48 × 64% = €30.72",
+          "Cumulative month 3: €39.80 + €30.72 = €70.52"
+        ],
+        "result": "Referral cumulative profit after 3 months = €70.52 – more than twice Instagram's €33.20"
+      }
+    ],
+    "pitfalls": [
+      "Multiplying the margin by the retention rate instead of the survival rate",
+      "Calculating survival from customers at the beginning of a month instead of chaining the retention rates"
     ]
   },
   {
@@ -556,6 +620,27 @@
         "source": "Folien S8",
         "ref": "Seite 19 – Customer Acquisition Metrics"
       }
+    ],
+    "steps": [
+      {
+        "title": "Acquisition rate",
+        "why": "Acquisition rate = acquired customers / targeted prospects × 100.",
+        "lines": [
+          "1,600 / 40,000 × 100 = 4%"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Acquisition cost per customer",
+        "why": "Acquisition cost = campaign spend / acquired customers (not per targeted prospect).",
+        "lines": [
+          "48,000 € / 1,600 = 30 €"
+        ],
+        "result": "Acquisition rate 4%, acquisition cost 30 € per customer – lower than the €40 assumed in the cohort table"
+      }
+    ],
+    "pitfalls": [
+      "Dividing the spend by the 40,000 targeted prospects (1.20 €) – that is the cost per contact, not per customer"
     ]
   },
   {
