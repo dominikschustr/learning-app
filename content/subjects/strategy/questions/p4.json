@@ -5,15 +5,15 @@
     "lecture": "f4",
     "difficulty": 3,
     "verb": "explain",
-    "prompt": "Using PESTEL and the industry life cycle, characterize the evolution of the Alpine ski industry and its consequences for Alpenglüh. (4 points)",
-    "modelAnswer": "PESTEL: environmental – global warming shortens seasons (−3 weeks), more variable snow, especially at low altitude; economic – energy prices +80 % raise snowmaking costs, holiday budgets under pressure; social – ageing skiers, fewer children learning to ski, preference for varied or wellness holidays; legal – water-use regulation for artificial snow; technological – snowmaking improves but is costly, online booking increases price transparency. Life cycle: skier days have stagnated for 15 years → maturity moving towards decline, especially in low-altitude resorts: high buyer power, low threat of entry, increasing rivalry (consolidation, AlpPass alliances, glacier resorts gaining share). Consequences: low resorts (Lindenau, Talwinkel – skier days −40 % and −21 %) are structurally threatened; high resorts (Hochalm) remain viable; Alpenglüh's 85 % winter dependence is a major risk – a reason to diversify the offer.",
+    "prompt": "Using PESTEL and the industry life cycle, characterize the evolution of the European car industry and its consequences for Volkswagen. (4 points)",
+    "modelAnswer": "PESTEL: political/legal – EU ban on new combustion cars from 2035 and stricter CO₂ fleet targets, EU tariffs on Chinese EVs (up to 35 %), industrial policy and the influence of Lower Saxony; economic – European car sales below pre-Covid level, price pressure from Chinese EVs and Tesla, high energy and labour costs in Germany; social – slower EV adoption after Germany ended its subsidy in December 2023, urban customers less attached to car ownership; technological – batteries and software become the core of the car (software-defined vehicle), Asian battery suppliers lead; environmental – climate targets drive electrification. Life cycle: two overlapping cycles – the combustion-engine car is mature and entering decline (stagnating volumes, overcapacity, consolidation, price competition), while the EV is in growth with new entrants (BYD, Tesla), uncertain dominant design and changing key success factors. Consequences for VW: its strengths (engines, gearboxes, German plants) belong to the declining cycle; overcapacity in Germany (job cuts, Dresden); profits in China disappear as local EV makers win; VW must finance the transition from shrinking combustion profits and build new capabilities (batteries, software).",
     "keyPoints": [
       "At least three relevant PESTEL factors labelled",
-      "Life-cycle stage (maturity/decline) with evidence",
-      "Effects on forces of that stage",
-      "Consequences differentiated by altitude / winter dependence"
+      "Life-cycle stage: combustion mature/declining vs EV growth, with evidence",
+      "Effects of that stage (overcapacity, rivalry, new entrants, KSFs change)",
+      "Consequences for VW (assets in declining cycle, capacity, China)"
     ],
-    "case": "alpengluh"
+    "case": "volkswagen"
   },
   {
     "type": "short",
@@ -21,17 +21,17 @@
     "lecture": "f3",
     "difficulty": 2,
     "verb": "explain",
-    "prompt": "Assess the attractiveness of the Alpine ski-resort industry using Porter's Five Forces. (4 points)",
-    "modelAnswer": "Rivalry: high – stagnating demand, high fixed costs (lifts, snowmaking), glacier resorts and alliances such as AlpPass with cheap multi-resort passes. Threat of entry: low – huge capital needs (gondola €60–120m), land and environmental permits, limited suitable mountains; entry happens via alliances/consolidators rather than new resorts. Substitutes: high – beach holidays, city trips, wellness hotels, indoor ski halls; low switching costs. Buyers: strong – price-comparing individuals on online platforms, tour operators negotiating group rates, mega-pass holders. Suppliers: strong – two ropeway makers control 90 %; energy suppliers with rising prices; water authorities. Conclusion: an unattractive, mature industry; only high-altitude, scale or alliance players earn good returns; value is captured by suppliers and buyers.",
+    "prompt": "Assess the attractiveness of the European car industry using Porter's Five Forces. (4 points)",
+    "modelAnswer": "Rivalry: high – stagnating demand, overcapacity, high fixed costs (plants, R&D), price cuts by Tesla and Chinese brands, many established rivals (Stellantis, Renault, BMW, Mercedes, Toyota, Hyundai). Threat of entry: historically low (capital, scale, dealer networks, regulation), but rising – the EV lowers technical barriers (no complex engine), and Chinese firms with cost and battery advantages (BYD and others) enter Europe; tariffs only partly protect. Substitutes: moderate – public transport, car sharing, bikes and remote work in cities; low switching costs for those who can avoid cars. Buyers: fleet and leasing companies and rental firms negotiate hard; private buyers compare prices online and wait for discounts; dealers are captive but powerful in some markets. Suppliers: increasingly strong – battery-cell makers (CATL, LG and others) and chip suppliers capture a large share of value, software and tech firms hold critical know-how; classic component suppliers are weaker. Conclusion: an unattractive industry with low and falling margins for volume carmakers; value shifts to battery, software and chip suppliers and to cost leaders such as BYD – a reason for VW's integration into batteries and software.",
     "keyPoints": [
-      "Rivalry",
-      "Entry barriers (capital, permits)",
+      "Rivalry (overcapacity, price war)",
+      "Entry barriers falling with EV, Chinese entrants",
       "Substitutes",
-      "Buyers (platforms, tour operators)",
-      "Suppliers (duopoly, energy)",
+      "Buyers (fleets, private buyers)",
+      "Suppliers (batteries, chips, software)",
       "Conclusion"
     ],
-    "case": "alpengluh"
+    "case": "volkswagen"
   },
   {
     "type": "short",
@@ -39,16 +39,15 @@
     "lecture": "f2",
     "difficulty": 3,
     "verb": "explain",
-    "prompt": "Identify the biases and the problems of causal reasoning in the CEO's arguments, and propose how the decision should be prepared. (4 points)",
-    "modelAnswer": "Sunk-cost fallacy / escalation of commitment: the €40m already invested in snowmaking is sunk and irrelevant to whether a €120m gondola creates value. Survivorship bias and halo/saliency: Kitzberg is one memorable success; resorts that built gondolas and still declined are not considered, and Kitzberg may differ (altitude, location). Correlation vs causation in “more cannons → more skiers”: omitted variable – altitude and natural snow drive both cannon investment decisions and visitor numbers (or larger resorts invest more); reverse causation – resorts with many visitors can afford more cannons; selection – the table even shows Lindenau with 90 % coverage has the steepest decline. Remedies: independent review (Kahneman checklist), outside view with a reference class of comparable low-altitude resorts including failures, premortem, ask what a new CEO without the past investment would do, analyse the data properly (control for altitude, compare before/after, natural experiments), red team on the four-season alternative.",
+    "prompt": "Consider two hypothetical statements in a VW management meeting: (a) “We have already spent billions on Cariad – turning to Rivian now would waste all of it.” (b) “In China our sales fell in the very years we launched most EVs there – so EVs are hurting our sales.” Identify the biases and the problems of causal reasoning, relate them to the Cariad story, and propose how such decisions should be prepared. (4 points)",
+    "modelAnswer": "(a) Sunk-cost fallacy / escalation of commitment: the money spent on Cariad is gone whatever VW decides; only the future costs and benefits of continuing alone vs partnering with Rivian matter. The Cariad story also suggests overconfidence and planning fallacy (building a group-wide software platform from scratch on an unrealistic timeline), and a not-invented-here / self-image bias in an engineering culture used to making everything in-house. (b) Correlation vs causation: both falling sales and more EV launches are driven by a third factor – the shift of the Chinese market to cheap local EVs and BYD's price war (omitted variable); reverse causation is possible – VW launched EVs because its combustion sales were falling; timing and selection also matter (early EVs were not competitive). Remedies: independent review with a checklist (Kahneman, Lovallo & Sibony), outside view with a reference class (other carmakers' in-house software projects), premortem, ask what a new CEO without the past investment would do, red team and explicit dissent, analyse data properly (compare with competitors, control for market trends, look at before/after or natural experiments).",
     "keyPoints": [
-      "Sunk-cost bias",
-      "Survivorship / halo with Kitzberg",
-      "Correlation ≠ causation with confounder (altitude) or reverse causation",
-      "Uses table evidence",
+      "Sunk-cost bias / escalation in (a)",
+      "Further bias in the Cariad story (overconfidence, planning fallacy, NIH)",
+      "Correlation ≠ causation in (b) with confounder or reverse causation",
       "Process remedies"
     ],
-    "case": "alpengluh"
+    "case": "volkswagen"
   },
   {
     "type": "short",
@@ -56,15 +55,15 @@
     "lecture": "f5",
     "difficulty": 2,
     "verb": "explain",
-    "prompt": "Which of Alpenglüh's resources remain valuable in a warming climate, and which dynamic capabilities would it need to build to become a four-season mountain destination? (3 points)",
-    "modelAnswer": "Resources that remain valuable: the land, lifts and gondolas (usable for summer hiking, biking and sightseeing), concessions and permits (hard to obtain – inimitable), the Hochalm high-altitude location, ski-school staff and mountain know-how, customer relationships and brand. Resources losing value: snowmaking at low altitude, winter-only processes. Dynamic capabilities: sensing new demand (summer, wellness, events, conferences), seizing through new offers and partnerships (bike parks, hotels, local families), reconfiguring assets and staff from a winter-only to a year-round model (scheduling, new skills, marketing to new segments). Threshold vs distinctive resources change with the industry – what was distinctive (snow guarantee) becomes a threshold or obsolete.",
+    "prompt": "Which of Volkswagen's resources remain valuable in the shift to electric and software-defined cars, which lose value, and which dynamic capabilities does VW need? Use the Rivian joint venture as an example. (3 points)",
+    "modelAnswer": "Remaining valuable: brands and brand portfolio (Škoda to Porsche), global scale in purchasing and assembly, manufacturing and quality know-how, dealer and service network, access to capital, platforms such as the modular EV platform, relationships with regulators. Losing value: combustion-engine and gearbox know-how and plants, parts of the supplier network, competencies built for mechanical engineering – once distinctive, now threshold or obsolete; rigid structures and processes can become core rigidities. Dynamic capabilities: sensing (recognizing early that software, batteries and Chinese competitors change the industry), seizing (fast decisions, new business models, partnerships), reconfiguring (moving people, plants and capital from combustion to EVs and software, changing culture). Rivian JV: an example of reconfiguring and seizing – instead of building software alone (Cariad), VW acquires capabilities through a partnership; it shows the capability to recognize own limits and combine external resources.",
     "keyPoints": [
-      "Resources that remain valuable (with VRIO idea)",
-      "Resources losing value",
-      "Definition of dynamic capabilities",
-      "Concrete capabilities to build"
+      "Resources that remain valuable",
+      "Resources losing value (combustion, rigidities)",
+      "Definition of dynamic capabilities (sense, seize, reconfigure)",
+      "Rivian JV linked to dynamic capabilities"
     ],
-    "case": "alpengluh"
+    "case": "volkswagen"
   },
   {
     "type": "short",
@@ -72,15 +71,15 @@
     "lecture": "f9",
     "difficulty": 2,
     "verb": "explain",
-    "prompt": "Discuss the strategic consequences of buying several hotels in the villages. (3 points)",
-    "modelAnswer": "Buying hotels is forward integration in the tourism value system (from lifts to accommodation) and supports the four-season strategy. Benefits: capture more of the visitor's spending and margin, control the quality of the whole experience and package offers, secure beds for year-round demand, gain customer data and reduce dependence on tour operators. Costs and risks: large capital needs on top of lift investments, new capabilities (hotel management, hospitality staff), higher fixed costs and lower flexibility in a declining winter market, conflict with local family hoteliers who are partners and may see Alpenglüh as a competitor, concentration of risk in the same region and climate. Alternative: alliances, revenue-sharing packages or minority stakes with local hotels.",
+    "prompt": "Discuss the strategic consequences of producing its own battery cells through PowerCo. (3 points)",
+    "modelAnswer": "PowerCo is backward vertical integration into a critical input. Benefits: secure supply and reduce dependence on powerful Asian cell makers (CATL and others), capture part of the value that shifts to batteries, control over cost, chemistry and technology roadmap, closer coordination between cell and car design (as BYD shows), local production for European and North American rules and subsidies. Costs and risks: very high capital needs (several factories) while profits fall; new capabilities needed in chemistry and mass production where Asian rivals have years of learning; scale risk – if EV demand grows more slowly than planned (as in Germany after the subsidy ended), factories are underused; technology risk – a new battery chemistry could make investments obsolete; less flexibility than buying from the market. Alternatives: long-term supply contracts, joint ventures or minority stakes with cell makers, staged investment. Conclusion: justified for a strategic input with powerful suppliers, but it should be staged and combined with partnerships.",
     "keyPoints": [
-      "Correct label (forward integration in value system)",
-      "Benefits",
-      "Costs/risks (capital, capabilities, local partners)",
+      "Correct label (backward integration)",
+      "Benefits (supply security, value capture, control)",
+      "Costs/risks (capital, capabilities, scale, technology)",
       "Alternative or conclusion"
     ],
-    "case": "alpengluh"
+    "case": "volkswagen"
   },
   {
     "type": "short",
@@ -88,13 +87,13 @@
     "lecture": "f7",
     "difficulty": 2,
     "verb": "explain",
-    "prompt": "AlpPass offers multi-resort season passes and invites Alpenglüh to join. Considering competitive dynamics, how should Alpenglüh respond? (2 points)",
-    "modelAnswer": "AlpPass has high market and resource similarity with Alpenglüh in winter season passes, is aware of it and able to compete with scale (40 resorts, €799 vs €690 for four). Ski resorts are a slow-cycle market (high barriers, long-lived assets), so a quick price war would destroy margins without a lasting advantage. Options: join the alliance (access to its customers, but 30 % of pass revenue and loss of pricing control – value capture moves to AlpPass), respond by forming a regional alliance with neighbouring resorts, or avoid head-on competition by differentiating (four-season destination, families, local experience). A reasoned choice with its trade-off is expected.",
+    "prompt": "BYD is expanding in Europe with low-priced EVs. Considering competitive dynamics, how should Volkswagen respond? (2 points)",
+    "modelAnswer": "Competitor analysis: market similarity rising – BYD enters VW's core segments (compact and mid-size cars) in VW's home market; resource similarity low in Europe (VW: brands, dealers, plants; BYD: battery and cost leadership, vertical integration). AMA: BYD is aware of and motivated by Europe's large market and able to undercut prices; VW is highly motivated to defend its home market. Velocity: standard cycle with fast-moving EV technology. Options: a head-on price war would hurt VW more because of its higher costs; better – reduce costs (capacity cuts, platforms, own cells), launch affordable EVs (e.g. a €20,000-class model), exploit advantages BYD lacks (brands, dealer and service network, trust, local production), and rely on tariffs only as temporary protection. A reasoned choice with its trade-off is expected.",
     "keyPoints": [
-      "Similarity/AMA assessment of AlpPass",
-      "Market velocity (slow cycle)",
-      "Option with trade-off (join vs alliance vs differentiate)"
+      "Similarity / AMA assessment of BYD",
+      "Market velocity",
+      "Option with trade-off (no price war; cost, affordable EVs, own advantages)"
     ],
-    "case": "alpengluh"
+    "case": "volkswagen"
   }
 ]
