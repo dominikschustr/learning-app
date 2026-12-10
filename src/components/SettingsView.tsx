@@ -1,10 +1,12 @@
 "use client";
 
-import { Check, Download, KeyRound, Minus, Plus, Trash2, Upload } from "lucide-react";
+import { Check, Clock, Download, KeyRound, Minus, Plus, Trash2, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { setGeminiKey, useGeminiKey } from "@/lib/grade";
 import { exportData, useApp, useHydrated } from "@/lib/store";
 import { resetProgress } from "@/lib/account";
+import { formatDuration, usageStats } from "@/lib/usage";
+import { useNow } from "@/lib/useNow";
 import { dayKey } from "@/lib/utils";
 import { AccountSettings } from "./AccountSettings";
 import { ReminderSettings } from "./ReminderSettings";
@@ -46,6 +48,8 @@ export function SettingsView() {
       <h1 className="display text-4xl sm:text-5xl">Einstellungen</h1>
 
       <AccountSettings />
+
+      <UsageCard />
 
       <section className="card p-6">
         <h2 className="text-lg font-semibold">Tagesziel</h2>
@@ -159,6 +163,42 @@ function AiSettings() {
           </Button>
         </form>
       )}
+    </section>
+  );
+}
+
+/** Lernzeit: aktiv in der App verbrachte Zeit, über alle Geräte (siehe usage.ts). */
+function UsageCard() {
+  const counters = useApp((s) => s.counters);
+  const now = useNow();
+  const u = usageStats(counters, now);
+  const since = u.since ? new Date(`${u.since}T12:00:00`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) : null;
+
+  return (
+    <section className="card p-6">
+      <h2 className="flex items-center gap-2 text-lg font-semibold">
+        <Clock className="size-5 text-muted" /> Lernzeit
+      </h2>
+      <p className="text-sm text-muted">
+        Aktiv in der App verbrachte Zeit, über alle Geräte{since ? ` · gemessen seit ${since}` : ""}
+      </p>
+      <p className="display mt-4 text-4xl tabular-nums sm:text-5xl">{formatDuration(u.total)}</p>
+      <p className="text-sm text-muted">insgesamt</p>
+      <div className="mt-5 grid grid-cols-3 gap-3">
+        {(
+          [
+            ["Heute", u.today],
+            ["Diese Woche", u.week],
+            ["Ø pro Lerntag", u.days ? u.total / u.days : 0],
+          ] as const
+        ).map(([label, sec]) => (
+          <div key={label} className="rounded-2xl bg-surface-2 p-3">
+            <p className="text-lg font-semibold tabular-nums">{formatDuration(sec)}</p>
+            <p className="text-xs text-muted">{label}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-xs text-muted">Gezählt wird, solange die App offen ist und du etwas tust – nach 5 Minuten ohne Eingabe pausiert die Messung (außer während einer laufenden Klausur).</p>
     </section>
   );
 }

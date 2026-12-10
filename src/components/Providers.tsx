@@ -9,6 +9,7 @@ import { refreshReminder } from "@/lib/push";
 import { useApp, useHydrated } from "@/lib/store";
 import { startAutoSync } from "@/lib/sync";
 import { useToasts } from "@/lib/toast";
+import { startUsageTracking } from "@/lib/usage";
 import { AuthScreen } from "./AuthScreen";
 import { Icon } from "./Icon";
 import { WeekWinner } from "./WeekWinner";
@@ -25,6 +26,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   // Automatische Synchronisation erst, wenn der lokale Stand geladen ist
   useEffect(() => (hydrated ? startAutoSync() : undefined), [hydrated]);
   useEffect(() => (hydrated ? startAutoPublish() : undefined), [hydrated]);
+  // Lernzeit messen (für die Anzeige in den Einstellungen)
+  useEffect(() => (hydrated ? startUsageTracking() : undefined), [hydrated]);
   // Markierte Fragen der Lerngruppe laden und aktuell halten
   useEffect(() => (hydrated ? startHighlights() : undefined), [hydrated]);
   // Erinnerung ans Tagesziel: Abo dieses Geräts beim Start (und nach Kontowechsel) prüfen und melden

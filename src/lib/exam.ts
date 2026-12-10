@@ -133,7 +133,8 @@ export function gradeExam(exam: ActiveExam, byId: Map<string, Question>, now: nu
     subjectId: exam.subjectId,
     lecture: exam.lecture,
     finishedAt: now,
-    durationSec: Math.min(exam.minutes * 60, Math.round((now - exam.startedAt) / 1000)),
+    // pausiert abgegeben: die Pause zählt nicht mit
+    durationSec: Math.min(exam.minutes * 60, Math.round(((exam.pausedAt ?? now) - exam.startedAt) / 1000)),
     questionIds: exam.questionIds,
     optionOrder: exam.optionOrder,
     answers: exam.answers,

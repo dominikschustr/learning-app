@@ -44,6 +44,8 @@ export type ActiveExam = {
   points?: Record<string, number>;
   /** Frage-id → Zeitpunkt (ms) der letzten Änderung der Antwort, für die Fehleranalyse */
   answeredAt?: Record<string, number>;
+  /** gesetzt = pausiert seit diesem Zeitpunkt (ms); die Uhr steht, bis es weitergeht */
+  pausedAt?: number;
 };
 
 export type ExamRecord = {
@@ -133,6 +135,11 @@ type Actions = {
   bonusXp(xp: number): AnswerEvent;
   startExam(exam: ActiveExam): void;
   updateExam(patch: Partial<ActiveExam>): void;
+  /** Hält die Uhr der laufenden Klausur an bzw. lässt sie weiterlaufen (die Pause zählt nicht zur Bearbeitungszeit). */
+  pauseExam(): void;
+  resumeExam(): void;
+  /** Rechnet aktiv in der App verbrachte Sekunden diesem Gerät und Tag zu (siehe usage.ts). */
+  addUsage(sec: number, now?: number): void;
   setExamAnswer(questionId: string, answer: ExamAnswer): void;
   finishExam(record: ExamRecord): void;
   updateExamRecord(id: string, patch: Partial<ExamRecord>): void;
@@ -268,7 +275,7 @@ export function withDevice(d: Data): Data {
       const missing = n - (counted.activity[day] ?? 0);
       if (missing > 0) activity[day] = (activity[day] ?? 0) + missing;
     }
-    counters[deviceId] = { xp: own.xp + Math.max(0, d.xp - counted.xp), activity };
+    counters[deviceId] = { ...own, xp: own.xp + Math.max(0, d.xp - counted.xp), activity };
   }
   return { ...d, deviceId, counters, ...totals(counters) };
 }
@@ -350,6 +357,19 @@ export function examScore(
   return { correct, total, score: correct / total, partialScore: partial / total, earned: correct, max: total };
 }
 
+/** Klausur nach einer Pause: Start und Antwortzeitpunkte rücken um die Pausendauer nach, damit die Uhr dort weiterläuft. */
+export function resumedExam(a: ActiveExam, now: number): ActiveExam {
+  if (!a.pausedAt) return a;
+  const shift = Math.max(0, now - a.pausedAt);
+  const rest = { ...a };
+  delete rest.pausedAt;
+  return {
+    ...rest,
+    startedAt: a.startedAt + shift,
+    ...(a.answeredAt ? { answeredAt: Object.fromEntries(Object.entries(a.answeredAt).map(([id, t]) => [id, t + shift])) } : {}),
+  };
+}
+
 export const useApp = create<AppState>()(
   persist(
     (set, get) => {
@@ -367,6 +387,7 @@ export const useApp = create<AppState>()(
         const counters = {
           ...before.counters,
           [before.deviceId]: {
+            ...own,
             xp: own.xp + xp,
             activity: activity > 0 ? { ...own.activity, [today]: (own.activity[today] ?? 0) + activity } : own.activity,
             xpDays: xp > 0 ? { ...own.xpDays, [today]: (own.xpDays?.[today] ?? 0) + xp } : own.xpDays,
@@ -436,6 +457,22 @@ export const useApp = create<AppState>()(
         updateExam(patch) {
           const a = get().activeExam;
           if (a) set({ activeExam: { ...a, ...patch } });
+        },
+        pauseExam() {
+          const a = get().activeExam;
+          if (a && !a.pausedAt) set({ activeExam: { ...a, pausedAt: Date.now() } });
+        },
+        resumeExam() {
+          const a = get().activeExam;
+          if (a?.pausedAt) set({ activeExam: resumedExam(a, Date.now()) });
+        },
+        addUsage(sec, now = Date.now()) {
+          if (!(sec > 0)) return;
+          const d = withDevice(get());
+          const own = d.counters[d.deviceId] ?? { xp: 0, activity: {} };
+          const day = dayKey(now);
+          const timeDays = { ...own.timeDays, [day]: Math.round((own.timeDays?.[day] ?? 0) + sec) };
+          set({ deviceId: d.deviceId, counters: { ...d.counters, [d.deviceId]: { ...own, timeDays } } });
         },
         setExamAnswer(questionId, answer) {
           const a = get().activeExam;

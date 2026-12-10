@@ -8,6 +8,7 @@ import {
   Clock,
   Flag,
   LayoutGrid,
+  Pause,
   Play,
   Send,
   XCircle,
@@ -103,7 +104,7 @@ function Intro({ content, lecture }: { content: SubjectContent; lecture?: Lectur
       <ul className="mt-6 space-y-2 text-sm text-ink-2">
         <li className="flex gap-2">
           <Clock className="mt-0.5 size-4 shrink-0 text-muted" /> ca. {Math.round((f.minutes / total) * 10) / 10} Min pro Frage,
-          bei Zeitablauf automatische Abgabe
+          bei Zeitablauf automatische Abgabe; die Uhr lässt sich jederzeit anhalten
         </li>
         <li className="flex gap-2">
           <Flag className="mt-0.5 size-4 shrink-0 text-muted" /> Unsichere Fragen mit der Fahne markieren
@@ -145,13 +146,17 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
   const updateExam = useApp((s) => s.updateExam);
   const setExamAnswer = useApp((s) => s.setExamAnswer);
   const discardExam = useApp((s) => s.discardExam);
+  const pauseExam = useApp((s) => s.pauseExam);
+  const resumeExam = useApp((s) => s.resumeExam);
   const now = useTicker(1000);
+  const paused = !!exam.pausedAt;
   const [confirm, setConfirm] = useState(false);
   const [showNav, setShowNav] = useState(false);
 
   const total = exam.questionIds.length;
   const limit = exam.minutes * 60;
-  const elapsed = Math.max(0, (now - exam.startedAt) / 1000);
+  // pausiert: die Uhr steht beim Zeitpunkt der Pause
+  const elapsed = Math.max(0, ((exam.pausedAt ?? now) - exam.startedAt) / 1000);
   const remaining = limit - elapsed;
   const answered = exam.questionIds.filter((id) => isAnswered(exam.answers[id])).length;
   const qid = exam.questionIds[exam.current];
@@ -179,7 +184,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || confirm) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || confirm || paused) return;
       if ((e.target as HTMLElement)?.tagName === "TEXTAREA") return;
       const cur = exam.questionIds[exam.current];
       const question = byId.get(cur);
@@ -201,7 +206,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [exam, byId, confirm, total, updateExam, setExamAnswer]);
+  }, [exam, byId, confirm, paused, total, updateExam, setExamAnswer]);
 
   const go = (i: number) => {
     updateExam({ current: Math.max(0, Math.min(total - 1, i)) });
@@ -223,20 +228,30 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold tabular-nums",
-              remaining < 60 ? "bg-bad text-white" : low ? "bg-warn-soft text-warn" : "bg-surface-2",
+              paused ? "bg-surface-2 text-muted" : remaining < 60 ? "bg-bad text-white" : low ? "bg-warn-soft text-warn" : "bg-surface-2",
             )}
           >
             <Clock className="size-4" /> {formatClock(remaining)}
           </span>
+          <Button
+            variant="secondary"
+            className="h-9 px-3"
+            onClick={() => (paused ? resumeExam() : pauseExam())}
+            aria-label={paused ? "Uhr weiterlaufen lassen" : "Uhr anhalten"}
+            title={paused ? "Weiter" : "Pause"}
+          >
+            {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+            <span className="max-sm:hidden">{paused ? "Weiter" : "Pause"}</span>
+          </Button>
           <span className="hidden text-sm text-muted sm:inline">
             {answered}/{total} beantwortet
             {behind > 1.5 && <span className="ml-2 font-semibold text-warn">· {Math.round(behind)} hinter dem Richtwert</span>}
           </span>
           <div className="ml-auto flex gap-2">
-            <Button variant="secondary" className="h-9 px-3" onClick={() => setShowNav((s) => !s)} aria-label="Fragenübersicht">
+            <Button variant="secondary" className="h-9 px-3" disabled={paused} onClick={() => setShowNav((s) => !s)} aria-label="Fragenübersicht">
               <LayoutGrid className="size-4" /> <span className="tabular-nums">{exam.current + 1}/{total}</span>
             </Button>
-            <Button className="h-9 px-4" onClick={() => setConfirm(true)}>
+            <Button className="h-9 px-4" disabled={paused} onClick={() => setConfirm(true)}>
               <Send className="size-4" /> Abgeben
             </Button>
           </div>
@@ -244,7 +259,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
         <Bar value={answered / total} color={subject.color} className="mt-3 h-1" />
 
         <AnimatePresence>
-          {showNav && (
+          {showNav && !paused && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
@@ -286,6 +301,21 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
         </AnimatePresence>
       </div>
 
+      {paused ? (
+        <div className="card flex flex-col items-center px-6 py-14 text-center">
+          <span className="grid size-14 place-items-center rounded-full bg-surface-2">
+            <Pause className="size-6" />
+          </span>
+          <h2 className="display mt-5 text-3xl">Pausiert</h2>
+          <p className="mt-2 text-sm text-muted">
+            Die Uhr steht bei {formatClock(remaining)} Restzeit. Die Fragen sind ausgeblendet, bis es weitergeht.
+          </p>
+          <Button className="mt-6 h-12 px-7 text-base" onClick={resumeExam}>
+            <Play className="size-4" /> Weiter
+          </Button>
+        </div>
+      ) : (
+      <>
       {slots.get(qid) && <SlotHeader slot={slots.get(qid)!} />}
       <div className="mb-3 flex items-center justify-between">
         <span className="eyebrow">
@@ -358,6 +388,8 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
           </Button>
         )}
       </div>
+      </>
+      )}
 
       <div className="mt-10 text-center">
         <button

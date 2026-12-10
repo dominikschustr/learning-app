@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Check, Minus, Play, Users, X } from "lucide-react";
+import { Bookmark, Check, Minus, Play, Shuffle, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -518,8 +518,20 @@ export function TaskTable({
   );
 }
 
-/** Leiste am unteren Rand: Anzahl ausgewählter Aufgaben, Auswahl leeren, Auswahl üben. */
+const MIXED_KEY = "lernwerk-mixed";
+
+/**
+ * Leiste am unteren Rand: Anzahl ausgewählter Aufgaben, Auswahl leeren, Reihenfolge (der Reihe nach oder gemischt),
+ * Auswahl üben. Die Wahl der Reihenfolge bleibt in diesem Browser gespeichert.
+ */
 export function SelectionBar({ count, onClear, href }: { count: number; onClear: () => void; href: string }) {
+  const [mixed, setMixed] = useState(() => typeof window !== "undefined" && localStorage.getItem(MIXED_KEY) === "1");
+  const toggleMixed = () => {
+    setMixed((m) => {
+      localStorage.setItem(MIXED_KEY, m ? "0" : "1");
+      return !m;
+    });
+  };
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md">
       <div className="mx-auto flex max-w-3xl items-center gap-3">
@@ -535,7 +547,19 @@ export function SelectionBar({ count, onClear, href }: { count: number; onClear:
         <span className="min-w-0 flex-1 text-sm font-semibold">
           {count} {count === 1 ? "Aufgabe" : "Aufgaben"} ausgewählt
         </span>
-        <ButtonLink href={href}>
+        <button
+          type="button"
+          onClick={toggleMixed}
+          aria-pressed={mixed}
+          title={mixed ? "Gemischt: Aufgaben in zufälliger Reihenfolge" : "Der Reihe nach: Kapitel für Kapitel"}
+          className={cn(
+            "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition",
+            mixed ? "border-accent/40 bg-accent/15 text-accent" : "border-line bg-surface text-ink-2 hover:bg-surface-2",
+          )}
+        >
+          <Shuffle className="size-4" /> <span className="max-sm:sr-only">Gemischt</span>
+        </button>
+        <ButtonLink href={mixed ? `${href}&order=random` : href}>
           <Play className="size-4" /> Auswahl üben
         </ButtonLink>
       </div>

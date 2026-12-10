@@ -7,7 +7,7 @@ import { addDays, dayKey, weekKey } from "./utils";
 /**
  * Zusammenführen des Lernstands zweier Geräte.
  * Grundsatz: nichts geht verloren, egal in welcher Reihenfolge Geräte synchronisieren.
- * - XP und Aktivität zählt jedes Gerät separat (counters), die Summe ist der Gesamtwert.
+ * - XP, Aktivität und Lernzeit zählt jedes Gerät separat (counters), die Summe ist der Gesamtwert.
  * - Pro Frage/Karte gewinnt der zuletzt geübte Stand.
  * - Tests und Achievements werden vereinigt, Bestwerte als Maximum übernommen.
  * - Lesezeichen: pro Frage/Karte gewinnt das zuletzt gesetzte oder entfernte.
@@ -18,8 +18,16 @@ import { addDays, dayKey, weekKey } from "./utils";
  * - Versuchs-Log: Einträge beider Geräte werden vereinigt (gleiche id nur einmal).
  */
 
-/** xpDays: XP je Tag (seit der Wochenliga; ältere Zähler haben es nicht). */
-export type Counter = { xp: number; activity: Record<string, number>; xpDays?: Record<string, number> };
+/**
+ * xpDays: XP je Tag (seit der Wochenliga; ältere Zähler haben es nicht).
+ * timeDays: aktiv in der App verbrachte Sekunden je Tag (seit der Lernzeit-Anzeige; ältere Zähler haben es nicht).
+ */
+export type Counter = {
+  xp: number;
+  activity: Record<string, number>;
+  xpDays?: Record<string, number>;
+  timeDays?: Record<string, number>;
+};
 
 /** Lesezeichen; on: false bleibt stehen, damit das Entfernen auf andere Geräte übertragen wird. */
 export type Mark = { on: boolean; at: number };
@@ -123,6 +131,7 @@ export function mergeSync<E extends ExamLike>(local: SyncData<E>, remote: SyncDa
     xp: Math.max(x.xp, y.xp),
     activity: mergeRecord(x.activity, y.activity, Math.max),
     xpDays: mergeRecord(x.xpDays ?? {}, y.xpDays ?? {}, Math.max),
+    ...(x.timeDays || y.timeDays ? { timeDays: mergeRecord(x.timeDays ?? {}, y.timeDays ?? {}, Math.max) } : {}),
   }));
   const { xp, activity } = totals(counters);
 

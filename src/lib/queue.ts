@@ -37,9 +37,9 @@ export function buildQueue(opts: {
   marked?: Set<string>;
   /** Fragen der Probeklausuren in fester Reihenfolge (für mode "papers") */
   papers?: Question[];
-  /** gezielt ausgewählte Aufgaben (mode "papers" aus der Aufgabentabelle, mode "pick" aus der Fehleranalyse) – in dieser Reihenfolge */
+  /** gezielt ausgewählte Aufgaben (mode "papers" aus der Aufgabentabelle, mode "pick" aus der Fehleranalyse) – in dieser Reihenfolge, mit random gemischt */
   ids?: string[];
-  /** mode "papers": zufällige Reihenfolge statt Klausurreihenfolge (Teilaufgaben eines Falls bleiben zusammen) */
+  /** mode "papers"/"pick": zufällige Reihenfolge statt Klausur- bzw. Auswahlreihenfolge (Teilaufgaben eines Falls bleiben zusammen) */
   random?: boolean;
 }): Question[] {
   const { mode, subjectId, items, now } = opts;
@@ -75,9 +75,11 @@ export function buildQueue(opts: {
       return questions.filter((q) => q.tutorial);
     case "papers": {
       if (opts.ids?.length) {
-        // in der Aufgabentabelle ausgewählt: genau diese Aufgaben, in der Reihenfolge der Auswahl
+        // in der Aufgabentabelle ausgewählt: genau diese Aufgaben, in der Reihenfolge der Auswahl – oder gemischt
+        // (Teilfragen eines Falls bleiben auch gemischt zusammen)
         const byId = new Map((opts.papers ?? []).map((q) => [q.id, q]));
-        return unique(opts.ids.flatMap((id) => byId.get(id) ?? []));
+        const qs = unique(opts.ids.flatMap((id) => byId.get(id) ?? []));
+        return opts.random ? groupCases(shuffle(qs), qs) : qs;
       }
       // alle Aufgaben der Probeklausuren zu diesem Kapitel, in Klausurreihenfolge (Teilfragen a, b bleiben zusammen)
       const qs = (opts.papers ?? []).filter((q) => !opts.lecture || q.lecture === opts.lecture);
@@ -87,7 +89,7 @@ export function buildQueue(opts: {
       // aus der Fehleranalyse: genau diese Fragen (Übungsfragen und Klausuraufgaben), Teilfragen eines Falls zusammen
       const byId = new Map(unique([...opts.questions, ...(opts.papers ?? [])]).map((q) => [q.id, q]));
       const qs = unique((opts.ids ?? []).flatMap((id) => byId.get(id) ?? []));
-      return groupCases(qs, qs);
+      return groupCases(opts.random ? shuffle(qs) : qs, qs);
     }
     case "marked":
     case "others": {
