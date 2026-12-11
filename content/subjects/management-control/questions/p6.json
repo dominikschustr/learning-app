@@ -1,0 +1,353 @@
+[
+ {
+  "type": "short",
+  "id": "sa-p6-01",
+  "lecture": "s2b",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Subsidiary performance indicators",
+  "prompt": "Do you think that the performance indicators (revenues, operating income, headcount) are well chosen to evaluate the performance of subsidiaries? Which other indicators could you suggest? (3 points)",
+  "modelAnswer": "Not really.\n- The chosen indicators measure mostly the financial side of performance. Performance could also be assessed from the point of view of other stakeholders than shareholders: customers, consultants.\n- As result indicators they are very generic, poorly adjusted to NEW CONSULT's specific objectives: revenues are measured, but not growth. Revenue growth could distinguish the EU from the international part, or existing from new activities.\n- There are no indicators related to critical performance variables (CPVs): number of new offices opened, number of customer offers, number of consultants hired from ESCP, consultants' occupancy rate, etc.\n(1 point per argument: 0.5 if the argument is present, 0.5 if concrete examples are given.)",
+  "keyPoints": [
+   "Mostly financial – other stakeholders (customers, consultants) missing",
+   "Generic: revenue but no revenue growth (EU vs international, new vs existing activities)",
+   "No CPV/lever indicators: new offices, offers, recruitment, occupancy rate"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Subsidiary level – Q1"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-02",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "verb": "explain",
+  "topic": "Segments of the cost accounting system",
+  "prompt": "Do you think that the business segments in the cost accounting system are well chosen? (1 point)",
+  "modelAnswer": "Only partly: the cost accounting system breaks results down per office, i.e. by a geographic criterion. These analyses could be complemented by other segmentations of the activity: per type of consulting, per size of customer, per sector.",
+  "keyPoints": [
+   "Only a geographic breakdown (per office)",
+   "Add segments per type of consulting, customer size, sector"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Subsidiary level – Q2"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-03",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "verb": "explain",
+  "topic": "Cost accounting vs responsibility accounting",
+  "prompt": "Is the cost accounting system the most relevant tool to evaluate the performance of office directors? (1 point)",
+  "modelAnswer": "No. The cost accounting system measures the performance of offices seen as business segments (with allocated costs). To evaluate the performance of office directors, a responsibility accounting system – based on what the directors control – is more appropriate.",
+  "keyPoints": [
+   "Cost accounting measures segments (offices), incl. allocated costs",
+   "Evaluating managers → responsibility accounting (controllable items)"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Subsidiary level – Q3"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-04",
+  "lecture": "s1b",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Type of responsibility centre: the office",
+  "prompt": "To which type of responsibility center do you associate an office? (3 points)",
+  "modelAnswer": "Profit centres: offices control both costs and revenues, and investments are decided at subsidiary level.\nBut not all costs are controllable:\n- The cost of support services (HR, IT) is not controllable at office level.\n- Consultants' pay is only partly controllable: the number of junior consultants is controlled locally; the recruitment of senior consultants needs the approval of two senior partners at subsidiary level, but this is a qualitative approval of the persons rather than a limit on the number, which stays under the director's control; wages are poorly controllable because they follow standardized grids, and the position in the range depends on the town rather than on managerial decisions; office directors do control the year-end bonuses (within a predetermined envelope).\n(1 point for the profit centre, 1 point for the non-controllable support costs, 1 point for the main arguments on consultants' pay.)",
+  "keyPoints": [
+   "Profit centre: costs and revenues, no investment decisions",
+   "Support services (HR, IT) not controllable",
+   "Consultants' pay only partly controllable: headcount yes, wage grids no, bonuses yes (within envelope)"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Offices – Q4"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-05",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "verb": "explain",
+  "topic": "Direct but non-controllable cost",
+  "prompt": "Give an example of a direct cost that is not controllable. (1 point)",
+  "modelAnswer": "Rents or amortization of the premises: they are direct costs of the office, but premises decisions (renting, then investing) are taken at subsidiary/group level.",
+  "keyPoints": [
+   "Rents / amortization of the premises"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Offices – Q5"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-06",
+  "lecture": "s34",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Same performance measurement system for all offices",
+  "prompt": "Do you find it relevant to have the same performance measurement system for all the offices? (2 points)",
+  "modelAnswer": "It depends on the use:\n- For reporting, yes: it facilitates comparisons between offices, and responsibilities are quite comparable from one office to another, so evaluating them on common criteria is relevant.\n- For local performance management, it has limits, because the local levers may differ: a new office must focus on growth and recruitment, whereas an older one should pay more attention to customer retention and developing business with existing customers.\n(1 point for distinguishing reporting from local performance management, 1 point if each is explained correctly.)",
+  "keyPoints": [
+   "Reporting: common system → comparability, similar responsibilities",
+   "Local performance management: levers differ by office",
+   "New office: growth and recruitment; older office: retention, existing customers"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Offices – Q6"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-07",
+  "lecture": "s2a",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Comparing directors on operating income",
+  "prompt": "Is it relevant to evaluate office directors by comparing their operating income? (2 points)",
+  "modelAnswer": "Not really.\n- An internal benchmark is difficult, at least in the short term: the range of activities is heterogeneous and results from past management, not necessarily from the current directors' decisions. In the longer term, directors could be held accountable for a wider range of activities, in line with the cross-fertilization policy.\n- Local markets differ in size (offices in a hundred towns of different sizes), so performance targets cannot be the same. According to the contractual principle, the budget of each office (which takes local specificities into account) should be the reference for evaluation. One could also neutralize size differences with a ratio such as operating income / sales.",
+  "keyPoints": [
+   "Heterogeneous activities inherited from the past → unfair benchmark",
+   "Different market sizes → targets can't be the same",
+   "Contractual principle: compare with each office's budget",
+   "Or use a ratio (operating income / sales)"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Offices – Q7"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-08",
+  "lecture": "s1b",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Incentives and cross-fertilization",
+  "prompt": "Do you think that the incentive system can further the development of cross-fertilization between offices, and what would you suggest in this respect? (2 points)",
+  "modelAnswer": "No. An incentive system based only on the office's own performance can create silos and even competition between offices, which works against cross-fertilization. To avoid this, the evaluation and the bonus can be partly based on a collective criterion, for example the subsidiary's operating income (or indicators of cooperation between offices).",
+  "keyPoints": [
+   "Office-only incentives → silos, competition between offices",
+   "Partly collective criterion, e.g. subsidiary operating income"
+  ],
+  "case": "new-consult",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Offices – Q8"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-09",
+  "lecture": "s78",
+  "difficulty": 3,
+  "verb": "calculate",
+  "topic": "Volume, mix and margin variances",
+  "prompt": "Break down the result variance, identifying the impact of the 3 following causes: volume (in hours), mix, average margin per hour. (3 points)",
+  "modelAnswer": "Budget: 24 790 h × 10 € + 12 210 h × 15 € = 247 900 + 183 150 = 431 050 € (37 000 h, mix 67% / 33%).\nActual: 22 000 h × 9 € + 18 000 h × 13 € = 198 000 + 234 000 = 432 000 € (40 000 h, mix 55% / 45%).\nResult variance = 432 000 − 431 050 = +950 € (favourable).\nVolume: flexible budget at actual hours and budget mix: 26 800 h × 10 € + 13 200 h × 15 € = 466 000 € → 466 000 − 431 050 = +34 950 € (F).\nMix: actual hours per activity at budget margins: 22 000 × 10 + 18 000 × 15 = 490 000 € → 490 000 − 466 000 = +24 000 € (F).\nMargin: 432 000 − 490 000 = −58 000 € (U).\nCheck: 34 950 + 24 000 − 58 000 = 950 €.",
+  "keyPoints": [
+   "Result variance +950 € (F)",
+   "Volume +34 950 € (F)",
+   "Mix +24 000 € (F)",
+   "Average margin −58 000 € (U)"
+  ],
+  "case": "new-consult-nantes",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Nantes – Q9"
+   }
+  ],
+  "results": [
+   {
+    "label": "Result variance (€)",
+    "value": 950,
+    "unit": "€"
+   },
+   {
+    "label": "Volume variance (€)",
+    "value": 34950,
+    "unit": "€"
+   },
+   {
+    "label": "Mix variance (€)",
+    "value": 24000,
+    "unit": "€"
+   },
+   {
+    "label": "Margin variance (€)",
+    "value": -58000,
+    "unit": "€"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Budget and actual",
+    "table": {
+     "head": [
+      "",
+      "Budget hours",
+      "Mix",
+      "Margin/h",
+      "Total",
+      "Actual hours",
+      "Mix",
+      "Margin/h",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Management consulting",
+       "24 790",
+       "67%",
+       "10 €",
+       "247 900",
+       "22 000",
+       "55%",
+       "9 €",
+       "198 000"
+      ],
+      [
+       "Digital transformation",
+       "12 210",
+       "33%",
+       "15 €",
+       "183 150",
+       "18 000",
+       "45%",
+       "13 €",
+       "234 000"
+      ],
+      [
+       "Total",
+       "37 000",
+       "100%",
+       "",
+       "431 050",
+       "40 000",
+       "100%",
+       "",
+       "432 000"
+      ]
+     ]
+    },
+    "result": "Result variance = +950 € (F)"
+   },
+   {
+    "title": "Volume variance",
+    "why": "Actual total hours at budget mix and budget margins, minus budget.",
+    "lines": [
+     "40 000 × 67% = 26 800 h × 10 € = 268 000",
+     "40 000 × 33% = 13 200 h × 15 € = 198 000",
+     "466 000 − 431 050"
+    ],
+    "result": "+34 950 € (F)"
+   },
+   {
+    "title": "Mix variance",
+    "why": "Actual hours per activity (actual mix) at budget margins, minus the flexible budget.",
+    "lines": [
+     "22 000 × 10 + 18 000 × 15 = 490 000",
+     "490 000 − 466 000"
+    ],
+    "result": "+24 000 € (F)"
+   },
+   {
+    "title": "Margin variance",
+    "why": "Actual result minus actual hours at budget margins.",
+    "lines": [
+     "432 000 − 490 000"
+    ],
+    "result": "−58 000 € (U)"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "34 950 + 24 000 − 58 000 = 950"
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Computing the mix effect with actual margins (then volume, mix and margin no longer add up).",
+   "Rounding the budget mix: 24 790 / 37 000 = 67.0% exactly, so the flexible budget hours are 26 800 and 13 200."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p6-10",
+  "lecture": "s78",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Explaining the variances and corrective actions",
+  "prompt": "Suggest explanations to understand the variances and paths for improvement to correct them. (2 points)",
+  "modelAnswer": "Volume: explained by the rapid growth of the digital transformation (DT) market; but the office's growth should be compared with the market's growth to judge its sales performance.\nMix: due to more activity in DT, the more profitable activity. One should check whether the drop in management consulting (MC) was caused by shifting staff to the extra DT work – which could dissatisfy MC customers. Corrective action: better anticipation of staffing needs or better scheduling of missions so that the two activities, which share resources, don't hurt each other. If the drop in MC is independent, the planning process may be improved (could it have been anticipated?).\nMargin: margins of both activities are lower than budgeted. Question how the forecasts were made, or whether the director granted good prices to win business from promising customers.\n(What is assessed is the ability to suggest qualitative causes behind the figures.)",
+  "keyPoints": [
+   "Volume: fast-growing DT market – compare with market growth",
+   "Mix: shift to the more profitable DT; check if MC suffered from shared staff",
+   "Actions: anticipate staffing, schedule missions, improve planning",
+   "Margin: lower margins in both – forecasts or price concessions to win customers"
+  ],
+  "case": "new-consult-nantes",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam AF01 Management Control, 18 December 2019",
+    "ref": "Nantes – Q10"
+   }
+  ]
+ }
+]
