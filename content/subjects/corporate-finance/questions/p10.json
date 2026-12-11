@@ -1,0 +1,1348 @@
+[
+ {
+  "type": "mc",
+  "id": "cf-p10-mc01",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 1 – yield to maturity vs debt cost of capital"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Debt cost of capital"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Healthy Food SA plans to issue bonds with a ten year maturity. The firm believes the bonds will be A-rated and can be issued at a yield-to-maturity (YTM) of 3.75%. Which statement below is CORRECT regarding Healthy Food's expected debt cost of capital?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Since the yield to maturity is calculated using expected debt payments, Healthy Food's debt cost of capital cannot exceed the yield to maturity.",
+    "why": "Wrong. The YTM is computed from the PROMISED payments, not the expected ones."
+   },
+   {
+    "id": "b",
+    "text": "Since the yield to maturity is calculated using promised debt payments, Healthy Food's debt cost of capital cannot exceed the yield to maturity.",
+    "why": "Correct. The YTM assumes every promised payment is made. With some chance of default, the expected return can only be equal to or below the YTM."
+   },
+   {
+    "id": "c",
+    "text": "Since the yield to maturity is calculated using expected debt payments, Healthy Food's debt cost of capital will exceed the yield to maturity.",
+    "why": "Wrong on both counts: promised payments, and the expected return is at most the YTM."
+   },
+   {
+    "id": "d",
+    "text": "Since the yield to maturity is calculated using promised debt payments, Healthy Food's debt cost of capital will exceed the yield to maturity.",
+    "why": "Wrong. Default can only lower what lenders actually receive, so r_D ≤ YTM."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: the yield to maturity is the return you get IF the firm pays everything it promised. Lenders can never get more than promised – but if the firm defaults, they get less. So the expected return on the debt (the debt cost of capital) is at most the YTM: r_D = YTM − p(default) × loss rate. For an A-rated firm the default risk is small, so r_D is only slightly below 3.75%. Remember: YTM = promised return ≥ expected return = r_D."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc02",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 2 – portfolio statements"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Portfolio return and volatility"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The volatility of the portfolio will differ, depending on the correlation between the securities in the portfolio.",
+    "why": "True statement. The lower the correlation, the lower the portfolio volatility."
+   },
+   {
+    "id": "b",
+    "text": "Correlation between individual assets in a portfolio affects the expected return of a portfolio.",
+    "why": "This is the FALSE statement. The expected return is just the weighted average of the expected returns – correlation plays no role."
+   },
+   {
+    "id": "c",
+    "text": "We say a portfolio is an inefficient portfolio whenever it is possible to find another portfolio that is better in terms of both expected return and volatility.",
+    "why": "True statement. That is the textbook definition of an inefficient portfolio."
+   },
+   {
+    "id": "d",
+    "text": "We can rule out inefficient portfolios because they represent inferior investment choices.",
+    "why": "True statement. Nobody should hold a portfolio that another one beats on both return and risk."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: a portfolio's expected return is simply the weighted average of the stocks' expected returns – how the stocks move together doesn't matter for that. Correlation matters for RISK: the less two stocks move together, the more their ups and downs cancel out, and the lower the portfolio volatility. Remember: correlation affects volatility, not expected return."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc03",
+  "lecture": "l11",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 3 – call provision in a bond"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "Bond provisions: callable bonds"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "What could be the reason for a bond issuer to include a call provision in a new bond issue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Bond issuers benefit from including a call provision because they can obtain a higher interest rate.",
+    "why": "Wrong. An issuer never benefits from paying a higher interest rate."
+   },
+   {
+    "id": "b",
+    "text": "Bondholders benefit from a call provision because they can obtain a lower interest rate.",
+    "why": "Wrong. The call option belongs to the issuer and hurts the bondholders; they don't get a lower rate as a benefit."
+   },
+   {
+    "id": "c",
+    "text": "Bond issuers benefit from including a call provision because they can obtain a lower interest rate.",
+    "why": "Correct. If market rates fall, the issuer can call (repay) the bond early and refinance at a lower interest rate."
+   },
+   {
+    "id": "d",
+    "text": "Bondholders benefit from a call provision because they can obtain a higher interest rate.",
+    "why": "Wrong. Bondholders do demand a higher yield for a callable bond – but as compensation for a disadvantage, not as the reason the issuer adds the call."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: a call provision gives the ISSUER the right to buy the bond back early at a fixed call price. The issuer will do this when interest rates have fallen: it repays the old, expensive bond and borrows again at the new, lower rate. That option is valuable for the issuer – and costly for bondholders, who therefore pay less for a callable bond (it has a higher yield). Remember: callable bond = option for the issuer to refinance at lower rates; investors demand a higher yield in exchange."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc05",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 5 – CAPM assumptions"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "The CAPM assumptions"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following is NOT an assumption used in deriving the Capital Asset Pricing Model (CAPM)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Investors can buy and sell all securities at competitive market prices without incurring taxes or transaction costs and can borrow and invest at the risk-free interest rate.",
+    "why": "This IS a CAPM assumption (assumption 1: competitive, frictionless markets)."
+   },
+   {
+    "id": "b",
+    "text": "Investors have homogeneous risk-averse preferences toward taking on risk.",
+    "why": "Correct – this is NOT assumed. Investors may have very different risk preferences; that only changes how much they put in the market portfolio vs the risk-free asset."
+   },
+   {
+    "id": "c",
+    "text": "Investors have homogeneous expectations regarding the volatilities, correlation, and expected returns of securities.",
+    "why": "This IS a CAPM assumption (assumption 3: homogeneous expectations)."
+   },
+   {
+    "id": "d",
+    "text": "Investors hold only efficient portfolios of traded securities, that is portfolios that yield the maximum expected return for the given level of volatility.",
+    "why": "This IS a CAPM assumption (assumption 2: investors hold efficient portfolios)."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: the CAPM rests on three assumptions: (1) investors trade at competitive prices without taxes or costs and can borrow and lend at the risk-free rate, (2) they hold only efficient portfolios, and (3) they all have the same EXPECTATIONS about returns, volatilities and correlations. It does NOT require that everybody has the same attitude to risk – a cautious and a bold investor both hold the market portfolio, just mixed with different amounts of the risk-free asset. Remember: homogeneous expectations yes, homogeneous preferences no."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc06",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 6 – buying a positive-alpha stock"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Competition pushes alphas to zero"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "If investors buy a stock with a positive alpha, what is the likely effect on its price and expected return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The price will fall and the expected return will increase.",
+    "why": "Wrong. Buying pressure pushes the price UP, not down."
+   },
+   {
+    "id": "b",
+    "text": "The price will rise and the expected return will decrease.",
+    "why": "Correct. Investors buy, the price rises, and paying more for the same future cash flows lowers the expected return – until alpha is zero."
+   },
+   {
+    "id": "c",
+    "text": "The price will rise and the expected return will increase.",
+    "why": "Wrong. A higher price for the same payoffs means a LOWER expected return."
+   },
+   {
+    "id": "d",
+    "text": "The price will fall and the expected return will decrease.",
+    "why": "Wrong. That combination is impossible here: a lower price would raise the expected return."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: a positive alpha means the stock offers more return than its risk requires – it's a bargain. Investors rush to buy it, which drives the price up. But the future dividends and price don't change, so paying more today means earning less on it: the expected return falls. This continues until the stock lies on the security market line (alpha = 0). Remember: competition pushes alphas to zero – price up, expected return down."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc07",
+  "lecture": "l1",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 7 – realized return"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L1",
+    "ref": "Realized returns"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "You bought a stock one year ago for EUR 35 per share and sold it today for EUR 33 per share. The stock also paid a EUR 3 per share dividend today (which you have received). What is your realized return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "−5.71%",
+    "why": "Wrong. −5.71% = (33 − 35) / 35 is only the capital loss; it forgets the EUR 3 dividend."
+   },
+   {
+    "id": "b",
+    "text": "3",
+    "why": "Wrong. That is the dividend in euros, not a return."
+   },
+   {
+    "id": "c",
+    "text": "−2.86%",
+    "why": "Wrong. Right size, wrong sign: (33 + 3) / 35 − 1 is positive."
+   },
+   {
+    "id": "d",
+    "text": "0%",
+    "why": "Wrong. You get back EUR 36 for EUR 35 invested – a small gain."
+   },
+   {
+    "id": "e",
+    "text": "2.86%",
+    "why": "Correct. (33 + 3) / 35 − 1 = 36 / 35 − 1 = 2.86%."
+   },
+   {
+    "id": "f",
+    "text": "−3",
+    "why": "Wrong. A return is a percentage of the purchase price, not a euro amount."
+   },
+   {
+    "id": "g",
+    "text": "5.71%",
+    "why": "Wrong. 5.71% is the capital loss with the wrong sign; dividend yield 8.57% minus capital loss 5.71% gives 2.86%."
+   },
+   {
+    "id": "h",
+    "text": "None of the proposed alternatives is close to your realized return.",
+    "why": "Wrong. 2.86% is among the options."
+   }
+  ],
+  "correct": [
+   "e"
+  ],
+  "explanation": "In plain words: the realized return compares everything you got back (sale price + dividend) with what you paid. You paid EUR 35 and got EUR 33 + EUR 3 = EUR 36. Return = 36 / 35 − 1 = 2.86%: a capital loss of −5.71% plus a dividend yield of 8.57%. Remember: R = (P₁ + Div₁) / P₀ − 1 = dividend yield + capital gain rate.",
+  "steps": [
+   {
+    "title": "Realized return",
+    "why": "R = (P₁ + Div₁) / P₀ − 1 (formula sheet).",
+    "lines": [
+     "(33 + 3) / 35 − 1 = 36 / 35 − 1"
+    ],
+    "result": "R = 2.86%"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "Dividend yield 3 / 35 = 8.57%",
+     "Capital gain rate (33 − 35) / 35 = −5.71%",
+     "8.57% − 5.71% = 2.86%"
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the dividend (gives −5.71%)."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc09",
+  "lecture": "l11",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 9 – pros and cons of an IPO"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "Advantages and disadvantages of going public"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Alpha SE prepares its IPO on the London Stock Exchange. Together with the lead underwriter, Alpha's board of directors discusses the pros and cons of going public. Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "After an IPO, the market liquidity for equity holders usually decreases.",
+    "why": "This is the FALSE statement. Listing makes the shares easy to trade, so liquidity INCREASES – one of the main advantages of going public."
+   },
+   {
+    "id": "b",
+    "text": "After an IPO, conflicts of interest may arise between shareholders and managers.",
+    "why": "True statement. Ownership becomes dispersed, so monitoring managers gets harder (agency problems)."
+   },
+   {
+    "id": "c",
+    "text": "Listed companies incur significant legal, accounting and listing costs.",
+    "why": "True statement. Disclosure, audits and listing fees are a real disadvantage of being public."
+   },
+   {
+    "id": "d",
+    "text": "Publicly traded companies typically have better and cheaper access to equity capital than private companies.",
+    "why": "True statement. Public firms can raise new equity in the market (seasoned offerings) more easily."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: going public has advantages – shareholders can sell their shares easily (more liquidity) and the firm gets better access to equity capital – and disadvantages – high legal, accounting and listing costs, and dispersed ownership, which creates conflicts between shareholders and managers. The false statement turns the liquidity advantage upside down. Remember: IPO → liquidity up, access to capital up, but costs and agency problems too."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc10",
+  "lecture": "l12",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 10 – option terminology"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L12",
+    "ref": "Option terminology"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Options for which the strike price and the stock price are very close are referred to as deep in-the-money or deep out-of-the-money.",
+    "why": "This is the FALSE statement. If strike and stock price are (almost) equal, the option is AT-the-money. 'Deep' in or out of the money means the two prices are far apart."
+   },
+   {
+    "id": "b",
+    "text": "Options allow investors to speculate or place a bet on the direction in which they believe the market is likely to move.",
+    "why": "True statement. Buying calls bets on a rise, buying puts on a fall."
+   },
+   {
+    "id": "c",
+    "text": "American options allow their holders to exercise the option before and on the expiration date.",
+    "why": "True statement. European options can only be exercised on the expiration date."
+   },
+   {
+    "id": "d",
+    "text": "Call options with strike prices below the current stock price are in-the-money, as are put options with strike prices above the current stock price.",
+    "why": "True statement. Exercising them now would give a positive payoff."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: an option is in-the-money if exercising it right now would pay something (call: S > K, put: S < K), out-of-the-money if it would pay nothing, and at-the-money if the stock price is about equal to the strike price. 'Deep' in or out of the money means the stock price is FAR from the strike. Remember: S ≈ K → at-the-money; far apart → deep in/out of the money."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc11",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 11 – diversification and the weighted average risk"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Diversification with correlation below one"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "TRUE or FALSE: \"Diversification is the 'magic' by which combining a set of non-perfectly correlated assets always results in a portfolio whose risk is lower than the weighted average of the single assets' risks.\"",
+  "options": [
+   {
+    "id": "a",
+    "text": "The above statement is TRUE because each individual stock contains systematic risk, which can be eliminated/reduced when we combine stocks into a portfolio.",
+    "why": "Wrong reason. Systematic (market) risk can NOT be diversified away – diversification removes idiosyncratic risk."
+   },
+   {
+    "id": "b",
+    "text": "The above statement is FALSE because diversification has an impact on the expected return of the portfolio but not on its volatility.",
+    "why": "Wrong. It is the other way round: diversification affects volatility, not the expected return."
+   },
+   {
+    "id": "c",
+    "text": "The above statement is TRUE because the risk of the combination is lower than the combination of the risks of the single assets.",
+    "why": "Correct. With a correlation below +1, σ_P is smaller than the weighted average w₁σ₁ + w₂σ₂ – the stocks' movements partly cancel out."
+   },
+   {
+    "id": "d",
+    "text": "The above statement is FALSE because there is no free lunch. Diversification is not a sufficient condition to reduce the risk of a portfolio as compared to the weighted average of the single assets' risks.",
+    "why": "Wrong. Diversification is exactly the 'free lunch' of finance: as long as correlation is below one, it lowers risk without lowering the expected return."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: the volatility of a portfolio is only equal to the weighted average of the stocks' volatilities if the stocks are perfectly positively correlated (ρ = +1). As soon as the correlation is lower, some ups and downs cancel out, so the portfolio is less risky than the average of its parts, while the expected return is still the weighted average. That is why diversification is called the only 'free lunch' in finance. Remember: ρ < 1 → σ_P < Σ wᵢσᵢ (with positive weights).",
+  "pitfalls": [
+   "Thinking diversification removes systematic risk – it only removes idiosyncratic risk."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc12",
+  "lecture": "l6",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 12 – after-tax cost of debt"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Weighted average cost of capital"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Ferrari Trento S.p.A. has a market capitalization of EUR 30 million and EUR 10 million in outstanding debt. Suppose that Ferrari's equity cost of capital is 10%, its (pre-tax) debt cost of capital is 4%, and the corporate tax rate is 32%. Ferrari's after-tax debt cost of capital in percent and rounded to two decimals is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "8.18%",
+    "why": "Wrong. 8.18% is the after-tax WACC (0.75 × 10% + 0.25 × 2.72%) – the question asks only for the cost of debt."
+   },
+   {
+    "id": "b",
+    "text": "4%",
+    "why": "Wrong. That is the PRE-tax cost of debt."
+   },
+   {
+    "id": "c",
+    "text": "2.72%",
+    "why": "Correct. r_D × (1 − τ) = 4% × (1 − 0.32) = 2.72%."
+   },
+   {
+    "id": "d",
+    "text": "1.28%",
+    "why": "Wrong. 1.28% = 4% × 32% is the tax saving, not the cost."
+   },
+   {
+    "id": "e",
+    "text": "8.5%",
+    "why": "Wrong. 8.5% is the pre-tax WACC (0.75 × 10% + 0.25 × 4%)."
+   },
+   {
+    "id": "f",
+    "text": "None of the proposed values is close to the correct solution.",
+    "why": "Wrong. 2.72% is among the options."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: interest is tax-deductible, so every euro of interest saves 32 cents of tax. The firm's effective cost of debt is therefore 4% × (1 − 0.32) = 2.72%. The market values of equity and debt and the cost of equity are only needed for the WACC – a trap here. Remember: after-tax cost of debt = r_D × (1 − τ).",
+  "steps": [
+   {
+    "title": "After-tax cost of debt",
+    "lines": [
+     "4% × (1 − 0.32) = 4% × 0.68"
+    ],
+    "result": "r_D after tax = 2.72%"
+   }
+  ],
+  "pitfalls": [
+   "Computing the WACC (8.18%) instead of the after-tax cost of debt."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc13",
+  "lecture": "l4",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 13 – required return with the CAPM"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Security market line"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Suppose the risk-free rate is 1% and the expected market risk premium is 6%. The stock of Company XY has a beta with respect to the market of 0.8. Under the CAPM assumptions, what is the required return on the stock of Company XY?",
+  "options": [
+   {
+    "id": "a",
+    "text": "None of the proposed alternatives is close to the required return.",
+    "why": "Wrong. 5.8% is among the options."
+   },
+   {
+    "id": "b",
+    "text": "7%",
+    "why": "Wrong. 7% = 1% + 6% assumes a beta of 1."
+   },
+   {
+    "id": "c",
+    "text": "6%",
+    "why": "Wrong. That is the market risk premium."
+   },
+   {
+    "id": "d",
+    "text": "4%",
+    "why": "Wrong. This doesn't come out of the CAPM with these numbers."
+   },
+   {
+    "id": "e",
+    "text": "4.8%",
+    "why": "Wrong. 4.8% = 0.8 × 6% is only the risk premium; add the risk-free rate."
+   },
+   {
+    "id": "f",
+    "text": "5%",
+    "why": "Wrong. 5% = 1% + 0.8 × (6% − 1%) subtracts the risk-free rate from the risk premium a second time."
+   },
+   {
+    "id": "g",
+    "text": "5.8%",
+    "why": "Correct. E[R] = 1% + 0.8 × 6% = 5.8%."
+   }
+  ],
+  "correct": [
+   "g"
+  ],
+  "explanation": "In plain words: the CAPM says the required return = risk-free rate + beta × market risk premium. Here: 1% + 0.8 × 6% = 1% + 4.8% = 5.8%. Note that the market RISK PREMIUM (6%) is already the excess return of the market, so you don't subtract the risk-free rate again. Remember: E[R] = r_f + β × (E[R_M] − r_f).",
+  "steps": [
+   {
+    "title": "CAPM",
+    "lines": [
+     "1% + 0.8 × 6% = 1% + 4.8%"
+    ],
+    "result": "E[R] = 5.8%"
+   }
+  ],
+  "pitfalls": [
+   "Subtracting the risk-free rate from the market risk premium again (gives 5%).",
+   "Forgetting the risk-free rate (gives 4.8%)."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p10-mc14",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "MC 14 – portfolio choice with a risk-free asset"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Efficient portfolio with a risk-free asset"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum possible expected return. Which of the statements below does NOT describe investors' portfolio choice when a risk-free asset is available?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every investor should invest in the tangent portfolio independent of his or her risk attitude.",
+    "why": "Describes it correctly. All investors hold the same tangent portfolio; risk attitude only decides how much they combine it with the risk-free asset."
+   },
+   {
+    "id": "b",
+    "text": "To earn the highest possible expected return for any level of volatility we must find the portfolio that generates the steepest possible line when combined with the risk-free investment.",
+    "why": "Describes it correctly. The steepest line = the highest Sharpe ratio = the tangent portfolio."
+   },
+   {
+    "id": "c",
+    "text": "If we increase the fraction invested in the efficient portfolio beyond 100%, we are short selling the risk-free investment.",
+    "why": "Describes it correctly. Investing more than 100% means borrowing at the risk-free rate."
+   },
+   {
+    "id": "d",
+    "text": "As we increase the fraction invested in the efficient portfolio, we increase our expected return but not our risk proportionately.",
+    "why": "This does NOT describe it – correct answer. Along the line, both the risk premium and the volatility rise in the SAME proportion (σ = x × σ_T)."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: when you mix the tangent (efficient) portfolio with the risk-free asset, both your expected excess return and your volatility are just x times those of the tangent portfolio. Double the fraction, double the risk premium AND double the risk – that is why the combinations lie on a straight line. Everybody should hold the same tangent portfolio (the steepest line); cautious investors add the risk-free asset, bold ones borrow (x > 100%). Remember: E[R] − r_f = x (E[R_T] − r_f) and σ = x σ_T."
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-01a",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 1a – geometric average return"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Calculate the geometric average of these returns. Without calculations, discuss how this geometric average compares to the arithmetic average of those returns in terms of magnitude.",
+  "modelAnswer": "Geometric average = [(1.0731) × (1.0506) × (1 − 0.0420) × (1.0820)]^(1/4) − 1 = 3.97%.\nThe arithmetic average of these returns is higher than the geometric average (it is always at least as large; the more volatile the returns, the bigger the gap). (Here: arithmetic 4.09%.)",
+  "keyPoints": [
+   "Geometric average 3.97 %",
+   "Arithmetic average is higher than the geometric average"
+  ],
+  "results": [
+   {
+    "label": "Geometric average",
+    "value": 3.97,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-returns",
+  "steps": [
+   {
+    "title": "Growth factors",
+    "lines": [
+     "1.0731 × 1.0506 × 0.9580 × 1.0820",
+     "= 1.1686"
+    ]
+   },
+   {
+    "title": "Geometric average",
+    "why": "Fourth root of the total growth factor, minus 1 (formula sheet).",
+    "lines": [
+     "1.1686^(1/4) − 1"
+    ],
+    "result": "r_geo = 3.97%"
+   },
+   {
+    "title": "Comparison",
+    "why": "The arithmetic average is always ≥ the geometric average; they are only equal if all returns are the same. Volatility drags the compound return down.",
+    "lines": [
+     "Arithmetic: (7.31% + 5.06% − 4.20% + 8.20%) / 4 = 4.09% > 3.97%"
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Taking the 4th root of the sum of the returns instead of the product of (1 + r).",
+   "Writing −4.20% as 1.042 instead of 0.958."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-01b",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 1b – return and volatility: portfolios vs single stocks"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) How does the relationship between the average return and the historical volatility of large, well-diversified portfolios differ from the relationship between the average return and the historical volatility of individual stocks? Explain briefly.",
+  "modelAnswer": "For large, well-diversified portfolios there is generally a positive relation between average return and historical volatility: portfolios with more volatility earned higher average returns.\nThere is no such relation for individual stocks. Their volatility consists largely of diversifiable (idiosyncratic) risk, which is not rewarded with a risk premium – only systematic risk is.",
+  "keyPoints": [
+   "Large portfolios: positive relation between volatility and average return",
+   "Individual stocks: no clear relation",
+   "Reason: idiosyncratic risk is diversifiable and not rewarded"
+  ],
+  "results": [],
+  "paperOnly": true
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-02a",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 2a – minimum-risk portfolio with ρ = −1"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the portfolio of these two stocks that has the lowest risk?",
+  "modelAnswer": "With a correlation of −1 a risk-free portfolio is possible: x_A σ_A = x_B σ_B.\nx_A = σ_B / (σ_A + σ_B) = 30% / (20% + 30%) = 60%; x_B = σ_A / (σ_A + σ_B) = 20% / 50% = 40%.\nThe volatility of this portfolio is 0.",
+  "keyPoints": [
+   "x_A = 60 %",
+   "x_B = 40 %",
+   "Volatility of this portfolio = 0"
+  ],
+  "results": [
+   {
+    "label": "Weight in A",
+    "value": 60,
+    "unit": "%"
+   },
+   {
+    "label": "Weight in B",
+    "value": 40,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-stocks",
+  "steps": [
+   {
+    "title": "Idea",
+    "why": "With ρ = −1 the portfolio volatility is |x_A σ_A − x_B σ_B|, which can be made zero.",
+    "lines": [
+     "x_A × 20% = (1 − x_A) × 30%"
+    ]
+   },
+   {
+    "title": "Weights",
+    "lines": [
+     "x_A = 30% / (20% + 30%) = 0.60",
+     "x_B = 20% / (20% + 30%) = 0.40"
+    ],
+    "result": "60% in A, 40% in B"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "0.6 × 20% − 0.4 × 30% = 12% − 12% = 0"
+    ],
+    "result": "σ_P = 0"
+   }
+  ],
+  "pitfalls": [
+   "Swapping the weights: the LESS volatile stock (A) gets the LARGER weight."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-02b",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 2b – expected return of the minimum-risk portfolio"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What is the expected return associated to the portfolio calculated in the previous question?",
+  "modelAnswer": "E[R_P] = 0.6 × 6% + 0.4 × 12% = 3.6% + 4.8% = 8.40%.",
+  "keyPoints": [
+   "E[R] = 8.40 %"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 8.4,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-stocks",
+  "steps": [
+   {
+    "title": "Weighted average",
+    "lines": [
+     "0.6 × 6% + 0.4 × 12%",
+     "= 3.6% + 4.8%"
+    ],
+    "result": "E[R_P] = 8.40%"
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-03a",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 3a – choosing the fund by the Sharpe ratio"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Assume that your clients only care about maximizing the expected return of their portfolios for a given level of risk. Which fund should you combine with the risk-free asset to invest your clients' money? Justify your response and discuss whether your recommendation also applies to very risk tolerant investors.",
+  "modelAnswer": "Compare the Sharpe ratios: SR_CE = (12% − 3%) / 20% = 0.45; SR_BE = (16% − 3%) / 25% = 0.52.\nThe adviser should use the BE fund: combined with the risk-free asset it gives the steepest line (the highest expected return for every level of risk).\nThis also applies to very risk tolerant investors, because the adviser can borrow at the risk-free rate (use leverage) to reach the desired higher volatility with a correspondingly higher expected return.",
+  "keyPoints": [
+   "Sharpe ratio CE 0.45",
+   "Sharpe ratio BE 0.52",
+   "Choose the BE fund (highest Sharpe ratio)",
+   "Also for risk-tolerant clients: borrow at r_f (leverage)"
+  ],
+  "results": [
+   {
+    "label": "Sharpe ratio CE",
+    "value": 0.45,
+    "unit": ""
+   },
+   {
+    "label": "Sharpe ratio BE",
+    "value": 0.52,
+    "unit": ""
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-funds",
+  "steps": [
+   {
+    "title": "Sharpe ratios",
+    "why": "S = (E[R] − r_f) / σ (formula sheet).",
+    "lines": [
+     "CE: (12% − 3%) / 20% = 0.45",
+     "BE: (16% − 3%) / 25% = 0.52"
+    ]
+   },
+   {
+    "title": "Choice",
+    "why": "The fund with the highest Sharpe ratio gives the steepest capital allocation line.",
+    "result": "BE fund"
+   },
+   {
+    "title": "Risk-tolerant investors",
+    "why": "They don't need a different fund: they invest more than 100% in BE by borrowing at 3%."
+   }
+  ],
+  "pitfalls": [
+   "Picking the fund with the lower volatility (CE) or simply the higher return without comparing Sharpe ratios."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-03b",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 3b – leverage to reach a target return"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What is the fraction of your clients' portfolios that must be invested in the risk-free asset and the fund chosen in the previous question to achieve an expected return of 29%? What is the corresponding portfolio volatility?",
+  "modelAnswer": "Let x be the fraction in the BE fund: 16% x + 3% (1 − x) = 29% → x = (29% − 3%) / (16% − 3%) = 2.\nSo 200% in the BE fund and 1 − x = −100% in the risk-free asset (borrowing the full value of the portfolio).\nVolatility = 2 × 25% = 50%.",
+  "keyPoints": [
+   "x = 2 (200 %) in the BE fund",
+   "−1 (−100 %) in the risk-free asset (borrowing)",
+   "Volatility = 50 %"
+  ],
+  "results": [
+   {
+    "label": "Weight in the BE fund",
+    "value": 200,
+    "unit": "%"
+   },
+   {
+    "label": "Weight in the risk-free asset",
+    "value": -100,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility",
+    "value": 50,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-funds",
+  "steps": [
+   {
+    "title": "Weight in the fund",
+    "lines": [
+     "16% x + 3% (1 − x) = 29%",
+     "x = (0.29 − 0.03) / (0.16 − 0.03) = 0.26 / 0.13 = 2"
+    ],
+    "result": "x = 200%, risk-free −100%"
+   },
+   {
+    "title": "Volatility",
+    "why": "The risk-free asset has no volatility, so σ_P = x × σ_BE.",
+    "lines": [
+     "2 × 25%"
+    ],
+    "result": "σ_P = 50%"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting that the risk-free weight is negative (borrowing).",
+   "Using the CE fund although BE was chosen in (a)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-04a",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 4a – unlevered beta"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Assuming that Barilla's debt can be considered as risk-free, what is its asset or unlevered beta?",
+  "modelAnswer": "With risk-free debt (β_D = 0): β_U = E / (E + D) × β_E = 1.8 / 4.0 × 1.5 = 0.6750.",
+  "keyPoints": [
+   "β_U = 0.6750"
+  ],
+  "results": [
+   {
+    "label": "Unlevered beta",
+    "value": 0.675,
+    "unit": ""
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-barilla",
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "V = 1.8 + 2.2 = 4.0",
+     "E/V = 1.8 / 4.0 = 0.45"
+    ]
+   },
+   {
+    "title": "Unlevered beta",
+    "why": "β_U = E/V β_E + D/V β_D with β_D = 0 (formula sheet).",
+    "lines": [
+     "0.45 × 1.5 + 0.55 × 0"
+    ],
+    "result": "β_U = 0.6750"
+   }
+  ],
+  "pitfalls": [
+   "Dividing by E instead of by V = E + D."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-04b",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 4b – equity beta after a debt-for-equity swap"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Suppose that Barilla issues EUR 1 billion worth of new shares and uses that amount to repurchase and cancel EUR 1 billion worth of debt. If the risk of the debt does not change, what is its equity beta after this transaction?",
+  "modelAnswer": "The transaction doesn't change the assets, so β_U stays 0.6750. New capital structure: E = 2.8, D = 1.2, V = 4.0.\nβ_E = β_U × V / E = 0.6750 × 4.0 / 2.8 = 0.9643 (lower than 1.5, because leverage fell).",
+  "keyPoints": [
+   "β_U unchanged = 0.6750",
+   "E = 2.8, D = 1.2",
+   "β_E = 0.9643"
+  ],
+  "results": [
+   {
+    "label": "Equity beta after",
+    "value": 0.9643,
+    "unit": ""
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-barilla",
+  "steps": [
+   {
+    "title": "New capital structure",
+    "lines": [
+     "E = 1.8 + 1.0 = 2.8",
+     "D = 2.2 − 1.0 = 1.2",
+     "V = 4.0 (unchanged)"
+    ]
+   },
+   {
+    "title": "Equity beta",
+    "why": "With β_D = 0: β_E = β_U × V / E = β_U (1 + D/E).",
+    "lines": [
+     "0.6750 × 4.0 / 2.8"
+    ],
+    "result": "β_E = 0.9643"
+   }
+  ],
+  "pitfalls": [
+   "Changing the asset beta: in perfect markets recapitalising doesn't change the risk of the assets."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-05a",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 5a – maximum debt with non-negative net income"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Assuming an interest rate on its debt of 5%, what is the highest amount ABC can borrow now such that its net income is still non-negative this coming year? What is the associated tax shield this year?",
+  "modelAnswer": "Net income is zero when interest = EBIT: D × 5% = 20 → D = 20 / 0.05 = EUR 400 million.\nTax shield this year = τ × interest = 35% × 20 = EUR 7 million.",
+  "keyPoints": [
+   "Maximum debt EUR 400 million",
+   "Tax shield this year EUR 7 million"
+  ],
+  "results": [
+   {
+    "label": "Maximum debt (EUR m)",
+    "value": 400,
+    "unit": "EUR m"
+   },
+   {
+    "label": "Tax shield this year (EUR m)",
+    "value": 7,
+    "unit": "EUR m"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-abc",
+  "steps": [
+   {
+    "title": "Maximum debt",
+    "why": "Interest beyond EBIT gives no extra tax shield (net income would be negative).",
+    "lines": [
+     "Interest = EBIT = 20",
+     "D = 20 / 0.05"
+    ],
+    "result": "D = EUR 400 million"
+   },
+   {
+    "title": "Tax shield",
+    "lines": [
+     "35% × 20"
+    ],
+    "result": "EUR 7 million"
+   }
+  ],
+  "pitfalls": [
+   "Using the free cash flow (15) instead of EBIT (20)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-05b",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 5b – value and tax incentive for D/E above 2"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Calculate the value of ABC as an all-equity firm (i.e., in the initial setting) and then discuss whether there is a tax incentive today for ABC to choose a debt-to-equity ratio that exceeds 2.",
+  "modelAnswer": "Value as an all-equity firm (growing perpetuity): V_U = 15 / (7% − 5%) = EUR 750 million.\nA debt-to-equity ratio of 2 means D/V = 2/3, i.e. debt of 750 × 2/3 = EUR 500 million.\nThat is above the EUR 400 million threshold from (a): interest would exceed EBIT, so the extra interest gives no tax shield. There is no tax incentive to choose a debt-to-equity ratio above 2.",
+  "keyPoints": [
+   "V_U = EUR 750 million",
+   "D/E = 2 → D/V = 2/3 → D = EUR 500 million",
+   "500 > 400: no tax incentive for D/E > 2"
+  ],
+  "results": [
+   {
+    "label": "All-equity value (EUR m)",
+    "value": 750,
+    "unit": "EUR m"
+   },
+   {
+    "label": "Debt at D/E = 2 (EUR m)",
+    "value": 500,
+    "unit": "EUR m"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-abc",
+  "steps": [
+   {
+    "title": "All-equity value",
+    "why": "Gordon growth: V = FCF₁ / (r − g).",
+    "lines": [
+     "15 / (0.07 − 0.05)"
+    ],
+    "result": "V_U = EUR 750 million"
+   },
+   {
+    "title": "Debt at D/E = 2",
+    "lines": [
+     "D/V = 2 / (1 + 2) = 2/3",
+     "750 × 2/3 = 500"
+    ],
+    "result": "D = EUR 500 million"
+   },
+   {
+    "title": "Conclusion",
+    "why": "500 > 400: interest would exceed EBIT, so the extra debt brings no tax saving.",
+    "result": "No tax incentive for D/E > 2"
+   }
+  ],
+  "pitfalls": [
+   "Using D/E = 2 as D/V = 2 (or D = 2 × 750).",
+   "Forgetting the growth rate in the perpetuity."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-06a",
+  "lecture": "l11",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 6a – rights issue: share price and proceeds"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Assuming perfect capital markets, what will the share price be after the rights issue? How much equity will be raised?",
+  "modelAnswer": "In perfect capital markets all shareholders take part. Price after the rights issue = (4 × 20 + 1 × 18) / 5 = EUR 19.60.\nEquity raised = 50 million × 1/4 × 18 = 12.5 million new shares × EUR 18 = EUR 225 million.",
+  "keyPoints": [
+   "Price after the issue EUR 19.60",
+   "12.5 million new shares",
+   "Equity raised EUR 225 million"
+  ],
+  "results": [
+   {
+    "label": "Price after the rights issue (EUR)",
+    "value": 19.6,
+    "unit": "EUR"
+   },
+   {
+    "label": "Equity raised (EUR m)",
+    "value": 225,
+    "unit": "EUR m"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p10-rights",
+  "steps": [
+   {
+    "title": "New shares",
+    "lines": [
+     "50 million / 4 = 12.5 million"
+    ]
+   },
+   {
+    "title": "Price after the issue",
+    "why": "Weighted average of 4 old shares at 20 and 1 new share at 18.",
+    "lines": [
+     "(4 × 20 + 18) / 5 = 98 / 5"
+    ],
+    "result": "P = EUR 19.60"
+   },
+   {
+    "title": "Equity raised",
+    "lines": [
+     "12.5 million × 18"
+    ],
+    "result": "EUR 225 million"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "(50 × 20 + 225) / 62.5 = 1,225 / 62.5 = 19.60"
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Using 1/5 instead of 1/4 for the number of new shares."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-06b",
+  "lecture": "l11",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 6b – price reaction to an SEO"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) Why does the stock market react, on average, with a price decline when a seasoned equity offering (SEO) is announced?",
+  "modelAnswer": "Managers know more about the firm than outside investors (information asymmetry). A firm that wants to protect its existing shareholders sells new shares only when it thinks the price is at least fair – i.e. when the shares are likely overvalued (adverse selection / lemons problem). Investors anticipate this and infer from the announcement that the firm is probably overvalued, so the price drops.\nAlternative argument: conflicts of interest between managers and shareholders – shareholders may fear that managers raise money to use it for their own benefit.",
+  "keyPoints": [
+   "Information asymmetry: managers know more",
+   "Adverse selection: firms issue when shares are overvalued",
+   "Investors infer overvaluation → price falls",
+   "(Also: agency conflicts managers vs shareholders)"
+  ],
+  "results": [],
+  "paperOnly": true,
+  "case": "p10-rights"
+ },
+ {
+  "type": "short",
+  "id": "cf-p10-07-opt",
+  "lecture": "l12",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Practice exam 2025/26 (Group A)",
+    "ref": "Exercise 7 – payoff of a long put"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Assume you have bought a put option on the stock of a company with a strike or exercise price of EUR 30. You paid EUR 2.5 for that option. The option will expire in exactly two years' time. Draw your payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 0, EUR 20 and EUR 40 at expiration.)",
+  "modelAnswer": "Payoff of a long put = max(30 − S_T; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nThe line starts at (0, 30), falls with slope −1 to (30, 0) and is flat at 0 above 30: 10 at 20, 0 at 40.\nThe premium of EUR 2.5 is not part of the payoff (it would shift the profit line down by 2.5, break-even at 27.5).",
+  "keyPoints": [
+   "Payoff at EUR 0 (EUR): 30 EUR",
+   "Payoff at EUR 20 (EUR): 10 EUR",
+   "Payoff at EUR 40 (EUR): 0 EUR"
+  ],
+  "results": [
+   {
+    "label": "Payoff at EUR 0 (EUR)",
+    "value": 30,
+    "unit": "EUR"
+   },
+   {
+    "label": "Payoff at EUR 20 (EUR)",
+    "value": 10,
+    "unit": "EUR"
+   },
+   {
+    "label": "Payoff at EUR 40 (EUR)",
+    "value": 0,
+    "unit": "EUR"
+   }
+  ],
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Payoff function",
+    "lines": [
+     "max(30 − S_T; 0)"
+    ]
+   },
+   {
+    "title": "Points of the graph",
+    "table": {
+     "head": [
+      "Stock price at expiration",
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "60"
+     ],
+     "rows": [
+      [
+       "Payoff (EUR)",
+       "30",
+       "20",
+       "10",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Drawing",
+    "why": "Kink at K = 30: slope −1 to the left, flat at 0 to the right. Label the axes 'Stock price at expiration' and 'Payoff at expiration'."
+   }
+  ],
+  "pitfalls": [
+   "Subtracting the premium although the question asks for the payoff, not the profit.",
+   "Drawing a call (rising to the right) instead of a put."
+  ]
+ }
+]

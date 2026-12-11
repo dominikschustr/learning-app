@@ -1,0 +1,557 @@
+[
+ {
+  "type": "mc",
+  "id": "cf-p9-mc06",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 6 – risk premium with a negative beta"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Security market line"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Suppose the risk-free rate is 3% and the expected market risk premium is 4%. The stock of the Bankruptcy Adviser Company has a beta with respect to the market of −0.2. Under the CAPM assumptions, what is the expected risk premium on the stock of the Bankruptcy Adviser Company?",
+  "options": [
+   {
+    "id": "a",
+    "text": "7.8%",
+    "why": "Wrong. 7.8% = 3% + 1.2 × 4% – that is neither the beta nor a risk premium."
+   },
+   {
+    "id": "b",
+    "text": "3.8%",
+    "why": "Wrong. 3.8% = 3% + 0.2 × 4% uses the beta with the wrong sign and adds the risk-free rate."
+   },
+   {
+    "id": "c",
+    "text": "2.2%",
+    "why": "Wrong. 2.2% = 3% − 0.8% is the expected RETURN, not the risk premium."
+   },
+   {
+    "id": "d",
+    "text": "−1.6%",
+    "why": "Wrong. −1.6% doesn't come out of the numbers: β × MRP = −0.2 × 4% = −0.8%."
+   },
+   {
+    "id": "e",
+    "text": "0.8%",
+    "why": "Wrong. Right size, wrong sign: the beta is negative, so the risk premium is negative too."
+   },
+   {
+    "id": "f",
+    "text": "−0.8%",
+    "why": "Correct. Risk premium = β × (E[R_M] − r_f) = −0.2 × 4% = −0.8%."
+   },
+   {
+    "id": "g",
+    "text": "−0.2%",
+    "why": "Wrong. That is the beta written as a percentage, not the risk premium."
+   },
+   {
+    "id": "h",
+    "text": "None of the proposed alternatives is close to the expected risk premium.",
+    "why": "Wrong. −0.8% is among the options."
+   }
+  ],
+  "correct": [
+   "f"
+  ],
+  "explanation": "In plain words: the CAPM says a stock's risk premium (its return above the risk-free rate) is beta times the market risk premium. Here: −0.2 × 4% = −0.8%. A negative beta means the stock tends to go up when the market goes down – it works like insurance, so investors accept an expected return BELOW the risk-free rate (3% − 0.8% = 2.2%). Remember: risk premium = β × market risk premium; expected return = r_f + risk premium.",
+  "steps": [
+   {
+    "title": "Risk premium",
+    "why": "CAPM: E[R] − r_f = β × (E[R_M] − r_f).",
+    "lines": [
+     "−0.2 × 4%"
+    ],
+    "result": "Risk premium = −0.8%"
+   },
+   {
+    "title": "Check: expected return",
+    "why": "Below the risk-free rate because the stock hedges market risk.",
+    "lines": [
+     "3% + (−0.8%) = 2.2%"
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Giving the expected return (2.2%) when the question asks for the risk premium.",
+   "Dropping the minus sign of the beta."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc07",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 7 – alpha and valuation"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Alpha and the security market line"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which statement below is CORRECT about AI Solutions Company's alpha and valuation if an analyst expects its stock return to be larger than its required return according to the CAPM?",
+  "options": [
+   {
+    "id": "a",
+    "text": "AI Solutions Company's stock is undervalued and its alpha is negative.",
+    "why": "Wrong. Expected return above the required return means a POSITIVE alpha."
+   },
+   {
+    "id": "b",
+    "text": "AI Solutions Company's stock is undervalued and its alpha is positive.",
+    "why": "Correct. Alpha = expected return − required (CAPM) return > 0, and a stock that offers more than it should is cheap, i.e. undervalued."
+   },
+   {
+    "id": "c",
+    "text": "AI Solutions Company's stock is overvalued and its alpha is negative.",
+    "why": "Wrong. That is the case when the expected return is BELOW the required return."
+   },
+   {
+    "id": "d",
+    "text": "AI Solutions Company's stock is overvalued and its alpha is positive.",
+    "why": "Wrong. A positive alpha means the price is too low (undervalued), not too high."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: alpha is the difference between the return you expect from a stock and the return the CAPM says you should get for its risk. If you expect MORE than the required return, alpha is positive. A stock only offers an unusually high return if its price is too low today – so it is undervalued, and investors buying it push the price up until alpha is zero. Remember: positive alpha ↔ undervalued, above the SML; negative alpha ↔ overvalued, below the SML."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc08",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 8 – expected debt cost of capital"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Debt cost of capital"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Forst SA plans to issue bonds with a ten year maturity. The firm believes the bonds will have a B rating and can be issued at a yield-to-maturity (YTM) of 6%. The historical default probability of B rated bonds has been 5.5% and the expected loss rate in the event of a default has been 65%. Forst's expected debt cost of capital in percent and rounded to two digits is:",
+  "options": [
+   {
+    "id": "a",
+    "text": "0.5%",
+    "why": "Wrong. 0.5% = 6% − 5.5% forgets that only 65% is lost in a default."
+   },
+   {
+    "id": "b",
+    "text": "1.43%",
+    "why": "Wrong. 1.43% doesn't come out of the formula; the expected loss is 5.5% × 65% = 3.575%."
+   },
+   {
+    "id": "c",
+    "text": "2.15%",
+    "why": "Wrong. 2.15% doesn't come out of the formula; the correct value is 6% − 3.575% = 2.43%."
+   },
+   {
+    "id": "d",
+    "text": "2.43%",
+    "why": "Correct. r_D = YTM − p(default) × loss rate = 6% − 5.5% × 65% = 6% − 3.575% = 2.43%."
+   },
+   {
+    "id": "e",
+    "text": "5.5%",
+    "why": "Wrong. That is the default probability, not the cost of debt."
+   },
+   {
+    "id": "f",
+    "text": "5.75%",
+    "why": "Wrong. This subtracts far too little: the expected loss is 3.575 percentage points."
+   },
+   {
+    "id": "g",
+    "text": "6%",
+    "why": "Wrong. The YTM is the PROMISED return; with default risk the expected return is lower."
+   },
+   {
+    "id": "h",
+    "text": "9.58%",
+    "why": "Wrong. The expected loss must be subtracted from the yield, not added."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: the yield to maturity is what Forst PROMISES to pay. But B-rated firms sometimes default, and then lenders lose part of their money. The expected return for lenders (= Forst's debt cost of capital) is the promised yield minus the expected loss: 6% − 5.5% × 65% = 2.43%. Remember: r_D = YTM − probability of default × expected loss rate (on the formula sheet).",
+  "steps": [
+   {
+    "title": "Expected loss",
+    "lines": [
+     "5.5% × 65% = 3.575%"
+    ]
+   },
+   {
+    "title": "Debt cost of capital",
+    "why": "r_D = YTM − p × L (formula sheet).",
+    "lines": [
+     "6% − 3.575%"
+    ],
+    "result": "r_D = 2.43%"
+   }
+  ],
+  "pitfalls": [
+   "Using the YTM itself as the cost of debt.",
+   "Subtracting the full default probability (5.5%) instead of p × loss rate."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc09",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 9 – equity cost of capital equal to the market return"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "CAPM and beta"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Suppose the market portfolio has an expected return of 10% and a volatility of 20%. What would have to be true for Alphabet's equity cost of capital to be equal to 10%?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Alphabet stock would need to have a volatility that is above 20%.",
+    "why": "Wrong. Volatility includes diversifiable risk, which is not priced. What matters is beta."
+   },
+   {
+    "id": "b",
+    "text": "Alphabet stock would need to have a volatility that is equal to 20%.",
+    "why": "Wrong. Same volatility as the market does not mean the same systematic risk."
+   },
+   {
+    "id": "c",
+    "text": "Alphabet stock would need to have a volatility that is below 20%.",
+    "why": "Wrong. Volatility doesn't decide the cost of capital – beta does."
+   },
+   {
+    "id": "d",
+    "text": "Alphabet stock would need to have a beta that is above 1.",
+    "why": "Wrong. A beta above 1 gives a cost of capital ABOVE the market's 10%."
+   },
+   {
+    "id": "e",
+    "text": "Alphabet stock would need to have a beta that is equal 1.",
+    "why": "Correct. CAPM: r = r_f + β (10% − r_f). This equals 10% only if β = 1."
+   },
+   {
+    "id": "f",
+    "text": "Alphabet stock would need to have a beta that is below 1.",
+    "why": "Wrong. A beta below 1 gives a cost of capital BELOW 10%."
+   }
+  ],
+  "correct": [
+   "e"
+  ],
+  "explanation": "In plain words: under the CAPM, investors are only paid for systematic (market) risk, measured by beta – not for total volatility. A stock with β = 1 moves one-for-one with the market and therefore has the same expected return as the market: r_f + 1 × (10% − r_f) = 10%. Remember: same cost of capital as the market ⇔ beta = 1, whatever the volatility."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc10",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 10 – after-tax WACC"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Weighted average cost of capital"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Inditex S.A. has a market capitalization of EUR 130 billion and EUR 6 billion in debt outstanding. Suppose that Inditex's equity cost of capital is 12%, its (pre-tax) debt cost of capital is 5%, and the corporate tax rate is 25%. Inditex's after-tax weighted average cost of capital in percent and rounded to two decimals is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "11.69%",
+    "why": "Wrong. 11.69% is the pre-tax WACC (it forgets the tax shield on interest)."
+   },
+   {
+    "id": "b",
+    "text": "5%",
+    "why": "Wrong. That is the pre-tax cost of debt."
+   },
+   {
+    "id": "c",
+    "text": "11.64%",
+    "why": "Correct. 130/136 × 12% + 6/136 × 5% × (1 − 25%) = 11.47% + 0.17% = 11.64%."
+   },
+   {
+    "id": "d",
+    "text": "12%",
+    "why": "Wrong. That is the equity cost of capital; Inditex also has some (cheaper) debt."
+   },
+   {
+    "id": "e",
+    "text": "11.47%",
+    "why": "Wrong. That is only the equity part of the WACC (130/136 × 12%)."
+   },
+   {
+    "id": "f",
+    "text": "3.75%",
+    "why": "Wrong. That is the after-tax cost of debt, 5% × (1 − 25%)."
+   },
+   {
+    "id": "g",
+    "text": "None of the proposed values is close to the correct solution.",
+    "why": "Wrong. 11.64% is among the options."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: the WACC is the average cost of the money a firm uses, weighted by market values. Total value = 130 + 6 = EUR 136 billion. Equity is 95.6% of it and costs 12%; debt is 4.4% and costs 5%, but interest is tax-deductible, so its after-tax cost is 5% × 0.75 = 3.75%. WACC = 0.9559 × 12% + 0.0441 × 3.75% = 11.64%. Remember: r_WACC = E/V × r_E + D/V × r_D × (1 − τ).",
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "V = 130 + 6 = 136",
+     "E/V = 130/136 = 0.9559",
+     "D/V = 6/136 = 0.0441"
+    ]
+   },
+   {
+    "title": "After-tax WACC",
+    "why": "Formula sheet: r_WACC = E/V r_E + D/V r_D (1 − τ).",
+    "lines": [
+     "0.9559 × 12% + 0.0441 × 5% × 0.75",
+     "= 11.4706% + 0.1654%"
+    ],
+    "result": "WACC = 11.64%"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the (1 − τ) on the cost of debt (gives 11.69%).",
+   "Using D/E instead of D/V as the weight."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc11",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 11 – cost of capital in perfect markets"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L8",
+    "ref": "MM Proposition II and leverage"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Assuming perfect capital markets, which of the following statements is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When the cost of debt is lower than the cost of equity, leverage decreases a firm's cost of capital.",
+    "why": "Wrong. In a perfect market (MM) the WACC stays the same: cheaper debt is exactly offset by more expensive (riskier) equity."
+   },
+   {
+    "id": "b",
+    "text": "As a firm increases its debt-to-equity ratio, its equity beta increases, but its asset or unlevered beta tends to decrease.",
+    "why": "Wrong. The equity beta rises, but the asset beta depends only on the firm's assets and does NOT change with leverage."
+   },
+   {
+    "id": "c",
+    "text": "A firm's cost of capital depends on the assets of a firm and is equal to its equity cost of capital only if the firm is unlevered.",
+    "why": "Correct. The (pre-tax) WACC equals the unlevered cost of capital, set by the risk of the assets. Only without debt is it equal to the equity cost of capital."
+   },
+   {
+    "id": "d",
+    "text": "When a positive beta firm pays out a large amount of excess cash as a special dividend, the overall riskiness of its assets (including cash) will decrease.",
+    "why": "Wrong. Cash is risk-free (β = 0). Paying it out leaves a larger share of risky operating assets, so the asset beta INCREASES."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: in a perfect capital market (Modigliani–Miller), how a firm is financed doesn't change the value or the risk of its assets. So the firm's cost of capital (the WACC) is fixed by its assets. Adding debt just splits the same risk differently: equity becomes riskier and its cost rises, which exactly cancels the cheaper debt. Only when there is no debt is the firm's cost of capital the same as the equity cost of capital. Remember: in perfect markets r_WACC = r_U, independent of leverage."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc12",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 12 – do firms prefer debt?"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Debt and taxes in practice"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Do firms prefer debt financing over other sources of financing in practice?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, since interest expenses can be used to reduce the tax liability, firms generally prefer debt financing over other sources of internal and external financing.",
+    "why": "Wrong. The tax advantage is real, but in practice firms first use INTERNAL funds (retained earnings)."
+   },
+   {
+    "id": "b",
+    "text": "Yes, since interest expenses can be used to increase the tax liability, firms generally prefer debt financing over other sources of internal and external financing.",
+    "why": "Wrong. Interest REDUCES taxes – and firms don't prefer debt over internal funds."
+   },
+   {
+    "id": "c",
+    "text": "No, although interest expenses can be used to increase the tax liability, firms generally prefer internal sources of financing over external sources of financing.",
+    "why": "Wrong. Interest expenses reduce, not increase, the tax bill."
+   },
+   {
+    "id": "d",
+    "text": "No, although interest expenses can be used to reduce the tax liability, firms generally prefer internal sources of financing over external sources of financing.",
+    "why": "Correct. Debt saves taxes, but most investment is financed with retained earnings; external debt comes next and new equity last (pecking order)."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: interest on debt is tax-deductible, so debt has a tax advantage. Yet when you look at how firms actually finance themselves, most money comes from inside the firm – retained earnings. External financing (and especially new equity) is used much less. So firms do not simply prefer debt over everything else. Remember: interest reduces taxes, but firms mostly finance investment internally."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc14",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 14 – reason for a special dividend"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Special dividends and share repurchases"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The management of the listed company ESCP SE decides to pay a special dividend. What could be the reason for the special dividend?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To distribute excess liquidity and optimize the capital structure.",
+    "why": "Correct. A special dividend is a one-off payout of cash the firm doesn't need, which also moves the capital structure towards its target."
+   },
+   {
+    "id": "b",
+    "text": "To signal to investors that the management has identified promising investment projects for the company.",
+    "why": "Wrong. Paying out cash suggests the opposite: the firm has no better use for it right now."
+   },
+   {
+    "id": "c",
+    "text": "To smooth the dividend payments.",
+    "why": "Wrong. A one-off special dividend is the opposite of smoothing; regular dividends are smoothed."
+   },
+   {
+    "id": "d",
+    "text": "To pay out excess cash and reduce leverage.",
+    "why": "Wrong. Paying out cash makes net debt larger relative to equity – leverage goes UP, not down."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: a special dividend is a one-time extra payment, usually because the firm holds more cash than it needs. Paying it out returns the money to shareholders and reduces equity, so the capital structure moves closer to its target (more leverage). It does not signal great new projects (then the firm would keep the cash), it does not smooth dividends (it is a one-off), and it increases rather than reduces leverage. Remember: special dividend = one-off payout of excess cash."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p9-mc15",
+  "lecture": "l12",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Resit exam 2023/24 (Group A)",
+    "ref": "MC 15 – upside of a long call vs a long put"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L12",
+    "ref": "Option payoffs at expiration"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "What position has more upside potential: a long position in a call or a long position in a put? That is, in the best case, in which of these two positions would your gains be greater?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Upside potential is larger with a long put since the upside can be as large as the strike price.",
+    "why": "Wrong. A long put's gain is capped at the strike price (stock falls to 0), whereas a call's gain is unlimited."
+   },
+   {
+    "id": "b",
+    "text": "Upside potential is larger with a long call since the upside can be as large as the strike price.",
+    "why": "Wrong. The call wins, but its upside is NOT capped at the strike – the stock price has no upper limit."
+   },
+   {
+    "id": "c",
+    "text": "Upside potential is larger with a long put since the upside is unlimited.",
+    "why": "Wrong. The put's payoff is at most K (when the stock is worth 0)."
+   },
+   {
+    "id": "d",
+    "text": "Upside potential is larger with a long call since the upside is unlimited.",
+    "why": "Correct. Payoff of a long call = max(S − K, 0) grows without limit as the stock price rises."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: a call gives you the right to BUY at the strike price. The higher the stock goes, the more you earn – there is no ceiling. A put gives you the right to SELL at the strike price; the best that can happen is the stock falling to zero, so your gain is at most the strike price. Remember: long call → unlimited upside; long put → upside capped at K.",
+  "pitfalls": [
+   "Mixing up upside of a long put (capped at K) with that of a long call (unlimited)."
+  ]
+ }
+]
