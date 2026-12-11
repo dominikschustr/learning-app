@@ -1,483 +1,524 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l5-01",
-    "lecture": "l5",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Example: computing an alpha · Folie 16"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "rf = 4%, E(R_M) = 10%. Stock X has a beta of 1.2 and an expected return of 13%; stock Y has a beta of 0.5 and an expected return of 6%. Compute the required return and the alpha of each stock. Which would you buy, which sell? Report percentages with two decimals.",
-    "modelAnswer": "Required (CAPM) return: X = 4% + 1.2 × 6% = 11.2%, Y = 4% + 0.5 × 6% = 7%.\nα = E(R) − required: X = 13% − 11.2% = +1.8% → buy (above the SML); Y = 6% − 7% = −1% → sell / underweight (below the SML).\nJudge each stock against its own required return, never against the other stock.",
-    "keyPoints": [
-      "Required return X: 11.2 %",
-      "Alpha X: 1.8 %",
-      "Required return Y: 7 %",
-      "Alpha Y: -1 %"
-    ],
-    "results": [
-      {
-        "label": "Required return X",
-        "value": 11.2,
-        "unit": "%"
-      },
-      {
-        "label": "Alpha X",
-        "value": 1.8,
-        "unit": "%"
-      },
-      {
-        "label": "Required return Y",
-        "value": 7.0,
-        "unit": "%"
-      },
-      {
-        "label": "Alpha Y",
-        "value": -1.0,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Market risk premium",
-        "lines": [
-          "E(R_M) − rf = 10% − 4% = 6%"
-        ]
-      },
-      {
-        "title": "Required return of each stock (CAPM)",
-        "why": "The required return is what the stock must offer for its market risk (beta).",
-        "lines": [
-          "X: 4% + 1.2 × 6% = 4% + 7.2% = 11.20%",
-          "Y: 4% + 0.5 × 6% = 4% + 3.0% = 7.00%"
-        ]
-      },
-      {
-        "title": "Alpha of each stock",
-        "why": "Alpha = expected return − required return.",
-        "lines": [
-          "X: 13% − 11.2% = +1.80%",
-          "Y: 6% − 7% = −1.00%"
-        ],
-        "result": "α_X = +1.80%, α_Y = −1.00%"
-      },
-      {
-        "title": "Decision",
-        "why": "Positive alpha: the stock pays more than its risk requires (above the SML) → buy. Negative alpha: it pays less (below the SML) → sell or underweight.",
-        "result": "Buy X, sell Y"
-      }
-    ],
-    "pitfalls": [
-      "Comparing X's 13% with Y's 6% – each stock is judged against its own required return."
+ {
+  "type": "short",
+  "id": "cf-l5-01",
+  "lecture": "l5",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Example: computing an alpha · Folie 16"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "rf = 4%, E(R_M) = 10%. Stock X has a beta of 1.2 and an expected return of 13%; stock Y has a beta of 0.5 and an expected return of 6%. Compute the required return and the alpha of each stock. Which would you buy, which sell? Report percentages with two decimals.",
+  "modelAnswer": "Required (CAPM) return: X = 4% + 1.2 × 6% = 11.2%, Y = 4% + 0.5 × 6% = 7%.\nα = E(R) − required: X = 13% − 11.2% = +1.8% → buy (above the SML); Y = 6% − 7% = −1% → sell / underweight (below the SML).\nJudge each stock against its own required return, never against the other stock.",
+  "keyPoints": [
+   "Required return X: 11.2 %",
+   "Alpha X: 1.8 %",
+   "Required return Y: 7 %",
+   "Alpha Y: -1 %"
+  ],
+  "results": [
+   {
+    "label": "Required return X",
+    "value": 11.2,
+    "unit": "%"
+   },
+   {
+    "label": "Alpha X",
+    "value": 1.8,
+    "unit": "%"
+   },
+   {
+    "label": "Required return Y",
+    "value": 7.0,
+    "unit": "%"
+   },
+   {
+    "label": "Alpha Y",
+    "value": -1.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Market risk premium",
+    "lines": [
+     "E(R_M) − rf = 10% − 4% = 6%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-02",
-    "lecture": "l5",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "case",
-        "source": "Übungsblatt 2022/23",
-        "ref": "Part 3 · Exercise 6 – Fenway Corp."
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Fenway Corp. has a beta of 1.5. An analyst expects a return of 15% over the next year. The market risk premium is 8% and the risk-free rate 4%. What is the stock's alpha? Does the analyst consider the stock over- or undervalued? Report percentages with two decimals.",
-    "modelAnswer": "Required return = 4% + 1.5 × 8% = 16%.\nα = 15% − 16% = −1% < 0 → the stock pays less than its risk requires: it is overvalued (its price is too high).",
-    "keyPoints": [
-      "Required return: 16 %",
-      "Alpha: -1 %"
-    ],
-    "results": [
-      {
-        "label": "Required return",
-        "value": 16.0,
-        "unit": "%"
-      },
-      {
-        "label": "Alpha",
-        "value": -1.0,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Required return (CAPM)",
-        "why": "Here the market risk premium (8%) is given directly.",
-        "lines": [
-          "r = 4% + 1.5 × 8% = 4% + 12%"
-        ],
-        "result": "Required return = 16.00%"
-      },
-      {
-        "title": "Alpha",
-        "lines": [
-          "α = expected return − required return",
-          "α = 15% − 16%"
-        ],
-        "result": "Alpha = −1.00%"
-      },
-      {
-        "title": "Over- or undervalued?",
-        "why": "Negative alpha: the stock offers less than its risk requires. Investors would sell, so the price is too high today.",
-        "result": "Overvalued"
-      }
-    ],
-    "pitfalls": [
-      "Using 8% as E(R_M) and computing 4% + 1.5 × (8% − 4%).",
-      "Thinking a negative alpha means \"cheap\" – it means the price is too high."
+   },
+   {
+    "title": "Required return of each stock (CAPM)",
+    "why": "The required return is what the stock must offer for its market risk (beta).",
+    "lines": [
+     "X: 4% + 1.2 × 6% = 4% + 7.2% = 11.20%",
+     "Y: 4% + 0.5 × 6% = 4% + 3.0% = 7.00%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-03",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Example: computing an alpha · Folie 16"
-      }
+   },
+   {
+    "title": "Alpha of each stock",
+    "why": "Alpha = expected return − required return.",
+    "lines": [
+     "X: 13% − 11.2% = +1.80%",
+     "Y: 6% − 7% = −1.00%"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What are Zeta's expected return, required return and alpha? Report percentages with two decimals.",
-    "modelAnswer": "Expected return = (56.50 + 2.50)/52.00 − 1 = 13.46%.\nRequired return = 3% + 0.9 × 6.5% = 8.85%.\nα = 13.46% − 8.85% = 4.61% > 0 → investors want to buy.",
-    "keyPoints": [
-      "Expected return: 13.4615 %",
-      "Required return: 8.85 %",
-      "Alpha: 4.6115 %"
+    "result": "α_X = +1.80%, α_Y = −1.00%"
+   },
+   {
+    "title": "Decision",
+    "why": "Positive alpha: the stock pays more than its risk requires (above the SML) → buy. Negative alpha: it pays less (below the SML) → sell or underweight.",
+    "result": "Buy X, sell Y"
+   }
+  ],
+  "pitfalls": [
+   "Comparing X's 13% with Y's 6% – each stock is judged against its own required return."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-02",
+  "lecture": "l5",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "case",
+    "source": "Übungsblatt 2022/23",
+    "ref": "Part 3 · Exercise 6 – Fenway Corp."
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Fenway Corp. has a beta of 1.5. An analyst expects a return of 15% over the next year. The market risk premium is 8% and the risk-free rate 4%. What is the stock's alpha? Does the analyst consider the stock over- or undervalued? Report percentages with two decimals.",
+  "modelAnswer": "Required return = 4% + 1.5 × 8% = 16%.\nα = 15% − 16% = −1% < 0 → the stock pays less than its risk requires: it is overvalued (its price is too high).",
+  "keyPoints": [
+   "Required return: 16 %",
+   "Alpha: -1 %"
+  ],
+  "results": [
+   {
+    "label": "Required return",
+    "value": 16.0,
+    "unit": "%"
+   },
+   {
+    "label": "Alpha",
+    "value": -1.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Required return (CAPM)",
+    "why": "Here the market risk premium (8%) is given directly.",
+    "lines": [
+     "r = 4% + 1.5 × 8% = 4% + 12%"
     ],
-    "results": [
-      {
-        "label": "Expected return",
-        "value": 13.4615,
-        "unit": "%"
-      },
-      {
-        "label": "Required return",
-        "value": 8.85,
-        "unit": "%"
-      },
-      {
-        "label": "Alpha",
-        "value": 4.6115,
-        "unit": "%"
-      }
+    "result": "Required return = 16.00%"
+   },
+   {
+    "title": "Alpha",
+    "lines": [
+     "α = expected return − required return",
+     "α = 15% − 16%"
     ],
-    "case": "l5-zeta",
-    "steps": [
-      {
-        "title": "Expected return",
-        "why": "Return = (expected price in one year + dividend) / price today − 1.",
-        "lines": [
-          "E(R) = (56.50 + 2.50) / 52.00 − 1",
-          "E(R) = 59.00 / 52.00 − 1 = 1.1346 − 1"
-        ],
-        "result": "Expected return = 13.46%"
-      },
-      {
-        "title": "Required return (CAPM)",
-        "lines": [
-          "r = 3% + 0.9 × 6.5% = 3% + 5.85%"
-        ],
-        "result": "Required return = 8.85%"
-      },
-      {
-        "title": "Alpha",
-        "lines": [
-          "α = 13.46% − 8.85%"
-        ],
-        "result": "Alpha = +4.61% → investors want to buy"
-      }
+    "result": "Alpha = −1.00%"
+   },
+   {
+    "title": "Over- or undervalued?",
+    "why": "Negative alpha: the stock offers less than its risk requires. Investors would sell, so the price is too high today.",
+    "result": "Overvalued"
+   }
+  ],
+  "pitfalls": [
+   "Using 8% as E(R_M) and computing 4% + 1.5 × (8% − 4%).",
+   "Thinking a negative alpha means \"cheap\" – it means the price is too high."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-03",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Example: computing an alpha · Folie 16"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What are Zeta's expected return, required return and alpha? Report percentages with two decimals.",
+  "modelAnswer": "Expected return = (56.50 + 2.50)/52.00 − 1 = 13.46%.\nRequired return = 3% + 0.9 × 6.5% = 8.85%.\nα = 13.46% − 8.85% = 4.61% > 0 → investors want to buy.",
+  "keyPoints": [
+   "Expected return: 13.4615 %",
+   "Required return: 8.85 %",
+   "Alpha: 4.6115 %"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 13.4615,
+    "unit": "%"
+   },
+   {
+    "label": "Required return",
+    "value": 8.85,
+    "unit": "%"
+   },
+   {
+    "label": "Alpha",
+    "value": 4.6115,
+    "unit": "%"
+   }
+  ],
+  "case": "l5-zeta",
+  "steps": [
+   {
+    "title": "Expected return",
+    "why": "Return = (expected price in one year + dividend) / price today − 1.",
+    "lines": [
+     "E(R) = (56.50 + 2.50) / 52.00 − 1",
+     "E(R) = 59.00 / 52.00 − 1 = 1.1346 − 1"
     ],
-    "pitfalls": [
-      "Forgetting the dividend in the expected return."
+    "result": "Expected return = 13.46%"
+   },
+   {
+    "title": "Required return (CAPM)",
+    "lines": [
+     "r = 3% + 0.9 × 6.5% = 3% + 5.85%"
+    ],
+    "result": "Required return = 8.85%"
+   },
+   {
+    "title": "Alpha",
+    "lines": [
+     "α = 13.46% − 8.85%"
+    ],
+    "result": "Alpha = +4.61% → investors want to buy"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the dividend in the expected return."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-04",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Competition pushes alphas to zero · Folien 17–18"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Competition among investors pushes the alpha to zero. At what price today is Zeta's alpha exactly zero? Report the price with two decimals.",
+  "modelAnswer": "With the same expected payoff (56.50 + 2.50 = 59.00), the price must give exactly the required return:\nP₀ = 59.00/(1 + 8.85%) = 54.20.\nBuying pressure lifts the price from 52.00 to 54.20, which lowers the expected return to the required 8.85%.",
+  "keyPoints": [
+   "Price with alpha = 0 (EUR): 54.203 EUR"
+  ],
+  "results": [
+   {
+    "label": "Price with alpha = 0 (EUR)",
+    "value": 54.203032,
+    "unit": "EUR",
+    "tol": 0.02
+   }
+  ],
+  "case": "l5-zeta",
+  "steps": [
+   {
+    "title": "Idea",
+    "why": "Investors buy Zeta until the alpha is gone. The expected payoff in one year stays the same (59.00); only today's price rises. Alpha = 0 means the expected return equals exactly the required return of 8.85%.",
+    "lines": [
+     "Expected payoff = 56.50 + 2.50 = 59.00"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-04",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Competition pushes alphas to zero · Folien 17–18"
-      }
+   },
+   {
+    "title": "Discount the payoff at the required return",
+    "lines": [
+     "P₀ × (1 + 8.85%) = 59.00",
+     "P₀ = 59.00 / 1.0885"
     ],
-    "verb": "calculate",
-    "prompt": "(b) Competition among investors pushes the alpha to zero. At what price today is Zeta's alpha exactly zero? Report the price with two decimals.",
-    "modelAnswer": "With the same expected payoff (56.50 + 2.50 = 59.00), the price must give exactly the required return:\nP₀ = 59.00/(1 + 8.85%) = 54.20.\nBuying pressure lifts the price from 52.00 to 54.20, which lowers the expected return to the required 8.85%.",
-    "keyPoints": [
-      "Price with alpha = 0 (EUR): 54.203 EUR"
+    "result": "Price with alpha = 0: EUR 54.20"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "59.00 / 54.20 − 1 = 8.85% ✓"
     ],
-    "results": [
-      {
-        "label": "Price with alpha = 0 (EUR)",
-        "value": 54.203032,
-        "unit": "EUR",
-        "tol": 0.02
-      }
-    ],
-    "case": "l5-zeta",
-    "steps": [
-      {
-        "title": "Idea",
-        "why": "Investors buy Zeta until the alpha is gone. The expected payoff in one year stays the same (59.00); only today's price rises. Alpha = 0 means the expected return equals exactly the required return of 8.85%.",
-        "lines": [
-          "Expected payoff = 56.50 + 2.50 = 59.00"
-        ]
-      },
-      {
-        "title": "Discount the payoff at the required return",
-        "lines": [
-          "P₀ × (1 + 8.85%) = 59.00",
-          "P₀ = 59.00 / 1.0885"
-        ],
-        "result": "Price with alpha = 0: EUR 54.20"
-      },
-      {
-        "title": "Check",
-        "lines": [
-          "59.00 / 54.20 − 1 = 8.85% ✓"
-        ],
-        "why": "The price rises from 52.00 to 54.20, which pushes the expected return down to the required 8.85%."
-      }
-    ],
-    "pitfalls": [
-      "Discounting only the price (56.50) and forgetting the dividend."
+    "why": "The price rises from 52.00 to 54.20, which pushes the expected return down to the required 8.85%."
+   }
+  ],
+  "pitfalls": [
+   "Discounting only the price (56.50) and forgetting the dividend."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-05",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Trading on news: takeover offers · Folien 31–32"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Target SA trades at EUR 25.00. A bidder announces an offer of EUR 34.00 per share, and Target's price jumps to EUR 31.30 the same day. If the deal fails, the price falls back to EUR 25.00. What probability of success does the market price imply? Why is the 2.70 gap not a free lunch?",
+  "modelAnswer": "After the announcement, Target's price reflects the two possible outcomes weighted by their probabilities: success (price 34.00) or failure (price back to 25.00).\n31.30 = p × 34.00 + (1 − p) × 25.00 → 6.30 = p × 9.00 → p = 70.00%.\nThe market thus prices in a 70% chance that the deal succeeds. The price jumped immediately on the announcement – public news is incorporated into prices at once, as the efficient market hypothesis predicts.\nThe gap of 34.00 − 31.30 = 2.70 is not a free lunch: buying at 31.30 earns +2.70 if the deal succeeds (70%), but loses 6.30 if it fails (30%). The expected gain is roughly zero (0.7 × 2.70 − 0.3 × 6.30 = 0); the spread is compensation for bearing the deal risk (merger arbitrage is risky), not a riskless profit.",
+  "keyPoints": [
+   "Implied probability of success: 70 %"
+  ],
+  "results": [
+   {
+    "label": "Implied probability of success",
+    "value": 70.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Set up the price as an expected value",
+    "why": "After the announcement, the price is the probability-weighted value of the two outcomes: success (34.00) or failure (25.00).",
+    "lines": [
+     "31.30 = p × 34.00 + (1 − p) × 25.00"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-05",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Trading on news: takeover offers · Folien 31–32"
-      }
+   },
+   {
+    "title": "Solve for p",
+    "lines": [
+     "31.30 = 25.00 + p × (34.00 − 25.00)",
+     "6.30 = p × 9.00",
+     "p = 6.30 / 9.00"
     ],
-    "verb": "calculate",
-    "prompt": "Target SA trades at EUR 25.00. A bidder announces an offer of EUR 34.00 per share, and Target's price jumps to EUR 31.30 the same day. If the deal fails, the price falls back to EUR 25.00. What probability of success does the market price imply? Why is the 2.70 gap not a free lunch?",
-    "modelAnswer": "31.30 = p × 34.00 + (1 − p) × 25.00 → p = 6.30/9.00 = 70.00%.\nPublic news is priced at once. The remaining gap of 2.70 compensates for the risk that the deal fails; buying at 31.30 is not a riskless gain.",
-    "keyPoints": [
-      "Implied probability of success: 70 %"
+    "result": "Implied probability of success = 70.00%"
+   },
+   {
+    "title": "Why the 2.70 gap is no free lunch",
+    "why": "The gap 34.00 − 31.30 = 2.70 is the reward for bearing the risk that the deal fails (then you lose 6.30 per share). Public news is priced at once."
+   }
+  ],
+  "pitfalls": [
+   "Computing 31.30 / 34.00 = 92% – that ignores the price after a failed deal."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-06",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Do fund managers have skill? · Folien 33–35"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A mutual fund earned 9.4% per year before fees. Its beta is 1.1, the risk-free rate 2% and the market risk premium 6%. The fund charges fees of 1.2% per year. Compute the fund's gross alpha (before fees) and net alpha (after fees). Report percentages with two decimals.",
+  "modelAnswer": "Required return = 2% + 1.1 × 6% = 8.6%.\nGross α = 9.4% − 8.6% = 0.80% → the manager has some skill.\nNet α = 0.80% − 1.2% = -0.40% → investors only earn the net alpha and lose compared with an index fund. This matches the evidence: positive gross, slightly negative net alpha on average.",
+  "keyPoints": [
+   "Gross alpha: 0.8 %",
+   "Net alpha: -0.4 %"
+  ],
+  "results": [
+   {
+    "label": "Gross alpha",
+    "value": 0.8,
+    "unit": "%"
+   },
+   {
+    "label": "Net alpha",
+    "value": -0.4,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Required return of the fund (CAPM)",
+    "lines": [
+     "r = 2% + 1.1 × 6% = 2% + 6.6%"
     ],
-    "results": [
-      {
-        "label": "Implied probability of success",
-        "value": 70.0,
-        "unit": "%"
-      }
+    "result": "Required return = 8.60%"
+   },
+   {
+    "title": "Gross alpha (before fees)",
+    "lines": [
+     "α_gross = 9.4% − 8.6%"
     ],
-    "steps": [
-      {
-        "title": "Set up the price as an expected value",
-        "why": "After the announcement, the price is the probability-weighted value of the two outcomes: success (34.00) or failure (25.00).",
-        "lines": [
-          "31.30 = p × 34.00 + (1 − p) × 25.00"
-        ]
-      },
-      {
-        "title": "Solve for p",
-        "lines": [
-          "31.30 = 25.00 + p × (34.00 − 25.00)",
-          "6.30 = p × 9.00",
-          "p = 6.30 / 9.00"
-        ],
-        "result": "Implied probability of success = 70.00%"
-      },
-      {
-        "title": "Why the 2.70 gap is no free lunch",
-        "why": "The gap 34.00 − 31.30 = 2.70 is the reward for bearing the risk that the deal fails (then you lose 6.30 per share). Public news is priced at once."
-      }
+    "result": "Gross alpha = +0.80% → the manager has some skill"
+   },
+   {
+    "title": "Net alpha (after fees)",
+    "why": "Investors only receive the return after fees.",
+    "lines": [
+     "α_net = 0.80% − 1.20%"
     ],
-    "pitfalls": [
-      "Computing 31.30 / 34.00 = 92% – that ignores the price after a failed deal."
+    "result": "Net alpha = −0.40%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The skill is fully eaten by the fees: investors would do better in an index fund. This matches the evidence on mutual funds – slightly positive gross, slightly negative net alpha on average."
+   }
+  ],
+  "pitfalls": [
+   "Subtracting the fee from the required return instead of from the fund return."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-07",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "If beta is not enough: more factors · Folie 41"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A stock has the following factor betas: market 1.1, size (small minus big) 0.4, value (high minus low) 0.3, momentum (winners minus losers) −0.1. The factor premiums are 5%, 2.5%, 3% and 6%; the risk-free rate is 3%. Compute the required return with the four-factor model and with the CAPM (market beta only). Report percentages with two decimals.",
+  "modelAnswer": "Four factors: 3% + 1.1 × 5% + 0.4 × 2.5% + 0.3 × 3% − 0.1 × 6% = 3% + 5.5% + 1% + 0.9% − 0.6% = 9.80%.\nCAPM: 3% + 1.1 × 5% = 8.50%.\nThe extra factors capture the size, value and momentum patterns the CAPM misses.",
+  "keyPoints": [
+   "Four-factor required return: 9.8 %",
+   "CAPM required return: 8.5 %"
+  ],
+  "results": [
+   {
+    "label": "Four-factor required return",
+    "value": 9.8,
+    "unit": "%"
+   },
+   {
+    "label": "CAPM required return",
+    "value": 8.5,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Four-factor model",
+    "why": "Required return = rf + sum of (factor beta × factor premium). A negative beta (momentum) lowers the required return.",
+    "lines": [
+     "Market: 1.1 × 5% = 5.5%",
+     "Size: 0.4 × 2.5% = 1.0%",
+     "Value: 0.3 × 3% = 0.9%",
+     "Momentum: −0.1 × 6% = −0.6%",
+     "r = 3% + 5.5% + 1.0% + 0.9% − 0.6%"
+    ],
+    "result": "Four-factor required return = 9.80%"
+   },
+   {
+    "title": "CAPM (market only)",
+    "lines": [
+     "r = 3% + 1.1 × 5% = 3% + 5.5%"
+    ],
+    "result": "CAPM required return = 8.50%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The difference (1.3 percentage points) comes from the size, value and momentum exposures that the CAPM ignores."
+   }
+  ],
+  "pitfalls": [
+   "Adding the momentum term with a plus sign."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-08",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Every buyer needs a seller (Jérôme) · Folien 19–21"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Explain why the average investor earns an alpha of zero, and how an uninformed investor can guarantee herself a non-negative alpha.",
+  "modelAnswer": "Why the average alpha is zero: all investors together hold all shares, i.e. the market portfolio. The value-weighted average of all investors' returns is therefore the market return, and the average alpha (return relative to the market) must be zero. Trading is a zero-sum game relative to the market: every buyer needs a seller. If an informed investor earns a positive alpha by buying an underpriced stock, the investor who sold it earns a negative alpha of the same size. Before fees, gains and losses cancel; after trading costs and fees, the average active investor even earns a negative alpha.\nHow an uninformed investor guarantees a non-negative alpha: simply hold the market portfolio, e.g. through a low-cost index fund or ETF. She then earns exactly the market return, so her alpha is zero, whatever other investors know or do – she cannot be exploited by better-informed traders, because she never trades on her own (possibly wrong) views. She only risks a negative alpha if she deviates from the market portfolio (e.g. by stock picking, trading on biases or paying high fees).",
+  "keyPoints": [
+   "All investors together hold the market → average alpha = 0",
+   "Every buyer needs a seller: +α for one is −α for another",
+   "Hold the market portfolio / index fund → α = 0",
+   "Losses only from deviating from the market or fees"
+  ],
+  "steps": [
+   {
+    "title": "All investors together hold the market",
+    "why": "Every share outstanding is held by someone, so the aggregate portfolio of all investors is the market portfolio.",
+    "lines": [
+     "Value-weighted average return of all investors = market return",
+     "→ average alpha = 0"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-06",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Do fund managers have skill? · Folien 33–35"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A mutual fund earned 9.4% per year before fees. Its beta is 1.1, the risk-free rate 2% and the market risk premium 6%. The fund charges fees of 1.2% per year. Compute the fund's gross alpha (before fees) and net alpha (after fees). Report percentages with two decimals.",
-    "modelAnswer": "Required return = 2% + 1.1 × 6% = 8.6%.\nGross α = 9.4% − 8.6% = 0.80% → the manager has some skill.\nNet α = 0.80% − 1.2% = -0.40% → investors only earn the net alpha and lose compared with an index fund. This matches the evidence: positive gross, slightly negative net alpha on average.",
-    "keyPoints": [
-      "Gross alpha: 0.8 %",
-      "Net alpha: -0.4 %"
-    ],
-    "results": [
-      {
-        "label": "Gross alpha",
-        "value": 0.8,
-        "unit": "%"
-      },
-      {
-        "label": "Net alpha",
-        "value": -0.4,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Required return of the fund (CAPM)",
-        "lines": [
-          "r = 2% + 1.1 × 6% = 2% + 6.6%"
-        ],
-        "result": "Required return = 8.60%"
-      },
-      {
-        "title": "Gross alpha (before fees)",
-        "lines": [
-          "α_gross = 9.4% − 8.6%"
-        ],
-        "result": "Gross alpha = +0.80% → the manager has some skill"
-      },
-      {
-        "title": "Net alpha (after fees)",
-        "why": "Investors only receive the return after fees.",
-        "lines": [
-          "α_net = 0.80% − 1.20%"
-        ],
-        "result": "Net alpha = −0.40%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "The skill is fully eaten by the fees: investors would do better in an index fund. This matches the evidence on mutual funds – slightly positive gross, slightly negative net alpha on average."
-      }
-    ],
-    "pitfalls": [
-      "Subtracting the fee from the required return instead of from the fund return."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-07",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "If beta is not enough: more factors · Folie 41"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A stock has the following factor betas: market 1.1, size (small minus big) 0.4, value (high minus low) 0.3, momentum (winners minus losers) −0.1. The factor premiums are 5%, 2.5%, 3% and 6%; the risk-free rate is 3%. Compute the required return with the four-factor model and with the CAPM (market beta only). Report percentages with two decimals.",
-    "modelAnswer": "Four factors: 3% + 1.1 × 5% + 0.4 × 2.5% + 0.3 × 3% − 0.1 × 6% = 3% + 5.5% + 1% + 0.9% − 0.6% = 9.80%.\nCAPM: 3% + 1.1 × 5% = 8.50%.\nThe extra factors capture the size, value and momentum patterns the CAPM misses.",
-    "keyPoints": [
-      "Four-factor required return: 9.8 %",
-      "CAPM required return: 8.5 %"
-    ],
-    "results": [
-      {
-        "label": "Four-factor required return",
-        "value": 9.8,
-        "unit": "%"
-      },
-      {
-        "label": "CAPM required return",
-        "value": 8.5,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Four-factor model",
-        "why": "Required return = rf + sum of (factor beta × factor premium). A negative beta (momentum) lowers the required return.",
-        "lines": [
-          "Market: 1.1 × 5% = 5.5%",
-          "Size: 0.4 × 2.5% = 1.0%",
-          "Value: 0.3 × 3% = 0.9%",
-          "Momentum: −0.1 × 6% = −0.6%",
-          "r = 3% + 5.5% + 1.0% + 0.9% − 0.6%"
-        ],
-        "result": "Four-factor required return = 9.80%"
-      },
-      {
-        "title": "CAPM (market only)",
-        "lines": [
-          "r = 3% + 1.1 × 5% = 3% + 5.5%"
-        ],
-        "result": "CAPM required return = 8.50%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "The difference (1.3 percentage points) comes from the size, value and momentum exposures that the CAPM ignores."
-      }
-    ],
-    "pitfalls": [
-      "Adding the momentum term with a plus sign."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-08",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Every buyer needs a seller (Jérôme) · Folien 19–21"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "Explain why the average investor earns an alpha of zero, and how an uninformed investor can guarantee herself a non-negative alpha.",
-    "modelAnswer": "All investors together hold the market portfolio, so the value-weighted average of their returns is the market return: the average alpha is zero. Every buyer needs a seller – one investor's positive alpha is another investor's negative alpha. An uninformed investor simply holds the market portfolio (index fund/ETF): she earns the market return, an alpha of zero, whatever the others know or do, at low fees. She only loses if she moves away from the market (e.g. trades on mistakes or pays high fees).",
-    "keyPoints": [
-      "All investors together hold the market → average alpha = 0",
-      "Every buyer needs a seller: +α for one is −α for another",
-      "Hold the market portfolio / index fund → α = 0",
-      "Losses only from deviating from the market or fees"
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l5-09",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Behavioral biases · Folien 25–29"
-      },
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 7 – disposition effect"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "Define the disposition effect and explain under which condition behavioral biases of individual investors move market prices.",
-    "modelAnswer": "Disposition effect: investors sell winners too early and hold on to losers too long (they are about twice as likely to sell at a gain; the losers they keep do worse). Individual, random mistakes cancel out across investors and do not move prices. Prices are affected only if many investors make the same mistake (systematic, persistent biases such as the disposition effect, attention/mood effects or herding) and informed investors cannot fully trade against it.",
-    "keyPoints": [
-      "Sell winners too early, hold losers too long",
-      "Random individual mistakes cancel out",
-      "Systematic biases shared by many investors move prices",
-      "Only if informed traders cannot fully correct them"
-    ]
-  }
+   },
+   {
+    "title": "Zero-sum game",
+    "why": "Every trade has a buyer and a seller. A positive alpha for one investor (bought an underpriced stock) is a negative alpha for the one who sold it. After fees and trading costs, the average active investor's alpha is even negative."
+   },
+   {
+    "title": "Strategy for the uninformed investor",
+    "why": "Hold the market portfolio (index fund / ETF) and do not trade on own views. She earns the market return – alpha exactly zero – regardless of what informed investors do, and pays low fees.",
+    "result": "Guaranteed alpha of zero (non-negative)"
+   },
+   {
+    "title": "When she would lose",
+    "why": "Only by deviating from the market: picking stocks without an information advantage, trading on biases, or paying high fees."
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l5-09",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Behavioral biases · Folien 25–29"
+   },
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 7 – disposition effect"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Define the disposition effect and explain under which condition behavioral biases of individual investors move market prices.",
+  "modelAnswer": "Disposition effect: the tendency of investors to sell stocks that have gained in value (winners) too early and to hold on to stocks that have lost value (losers) too long. Investors are reluctant to \"realise\" a loss (regret, mental accounting, prospect theory) and like to lock in gains. Empirically, investors are about 1.5–2 times more likely to sell a winner than a loser – even though the losers they keep subsequently perform worse than the winners they sell, and selling losers would even save taxes.\nWhen do individual biases move market prices?\n• If mistakes are random and independent across investors (some buy too much, others too little), they cancel out in aggregate and do not affect prices.\n• Prices are only affected if biases are systematic: many investors make the same mistake in the same direction at the same time – e.g. the disposition effect, overreaction to attention-grabbing news, mood effects (weather, sports results) or herding.\n• And informed (rational) investors must be unable to fully trade against the resulting mispricing, e.g. because arbitrage is risky or costly, capital is limited or short selling is restricted. Otherwise they would buy underpriced and sell overpriced stocks until prices are correct again.",
+  "keyPoints": [
+   "Sell winners too early, hold losers too long",
+   "Random individual mistakes cancel out",
+   "Systematic biases shared by many investors move prices",
+   "Only if informed traders cannot fully correct them"
+  ],
+  "steps": [
+   {
+    "title": "Definition of the disposition effect",
+    "why": "Investors sell winners too early and hold losers too long, because they dislike realising losses (regret, prospect theory). Empirically, winners are sold much more often than losers, although the kept losers perform worse afterwards."
+   },
+   {
+    "title": "Random mistakes cancel out",
+    "why": "If some investors err in one direction and others in the opposite direction, their trades offset each other and prices are unaffected."
+   },
+   {
+    "title": "Condition 1: systematic biases",
+    "why": "Prices move only if many investors make the same mistake at the same time (disposition effect, attention and mood effects, herding)."
+   },
+   {
+    "title": "Condition 2: limits to arbitrage",
+    "why": "Informed investors must be unable to fully correct the mispricing – arbitrage is risky, costly or constrained (capital, short-selling limits)."
+   }
+  ]
+ }
 ]

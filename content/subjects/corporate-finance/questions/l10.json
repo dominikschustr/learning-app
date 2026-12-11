@@ -1,716 +1,742 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l10-01",
-    "lecture": "l10",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Dividend ratios · Folie 19"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Price reaction when a stock goes ex-dividend · Folien 25–26"
-      }
+ {
+  "type": "short",
+  "id": "cf-l10-01",
+  "lecture": "l10",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Dividend ratios · Folie 19"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Price reaction when a stock goes ex-dividend · Folien 25–26"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A share trades at EUR 50 the day before it goes ex-dividend. The firm pays a dividend of EUR 2.50 per share; its earnings per share are EUR 4. In a perfect market, what is the share price on the ex-dividend date? What are the dividend yield (on the cum-dividend price) and the payout ratio?",
+  "modelAnswer": "P_ex = P_cum − Div = 50 − 2.50 = EUR 47.50 – the shareholder keeps 47.50 + 2.50 = 50.\nDividend yield = 2.50 / 50 = 5.00%. Payout ratio = 2.50 / 4 = 62.50%.",
+  "keyPoints": [
+   "Ex-dividend price (EUR): 47.5 EUR",
+   "Dividend yield: 5 %",
+   "Payout ratio: 62.5 %"
+  ],
+  "results": [
+   {
+    "label": "Ex-dividend price (EUR)",
+    "value": 47.5,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "Dividend yield",
+    "value": 5.0,
+    "unit": "%"
+   },
+   {
+    "label": "Payout ratio",
+    "value": 62.5,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "What changes on the ex-dividend date",
+    "why": "Whoever owns the share before the ex-dividend date receives the dividend; whoever buys on or after it does not. The day before, the price of EUR 50 therefore pays for two things: the share and the claim to EUR 2.50 in cash.",
+    "lines": [
+     "Cum-dividend: share + dividend claim = 50",
+     "Ex-dividend: share only"
     ],
-    "verb": "calculate",
-    "prompt": "A share trades at EUR 50 the day before it goes ex-dividend. The firm pays a dividend of EUR 2.50 per share; its earnings per share are EUR 4. In a perfect market, what is the share price on the ex-dividend date? What are the dividend yield (on the cum-dividend price) and the payout ratio?",
-    "modelAnswer": "P_ex = P_cum − Div = 50 − 2.50 = EUR 47.50 – the shareholder keeps 47.50 + 2.50 = 50.\nDividend yield = 2.50 / 50 = 5.00%. Payout ratio = 2.50 / 4 = 62.50%.",
-    "keyPoints": [
-      "Ex-dividend price (EUR): 47.5 EUR",
-      "Dividend yield: 5 %",
-      "Payout ratio: 62.5 %"
+    "result": ""
+   },
+   {
+    "title": "Ex-dividend price",
+    "why": "In a perfect market the price falls by exactly the dividend. If it fell by less, you could buy the day before, collect the dividend and sell the day after at a profit; if it fell by more, the opposite trade would pay.",
+    "lines": [
+     "P_ex = P_cum − Div",
+     "P_ex = 50 − 2.50 = 47.50",
+     "Check – shareholder wealth: 47.50 (share) + 2.50 (cash) = 50, unchanged"
     ],
-    "results": [
-      {
-        "label": "Ex-dividend price (EUR)",
-        "value": 47.5,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "Dividend yield",
-        "value": 5.0,
-        "unit": "%"
-      },
-      {
-        "label": "Payout ratio",
-        "value": 62.5,
-        "unit": "%"
-      }
+    "result": "P_ex = EUR 47.50"
+   },
+   {
+    "title": "Dividend yield",
+    "why": "The dividend yield relates the dividend to the price you pay for the share. The question asks for the cum-dividend price, i.e. EUR 50.",
+    "lines": [
+     "Dividend yield = Div / P_cum",
+     "Dividend yield = 2.50 / 50 = 0.05"
     ],
-    "steps": [
-      {
-        "title": "What changes on the ex-dividend date",
-        "why": "Whoever owns the share before the ex-dividend date receives the dividend; whoever buys on or after it does not. The day before, the price of EUR 50 therefore pays for two things: the share and the claim to EUR 2.50 in cash.",
-        "lines": [
-          "Cum-dividend: share + dividend claim = 50",
-          "Ex-dividend: share only"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Ex-dividend price",
-        "why": "In a perfect market the price falls by exactly the dividend. If it fell by less, you could buy the day before, collect the dividend and sell the day after at a profit; if it fell by more, the opposite trade would pay.",
-        "lines": [
-          "P_ex = P_cum − Div",
-          "P_ex = 50 − 2.50 = 47.50",
-          "Check – shareholder wealth: 47.50 (share) + 2.50 (cash) = 50, unchanged"
-        ],
-        "result": "P_ex = EUR 47.50"
-      },
-      {
-        "title": "Dividend yield",
-        "why": "The dividend yield relates the dividend to the price you pay for the share. The question asks for the cum-dividend price, i.e. EUR 50.",
-        "lines": [
-          "Dividend yield = Div / P_cum",
-          "Dividend yield = 2.50 / 50 = 0.05"
-        ],
-        "result": "Dividend yield = 5.00%"
-      },
-      {
-        "title": "Payout ratio",
-        "why": "The payout ratio is the share of earnings paid out as dividend; the rest is retained in the firm.",
-        "lines": [
-          "Payout ratio = Div / EPS",
-          "Payout ratio = 2.50 / 4 = 0.625",
-          "Retained per share = 4 − 2.50 = 1.50 (37.5%)"
-        ],
-        "result": "Payout ratio = 62.50%"
-      }
+    "result": "Dividend yield = 5.00%"
+   },
+   {
+    "title": "Payout ratio",
+    "why": "The payout ratio is the share of earnings paid out as dividend; the rest is retained in the firm.",
+    "lines": [
+     "Payout ratio = Div / EPS",
+     "Payout ratio = 2.50 / 4 = 0.625",
+     "Retained per share = 4 − 2.50 = 1.50 (37.5%)"
     ],
-    "pitfalls": [
-      "Letting the price fall on the payment date – it falls on the ex-dividend date.",
-      "Using the ex-dividend price for the yield (2.50 / 47.50 = 5.26%) – the question asks for the cum-dividend price.",
-      "Inverting the payout ratio (4 / 2.50 = 160%) – it is dividend over earnings.",
-      "Thinking shareholders lose EUR 2.50: the price drop is exactly offset by the cash they receive."
+    "result": "Payout ratio = 62.50%"
+   }
+  ],
+  "pitfalls": [
+   "Letting the price fall on the payment date – it falls on the ex-dividend date.",
+   "Using the ex-dividend price for the yield (2.50 / 47.50 = 5.26%) – the question asks for the cum-dividend price.",
+   "Inverting the payout ratio (4 / 2.50 = 160%) – it is dividend over earnings.",
+   "Thinking shareholders lose EUR 2.50: the price drop is exactly offset by the cash they receive."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-02",
+  "lecture": "l10",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Comparison of dividends and share repurchases · Folien 30–33"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Quiz · Folien 65–66"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is Sunvale's share price after a dividend of the whole EUR 15m? (b) If it repurchases shares for EUR 15m instead, how many shares does it buy (in millions), and what is the share price afterwards?",
+  "modelAnswer": "(a) Dividend 15/5 = EUR 3 per share → price 30 − 3 = EUR 27, still 5m shares (equity 135).\n(b) The buyback is at EUR 30: 15/30 = 0.5m shares → 4.5m shares remain, worth 135/4.5 = EUR 30.\nA dividend lowers the price, a repurchase lowers the number of shares.",
+  "keyPoints": [
+   "(a) Price after the dividend (EUR): 27 EUR",
+   "(b) Shares repurchased (m): 0.5 m",
+   "(b) Price after the repurchase (EUR): 30 EUR"
+  ],
+  "results": [
+   {
+    "label": "(a) Price after the dividend (EUR)",
+    "value": 27,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "(b) Shares repurchased (m)",
+    "value": 0.5,
+    "unit": "m",
+    "tol": 0.005
+   },
+   {
+    "label": "(b) Price after the repurchase (EUR)",
+    "value": 30,
+    "unit": "EUR",
+    "tol": 0.01
+   }
+  ],
+  "case": "l10-sunvale",
+  "steps": [
+   {
+    "title": "Split today's equity value",
+    "why": "Before the payout the share price of EUR 30 stands for two things: the operating business and the spare cash. Splitting the value shows what leaves the firm with the payout.",
+    "lines": [
+     "Cash per share = 15 / 5 = 3",
+     "Operating business = 150 − 15 = 135, per share 135 / 5 = 27"
+    ],
+    "table": {
+     "head": [
+      "",
+      "Total (EUR m)",
+      "Per share (EUR)"
+     ],
+     "rows": [
+      [
+       "Operating business",
+       "135",
+       "27"
+      ],
+      [
+       "Spare cash",
+       "15",
+       "3"
+      ],
+      [
+       "Equity",
+       "150",
+       "30"
+      ]
+     ]
+    },
+    "result": "EUR 30 = EUR 27 business + EUR 3 cash per share"
+   },
+   {
+    "title": "(a) Dividend of EUR 15m",
+    "why": "The cash goes to the shareholders, the number of shares stays at 5 million. Only the business is left in the firm.",
+    "lines": [
+     "Div = 15m / 5m shares = 3 per share",
+     "Equity after = 150 − 15 = 135",
+     "P = 135 / 5 = 27  (= 30 − 3)",
+     "Shareholder wealth: 27 + 3 = 30"
+    ],
+    "result": "(a) Price after the dividend = EUR 27"
+   },
+   {
+    "title": "(b) How many shares are bought back",
+    "why": "In a perfect market the firm buys at the fair price of EUR 30 – the announcement does not move the price, because paying out cash that earns only the market rate has zero NPV.",
+    "lines": [
+     "Shares repurchased = 15m / 30 = 0.5m",
+     "Shares left = 5m − 0.5m = 4.5m"
+    ],
+    "result": "(b) 0.5 million shares repurchased"
+   },
+   {
+    "title": "(b) Price after the repurchase",
+    "why": "Cash and shares fall in the same proportion (both by 10%), so the value per share does not change.",
+    "lines": [
+     "Equity after = 150 − 15 = 135",
+     "P = 135 / 4.5 = 30"
+    ],
+    "result": "(b) Price after the repurchase = EUR 30"
+   },
+   {
+    "title": "Compare the two payouts",
+    "why": "Modigliani–Miller: in perfect markets the form of the payout does not matter for shareholder wealth. A dividend lowers the price, a repurchase lowers the number of shares.",
+    "lines": [],
+    "table": {
+     "head": [
+      "",
+      "Dividend",
+      "Repurchase"
+     ],
+     "rows": [
+      [
+       "Price after",
+       "27",
+       "30"
+      ],
+      [
+       "Shares outstanding",
+       "5.0m",
+       "4.5m"
+      ],
+      [
+       "Wealth per original share",
+       "27 + 3 cash = 30",
+       "30 (kept) or 30 cash (sold)"
+      ]
+     ]
+    },
+    "result": "Both payouts leave every shareholder with EUR 30 per share"
+   }
+  ],
+  "pitfalls": [
+   "'Fewer shares, so the price must rise' – the firm also has less cash, the effects cancel exactly.",
+   "Dividing the old equity by the new number of shares (150 / 4.5 = 33.33) – the EUR 15m cash has left the firm.",
+   "Repurchasing at the post-dividend price of EUR 27 (15 / 27 = 0.56m shares) – the buyback happens at EUR 30.",
+   "Concluding that the dividend makes shareholders poorer: they hold EUR 27 in shares plus EUR 3 in cash."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-03",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "A shareholder's wealth in both cases · Folien 34–35"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Homemade dividends · Folie 43"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You own 2,000 Sunvale shares. (a) What is your wealth (shares plus cash) after the dividend? (b) Under the repurchase you want the same EUR 6,000 of cash as with the dividend: how many shares do you sell? (c) Under the dividend you would rather have no cash: how many shares do you buy by reinvesting it?",
+  "modelAnswer": "(a) 2,000 × 27 + 2,000 × 3 = 54,000 + 6,000 = EUR 60,000 – the same as before (2,000 × 30).\n(b) Homemade dividend: sell 6,000 / 30 = 200 shares → 1,800 × 30 + 6,000 = 60,000.\n(c) Reinvest: 6,000 / 27 = 222.22 shares → 2,222.22 × 27 = 60,000.\nAny payout can be turned into any other at home.",
+  "keyPoints": [
+   "(a) Wealth after the dividend (EUR): 60000 EUR",
+   "(b) Shares to sell: 200",
+   "(c) Shares bought by reinvesting: 222.22"
+  ],
+  "results": [
+   {
+    "label": "(a) Wealth after the dividend (EUR)",
+    "value": 60000,
+    "unit": "EUR",
+    "tol": 1
+   },
+   {
+    "label": "(b) Shares to sell",
+    "value": 200,
+    "unit": "",
+    "tol": 0.5
+   },
+   {
+    "label": "(c) Shares bought by reinvesting",
+    "value": 222.22,
+    "unit": "",
+    "tol": 0.5
+   }
+  ],
+  "case": "l10-sunvale",
+  "steps": [
+   {
+    "title": "(a) Dividend",
+    "lines": [
+     "Shares: 2,000 × 27 = 54,000",
+     "Cash: 2,000 × 3 = 6,000"
+    ],
+    "result": "(a) EUR 60,000 – unchanged"
+   },
+   {
+    "title": "(b) Homemade dividend",
+    "why": "Under the repurchase the price stays at 30; selling shares creates the cash the dividend would have paid.",
+    "lines": [
+     "6,000 / 30 = 200 shares"
+    ],
+    "result": "(b) Sell 200 shares"
+   },
+   {
+    "title": "(c) Undo the dividend",
+    "lines": [
+     "6,000 / 27 = 222.22 shares"
+    ],
+    "result": "(c) Buy 222.22 shares"
+   }
+  ],
+  "pitfalls": [
+   "Selling at the post-dividend price of 27 in (b) – under the repurchase the price stays at 30."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-04",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Genron: policies 1 and 2 · Folien 36–40"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is Kestrel's share price today? (b) Policy 1: Kestrel pays its EUR 30m cash as a dividend now. What is the ex-dividend price, and what dividend per share follows every year after? (c) Policy 2: Kestrel uses the EUR 30m to repurchase shares instead. How many shares remain (in millions), and what is the dividend per share every year after?",
+  "modelAnswer": "(a) Enterprise value = 36/0.12 = 300; plus cash 30 → 330 / 12 = EUR 27.50.\n(b) Dividend 30/12 = 2.50 → P_ex = 27.50 − 2.50 = 25.00; future dividend 36/12 = 3.00 (3.00/0.12 = 25 ✓).\n(c) 30/27.50 = 1.0909m shares bought → 10.9091m remain; future dividend 36/10.9091 = 3.30 (3.30/0.12 = 27.50 ✓).",
+  "keyPoints": [
+   "(a) Share price today (EUR): 27.5 EUR",
+   "(b) Ex-dividend price (EUR): 25 EUR",
+   "(b) Future dividend per share (EUR): 3 EUR",
+   "(c) Shares remaining (m): 10.9091 m",
+   "(c) Future dividend per share (EUR): 3.3 EUR"
+  ],
+  "results": [
+   {
+    "label": "(a) Share price today (EUR)",
+    "value": 27.5,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "(b) Ex-dividend price (EUR)",
+    "value": 25,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "(b) Future dividend per share (EUR)",
+    "value": 3.0,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "(c) Shares remaining (m)",
+    "value": 10.9091,
+    "unit": "m",
+    "tol": 0.005
+   },
+   {
+    "label": "(c) Future dividend per share (EUR)",
+    "value": 3.3,
+    "unit": "EUR",
+    "tol": 0.01
+   }
+  ],
+  "case": "l10-genron",
+  "steps": [
+   {
+    "title": "(a) Value today",
+    "lines": [
+     "Enterprise value = 36 / 12% = 300",
+     "Equity = 300 + 30 = 330",
+     "P = 330 / 12"
+    ],
+    "result": "(a) EUR 27.50"
+   },
+   {
+    "title": "(b) Dividend now",
+    "lines": [
+     "Div = 30 / 12 = 2.50",
+     "P_ex = 27.50 − 2.50 = 25.00",
+     "Future Div = 36 / 12 = 3.00 → 3.00 / 0.12 = 25 ✓"
+    ],
+    "result": "(b) EUR 25.00, then EUR 3.00 a year"
+   },
+   {
+    "title": "(c) Repurchase",
+    "lines": [
+     "Shares bought = 30 / 27.50 = 1.0909m",
+     "Shares left = 12 − 1.0909 = 10.9091m",
+     "Future Div = 36 / 10.9091 = 3.30 → 3.30 / 0.12 = 27.50 ✓"
+    ],
+    "result": "(c) 10.9091m shares, EUR 3.30 a year"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the excess cash when valuing the shares today."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-05",
+  "lecture": "l10",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Genron, policy 3: a bigger dividend financed by new shares · Folien 41–42"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Policy 3: the board wants to pay EUR 36m as a dividend now (its cash plus new money) and EUR 36m every year after. It sells new shares at today's price of EUR 27.50 before the dividend. How many new shares (in millions) does it issue, and what is the dividend per share now and every year? Check the share price.",
+  "modelAnswer": "Kestrel needs 36 − 30 = 6 of new money: 6 / 27.50 = 0.2182m new shares → 12.2182m shares.\nDividend per share = 36 / 12.2182 = EUR 2.9464 now and every year.\nPrice = 2.9464 + 2.9464/0.12 = 2.9464 + 24.5536 = EUR 27.50 – unchanged.\nA higher dividend today means lower dividends per share later.",
+  "keyPoints": [
+   "New shares issued (m): 0.2182 m",
+   "Dividend per share (EUR): 2.9464 EUR"
+  ],
+  "results": [
+   {
+    "label": "New shares issued (m)",
+    "value": 0.2182,
+    "unit": "m",
+    "tol": 0.002
+   },
+   {
+    "label": "Dividend per share (EUR)",
+    "value": 2.9464,
+    "unit": "EUR",
+    "tol": 0.01
+   }
+  ],
+  "case": "l10-genron",
+  "steps": [
+   {
+    "title": "Money to raise",
+    "lines": [
+     "36 − 30 = 6",
+     "New shares = 6 / 27.50 = 0.2182m",
+     "Shares = 12.2182m"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-02",
-    "lecture": "l10",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Comparison of dividends and share repurchases · Folien 30–33"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Quiz · Folien 65–66"
-      }
+   },
+   {
+    "title": "Dividend per share",
+    "lines": [
+     "36 / 12.2182"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What is Sunvale's share price after a dividend of the whole EUR 15m? (b) If it repurchases shares for EUR 15m instead, how many shares does it buy (in millions), and what is the share price afterwards?",
-    "modelAnswer": "(a) Dividend 15/5 = EUR 3 per share → price 30 − 3 = EUR 27, still 5m shares (equity 135).\n(b) The buyback is at EUR 30: 15/30 = 0.5m shares → 4.5m shares remain, worth 135/4.5 = EUR 30.\nA dividend lowers the price, a repurchase lowers the number of shares.",
-    "keyPoints": [
-      "(a) Price after the dividend (EUR): 27 EUR",
-      "(b) Shares repurchased (m): 0.5 m",
-      "(b) Price after the repurchase (EUR): 30 EUR"
+    "result": "EUR 2.9464 now and every year"
+   },
+   {
+    "title": "Check the price",
+    "lines": [
+     "P = 2.9464 + 2.9464 / 0.12 = 27.50"
     ],
-    "results": [
-      {
-        "label": "(a) Price after the dividend (EUR)",
-        "value": 27,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "(b) Shares repurchased (m)",
-        "value": 0.5,
-        "unit": "m",
-        "tol": 0.005
-      },
-      {
-        "label": "(b) Price after the repurchase (EUR)",
-        "value": 30,
-        "unit": "EUR",
-        "tol": 0.01
-      }
+    "result": "Price unchanged at EUR 27.50"
+   }
+  ],
+  "pitfalls": [
+   "Paying the new dividend only to the old 12m shares – the new shares are issued before the dividend and receive it too."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-06",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Exercise: share repurchase and DCF evaluation · Folien 44–48"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Firm Y has 200,000 shares and a constant cash flow of EUR 5 per share every year forever; the cost of capital is 8%. Policy 1: it pays the EUR 5 as a dividend every year. Policy 2: it uses the year-1 cash flow (EUR 1,000,000) to repurchase shares at the end of year 1 and pays all cash flows as dividends from year 2 on. Compute the share price today under policy 1, the number of shares repurchased, the dividend per share from year 2 and the share price today under policy 2.",
+  "modelAnswer": "Policy 1: P = 5 / 0.08 = EUR 62.50.\nPolicy 2: price at the end of year 1 (with the year-1 cash) = 5 + 62.50 = 67.50 → 1,000,000 / 67.50 = 14,814.81 shares bought, 185,185.19 remain.\nDividend from year 2 = 1,000,000 / 185,185.19 = EUR 5.40.\nP today = 5.40 / (0.08 × 1.08) = EUR 62.50 – the same price.",
+  "keyPoints": [
+   "Price today, policy 1 (EUR): 62.5 EUR",
+   "Shares repurchased: 14814.81",
+   "Dividend per share from year 2 (EUR): 5.4 EUR",
+   "Price today, policy 2 (EUR): 62.5 EUR"
+  ],
+  "results": [
+   {
+    "label": "Price today, policy 1 (EUR)",
+    "value": 62.5,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "Shares repurchased",
+    "value": 14814.81,
+    "unit": "",
+    "tol": 2
+   },
+   {
+    "label": "Dividend per share from year 2 (EUR)",
+    "value": 5.4,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "Price today, policy 2 (EUR)",
+    "value": 62.5,
+    "unit": "EUR",
+    "tol": 0.05
+   }
+  ],
+  "steps": [
+   {
+    "title": "Policy 1",
+    "lines": [
+     "Perpetuity: P = 5 / 0.08"
     ],
-    "case": "l10-sunvale",
-    "steps": [
-      {
-        "title": "Split today's equity value",
-        "why": "Before the payout the share price of EUR 30 stands for two things: the operating business and the spare cash. Splitting the value shows what leaves the firm with the payout.",
-        "lines": [
-          "Cash per share = 15 / 5 = 3",
-          "Operating business = 150 − 15 = 135, per share 135 / 5 = 27"
-        ],
-        "table": {
-          "head": [
-            "",
-            "Total (EUR m)",
-            "Per share (EUR)"
-          ],
-          "rows": [
-            [
-              "Operating business",
-              "135",
-              "27"
-            ],
-            [
-              "Spare cash",
-              "15",
-              "3"
-            ],
-            [
-              "Equity",
-              "150",
-              "30"
-            ]
-          ]
-        },
-        "result": "EUR 30 = EUR 27 business + EUR 3 cash per share"
-      },
-      {
-        "title": "(a) Dividend of EUR 15m",
-        "why": "The cash goes to the shareholders, the number of shares stays at 5 million. Only the business is left in the firm.",
-        "lines": [
-          "Div = 15m / 5m shares = 3 per share",
-          "Equity after = 150 − 15 = 135",
-          "P = 135 / 5 = 27  (= 30 − 3)",
-          "Shareholder wealth: 27 + 3 = 30"
-        ],
-        "result": "(a) Price after the dividend = EUR 27"
-      },
-      {
-        "title": "(b) How many shares are bought back",
-        "why": "In a perfect market the firm buys at the fair price of EUR 30 – the announcement does not move the price, because paying out cash that earns only the market rate has zero NPV.",
-        "lines": [
-          "Shares repurchased = 15m / 30 = 0.5m",
-          "Shares left = 5m − 0.5m = 4.5m"
-        ],
-        "result": "(b) 0.5 million shares repurchased"
-      },
-      {
-        "title": "(b) Price after the repurchase",
-        "why": "Cash and shares fall in the same proportion (both by 10%), so the value per share does not change.",
-        "lines": [
-          "Equity after = 150 − 15 = 135",
-          "P = 135 / 4.5 = 30"
-        ],
-        "result": "(b) Price after the repurchase = EUR 30"
-      },
-      {
-        "title": "Compare the two payouts",
-        "why": "Modigliani–Miller: in perfect markets the form of the payout does not matter for shareholder wealth. A dividend lowers the price, a repurchase lowers the number of shares.",
-        "lines": [],
-        "table": {
-          "head": [
-            "",
-            "Dividend",
-            "Repurchase"
-          ],
-          "rows": [
-            [
-              "Price after",
-              "27",
-              "30"
-            ],
-            [
-              "Shares outstanding",
-              "5.0m",
-              "4.5m"
-            ],
-            [
-              "Wealth per original share",
-              "27 + 3 cash = 30",
-              "30 (kept) or 30 cash (sold)"
-            ]
-          ]
-        },
-        "result": "Both payouts leave every shareholder with EUR 30 per share"
-      }
-    ],
-    "pitfalls": [
-      "'Fewer shares, so the price must rise' – the firm also has less cash, the effects cancel exactly.",
-      "Dividing the old equity by the new number of shares (150 / 4.5 = 33.33) – the EUR 15m cash has left the firm.",
-      "Repurchasing at the post-dividend price of EUR 27 (15 / 27 = 0.56m shares) – the buyback happens at EUR 30.",
-      "Concluding that the dividend makes shareholders poorer: they hold EUR 27 in shares plus EUR 3 in cash."
+    "result": "EUR 62.50"
+   },
+   {
+    "title": "Price at the end of year 1",
+    "why": "Just before the buyback a share is worth its claim on the year-1 cash plus all later dividends.",
+    "lines": [
+     "5 + 62.50 = 67.50"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-03",
-    "lecture": "l10",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "A shareholder's wealth in both cases · Folien 34–35"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Homemade dividends · Folie 43"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "You own 2,000 Sunvale shares. (a) What is your wealth (shares plus cash) after the dividend? (b) Under the repurchase you want the same EUR 6,000 of cash as with the dividend: how many shares do you sell? (c) Under the dividend you would rather have no cash: how many shares do you buy by reinvesting it?",
-    "modelAnswer": "(a) 2,000 × 27 + 2,000 × 3 = 54,000 + 6,000 = EUR 60,000 – the same as before (2,000 × 30).\n(b) Homemade dividend: sell 6,000 / 30 = 200 shares → 1,800 × 30 + 6,000 = 60,000.\n(c) Reinvest: 6,000 / 27 = 222.22 shares → 2,222.22 × 27 = 60,000.\nAny payout can be turned into any other at home.",
-    "keyPoints": [
-      "(a) Wealth after the dividend (EUR): 60000 EUR",
-      "(b) Shares to sell: 200",
-      "(c) Shares bought by reinvesting: 222.22"
-    ],
-    "results": [
-      {
-        "label": "(a) Wealth after the dividend (EUR)",
-        "value": 60000,
-        "unit": "EUR",
-        "tol": 1
-      },
-      {
-        "label": "(b) Shares to sell",
-        "value": 200,
-        "unit": "",
-        "tol": 0.5
-      },
-      {
-        "label": "(c) Shares bought by reinvesting",
-        "value": 222.22,
-        "unit": "",
-        "tol": 0.5
-      }
-    ],
-    "case": "l10-sunvale",
-    "steps": [
-      {
-        "title": "(a) Dividend",
-        "lines": [
-          "Shares: 2,000 × 27 = 54,000",
-          "Cash: 2,000 × 3 = 6,000"
-        ],
-        "result": "(a) EUR 60,000 – unchanged"
-      },
-      {
-        "title": "(b) Homemade dividend",
-        "why": "Under the repurchase the price stays at 30; selling shares creates the cash the dividend would have paid.",
-        "lines": [
-          "6,000 / 30 = 200 shares"
-        ],
-        "result": "(b) Sell 200 shares"
-      },
-      {
-        "title": "(c) Undo the dividend",
-        "lines": [
-          "6,000 / 27 = 222.22 shares"
-        ],
-        "result": "(c) Buy 222.22 shares"
-      }
-    ],
-    "pitfalls": [
-      "Selling at the post-dividend price of 27 in (b) – under the repurchase the price stays at 30."
+   },
+   {
+    "title": "Shares bought",
+    "lines": [
+     "1,000,000 / 67.50 = 14,814.81",
+     "Remaining = 185,185.19"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-04",
-    "lecture": "l10",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Genron: policies 1 and 2 · Folien 36–40"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What is Kestrel's share price today? (b) Policy 1: Kestrel pays its EUR 30m cash as a dividend now. What is the ex-dividend price, and what dividend per share follows every year after? (c) Policy 2: Kestrel uses the EUR 30m to repurchase shares instead. How many shares remain (in millions), and what is the dividend per share every year after?",
-    "modelAnswer": "(a) Enterprise value = 36/0.12 = 300; plus cash 30 → 330 / 12 = EUR 27.50.\n(b) Dividend 30/12 = 2.50 → P_ex = 27.50 − 2.50 = 25.00; future dividend 36/12 = 3.00 (3.00/0.12 = 25 ✓).\n(c) 30/27.50 = 1.0909m shares bought → 10.9091m remain; future dividend 36/10.9091 = 3.30 (3.30/0.12 = 27.50 ✓).",
-    "keyPoints": [
-      "(a) Share price today (EUR): 27.5 EUR",
-      "(b) Ex-dividend price (EUR): 25 EUR",
-      "(b) Future dividend per share (EUR): 3 EUR",
-      "(c) Shares remaining (m): 10.9091 m",
-      "(c) Future dividend per share (EUR): 3.3 EUR"
-    ],
-    "results": [
-      {
-        "label": "(a) Share price today (EUR)",
-        "value": 27.5,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "(b) Ex-dividend price (EUR)",
-        "value": 25,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "(b) Future dividend per share (EUR)",
-        "value": 3.0,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "(c) Shares remaining (m)",
-        "value": 10.9091,
-        "unit": "m",
-        "tol": 0.005
-      },
-      {
-        "label": "(c) Future dividend per share (EUR)",
-        "value": 3.3,
-        "unit": "EUR",
-        "tol": 0.01
-      }
-    ],
-    "case": "l10-genron",
-    "steps": [
-      {
-        "title": "(a) Value today",
-        "lines": [
-          "Enterprise value = 36 / 12% = 300",
-          "Equity = 300 + 30 = 330",
-          "P = 330 / 12"
-        ],
-        "result": "(a) EUR 27.50"
-      },
-      {
-        "title": "(b) Dividend now",
-        "lines": [
-          "Div = 30 / 12 = 2.50",
-          "P_ex = 27.50 − 2.50 = 25.00",
-          "Future Div = 36 / 12 = 3.00 → 3.00 / 0.12 = 25 ✓"
-        ],
-        "result": "(b) EUR 25.00, then EUR 3.00 a year"
-      },
-      {
-        "title": "(c) Repurchase",
-        "lines": [
-          "Shares bought = 30 / 27.50 = 1.0909m",
-          "Shares left = 12 − 1.0909 = 10.9091m",
-          "Future Div = 36 / 10.9091 = 3.30 → 3.30 / 0.12 = 27.50 ✓"
-        ],
-        "result": "(c) 10.9091m shares, EUR 3.30 a year"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the excess cash when valuing the shares today."
+   },
+   {
+    "title": "Dividend from year 2",
+    "lines": [
+     "1,000,000 / 185,185.19 = 5.40"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-05",
-    "lecture": "l10",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Genron, policy 3: a bigger dividend financed by new shares · Folien 41–42"
-      }
+   },
+   {
+    "title": "Price today, policy 2",
+    "why": "Perpetuity starting in year 2: value it at the end of year 1 and discount one year.",
+    "lines": [
+     "P = 5.40 / 0.08 × 1 / 1.08 = 67.50 / 1.08"
     ],
-    "verb": "calculate",
-    "prompt": "Policy 3: the board wants to pay EUR 36m as a dividend now (its cash plus new money) and EUR 36m every year after. It sells new shares at today's price of EUR 27.50 before the dividend. How many new shares (in millions) does it issue, and what is the dividend per share now and every year? Check the share price.",
-    "modelAnswer": "Kestrel needs 36 − 30 = 6 of new money: 6 / 27.50 = 0.2182m new shares → 12.2182m shares.\nDividend per share = 36 / 12.2182 = EUR 2.9464 now and every year.\nPrice = 2.9464 + 2.9464/0.12 = 2.9464 + 24.5536 = EUR 27.50 – unchanged.\nA higher dividend today means lower dividends per share later.",
-    "keyPoints": [
-      "New shares issued (m): 0.2182 m",
-      "Dividend per share (EUR): 2.9464 EUR"
+    "result": "EUR 62.50 – same as policy 1"
+   }
+  ],
+  "pitfalls": [
+   "Discounting the year-2 perpetuity for two years – Div/r already gives its value at the end of year 1."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-07",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Pay out or retain? Corporate taxes · Folien 57–58"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm has EUR 10m of excess cash. It can pay it out now, or invest it for one year in T-bills at 4% and pay out the proceeds next year. The corporate tax rate is 25%; shareholders could invest in the same T-bills themselves (no personal taxes). What is the after-tax return on cash kept in the firm, how much is paid next year, and what is the present value of retaining the cash?",
+  "modelAnswer": "Inside the firm the interest is taxed: 4% × (1 − 0.25) = 3%.\nPaid next year: 10 × 1.03 = 10.3. Shareholders discount at their own T-bill rate: 10.3 / 1.04 = 9.9038 < 10.\nCash is negative debt: holding it has a tax cost → reason to pay out (in perfect markets both choices would be worth 10).",
+  "keyPoints": [
+   "After-tax return inside the firm: 3 %",
+   "Paid out next year (EUR m): 10.3 m",
+   "PV of retaining (EUR m): 9.9038 m"
+  ],
+  "results": [
+   {
+    "label": "After-tax return inside the firm",
+    "value": 3.0,
+    "unit": "%"
+   },
+   {
+    "label": "Paid out next year (EUR m)",
+    "value": 10.3,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "PV of retaining (EUR m)",
+    "value": 9.9038,
+    "unit": "m",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "After-tax interest",
+    "lines": [
+     "r_f (1 − τ_C) = 4% × 0.75"
     ],
-    "results": [
-      {
-        "label": "New shares issued (m)",
-        "value": 0.2182,
-        "unit": "m",
-        "tol": 0.002
-      },
-      {
-        "label": "Dividend per share (EUR)",
-        "value": 2.9464,
-        "unit": "EUR",
-        "tol": 0.01
-      }
-    ],
-    "case": "l10-genron",
-    "steps": [
-      {
-        "title": "Money to raise",
-        "lines": [
-          "36 − 30 = 6",
-          "New shares = 6 / 27.50 = 0.2182m",
-          "Shares = 12.2182m"
-        ]
-      },
-      {
-        "title": "Dividend per share",
-        "lines": [
-          "36 / 12.2182"
-        ],
-        "result": "EUR 2.9464 now and every year"
-      },
-      {
-        "title": "Check the price",
-        "lines": [
-          "P = 2.9464 + 2.9464 / 0.12 = 27.50"
-        ],
-        "result": "Price unchanged at EUR 27.50"
-      }
-    ],
-    "pitfalls": [
-      "Paying the new dividend only to the old 12m shares – the new shares are issued before the dividend and receive it too."
+    "result": "3.00%"
+   },
+   {
+    "title": "Payout next year",
+    "lines": [
+     "10 × 1.03 = 10.3"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-06",
-    "lecture": "l10",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Exercise: share repurchase and DCF evaluation · Folien 44–48"
-      }
+   },
+   {
+    "title": "Value to shareholders",
+    "lines": [
+     "10.3 / 1.04 = 9.9038 < 10"
     ],
-    "verb": "calculate",
-    "prompt": "Firm Y has 200,000 shares and a constant cash flow of EUR 5 per share every year forever; the cost of capital is 8%. Policy 1: it pays the EUR 5 as a dividend every year. Policy 2: it uses the year-1 cash flow (EUR 1,000,000) to repurchase shares at the end of year 1 and pays all cash flows as dividends from year 2 on. Compute the share price today under policy 1, the number of shares repurchased, the dividend per share from year 2 and the share price today under policy 2.",
-    "modelAnswer": "Policy 1: P = 5 / 0.08 = EUR 62.50.\nPolicy 2: price at the end of year 1 (with the year-1 cash) = 5 + 62.50 = 67.50 → 1,000,000 / 67.50 = 14,814.81 shares bought, 185,185.19 remain.\nDividend from year 2 = 1,000,000 / 185,185.19 = EUR 5.40.\nP today = 5.40 / (0.08 × 1.08) = EUR 62.50 – the same price.",
-    "keyPoints": [
-      "Price today, policy 1 (EUR): 62.5 EUR",
-      "Shares repurchased: 14814.81",
-      "Dividend per share from year 2 (EUR): 5.4 EUR",
-      "Price today, policy 2 (EUR): 62.5 EUR"
+    "result": "Retaining destroys EUR 0.0962m"
+   }
+  ],
+  "pitfalls": [
+   "Discounting at the after-tax 3%: shareholders compare with what they earn on T-bills themselves (4%)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-08",
+  "lecture": "l10",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Pay out or retain? Agency costs of cash · Folie 60"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm has EUR 100m of cash, a free cash flow of EUR 40m per year forever, a cost of capital of 10% and 50 million shares. Managers propose to spend the EUR 100m on an expansion that raises the free cash flow by 8%. What is the share price if the cash is paid out, and if the expansion goes ahead? What is the NPV of the expansion?",
+  "modelAnswer": "Pay out: 40/0.10 = 400 + 100 cash = 500 → EUR 10.00 per share.\nExpand: FCF 40 × 1.08 = 43.2 → 43.2/0.10 = 432 → EUR 8.64 per share.\nNPV = (432 − 400) − 100 = −68m. Excess cash tempts managers into value-destroying projects.",
+  "keyPoints": [
+   "Price if the cash is paid out (EUR): 10 EUR",
+   "Price with the expansion (EUR): 8.64 EUR",
+   "NPV of the expansion (EUR m): -68 m"
+  ],
+  "results": [
+   {
+    "label": "Price if the cash is paid out (EUR)",
+    "value": 10,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "Price with the expansion (EUR)",
+    "value": 8.64,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "NPV of the expansion (EUR m)",
+    "value": -68,
+    "unit": "m",
+    "tol": 0.5
+   }
+  ],
+  "steps": [
+   {
+    "title": "Pay out",
+    "lines": [
+     "Value = 40 / 0.10 + 100 = 500",
+     "500 / 50"
     ],
-    "results": [
-      {
-        "label": "Price today, policy 1 (EUR)",
-        "value": 62.5,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "Shares repurchased",
-        "value": 14814.81,
-        "unit": "",
-        "tol": 2
-      },
-      {
-        "label": "Dividend per share from year 2 (EUR)",
-        "value": 5.4,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "Price today, policy 2 (EUR)",
-        "value": 62.5,
-        "unit": "EUR",
-        "tol": 0.05
-      }
+    "result": "EUR 10.00"
+   },
+   {
+    "title": "Expansion",
+    "lines": [
+     "FCF = 43.2",
+     "Value = 43.2 / 0.10 = 432",
+     "432 / 50"
     ],
-    "steps": [
-      {
-        "title": "Policy 1",
-        "lines": [
-          "Perpetuity: P = 5 / 0.08"
-        ],
-        "result": "EUR 62.50"
-      },
-      {
-        "title": "Price at the end of year 1",
-        "why": "Just before the buyback a share is worth its claim on the year-1 cash plus all later dividends.",
-        "lines": [
-          "5 + 62.50 = 67.50"
-        ]
-      },
-      {
-        "title": "Shares bought",
-        "lines": [
-          "1,000,000 / 67.50 = 14,814.81",
-          "Remaining = 185,185.19"
-        ]
-      },
-      {
-        "title": "Dividend from year 2",
-        "lines": [
-          "1,000,000 / 185,185.19 = 5.40"
-        ]
-      },
-      {
-        "title": "Price today, policy 2",
-        "why": "Perpetuity starting in year 2: value it at the end of year 1 and discount one year.",
-        "lines": [
-          "P = 5.40 / 0.08 × 1 / 1.08 = 67.50 / 1.08"
-        ],
-        "result": "EUR 62.50 – same as policy 1"
-      }
+    "result": "EUR 8.64"
+   },
+   {
+    "title": "NPV",
+    "lines": [
+     "Extra value 432 − 400 = 32",
+     "NPV = 32 − 100"
     ],
-    "pitfalls": [
-      "Discounting the year-2 perpetuity for two years – Div/r already gives its value at the end of year 1."
+    "result": "−EUR 68m"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting that the cash is spent in the expansion case – it no longer adds to firm value."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l10-09",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Modigliani-Miller and payout policy · Folien 49–51"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Payout policy in practice · Folien 52–63"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "State the Modigliani–Miller dividend irrelevance result and explain the argument. Then give the reasons why payout policy matters in practice, and explain why a dividend increase usually raises the share price while a cut can be good news.",
+  "modelAnswer": "MM (1961): in perfect capital markets, holding the firm's investment policy fixed, its choice of dividend policy is irrelevant and does not affect the share price. The cash flows come from the investments; payout only decides when and in what form they reach shareholders. A dividend moves cash, it does not create it (the price falls by the dividend), buying or selling shares at the market price is a zero-NPV trade, and shareholders can undo any policy at home (homemade dividends). In practice: dividends are taxed more heavily or earlier than capital gains, so repurchases are cheaper (clientele effects); retaining cash has a tax cost (interest taxed inside the firm) but saves issuance costs; excess cash creates agency costs. Signalling: firms smooth dividends, so an increase signals that managers expect earnings to sustain it → price rises at the announcement. A cut is usually bad news, but can be good news if it funds positive-NPV projects (Royal & SunAlliance 2001). A repurchase signals that managers think the shares are undervalued.",
+  "keyPoints": [
+   "MM: with investments fixed, payout policy does not affect the price in perfect markets",
+   "Dividend moves cash, homemade dividends undo any policy",
+   "Taxes (dividends vs capital gains), issuance costs, agency costs of cash",
+   "Dividend smoothing → increase signals sustainable earnings",
+   "Cut can be good news if it funds positive-NPV projects"
+  ],
+  "steps": [
+   {
+    "title": "MM dividend irrelevance",
+    "why": "In perfect capital markets, holding the investment policy fixed, the choice of dividend policy does not affect the share price (Miller & Modigliani 1961)."
+   },
+   {
+    "title": "The argument",
+    "why": "The firm's value comes from its investments. Payout only decides when and in which form cash reaches shareholders. A dividend moves cash out of the firm (the share price drops by the dividend), and share issues or repurchases at the market price are zero-NPV. Shareholders can create any payout they want themselves: sell shares for cash (homemade dividend) or reinvest dividends."
+   },
+   {
+    "title": "Why payout matters in practice",
+    "lines": [
+     "Taxes: dividends are often taxed more heavily or earlier than capital gains → repurchases cheaper; clientele effects",
+     "Retaining cash: interest is taxed inside the firm, but saves future issuance costs",
+     "Agency costs: excess cash may be wasted by managers → paying out disciplines them"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-07",
-    "lecture": "l10",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Pay out or retain? Corporate taxes · Folien 57–58"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A firm has EUR 10m of excess cash. It can pay it out now, or invest it for one year in T-bills at 4% and pay out the proceeds next year. The corporate tax rate is 25%; shareholders could invest in the same T-bills themselves (no personal taxes). What is the after-tax return on cash kept in the firm, how much is paid next year, and what is the present value of retaining the cash?",
-    "modelAnswer": "Inside the firm the interest is taxed: 4% × (1 − 0.25) = 3%.\nPaid next year: 10 × 1.03 = 10.3. Shareholders discount at their own T-bill rate: 10.3 / 1.04 = 9.9038 < 10.\nCash is negative debt: holding it has a tax cost → reason to pay out (in perfect markets both choices would be worth 10).",
-    "keyPoints": [
-      "After-tax return inside the firm: 3 %",
-      "Paid out next year (EUR m): 10.3 m",
-      "PV of retaining (EUR m): 9.9038 m"
-    ],
-    "results": [
-      {
-        "label": "After-tax return inside the firm",
-        "value": 3.0,
-        "unit": "%"
-      },
-      {
-        "label": "Paid out next year (EUR m)",
-        "value": 10.3,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "PV of retaining (EUR m)",
-        "value": 9.9038,
-        "unit": "m",
-        "tol": 0.01
-      }
-    ],
-    "steps": [
-      {
-        "title": "After-tax interest",
-        "lines": [
-          "r_f (1 − τ_C) = 4% × 0.75"
-        ],
-        "result": "3.00%"
-      },
-      {
-        "title": "Payout next year",
-        "lines": [
-          "10 × 1.03 = 10.3"
-        ]
-      },
-      {
-        "title": "Value to shareholders",
-        "lines": [
-          "10.3 / 1.04 = 9.9038 < 10"
-        ],
-        "result": "Retaining destroys EUR 0.0962m"
-      }
-    ],
-    "pitfalls": [
-      "Discounting at the after-tax 3%: shareholders compare with what they earn on T-bills themselves (4%)."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-08",
-    "lecture": "l10",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Pay out or retain? Agency costs of cash · Folie 60"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A firm has EUR 100m of cash, a free cash flow of EUR 40m per year forever, a cost of capital of 10% and 50 million shares. Managers propose to spend the EUR 100m on an expansion that raises the free cash flow by 8%. What is the share price if the cash is paid out, and if the expansion goes ahead? What is the NPV of the expansion?",
-    "modelAnswer": "Pay out: 40/0.10 = 400 + 100 cash = 500 → EUR 10.00 per share.\nExpand: FCF 40 × 1.08 = 43.2 → 43.2/0.10 = 432 → EUR 8.64 per share.\nNPV = (432 − 400) − 100 = −68m. Excess cash tempts managers into value-destroying projects.",
-    "keyPoints": [
-      "Price if the cash is paid out (EUR): 10 EUR",
-      "Price with the expansion (EUR): 8.64 EUR",
-      "NPV of the expansion (EUR m): -68 m"
-    ],
-    "results": [
-      {
-        "label": "Price if the cash is paid out (EUR)",
-        "value": 10,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "Price with the expansion (EUR)",
-        "value": 8.64,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "NPV of the expansion (EUR m)",
-        "value": -68,
-        "unit": "m",
-        "tol": 0.5
-      }
-    ],
-    "steps": [
-      {
-        "title": "Pay out",
-        "lines": [
-          "Value = 40 / 0.10 + 100 = 500",
-          "500 / 50"
-        ],
-        "result": "EUR 10.00"
-      },
-      {
-        "title": "Expansion",
-        "lines": [
-          "FCF = 43.2",
-          "Value = 43.2 / 0.10 = 432",
-          "432 / 50"
-        ],
-        "result": "EUR 8.64"
-      },
-      {
-        "title": "NPV",
-        "lines": [
-          "Extra value 432 − 400 = 32",
-          "NPV = 32 − 100"
-        ],
-        "result": "−EUR 68m"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting that the cash is spent in the expansion case – it no longer adds to firm value."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l10-09",
-    "lecture": "l10",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Modigliani-Miller and payout policy · Folien 49–51"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Payout policy in practice · Folien 52–63"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "State the Modigliani–Miller dividend irrelevance result and explain the argument. Then give the reasons why payout policy matters in practice, and explain why a dividend increase usually raises the share price while a cut can be good news.",
-    "modelAnswer": "MM (1961): in perfect capital markets, holding the firm's investment policy fixed, its choice of dividend policy is irrelevant and does not affect the share price. The cash flows come from the investments; payout only decides when and in what form they reach shareholders. A dividend moves cash, it does not create it (the price falls by the dividend), buying or selling shares at the market price is a zero-NPV trade, and shareholders can undo any policy at home (homemade dividends). In practice: dividends are taxed more heavily or earlier than capital gains, so repurchases are cheaper (clientele effects); retaining cash has a tax cost (interest taxed inside the firm) but saves issuance costs; excess cash creates agency costs. Signalling: firms smooth dividends, so an increase signals that managers expect earnings to sustain it → price rises at the announcement. A cut is usually bad news, but can be good news if it funds positive-NPV projects (Royal & SunAlliance 2001). A repurchase signals that managers think the shares are undervalued.",
-    "keyPoints": [
-      "MM: with investments fixed, payout policy does not affect the price in perfect markets",
-      "Dividend moves cash, homemade dividends undo any policy",
-      "Taxes (dividends vs capital gains), issuance costs, agency costs of cash",
-      "Dividend smoothing → increase signals sustainable earnings",
-      "Cut can be good news if it funds positive-NPV projects"
-    ]
-  }
+   },
+   {
+    "title": "Signalling: dividend increase",
+    "why": "Managers smooth dividends and only raise them if they expect earnings to sustain the higher level. An increase therefore signals confidence → the share price usually rises on the announcement."
+   },
+   {
+    "title": "When a cut can be good news",
+    "why": "A cut is usually bad news (managers expect lower earnings), but it can be good news if the cash is used for positive-NPV investments (e.g. Royal & SunAlliance 2001). A share repurchase signals that managers believe the shares are undervalued."
+   }
+  ]
+ }
 ]

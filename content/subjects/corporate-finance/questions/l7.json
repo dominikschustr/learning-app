@@ -1,588 +1,615 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l7-01",
-    "lecture": "l7",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "Tour moche SA with equity only · Folien 18–21"
-      }
+ {
+  "type": "short",
+  "id": "cf-l7-01",
+  "lecture": "l7",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "Tour moche SA with equity only · Folien 18–21"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the value of the unlevered firm and the NPV of the project?",
+  "modelAnswer": "Expected cash flow = 0.5 × 1,080 + 0.5 × 720 = 900.\nV_U = 900/1.20 = 750. NPV = −600 + 750 = 150.",
+  "keyPoints": [
+   "Unlevered value V_U (EUR): 750 EUR",
+   "NPV (EUR): 150 EUR"
+  ],
+  "results": [
+   {
+    "label": "Unlevered value V_U (EUR)",
+    "value": 750.0,
+    "unit": "EUR",
+    "tol": 0.5
+   },
+   {
+    "label": "NPV (EUR)",
+    "value": 150.0,
+    "unit": "EUR",
+    "tol": 0.5
+   }
+  ],
+  "case": "l7-bistro",
+  "steps": [
+   {
+    "title": "Expected cash flow next year",
+    "lines": [
+     "E(CF) = 0.5 × 1,080 + 0.5 × 720 = 540 + 360"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What is the value of the unlevered firm and the NPV of the project?",
-    "modelAnswer": "Expected cash flow = 0.5 × 1,080 + 0.5 × 720 = 900.\nV_U = 900/1.20 = 750. NPV = −600 + 750 = 150.",
-    "keyPoints": [
-      "Unlevered value V_U (EUR): 750 EUR",
-      "NPV (EUR): 150 EUR"
+    "result": "E(CF) = 900"
+   },
+   {
+    "title": "Value of the unlevered firm",
+    "why": "Discount the expected cash flow at the project's (unlevered) cost of capital of 20%.",
+    "lines": [
+     "V_U = 900 / 1.20"
     ],
-    "results": [
-      {
-        "label": "Unlevered value V_U (EUR)",
-        "value": 750.0,
-        "unit": "EUR",
-        "tol": 0.5
-      },
-      {
-        "label": "NPV (EUR)",
-        "value": 150.0,
-        "unit": "EUR",
-        "tol": 0.5
-      }
+    "result": "V_U = EUR 750"
+   },
+   {
+    "title": "NPV",
+    "lines": [
+     "NPV = −Investment + V_U = −600 + 750"
     ],
-    "case": "l7-bistro",
-    "steps": [
-      {
-        "title": "Expected cash flow next year",
-        "lines": [
-          "E(CF) = 0.5 × 1,080 + 0.5 × 720 = 540 + 360"
-        ],
-        "result": "E(CF) = 900"
-      },
-      {
-        "title": "Value of the unlevered firm",
-        "why": "Discount the expected cash flow at the project's (unlevered) cost of capital of 20%.",
-        "lines": [
-          "V_U = 900 / 1.20"
-        ],
-        "result": "V_U = EUR 750"
-      },
-      {
-        "title": "NPV",
-        "lines": [
-          "NPV = −Investment + V_U = −600 + 750"
-        ],
-        "result": "NPV = EUR 150"
-      }
+    "result": "NPV = EUR 150"
+   }
+  ],
+  "pitfalls": [
+   "Discounting at the risk-free rate (5%) – the cash flows are risky."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-02",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "The same project with debt · Folien 22–26"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) With EUR 400 of debt: what are the cash flows to shareholders in each state, and what is the equity worth today (MM I)?",
+  "modelAnswer": "The debt is risk-free (even the weak state pays 720 > 420). Lenders receive 400 × 1.05 = 420 in both states.\nShareholders get the rest: 1,080 − 420 = 660 and 720 − 420 = 300.\nMM I: debt + equity still pay 1,080 / 720 → V_L = V_U = 750 → E = 750 − 400 = 350.",
+  "keyPoints": [
+   "Equity cash flow, strong (EUR): 660 EUR",
+   "Equity cash flow, weak (EUR): 300 EUR",
+   "Equity value today (EUR): 350 EUR"
+  ],
+  "results": [
+   {
+    "label": "Equity cash flow, strong (EUR)",
+    "value": 660,
+    "unit": "EUR",
+    "tol": 0.5
+   },
+   {
+    "label": "Equity cash flow, weak (EUR)",
+    "value": 300,
+    "unit": "EUR",
+    "tol": 0.5
+   },
+   {
+    "label": "Equity value today (EUR)",
+    "value": 350.0,
+    "unit": "EUR",
+    "tol": 0.5
+   }
+  ],
+  "case": "l7-bistro",
+  "steps": [
+   {
+    "title": "Is the debt risk-free?",
+    "lines": [
+     "Repayment = 400 × 1.05 = 420",
+     "Even in the weak state the project pays 720 > 420 → lenders are always paid in full."
     ],
-    "pitfalls": [
-      "Discounting at the risk-free rate (5%) – the cash flows are risky."
+    "result": "Lenders receive 420 in both states"
+   },
+   {
+    "title": "Cash flows to shareholders",
+    "why": "Shareholders get what is left after the lenders are paid.",
+    "lines": [
+     "Strong: 1,080 − 420 = 660",
+     "Weak: 720 − 420 = 300"
+    ],
+    "result": "Equity cash flows: 660 (strong) and 300 (weak)"
+   },
+   {
+    "title": "Value of equity today (MM I)",
+    "why": "In a perfect market, splitting the cash flows into debt and equity does not change their total value: V_L = V_U = 750.",
+    "lines": [
+     "E = V_L − D = 750 − 400"
+    ],
+    "result": "Equity value today = EUR 350"
+   }
+  ],
+  "pitfalls": [
+   "Discounting the equity cash flows at 20% – levered equity is riskier and needs a higher rate (see part c)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-03",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "Exercise: borrow only 200 · Folien 32–33"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) What return do the levered shareholders earn in each state, and what is their expected return? Check with the average cost of capital. Report percentages with two decimals.",
+  "modelAnswer": "Strong: 660/350 − 1 = 88.57%. Weak: 300/350 − 1 = -14.29%.\nExpected = 0.5 × 88.57% + 0.5 × (-14.29%) = 37.14%.\nCheck: (350/750) × 37.14% + (400/750) × 5% = 20.00% = unlevered cost. Debt makes the equity riskier, not the firm more valuable.",
+  "keyPoints": [
+   "Return, strong: 88.5714 %",
+   "Return, weak: -14.2857 %",
+   "Expected return: 37.1429 %"
+  ],
+  "results": [
+   {
+    "label": "Return, strong",
+    "value": 88.5714,
+    "unit": "%"
+   },
+   {
+    "label": "Return, weak",
+    "value": -14.2857,
+    "unit": "%"
+   },
+   {
+    "label": "Expected return",
+    "value": 37.1429,
+    "unit": "%"
+   }
+  ],
+  "case": "l7-bistro",
+  "steps": [
+   {
+    "title": "Return in each state",
+    "why": "Return = cash flow to shareholders / equity value today − 1.",
+    "lines": [
+     "Strong: 660 / 350 − 1 = 1.8857 − 1 = 88.57%",
+     "Weak: 300 / 350 − 1 = 0.8571 − 1 = −14.29%"
+    ],
+    "result": "Strong 88.57%, weak −14.29%"
+   },
+   {
+    "title": "Expected return of levered equity",
+    "lines": [
+     "E(R_E) = 0.5 × 88.57% + 0.5 × (−14.29%)",
+     "= 44.29% − 7.14%"
+    ],
+    "result": "E(R_E) = 37.14%"
+   },
+   {
+    "title": "Check: weighted average cost of capital",
+    "why": "Equity and debt together must earn the unlevered 20%.",
+    "lines": [
+     "E / V = 350 / 750, D / V = 400 / 750",
+     "(350/750) × 37.14% + (400/750) × 5%",
+     "= 17.33% + 2.67% = 20.00% ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-02",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "The same project with debt · Folien 22–26"
-      }
+   },
+   {
+    "title": "Interpretation",
+    "why": "Unlevered, the returns would be +44% / −4% (1,080/750 and 720/750). Debt makes equity much riskier, so shareholders require more – but the firm is not worth more."
+   }
+  ],
+  "pitfalls": [
+   "Computing the returns on the original investment (600) instead of today's equity value (350)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-04",
+  "lecture": "l7",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "The common fallacy · Folien 28–30"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(d) A friend discounts the expected levered equity cash flow at the unlevered 20% and concludes that borrowing creates value. What value does she get, and what is her mistake?",
+  "modelAnswer": "Expected equity cash flow = 0.5 × 660 + 0.5 × 300 = 480 → 480/1.20 = 400 > 350.\nThe mistake is the discount rate: levered equity swings between 88.6% and -14.3% instead of +44% / −4%, so it requires 37.14%. Correct: 480/1.3714 = 350.",
+  "keyPoints": [
+   "Wrong equity value (EUR): 400 EUR"
+  ],
+  "results": [
+   {
+    "label": "Wrong equity value (EUR)",
+    "value": 400.0,
+    "unit": "EUR",
+    "tol": 0.5
+   }
+  ],
+  "case": "l7-bistro",
+  "steps": [
+   {
+    "title": "Her calculation",
+    "lines": [
+     "Expected equity cash flow = 0.5 × 660 + 0.5 × 300 = 480",
+     "480 / 1.20"
     ],
-    "verb": "calculate",
-    "prompt": "(b) With EUR 400 of debt: what are the cash flows to shareholders in each state, and what is the equity worth today (MM I)?",
-    "modelAnswer": "The debt is risk-free (even the weak state pays 720 > 420). Lenders receive 400 × 1.05 = 420 in both states.\nShareholders get the rest: 1,080 − 420 = 660 and 720 − 420 = 300.\nMM I: debt + equity still pay 1,080 / 720 → V_L = V_U = 750 → E = 750 − 400 = 350.",
-    "keyPoints": [
-      "Equity cash flow, strong (EUR): 660 EUR",
-      "Equity cash flow, weak (EUR): 300 EUR",
-      "Equity value today (EUR): 350 EUR"
+    "result": "Her value = EUR 400 (higher than 350)"
+   },
+   {
+    "title": "Her mistake",
+    "why": "20% is the right rate for the unlevered firm only. Levered equity is riskier (returns +88.6% / −14.3% instead of +44% / −4%), so it needs the levered cost of equity of 37.14%."
+   },
+   {
+    "title": "Correct value",
+    "lines": [
+     "480 / 1.3714 = 350 ✓"
     ],
-    "results": [
-      {
-        "label": "Equity cash flow, strong (EUR)",
-        "value": 660,
-        "unit": "EUR",
-        "tol": 0.5
-      },
-      {
-        "label": "Equity cash flow, weak (EUR)",
-        "value": 300,
-        "unit": "EUR",
-        "tol": 0.5
-      },
-      {
-        "label": "Equity value today (EUR)",
-        "value": 350.0,
-        "unit": "EUR",
-        "tol": 0.5
-      }
-    ],
-    "case": "l7-bistro",
-    "steps": [
-      {
-        "title": "Is the debt risk-free?",
-        "lines": [
-          "Repayment = 400 × 1.05 = 420",
-          "Even in the weak state the project pays 720 > 420 → lenders are always paid in full."
-        ],
-        "result": "Lenders receive 420 in both states"
-      },
-      {
-        "title": "Cash flows to shareholders",
-        "why": "Shareholders get what is left after the lenders are paid.",
-        "lines": [
-          "Strong: 1,080 − 420 = 660",
-          "Weak: 720 − 420 = 300"
-        ],
-        "result": "Equity cash flows: 660 (strong) and 300 (weak)"
-      },
-      {
-        "title": "Value of equity today (MM I)",
-        "why": "In a perfect market, splitting the cash flows into debt and equity does not change their total value: V_L = V_U = 750.",
-        "lines": [
-          "E = V_L − D = 750 − 400"
-        ],
-        "result": "Equity value today = EUR 350"
-      }
-    ],
-    "pitfalls": [
-      "Discounting the equity cash flows at 20% – levered equity is riskier and needs a higher rate (see part c)."
+    "result": "Borrowing does not create value – the discount rate must rise with leverage"
+   }
+  ],
+  "pitfalls": [
+   "Using the same discount rate for levered and unlevered equity."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-05",
+  "lecture": "l7",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 5a – Zeta and Omicron"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "MM Proposition I · Folie 36"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Alpha Corp and Beta Corp have identical assets and cash flows. Alpha is all-equity financed with 12 million shares trading at EUR 25. Beta has 15 million shares and EUR 90m of debt. According to MM I (perfect capital markets), what are Beta's equity value and share price?",
+  "modelAnswer": "V_U = 12m × 25 = 300m. MM I: V_L = V_U = 300m.\nE_Beta = 300 − 90 = 210m → price = 210m/15m = EUR 14.00.",
+  "keyPoints": [
+   "Equity value Beta (EUR m): 210 m",
+   "Share price Beta (EUR): 14 EUR"
+  ],
+  "results": [
+   {
+    "label": "Equity value Beta (EUR m)",
+    "value": 210,
+    "unit": "m",
+    "tol": 0.05
+   },
+   {
+    "label": "Share price Beta (EUR)",
+    "value": 14.0,
+    "unit": "EUR",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Value of Alpha (unlevered)",
+    "lines": [
+     "V_U = 12m shares × EUR 25 = EUR 300m"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-03",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "Exercise: borrow only 200 · Folien 32–33"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(c) What return do the levered shareholders earn in each state, and what is their expected return? Check with the average cost of capital. Report percentages with two decimals.",
-    "modelAnswer": "Strong: 660/350 − 1 = 88.57%. Weak: 300/350 − 1 = -14.29%.\nExpected = 0.5 × 88.57% + 0.5 × (-14.29%) = 37.14%.\nCheck: (350/750) × 37.14% + (400/750) × 5% = 20.00% = unlevered cost. Debt makes the equity riskier, not the firm more valuable.",
-    "keyPoints": [
-      "Return, strong: 88.5714 %",
-      "Return, weak: -14.2857 %",
-      "Expected return: 37.1429 %"
-    ],
-    "results": [
-      {
-        "label": "Return, strong",
-        "value": 88.5714,
-        "unit": "%"
-      },
-      {
-        "label": "Return, weak",
-        "value": -14.2857,
-        "unit": "%"
-      },
-      {
-        "label": "Expected return",
-        "value": 37.1429,
-        "unit": "%"
-      }
-    ],
-    "case": "l7-bistro",
-    "steps": [
-      {
-        "title": "Return in each state",
-        "why": "Return = cash flow to shareholders / equity value today − 1.",
-        "lines": [
-          "Strong: 660 / 350 − 1 = 1.8857 − 1 = 88.57%",
-          "Weak: 300 / 350 − 1 = 0.8571 − 1 = −14.29%"
-        ],
-        "result": "Strong 88.57%, weak −14.29%"
-      },
-      {
-        "title": "Expected return of levered equity",
-        "lines": [
-          "E(R_E) = 0.5 × 88.57% + 0.5 × (−14.29%)",
-          "= 44.29% − 7.14%"
-        ],
-        "result": "E(R_E) = 37.14%"
-      },
-      {
-        "title": "Check: weighted average cost of capital",
-        "why": "Equity and debt together must earn the unlevered 20%.",
-        "lines": [
-          "E / V = 350 / 750, D / V = 400 / 750",
-          "(350/750) × 37.14% + (400/750) × 5%",
-          "= 17.33% + 2.67% = 20.00% ✓"
-        ]
-      },
-      {
-        "title": "Interpretation",
-        "why": "Unlevered, the returns would be +44% / −4% (1,080/750 and 720/750). Debt makes equity much riskier, so shareholders require more – but the firm is not worth more."
-      }
-    ],
-    "pitfalls": [
-      "Computing the returns on the original investment (600) instead of today's equity value (350)."
+   },
+   {
+    "title": "Value of Beta (MM I)",
+    "why": "Same assets and cash flows → same total value, no matter how they are financed.",
+    "lines": [
+     "V_L = V_U = 300m"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-04",
-    "lecture": "l7",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "The common fallacy · Folien 28–30"
-      }
+   },
+   {
+    "title": "Equity of Beta",
+    "lines": [
+     "E = V_L − D = 300 − 90"
     ],
-    "verb": "calculate",
-    "prompt": "(d) A friend discounts the expected levered equity cash flow at the unlevered 20% and concludes that borrowing creates value. What value does she get, and what is her mistake?",
-    "modelAnswer": "Expected equity cash flow = 0.5 × 660 + 0.5 × 300 = 480 → 480/1.20 = 400 > 350.\nThe mistake is the discount rate: levered equity swings between 88.6% and -14.3% instead of +44% / −4%, so it requires 37.14%. Correct: 480/1.3714 = 350.",
-    "keyPoints": [
-      "Wrong equity value (EUR): 400 EUR"
+    "result": "Equity value Beta = EUR 210m"
+   },
+   {
+    "title": "Share price of Beta",
+    "lines": [
+     "210m / 15m shares"
     ],
-    "results": [
-      {
-        "label": "Wrong equity value (EUR)",
-        "value": 400.0,
-        "unit": "EUR",
-        "tol": 0.5
-      }
+    "result": "Share price Beta = EUR 14.00"
+   }
+  ],
+  "pitfalls": [
+   "Setting Beta's share price equal to Alpha's (EUR 25) – the share counts and the debt differ."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-06",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "Homemade leverage · Folien 39–42"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Continuing with Alpha (all equity, worth EUR 300m) and Beta (debt EUR 90m, equity EUR 210m): an investor would like the risk and return of 1% of Beta's equity, but only Alpha's shares are available to her. She can borrow at the same rate as the firms. How much must she invest in Alpha's shares, how much must she borrow, and how much of her own money does she need?",
+  "modelAnswer": "Homemade leverage: buy 1% of Alpha (1% × 300m = 3.0m) and borrow 1% of Beta's debt (0.9m). Own money = 3.0 − 0.9 = 2.1m = 1% of Beta's equity.\nThe cash flows equal 1% of Alpha's cash flow minus 1% of Beta's debt repayment – exactly 1% of Beta's equity. Investors can create leverage themselves, so they will not pay a premium for a levered firm.",
+  "keyPoints": [
+   "Investment in Alpha shares (EUR m): 3 m",
+   "Borrowing (EUR m): 0.9 m",
+   "Own money (EUR m): 2.1 m"
+  ],
+  "results": [
+   {
+    "label": "Investment in Alpha shares (EUR m)",
+    "value": 3.0,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "Borrowing (EUR m)",
+    "value": 0.9,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "Own money (EUR m)",
+    "value": 2.1,
+    "unit": "m",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Goal",
+    "why": "1% of Beta's equity = 1% of Beta's cash flow minus 1% of Beta's debt payments. You can copy this with Alpha's shares and a personal loan (\"homemade leverage\")."
+   },
+   {
+    "title": "Buy 1% of Alpha",
+    "lines": [
+     "1% × 300m = EUR 3.0m"
     ],
-    "case": "l7-bistro",
-    "steps": [
-      {
-        "title": "Her calculation",
-        "lines": [
-          "Expected equity cash flow = 0.5 × 660 + 0.5 × 300 = 480",
-          "480 / 1.20"
-        ],
-        "result": "Her value = EUR 400 (higher than 350)"
-      },
-      {
-        "title": "Her mistake",
-        "why": "20% is the right rate for the unlevered firm only. Levered equity is riskier (returns +88.6% / −14.3% instead of +44% / −4%), so it needs the levered cost of equity of 37.14%."
-      },
-      {
-        "title": "Correct value",
-        "lines": [
-          "480 / 1.3714 = 350 ✓"
-        ],
-        "result": "Borrowing does not create value – the discount rate must rise with leverage"
-      }
+    "result": "Investment in Alpha = EUR 3.0m"
+   },
+   {
+    "title": "Borrow 1% of Beta's debt",
+    "lines": [
+     "1% × 90m = EUR 0.9m"
     ],
-    "pitfalls": [
-      "Using the same discount rate for levered and unlevered equity."
+    "result": "Borrowing = EUR 0.9m"
+   },
+   {
+    "title": "Own money needed",
+    "lines": [
+     "3.0 − 0.9 = EUR 2.1m",
+     "= 1% of Beta's equity (1% × 210m) ✓"
+    ],
+    "result": "Own money = EUR 2.1m"
+   },
+   {
+    "title": "Why this matters",
+    "why": "Investors can create leverage themselves at the same cost, so they will not pay a premium for a levered firm – that is MM I."
+   }
+  ],
+  "pitfalls": [
+   "Investing 1% of Beta's equity (2.1m) in Alpha without borrowing – that copies an unlevered position."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-07",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "The market value balance sheet · Folie 45"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm in a perfect capital market has assets worth EUR 500m, no debt and 25 million shares. It issues EUR 150m of debt and uses the proceeds to repurchase shares (leveraged recapitalization). (a) At what price are the shares repurchased, and how many? (b) How many shares remain, and what is the equity worth after the transaction?",
+  "modelAnswer": "Before: share price = 500/25 = EUR 20. Under MM I the recap changes the slices, not the value of the assets, so the price stays at EUR 20.\n150m/20 = 7.5m shares repurchased → 17.5m remain. Market value balance sheet: assets 500 = debt 150 + equity 350 (17.5m × 20).",
+  "keyPoints": [
+   "(a) Repurchase price (EUR): 20 EUR",
+   "(a) Shares repurchased (m): 7.5 m",
+   "(b) Shares remaining (m): 17.5 m",
+   "(b) Equity value (EUR m): 350 m"
+  ],
+  "results": [
+   {
+    "label": "(a) Repurchase price (EUR)",
+    "value": 20,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "(a) Shares repurchased (m)",
+    "value": 7.5,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "(b) Shares remaining (m)",
+    "value": 17.5,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "(b) Equity value (EUR m)",
+    "value": 350,
+    "unit": "m",
+    "tol": 0.5
+   }
+  ],
+  "steps": [
+   {
+    "title": "Share price before the recap",
+    "lines": [
+     "500m / 25m shares"
+    ],
+    "result": "EUR 20 per share"
+   },
+   {
+    "title": "(a) Repurchase price",
+    "why": "In a perfect market, the recap only changes how the value is split – the assets are still worth 500m. Shareholders would not sell for less than the fair price, and the firm would not pay more, so the price stays at EUR 20.",
+    "result": "(a) Repurchase price = EUR 20"
+   },
+   {
+    "title": "(a) Number of shares repurchased",
+    "lines": [
+     "150m / EUR 20"
+    ],
+    "result": "(a) 7.5m shares"
+   },
+   {
+    "title": "(b) Shares remaining and equity value",
+    "lines": [
+     "Shares: 25m − 7.5m = 17.5m",
+     "Equity: 17.5m × 20 = 350m"
+    ],
+    "result": "(b) 17.5m shares, equity EUR 350m"
+   },
+   {
+    "title": "Market value balance sheet",
+    "lines": [
+     "Assets 500 = Debt 150 + Equity 350 ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-05",
-    "lecture": "l7",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 5a – Zeta and Omicron"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "MM Proposition I · Folie 36"
-      }
+   }
+  ],
+  "pitfalls": [
+   "Thinking the price rises because the firm \"buys back\" shares – under MM nothing changes per share."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-08",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 5b – arbitrage"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "Proof of MM I: U is too expensive · Folie 43"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Two firms have identical cash flows. The unlevered firm U trades at EUR 820m. The levered firm L has debt worth EUR 300m and equity worth EUR 480m. Describe the arbitrage and compute the riskless profit today (in EUR m).",
+  "modelAnswer": "V_L = 300 + 480 = 780 < V_U = 820 → U is too expensive.\nSell (short) U for 820 and buy all of L's debt (300) and equity (480) for 780. Debt + equity of L pay exactly U's cash flows, so future cash flows net to zero. Profit today = 820 − 780 = 40m.\nTrading continues until V_U = V_L (MM I).",
+  "keyPoints": [
+   "Arbitrage profit today (EUR m): 40 m"
+  ],
+  "results": [
+   {
+    "label": "Arbitrage profit today (EUR m)",
+    "value": 40,
+    "unit": "m",
+    "tol": 0.05
+   }
+  ],
+  "steps": [
+   {
+    "title": "Compare the values",
+    "lines": [
+     "V_L = D + E = 300 + 480 = 780",
+     "V_U = 820"
     ],
-    "verb": "calculate",
-    "prompt": "Alpha Corp and Beta Corp have identical assets and cash flows. Alpha is all-equity financed with 12 million shares trading at EUR 25. Beta has 15 million shares and EUR 90m of debt. According to MM I (perfect capital markets), what are Beta's equity value and share price?",
-    "modelAnswer": "V_U = 12m × 25 = 300m. MM I: V_L = V_U = 300m.\nE_Beta = 300 − 90 = 210m → price = 210m/15m = EUR 14.00.",
-    "keyPoints": [
-      "Equity value Beta (EUR m): 210 m",
-      "Share price Beta (EUR): 14 EUR"
-    ],
-    "results": [
-      {
-        "label": "Equity value Beta (EUR m)",
-        "value": 210,
-        "unit": "m",
-        "tol": 0.05
-      },
-      {
-        "label": "Share price Beta (EUR)",
-        "value": 14.0,
-        "unit": "EUR",
-        "tol": 0.01
-      }
-    ],
-    "steps": [
-      {
-        "title": "Value of Alpha (unlevered)",
-        "lines": [
-          "V_U = 12m shares × EUR 25 = EUR 300m"
-        ]
-      },
-      {
-        "title": "Value of Beta (MM I)",
-        "why": "Same assets and cash flows → same total value, no matter how they are financed.",
-        "lines": [
-          "V_L = V_U = 300m"
-        ]
-      },
-      {
-        "title": "Equity of Beta",
-        "lines": [
-          "E = V_L − D = 300 − 90"
-        ],
-        "result": "Equity value Beta = EUR 210m"
-      },
-      {
-        "title": "Share price of Beta",
-        "lines": [
-          "210m / 15m shares"
-        ],
-        "result": "Share price Beta = EUR 14.00"
-      }
-    ],
-    "pitfalls": [
-      "Setting Beta's share price equal to Alpha's (EUR 25) – the share counts and the debt differ."
+    "result": "U is too expensive (820 > 780)"
+   },
+   {
+    "title": "Arbitrage strategy",
+    "why": "Sell what is expensive, buy what is cheap. Owning all of L's debt and equity gives exactly the firm's cash flows – the same as U.",
+    "lines": [
+     "Today: short U → +820",
+     "Today: buy all of L's debt and equity → −780",
+     "Future: L's debt + equity pay exactly what you owe on U → net 0"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-06",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "Homemade leverage · Folien 39–42"
-      }
+   },
+   {
+    "title": "Riskless profit today",
+    "lines": [
+     "820 − 780"
     ],
-    "verb": "calculate",
-    "prompt": "Continuing with Alpha (all equity, worth EUR 300m) and Beta (debt EUR 90m, equity EUR 210m): an investor would like the risk and return of 1% of Beta's equity, but only Alpha's shares are available to her. She can borrow at the same rate as the firms. How much must she invest in Alpha's shares, how much must she borrow, and how much of her own money does she need?",
-    "modelAnswer": "Homemade leverage: buy 1% of Alpha (1% × 300m = 3.0m) and borrow 1% of Beta's debt (0.9m). Own money = 3.0 − 0.9 = 2.1m = 1% of Beta's equity.\nThe cash flows equal 1% of Alpha's cash flow minus 1% of Beta's debt repayment – exactly 1% of Beta's equity. Investors can create leverage themselves, so they will not pay a premium for a levered firm.",
-    "keyPoints": [
-      "Investment in Alpha shares (EUR m): 3 m",
-      "Borrowing (EUR m): 0.9 m",
-      "Own money (EUR m): 2.1 m"
-    ],
-    "results": [
-      {
-        "label": "Investment in Alpha shares (EUR m)",
-        "value": 3.0,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "Borrowing (EUR m)",
-        "value": 0.9,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "Own money (EUR m)",
-        "value": 2.1,
-        "unit": "m",
-        "tol": 0.01
-      }
-    ],
-    "steps": [
-      {
-        "title": "Goal",
-        "why": "1% of Beta's equity = 1% of Beta's cash flow minus 1% of Beta's debt payments. You can copy this with Alpha's shares and a personal loan (\"homemade leverage\")."
-      },
-      {
-        "title": "Buy 1% of Alpha",
-        "lines": [
-          "1% × 300m = EUR 3.0m"
-        ],
-        "result": "Investment in Alpha = EUR 3.0m"
-      },
-      {
-        "title": "Borrow 1% of Beta's debt",
-        "lines": [
-          "1% × 90m = EUR 0.9m"
-        ],
-        "result": "Borrowing = EUR 0.9m"
-      },
-      {
-        "title": "Own money needed",
-        "lines": [
-          "3.0 − 0.9 = EUR 2.1m",
-          "= 1% of Beta's equity (1% × 210m) ✓"
-        ],
-        "result": "Own money = EUR 2.1m"
-      },
-      {
-        "title": "Why this matters",
-        "why": "Investors can create leverage themselves at the same cost, so they will not pay a premium for a levered firm – that is MM I."
-      }
-    ],
-    "pitfalls": [
-      "Investing 1% of Beta's equity (2.1m) in Alpha without borrowing – that copies an unlevered position."
+    "result": "Arbitrage profit = EUR 40m"
+   },
+   {
+    "title": "Result",
+    "why": "This trade continues until V_U = V_L (MM I)."
+   }
+  ],
+  "pitfalls": [
+   "Buying only L's equity – you need both debt and equity to get the full cash flows."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l7-09",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "Perfect capital market and MM I · Folien 35–36"
+   },
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 11 – Modigliani–Miller"
+   }
+  ],
+  "verb": "state",
+  "prompt": "State Modigliani–Miller Proposition I and the five conditions of a perfect capital market under which it holds.",
+  "modelAnswer": "MM I: in a perfect capital market, the total value of a firm's securities equals the market value of the cash flows generated by its assets and does not depend on its capital structure (V_L = E + D = V_U). Conditions: (1) investors and firms trade the same securities at fair prices equal to the present value of their cash flows; (2) no taxes, transaction or issuance costs; (3) no bankruptcy costs; (4) everyone can borrow and lend at the risk-free rate without restriction; (5) financing decisions change neither the investment cash flows nor the information about them. If capital structure matters in reality, it must be because one of these conditions fails.",
+  "keyPoints": [
+   "V_L = V_U: value independent of capital structure",
+   "Fair prices / Law of One Price",
+   "No taxes, transaction, issuance or bankruptcy costs",
+   "Borrow and lend at rf (homemade leverage)",
+   "Financing does not change cash flows or information"
+  ],
+  "steps": [
+   {
+    "title": "MM Proposition I",
+    "why": "In a perfect capital market, the total value of a firm's securities equals the market value of the cash flows generated by its assets. It does not depend on how those cash flows are split between debt and equity.",
+    "lines": [
+     "V_L = E + D = V_U"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-07",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "The market value balance sheet · Folie 45"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A firm in a perfect capital market has assets worth EUR 500m, no debt and 25 million shares. It issues EUR 150m of debt and uses the proceeds to repurchase shares (leveraged recapitalization). (a) At what price are the shares repurchased, and how many? (b) How many shares remain, and what is the equity worth after the transaction?",
-    "modelAnswer": "Before: share price = 500/25 = EUR 20. Under MM I the recap changes the slices, not the value of the assets, so the price stays at EUR 20.\n150m/20 = 7.5m shares repurchased → 17.5m remain. Market value balance sheet: assets 500 = debt 150 + equity 350 (17.5m × 20).",
-    "keyPoints": [
-      "(a) Repurchase price (EUR): 20 EUR",
-      "(a) Shares repurchased (m): 7.5 m",
-      "(b) Shares remaining (m): 17.5 m",
-      "(b) Equity value (EUR m): 350 m"
-    ],
-    "results": [
-      {
-        "label": "(a) Repurchase price (EUR)",
-        "value": 20,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "(a) Shares repurchased (m)",
-        "value": 7.5,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "(b) Shares remaining (m)",
-        "value": 17.5,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "(b) Equity value (EUR m)",
-        "value": 350,
-        "unit": "m",
-        "tol": 0.5
-      }
-    ],
-    "steps": [
-      {
-        "title": "Share price before the recap",
-        "lines": [
-          "500m / 25m shares"
-        ],
-        "result": "EUR 20 per share"
-      },
-      {
-        "title": "(a) Repurchase price",
-        "why": "In a perfect market, the recap only changes how the value is split – the assets are still worth 500m. Shareholders would not sell for less than the fair price, and the firm would not pay more, so the price stays at EUR 20.",
-        "result": "(a) Repurchase price = EUR 20"
-      },
-      {
-        "title": "(a) Number of shares repurchased",
-        "lines": [
-          "150m / EUR 20"
-        ],
-        "result": "(a) 7.5m shares"
-      },
-      {
-        "title": "(b) Shares remaining and equity value",
-        "lines": [
-          "Shares: 25m − 7.5m = 17.5m",
-          "Equity: 17.5m × 20 = 350m"
-        ],
-        "result": "(b) 17.5m shares, equity EUR 350m"
-      },
-      {
-        "title": "Market value balance sheet",
-        "lines": [
-          "Assets 500 = Debt 150 + Equity 350 ✓"
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Thinking the price rises because the firm \"buys back\" shares – under MM nothing changes per share."
+   },
+   {
+    "title": "Intuition",
+    "why": "Capital structure only slices the same pie differently. If a levered firm were worth more, investors could buy the unlevered firm and borrow themselves (homemade leverage) – an arbitrage that pushes values back together."
+   },
+   {
+    "title": "The five conditions of a perfect capital market",
+    "lines": [
+     "1. Investors and firms trade the same securities at competitive prices equal to the present value of their cash flows",
+     "2. No taxes, transaction costs or issuance costs",
+     "3. No bankruptcy (financial distress) costs",
+     "4. Investors can borrow and lend at the same rate as firms (risk-free rate), without restrictions",
+     "5. Financing decisions do not change the cash flows from investments and reveal no new information"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-08",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 5b – arbitrage"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "Proof of MM I: U is too expensive · Folie 43"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Two firms have identical cash flows. The unlevered firm U trades at EUR 820m. The levered firm L has debt worth EUR 300m and equity worth EUR 480m. Describe the arbitrage and compute the riskless profit today (in EUR m).",
-    "modelAnswer": "V_L = 300 + 480 = 780 < V_U = 820 → U is too expensive.\nSell (short) U for 820 and buy all of L's debt (300) and equity (480) for 780. Debt + equity of L pay exactly U's cash flows, so future cash flows net to zero. Profit today = 820 − 780 = 40m.\nTrading continues until V_U = V_L (MM I).",
-    "keyPoints": [
-      "Arbitrage profit today (EUR m): 40 m"
-    ],
-    "results": [
-      {
-        "label": "Arbitrage profit today (EUR m)",
-        "value": 40,
-        "unit": "m",
-        "tol": 0.05
-      }
-    ],
-    "steps": [
-      {
-        "title": "Compare the values",
-        "lines": [
-          "V_L = D + E = 300 + 480 = 780",
-          "V_U = 820"
-        ],
-        "result": "U is too expensive (820 > 780)"
-      },
-      {
-        "title": "Arbitrage strategy",
-        "why": "Sell what is expensive, buy what is cheap. Owning all of L's debt and equity gives exactly the firm's cash flows – the same as U.",
-        "lines": [
-          "Today: short U → +820",
-          "Today: buy all of L's debt and equity → −780",
-          "Future: L's debt + equity pay exactly what you owe on U → net 0"
-        ]
-      },
-      {
-        "title": "Riskless profit today",
-        "lines": [
-          "820 − 780"
-        ],
-        "result": "Arbitrage profit = EUR 40m"
-      },
-      {
-        "title": "Result",
-        "why": "This trade continues until V_U = V_L (MM I)."
-      }
-    ],
-    "pitfalls": [
-      "Buying only L's equity – you need both debt and equity to get the full cash flows."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l7-09",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "Perfect capital market and MM I · Folien 35–36"
-      },
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 11 – Modigliani–Miller"
-      }
-    ],
-    "verb": "state",
-    "prompt": "State Modigliani–Miller Proposition I and the five conditions of a perfect capital market under which it holds.",
-    "modelAnswer": "MM I: in a perfect capital market, the total value of a firm's securities equals the market value of the cash flows generated by its assets and does not depend on its capital structure (V_L = E + D = V_U). Conditions: (1) investors and firms trade the same securities at fair prices equal to the present value of their cash flows; (2) no taxes, transaction or issuance costs; (3) no bankruptcy costs; (4) everyone can borrow and lend at the risk-free rate without restriction; (5) financing decisions change neither the investment cash flows nor the information about them. If capital structure matters in reality, it must be because one of these conditions fails.",
-    "keyPoints": [
-      "V_L = V_U: value independent of capital structure",
-      "Fair prices / Law of One Price",
-      "No taxes, transaction, issuance or bankruptcy costs",
-      "Borrow and lend at rf (homemade leverage)",
-      "Financing does not change cash flows or information"
-    ]
-  }
+   },
+   {
+    "title": "Why it matters",
+    "why": "MM I is a benchmark: if capital structure matters in practice, it must be because one of these conditions fails – taxes (tax shield), distress costs, agency costs, asymmetric information."
+   }
+  ]
+ }
 ]

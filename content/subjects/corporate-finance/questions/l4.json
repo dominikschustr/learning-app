@@ -1,731 +1,759 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l4-01",
-    "lecture": "l4",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 6 – CAPM required return"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Example 1: expected return of a stock · Folie 36"
-      }
+ {
+  "type": "short",
+  "id": "cf-l4-01",
+  "lecture": "l4",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 6 – CAPM required return"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Example 1: expected return of a stock · Folie 36"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "The risk-free rate is 2.5% and the expected market risk premium is 5.5%. The stock of Nordlicht AG has a beta of 1.3. Under the CAPM, what is its required return? Report percentages with two decimals.",
+  "modelAnswer": "E(R) = rf + β × (E(R_M) − rf) = 2.5% + 1.3 × 5.5% = 9.65%.\nThe premium (5.5%), not E(R_M), multiplies beta.",
+  "keyPoints": [
+   "Required return: 9.65 %"
+  ],
+  "results": [
+   {
+    "label": "Required return",
+    "value": 9.65,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Read the inputs carefully",
+    "why": "The exercise gives the market risk premium (E(R_M) − rf) directly, not the expected market return.",
+    "lines": [
+     "rf = 2.5%",
+     "β = 1.3",
+     "E(R_M) − rf = 5.5%  (so E(R_M) = 8%)"
     ],
-    "verb": "calculate",
-    "prompt": "The risk-free rate is 2.5% and the expected market risk premium is 5.5%. The stock of Nordlicht AG has a beta of 1.3. Under the CAPM, what is its required return? Report percentages with two decimals.",
-    "modelAnswer": "E(R) = rf + β × (E(R_M) − rf) = 2.5% + 1.3 × 5.5% = 9.65%.\nThe premium (5.5%), not E(R_M), multiplies beta.",
-    "keyPoints": [
-      "Required return: 9.65 %"
+    "result": ""
+   },
+   {
+    "title": "The CAPM",
+    "why": "Investors are only compensated for systematic risk, which beta measures. The stock's risk premium is beta times the market risk premium.",
+    "lines": [
+     "E(R) = rf + β × (E(R_M) − rf)"
     ],
-    "results": [
-      {
-        "label": "Required return",
-        "value": 9.65,
-        "unit": "%"
-      }
+    "result": ""
+   },
+   {
+    "title": "Risk premium of the stock",
+    "why": "A beta of 1.3 means 30% more systematic risk than the market, so the stock earns 1.3 times the market premium.",
+    "lines": [
+     "β × (E(R_M) − rf) = 1.3 × 5.5% = 7.15%"
     ],
-    "steps": [
-      {
-        "title": "Read the inputs carefully",
-        "why": "The exercise gives the market risk premium (E(R_M) − rf) directly, not the expected market return.",
-        "lines": [
-          "rf = 2.5%",
-          "β = 1.3",
-          "E(R_M) − rf = 5.5%  (so E(R_M) = 8%)"
-        ],
-        "result": ""
-      },
-      {
-        "title": "The CAPM",
-        "why": "Investors are only compensated for systematic risk, which beta measures. The stock's risk premium is beta times the market risk premium.",
-        "lines": [
-          "E(R) = rf + β × (E(R_M) − rf)"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Risk premium of the stock",
-        "why": "A beta of 1.3 means 30% more systematic risk than the market, so the stock earns 1.3 times the market premium.",
-        "lines": [
-          "β × (E(R_M) − rf) = 1.3 × 5.5% = 7.15%"
-        ],
-        "result": "Risk premium = 7.15%"
-      },
-      {
-        "title": "Required return",
-        "why": "Add the compensation for waiting (rf) and for risk (the premium).",
-        "lines": [
-          "E(R) = 2.5% + 7.15%"
-        ],
-        "result": "Required return = 9.65%"
-      }
+    "result": "Risk premium = 7.15%"
+   },
+   {
+    "title": "Required return",
+    "why": "Add the compensation for waiting (rf) and for risk (the premium).",
+    "lines": [
+     "E(R) = 2.5% + 7.15%"
     ],
-    "pitfalls": [
-      "Reading 5.5% as the expected market return (2.5% + 1.3 × 3% = 6.40%) – here 5.5% is already the premium.",
-      "Multiplying beta with the whole market return (1.3 × 8% = 10.4%) – beta scales only the premium.",
-      "Forgetting to add the risk-free rate (7.15%)."
+    "result": "Required return = 9.65%"
+   }
+  ],
+  "pitfalls": [
+   "Reading 5.5% as the expected market return (2.5% + 1.3 × 3% = 6.40%) – here 5.5% is already the premium.",
+   "Multiplying beta with the whole market return (1.3 × 8% = 10.4%) – beta scales only the premium.",
+   "Forgetting to add the risk-free rate (7.15%)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-02",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Example 1: beta from correlation · Folie 36"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A stock has a volatility of 35% and a correlation of 0.45 with the market. The market has a volatility of 18% and an expected return of 8.5%; the risk-free rate is 2.5%. Compute the stock's beta and its expected return under the CAPM. Report percentages with two decimals.",
+  "modelAnswer": "β = ρ × σ_i/σ_M = 0.45 × 35%/18% = 0.8750.\nE(R) = 2.5% + 0.8750 × (8.5% − 2.5%) = 7.75%.\nAlthough the stock is almost twice as volatile as the market, its beta is below 1.",
+  "keyPoints": [
+   "Beta: 0.875",
+   "Expected return: 7.75 %"
+  ],
+  "results": [
+   {
+    "label": "Beta",
+    "value": 0.875,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Expected return",
+    "value": 7.75,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Beta from correlation and volatilities",
+    "why": "Beta measures only the part of the stock's risk that moves with the market: correlation × (stock volatility / market volatility).",
+    "lines": [
+     "β = ρ × σ_i / σ_M",
+     "β = 0.45 × 35% / 18%",
+     "β = 0.45 × 1.9444"
+    ],
+    "result": "Beta = 0.875"
+   },
+   {
+    "title": "Expected return under the CAPM",
+    "lines": [
+     "Market risk premium = 8.5% − 2.5% = 6%",
+     "E(R) = 2.5% + 0.875 × 6%",
+     "E(R) = 2.5% + 5.25%"
+    ],
+    "result": "Expected return = 7.75%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The stock is almost twice as volatile as the market, but its beta is below 1: most of its risk is idiosyncratic and is not rewarded."
+   }
+  ],
+  "pitfalls": [
+   "Using σ_i / σ_M as beta without multiplying by the correlation."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-03",
+  "lecture": "l4",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "case",
+    "source": "Übungsblatt 2022/23",
+    "ref": "Part 3 · Exercise 7 – Fast Semiconductor"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "The beta of a portfolio · Folie 39"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You invest 60% of your money in Fast Semiconductor (beta 2.25) and 40% in the risk-free asset. The risk-free rate is 4% and the market risk premium 6%. What are the beta and the expected return of your portfolio? Report percentages with two decimals.",
+  "modelAnswer": "βp = Σ xᵢ βᵢ = 0.6 × 2.25 + 0.4 × 0 = 1.35.\nE(Rp) = 4% + 1.35 × 6% = 12.10%.",
+  "keyPoints": [
+   "Portfolio beta: 1.35",
+   "Expected return: 12.1 %"
+  ],
+  "results": [
+   {
+    "label": "Portfolio beta",
+    "value": 1.35,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Expected return",
+    "value": 12.1,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Portfolio beta",
+    "why": "The beta of a portfolio is the weighted average of the betas. The risk-free asset has beta 0.",
+    "lines": [
+     "βp = 0.6 × 2.25 + 0.4 × 0",
+     "βp = 1.35"
+    ],
+    "result": "Portfolio beta = 1.35"
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "E(Rp) = rf + βp × market risk premium",
+     "E(Rp) = 4% + 1.35 × 6%",
+     "E(Rp) = 4% + 8.1%"
+    ],
+    "result": "Expected return = 12.10%"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "Directly: 0.6 × (4% + 2.25 × 6%) + 0.4 × 4% = 0.6 × 17.5% + 1.6% = 12.10% ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-02",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Example 1: beta from correlation · Folie 36"
-      }
+   }
+  ],
+  "pitfalls": [
+   "Giving the risk-free asset a beta of 1 instead of 0."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-04",
+  "lecture": "l4",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "case",
+    "source": "Übungsblatt 2022/23",
+    "ref": "Part 3 · Exercise 4 – Chambersburg Forging"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "The expected return of Chambersburg Forging is 12%. The risk-free rate is 4% and the expected market return 12.5%. What is the beta of the stock according to the CAPM?",
+  "modelAnswer": "12% = 4% + β × (12.5% − 4%) → β = 8%/8.5% = 0.9412.",
+  "keyPoints": [
+   "Beta: 0.941176"
+  ],
+  "results": [
+   {
+    "label": "Beta",
+    "value": 0.941176,
+    "unit": "",
+    "tol": 0.005
+   }
+  ],
+  "steps": [
+   {
+    "title": "Write down the CAPM",
+    "why": "The CAPM links the expected return to beta. Here the return is known and beta is unknown.",
+    "lines": [
+     "E(R) = rf + β × (E(R_M) − rf)",
+     "12% = 4% + β × (12.5% − 4%)"
     ],
-    "verb": "calculate",
-    "prompt": "A stock has a volatility of 35% and a correlation of 0.45 with the market. The market has a volatility of 18% and an expected return of 8.5%; the risk-free rate is 2.5%. Compute the stock's beta and its expected return under the CAPM. Report percentages with two decimals.",
-    "modelAnswer": "β = ρ × σ_i/σ_M = 0.45 × 35%/18% = 0.8750.\nE(R) = 2.5% + 0.8750 × (8.5% − 2.5%) = 7.75%.\nAlthough the stock is almost twice as volatile as the market, its beta is below 1.",
-    "keyPoints": [
-      "Beta: 0.875",
-      "Expected return: 7.75 %"
+    "result": ""
+   },
+   {
+    "title": "Market risk premium",
+    "why": "Beta scales the premium of the market over the risk-free rate, not the market return itself.",
+    "lines": [
+     "E(R_M) − rf = 12.5% − 4% = 8.5%"
     ],
-    "results": [
-      {
-        "label": "Beta",
-        "value": 0.875,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Expected return",
-        "value": 7.75,
-        "unit": "%"
-      }
+    "result": "Market risk premium = 8.5%"
+   },
+   {
+    "title": "Risk premium of the stock",
+    "why": "The part of the expected return above the risk-free rate is the compensation for systematic risk.",
+    "lines": [
+     "E(R) − rf = 12% − 4% = 8%"
     ],
-    "steps": [
-      {
-        "title": "Beta from correlation and volatilities",
-        "why": "Beta measures only the part of the stock's risk that moves with the market: correlation × (stock volatility / market volatility).",
-        "lines": [
-          "β = ρ × σ_i / σ_M",
-          "β = 0.45 × 35% / 18%",
-          "β = 0.45 × 1.9444"
-        ],
-        "result": "Beta = 0.875"
-      },
-      {
-        "title": "Expected return under the CAPM",
-        "lines": [
-          "Market risk premium = 8.5% − 2.5% = 6%",
-          "E(R) = 2.5% + 0.875 × 6%",
-          "E(R) = 2.5% + 5.25%"
-        ],
-        "result": "Expected return = 7.75%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "The stock is almost twice as volatile as the market, but its beta is below 1: most of its risk is idiosyncratic and is not rewarded."
-      }
+    "result": "Stock's risk premium = 8%"
+   },
+   {
+    "title": "Solve for beta",
+    "why": "Beta is the stock's premium relative to the market's premium.",
+    "lines": [
+     "β = (E(R) − rf) / (E(R_M) − rf)",
+     "β = 8% / 8.5% = 0.9412"
     ],
-    "pitfalls": [
-      "Using σ_i / σ_M as beta without multiplying by the correlation."
+    "result": "Beta = 0.9412"
+   },
+   {
+    "title": "Sanity check",
+    "why": "The stock is expected to earn slightly less than the market (12% < 12.5%), so its beta must be slightly below 1.",
+    "lines": [
+     "4% + 0.9412 × 8.5% = 4% + 8% = 12% ✓"
+    ],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Dividing by E(R_M) = 12.5% instead of the market risk premium 8.5% (8 / 12.5 = 0.64).",
+   "Forgetting to subtract rf from the stock's return (12 / 8.5 = 1.41).",
+   "Dividing the two returns directly (12 / 12.5 = 0.96) – beta compares premiums, not returns."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-05",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 3 – ESCP Corporation"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Should we add Coca-Cola to Intel? · Folie 28"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You hold only an ETF on the market portfolio (expected return 11%, volatility 18%); the risk-free rate is 2.5%. Your broker suggests adding Lumen Corp: expected return 4%, volatility 15%, correlation zero with the market. (a) What is Lumen's beta and its required return? (b) What is its alpha – should you add it? Report percentages with two decimals.",
+  "modelAnswer": "(a) β = ρ σ_i/σ_M = 0 → required return = rf + 0 × 8.5% = 2.5%.\n(b) α = 4% − 2.5% = 1.5% > 0 → the stock lies above the SML; adding a little of it raises your Sharpe ratio. Its low stand-alone return does not matter, only its return relative to the risk it adds (none, since ρ = 0). It lies below the CML (a single stock with only idiosyncratic risk) but above the SML: it is undervalued.",
+  "keyPoints": [
+   "(a) Beta: 0",
+   "(a) Required return: 2.5 %",
+   "(b) Alpha: 1.5 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Beta",
+    "value": 0,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "(a) Required return",
+    "value": 2.5,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Alpha",
+    "value": 1.5,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Beta",
+    "why": "Correlation with the market is zero → beta is zero, however volatile the stock is.",
+    "lines": [
+     "β = ρ × σ_i / σ_M = 0 × 15% / 18% = 0"
+    ],
+    "result": "(a) Beta = 0"
+   },
+   {
+    "title": "(a) Required return",
+    "lines": [
+     "E(R) = rf + β × (E(R_M) − rf)",
+     "E(R) = 2.5% + 0 × (11% − 2.5%)"
+    ],
+    "result": "(a) Required return = 2.50%"
+   },
+   {
+    "title": "(b) Alpha",
+    "why": "Alpha = expected return − required return. A positive alpha means the stock lies above the security market line.",
+    "lines": [
+     "α = 4% − 2.5%"
+    ],
+    "result": "(b) Alpha = +1.50%"
+   },
+   {
+    "title": "(b) Should you add it?",
+    "why": "Yes. Adding a little of a positive-alpha stock raises the Sharpe ratio of your portfolio. Its low stand-alone return does not matter – what matters is the return relative to the market risk it adds (none). It lies below the CML (a single stock with only idiosyncratic risk), but above the SML: it is undervalued."
+   }
+  ],
+  "pitfalls": [
+   "Rejecting the stock because 4% is below the market's 11%."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-06",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 5 – slope of the SML"
+   },
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24 (Mod. A)",
+    "ref": "MC 5 – slope of the CML"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Two lines: CML and SML · Folie 38"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "The market portfolio has an expected return of 10% and a volatility of 25%; the risk-free rate is 2.5%. (a) What is the slope of the capital market line (CML)? (b) What is the slope of the security market line (SML)? (c) What is the expected return of an efficient portfolio with a volatility of 15%?",
+  "modelAnswer": "(a) CML slope = Sharpe ratio of M = (10% − 2.5%)/25% = 0.30 (return per unit of volatility).\n(b) SML slope = market risk premium = 10% − 2.5% = 7.5% (return per unit of beta).\n(c) On the CML: 2.5% + 0.30 × 15% = 7.00%.",
+  "keyPoints": [
+   "(a) Slope of the CML: 0.3",
+   "(b) Slope of the SML: 7.5 %",
+   "(c) Expected return: 7 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Slope of the CML",
+    "value": 0.3,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "(b) Slope of the SML",
+    "value": 7.5,
+    "unit": "%"
+   },
+   {
+    "label": "(c) Expected return",
+    "value": 7.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Slope of the CML",
+    "why": "The CML plots expected return against volatility. Its slope is the Sharpe ratio of the market: extra return per unit of volatility.",
+    "lines": [
+     "Slope = (E(R_M) − rf) / σ_M",
+     "= (10% − 2.5%) / 25% = 7.5 / 25"
+    ],
+    "result": "(a) Slope of the CML = 0.30"
+   },
+   {
+    "title": "(b) Slope of the SML",
+    "why": "The SML plots expected return against beta. Its slope is the market risk premium: extra return per unit of beta.",
+    "lines": [
+     "Slope = E(R_M) − rf = 10% − 2.5%"
+    ],
+    "result": "(b) Slope of the SML = 7.5%"
+   },
+   {
+    "title": "(c) Efficient portfolio with 15% volatility",
+    "why": "Efficient portfolios lie on the CML.",
+    "lines": [
+     "E = rf + slope × σ",
+     "E = 2.5% + 0.30 × 15% = 2.5% + 4.5%"
+    ],
+    "result": "(c) Expected return = 7.00%"
+   }
+  ],
+  "pitfalls": [
+   "Mixing up the axes: the CML uses volatility, the SML uses beta."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-07",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Example 1: stock vs CML portfolio · Folie 36"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "rf = 4%, E(R_M) = 10%, σ_M = 16%. Stock A has a volatility of 24% and a correlation of 0.4 with the market. (a) What is A's beta and expected return? (b) What does an efficient portfolio (on the CML) with the same volatility as A earn? Report percentages with two decimals.",
+  "modelAnswer": "(a) β = 0.4 × 24%/16% = 0.60 → E = 4% + 0.6 × 6% = 7.60%.\n(b) 4% + (6%/16%) × 24% = 13.00%.\nThe gap shows that most of A's volatility is idiosyncratic and therefore not rewarded.",
+  "keyPoints": [
+   "(a) Beta: 0.6",
+   "(a) Expected return: 7.6 %",
+   "(b) Return on the CML: 13 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Beta",
+    "value": 0.6,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "(a) Expected return",
+    "value": 7.6,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Return on the CML",
+    "value": 13.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Beta of A",
+    "lines": [
+     "β = ρ × σ_A / σ_M = 0.4 × 24% / 16%",
+     "β = 0.4 × 1.5"
+    ],
+    "result": "(a) Beta = 0.60"
+   },
+   {
+    "title": "(a) Expected return of A (SML)",
+    "lines": [
+     "Market risk premium = 10% − 4% = 6%",
+     "E(R_A) = 4% + 0.6 × 6% = 4% + 3.6%"
+    ],
+    "result": "(a) Expected return = 7.60%"
+   },
+   {
+    "title": "(b) Efficient portfolio with σ = 24% (CML)",
+    "lines": [
+     "Slope of the CML = 6% / 16% = 0.375",
+     "E = 4% + 0.375 × 24% = 4% + 9%"
+    ],
+    "result": "(b) Return on the CML = 13.00%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Same volatility, but 13% vs 7.6%: most of A's volatility is idiosyncratic. Only the market part (beta) earns a premium."
+   }
+  ],
+  "pitfalls": [
+   "Putting stock A on the CML – single stocks lie on the SML, only efficient portfolios lie on the CML."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-08",
+  "lecture": "l4",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Example 2: a negative beta · Folie 37"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A gold-mining stock has a beta of −0.25. The risk-free rate is 3% and the expected market return 9%. What is its required return, and why can it be below the risk-free rate? Report percentages with two decimals.",
+  "modelAnswer": "Required return (CAPM/SML): E(R) = r_f + β × (E(R_M) − r_f) = 3% + (−0.25) × (9% − 3%) = 3% − 1.5% = 1.50%.\nWhy it can be below the risk-free rate: a negative beta means the stock tends to move against the market – gold mining stocks often do well when the economy and the stock market do badly. In a diversified portfolio such a stock reduces risk: it pays off exactly in the states in which investors are worse off. It works like insurance. Investors value this hedge and are willing to accept an expected return below the risk-free rate, just as people accept a negative expected return when buying insurance. Its risk premium is negative (−1.5%) because it reduces, rather than adds to, the systematic risk of the market portfolio.",
+  "keyPoints": [
+   "Required return: 1.5 %"
+  ],
+  "results": [
+   {
+    "label": "Required return",
+    "value": 1.5,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Market risk premium",
+    "why": "The expected market return is given, so first compute the premium over the risk-free rate.",
+    "lines": [
+     "E(R_M) − rf = 9% − 3% = 6%"
+    ],
+    "result": "Market risk premium = 6%"
+   },
+   {
+    "title": "Risk premium of the stock",
+    "why": "Beta multiplies the market premium. With a negative beta the premium becomes negative.",
+    "lines": [
+     "β × (E(R_M) − rf) = (−0.25) × 6% = −1.5%"
+    ],
+    "result": "Stock's risk premium = −1.5%"
+   },
+   {
+    "title": "Required return",
+    "why": "",
+    "lines": [
+     "E(R) = rf + β × (E(R_M) − rf)",
+     "E(R) = 3% + (−1.5%)"
+    ],
+    "result": "Required return = 1.50%"
+   },
+   {
+    "title": "Why it can be below the risk-free rate",
+    "why": "A negative beta means the stock tends to move against the market: if the market does 10 percentage points worse than expected, the stock tends to do about 2.5 points better. Held in a diversified portfolio it works like insurance and lowers the portfolio's risk, so investors accept an expected return below the risk-free rate – just as you pay a premium for insurance.",
+    "lines": [
+     "Market 10 points below expectation → stock about +0.25 × 10 = 2.5 points above expectation"
+    ],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Dropping the minus sign (3% + 1.5% = 4.5%).",
+   "Multiplying beta with the market return instead of the premium (3% − 0.25 × 9% = 0.75%).",
+   "Calling a return below rf an arbitrage: the CAPM only pays for systematic risk, and this stock reduces it."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-09",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 3a – sustainable vs unsustainable"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What are the expected return and the volatility of the market portfolio (a 50–50 combination of the two portfolios)? Report percentages with two decimals.",
+  "modelAnswer": "E(R_M) = 0.5 × 10% + 0.5 × 15% = 12.50%.\nVar = 0.25 × 0.18² + 0.25 × 0.24² + 2 × 0.25 × 0.5 × 0.18 × 0.24 = 0.0081 + 0.0144 + 0.0108 = 0.033300 → σ_M = 18.25%.",
+  "keyPoints": [
+   "E(R_M): 12.5 %",
+   "σ_M: 18.2483 %"
+  ],
+  "results": [
+   {
+    "label": "E(R_M)",
+    "value": 12.5,
+    "unit": "%"
+   },
+   {
+    "label": "σ_M",
+    "value": 18.2483,
+    "unit": "%"
+   }
+  ],
+  "case": "l4-esg",
+  "steps": [
+   {
+    "title": "Expected return of the market",
+    "why": "The market is 50% green and 50% brown (equal total value).",
+    "lines": [
+     "E(R_M) = 0.5 × 10% + 0.5 × 15% = 5% + 7.5%"
+    ],
+    "result": "E(R_M) = 12.50%"
+   },
+   {
+    "title": "Variance of the market – term by term",
+    "lines": [
+     "0.5² × 0.18² = 0.25 × 0.0324 = 0.0081",
+     "0.5² × 0.24² = 0.25 × 0.0576 = 0.0144",
+     "2 × 0.5 × 0.5 × 0.5 × 0.18 × 0.24 = 0.0108",
+     "Var(R_M) = 0.0081 + 0.0144 + 0.0108 = 0.0333"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-03",
-    "lecture": "l4",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "case",
-        "source": "Übungsblatt 2022/23",
-        "ref": "Part 3 · Exercise 7 – Fast Semiconductor"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "The beta of a portfolio · Folie 39"
-      }
+   },
+   {
+    "title": "Volatility of the market",
+    "lines": [
+     "σ_M = √0.0333 = 0.1825"
     ],
-    "verb": "calculate",
-    "prompt": "You invest 60% of your money in Fast Semiconductor (beta 2.25) and 40% in the risk-free asset. The risk-free rate is 4% and the market risk premium 6%. What are the beta and the expected return of your portfolio? Report percentages with two decimals.",
-    "modelAnswer": "βp = Σ xᵢ βᵢ = 0.6 × 2.25 + 0.4 × 0 = 1.35.\nE(Rp) = 4% + 1.35 × 6% = 12.10%.",
-    "keyPoints": [
-      "Portfolio beta: 1.35",
-      "Expected return: 12.1 %"
+    "result": "σ_M = 18.25%"
+   }
+  ],
+  "pitfalls": [
+   "Taking the average of the volatilities (21%) – that ignores the diversification from ρ = 0.5."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-10",
+  "lecture": "l4",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 3b – is the market efficient?"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Compute the beta of the green portfolio with respect to the market and its required return under the CAPM. Does the CAPM hold in this economy?",
+  "modelAnswer": "Cov(G, M) = Cov(G, 0.5G + 0.5B) = 0.5 × 0.18² + 0.5 × 0.5 × 0.18 × 0.24 = 0.0270.\nβ_G = 0.0270/0.033300 = 0.8108 → required return = 2% + 0.8108 × 10.50% = 10.51%.\nThe green portfolio offers only 10% → negative alpha (≈ -0.51%). Not every asset lies on the SML, so the market portfolio is not efficient and the CAPM does not hold (e.g. because investors care about sustainability, not only mean and variance).",
+  "keyPoints": [
+   "Beta green: 0.810811",
+   "CAPM required return: 10.5135 %"
+  ],
+  "results": [
+   {
+    "label": "Beta green",
+    "value": 0.810811,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "CAPM required return",
+    "value": 10.5135,
+    "unit": "%"
+   }
+  ],
+  "case": "l4-esg",
+  "steps": [
+   {
+    "title": "Covariance of green with the market",
+    "why": "The market is 0.5 G + 0.5 B, so Cov(G, M) = 0.5 × Var(G) + 0.5 × Cov(G, B).",
+    "lines": [
+     "Var(G) = 0.18² = 0.0324",
+     "Cov(G, B) = 0.5 × 0.18 × 0.24 = 0.0216",
+     "Cov(G, M) = 0.5 × 0.0324 + 0.5 × 0.0216 = 0.0162 + 0.0108"
     ],
-    "results": [
-      {
-        "label": "Portfolio beta",
-        "value": 1.35,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Expected return",
-        "value": 12.1,
-        "unit": "%"
-      }
+    "result": "Cov(G, M) = 0.0270"
+   },
+   {
+    "title": "Beta of green",
+    "lines": [
+     "β_G = Cov(G, M) / Var(M) = 0.0270 / 0.0333"
     ],
-    "steps": [
-      {
-        "title": "Portfolio beta",
-        "why": "The beta of a portfolio is the weighted average of the betas. The risk-free asset has beta 0.",
-        "lines": [
-          "βp = 0.6 × 2.25 + 0.4 × 0",
-          "βp = 1.35"
-        ],
-        "result": "Portfolio beta = 1.35"
-      },
-      {
-        "title": "Expected return",
-        "lines": [
-          "E(Rp) = rf + βp × market risk premium",
-          "E(Rp) = 4% + 1.35 × 6%",
-          "E(Rp) = 4% + 8.1%"
-        ],
-        "result": "Expected return = 12.10%"
-      },
-      {
-        "title": "Check",
-        "lines": [
-          "Directly: 0.6 × (4% + 2.25 × 6%) + 0.4 × 4% = 0.6 × 17.5% + 1.6% = 12.10% ✓"
-        ]
-      }
+    "result": "β_G = 0.8108"
+   },
+   {
+    "title": "Required return under the CAPM",
+    "lines": [
+     "Market risk premium = 12.5% − 2% = 10.5%",
+     "E(R_G) = 2% + 0.8108 × 10.5% = 2% + 8.51%"
     ],
-    "pitfalls": [
-      "Giving the risk-free asset a beta of 1 instead of 0."
+    "result": "Required return = 10.51%"
+   },
+   {
+    "title": "Does the CAPM hold?",
+    "why": "Green stocks only offer 10%, slightly less than the 10.51% the CAPM requires: alpha ≈ −0.51%. If an asset is off the SML, the market portfolio is not efficient, so the CAPM does not hold – e.g. because investors also care about sustainability, not only mean and variance.",
+    "result": "No – green has a negative alpha of about −0.51%"
+   }
+  ],
+  "pitfalls": [
+   "Using Var(G) instead of Var(M) as the denominator of beta."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l4-11",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Two lines: CML and SML · Folie 38"
+   },
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 3b – SML and CML"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Compare the capital market line (CML) and the security market line (SML): axes, slope, and which assets lie on each line.",
+  "modelAnswer": "Capital market line (CML):\n• Axes: x = volatility σ (total risk), y = expected return.\n• It starts at the risk-free asset (0, r_f) and goes through the market portfolio (σ_M, E[R_M]).\n• Slope = Sharpe ratio of the market = (E[R_M] − r_f) / σ_M.\n• Which assets: only efficient portfolios, i.e. combinations of the market portfolio and the risk-free asset, lie on it. Individual stocks (and inefficient portfolios) lie below it, because part of their volatility is idiosyncratic and not rewarded.\n• Use: describes the best risk–return trade-off available; used for portfolio choice.\nSecurity market line (SML):\n• Axes: x = beta β (systematic/market risk), y = expected return.\n• It starts at (0, r_f) and goes through the market (β = 1, E[R_M]).\n• Slope = market risk premium = E[R_M] − r_f. Equation: E[R_i] = r_f + β_i (E[R_M] − r_f) (CAPM).\n• Which assets: in equilibrium every individual security and every portfolio lies on the SML, because expected returns only reward systematic risk.\n• Use: determines the required return (cost of capital) of any asset. A stock above the SML has a positive alpha (underpriced → buy); below the SML a negative alpha (overpriced → sell).\nKey difference: the CML measures risk by total volatility and holds only for efficient portfolios; the SML measures risk by beta and holds for all assets.",
+  "keyPoints": [
+   "CML: x-axis volatility, slope Sharpe ratio of M",
+   "Only efficient portfolios on the CML; stocks below",
+   "SML: x-axis beta, slope market risk premium",
+   "Every asset on the SML in equilibrium (alpha = 0)"
+  ],
+  "steps": [
+   {
+    "title": "CML – axes and slope",
+    "why": "Plots expected return against volatility (total risk). It runs from r_f through the market portfolio; the slope is the market's Sharpe ratio.",
+    "lines": [
+     "E[R] = r_f + (E[R_M] − r_f) / σ_M × σ"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-04",
-    "lecture": "l4",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "case",
-        "source": "Übungsblatt 2022/23",
-        "ref": "Part 3 · Exercise 4 – Chambersburg Forging"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "The expected return of Chambersburg Forging is 12%. The risk-free rate is 4% and the expected market return 12.5%. What is the beta of the stock according to the CAPM?",
-    "modelAnswer": "12% = 4% + β × (12.5% − 4%) → β = 8%/8.5% = 0.9412.",
-    "keyPoints": [
-      "Beta: 0.941176"
-    ],
-    "results": [
-      {
-        "label": "Beta",
-        "value": 0.941176,
-        "unit": "",
-        "tol": 0.005
-      }
-    ],
-    "steps": [
-      {
-        "title": "Write down the CAPM",
-        "why": "The CAPM links the expected return to beta. Here the return is known and beta is unknown.",
-        "lines": [
-          "E(R) = rf + β × (E(R_M) − rf)",
-          "12% = 4% + β × (12.5% − 4%)"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Market risk premium",
-        "why": "Beta scales the premium of the market over the risk-free rate, not the market return itself.",
-        "lines": [
-          "E(R_M) − rf = 12.5% − 4% = 8.5%"
-        ],
-        "result": "Market risk premium = 8.5%"
-      },
-      {
-        "title": "Risk premium of the stock",
-        "why": "The part of the expected return above the risk-free rate is the compensation for systematic risk.",
-        "lines": [
-          "E(R) − rf = 12% − 4% = 8%"
-        ],
-        "result": "Stock's risk premium = 8%"
-      },
-      {
-        "title": "Solve for beta",
-        "why": "Beta is the stock's premium relative to the market's premium.",
-        "lines": [
-          "β = (E(R) − rf) / (E(R_M) − rf)",
-          "β = 8% / 8.5% = 0.9412"
-        ],
-        "result": "Beta = 0.9412"
-      },
-      {
-        "title": "Sanity check",
-        "why": "The stock is expected to earn slightly less than the market (12% < 12.5%), so its beta must be slightly below 1.",
-        "lines": [
-          "4% + 0.9412 × 8.5% = 4% + 8% = 12% ✓"
-        ],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Dividing by E(R_M) = 12.5% instead of the market risk premium 8.5% (8 / 12.5 = 0.64).",
-      "Forgetting to subtract rf from the stock's return (12 / 8.5 = 1.41).",
-      "Dividing the two returns directly (12 / 12.5 = 0.96) – beta compares premiums, not returns."
+   },
+   {
+    "title": "CML – which assets lie on it",
+    "why": "Only efficient portfolios (mixes of the market and the risk-free asset). Single stocks lie below it: part of their volatility is diversifiable and earns no premium."
+   },
+   {
+    "title": "SML – axes and slope",
+    "why": "Plots expected return against beta (systematic risk). It runs from r_f through the market (β = 1); the slope is the market risk premium.",
+    "lines": [
+     "E[R_i] = r_f + β_i × (E[R_M] − r_f)"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-05",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 3 – ESCP Corporation"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Should we add Coca-Cola to Intel? · Folie 28"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "You hold only an ETF on the market portfolio (expected return 11%, volatility 18%); the risk-free rate is 2.5%. Your broker suggests adding Lumen Corp: expected return 4%, volatility 15%, correlation zero with the market. (a) What is Lumen's beta and its required return? (b) What is its alpha – should you add it? Report percentages with two decimals.",
-    "modelAnswer": "(a) β = ρ σ_i/σ_M = 0 → required return = rf + 0 × 8.5% = 2.5%.\n(b) α = 4% − 2.5% = 1.5% > 0 → the stock lies above the SML; adding a little of it raises your Sharpe ratio. Its low stand-alone return does not matter, only its return relative to the risk it adds (none, since ρ = 0). It lies below the CML (a single stock with only idiosyncratic risk) but above the SML: it is undervalued.",
-    "keyPoints": [
-      "(a) Beta: 0",
-      "(a) Required return: 2.5 %",
-      "(b) Alpha: 1.5 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Beta",
-        "value": 0,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "(a) Required return",
-        "value": 2.5,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Alpha",
-        "value": 1.5,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) Beta",
-        "why": "Correlation with the market is zero → beta is zero, however volatile the stock is.",
-        "lines": [
-          "β = ρ × σ_i / σ_M = 0 × 15% / 18% = 0"
-        ],
-        "result": "(a) Beta = 0"
-      },
-      {
-        "title": "(a) Required return",
-        "lines": [
-          "E(R) = rf + β × (E(R_M) − rf)",
-          "E(R) = 2.5% + 0 × (11% − 2.5%)"
-        ],
-        "result": "(a) Required return = 2.50%"
-      },
-      {
-        "title": "(b) Alpha",
-        "why": "Alpha = expected return − required return. A positive alpha means the stock lies above the security market line.",
-        "lines": [
-          "α = 4% − 2.5%"
-        ],
-        "result": "(b) Alpha = +1.50%"
-      },
-      {
-        "title": "(b) Should you add it?",
-        "why": "Yes. Adding a little of a positive-alpha stock raises the Sharpe ratio of your portfolio. Its low stand-alone return does not matter – what matters is the return relative to the market risk it adds (none). It lies below the CML (a single stock with only idiosyncratic risk), but above the SML: it is undervalued."
-      }
-    ],
-    "pitfalls": [
-      "Rejecting the stock because 4% is below the market's 11%."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-06",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 5 – slope of the SML"
-      },
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24 (Mod. A)",
-        "ref": "MC 5 – slope of the CML"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Two lines: CML and SML · Folie 38"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "The market portfolio has an expected return of 10% and a volatility of 25%; the risk-free rate is 2.5%. (a) What is the slope of the capital market line (CML)? (b) What is the slope of the security market line (SML)? (c) What is the expected return of an efficient portfolio with a volatility of 15%?",
-    "modelAnswer": "(a) CML slope = Sharpe ratio of M = (10% − 2.5%)/25% = 0.30 (return per unit of volatility).\n(b) SML slope = market risk premium = 10% − 2.5% = 7.5% (return per unit of beta).\n(c) On the CML: 2.5% + 0.30 × 15% = 7.00%.",
-    "keyPoints": [
-      "(a) Slope of the CML: 0.3",
-      "(b) Slope of the SML: 7.5 %",
-      "(c) Expected return: 7 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Slope of the CML",
-        "value": 0.3,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "(b) Slope of the SML",
-        "value": 7.5,
-        "unit": "%"
-      },
-      {
-        "label": "(c) Expected return",
-        "value": 7.0,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) Slope of the CML",
-        "why": "The CML plots expected return against volatility. Its slope is the Sharpe ratio of the market: extra return per unit of volatility.",
-        "lines": [
-          "Slope = (E(R_M) − rf) / σ_M",
-          "= (10% − 2.5%) / 25% = 7.5 / 25"
-        ],
-        "result": "(a) Slope of the CML = 0.30"
-      },
-      {
-        "title": "(b) Slope of the SML",
-        "why": "The SML plots expected return against beta. Its slope is the market risk premium: extra return per unit of beta.",
-        "lines": [
-          "Slope = E(R_M) − rf = 10% − 2.5%"
-        ],
-        "result": "(b) Slope of the SML = 7.5%"
-      },
-      {
-        "title": "(c) Efficient portfolio with 15% volatility",
-        "why": "Efficient portfolios lie on the CML.",
-        "lines": [
-          "E = rf + slope × σ",
-          "E = 2.5% + 0.30 × 15% = 2.5% + 4.5%"
-        ],
-        "result": "(c) Expected return = 7.00%"
-      }
-    ],
-    "pitfalls": [
-      "Mixing up the axes: the CML uses volatility, the SML uses beta."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-07",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Example 1: stock vs CML portfolio · Folie 36"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "rf = 4%, E(R_M) = 10%, σ_M = 16%. Stock A has a volatility of 24% and a correlation of 0.4 with the market. (a) What is A's beta and expected return? (b) What does an efficient portfolio (on the CML) with the same volatility as A earn? Report percentages with two decimals.",
-    "modelAnswer": "(a) β = 0.4 × 24%/16% = 0.60 → E = 4% + 0.6 × 6% = 7.60%.\n(b) 4% + (6%/16%) × 24% = 13.00%.\nThe gap shows that most of A's volatility is idiosyncratic and therefore not rewarded.",
-    "keyPoints": [
-      "(a) Beta: 0.6",
-      "(a) Expected return: 7.6 %",
-      "(b) Return on the CML: 13 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Beta",
-        "value": 0.6,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "(a) Expected return",
-        "value": 7.6,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Return on the CML",
-        "value": 13.0,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) Beta of A",
-        "lines": [
-          "β = ρ × σ_A / σ_M = 0.4 × 24% / 16%",
-          "β = 0.4 × 1.5"
-        ],
-        "result": "(a) Beta = 0.60"
-      },
-      {
-        "title": "(a) Expected return of A (SML)",
-        "lines": [
-          "Market risk premium = 10% − 4% = 6%",
-          "E(R_A) = 4% + 0.6 × 6% = 4% + 3.6%"
-        ],
-        "result": "(a) Expected return = 7.60%"
-      },
-      {
-        "title": "(b) Efficient portfolio with σ = 24% (CML)",
-        "lines": [
-          "Slope of the CML = 6% / 16% = 0.375",
-          "E = 4% + 0.375 × 24% = 4% + 9%"
-        ],
-        "result": "(b) Return on the CML = 13.00%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "Same volatility, but 13% vs 7.6%: most of A's volatility is idiosyncratic. Only the market part (beta) earns a premium."
-      }
-    ],
-    "pitfalls": [
-      "Putting stock A on the CML – single stocks lie on the SML, only efficient portfolios lie on the CML."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-08",
-    "lecture": "l4",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Example 2: a negative beta · Folie 37"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A gold-mining stock has a beta of −0.25. The risk-free rate is 3% and the expected market return 9%. What is its required return, and why can it be below the risk-free rate? Report percentages with two decimals.",
-    "modelAnswer": "E(R) = 3% + (−0.25) × 6% = 1.50%.\nA negative-beta stock tends to rise when the market falls: it insures the portfolio, so investors accept an expected return below rf.",
-    "keyPoints": [
-      "Required return: 1.5 %"
-    ],
-    "results": [
-      {
-        "label": "Required return",
-        "value": 1.5,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Market risk premium",
-        "why": "The expected market return is given, so first compute the premium over the risk-free rate.",
-        "lines": [
-          "E(R_M) − rf = 9% − 3% = 6%"
-        ],
-        "result": "Market risk premium = 6%"
-      },
-      {
-        "title": "Risk premium of the stock",
-        "why": "Beta multiplies the market premium. With a negative beta the premium becomes negative.",
-        "lines": [
-          "β × (E(R_M) − rf) = (−0.25) × 6% = −1.5%"
-        ],
-        "result": "Stock's risk premium = −1.5%"
-      },
-      {
-        "title": "Required return",
-        "why": "",
-        "lines": [
-          "E(R) = rf + β × (E(R_M) − rf)",
-          "E(R) = 3% + (−1.5%)"
-        ],
-        "result": "Required return = 1.50%"
-      },
-      {
-        "title": "Why it can be below the risk-free rate",
-        "why": "A negative beta means the stock tends to move against the market: if the market does 10 percentage points worse than expected, the stock tends to do about 2.5 points better. Held in a diversified portfolio it works like insurance and lowers the portfolio's risk, so investors accept an expected return below the risk-free rate – just as you pay a premium for insurance.",
-        "lines": [
-          "Market 10 points below expectation → stock about +0.25 × 10 = 2.5 points above expectation"
-        ],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Dropping the minus sign (3% + 1.5% = 4.5%).",
-      "Multiplying beta with the market return instead of the premium (3% − 0.25 × 9% = 0.75%).",
-      "Calling a return below rf an arbitrage: the CAPM only pays for systematic risk, and this stock reduces it."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-09",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 3a – sustainable vs unsustainable"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What are the expected return and the volatility of the market portfolio (a 50–50 combination of the two portfolios)? Report percentages with two decimals.",
-    "modelAnswer": "E(R_M) = 0.5 × 10% + 0.5 × 15% = 12.50%.\nVar = 0.25 × 0.18² + 0.25 × 0.24² + 2 × 0.25 × 0.5 × 0.18 × 0.24 = 0.0081 + 0.0144 + 0.0108 = 0.033300 → σ_M = 18.25%.",
-    "keyPoints": [
-      "E(R_M): 12.5 %",
-      "σ_M: 18.2483 %"
-    ],
-    "results": [
-      {
-        "label": "E(R_M)",
-        "value": 12.5,
-        "unit": "%"
-      },
-      {
-        "label": "σ_M",
-        "value": 18.2483,
-        "unit": "%"
-      }
-    ],
-    "case": "l4-esg",
-    "steps": [
-      {
-        "title": "Expected return of the market",
-        "why": "The market is 50% green and 50% brown (equal total value).",
-        "lines": [
-          "E(R_M) = 0.5 × 10% + 0.5 × 15% = 5% + 7.5%"
-        ],
-        "result": "E(R_M) = 12.50%"
-      },
-      {
-        "title": "Variance of the market – term by term",
-        "lines": [
-          "0.5² × 0.18² = 0.25 × 0.0324 = 0.0081",
-          "0.5² × 0.24² = 0.25 × 0.0576 = 0.0144",
-          "2 × 0.5 × 0.5 × 0.5 × 0.18 × 0.24 = 0.0108",
-          "Var(R_M) = 0.0081 + 0.0144 + 0.0108 = 0.0333"
-        ]
-      },
-      {
-        "title": "Volatility of the market",
-        "lines": [
-          "σ_M = √0.0333 = 0.1825"
-        ],
-        "result": "σ_M = 18.25%"
-      }
-    ],
-    "pitfalls": [
-      "Taking the average of the volatilities (21%) – that ignores the diversification from ρ = 0.5."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-10",
-    "lecture": "l4",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 3b – is the market efficient?"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(b) Compute the beta of the green portfolio with respect to the market and its required return under the CAPM. Does the CAPM hold in this economy?",
-    "modelAnswer": "Cov(G, M) = Cov(G, 0.5G + 0.5B) = 0.5 × 0.18² + 0.5 × 0.5 × 0.18 × 0.24 = 0.0270.\nβ_G = 0.0270/0.033300 = 0.8108 → required return = 2% + 0.8108 × 10.50% = 10.51%.\nThe green portfolio offers only 10% → negative alpha (≈ -0.51%). Not every asset lies on the SML, so the market portfolio is not efficient and the CAPM does not hold (e.g. because investors care about sustainability, not only mean and variance).",
-    "keyPoints": [
-      "Beta green: 0.810811",
-      "CAPM required return: 10.5135 %"
-    ],
-    "results": [
-      {
-        "label": "Beta green",
-        "value": 0.810811,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "CAPM required return",
-        "value": 10.5135,
-        "unit": "%"
-      }
-    ],
-    "case": "l4-esg",
-    "steps": [
-      {
-        "title": "Covariance of green with the market",
-        "why": "The market is 0.5 G + 0.5 B, so Cov(G, M) = 0.5 × Var(G) + 0.5 × Cov(G, B).",
-        "lines": [
-          "Var(G) = 0.18² = 0.0324",
-          "Cov(G, B) = 0.5 × 0.18 × 0.24 = 0.0216",
-          "Cov(G, M) = 0.5 × 0.0324 + 0.5 × 0.0216 = 0.0162 + 0.0108"
-        ],
-        "result": "Cov(G, M) = 0.0270"
-      },
-      {
-        "title": "Beta of green",
-        "lines": [
-          "β_G = Cov(G, M) / Var(M) = 0.0270 / 0.0333"
-        ],
-        "result": "β_G = 0.8108"
-      },
-      {
-        "title": "Required return under the CAPM",
-        "lines": [
-          "Market risk premium = 12.5% − 2% = 10.5%",
-          "E(R_G) = 2% + 0.8108 × 10.5% = 2% + 8.51%"
-        ],
-        "result": "Required return = 10.51%"
-      },
-      {
-        "title": "Does the CAPM hold?",
-        "why": "Green stocks only offer 10%, slightly less than the 10.51% the CAPM requires: alpha ≈ −0.51%. If an asset is off the SML, the market portfolio is not efficient, so the CAPM does not hold – e.g. because investors also care about sustainability, not only mean and variance.",
-        "result": "No – green has a negative alpha of about −0.51%"
-      }
-    ],
-    "pitfalls": [
-      "Using Var(G) instead of Var(M) as the denominator of beta."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l4-11",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Two lines: CML and SML · Folie 38"
-      },
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 3b – SML and CML"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "Compare the capital market line (CML) and the security market line (SML): axes, slope, and which assets lie on each line.",
-    "modelAnswer": "CML: expected return against volatility (total risk); slope = Sharpe ratio of the market (E(R_M) − rf)/σ_M; only efficient portfolios (mixes of the market and the risk-free asset) lie on it, single stocks lie below because their idiosyncratic risk is not rewarded. SML: expected return against beta (market risk); slope = market risk premium E(R_M) − rf; in equilibrium every stock and portfolio lies on it. Above the SML = positive alpha (buy), below = negative alpha (sell).",
-    "keyPoints": [
-      "CML: x-axis volatility, slope Sharpe ratio of M",
-      "Only efficient portfolios on the CML; stocks below",
-      "SML: x-axis beta, slope market risk premium",
-      "Every asset on the SML in equilibrium (alpha = 0)"
-    ]
-  }
+   },
+   {
+    "title": "SML – which assets lie on it",
+    "why": "In equilibrium every security and portfolio lies on the SML, because only systematic risk is priced. Above the line: positive alpha (underpriced, buy); below: negative alpha (overpriced, sell)."
+   },
+   {
+    "title": "Key difference",
+    "result": "CML: total risk (σ), efficient portfolios only. SML: market risk (β), all assets."
+   }
+  ]
+ }
 ]

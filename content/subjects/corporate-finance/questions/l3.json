@@ -1,755 +1,783 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l3-01",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "The minimum-variance portfolio · Folien 23–25"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Stock 1 has an expected return of 18% and a volatility of 40%, stock 2 has 7% and 20%. Their correlation is 0.25. Find the minimum-variance portfolio: weights, expected return and volatility. Report percentages with two decimals.",
-    "modelAnswer": "x₁ = (σ₂² − σ₁σ₂ρ)/(σ₁² + σ₂² − 2σ₁σ₂ρ) = (0.04 − 0.02)/(0.16 + 0.04 − 0.04) = 0.02/0.16 = 0.1250 → x₂ = 0.8750.\nE = 0.125 × 18% + 0.875 × 7% = 8.38%.\nVar = 0.125² × 0.16 + 0.875² × 0.04 + 2 × 0.125 × 0.875 × 0.25 × 0.40 × 0.20 = 0.0375 → σ = 19.36%, lower than either stock alone.\nExpected returns play no role in the weights.",
-    "keyPoints": [
-      "Weight in stock 1: 12.5 %",
-      "Expected return: 8.375 %",
-      "Volatility: 19.3649 %"
-    ],
-    "results": [
-      {
-        "label": "Weight in stock 1",
-        "value": 12.5,
-        "unit": "%"
-      },
-      {
-        "label": "Expected return",
-        "value": 8.375,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility",
-        "value": 19.3649,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "What you need",
-        "why": "The minimum-variance portfolio only depends on volatilities and correlation – the expected returns play no role in the weights.",
-        "lines": [
-          "σ₁ = 0.40 → σ₁² = 0.16",
-          "σ₂ = 0.20 → σ₂² = 0.04",
-          "Covariance: σ₁ σ₂ ρ = 0.40 × 0.20 × 0.25 = 0.02"
-        ]
-      },
-      {
-        "title": "Weight in stock 1",
-        "lines": [
-          "x₁ = (σ₂² − σ₁σ₂ρ) / (σ₁² + σ₂² − 2σ₁σ₂ρ)",
-          "Numerator: 0.04 − 0.02 = 0.02",
-          "Denominator: 0.16 + 0.04 − 2 × 0.02 = 0.16",
-          "x₁ = 0.02 / 0.16 = 0.125"
-        ],
-        "result": "Weight in stock 1 = 12.50%, weight in stock 2 = 87.50%"
-      },
-      {
-        "title": "Expected return",
-        "lines": [
-          "E = 0.125 × 18% + 0.875 × 7% = 2.25% + 6.125%"
-        ],
-        "result": "E = 8.38%"
-      },
-      {
-        "title": "Variance – term by term",
-        "lines": [
-          "x₁² σ₁² = 0.125² × 0.16 = 0.0025",
-          "x₂² σ₂² = 0.875² × 0.04 = 0.030625",
-          "2 x₁ x₂ σ₁σ₂ρ = 2 × 0.125 × 0.875 × 0.02 = 0.004375",
-          "Var = 0.0025 + 0.030625 + 0.004375 = 0.0375"
-        ]
-      },
-      {
-        "title": "Volatility",
-        "lines": [
-          "σ = √0.0375 = 0.1936"
-        ],
-        "result": "Volatility = 19.36% – lower than stock 2 alone (20%)"
-      }
-    ],
-    "pitfalls": [
-      "Using the expected returns to find the minimum-variance weights.",
-      "Forgetting the factor 2 in the denominator (σ₁² + σ₂² − 2σ₁σ₂ρ)."
+ {
+  "type": "short",
+  "id": "cf-l3-01",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "The minimum-variance portfolio · Folien 23–25"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Stock 1 has an expected return of 18% and a volatility of 40%, stock 2 has 7% and 20%. Their correlation is 0.25. Find the minimum-variance portfolio: weights, expected return and volatility. Report percentages with two decimals.",
+  "modelAnswer": "x₁ = (σ₂² − σ₁σ₂ρ)/(σ₁² + σ₂² − 2σ₁σ₂ρ) = (0.04 − 0.02)/(0.16 + 0.04 − 0.04) = 0.02/0.16 = 0.1250 → x₂ = 0.8750.\nE = 0.125 × 18% + 0.875 × 7% = 8.38%.\nVar = 0.125² × 0.16 + 0.875² × 0.04 + 2 × 0.125 × 0.875 × 0.25 × 0.40 × 0.20 = 0.0375 → σ = 19.36%, lower than either stock alone.\nExpected returns play no role in the weights.",
+  "keyPoints": [
+   "Weight in stock 1: 12.5 %",
+   "Expected return: 8.375 %",
+   "Volatility: 19.3649 %"
+  ],
+  "results": [
+   {
+    "label": "Weight in stock 1",
+    "value": 12.5,
+    "unit": "%"
+   },
+   {
+    "label": "Expected return",
+    "value": 8.375,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility",
+    "value": 19.3649,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "What you need",
+    "why": "The minimum-variance portfolio only depends on volatilities and correlation – the expected returns play no role in the weights.",
+    "lines": [
+     "σ₁ = 0.40 → σ₁² = 0.16",
+     "σ₂ = 0.20 → σ₂² = 0.04",
+     "Covariance: σ₁ σ₂ ρ = 0.40 × 0.20 × 0.25 = 0.02"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-02",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 2 – minimum-risk portfolio"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Exercise (diversification) · Folie 60"
-      }
+   },
+   {
+    "title": "Weight in stock 1",
+    "lines": [
+     "x₁ = (σ₂² − σ₁σ₂ρ) / (σ₁² + σ₂² − 2σ₁σ₂ρ)",
+     "Numerator: 0.04 − 0.02 = 0.02",
+     "Denominator: 0.16 + 0.04 − 2 × 0.02 = 0.16",
+     "x₁ = 0.02 / 0.16 = 0.125"
     ],
-    "verb": "calculate",
-    "prompt": "Stocks A (expected return 8%, volatility 15%) and B (12%, 30%) are perfectly negatively correlated (ρ = −1). (a) Which portfolio of A and B has the lowest risk? (b) What is its expected return? Report percentages with two decimals.",
-    "modelAnswer": "With ρ = −1: σp = |xA σA − xB σB| = 0 when xA = σB/(σA + σB) = 30/45 = 66.67%, xB = 33.33%.\nE = 2/3 × 8% + 1/3 × 12% = 9.33%. This portfolio is risk-free.",
-    "keyPoints": [
-      "(a) Weight in A: 66.6667 %",
-      "(a) Weight in B: 33.3333 %",
-      "(b) Expected return: 9.3333 %"
+    "result": "Weight in stock 1 = 12.50%, weight in stock 2 = 87.50%"
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "E = 0.125 × 18% + 0.875 × 7% = 2.25% + 6.125%"
     ],
-    "results": [
-      {
-        "label": "(a) Weight in A",
-        "value": 66.6667,
-        "unit": "%"
-      },
-      {
-        "label": "(a) Weight in B",
-        "value": 33.3333,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Expected return",
-        "value": 9.3333,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Key idea for ρ = −1",
-        "why": "With perfect negative correlation the two stocks always move in opposite directions. Then the risks can cancel completely, and the portfolio volatility becomes |xA σA − xB σB|.",
-        "lines": [
-          "σp = |xA × 15% − xB × 30%|"
-        ]
-      },
-      {
-        "title": "(a) Set the risk to zero",
-        "lines": [
-          "xA × 15% = xB × 30% and xA + xB = 1",
-          "→ xA = σB / (σA + σB) = 30 / (15 + 30) = 30 / 45"
-        ],
-        "result": "(a) xA = 66.67%, xB = 1 − 0.6667 = 33.33%"
-      },
-      {
-        "title": "Check",
-        "lines": [
-          "0.6667 × 15% = 10%",
-          "0.3333 × 30% = 10%",
-          "10% − 10% = 0 ✓ (no risk left)"
-        ]
-      },
-      {
-        "title": "(b) Expected return",
-        "lines": [
-          "E = 2/3 × 8% + 1/3 × 12% = 5.33% + 4.00%"
-        ],
-        "result": "(b) E = 9.33% – and this portfolio is risk-free"
-      }
-    ],
-    "pitfalls": [
-      "Putting more weight on the riskier stock – the less volatile stock A needs the larger weight.",
-      "Mixing up the formula: xA = σB / (σA + σB), not σA / (σA + σB)."
+    "result": "E = 8.38%"
+   },
+   {
+    "title": "Variance – term by term",
+    "lines": [
+     "x₁² σ₁² = 0.125² × 0.16 = 0.0025",
+     "x₂² σ₂² = 0.875² × 0.04 = 0.030625",
+     "2 x₁ x₂ σ₁σ₂ρ = 2 × 0.125 × 0.875 × 0.02 = 0.004375",
+     "Var = 0.0025 + 0.030625 + 0.004375 = 0.0375"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-03",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Exercise 1: one risky asset (AlwaysMore) · Folie 58"
-      }
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "σ = √0.0375 = 0.1936"
     ],
-    "verb": "calculate",
-    "prompt": "(a) Compute expected return, volatility and Sharpe ratio of stock A and of the fund. Should you prefer the fund if you can borrow and lend at the risk-free rate? Report percentages with two decimals.",
-    "modelAnswer": "Stock A: returns +24% / −4% → E = 10.00%, σ = 14.00% (two equally likely states: σ = half the spread). Sharpe = (10% − 4%)/14% = 0.4286.\nFund: returns +40% / −15% → E = 12.50%, σ = 27.50%. Sharpe = (12.5% − 4%)/27.5% = 0.3091.\nNo: the fund has the lower Sharpe ratio. Stock A combined with borrowing reaches the fund's expected return with less risk.",
-    "keyPoints": [
-      "E(R) stock A: 10 %",
-      "Volatility stock A: 14 %",
-      "Sharpe ratio stock A: 0.428571",
-      "E(R) fund: 12.5 %",
-      "Volatility fund: 27.5 %",
-      "Sharpe ratio fund: 0.309091"
-    ],
-    "results": [
-      {
-        "label": "E(R) stock A",
-        "value": 10.0,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility stock A",
-        "value": 14.0,
-        "unit": "%"
-      },
-      {
-        "label": "Sharpe ratio stock A",
-        "value": 0.428571,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "E(R) fund",
-        "value": 12.5,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility fund",
-        "value": 27.5,
-        "unit": "%"
-      },
-      {
-        "label": "Sharpe ratio fund",
-        "value": 0.309091,
-        "unit": "",
-        "tol": 0.005
-      }
-    ],
-    "case": "l3-fund",
-    "steps": [
-      {
-        "title": "Returns of stock A in each state",
-        "why": "Return = price in one year / price today − 1 (no dividends).",
-        "lines": [
-          "Expansion: 62 / 50 − 1 = +24%",
-          "Recession: 48 / 50 − 1 = −4%"
-        ]
-      },
-      {
-        "title": "Stock A: expected return and volatility",
-        "why": "Two equally likely states: E = average of the two returns; σ = half the distance between them.",
-        "lines": [
-          "E = 0.5 × 24% + 0.5 × (−4%) = 10.00%",
-          "σ = (24% − (−4%)) / 2 = 28% / 2 = 14.00%",
-          "(Check: Var = 0.5 × 14² + 0.5 × 14² = 196 %² → σ = 14%)"
-        ],
-        "result": "E(R) A = 10.00%, σ A = 14.00%"
-      },
-      {
-        "title": "Returns of the fund in each state",
-        "lines": [
-          "Expansion: 140 / 100 − 1 = +40%",
-          "Recession: 85 / 100 − 1 = −15%"
-        ]
-      },
-      {
-        "title": "Fund: expected return and volatility",
-        "lines": [
-          "E = 0.5 × 40% + 0.5 × (−15%) = 12.50%",
-          "σ = (40% − (−15%)) / 2 = 55% / 2 = 27.50%"
-        ],
-        "result": "E(R) fund = 12.50%, σ fund = 27.50%"
-      },
-      {
-        "title": "Sharpe ratios",
-        "why": "Sharpe ratio = excess return over the risk-free rate per unit of volatility.",
-        "lines": [
-          "Stock A: (10% − 4%) / 14% = 6 / 14 = 0.4286",
-          "Fund: (12.5% − 4%) / 27.5% = 8.5 / 27.5 = 0.3091"
-        ]
-      },
-      {
-        "title": "Decision",
-        "why": "If you can borrow and lend at rf, you only care about the Sharpe ratio: with stock A plus borrowing you can reach any return at lower risk than the fund.",
-        "result": "No – stock A has the higher Sharpe ratio (0.4286 > 0.3091)"
-      }
-    ],
-    "pitfalls": [
-      "Choosing the fund because its expected return is higher – with borrowing, the Sharpe ratio decides."
+    "result": "Volatility = 19.36% – lower than stock 2 alone (20%)"
+   }
+  ],
+  "pitfalls": [
+   "Using the expected returns to find the minimum-variance weights.",
+   "Forgetting the factor 2 in the denominator (σ₁² + σ₂² − 2σ₁σ₂ρ)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-02",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 2 – minimum-risk portfolio"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Exercise (diversification) · Folie 60"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Stocks A (expected return 8%, volatility 15%) and B (12%, 30%) are perfectly negatively correlated (ρ = −1). (a) Which portfolio of A and B has the lowest risk? (b) What is its expected return? Report percentages with two decimals.",
+  "modelAnswer": "With ρ = −1: σp = |xA σA − xB σB| = 0 when xA = σB/(σA + σB) = 30/45 = 66.67%, xB = 33.33%.\nE = 2/3 × 8% + 1/3 × 12% = 9.33%. This portfolio is risk-free.",
+  "keyPoints": [
+   "(a) Weight in A: 66.6667 %",
+   "(a) Weight in B: 33.3333 %",
+   "(b) Expected return: 9.3333 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Weight in A",
+    "value": 66.6667,
+    "unit": "%"
+   },
+   {
+    "label": "(a) Weight in B",
+    "value": 33.3333,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Expected return",
+    "value": 9.3333,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Key idea for ρ = −1",
+    "why": "With perfect negative correlation the two stocks always move in opposite directions. Then the risks can cancel completely, and the portfolio volatility becomes |xA σA − xB σB|.",
+    "lines": [
+     "σp = |xA × 15% − xB × 30%|"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-04",
-    "lecture": "l3",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Exercise 1: one risky asset (AlwaysMore) · Folie 58"
-      }
+   },
+   {
+    "title": "(a) Set the risk to zero",
+    "lines": [
+     "xA × 15% = xB × 30% and xA + xB = 1",
+     "→ xA = σB / (σA + σB) = 30 / (15 + 30) = 30 / 45"
     ],
-    "verb": "calculate",
-    "prompt": "(b) What is the highest price you would be willing to pay today for the fund's payoff (EUR 140 / EUR 85)? Report the price with two decimals.",
-    "modelAnswer": "Find the price P at which the fund's Sharpe ratio equals stock A's (0.4286).\nExpected payoff = 0.5 × 140 + 0.5 × 85 = 112.5; half the spread = 27.5.\nSharpe = (112.5/P − 1 − 0.04)/(27.5/P) = (112.5 − 1.04P)/27.5 = 0.4286 → 1.04P = 112.5 − 11.7857 → P = 96.84.\nCheck by replication: buy 55/14 = 3.9286 shares of A (cost 196.43) and borrow 99.59 at 4% (repay 103.57): payoff 243.57 − 103.57 = 140 or 188.57 − 103.57 = 85, cost 96.84.",
-    "keyPoints": [
-      "Maximum price (EUR): 96.8407 EUR"
-    ],
-    "results": [
-      {
-        "label": "Maximum price (EUR)",
-        "value": 96.840659,
-        "unit": "EUR",
-        "tol": 0.05
-      }
-    ],
-    "case": "l3-fund",
-    "steps": [
-      {
-        "title": "Idea",
-        "why": "The fund is only worth buying if it is at least as good as stock A, i.e. its Sharpe ratio must be at least 0.4286. Find the price P where the two Sharpe ratios are equal."
-      },
-      {
-        "title": "Fund returns as a function of the price P",
-        "lines": [
-          "Expected payoff = 0.5 × 140 + 0.5 × 85 = 112.5",
-          "Expected return = 112.5 / P − 1",
-          "Volatility = half the spread of the payoffs / P = ((140 − 85) / 2) / P = 27.5 / P"
-        ]
-      },
-      {
-        "title": "Set the Sharpe ratio equal to stock A's",
-        "lines": [
-          "(112.5/P − 1 − 0.04) / (27.5/P) = 0.4286",
-          "Multiply numerator and denominator by P:",
-          "(112.5 − 1.04 P) / 27.5 = 0.4286",
-          "112.5 − 1.04 P = 0.4286 × 27.5 = 11.7857",
-          "1.04 P = 112.5 − 11.7857 = 100.7143",
-          "P = 100.7143 / 1.04"
-        ],
-        "result": "Maximum price = EUR 96.84"
-      },
-      {
-        "title": "Check by replication",
-        "why": "You can build the same payoff yourself with stock A and a loan – so nobody would pay more than this.",
-        "lines": [
-          "Buy 55/14 = 3.9286 shares of A: cost 3.9286 × 50 = 196.43",
-          "Borrow 99.59 at 4% → repay 103.57 in one year",
-          "Expansion: 3.9286 × 62 − 103.57 = 243.57 − 103.57 = 140 ✓",
-          "Recession: 3.9286 × 48 − 103.57 = 188.57 − 103.57 = 85 ✓",
-          "Cost today: 196.43 − 99.59 = 96.84 ✓"
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Discounting the expected payoff at the risk-free rate (112.5/1.04 = 108.17) – that ignores the fund's risk."
+    "result": "(a) xA = 66.67%, xB = 1 − 0.6667 = 33.33%"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "0.6667 × 15% = 10%",
+     "0.3333 × 30% = 10%",
+     "10% − 10% = 0 ✓ (no risk left)"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-05",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Tobin's example and leverage · Folien 41–45"
-      }
+   },
+   {
+    "title": "(b) Expected return",
+    "lines": [
+     "E = 2/3 × 8% + 1/3 × 12% = 5.33% + 4.00%"
     ],
-    "verb": "calculate",
-    "prompt": "A risky portfolio P has an expected return of 11% and a volatility of 18%; the risk-free rate is 3%. (a) What are expected return and volatility if you invest 70% of your money in P and 30% risk-free? (b) You have EUR 10,000, borrow EUR 5,000 at the risk-free rate and invest everything in P. Expected return and volatility? Report percentages with two decimals.",
-    "modelAnswer": "E = rf + x (E_P − rf), σ = x σ_P.\n(a) x = 0.7: E = 3% + 0.7 × 8% = 8.60%, σ = 0.7 × 18% = 12.60%.\n(b) x = 15,000/10,000 = 1.5 (weight on the risk-free asset −0.5): E = 3% + 1.5 × 8% = 15.00%, σ = 1.5 × 18% = 27.00%.\nLeverage scales the risk premium and the risk in the same proportion; the Sharpe ratio stays (11 − 3)/18 = 0.44.",
-    "keyPoints": [
-      "(a) Expected return: 8.6 %",
-      "(a) Volatility: 12.6 %",
-      "(b) Expected return: 15 %",
-      "(b) Volatility: 27 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Expected return",
-        "value": 8.6,
-        "unit": "%"
-      },
-      {
-        "label": "(a) Volatility",
-        "value": 12.6,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Expected return",
-        "value": 15.0,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Volatility",
-        "value": 27.0,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Formulas for a mix of a risky portfolio and the risk-free asset",
-        "why": "x = weight in P. The risk-free asset has no volatility and no correlation, so the risk is simply scaled by x.",
-        "lines": [
-          "E = rf + x × (E_P − rf)",
-          "σ = x × σ_P",
-          "Risk premium of P: 11% − 3% = 8%"
-        ]
-      },
-      {
-        "title": "(a) 70% in P",
-        "lines": [
-          "x = 0.7",
-          "E = 3% + 0.7 × 8% = 3% + 5.6% = 8.60%",
-          "σ = 0.7 × 18% = 12.60%"
-        ],
-        "result": "(a) E = 8.60%, σ = 12.60%"
-      },
-      {
-        "title": "(b) Weight with borrowing",
-        "why": "You invest 10,000 + 5,000 = 15,000 in P with only 10,000 of your own money.",
-        "lines": [
-          "x = 15,000 / 10,000 = 1.5",
-          "Weight in the risk-free asset = 1 − 1.5 = −0.5 (borrowing)"
-        ]
-      },
-      {
-        "title": "(b) Return and risk",
-        "lines": [
-          "E = 3% + 1.5 × 8% = 3% + 12% = 15.00%",
-          "σ = 1.5 × 18% = 27.00%"
-        ],
-        "result": "(b) E = 15.00%, σ = 27.00%"
-      },
-      {
-        "title": "Note",
-        "why": "Leverage scales the risk premium and the risk by the same factor – the Sharpe ratio stays (11% − 3%) / 18% = 0.44."
-      }
-    ],
-    "pitfalls": [
-      "Computing x on the borrowed amount (5,000/10,000 = 0.5) instead of the total invested (1.5)."
+    "result": "(b) E = 9.33% – and this portfolio is risk-free"
+   }
+  ],
+  "pitfalls": [
+   "Putting more weight on the riskier stock – the less volatile stock A needs the larger weight.",
+   "Mixing up the formula: xA = σB / (σA + σB), not σA / (σA + σB)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-03",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Exercise 1: one risky asset (AlwaysMore) · Folie 58"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Compute expected return, volatility and Sharpe ratio of stock A and of the fund. Should you prefer the fund if you can borrow and lend at the risk-free rate? Report percentages with two decimals.",
+  "modelAnswer": "Stock A: returns +24% / −4% → E = 10.00%, σ = 14.00% (two equally likely states: σ = half the spread). Sharpe = (10% − 4%)/14% = 0.4286.\nFund: returns +40% / −15% → E = 12.50%, σ = 27.50%. Sharpe = (12.5% − 4%)/27.5% = 0.3091.\nNo: the fund has the lower Sharpe ratio. Stock A combined with borrowing reaches the fund's expected return with less risk.",
+  "keyPoints": [
+   "E(R) stock A: 10 %",
+   "Volatility stock A: 14 %",
+   "Sharpe ratio stock A: 0.428571",
+   "E(R) fund: 12.5 %",
+   "Volatility fund: 27.5 %",
+   "Sharpe ratio fund: 0.309091"
+  ],
+  "results": [
+   {
+    "label": "E(R) stock A",
+    "value": 10.0,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility stock A",
+    "value": 14.0,
+    "unit": "%"
+   },
+   {
+    "label": "Sharpe ratio stock A",
+    "value": 0.428571,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "E(R) fund",
+    "value": 12.5,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility fund",
+    "value": 27.5,
+    "unit": "%"
+   },
+   {
+    "label": "Sharpe ratio fund",
+    "value": 0.309091,
+    "unit": "",
+    "tol": 0.005
+   }
+  ],
+  "case": "l3-fund",
+  "steps": [
+   {
+    "title": "Returns of stock A in each state",
+    "why": "Return = price in one year / price today − 1 (no dividends).",
+    "lines": [
+     "Expansion: 62 / 50 − 1 = +24%",
+     "Recession: 48 / 50 − 1 = −4%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-06",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 2 – hedge fund on margin"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "What is leverage? · Folie 43"
-      }
+   },
+   {
+    "title": "Stock A: expected return and volatility",
+    "why": "Two equally likely states: E = average of the two returns; σ = half the distance between them.",
+    "lines": [
+     "E = 0.5 × 24% + 0.5 × (−4%) = 10.00%",
+     "σ = (24% − (−4%)) / 2 = 28% / 2 = 14.00%",
+     "(Check: Var = 0.5 × 14² + 0.5 × 14² = 196 %² → σ = 14%)"
     ],
-    "verb": "calculate",
-    "prompt": "A stock returned 15% over the past year. A hedge fund bought it on margin: it paid 50% with its own capital and borrowed the rest at 2%. (a) What return did the fund realize on its own capital? (b) The stock's volatility is 20%. What is the volatility of the levered position? Report percentages with two decimals.",
-    "modelAnswer": "Own capital = 50% of the position → weight in the stock x = 2, weight in borrowing −1.\n(a) R = 2 × 15% − 1 × 2% = 28.00%.\n(b) σ = 2 × 20% = 40.00% (the loan is risk-free).",
-    "keyPoints": [
-      "(a) Return on own capital: 28 %",
-      "(b) Volatility: 40 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Return on own capital",
-        "value": 28.0,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Volatility",
-        "value": 40.0,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Weights on own capital",
-        "why": "The fund paid 50% of the position with its own money. For every EUR 1 of own capital it holds EUR 2 of stock and owes EUR 1.",
-        "lines": [
-          "Weight in the stock: x = 1 / 0.5 = 2",
-          "Weight in the loan: 1 − 2 = −1"
-        ]
-      },
-      {
-        "title": "(a) Return on own capital",
-        "lines": [
-          "R = 2 × 15% + (−1) × 2%",
-          "R = 30% − 2%"
-        ],
-        "result": "(a) Return = 28.00%"
-      },
-      {
-        "title": "(b) Volatility",
-        "why": "The loan is risk-free, so only the stock adds risk – scaled by the weight 2.",
-        "lines": [
-          "σ = 2 × 20%"
-        ],
-        "result": "(b) Volatility = 40.00%"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the interest on the loan (answer 30%)."
+    "result": "E(R) A = 10.00%, σ A = 14.00%"
+   },
+   {
+    "title": "Returns of the fund in each state",
+    "lines": [
+     "Expansion: 140 / 100 − 1 = +40%",
+     "Recession: 85 / 100 − 1 = −15%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-07",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 3a – Nintendo"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Moving to the tangent line · Folie 53"
-      }
+   },
+   {
+    "title": "Fund: expected return and volatility",
+    "lines": [
+     "E = 0.5 × 40% + 0.5 × (−15%) = 12.50%",
+     "σ = (40% − (−15%)) / 2 = 55% / 2 = 27.50%"
     ],
-    "verb": "calculate",
-    "prompt": "Your friend holds only Kering stock: expected return 12%, volatility 45%. The market portfolio has an expected return of 9% and a volatility of 18%; the risk-free rate is 3%. Assume the CAPM holds. (a) Which mix of the market and the risk-free asset has the same volatility as Kering, and what is its expected return? (b) Which mix has the same expected return as Kering, and what is its volatility? Report percentages with two decimals.",
-    "modelAnswer": "(a) x × 18% = 45% → x = 2.5 in the market, −1.5 in the risk-free asset (borrowing). E = 3% + 2.5 × 6% = 18.00% > 12%.\n(b) 3% + x × (9% − 3%) = 12% → x = 1.5. σ = 1.5 × 18% = 27.00% < 45%.\nA single stock lies below the capital market line: its idiosyncratic risk is not rewarded.",
-    "keyPoints": [
-      "(a) Weight in the market: 2.5",
-      "(a) Expected return: 18 %",
-      "(b) Weight in the market: 1.5",
-      "(b) Volatility: 27 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Weight in the market",
-        "value": 2.5,
-        "unit": "",
-        "tol": 0.01
-      },
-      {
-        "label": "(a) Expected return",
-        "value": 18.0,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Weight in the market",
-        "value": 1.5,
-        "unit": "",
-        "tol": 0.01
-      },
-      {
-        "label": "(b) Volatility",
-        "value": 27.0,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Tools",
-        "why": "Under the CAPM, every efficient investor mixes the market portfolio with the risk-free asset (capital market line). x = weight in the market.",
-        "lines": [
-          "E = 3% + x × (9% − 3%) = 3% + x × 6%",
-          "σ = x × 18%"
-        ]
-      },
-      {
-        "title": "(a) Same volatility as Kering (45%)",
-        "lines": [
-          "x × 18% = 45%",
-          "x = 45 / 18 = 2.5 (borrow: weight −1.5 in the risk-free asset)",
-          "E = 3% + 2.5 × 6% = 3% + 15%"
-        ],
-        "result": "(a) x = 2.5, E = 18.00% (Kering only gives 12%)"
-      },
-      {
-        "title": "(b) Same expected return as Kering (12%)",
-        "lines": [
-          "3% + x × 6% = 12%",
-          "x = 9 / 6 = 1.5",
-          "σ = 1.5 × 18%"
-        ],
-        "result": "(b) x = 1.5, σ = 27.00% (Kering has 45%)"
-      },
-      {
-        "title": "Interpretation",
-        "why": "Kering lies below the capital market line: holding a single stock means bearing idiosyncratic risk that is not rewarded."
-      }
-    ],
-    "pitfalls": [
-      "Using Kering's beta or volatility in the CML formula – only the market's numbers are used."
+    "result": "E(R) fund = 12.50%, σ fund = 27.50%"
+   },
+   {
+    "title": "Sharpe ratios",
+    "why": "Sharpe ratio = excess return over the risk-free rate per unit of volatility.",
+    "lines": [
+     "Stock A: (10% − 4%) / 14% = 6 / 14 = 0.4286",
+     "Fund: (12.5% − 4%) / 27.5% = 8.5 / 27.5 = 0.3091"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-08",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Sharpe ratio: compare the lines · Folien 46–47"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Fund X offers 9% expected return with 12% volatility, fund Y 14% with 25%. The risk-free rate is 3% and you can borrow and lend at this rate. (a) Compute both Sharpe ratios. (b) What expected return can you reach with fund X (plus borrowing) at the same volatility as fund Y? Report percentages with two decimals.",
-    "modelAnswer": "(a) S_X = (9 − 3)/12 = 0.50; S_Y = (14 − 3)/25 = 0.44.\n(b) x × 12% = 25% → x = 2.0833. E = 3% + 2.0833 × 6% = 15.50% > 14%.\nWith borrowing allowed, rank risky portfolios by Sharpe ratio, not by return.",
-    "keyPoints": [
-      "(a) Sharpe ratio X: 0.5",
-      "(a) Sharpe ratio Y: 0.44",
-      "(b) Expected return: 15.5 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Sharpe ratio X",
-        "value": 0.5,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "(a) Sharpe ratio Y",
-        "value": 0.44,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "(b) Expected return",
-        "value": 15.5,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) Sharpe ratios",
-        "why": "Sharpe ratio = (expected return − rf) / volatility.",
-        "lines": [
-          "S_X = (9% − 3%) / 12% = 6 / 12 = 0.50",
-          "S_Y = (14% − 3%) / 25% = 11 / 25 = 0.44"
-        ],
-        "result": "(a) S_X = 0.50, S_Y = 0.44"
-      },
-      {
-        "title": "(b) Lever up fund X to Y's volatility",
-        "lines": [
-          "x × 12% = 25%",
-          "x = 25 / 12 = 2.0833 (borrow 1.0833 per EUR of own money)"
-        ]
-      },
-      {
-        "title": "(b) Expected return",
-        "lines": [
-          "E = 3% + 2.0833 × (9% − 3%)",
-          "E = 3% + 2.0833 × 6% = 3% + 12.5%"
-        ],
-        "result": "(b) E = 15.50% – more than fund Y's 14% at the same risk"
-      }
-    ],
-    "pitfalls": [
-      "Choosing Y because it has the higher expected return – with borrowing allowed, the higher Sharpe ratio wins."
+   },
+   {
+    "title": "Decision",
+    "why": "If you can borrow and lend at rf, you only care about the Sharpe ratio: with stock A plus borrowing you can reach any return at lower risk than the fund.",
+    "result": "No – stock A has the higher Sharpe ratio (0.4286 > 0.3091)"
+   }
+  ],
+  "pitfalls": [
+   "Choosing the fund because its expected return is higher – with borrowing, the Sharpe ratio decides."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-04",
+  "lecture": "l3",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Exercise 1: one risky asset (AlwaysMore) · Folie 58"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What is the highest price you would be willing to pay today for the fund's payoff (EUR 140 / EUR 85)? Report the price with two decimals.",
+  "modelAnswer": "Find the price P at which the fund's Sharpe ratio equals stock A's (0.4286).\nExpected payoff = 0.5 × 140 + 0.5 × 85 = 112.5; half the spread = 27.5.\nSharpe = (112.5/P − 1 − 0.04)/(27.5/P) = (112.5 − 1.04P)/27.5 = 0.4286 → 1.04P = 112.5 − 11.7857 → P = 96.84.\nCheck by replication: buy 55/14 = 3.9286 shares of A (cost 196.43) and borrow 99.59 at 4% (repay 103.57): payoff 243.57 − 103.57 = 140 or 188.57 − 103.57 = 85, cost 96.84.",
+  "keyPoints": [
+   "Maximum price (EUR): 96.8407 EUR"
+  ],
+  "results": [
+   {
+    "label": "Maximum price (EUR)",
+    "value": 96.840659,
+    "unit": "EUR",
+    "tol": 0.05
+   }
+  ],
+  "case": "l3-fund",
+  "steps": [
+   {
+    "title": "Idea",
+    "why": "The fund is only worth buying if it is at least as good as stock A, i.e. its Sharpe ratio must be at least 0.4286. Find the price P where the two Sharpe ratios are equal."
+   },
+   {
+    "title": "Fund returns as a function of the price P",
+    "lines": [
+     "Expected payoff = 0.5 × 140 + 0.5 × 85 = 112.5",
+     "Expected return = 112.5 / P − 1",
+     "Volatility = half the spread of the payoffs / P = ((140 − 85) / 2) / P = 27.5 / P"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-09",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Exercise 2: two risky assets · Folie 59"
-      }
+   },
+   {
+    "title": "Set the Sharpe ratio equal to stock A's",
+    "lines": [
+     "(112.5/P − 1 − 0.04) / (27.5/P) = 0.4286",
+     "Multiply numerator and denominator by P:",
+     "(112.5 − 1.04 P) / 27.5 = 0.4286",
+     "112.5 − 1.04 P = 0.4286 × 27.5 = 11.7857",
+     "1.04 P = 112.5 − 11.7857 = 100.7143",
+     "P = 100.7143 / 1.04"
     ],
-    "verb": "calculate",
-    "prompt": "Stock A: expected return 10%, volatility 15%. Stock B: 15%, 25%. Correlation −0.3. (a) Risk and return of a portfolio with 40% in A and 60% in B? (b) How much risk must you take for an expected return of 11% (only A and B)? Report percentages with two decimals.",
-    "modelAnswer": "(a) E = 0.4 × 10% + 0.6 × 15% = 13.00%. Var = 0.16 × 0.0225 + 0.36 × 0.0625 + 2 × 0.4 × 0.6 × (−0.3) × 0.15 × 0.25 = 0.0036 + 0.0225 − 0.0054 = 0.0207 → σ = 14.39%.\n(b) 10%x + 15%(1 − x) = 11% → xA = 0.8, xB = 0.2. Var = 0.64 × 0.0225 + 0.04 × 0.0625 + 2 × 0.8 × 0.2 × (−0.3) × 0.0375 = 0.0133 → σ = 11.53%.",
-    "keyPoints": [
-      "(a) Expected return: 13 %",
-      "(a) Volatility: 14.3875 %",
-      "(b) Volatility for 11%: 11.5326 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Expected return",
-        "value": 13.0,
-        "unit": "%"
-      },
-      {
-        "label": "(a) Volatility",
-        "value": 14.3875,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Volatility for 11%",
-        "value": 11.5326,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) Expected return",
-        "lines": [
-          "E = 0.4 × 10% + 0.6 × 15% = 4% + 9%"
-        ],
-        "result": "(a) E = 13.00%"
-      },
-      {
-        "title": "(a) Variance – term by term",
-        "lines": [
-          "xA² σA² = 0.4² × 0.15² = 0.16 × 0.0225 = 0.0036",
-          "xB² σB² = 0.6² × 0.25² = 0.36 × 0.0625 = 0.0225",
-          "2 xA xB ρ σA σB = 2 × 0.4 × 0.6 × (−0.3) × 0.15 × 0.25 = −0.0054",
-          "Var = 0.0036 + 0.0225 − 0.0054 = 0.0207",
-          "σ = √0.0207 = 0.1439"
-        ],
-        "result": "(a) Volatility = 14.39%"
-      },
-      {
-        "title": "(b) Weights for 11% expected return",
-        "lines": [
-          "xA × 10% + (1 − xA) × 15% = 11%",
-          "15% − 5% × xA = 11%",
-          "xA = 4 / 5 = 0.8, xB = 0.2"
-        ]
-      },
-      {
-        "title": "(b) Variance – term by term",
-        "lines": [
-          "xA² σA² = 0.64 × 0.0225 = 0.0144",
-          "xB² σB² = 0.04 × 0.0625 = 0.0025",
-          "2 xA xB ρ σA σB = 2 × 0.8 × 0.2 × (−0.3) × 0.15 × 0.25 = −0.0036",
-          "Var = 0.0144 + 0.0025 − 0.0036 = 0.0133",
-          "σ = √0.0133 = 0.1153"
-        ],
-        "result": "(b) Volatility = 11.53%"
-      }
-    ],
-    "pitfalls": [
-      "Using ρ = +0.3 instead of −0.3 in the cross term."
+    "result": "Maximum price = EUR 96.84"
+   },
+   {
+    "title": "Check by replication",
+    "why": "You can build the same payoff yourself with stock A and a loan – so nobody would pay more than this.",
+    "lines": [
+     "Buy 55/14 = 3.9286 shares of A: cost 3.9286 × 50 = 196.43",
+     "Borrow 99.59 at 4% → repay 103.57 in one year",
+     "Expansion: 3.9286 × 62 − 103.57 = 243.57 − 103.57 = 140 ✓",
+     "Recession: 3.9286 × 48 − 103.57 = 188.57 − 103.57 = 85 ✓",
+     "Cost today: 196.43 − 99.59 = 96.84 ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l3-10",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "The tangency portfolio · Folien 49–50"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "Explain what the tangency (\"super-efficient\") portfolio is and why, according to Tobin's two-fund separation, every investor holds it regardless of risk aversion.",
-    "modelAnswer": "With a risk-free asset, every risky portfolio P can be combined with lending/borrowing along a straight line from rf with slope equal to P's Sharpe ratio. The best line is the one tangent to the efficient frontier; the touching point T is the risky portfolio with the highest Sharpe ratio. Since leverage makes any risk level reachable, every investor gets the best return for any risk by combining T with the risk-free asset. The choice of T is objective (same for everyone given the same estimates); risk aversion only determines the mix: cautious investors lend (x < 1), aggressive investors borrow (x > 1). The tangent line becomes the new efficient frontier.",
-    "keyPoints": [
-      "T = risky portfolio with the highest Sharpe ratio",
-      "Line from rf tangent to the efficient frontier",
-      "Everyone combines T with the risk-free asset",
-      "Risk aversion only sets the mix (lend vs borrow)"
+   }
+  ],
+  "pitfalls": [
+   "Discounting the expected payoff at the risk-free rate (112.5/1.04 = 108.17) – that ignores the fund's risk."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-05",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Tobin's example and leverage · Folien 41–45"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A risky portfolio P has an expected return of 11% and a volatility of 18%; the risk-free rate is 3%. (a) What are expected return and volatility if you invest 70% of your money in P and 30% risk-free? (b) You have EUR 10,000, borrow EUR 5,000 at the risk-free rate and invest everything in P. Expected return and volatility? Report percentages with two decimals.",
+  "modelAnswer": "E = rf + x (E_P − rf), σ = x σ_P.\n(a) x = 0.7: E = 3% + 0.7 × 8% = 8.60%, σ = 0.7 × 18% = 12.60%.\n(b) x = 15,000/10,000 = 1.5 (weight on the risk-free asset −0.5): E = 3% + 1.5 × 8% = 15.00%, σ = 1.5 × 18% = 27.00%.\nLeverage scales the risk premium and the risk in the same proportion; the Sharpe ratio stays (11 − 3)/18 = 0.44.",
+  "keyPoints": [
+   "(a) Expected return: 8.6 %",
+   "(a) Volatility: 12.6 %",
+   "(b) Expected return: 15 %",
+   "(b) Volatility: 27 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Expected return",
+    "value": 8.6,
+    "unit": "%"
+   },
+   {
+    "label": "(a) Volatility",
+    "value": 12.6,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Expected return",
+    "value": 15.0,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Volatility",
+    "value": 27.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Formulas for a mix of a risky portfolio and the risk-free asset",
+    "why": "x = weight in P. The risk-free asset has no volatility and no correlation, so the risk is simply scaled by x.",
+    "lines": [
+     "E = rf + x × (E_P − rf)",
+     "σ = x × σ_P",
+     "Risk premium of P: 11% − 3% = 8%"
     ]
-  }
+   },
+   {
+    "title": "(a) 70% in P",
+    "lines": [
+     "x = 0.7",
+     "E = 3% + 0.7 × 8% = 3% + 5.6% = 8.60%",
+     "σ = 0.7 × 18% = 12.60%"
+    ],
+    "result": "(a) E = 8.60%, σ = 12.60%"
+   },
+   {
+    "title": "(b) Weight with borrowing",
+    "why": "You invest 10,000 + 5,000 = 15,000 in P with only 10,000 of your own money.",
+    "lines": [
+     "x = 15,000 / 10,000 = 1.5",
+     "Weight in the risk-free asset = 1 − 1.5 = −0.5 (borrowing)"
+    ]
+   },
+   {
+    "title": "(b) Return and risk",
+    "lines": [
+     "E = 3% + 1.5 × 8% = 3% + 12% = 15.00%",
+     "σ = 1.5 × 18% = 27.00%"
+    ],
+    "result": "(b) E = 15.00%, σ = 27.00%"
+   },
+   {
+    "title": "Note",
+    "why": "Leverage scales the risk premium and the risk by the same factor – the Sharpe ratio stays (11% − 3%) / 18% = 0.44."
+   }
+  ],
+  "pitfalls": [
+   "Computing x on the borrowed amount (5,000/10,000 = 0.5) instead of the total invested (1.5)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-06",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 2 – hedge fund on margin"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "What is leverage? · Folie 43"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A stock returned 15% over the past year. A hedge fund bought it on margin: it paid 50% with its own capital and borrowed the rest at 2%. (a) What return did the fund realize on its own capital? (b) The stock's volatility is 20%. What is the volatility of the levered position? Report percentages with two decimals.",
+  "modelAnswer": "Own capital = 50% of the position → weight in the stock x = 2, weight in borrowing −1.\n(a) R = 2 × 15% − 1 × 2% = 28.00%.\n(b) σ = 2 × 20% = 40.00% (the loan is risk-free).",
+  "keyPoints": [
+   "(a) Return on own capital: 28 %",
+   "(b) Volatility: 40 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Return on own capital",
+    "value": 28.0,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Volatility",
+    "value": 40.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights on own capital",
+    "why": "The fund paid 50% of the position with its own money. For every EUR 1 of own capital it holds EUR 2 of stock and owes EUR 1.",
+    "lines": [
+     "Weight in the stock: x = 1 / 0.5 = 2",
+     "Weight in the loan: 1 − 2 = −1"
+    ]
+   },
+   {
+    "title": "(a) Return on own capital",
+    "lines": [
+     "R = 2 × 15% + (−1) × 2%",
+     "R = 30% − 2%"
+    ],
+    "result": "(a) Return = 28.00%"
+   },
+   {
+    "title": "(b) Volatility",
+    "why": "The loan is risk-free, so only the stock adds risk – scaled by the weight 2.",
+    "lines": [
+     "σ = 2 × 20%"
+    ],
+    "result": "(b) Volatility = 40.00%"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the interest on the loan (answer 30%)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-07",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 3a – Nintendo"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Moving to the tangent line · Folie 53"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Your friend holds only Kering stock: expected return 12%, volatility 45%. The market portfolio has an expected return of 9% and a volatility of 18%; the risk-free rate is 3%. Assume the CAPM holds. (a) Which mix of the market and the risk-free asset has the same volatility as Kering, and what is its expected return? (b) Which mix has the same expected return as Kering, and what is its volatility? Report percentages with two decimals.",
+  "modelAnswer": "(a) x × 18% = 45% → x = 2.5 in the market, −1.5 in the risk-free asset (borrowing). E = 3% + 2.5 × 6% = 18.00% > 12%.\n(b) 3% + x × (9% − 3%) = 12% → x = 1.5. σ = 1.5 × 18% = 27.00% < 45%.\nA single stock lies below the capital market line: its idiosyncratic risk is not rewarded.",
+  "keyPoints": [
+   "(a) Weight in the market: 2.5",
+   "(a) Expected return: 18 %",
+   "(b) Weight in the market: 1.5",
+   "(b) Volatility: 27 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Weight in the market",
+    "value": 2.5,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "(a) Expected return",
+    "value": 18.0,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Weight in the market",
+    "value": 1.5,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "(b) Volatility",
+    "value": 27.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Tools",
+    "why": "Under the CAPM, every efficient investor mixes the market portfolio with the risk-free asset (capital market line). x = weight in the market.",
+    "lines": [
+     "E = 3% + x × (9% − 3%) = 3% + x × 6%",
+     "σ = x × 18%"
+    ]
+   },
+   {
+    "title": "(a) Same volatility as Kering (45%)",
+    "lines": [
+     "x × 18% = 45%",
+     "x = 45 / 18 = 2.5 (borrow: weight −1.5 in the risk-free asset)",
+     "E = 3% + 2.5 × 6% = 3% + 15%"
+    ],
+    "result": "(a) x = 2.5, E = 18.00% (Kering only gives 12%)"
+   },
+   {
+    "title": "(b) Same expected return as Kering (12%)",
+    "lines": [
+     "3% + x × 6% = 12%",
+     "x = 9 / 6 = 1.5",
+     "σ = 1.5 × 18%"
+    ],
+    "result": "(b) x = 1.5, σ = 27.00% (Kering has 45%)"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Kering lies below the capital market line: holding a single stock means bearing idiosyncratic risk that is not rewarded."
+   }
+  ],
+  "pitfalls": [
+   "Using Kering's beta or volatility in the CML formula – only the market's numbers are used."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-08",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Sharpe ratio: compare the lines · Folien 46–47"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Fund X offers 9% expected return with 12% volatility, fund Y 14% with 25%. The risk-free rate is 3% and you can borrow and lend at this rate. (a) Compute both Sharpe ratios. (b) What expected return can you reach with fund X (plus borrowing) at the same volatility as fund Y? Report percentages with two decimals.",
+  "modelAnswer": "(a) S_X = (9 − 3)/12 = 0.50; S_Y = (14 − 3)/25 = 0.44.\n(b) x × 12% = 25% → x = 2.0833. E = 3% + 2.0833 × 6% = 15.50% > 14%.\nWith borrowing allowed, rank risky portfolios by Sharpe ratio, not by return.",
+  "keyPoints": [
+   "(a) Sharpe ratio X: 0.5",
+   "(a) Sharpe ratio Y: 0.44",
+   "(b) Expected return: 15.5 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Sharpe ratio X",
+    "value": 0.5,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "(a) Sharpe ratio Y",
+    "value": 0.44,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "(b) Expected return",
+    "value": 15.5,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Sharpe ratios",
+    "why": "Sharpe ratio = (expected return − rf) / volatility.",
+    "lines": [
+     "S_X = (9% − 3%) / 12% = 6 / 12 = 0.50",
+     "S_Y = (14% − 3%) / 25% = 11 / 25 = 0.44"
+    ],
+    "result": "(a) S_X = 0.50, S_Y = 0.44"
+   },
+   {
+    "title": "(b) Lever up fund X to Y's volatility",
+    "lines": [
+     "x × 12% = 25%",
+     "x = 25 / 12 = 2.0833 (borrow 1.0833 per EUR of own money)"
+    ]
+   },
+   {
+    "title": "(b) Expected return",
+    "lines": [
+     "E = 3% + 2.0833 × (9% − 3%)",
+     "E = 3% + 2.0833 × 6% = 3% + 12.5%"
+    ],
+    "result": "(b) E = 15.50% – more than fund Y's 14% at the same risk"
+   }
+  ],
+  "pitfalls": [
+   "Choosing Y because it has the higher expected return – with borrowing allowed, the higher Sharpe ratio wins."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-09",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Exercise 2: two risky assets · Folie 59"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Stock A: expected return 10%, volatility 15%. Stock B: 15%, 25%. Correlation −0.3. (a) Risk and return of a portfolio with 40% in A and 60% in B? (b) How much risk must you take for an expected return of 11% (only A and B)? Report percentages with two decimals.",
+  "modelAnswer": "(a) E = 0.4 × 10% + 0.6 × 15% = 13.00%. Var = 0.16 × 0.0225 + 0.36 × 0.0625 + 2 × 0.4 × 0.6 × (−0.3) × 0.15 × 0.25 = 0.0036 + 0.0225 − 0.0054 = 0.0207 → σ = 14.39%.\n(b) 10%x + 15%(1 − x) = 11% → xA = 0.8, xB = 0.2. Var = 0.64 × 0.0225 + 0.04 × 0.0625 + 2 × 0.8 × 0.2 × (−0.3) × 0.0375 = 0.0133 → σ = 11.53%.",
+  "keyPoints": [
+   "(a) Expected return: 13 %",
+   "(a) Volatility: 14.3875 %",
+   "(b) Volatility for 11%: 11.5326 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Expected return",
+    "value": 13.0,
+    "unit": "%"
+   },
+   {
+    "label": "(a) Volatility",
+    "value": 14.3875,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Volatility for 11%",
+    "value": 11.5326,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Expected return",
+    "lines": [
+     "E = 0.4 × 10% + 0.6 × 15% = 4% + 9%"
+    ],
+    "result": "(a) E = 13.00%"
+   },
+   {
+    "title": "(a) Variance – term by term",
+    "lines": [
+     "xA² σA² = 0.4² × 0.15² = 0.16 × 0.0225 = 0.0036",
+     "xB² σB² = 0.6² × 0.25² = 0.36 × 0.0625 = 0.0225",
+     "2 xA xB ρ σA σB = 2 × 0.4 × 0.6 × (−0.3) × 0.15 × 0.25 = −0.0054",
+     "Var = 0.0036 + 0.0225 − 0.0054 = 0.0207",
+     "σ = √0.0207 = 0.1439"
+    ],
+    "result": "(a) Volatility = 14.39%"
+   },
+   {
+    "title": "(b) Weights for 11% expected return",
+    "lines": [
+     "xA × 10% + (1 − xA) × 15% = 11%",
+     "15% − 5% × xA = 11%",
+     "xA = 4 / 5 = 0.8, xB = 0.2"
+    ]
+   },
+   {
+    "title": "(b) Variance – term by term",
+    "lines": [
+     "xA² σA² = 0.64 × 0.0225 = 0.0144",
+     "xB² σB² = 0.04 × 0.0625 = 0.0025",
+     "2 xA xB ρ σA σB = 2 × 0.8 × 0.2 × (−0.3) × 0.15 × 0.25 = −0.0036",
+     "Var = 0.0144 + 0.0025 − 0.0036 = 0.0133",
+     "σ = √0.0133 = 0.1153"
+    ],
+    "result": "(b) Volatility = 11.53%"
+   }
+  ],
+  "pitfalls": [
+   "Using ρ = +0.3 instead of −0.3 in the cross term."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l3-10",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "The tangency portfolio · Folien 49–50"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Explain what the tangency (\"super-efficient\") portfolio is and why, according to Tobin's two-fund separation, every investor holds it regardless of risk aversion.",
+  "modelAnswer": "With a risk-free asset, any risky portfolio P can be combined with lending or borrowing at r_f. All such combinations lie on a straight line (capital allocation line) from r_f through P, with slope equal to P's Sharpe ratio (E[R_P] − r_f) / σ_P. Investors want the steepest possible line, i.e. the highest expected return for every level of risk.\nThe steepest line is the one that just touches (is tangent to) the efficient frontier of risky assets. The touching point T is the tangency or \"super-efficient\" portfolio: the risky portfolio with the highest Sharpe ratio. Combinations of T and the risk-free asset dominate every other portfolio – the tangent line becomes the new efficient frontier (with the market portfolio as T under the CAPM, it is the capital market line).\nTobin's two-fund separation: every investor's optimal portfolio consists of just two funds – the risk-free asset and T.\n• Choosing the risky portfolio is objective: T only depends on expected returns, volatilities and correlations, not on preferences. Given the same estimates, everyone picks the same T.\n• Risk aversion only determines how much to put in T: a cautious investor lends (x < 1 in T, the rest in the risk-free asset); an aggressive investor borrows at r_f and invests more than 100% in T (x > 1).\nWhy no one holds a different risky portfolio: any other risky portfolio has a lower Sharpe ratio, so for the same risk it gives a lower return than the appropriate mix of T and r_f. Leverage makes any risk level reachable along the tangent line, so even very risk-tolerant investors do not need a riskier portfolio than T.",
+  "keyPoints": [
+   "T = risky portfolio with the highest Sharpe ratio",
+   "Line from rf tangent to the efficient frontier",
+   "Everyone combines T with the risk-free asset",
+   "Risk aversion only sets the mix (lend vs borrow)"
+  ],
+  "steps": [
+   {
+    "title": "Combining a risky portfolio with r_f",
+    "why": "Lending/borrowing at r_f and investing x in a risky portfolio P gives a straight line in the (σ, E[R]) diagram.",
+    "lines": [
+     "E[R] = r_f + x (E[R_P] − r_f), σ = x σ_P",
+     "Slope = Sharpe ratio of P = (E[R_P] − r_f) / σ_P"
+    ]
+   },
+   {
+    "title": "The tangency portfolio T",
+    "why": "The steepest attainable line touches the efficient frontier of risky assets. The touching point T is the risky portfolio with the highest Sharpe ratio (\"super-efficient\"). The line through r_f and T is the new efficient frontier."
+   },
+   {
+    "title": "Step 1 of the decision: which risky portfolio?",
+    "why": "T depends only on expected returns, volatilities and correlations – not on preferences. With the same estimates, every investor chooses the same T.",
+    "result": "Everyone holds T as their risky portfolio"
+   },
+   {
+    "title": "Step 2: how much in T?",
+    "why": "Risk aversion only sets the weight x: cautious investors lend (x < 1), risk-tolerant investors borrow at r_f (x > 1). Leverage makes every risk level reachable on the tangent line.",
+    "result": "Two-fund separation: risk-free asset + T"
+   },
+   {
+    "title": "Why not another risky portfolio?",
+    "why": "Any other portfolio has a lower Sharpe ratio, so at the same volatility a mix of T and r_f offers a higher expected return."
+   }
+  ]
+ }
 ]

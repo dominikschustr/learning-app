@@ -1,820 +1,844 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l2-01",
-    "lecture": "l2",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Expected return and volatility with scenarios · Folien 12–13"
-      }
+ {
+  "type": "short",
+  "id": "cf-l2-01",
+  "lecture": "l2",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Expected return and volatility with scenarios · Folien 12–13"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Stock X returns 25% in a boom (probability 0.3), 10% in a normal year (0.5) and −15% in a recession (0.2). Compute its expected return and its volatility. Report percentages with two decimals.",
+  "modelAnswer": "E(R) = 0.3 × 25% + 0.5 × 10% + 0.2 × (−15%) = 9.50%.\nScenarios → weight squared deviations by probabilities (no T − 1):\nVar = 0.3 × (25 − 9.5)² + 0.5 × (10 − 9.5)² + 0.2 × (−15 − 9.5)² = 72.075 + 0.125 + 120.05 = 192.25 %² = 0.0192.\nσ = √0.019225 = 13.87%.",
+  "keyPoints": [
+   "Expected return: 9.5 %",
+   "Volatility: 13.8654 %"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 9.5,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility",
+    "value": 13.8654,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Scenario table",
+    "table": {
+     "head": [
+      "Scenario",
+      "Probability",
+      "Return"
+     ],
+     "rows": [
+      [
+       "Boom",
+       "0.3",
+       "25%"
+      ],
+      [
+       "Normal",
+       "0.5",
+       "10%"
+      ],
+      [
+       "Recession",
+       "0.2",
+       "−15%"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Expected return",
+    "why": "Weight each return with its probability and add up.",
+    "lines": [
+     "E(R) = 0.3 × 25% + 0.5 × 10% + 0.2 × (−15%)",
+     "E(R) = 7.5% + 5.0% − 3.0%"
     ],
-    "verb": "calculate",
-    "prompt": "Stock X returns 25% in a boom (probability 0.3), 10% in a normal year (0.5) and −15% in a recession (0.2). Compute its expected return and its volatility. Report percentages with two decimals.",
-    "modelAnswer": "E(R) = 0.3 × 25% + 0.5 × 10% + 0.2 × (−15%) = 9.50%.\nScenarios → weight squared deviations by probabilities (no T − 1):\nVar = 0.3 × (25 − 9.5)² + 0.5 × (10 − 9.5)² + 0.2 × (−15 − 9.5)² = 72.075 + 0.125 + 120.05 = 192.25 %² = 0.0192.\nσ = √0.019225 = 13.87%.",
-    "keyPoints": [
-      "Expected return: 9.5 %",
-      "Volatility: 13.8654 %"
-    ],
-    "results": [
-      {
-        "label": "Expected return",
-        "value": 9.5,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility",
-        "value": 13.8654,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Scenario table",
-        "table": {
-          "head": [
-            "Scenario",
-            "Probability",
-            "Return"
-          ],
-          "rows": [
-            [
-              "Boom",
-              "0.3",
-              "25%"
-            ],
-            [
-              "Normal",
-              "0.5",
-              "10%"
-            ],
-            [
-              "Recession",
-              "0.2",
-              "−15%"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "Expected return",
-        "why": "Weight each return with its probability and add up.",
-        "lines": [
-          "E(R) = 0.3 × 25% + 0.5 × 10% + 0.2 × (−15%)",
-          "E(R) = 7.5% + 5.0% − 3.0%"
-        ],
-        "result": "E(R) = 9.50%"
-      },
-      {
-        "title": "Squared deviations from the expected return",
-        "why": "Deviation = scenario return − 9.5 (in percentage points), then square it.",
-        "lines": [
-          "Boom: 25 − 9.5 = 15.5 → 15.5² = 240.25",
-          "Normal: 10 − 9.5 = 0.5 → 0.5² = 0.25",
-          "Recession: −15 − 9.5 = −24.5 → 24.5² = 600.25"
-        ]
-      },
-      {
-        "title": "Variance",
-        "why": "With scenarios (probabilities) you weight the squared deviations by the probabilities – there is no T − 1 here.",
-        "lines": [
-          "Var = 0.3 × 240.25 + 0.5 × 0.25 + 0.2 × 600.25",
-          "Var = 72.075 + 0.125 + 120.05 = 192.25 (%²)",
-          "In decimals: 192.25 / 10,000 = 0.019225"
-        ]
-      },
-      {
-        "title": "Volatility",
-        "lines": [
-          "σ = √0.019225 = 0.1387"
-        ],
-        "result": "Volatility = 13.87%"
-      }
-    ],
-    "pitfalls": [
-      "Dividing by n − 1 – that rule is only for historical data, not for scenarios with probabilities.",
-      "Forgetting to take the square root (reporting the variance)."
+    "result": "E(R) = 9.50%"
+   },
+   {
+    "title": "Squared deviations from the expected return",
+    "why": "Deviation = scenario return − 9.5 (in percentage points), then square it.",
+    "lines": [
+     "Boom: 25 − 9.5 = 15.5 → 15.5² = 240.25",
+     "Normal: 10 − 9.5 = 0.5 → 0.5² = 0.25",
+     "Recession: −15 − 9.5 = −24.5 → 24.5² = 600.25"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-02",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Worked example: two stocks, four years · Folien 45–47"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Compute the average return and the volatility of each stock. Report percentages with two decimals.",
-    "modelAnswer": "Means: A = (14 − 2 + 8 + 4)/4 = 6.00%; B = (3 + 7 − 1 + 7)/4 = 4.00%.\nA: deviations 8, −8, 2, −2 → squares 64, 64, 4, 4 = 136 → Var = 136/3 = 45.33 %² → σ = 6.73%.\nB: deviations −1, 3, −5, 3 → squares 1, 9, 25, 9 = 44 → Var = 44/3 = 14.67 %² → σ = 3.83%.",
-    "keyPoints": [
-      "Average A: 6 %",
-      "Volatility A: 6.733 %",
-      "Average B: 4 %",
-      "Volatility B: 3.8297 %"
-    ],
-    "results": [
-      {
-        "label": "Average A",
-        "value": 6.0,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility A",
-        "value": 6.733,
-        "unit": "%"
-      },
-      {
-        "label": "Average B",
-        "value": 4.0,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility B",
-        "value": 3.8297,
-        "unit": "%"
-      }
-    ],
-    "case": "l2-hist",
-    "steps": [
-      {
-        "title": "Average returns",
-        "why": "Add the four yearly returns and divide by 4.",
-        "lines": [
-          "A: (14 − 2 + 8 + 4) / 4 = 24 / 4 = 6.00%",
-          "B: (3 + 7 − 1 + 7) / 4 = 16 / 4 = 4.00%"
-        ],
-        "result": "Average A = 6.00%, Average B = 4.00%"
-      },
-      {
-        "title": "Deviations from the mean (in percentage points)",
-        "table": {
-          "head": [
-            "Year",
-            "A − 6",
-            "(A − 6)²",
-            "B − 4",
-            "(B − 4)²"
-          ],
-          "rows": [
-            [
-              "2022",
-              "+8",
-              "64",
-              "−1",
-              "1"
-            ],
-            [
-              "2023",
-              "−8",
-              "64",
-              "+3",
-              "9"
-            ],
-            [
-              "2024",
-              "+2",
-              "4",
-              "−5",
-              "25"
-            ],
-            [
-              "2025",
-              "−2",
-              "4",
-              "+3",
-              "9"
-            ],
-            [
-              "Sum",
-              "",
-              "136",
-              "",
-              "44"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "Variance and volatility of A",
-        "why": "Historical data → divide the sum of squares by T − 1 = 3.",
-        "lines": [
-          "Var(A) = 136 / 3 = 45.33 %² = 0.004533",
-          "σ(A) = √0.004533 = 0.0673"
-        ],
-        "result": "Volatility A = 6.73%"
-      },
-      {
-        "title": "Variance and volatility of B",
-        "lines": [
-          "Var(B) = 44 / 3 = 14.67 %² = 0.001467",
-          "σ(B) = √0.001467 = 0.0383"
-        ],
-        "result": "Volatility B = 3.83%"
-      }
-    ],
-    "pitfalls": [
-      "Dividing by 4 instead of 3 for historical data."
+   },
+   {
+    "title": "Variance",
+    "why": "With scenarios (probabilities) you weight the squared deviations by the probabilities – there is no T − 1 here.",
+    "lines": [
+     "Var = 0.3 × 240.25 + 0.5 × 0.25 + 0.2 × 600.25",
+     "Var = 72.075 + 0.125 + 120.05 = 192.25 (%²)",
+     "In decimals: 192.25 / 10,000 = 0.019225"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-03",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Worked example: covariance, correlation, beta · Folien 48–49"
-      }
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "σ = √0.019225 = 0.1387"
     ],
-    "verb": "calculate",
-    "prompt": "(b) Compute the covariance and the correlation between A and B, and the beta of B with respect to A. Give the covariance in decimals (e.g. 0.0012).",
-    "modelAnswer": "Products of deviations (%-points): (8)(−1) + (−8)(3) + (2)(−5) + (−2)(3) = −8 − 24 − 10 − 6 = −48.\nCov = −48/3 = −16 %² = -0.0016.\nρ = Cov/(σA σB) = −0.0016/(0.0673 × 0.0383) = -0.6205.\nβ(B on A) = Cov/Var(A) = −0.0016/0.004533 = -0.3529.",
-    "keyPoints": [
-      "Covariance: -0.0016",
-      "Correlation: -0.620505",
-      "Beta of B on A: -0.352941"
+    "result": "Volatility = 13.87%"
+   }
+  ],
+  "pitfalls": [
+   "Dividing by n − 1 – that rule is only for historical data, not for scenarios with probabilities.",
+   "Forgetting to take the square root (reporting the variance)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-02",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Worked example: two stocks, four years · Folien 45–47"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Compute the average return and the volatility of each stock. Report percentages with two decimals.",
+  "modelAnswer": "Means: A = (14 − 2 + 8 + 4)/4 = 6.00%; B = (3 + 7 − 1 + 7)/4 = 4.00%.\nA: deviations 8, −8, 2, −2 → squares 64, 64, 4, 4 = 136 → Var = 136/3 = 45.33 %² → σ = 6.73%.\nB: deviations −1, 3, −5, 3 → squares 1, 9, 25, 9 = 44 → Var = 44/3 = 14.67 %² → σ = 3.83%.",
+  "keyPoints": [
+   "Average A: 6 %",
+   "Volatility A: 6.733 %",
+   "Average B: 4 %",
+   "Volatility B: 3.8297 %"
+  ],
+  "results": [
+   {
+    "label": "Average A",
+    "value": 6.0,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility A",
+    "value": 6.733,
+    "unit": "%"
+   },
+   {
+    "label": "Average B",
+    "value": 4.0,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility B",
+    "value": 3.8297,
+    "unit": "%"
+   }
+  ],
+  "case": "l2-hist",
+  "steps": [
+   {
+    "title": "Average returns",
+    "why": "Add the four yearly returns and divide by 4.",
+    "lines": [
+     "A: (14 − 2 + 8 + 4) / 4 = 24 / 4 = 6.00%",
+     "B: (3 + 7 − 1 + 7) / 4 = 16 / 4 = 4.00%"
     ],
-    "results": [
-      {
-        "label": "Covariance",
-        "value": -0.0016,
-        "unit": "",
-        "tol": 5e-05
-      },
-      {
-        "label": "Correlation",
-        "value": -0.620505,
-        "unit": "",
-        "tol": 0.01
-      },
-      {
-        "label": "Beta of B on A",
-        "value": -0.352941,
-        "unit": "",
-        "tol": 0.01
-      }
+    "result": "Average A = 6.00%, Average B = 4.00%"
+   },
+   {
+    "title": "Deviations from the mean (in percentage points)",
+    "table": {
+     "head": [
+      "Year",
+      "A − 6",
+      "(A − 6)²",
+      "B − 4",
+      "(B − 4)²"
+     ],
+     "rows": [
+      [
+       "2022",
+       "+8",
+       "64",
+       "−1",
+       "1"
+      ],
+      [
+       "2023",
+       "−8",
+       "64",
+       "+3",
+       "9"
+      ],
+      [
+       "2024",
+       "+2",
+       "4",
+       "−5",
+       "25"
+      ],
+      [
+       "2025",
+       "−2",
+       "4",
+       "+3",
+       "9"
+      ],
+      [
+       "Sum",
+       "",
+       "136",
+       "",
+       "44"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Variance and volatility of A",
+    "why": "Historical data → divide the sum of squares by T − 1 = 3.",
+    "lines": [
+     "Var(A) = 136 / 3 = 45.33 %² = 0.004533",
+     "σ(A) = √0.004533 = 0.0673"
     ],
-    "case": "l2-hist",
-    "steps": [
-      {
-        "title": "Deviations from part (a)",
-        "why": "Use the same deviations as before (in percentage points): A − 6% and B − 4%.",
-        "table": {
-          "head": [
-            "Year",
-            "A − 6",
-            "B − 4",
-            "Product"
-          ],
-          "rows": [
-            [
-              "2022",
-              "+8",
-              "−1",
-              "−8"
-            ],
-            [
-              "2023",
-              "−8",
-              "+3",
-              "−24"
-            ],
-            [
-              "2024",
-              "+2",
-              "−5",
-              "−10"
-            ],
-            [
-              "2025",
-              "−2",
-              "+3",
-              "−6"
-            ],
-            [
-              "Sum",
-              "",
-              "",
-              "−48"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "Covariance",
-        "why": "Historical data → divide the sum of products by T − 1 = 3.",
-        "lines": [
-          "Cov = −48 / 3 = −16 %²",
-          "In decimals: −16 / 10,000"
-        ],
-        "result": "Covariance = −0.0016"
-      },
-      {
-        "title": "Correlation",
-        "why": "Correlation = covariance divided by both volatilities. It always lies between −1 and +1.",
-        "lines": [
-          "ρ = Cov / (σA × σB)",
-          "ρ = −0.0016 / (0.0673 × 0.0383)",
-          "ρ = −0.0016 / 0.002578"
-        ],
-        "result": "Correlation = −0.6205"
-      },
-      {
-        "title": "Beta of B with respect to A",
-        "why": "Beta = covariance divided by the variance of the reference asset (here A).",
-        "lines": [
-          "β = Cov / Var(A) = −0.0016 / 0.004533"
-        ],
-        "result": "Beta of B on A = −0.3529"
-      }
+    "result": "Volatility A = 6.73%"
+   },
+   {
+    "title": "Variance and volatility of B",
+    "lines": [
+     "Var(B) = 44 / 3 = 14.67 %² = 0.001467",
+     "σ(B) = √0.001467 = 0.0383"
     ],
-    "pitfalls": [
-      "Dividing the covariance by Var(B) – the beta \"of B on A\" uses the variance of A.",
-      "Mixing units: keep everything in decimals (0.0016, 0.004533), not percent."
+    "result": "Volatility B = 3.83%"
+   }
+  ],
+  "pitfalls": [
+   "Dividing by 4 instead of 3 for historical data."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-03",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Worked example: covariance, correlation, beta · Folien 48–49"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Compute the covariance and the correlation between A and B, and the beta of B with respect to A. Give the covariance in decimals (e.g. 0.0012).",
+  "modelAnswer": "Products of deviations (%-points): (8)(−1) + (−8)(3) + (2)(−5) + (−2)(3) = −8 − 24 − 10 − 6 = −48.\nCov = −48/3 = −16 %² = -0.0016.\nρ = Cov/(σA σB) = −0.0016/(0.0673 × 0.0383) = -0.6205.\nβ(B on A) = Cov/Var(A) = −0.0016/0.004533 = -0.3529.",
+  "keyPoints": [
+   "Covariance: -0.0016",
+   "Correlation: -0.620505",
+   "Beta of B on A: -0.352941"
+  ],
+  "results": [
+   {
+    "label": "Covariance",
+    "value": -0.0016,
+    "unit": "",
+    "tol": 5e-05
+   },
+   {
+    "label": "Correlation",
+    "value": -0.620505,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "Beta of B on A",
+    "value": -0.352941,
+    "unit": "",
+    "tol": 0.01
+   }
+  ],
+  "case": "l2-hist",
+  "steps": [
+   {
+    "title": "Deviations from part (a)",
+    "why": "Use the same deviations as before (in percentage points): A − 6% and B − 4%.",
+    "table": {
+     "head": [
+      "Year",
+      "A − 6",
+      "B − 4",
+      "Product"
+     ],
+     "rows": [
+      [
+       "2022",
+       "+8",
+       "−1",
+       "−8"
+      ],
+      [
+       "2023",
+       "−8",
+       "+3",
+       "−24"
+      ],
+      [
+       "2024",
+       "+2",
+       "−5",
+       "−10"
+      ],
+      [
+       "2025",
+       "−2",
+       "+3",
+       "−6"
+      ],
+      [
+       "Sum",
+       "",
+       "",
+       "−48"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Covariance",
+    "why": "Historical data → divide the sum of products by T − 1 = 3.",
+    "lines": [
+     "Cov = −48 / 3 = −16 %²",
+     "In decimals: −16 / 10,000"
+    ],
+    "result": "Covariance = −0.0016"
+   },
+   {
+    "title": "Correlation",
+    "why": "Correlation = covariance divided by both volatilities. It always lies between −1 and +1.",
+    "lines": [
+     "ρ = Cov / (σA × σB)",
+     "ρ = −0.0016 / (0.0673 × 0.0383)",
+     "ρ = −0.0016 / 0.002578"
+    ],
+    "result": "Correlation = −0.6205"
+   },
+   {
+    "title": "Beta of B with respect to A",
+    "why": "Beta = covariance divided by the variance of the reference asset (here A).",
+    "lines": [
+     "β = Cov / Var(A) = −0.0016 / 0.004533"
+    ],
+    "result": "Beta of B on A = −0.3529"
+   }
+  ],
+  "pitfalls": [
+   "Dividing the covariance by Var(B) – the beta \"of B on A\" uses the variance of A.",
+   "Mixing units: keep everything in decimals (0.0016, 0.004533), not percent."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-04",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Worked example: the 50/50 portfolio · Folien 50–51"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(c) What are the expected return and the volatility of a portfolio invested 50% in A and 50% in B? Compare with the volatilities of A and B alone. Report percentages with two decimals.",
+  "modelAnswer": "E(Rp) = 0.5 × 6.00% + 0.5 × 4.00% = 5.00%.\nVar(Rp) = 0.25 × 0.004533 + 0.25 × 0.001467 + 2 × 0.25 × (-0.0016) = 0.000700.\nσp = 2.65% – far below 6.73% and 3.83%: the negative covariance makes risks cancel (check: portfolio returns 8.5%, 2.5%, 3.5%, 5.5% give the same variance).",
+  "keyPoints": [
+   "Portfolio expected return: 5 %",
+   "Portfolio volatility: 2.6458 %"
+  ],
+  "results": [
+   {
+    "label": "Portfolio expected return",
+    "value": 5.0,
+    "unit": "%"
+   },
+   {
+    "label": "Portfolio volatility",
+    "value": 2.6458,
+    "unit": "%"
+   }
+  ],
+  "case": "l2-hist",
+  "steps": [
+   {
+    "title": "Expected return of the portfolio",
+    "why": "The portfolio return is the weighted average of the returns.",
+    "lines": [
+     "E(Rp) = 0.5 × 6% + 0.5 × 4%"
+    ],
+    "result": "E(Rp) = 5.00%"
+   },
+   {
+    "title": "Inputs for the variance",
+    "lines": [
+     "Var(A) = 0.004533, Var(B) = 0.001467, Cov(A,B) = −0.0016"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-04",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Worked example: the 50/50 portfolio · Folien 50–51"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(c) What are the expected return and the volatility of a portfolio invested 50% in A and 50% in B? Compare with the volatilities of A and B alone. Report percentages with two decimals.",
-    "modelAnswer": "E(Rp) = 0.5 × 6.00% + 0.5 × 4.00% = 5.00%.\nVar(Rp) = 0.25 × 0.004533 + 0.25 × 0.001467 + 2 × 0.25 × (-0.0016) = 0.000700.\nσp = 2.65% – far below 6.73% and 3.83%: the negative covariance makes risks cancel (check: portfolio returns 8.5%, 2.5%, 3.5%, 5.5% give the same variance).",
-    "keyPoints": [
-      "Portfolio expected return: 5 %",
-      "Portfolio volatility: 2.6458 %"
-    ],
-    "results": [
-      {
-        "label": "Portfolio expected return",
-        "value": 5.0,
-        "unit": "%"
-      },
-      {
-        "label": "Portfolio volatility",
-        "value": 2.6458,
-        "unit": "%"
-      }
-    ],
-    "case": "l2-hist",
-    "steps": [
-      {
-        "title": "Expected return of the portfolio",
-        "why": "The portfolio return is the weighted average of the returns.",
-        "lines": [
-          "E(Rp) = 0.5 × 6% + 0.5 × 4%"
-        ],
-        "result": "E(Rp) = 5.00%"
-      },
-      {
-        "title": "Inputs for the variance",
-        "lines": [
-          "Var(A) = 0.004533, Var(B) = 0.001467, Cov(A,B) = −0.0016"
-        ]
-      },
-      {
-        "title": "Portfolio variance",
-        "why": "Var(Rp) = xA² Var(A) + xB² Var(B) + 2 xA xB Cov(A,B)",
-        "lines": [
-          "xA² Var(A) = 0.25 × 0.004533 = 0.001133",
-          "xB² Var(B) = 0.25 × 0.001467 = 0.000367",
-          "2 xA xB Cov = 2 × 0.5 × 0.5 × (−0.0016) = −0.000800",
-          "Var(Rp) = 0.001133 + 0.000367 − 0.000800 = 0.000700"
-        ]
-      },
-      {
-        "title": "Portfolio volatility",
-        "lines": [
-          "σp = √0.000700 = 0.0265"
-        ],
-        "result": "Portfolio volatility = 2.65%"
-      },
-      {
-        "title": "Compare",
-        "why": "A alone: 6.73%, B alone: 3.83%, the mix: only 2.65%. The negative covariance means that A tends to be high when B is low, so the risks cancel out.",
-        "lines": [
-          "Check: portfolio returns per year 8.5%, 2.5%, 3.5%, 5.5% → same σ = 2.65%"
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Taking the weighted average of the volatilities (5.28%) – that ignores the covariance.",
-      "Forgetting the factor 2 in front of the covariance term."
+   },
+   {
+    "title": "Portfolio variance",
+    "why": "Var(Rp) = xA² Var(A) + xB² Var(B) + 2 xA xB Cov(A,B)",
+    "lines": [
+     "xA² Var(A) = 0.25 × 0.004533 = 0.001133",
+     "xB² Var(B) = 0.25 × 0.001467 = 0.000367",
+     "2 xA xB Cov = 2 × 0.5 × 0.5 × (−0.0016) = −0.000800",
+     "Var(Rp) = 0.001133 + 0.000367 − 0.000800 = 0.000700"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-05",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 2 – portfolio risk"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Risk of a portfolio with two stocks · Folie 39"
-      }
+   },
+   {
+    "title": "Portfolio volatility",
+    "lines": [
+     "σp = √0.000700 = 0.0265"
     ],
-    "verb": "calculate",
-    "prompt": "You invest EUR 3,000 in stock A (expected return 6%, volatility 20%) and EUR 1,000 in stock B (expected return 16%, volatility 40%). The correlation is 0.3. What are the expected return and the volatility of your portfolio? Report percentages with two decimals.",
-    "modelAnswer": "Weights: 3,000/4,000 = 75% in A, 25% in B.\nE(Rp) = 0.75 × 6% + 0.25 × 16% = 8.50%.\nVar = 0.75² × 0.20² + 0.25² × 0.40² + 2 × 0.75 × 0.25 × 0.3 × 0.20 × 0.40 = 0.0225 + 0.01 + 0.009 = 0.0415.\nσp = 20.37%.",
-    "keyPoints": [
-      "Expected return: 8.5 %",
-      "Volatility: 20.3715 %"
-    ],
-    "results": [
-      {
-        "label": "Expected return",
-        "value": 8.5,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility",
-        "value": 20.3715,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Portfolio weights",
-        "why": "Weight = amount in the stock / total amount invested.",
-        "lines": [
-          "Total = 3,000 + 1,000 = 4,000",
-          "xA = 3,000 / 4,000 = 0.75",
-          "xB = 1,000 / 4,000 = 0.25"
-        ]
-      },
-      {
-        "title": "Expected return",
-        "lines": [
-          "E(Rp) = 0.75 × 6% + 0.25 × 16% = 4.5% + 4.0%"
-        ],
-        "result": "E(Rp) = 8.50%"
-      },
-      {
-        "title": "Portfolio variance – term by term",
-        "why": "Var = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
-        "lines": [
-          "xA² σA² = 0.75² × 0.20² = 0.5625 × 0.04 = 0.0225",
-          "xB² σB² = 0.25² × 0.40² = 0.0625 × 0.16 = 0.0100",
-          "2 xA xB ρ σA σB = 2 × 0.75 × 0.25 × 0.3 × 0.20 × 0.40 = 0.0090",
-          "Var = 0.0225 + 0.0100 + 0.0090 = 0.0415"
-        ]
-      },
-      {
-        "title": "Volatility",
-        "lines": [
-          "σp = √0.0415 = 0.2037"
-        ],
-        "result": "Volatility = 20.37%"
-      }
-    ],
-    "pitfalls": [
-      "Using amounts (3,000 / 1,000) instead of weights in the formula.",
-      "Using the correlation instead of the covariance: the cross term needs ρ × σA × σB."
+    "result": "Portfolio volatility = 2.65%"
+   },
+   {
+    "title": "Compare",
+    "why": "A alone: 6.73%, B alone: 3.83%, the mix: only 2.65%. The negative covariance means that A tends to be high when B is low, so the risks cancel out.",
+    "lines": [
+     "Check: portfolio returns per year 8.5%, 2.5%, 3.5%, 5.5% → same σ = 2.65%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-06",
-    "lecture": "l2",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24 (Mod. A)",
-        "ref": "Exercise 2 – short selling"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Negative weights · Folien 42–44"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "You have EUR 10,000. You short-sell EUR 4,000 of stock B and invest EUR 14,000 in stock A. A: expected return 10%, volatility 20%. B: expected return 6%, volatility 15%. Correlation 0.3. What are the portfolio weights, the expected return and the volatility? Report percentages with two decimals.",
-    "modelAnswer": "Weights are computed on your own money: xA = 14,000/10,000 = 1.4, xB = −4,000/10,000 = −0.4 (sum = 1).\nE(Rp) = 1.4 × 10% − 0.4 × 6% = 11.60%.\nVar = 1.4² × 0.04 + 0.4² × 0.0225 + 2 × 1.4 × (−0.4) × 0.3 × 0.20 × 0.15 = 0.0784 + 0.0036 − 0.01008 = 0.07192.\nσp = 26.82%. The short position flips the sign of the cross term, the squared weight still adds risk.",
-    "keyPoints": [
-      "Weight in A: 1.4",
-      "Weight in B: -0.4",
-      "Expected return: 11.6 %",
-      "Volatility: 26.8179 %"
-    ],
-    "results": [
-      {
-        "label": "Weight in A",
-        "value": 1.4,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Weight in B",
-        "value": -0.4,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Expected return",
-        "value": 11.6,
-        "unit": "%"
-      },
-      {
-        "label": "Volatility",
-        "value": 26.8179,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Portfolio weights on your own money",
-        "why": "Weights are always measured relative to your own capital (EUR 10,000). A short position gets a negative weight. The weights still add up to 1.",
-        "lines": [
-          "xA = 14,000 / 10,000 = 1.4",
-          "xB = −4,000 / 10,000 = −0.4",
-          "Check: 1.4 + (−0.4) = 1 ✓"
-        ],
-        "result": "Weight A = 1.4, weight B = −0.4"
-      },
-      {
-        "title": "Expected return",
-        "lines": [
-          "E(Rp) = 1.4 × 10% + (−0.4) × 6% = 14.0% − 2.4%"
-        ],
-        "result": "E(Rp) = 11.60%"
-      },
-      {
-        "title": "Portfolio variance – term by term",
-        "lines": [
-          "xA² σA² = 1.4² × 0.20² = 1.96 × 0.04 = 0.0784",
-          "xB² σB² = (−0.4)² × 0.15² = 0.16 × 0.0225 = 0.0036",
-          "2 xA xB ρ σA σB = 2 × 1.4 × (−0.4) × 0.3 × 0.20 × 0.15 = −0.01008",
-          "Var = 0.0784 + 0.0036 − 0.01008 = 0.07192"
-        ]
-      },
-      {
-        "title": "Volatility",
-        "lines": [
-          "σp = √0.07192 = 0.2682"
-        ],
-        "result": "Volatility = 26.82%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "Squared weights are always positive, so the short position still adds its own risk. Only the cross term changes sign."
-      }
-    ],
-    "pitfalls": [
-      "Using 14,000/18,000 as weights – the base is your own money, not the gross position.",
-      "Making xB² negative: (−0.4)² = +0.16."
+   }
+  ],
+  "pitfalls": [
+   "Taking the weighted average of the volatilities (5.28%) – that ignores the covariance.",
+   "Forgetting the factor 2 in front of the covariance term."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-05",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 2 – portfolio risk"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Risk of a portfolio with two stocks · Folie 39"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You invest EUR 3,000 in stock A (expected return 6%, volatility 20%) and EUR 1,000 in stock B (expected return 16%, volatility 40%). The correlation is 0.3. What are the expected return and the volatility of your portfolio? Report percentages with two decimals.",
+  "modelAnswer": "Weights: 3,000/4,000 = 75% in A, 25% in B.\nE(Rp) = 0.75 × 6% + 0.25 × 16% = 8.50%.\nVar = 0.75² × 0.20² + 0.25² × 0.40² + 2 × 0.75 × 0.25 × 0.3 × 0.20 × 0.40 = 0.0225 + 0.01 + 0.009 = 0.0415.\nσp = 20.37%.",
+  "keyPoints": [
+   "Expected return: 8.5 %",
+   "Volatility: 20.3715 %"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 8.5,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility",
+    "value": 20.3715,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Portfolio weights",
+    "why": "Weight = amount in the stock / total amount invested.",
+    "lines": [
+     "Total = 3,000 + 1,000 = 4,000",
+     "xA = 3,000 / 4,000 = 0.75",
+     "xB = 1,000 / 4,000 = 0.25"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-07",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Mean-variance utility · Folie 24"
-      }
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "E(Rp) = 0.75 × 6% + 0.25 × 16% = 4.5% + 4.0%"
     ],
-    "verb": "calculate",
-    "prompt": "An investor has mean–variance utility U = E(R) − (γ/2) × Var(R) with γ = 3. Investment 1 offers 8% expected return with 10% volatility, investment 2 offers 12% with 25%. Compute both utilities (in %) and say which the investor prefers.",
-    "modelAnswer": "U₁ = 0.08 − 1.5 × 0.10² = 0.08 − 0.015 = 6.50%.\nU₂ = 0.12 − 1.5 × 0.25² = 0.12 − 0.09375 = 2.62%.\nThe investor prefers investment 1: the extra 4% of return does not compensate a risk-averse investor (γ = 3) for the much higher variance.",
-    "keyPoints": [
-      "Utility investment 1: 6.5 %",
-      "Utility investment 2: 2.625 %"
-    ],
-    "results": [
-      {
-        "label": "Utility investment 1",
-        "value": 6.5,
-        "unit": "%"
-      },
-      {
-        "label": "Utility investment 2",
-        "value": 2.625,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "The formula",
-        "why": "U = E(R) − (γ/2) × Var(R). With γ = 3 the penalty is 1.5 × variance. Use decimals!",
-        "lines": [
-          "γ/2 = 3/2 = 1.5"
-        ]
-      },
-      {
-        "title": "Utility of investment 1",
-        "lines": [
-          "Var = 0.10² = 0.01",
-          "Penalty = 1.5 × 0.01 = 0.015",
-          "U₁ = 0.08 − 0.015 = 0.065"
-        ],
-        "result": "U₁ = 6.50%"
-      },
-      {
-        "title": "Utility of investment 2",
-        "lines": [
-          "Var = 0.25² = 0.0625",
-          "Penalty = 1.5 × 0.0625 = 0.09375",
-          "U₂ = 0.12 − 0.09375 = 0.02625"
-        ],
-        "result": "U₂ = 2.62%"
-      },
-      {
-        "title": "Decision",
-        "why": "The investor chooses the higher utility: investment 1. Investment 2 offers 4 percentage points more return, but the risk penalty is more than 6 percentage points higher.",
-        "result": "Prefers investment 1"
-      }
-    ],
-    "pitfalls": [
-      "Using the volatility instead of the variance in the penalty.",
-      "Calculating in percent (8 − 1.5 × 10²) – the formula only works in decimals."
+    "result": "E(Rp) = 8.50%"
+   },
+   {
+    "title": "Portfolio variance – term by term",
+    "why": "Var = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
+    "lines": [
+     "xA² σA² = 0.75² × 0.20² = 0.5625 × 0.04 = 0.0225",
+     "xB² σB² = 0.25² × 0.40² = 0.0625 × 0.16 = 0.0100",
+     "2 xA xB ρ σA σB = 2 × 0.75 × 0.25 × 0.3 × 0.20 × 0.40 = 0.0090",
+     "Var = 0.0225 + 0.0100 + 0.0090 = 0.0415"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-08",
-    "lecture": "l2",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "The three monsters: covariance, correlation, beta · Folien 31–34"
-      }
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "σp = √0.0415 = 0.2037"
     ],
-    "verb": "calculate",
-    "prompt": "The covariance between the returns of stocks A and B is 0.012. A has a volatility of 20%, B of 30%. Compute the correlation and the beta of A with respect to B.",
-    "modelAnswer": "ρ = Cov/(σA σB) = 0.012/(0.20 × 0.30) = 0.012/0.06 = 0.20.\nβ(A on B) = Cov/Var(B) = 0.012/0.30² = 0.012/0.09 = 0.1333.\nAll three measures use the covariance; they only differ in what you divide by.",
-    "keyPoints": [
-      "Correlation: 0.2",
-      "Beta of A on B: 0.133333"
+    "result": "Volatility = 20.37%"
+   }
+  ],
+  "pitfalls": [
+   "Using amounts (3,000 / 1,000) instead of weights in the formula.",
+   "Using the correlation instead of the covariance: the cross term needs ρ × σA × σB."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-06",
+  "lecture": "l2",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24 (Mod. A)",
+    "ref": "Exercise 2 – short selling"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Negative weights · Folien 42–44"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You have EUR 10,000. You short-sell EUR 4,000 of stock B and invest EUR 14,000 in stock A. A: expected return 10%, volatility 20%. B: expected return 6%, volatility 15%. Correlation 0.3. What are the portfolio weights, the expected return and the volatility? Report percentages with two decimals.",
+  "modelAnswer": "Weights are computed on your own money: xA = 14,000/10,000 = 1.4, xB = −4,000/10,000 = −0.4 (sum = 1).\nE(Rp) = 1.4 × 10% − 0.4 × 6% = 11.60%.\nVar = 1.4² × 0.04 + 0.4² × 0.0225 + 2 × 1.4 × (−0.4) × 0.3 × 0.20 × 0.15 = 0.0784 + 0.0036 − 0.01008 = 0.07192.\nσp = 26.82%. The short position flips the sign of the cross term, the squared weight still adds risk.",
+  "keyPoints": [
+   "Weight in A: 1.4",
+   "Weight in B: -0.4",
+   "Expected return: 11.6 %",
+   "Volatility: 26.8179 %"
+  ],
+  "results": [
+   {
+    "label": "Weight in A",
+    "value": 1.4,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Weight in B",
+    "value": -0.4,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Expected return",
+    "value": 11.6,
+    "unit": "%"
+   },
+   {
+    "label": "Volatility",
+    "value": 26.8179,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Portfolio weights on your own money",
+    "why": "Weights are always measured relative to your own capital (EUR 10,000). A short position gets a negative weight. The weights still add up to 1.",
+    "lines": [
+     "xA = 14,000 / 10,000 = 1.4",
+     "xB = −4,000 / 10,000 = −0.4",
+     "Check: 1.4 + (−0.4) = 1 ✓"
     ],
-    "results": [
-      {
-        "label": "Correlation",
-        "value": 0.2,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Beta of A on B",
-        "value": 0.133333,
-        "unit": "",
-        "tol": 0.005
-      }
+    "result": "Weight A = 1.4, weight B = −0.4"
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "E(Rp) = 1.4 × 10% + (−0.4) × 6% = 14.0% − 2.4%"
     ],
-    "steps": [
-      {
-        "title": "What you know",
-        "lines": [
-          "Cov(A,B) = 0.012, σA = 0.20, σB = 0.30"
-        ]
-      },
-      {
-        "title": "Correlation",
-        "why": "Correlation = covariance divided by the product of both volatilities.",
-        "lines": [
-          "ρ = 0.012 / (0.20 × 0.30) = 0.012 / 0.06"
-        ],
-        "result": "Correlation = 0.20"
-      },
-      {
-        "title": "Beta of A with respect to B",
-        "why": "Beta = covariance divided by the variance of the reference asset B.",
-        "lines": [
-          "Var(B) = 0.30² = 0.09",
-          "β = 0.012 / 0.09"
-        ],
-        "result": "Beta of A on B = 0.1333"
-      },
-      {
-        "title": "Note",
-        "why": "All three measures start from the covariance; they only differ in what you divide by."
-      }
-    ],
-    "pitfalls": [
-      "Dividing by σB (0.30) instead of the variance σB² (0.09) for the beta."
+    "result": "E(Rp) = 11.60%"
+   },
+   {
+    "title": "Portfolio variance – term by term",
+    "lines": [
+     "xA² σA² = 1.4² × 0.20² = 1.96 × 0.04 = 0.0784",
+     "xB² σB² = (−0.4)² × 0.15² = 0.16 × 0.0225 = 0.0036",
+     "2 xA xB ρ σA σB = 2 × 1.4 × (−0.4) × 0.3 × 0.20 × 0.15 = −0.01008",
+     "Var = 0.0784 + 0.0036 − 0.01008 = 0.07192"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-09",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Diversification and correlation · Folie 40"
-      }
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "σp = √0.07192 = 0.2682"
     ],
-    "verb": "calculate",
-    "prompt": "A portfolio invests 60% in stock A (volatility 20%) and 40% in stock B (volatility 30%). Compute the portfolio volatility if the correlation is (a) +1 and (b) 0. Report percentages with two decimals.",
-    "modelAnswer": "(a) ρ = +1: no diversification, σp = 0.6 × 20% + 0.4 × 30% = 24.00%.\n(b) ρ = 0: Var = 0.36 × 0.04 + 0.16 × 0.09 = 0.0144 + 0.0144 = 0.0288 → σp = 16.97%.\nWith ρ < 1 the portfolio risk lies below the weighted average – that is diversification.",
-    "keyPoints": [
-      "(a) Volatility with ρ = +1: 24 %",
-      "(b) Volatility with ρ = 0: 16.9706 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Volatility with ρ = +1",
-        "value": 24.0,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Volatility with ρ = 0",
-        "value": 16.9706,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "The general formula",
-        "lines": [
-          "σp² = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
-          "xA = 0.6, σA = 0.20; xB = 0.4, σB = 0.30"
-        ]
-      },
-      {
-        "title": "(a) ρ = +1: no diversification",
-        "why": "With perfect correlation the formula becomes a perfect square, so the volatility is just the weighted average.",
-        "lines": [
-          "σp = xA σA + xB σB = 0.6 × 20% + 0.4 × 30% = 12% + 12%"
-        ],
-        "result": "(a) σp = 24.00%"
-      },
-      {
-        "title": "(b) ρ = 0: the cross term disappears",
-        "lines": [
-          "xA² σA² = 0.36 × 0.04 = 0.0144",
-          "xB² σB² = 0.16 × 0.09 = 0.0144",
-          "2 xA xB ρ σA σB = 0",
-          "Var = 0.0144 + 0.0144 = 0.0288",
-          "σp = √0.0288 = 0.1697"
-        ],
-        "result": "(b) σp = 16.97%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "Whenever ρ < 1, the portfolio volatility lies below the weighted average of the volatilities – that is diversification."
-      }
-    ],
-    "pitfalls": [
-      "Using the weighted average of volatilities when ρ ≠ 1."
+    "result": "Volatility = 26.82%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Squared weights are always positive, so the short position still adds its own risk. Only the cross term changes sign."
+   }
+  ],
+  "pitfalls": [
+   "Using 14,000/18,000 as weights – the base is your own money, not the gross position.",
+   "Making xB² negative: (−0.4)² = +0.16."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-07",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Mean-variance utility · Folie 24"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "An investor has mean–variance utility U = E(R) − (γ/2) × Var(R) with γ = 3. Investment 1 offers 8% expected return with 10% volatility, investment 2 offers 12% with 25%. Compute both utilities (in %) and say which the investor prefers.",
+  "modelAnswer": "U₁ = 0.08 − 1.5 × 0.10² = 0.08 − 0.015 = 6.50%.\nU₂ = 0.12 − 1.5 × 0.25² = 0.12 − 0.09375 = 2.62%.\nThe investor prefers investment 1: the extra 4% of return does not compensate a risk-averse investor (γ = 3) for the much higher variance.",
+  "keyPoints": [
+   "Utility investment 1: 6.5 %",
+   "Utility investment 2: 2.625 %"
+  ],
+  "results": [
+   {
+    "label": "Utility investment 1",
+    "value": 6.5,
+    "unit": "%"
+   },
+   {
+    "label": "Utility investment 2",
+    "value": 2.625,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "The formula",
+    "why": "U = E(R) − (γ/2) × Var(R). With γ = 3 the penalty is 1.5 × variance. Use decimals!",
+    "lines": [
+     "γ/2 = 3/2 = 1.5"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l2-10",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Volatility of a portfolio of N stocks · Folie 41"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Two types of risk · Folien 54–57"
-      }
+   },
+   {
+    "title": "Utility of investment 1",
+    "lines": [
+     "Var = 0.10² = 0.01",
+     "Penalty = 1.5 × 0.01 = 0.015",
+     "U₁ = 0.08 − 0.015 = 0.065"
     ],
-    "verb": "explain",
-    "prompt": "Which part of a stock's risk disappears in a well-diversified portfolio, and which part does not? Explain using the variance of an equally weighted portfolio of N stocks.",
-    "modelAnswer": "Idiosyncratic (firm-specific) risk disappears: firm-specific news is independent across firms and averages out. Systematic (market) risk remains, because all firms are exposed to common factors (economy, interest rates). In an equally weighted portfolio Var = (1/N) × average variance + (1 − 1/N) × average covariance. As N grows, the own-variance term goes to zero and the variance converges to the average covariance – the systematic risk that cannot be diversified away.",
-    "keyPoints": [
-      "Idiosyncratic / firm-specific risk is diversified away",
-      "Systematic / market risk remains",
-      "Var = (1/N) avg variance + (1 − 1/N) avg covariance",
-      "Portfolio risk converges to the average covariance"
+    "result": "U₁ = 6.50%"
+   },
+   {
+    "title": "Utility of investment 2",
+    "lines": [
+     "Var = 0.25² = 0.0625",
+     "Penalty = 1.5 × 0.0625 = 0.09375",
+     "U₂ = 0.12 − 0.09375 = 0.02625"
+    ],
+    "result": "U₂ = 2.62%"
+   },
+   {
+    "title": "Decision",
+    "why": "The investor chooses the higher utility: investment 1. Investment 2 offers 4 percentage points more return, but the risk penalty is more than 6 percentage points higher.",
+    "result": "Prefers investment 1"
+   }
+  ],
+  "pitfalls": [
+   "Using the volatility instead of the variance in the penalty.",
+   "Calculating in percent (8 − 1.5 × 10²) – the formula only works in decimals."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-08",
+  "lecture": "l2",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "The three monsters: covariance, correlation, beta · Folien 31–34"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "The covariance between the returns of stocks A and B is 0.012. A has a volatility of 20%, B of 30%. Compute the correlation and the beta of A with respect to B.",
+  "modelAnswer": "ρ = Cov/(σA σB) = 0.012/(0.20 × 0.30) = 0.012/0.06 = 0.20.\nβ(A on B) = Cov/Var(B) = 0.012/0.30² = 0.012/0.09 = 0.1333.\nAll three measures use the covariance; they only differ in what you divide by.",
+  "keyPoints": [
+   "Correlation: 0.2",
+   "Beta of A on B: 0.133333"
+  ],
+  "results": [
+   {
+    "label": "Correlation",
+    "value": 0.2,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Beta of A on B",
+    "value": 0.133333,
+    "unit": "",
+    "tol": 0.005
+   }
+  ],
+  "steps": [
+   {
+    "title": "What you know",
+    "lines": [
+     "Cov(A,B) = 0.012, σA = 0.20, σB = 0.30"
     ]
-  }
+   },
+   {
+    "title": "Correlation",
+    "why": "Correlation = covariance divided by the product of both volatilities.",
+    "lines": [
+     "ρ = 0.012 / (0.20 × 0.30) = 0.012 / 0.06"
+    ],
+    "result": "Correlation = 0.20"
+   },
+   {
+    "title": "Beta of A with respect to B",
+    "why": "Beta = covariance divided by the variance of the reference asset B.",
+    "lines": [
+     "Var(B) = 0.30² = 0.09",
+     "β = 0.012 / 0.09"
+    ],
+    "result": "Beta of A on B = 0.1333"
+   },
+   {
+    "title": "Note",
+    "why": "All three measures start from the covariance; they only differ in what you divide by."
+   }
+  ],
+  "pitfalls": [
+   "Dividing by σB (0.30) instead of the variance σB² (0.09) for the beta."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-09",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Diversification and correlation · Folie 40"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A portfolio invests 60% in stock A (volatility 20%) and 40% in stock B (volatility 30%). Compute the portfolio volatility if the correlation is (a) +1 and (b) 0. Report percentages with two decimals.",
+  "modelAnswer": "(a) ρ = +1: no diversification, σp = 0.6 × 20% + 0.4 × 30% = 24.00%.\n(b) ρ = 0: Var = 0.36 × 0.04 + 0.16 × 0.09 = 0.0144 + 0.0144 = 0.0288 → σp = 16.97%.\nWith ρ < 1 the portfolio risk lies below the weighted average – that is diversification.",
+  "keyPoints": [
+   "(a) Volatility with ρ = +1: 24 %",
+   "(b) Volatility with ρ = 0: 16.9706 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Volatility with ρ = +1",
+    "value": 24.0,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Volatility with ρ = 0",
+    "value": 16.9706,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "The general formula",
+    "lines": [
+     "σp² = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
+     "xA = 0.6, σA = 0.20; xB = 0.4, σB = 0.30"
+    ]
+   },
+   {
+    "title": "(a) ρ = +1: no diversification",
+    "why": "With perfect correlation the formula becomes a perfect square, so the volatility is just the weighted average.",
+    "lines": [
+     "σp = xA σA + xB σB = 0.6 × 20% + 0.4 × 30% = 12% + 12%"
+    ],
+    "result": "(a) σp = 24.00%"
+   },
+   {
+    "title": "(b) ρ = 0: the cross term disappears",
+    "lines": [
+     "xA² σA² = 0.36 × 0.04 = 0.0144",
+     "xB² σB² = 0.16 × 0.09 = 0.0144",
+     "2 xA xB ρ σA σB = 0",
+     "Var = 0.0144 + 0.0144 = 0.0288",
+     "σp = √0.0288 = 0.1697"
+    ],
+    "result": "(b) σp = 16.97%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Whenever ρ < 1, the portfolio volatility lies below the weighted average of the volatilities – that is diversification."
+   }
+  ],
+  "pitfalls": [
+   "Using the weighted average of volatilities when ρ ≠ 1."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l2-10",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Volatility of a portfolio of N stocks · Folie 41"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Two types of risk · Folien 54–57"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Which part of a stock's risk disappears in a well-diversified portfolio, and which part does not? Explain using the variance of an equally weighted portfolio of N stocks.",
+  "modelAnswer": "A stock's total risk has two parts:\n1. Idiosyncratic (firm-specific, unsystematic, diversifiable) risk: news that affects only this firm – a failed drug trial, a strike, a lawsuit, a CEO leaving. Such news is independent across firms: good news for one firm is offset by bad news for another, so it averages out in a large portfolio. This part disappears.\n2. Systematic (market, undiversifiable) risk: news that affects all firms at the same time – the business cycle, interest rates, oil prices, inflation. Because all stocks move together on such news, it does not average out. This part remains, however many stocks you hold.\nFormally, for an equally weighted portfolio of N stocks (weights 1/N):\nVar(R_P) = (1/N) × (average variance of the stocks) + (1 − 1/N) × (average covariance between pairs of stocks).\nAs N grows, the first term (the stocks' own risk) goes to zero, because each stock has only a weight of 1/N. The second term converges to the average covariance. So the variance of a well-diversified portfolio converges to the average covariance – the common, systematic risk that cannot be diversified away.\nConsequence: investors can eliminate idiosyncratic risk for free, so the market only pays a risk premium for systematic risk (measured by beta).",
+  "keyPoints": [
+   "Idiosyncratic / firm-specific risk is diversified away",
+   "Systematic / market risk remains",
+   "Var = (1/N) avg variance + (1 − 1/N) avg covariance",
+   "Portfolio risk converges to the average covariance"
+  ],
+  "steps": [
+   {
+    "title": "Idiosyncratic risk disappears",
+    "why": "Firm-specific news (product failure, lawsuit, management change) is independent across firms. In a large portfolio good and bad surprises cancel out."
+   },
+   {
+    "title": "Systematic risk remains",
+    "why": "Market-wide news (economy, interest rates, inflation) affects all firms together, so it does not average out."
+   },
+   {
+    "title": "Variance of an equally weighted portfolio",
+    "why": "With N stocks and weights 1/N the variance splits into an own-variance part and a covariance part.",
+    "lines": [
+     "Var(R_P) = (1/N) × avg. variance + (1 − 1/N) × avg. covariance",
+     "N → ∞: (1/N) × avg. variance → 0",
+     "N → ∞: Var(R_P) → avg. covariance"
+    ]
+   },
+   {
+    "title": "Interpretation",
+    "why": "The own-variance term is the idiosyncratic risk (it vanishes); the average covariance is the systematic risk (it stays). Since diversification removes idiosyncratic risk at no cost, only systematic risk earns a risk premium.",
+    "result": "Diversified portfolio risk = average covariance = systematic risk"
+   }
+  ]
+ }
 ]

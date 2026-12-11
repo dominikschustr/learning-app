@@ -1,666 +1,694 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l6-01",
-    "lecture": "l6",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Disney & Domino's / Saint-Gobain & ENGIE · Folien 15–17"
-      }
+ {
+  "type": "short",
+  "id": "cf-l6-01",
+  "lecture": "l6",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Disney & Domino's / Saint-Gobain & ENGIE · Folien 15–17"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Air Liquide has a volatility of 22% and a beta of 0.85; Renault has a volatility of 35% and a beta of 1.60. The risk-free rate is 3% and the expected market return 8.5%. (a) Which stock has more total risk, which more market risk? (b) Compute both equity costs of capital. Report percentages with two decimals.",
+  "modelAnswer": "(a) Total risk = volatility: Renault (35% > 22%). Market risk = beta: also Renault (1.60 > 0.85).\n(b) Premium = 8.5% − 3% = 5.5%. Air Liquide: 3% + 0.85 × 5.5% = 7.67%. Renault: 3% + 1.60 × 5.5% = 11.80%.\nOnly beta enters the cost of capital.",
+  "keyPoints": [
+   "Cost of equity Air Liquide: 7.675 %",
+   "Cost of equity Renault: 11.8 %"
+  ],
+  "results": [
+   {
+    "label": "Cost of equity Air Liquide",
+    "value": 7.675,
+    "unit": "%"
+   },
+   {
+    "label": "Cost of equity Renault",
+    "value": 11.8,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Total risk vs market risk",
+    "why": "Total risk is measured by volatility, market risk by beta.",
+    "lines": [
+     "Volatility: Renault 35% > Air Liquide 22%",
+     "Beta: Renault 1.60 > Air Liquide 0.85"
     ],
-    "verb": "calculate",
-    "prompt": "Air Liquide has a volatility of 22% and a beta of 0.85; Renault has a volatility of 35% and a beta of 1.60. The risk-free rate is 3% and the expected market return 8.5%. (a) Which stock has more total risk, which more market risk? (b) Compute both equity costs of capital. Report percentages with two decimals.",
-    "modelAnswer": "(a) Total risk = volatility: Renault (35% > 22%). Market risk = beta: also Renault (1.60 > 0.85).\n(b) Premium = 8.5% − 3% = 5.5%. Air Liquide: 3% + 0.85 × 5.5% = 7.67%. Renault: 3% + 1.60 × 5.5% = 11.80%.\nOnly beta enters the cost of capital.",
-    "keyPoints": [
-      "Cost of equity Air Liquide: 7.675 %",
-      "Cost of equity Renault: 11.8 %"
-    ],
-    "results": [
-      {
-        "label": "Cost of equity Air Liquide",
-        "value": 7.675,
-        "unit": "%"
-      },
-      {
-        "label": "Cost of equity Renault",
-        "value": 11.8,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) Total risk vs market risk",
-        "why": "Total risk is measured by volatility, market risk by beta.",
-        "lines": [
-          "Volatility: Renault 35% > Air Liquide 22%",
-          "Beta: Renault 1.60 > Air Liquide 0.85"
-        ],
-        "result": "(a) Renault has both more total risk and more market risk"
-      },
-      {
-        "title": "(b) Market risk premium",
-        "lines": [
-          "8.5% − 3% = 5.5%"
-        ]
-      },
-      {
-        "title": "(b) Cost of equity (CAPM)",
-        "why": "Only beta enters the cost of capital – volatility does not.",
-        "lines": [
-          "Air Liquide: 3% + 0.85 × 5.5% = 3% + 4.675% = 7.675%",
-          "Renault: 3% + 1.60 × 5.5% = 3% + 8.8% = 11.80%"
-        ],
-        "result": "(b) Air Liquide ≈ 7.68%, Renault = 11.80%"
-      }
-    ],
-    "pitfalls": [
-      "Using the volatility instead of beta in the CAPM.",
-      "Multiplying beta with 8.5% (the market return) instead of the premium 5.5%."
+    "result": "(a) Renault has both more total risk and more market risk"
+   },
+   {
+    "title": "(b) Market risk premium",
+    "lines": [
+     "8.5% − 3% = 5.5%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-02",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 4a – fundamental approach"
-      },
-      {
-        "kind": "case",
-        "source": "Übungsblatt 2022/23",
-        "ref": "Part 3 · Exercise 2 – constant dividend"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "The fundamental approach · Folie 25"
-      }
+   },
+   {
+    "title": "(b) Cost of equity (CAPM)",
+    "why": "Only beta enters the cost of capital – volatility does not.",
+    "lines": [
+     "Air Liquide: 3% + 0.85 × 5.5% = 3% + 4.675% = 7.675%",
+     "Renault: 3% + 1.60 × 5.5% = 3% + 8.8% = 11.80%"
     ],
-    "verb": "calculate",
-    "prompt": "The Euro Stoxx 50 has a dividend yield of 3.5% and dividends have grown by about 3% per year; the risk-free rate is 2%. (a) Estimate the expected market return with the fundamental approach and the implied market risk premium. (b) A stock with beta 2 (rf 5%, market risk premium 6%) will pay a constant dividend of EUR 4 per year forever, starting in one year. What is its price? Report percentages with two decimals.",
-    "modelAnswer": "(a) Gordon growth solved for r: r_M = Div₁/P₀ + g = 3.5% + 3% = 6.5% → premium = 6.5% − 2% = 4.5%.\n(b) Required return = 5% + 2 × 6% = 17%. Perpetuity: P₀ = Div/r = 4/0.17 = 23.53.",
-    "keyPoints": [
-      "(a) Expected market return: 6.5 %",
-      "(a) Market risk premium: 4.5 %",
-      "(b) Price (EUR): 23.5294 EUR"
+    "result": "(b) Air Liquide ≈ 7.68%, Renault = 11.80%"
+   }
+  ],
+  "pitfalls": [
+   "Using the volatility instead of beta in the CAPM.",
+   "Multiplying beta with 8.5% (the market return) instead of the premium 5.5%."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-02",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 4a – fundamental approach"
+   },
+   {
+    "kind": "case",
+    "source": "Übungsblatt 2022/23",
+    "ref": "Part 3 · Exercise 2 – constant dividend"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "The fundamental approach · Folie 25"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "The Euro Stoxx 50 has a dividend yield of 3.5% and dividends have grown by about 3% per year; the risk-free rate is 2%. (a) Estimate the expected market return with the fundamental approach and the implied market risk premium. (b) A stock with beta 2 (rf 5%, market risk premium 6%) will pay a constant dividend of EUR 4 per year forever, starting in one year. What is its price? Report percentages with two decimals.",
+  "modelAnswer": "(a) Gordon growth solved for r: r_M = Div₁/P₀ + g = 3.5% + 3% = 6.5% → premium = 6.5% − 2% = 4.5%.\n(b) Required return = 5% + 2 × 6% = 17%. Perpetuity: P₀ = Div/r = 4/0.17 = 23.53.",
+  "keyPoints": [
+   "(a) Expected market return: 6.5 %",
+   "(a) Market risk premium: 4.5 %",
+   "(b) Price (EUR): 23.5294 EUR"
+  ],
+  "results": [
+   {
+    "label": "(a) Expected market return",
+    "value": 6.5,
+    "unit": "%"
+   },
+   {
+    "label": "(a) Market risk premium",
+    "value": 4.5,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Price (EUR)",
+    "value": 23.529412,
+    "unit": "EUR",
+    "tol": 0.02
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Gordon growth model solved for r",
+    "why": "If dividends grow at a constant rate g forever, P₀ = Div₁ / (r − g). Rearranged: r = dividend yield + growth.",
+    "lines": [
+     "r_M = Div₁ / P₀ + g",
+     "r_M = 3.5% + 3%"
     ],
-    "results": [
-      {
-        "label": "(a) Expected market return",
-        "value": 6.5,
-        "unit": "%"
-      },
-      {
-        "label": "(a) Market risk premium",
-        "value": 4.5,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Price (EUR)",
-        "value": 23.529412,
-        "unit": "EUR",
-        "tol": 0.02
-      }
+    "result": "(a) Expected market return = 6.50%"
+   },
+   {
+    "title": "(a) Implied market risk premium",
+    "lines": [
+     "6.5% − 2%"
     ],
-    "steps": [
-      {
-        "title": "(a) Gordon growth model solved for r",
-        "why": "If dividends grow at a constant rate g forever, P₀ = Div₁ / (r − g). Rearranged: r = dividend yield + growth.",
-        "lines": [
-          "r_M = Div₁ / P₀ + g",
-          "r_M = 3.5% + 3%"
-        ],
-        "result": "(a) Expected market return = 6.50%"
-      },
-      {
-        "title": "(a) Implied market risk premium",
-        "lines": [
-          "6.5% − 2%"
-        ],
-        "result": "(a) Market risk premium = 4.50%"
-      },
-      {
-        "title": "(b) Required return of the stock",
-        "lines": [
-          "r = 5% + 2 × 6% = 5% + 12%"
-        ],
-        "result": "r = 17%"
-      },
-      {
-        "title": "(b) Price of a perpetuity",
-        "why": "A constant dividend forever, first paid in one year: P₀ = Div / r.",
-        "lines": [
-          "P₀ = 4 / 0.17"
-        ],
-        "result": "(b) Price = EUR 23.53"
-      }
+    "result": "(a) Market risk premium = 4.50%"
+   },
+   {
+    "title": "(b) Required return of the stock",
+    "lines": [
+     "r = 5% + 2 × 6% = 5% + 12%"
     ],
-    "pitfalls": [
-      "Using 6.5% for part (b) – part (b) has its own data (rf 5%, premium 6%).",
-      "Multiplying 4 by (1 + r) – the first dividend is already paid in one year."
+    "result": "r = 17%"
+   },
+   {
+    "title": "(b) Price of a perpetuity",
+    "why": "A constant dividend forever, first paid in one year: P₀ = Div / r.",
+    "lines": [
+     "P₀ = 4 / 0.17"
+    ],
+    "result": "(b) Price = EUR 23.53"
+   }
+  ],
+  "pitfalls": [
+   "Using 6.5% for part (b) – part (b) has its own data (rf 5%, premium 6%).",
+   "Multiplying 4 by (1 + r) – the first dividend is already paid in one year."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-03",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Exercise: Lafarge · Folien 37–38"
+   },
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24 (Mod. A)",
+    "ref": "Exercise 6 – BB-rated bond"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A BB-rated bond has a yield to maturity of 5.2%. BB debt has an average annual default rate of 2.2% and a beta of 0.17; the expected loss rate in default is 55%. The risk-free rate is 2% and the market risk premium 5%. Estimate the cost of debt (a) as yield minus expected loss and (b) with the CAPM and the debt beta. Report percentages with two decimals.",
+  "modelAnswer": "(a) r_D = y − p × L = 5.2% − 2.2% × 0.55 = 5.2% − 1.21% = 3.99%.\n(b) r_D = rf + β_D × premium = 2% + 0.17 × 5% = 2.85%.\nThe yield to maturity is the promised return; with default risk the expected return is lower. The coupon rate is irrelevant.",
+  "keyPoints": [
+   "(a) Yield minus expected loss: 3.99 %",
+   "(b) CAPM with debt beta: 2.85 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Yield minus expected loss",
+    "value": 3.99,
+    "unit": "%"
+   },
+   {
+    "label": "(b) CAPM with debt beta",
+    "value": 2.85,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Expected loss per year",
+    "why": "The yield to maturity is the promised return. In default you lose part of it. Expected loss = default probability × loss rate.",
+    "lines": [
+     "Expected loss = 2.2% × 0.55 = 1.21%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-03",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Exercise: Lafarge · Folien 37–38"
-      },
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24 (Mod. A)",
-        "ref": "Exercise 6 – BB-rated bond"
-      }
+   },
+   {
+    "title": "(a) Cost of debt = yield − expected loss",
+    "lines": [
+     "r_D = 5.2% − 1.21%"
     ],
-    "verb": "calculate",
-    "prompt": "A BB-rated bond has a yield to maturity of 5.2%. BB debt has an average annual default rate of 2.2% and a beta of 0.17; the expected loss rate in default is 55%. The risk-free rate is 2% and the market risk premium 5%. Estimate the cost of debt (a) as yield minus expected loss and (b) with the CAPM and the debt beta. Report percentages with two decimals.",
-    "modelAnswer": "(a) r_D = y − p × L = 5.2% − 2.2% × 0.55 = 5.2% − 1.21% = 3.99%.\n(b) r_D = rf + β_D × premium = 2% + 0.17 × 5% = 2.85%.\nThe yield to maturity is the promised return; with default risk the expected return is lower. The coupon rate is irrelevant.",
-    "keyPoints": [
-      "(a) Yield minus expected loss: 3.99 %",
-      "(b) CAPM with debt beta: 2.85 %"
+    "result": "(a) r_D = 3.99%"
+   },
+   {
+    "title": "(b) Cost of debt with the CAPM",
+    "why": "Debt also has a (small) beta. Use the CAPM like for equity.",
+    "lines": [
+     "r_D = rf + β_D × market risk premium",
+     "r_D = 2% + 0.17 × 5% = 2% + 0.85%"
     ],
-    "results": [
-      {
-        "label": "(a) Yield minus expected loss",
-        "value": 3.99,
-        "unit": "%"
-      },
-      {
-        "label": "(b) CAPM with debt beta",
-        "value": 2.85,
-        "unit": "%"
-      }
+    "result": "(b) r_D = 2.85%"
+   }
+  ],
+  "pitfalls": [
+   "Taking the yield (5.2%) as the cost of debt – with default risk the expected return is lower.",
+   "Using the full default rate (2.2%) as the loss – only 55% is lost in default."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-04",
+  "lecture": "l6",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Exercise: 1000mercis · Folien 41–42"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You plan to launch an online-marketing start-up and use a listed competitor without any debt as a reference. Its equity beta is 0.75. The risk-free rate is 3% and the market risk premium 5.5%. What is the cost of capital of your project? Report percentages with two decimals.",
+  "modelAnswer": "No debt → equity beta = asset beta = project beta. r = 3% + 0.75 × 5.5% = 7.13%.",
+  "keyPoints": [
+   "Project cost of capital: 7.125 %"
+  ],
+  "results": [
+   {
+    "label": "Project cost of capital",
+    "value": 7.125,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Why use the competitor",
+    "why": "The cost of capital of a project depends on the risk of the project's cash flows, not on who runs it. A listed firm in the same business has observable returns and shows that risk.",
+    "lines": [
+     "Comparable: listed online-marketing firm, no debt, β_E = 0.75"
     ],
-    "steps": [
-      {
-        "title": "(a) Expected loss per year",
-        "why": "The yield to maturity is the promised return. In default you lose part of it. Expected loss = default probability × loss rate.",
-        "lines": [
-          "Expected loss = 2.2% × 0.55 = 1.21%"
-        ]
-      },
-      {
-        "title": "(a) Cost of debt = yield − expected loss",
-        "lines": [
-          "r_D = 5.2% − 1.21%"
-        ],
-        "result": "(a) r_D = 3.99%"
-      },
-      {
-        "title": "(b) Cost of debt with the CAPM",
-        "why": "Debt also has a (small) beta. Use the CAPM like for equity.",
-        "lines": [
-          "r_D = rf + β_D × market risk premium",
-          "r_D = 2% + 0.17 × 5% = 2% + 0.85%"
-        ],
-        "result": "(b) r_D = 2.85%"
-      }
+    "result": ""
+   },
+   {
+    "title": "Equity beta or asset beta?",
+    "why": "The project needs the asset (unlevered) beta, i.e. the risk of the business itself. Without debt the firm's assets belong entirely to the shareholders, so equity beta and asset beta are the same.",
+    "lines": [
+     "β_U = E/V × β_E + D/V × β_D",
+     "D = 0 → E/V = 1 → β_U = β_E = 0.75"
     ],
-    "pitfalls": [
-      "Taking the yield (5.2%) as the cost of debt – with default risk the expected return is lower.",
-      "Using the full default rate (2.2%) as the loss – only 55% is lost in default."
+    "result": "Project beta = 0.75"
+   },
+   {
+    "title": "Cost of capital with the CAPM",
+    "why": "",
+    "lines": [
+     "r = rf + β × (E(R_M) − rf)",
+     "r = 3% + 0.75 × 5.5%",
+     "r = 3% + 4.125% = 7.125%"
+    ],
+    "result": "Project cost of capital = 7.13%"
+   },
+   {
+    "title": "How to use it",
+    "why": "Discount the start-up's expected free cash flows at 7.13% – this is the cost of capital of the business before any financing effects.",
+    "lines": [],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Levering or unlevering the beta although the comparable has no debt.",
+   "Reading 5.5% as the market return (3% + 0.75 × 2.5% = 4.88%) – it is the market risk premium.",
+   "Using the market beta of 1 because the start-up has no listed shares – that ignores the risk of the business."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-05",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Exercise: Danone · Folien 47–48"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm wants to launch a new snack and uses a listed food company as comparable: market capitalization EUR 18bn, equity beta 1.1, debt EUR 6bn with a yield to maturity of 4% and negligible default risk. rf = 3%, market risk premium 5%. (a) What is the comparable's cost of equity? (b) Estimate the project's unlevered cost of capital via the returns and via the betas (debt beta 0). Report percentages with two decimals.",
+  "modelAnswer": "(a) r_E = 3% + 1.1 × 5% = 8.50%.\n(b) Weights: E/(E + D) = 18/24 = 75%, D/(E + D) = 25%; r_D = YTM = 4% (negligible default).\nVia returns: r_U = 0.75 × 8.50% + 0.25 × 4% = 7.38%.\nVia betas: β_U = 0.75 × 1.1 + 0.25 × 0 = 0.825 → r_U = 3% + 0.825 × 5% = 7.13%.\nThe small gap arises because a 4% yield implies a slightly positive debt beta.",
+  "keyPoints": [
+   "(a) Cost of equity: 8.5 %",
+   "(b) r_U via returns: 7.375 %",
+   "(b) r_U via betas: 7.125 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Cost of equity",
+    "value": 8.5,
+    "unit": "%"
+   },
+   {
+    "label": "(b) r_U via returns",
+    "value": 7.375,
+    "unit": "%"
+   },
+   {
+    "label": "(b) r_U via betas",
+    "value": 7.125,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Cost of equity of the comparable",
+    "lines": [
+     "r_E = 3% + 1.1 × 5% = 3% + 5.5%"
+    ],
+    "result": "(a) r_E = 8.50%"
+   },
+   {
+    "title": "(b) Weights",
+    "lines": [
+     "E + D = 18 + 6 = 24bn",
+     "E / (E + D) = 18 / 24 = 75%",
+     "D / (E + D) = 6 / 24 = 25%",
+     "r_D = yield = 4% (negligible default risk)"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-04",
-    "lecture": "l6",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Exercise: 1000mercis · Folien 41–42"
-      }
+   },
+   {
+    "title": "(b) Unlevered cost via returns",
+    "why": "The firm's assets are financed by equity and debt, so the asset return is the weighted average (pre-tax).",
+    "lines": [
+     "r_U = 0.75 × 8.50% + 0.25 × 4%",
+     "r_U = 6.375% + 1.00%"
     ],
-    "verb": "calculate",
-    "prompt": "You plan to launch an online-marketing start-up and use a listed competitor without any debt as a reference. Its equity beta is 0.75. The risk-free rate is 3% and the market risk premium 5.5%. What is the cost of capital of your project? Report percentages with two decimals.",
-    "modelAnswer": "No debt → equity beta = asset beta = project beta. r = 3% + 0.75 × 5.5% = 7.13%.",
-    "keyPoints": [
-      "Project cost of capital: 7.125 %"
+    "result": "r_U via returns = 7.38%"
+   },
+   {
+    "title": "(b) Unlevered cost via betas",
+    "lines": [
+     "β_U = 0.75 × 1.1 + 0.25 × 0 = 0.825",
+     "r_U = 3% + 0.825 × 5% = 3% + 4.125%"
     ],
-    "results": [
-      {
-        "label": "Project cost of capital",
-        "value": 7.125,
-        "unit": "%"
-      }
+    "result": "r_U via betas = 7.13%"
+   },
+   {
+    "title": "Why the two results differ",
+    "why": "A yield of 4% when rf = 3% implies a small positive debt beta (about 0.2). Setting β_D = 0 therefore gives a slightly lower r_U."
+   }
+  ],
+  "pitfalls": [
+   "Using book values or forgetting to weight – use market values E and D."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-06",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Exercise: Accenture (cash is negative debt) · Folien 49–51"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A software firm has a market capitalization of EUR 40bn, debt of EUR 3bn and excess cash of EUR 8bn. Its equity beta is 1.05; debt and cash are risk-free. rf = 2.5%, market risk premium 5%. (a) Compute the net debt and the asset (unlevered) beta. (b) What is the cost of capital of the business? Report percentages with two decimals.",
+  "modelAnswer": "(a) Net debt = 3 − 8 = −5bn → value of the business = 40 − 5 = 35bn.\nβ_U = (E/(E + D)) β_E + (D/(E + D)) β_D = (40/35) × 1.05 + (−5/35) × 0 = 1.2000.\n(b) r_U = 2.5% + 1.20 × 5% = 8.50%.\nWith more cash than debt, the asset beta exceeds the equity beta: the cash makes the shares safer than the business.",
+  "keyPoints": [
+   "(a) Net debt (EUR bn): -5 bn",
+   "(a) Asset beta: 1.2",
+   "(b) Cost of capital: 8.5 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Net debt (EUR bn)",
+    "value": -5,
+    "unit": "bn",
+    "tol": 0.05
+   },
+   {
+    "label": "(a) Asset beta",
+    "value": 1.2,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "(b) Cost of capital",
+    "value": 8.5,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) Net debt",
+    "why": "Excess cash can be used to repay debt, so it counts as negative debt.",
+    "lines": [
+     "Net debt = Debt − Cash = 3 − 8"
     ],
-    "steps": [
-      {
-        "title": "Why use the competitor",
-        "why": "The cost of capital of a project depends on the risk of the project's cash flows, not on who runs it. A listed firm in the same business has observable returns and shows that risk.",
-        "lines": [
-          "Comparable: listed online-marketing firm, no debt, β_E = 0.75"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Equity beta or asset beta?",
-        "why": "The project needs the asset (unlevered) beta, i.e. the risk of the business itself. Without debt the firm's assets belong entirely to the shareholders, so equity beta and asset beta are the same.",
-        "lines": [
-          "β_U = E/V × β_E + D/V × β_D",
-          "D = 0 → E/V = 1 → β_U = β_E = 0.75"
-        ],
-        "result": "Project beta = 0.75"
-      },
-      {
-        "title": "Cost of capital with the CAPM",
-        "why": "",
-        "lines": [
-          "r = rf + β × (E(R_M) − rf)",
-          "r = 3% + 0.75 × 5.5%",
-          "r = 3% + 4.125% = 7.125%"
-        ],
-        "result": "Project cost of capital = 7.13%"
-      },
-      {
-        "title": "How to use it",
-        "why": "Discount the start-up's expected free cash flows at 7.13% – this is the cost of capital of the business before any financing effects.",
-        "lines": [],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Levering or unlevering the beta although the comparable has no debt.",
-      "Reading 5.5% as the market return (3% + 0.75 × 2.5% = 4.88%) – it is the market risk premium.",
-      "Using the market beta of 1 because the start-up has no listed shares – that ignores the risk of the business."
+    "result": "(a) Net debt = −5bn"
+   },
+   {
+    "title": "Value of the business (enterprise value)",
+    "lines": [
+     "V = E + net debt = 40 + (−5) = 35bn"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-05",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Exercise: Danone · Folien 47–48"
-      }
+   },
+   {
+    "title": "(a) Asset beta",
+    "lines": [
+     "β_U = (E / V) × β_E + (D / V) × β_D",
+     "β_U = (40 / 35) × 1.05 + (−5 / 35) × 0",
+     "β_U = 1.1429 × 1.05"
     ],
-    "verb": "calculate",
-    "prompt": "A firm wants to launch a new snack and uses a listed food company as comparable: market capitalization EUR 18bn, equity beta 1.1, debt EUR 6bn with a yield to maturity of 4% and negligible default risk. rf = 3%, market risk premium 5%. (a) What is the comparable's cost of equity? (b) Estimate the project's unlevered cost of capital via the returns and via the betas (debt beta 0). Report percentages with two decimals.",
-    "modelAnswer": "(a) r_E = 3% + 1.1 × 5% = 8.50%.\n(b) Weights: E/(E + D) = 18/24 = 75%, D/(E + D) = 25%; r_D = YTM = 4% (negligible default).\nVia returns: r_U = 0.75 × 8.50% + 0.25 × 4% = 7.38%.\nVia betas: β_U = 0.75 × 1.1 + 0.25 × 0 = 0.825 → r_U = 3% + 0.825 × 5% = 7.13%.\nThe small gap arises because a 4% yield implies a slightly positive debt beta.",
-    "keyPoints": [
-      "(a) Cost of equity: 8.5 %",
-      "(b) r_U via returns: 7.375 %",
-      "(b) r_U via betas: 7.125 %"
+    "result": "(a) Asset beta = 1.20"
+   },
+   {
+    "title": "(b) Cost of capital of the business",
+    "lines": [
+     "r_U = 2.5% + 1.20 × 5% = 2.5% + 6%"
     ],
-    "results": [
-      {
-        "label": "(a) Cost of equity",
-        "value": 8.5,
-        "unit": "%"
-      },
-      {
-        "label": "(b) r_U via returns",
-        "value": 7.375,
-        "unit": "%"
-      },
-      {
-        "label": "(b) r_U via betas",
-        "value": 7.125,
-        "unit": "%"
-      }
+    "result": "(b) Cost of capital = 8.50%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The asset beta is higher than the equity beta: the shares also contain safe cash, which makes them less risky than the business itself."
+   }
+  ],
+  "pitfalls": [
+   "Ignoring the cash and using β_U = 40/43 × 1.05 = 0.98."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-07",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Exercise: Michelon · Folien 60–61"
+   },
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 10 – WACC"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Caseificio Alpino has a market capitalization of EUR 450m and EUR 150m of debt. Its cost of equity is 11%, its pre-tax cost of debt 4.5% and the corporate tax rate 25%. Compute (a) the after-tax cost of debt, (b) the WACC and (c) the unlevered (pre-tax) cost of capital. Report percentages with two decimals.",
+  "modelAnswer": "(a) r_D (1 − τ) = 4.5% × 0.75 = 3.38%.\n(b) Weights 450/600 = 75%, 150/600 = 25%. WACC = 0.75 × 11% + 0.25 × 3.38% = 9.09%.\n(c) r_U = 0.75 × 11% + 0.25 × 4.5% = 9.38%. Check: r_U − τ × D/(E + D) × r_D = 9.38% − 0.25 × 0.25 × 4.5% = 9.09%.",
+  "keyPoints": [
+   "(a) After-tax cost of debt: 3.375 %",
+   "(b) WACC: 9.0938 %",
+   "(c) Unlevered cost r_U: 9.375 %"
+  ],
+  "results": [
+   {
+    "label": "(a) After-tax cost of debt",
+    "value": 3.375,
+    "unit": "%"
+   },
+   {
+    "label": "(b) WACC",
+    "value": 9.0938,
+    "unit": "%"
+   },
+   {
+    "label": "(c) Unlevered cost r_U",
+    "value": 9.375,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "(a) After-tax cost of debt",
+    "why": "Interest is tax-deductible, so the cost of debt for the firm is lower by the tax rate.",
+    "lines": [
+     "r_D × (1 − τ) = 4.5% × (1 − 0.25) = 4.5% × 0.75"
     ],
-    "steps": [
-      {
-        "title": "(a) Cost of equity of the comparable",
-        "lines": [
-          "r_E = 3% + 1.1 × 5% = 3% + 5.5%"
-        ],
-        "result": "(a) r_E = 8.50%"
-      },
-      {
-        "title": "(b) Weights",
-        "lines": [
-          "E + D = 18 + 6 = 24bn",
-          "E / (E + D) = 18 / 24 = 75%",
-          "D / (E + D) = 6 / 24 = 25%",
-          "r_D = yield = 4% (negligible default risk)"
-        ]
-      },
-      {
-        "title": "(b) Unlevered cost via returns",
-        "why": "The firm's assets are financed by equity and debt, so the asset return is the weighted average (pre-tax).",
-        "lines": [
-          "r_U = 0.75 × 8.50% + 0.25 × 4%",
-          "r_U = 6.375% + 1.00%"
-        ],
-        "result": "r_U via returns = 7.38%"
-      },
-      {
-        "title": "(b) Unlevered cost via betas",
-        "lines": [
-          "β_U = 0.75 × 1.1 + 0.25 × 0 = 0.825",
-          "r_U = 3% + 0.825 × 5% = 3% + 4.125%"
-        ],
-        "result": "r_U via betas = 7.13%"
-      },
-      {
-        "title": "Why the two results differ",
-        "why": "A yield of 4% when rf = 3% implies a small positive debt beta (about 0.2). Setting β_D = 0 therefore gives a slightly lower r_U."
-      }
-    ],
-    "pitfalls": [
-      "Using book values or forgetting to weight – use market values E and D."
+    "result": "(a) After-tax cost of debt = 3.38%"
+   },
+   {
+    "title": "Weights",
+    "lines": [
+     "V = 450 + 150 = 600m",
+     "E / V = 450 / 600 = 75%",
+     "D / V = 150 / 600 = 25%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-06",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Exercise: Accenture (cash is negative debt) · Folien 49–51"
-      }
+   },
+   {
+    "title": "(b) WACC",
+    "lines": [
+     "WACC = 0.75 × 11% + 0.25 × 3.375%",
+     "WACC = 8.25% + 0.84%"
     ],
-    "verb": "calculate",
-    "prompt": "A software firm has a market capitalization of EUR 40bn, debt of EUR 3bn and excess cash of EUR 8bn. Its equity beta is 1.05; debt and cash are risk-free. rf = 2.5%, market risk premium 5%. (a) Compute the net debt and the asset (unlevered) beta. (b) What is the cost of capital of the business? Report percentages with two decimals.",
-    "modelAnswer": "(a) Net debt = 3 − 8 = −5bn → value of the business = 40 − 5 = 35bn.\nβ_U = (E/(E + D)) β_E + (D/(E + D)) β_D = (40/35) × 1.05 + (−5/35) × 0 = 1.2000.\n(b) r_U = 2.5% + 1.20 × 5% = 8.50%.\nWith more cash than debt, the asset beta exceeds the equity beta: the cash makes the shares safer than the business.",
-    "keyPoints": [
-      "(a) Net debt (EUR bn): -5 bn",
-      "(a) Asset beta: 1.2",
-      "(b) Cost of capital: 8.5 %"
+    "result": "(b) WACC = 9.09%"
+   },
+   {
+    "title": "(c) Unlevered cost of capital (pre-tax)",
+    "why": "Same weights, but with the pre-tax cost of debt.",
+    "lines": [
+     "r_U = 0.75 × 11% + 0.25 × 4.5%",
+     "r_U = 8.25% + 1.125%"
     ],
-    "results": [
-      {
-        "label": "(a) Net debt (EUR bn)",
-        "value": -5,
-        "unit": "bn",
-        "tol": 0.05
-      },
-      {
-        "label": "(a) Asset beta",
-        "value": 1.2,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "(b) Cost of capital",
-        "value": 8.5,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) Net debt",
-        "why": "Excess cash can be used to repay debt, so it counts as negative debt.",
-        "lines": [
-          "Net debt = Debt − Cash = 3 − 8"
-        ],
-        "result": "(a) Net debt = −5bn"
-      },
-      {
-        "title": "Value of the business (enterprise value)",
-        "lines": [
-          "V = E + net debt = 40 + (−5) = 35bn"
-        ]
-      },
-      {
-        "title": "(a) Asset beta",
-        "lines": [
-          "β_U = (E / V) × β_E + (D / V) × β_D",
-          "β_U = (40 / 35) × 1.05 + (−5 / 35) × 0",
-          "β_U = 1.1429 × 1.05"
-        ],
-        "result": "(a) Asset beta = 1.20"
-      },
-      {
-        "title": "(b) Cost of capital of the business",
-        "lines": [
-          "r_U = 2.5% + 1.20 × 5% = 2.5% + 6%"
-        ],
-        "result": "(b) Cost of capital = 8.50%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "The asset beta is higher than the equity beta: the shares also contain safe cash, which makes them less risky than the business itself."
-      }
-    ],
-    "pitfalls": [
-      "Ignoring the cash and using β_U = 40/43 × 1.05 = 0.98."
+    "result": "(c) r_U = 9.38%"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "WACC = r_U − τ × (D / V) × r_D",
+     "= 9.375% − 0.25 × 0.25 × 4.5% = 9.375% − 0.28% = 9.09% ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-07",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Exercise: Michelon · Folien 60–61"
-      },
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 10 – WACC"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Caseificio Alpino has a market capitalization of EUR 450m and EUR 150m of debt. Its cost of equity is 11%, its pre-tax cost of debt 4.5% and the corporate tax rate 25%. Compute (a) the after-tax cost of debt, (b) the WACC and (c) the unlevered (pre-tax) cost of capital. Report percentages with two decimals.",
-    "modelAnswer": "(a) r_D (1 − τ) = 4.5% × 0.75 = 3.38%.\n(b) Weights 450/600 = 75%, 150/600 = 25%. WACC = 0.75 × 11% + 0.25 × 3.38% = 9.09%.\n(c) r_U = 0.75 × 11% + 0.25 × 4.5% = 9.38%. Check: r_U − τ × D/(E + D) × r_D = 9.38% − 0.25 × 0.25 × 4.5% = 9.09%.",
-    "keyPoints": [
-      "(a) After-tax cost of debt: 3.375 %",
-      "(b) WACC: 9.0938 %",
-      "(c) Unlevered cost r_U: 9.375 %"
-    ],
-    "results": [
-      {
-        "label": "(a) After-tax cost of debt",
-        "value": 3.375,
-        "unit": "%"
-      },
-      {
-        "label": "(b) WACC",
-        "value": 9.0938,
-        "unit": "%"
-      },
-      {
-        "label": "(c) Unlevered cost r_U",
-        "value": 9.375,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "(a) After-tax cost of debt",
-        "why": "Interest is tax-deductible, so the cost of debt for the firm is lower by the tax rate.",
-        "lines": [
-          "r_D × (1 − τ) = 4.5% × (1 − 0.25) = 4.5% × 0.75"
-        ],
-        "result": "(a) After-tax cost of debt = 3.38%"
-      },
-      {
-        "title": "Weights",
-        "lines": [
-          "V = 450 + 150 = 600m",
-          "E / V = 450 / 600 = 75%",
-          "D / V = 150 / 600 = 25%"
-        ]
-      },
-      {
-        "title": "(b) WACC",
-        "lines": [
-          "WACC = 0.75 × 11% + 0.25 × 3.375%",
-          "WACC = 8.25% + 0.84%"
-        ],
-        "result": "(b) WACC = 9.09%"
-      },
-      {
-        "title": "(c) Unlevered cost of capital (pre-tax)",
-        "why": "Same weights, but with the pre-tax cost of debt.",
-        "lines": [
-          "r_U = 0.75 × 11% + 0.25 × 4.5%",
-          "r_U = 8.25% + 1.125%"
-        ],
-        "result": "(c) r_U = 9.38%"
-      },
-      {
-        "title": "Check",
-        "lines": [
-          "WACC = r_U − τ × (D / V) × r_D",
-          "= 9.375% − 0.25 × 0.25 × 4.5% = 9.375% − 0.28% = 9.09% ✓"
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Using the after-tax cost of debt in r_U – the tax shield belongs in the WACC only."
+   }
+  ],
+  "pitfalls": [
+   "Using the after-tax cost of debt in r_U – the tax shield belongs in the WACC only."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-08",
+  "lecture": "l6",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 10 – WACC"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "The WACC · Folie 57"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Prosciutto S.p.A. has a market capitalization of EUR 40m and EUR 20m of debt. Its equity cost of capital is 12%, its cost of debt 5% and the corporate tax rate 30%. What is its after-tax WACC? Report percentages with two decimals.",
+  "modelAnswer": "Weights 40/60 = 2/3, 20/60 = 1/3.\nWACC = 2/3 × 12% + 1/3 × 5% × (1 − 0.30) = 8% + 1.17% = 9.17%.",
+  "keyPoints": [
+   "WACC: 9.1667 %"
+  ],
+  "results": [
+   {
+    "label": "WACC",
+    "value": 9.1667,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "V = 40 + 20 = 60m",
+     "E / V = 40 / 60 = 2/3",
+     "D / V = 20 / 60 = 1/3"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-08",
-    "lecture": "l6",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 10 – WACC"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "The WACC · Folie 57"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Prosciutto S.p.A. has a market capitalization of EUR 40m and EUR 20m of debt. Its equity cost of capital is 12%, its cost of debt 5% and the corporate tax rate 30%. What is its after-tax WACC? Report percentages with two decimals.",
-    "modelAnswer": "Weights 40/60 = 2/3, 20/60 = 1/3.\nWACC = 2/3 × 12% + 1/3 × 5% × (1 − 0.30) = 8% + 1.17% = 9.17%.",
-    "keyPoints": [
-      "WACC: 9.1667 %"
-    ],
-    "results": [
-      {
-        "label": "WACC",
-        "value": 9.1667,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Weights",
-        "lines": [
-          "V = 40 + 20 = 60m",
-          "E / V = 40 / 60 = 2/3",
-          "D / V = 20 / 60 = 1/3"
-        ]
-      },
-      {
-        "title": "After-tax cost of debt",
-        "lines": [
-          "5% × (1 − 0.30) = 3.5%"
-        ]
-      },
-      {
-        "title": "WACC",
-        "lines": [
-          "WACC = 2/3 × 12% + 1/3 × 3.5%",
-          "WACC = 8.00% + 1.17%"
-        ],
-        "result": "WACC = 9.17%"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the tax shield (gives 9.67%).",
-      "Using D/E = 0.5 as the debt weight instead of D/V = 1/3."
+   },
+   {
+    "title": "After-tax cost of debt",
+    "lines": [
+     "5% × (1 − 0.30) = 3.5%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-09",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Common mistake: execution risk · Folie 55"
-      }
+   },
+   {
+    "title": "WACC",
+    "lines": [
+     "WACC = 2/3 × 12% + 1/3 × 3.5%",
+     "WACC = 8.00% + 1.17%"
     ],
-    "verb": "calculate",
-    "prompt": "A project costs EUR 100 today and pays EUR 120 in one year if it succeeds. There is a 20% chance that a technical problem specific to this firm destroys the payoff entirely (cash flow 0). The appropriate cost of capital for the project's market risk is 8%. What is the project's NPV? Report with two decimals.",
-    "modelAnswer": "Execution risk is firm-specific (diversifiable): put it into the expected cash flow, not into the discount rate.\nExpected cash flow = 0.8 × 120 + 0.2 × 0 = 96.\nNPV = −100 + 96/1.08 = -11.11 → reject.\nRaising the discount rate instead would mix up market risk and firm-specific risk.",
-    "keyPoints": [
-      "NPV (EUR): -11.1111 EUR"
-    ],
-    "results": [
-      {
-        "label": "NPV (EUR)",
-        "value": -11.111111,
-        "unit": "EUR",
-        "tol": 0.05
-      }
-    ],
-    "steps": [
-      {
-        "title": "What kind of risk is this?",
-        "why": "The technical problem is specific to this firm – it has nothing to do with the market and can be diversified. Such risk goes into the expected cash flow, not into the discount rate."
-      },
-      {
-        "title": "Expected cash flow",
-        "lines": [
-          "E(CF) = 0.8 × 120 + 0.2 × 0 = 96"
-        ]
-      },
-      {
-        "title": "NPV",
-        "lines": [
-          "NPV = −100 + 96 / 1.08",
-          "NPV = −100 + 88.89"
-        ],
-        "result": "NPV = −11.11 → reject the project"
-      }
-    ],
-    "pitfalls": [
-      "Discounting 120 at a higher rate \"for the risk\" – that mixes firm-specific and market risk.",
-      "Discounting 120 without the 20% failure probability (NPV would be +11.11)."
+    "result": "WACC = 9.17%"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the tax shield (gives 9.67%).",
+   "Using D/E = 0.5 as the debt weight instead of D/V = 1/3."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-09",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Common mistake: execution risk · Folie 55"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A project costs EUR 100 today and pays EUR 120 in one year if it succeeds. There is a 20% chance that a technical problem specific to this firm destroys the payoff entirely (cash flow 0). The appropriate cost of capital for the project's market risk is 8%. What is the project's NPV? Report with two decimals.",
+  "modelAnswer": "Execution risk is firm-specific (diversifiable): put it into the expected cash flow, not into the discount rate.\nExpected cash flow = 0.8 × 120 + 0.2 × 0 = 96.\nNPV = −100 + 96/1.08 = -11.11 → reject.\nRaising the discount rate instead would mix up market risk and firm-specific risk.",
+  "keyPoints": [
+   "NPV (EUR): -11.1111 EUR"
+  ],
+  "results": [
+   {
+    "label": "NPV (EUR)",
+    "value": -11.111111,
+    "unit": "EUR",
+    "tol": 0.05
+   }
+  ],
+  "steps": [
+   {
+    "title": "What kind of risk is this?",
+    "why": "The technical problem is specific to this firm – it has nothing to do with the market and can be diversified. Such risk goes into the expected cash flow, not into the discount rate."
+   },
+   {
+    "title": "Expected cash flow",
+    "lines": [
+     "E(CF) = 0.8 × 120 + 0.2 × 0 = 96"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l6-10",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Promised is not expected · Folie 33"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Unlevered cost or WACC? · Folie 59"
-      }
+   },
+   {
+    "title": "NPV",
+    "lines": [
+     "NPV = −100 + 96 / 1.08",
+     "NPV = −100 + 88.89"
     ],
-    "verb": "explain",
-    "prompt": "Why does the yield to maturity generally overstate a firm's cost of debt? And when may a project be evaluated with the firm's WACC instead of its unlevered cost of capital?",
-    "modelAnswer": "The yield to maturity is the promised return: it assumes every coupon and the principal are paid. With default risk some payments will be missed, so the expected return is lower: r_D = YTM − probability of default × expected loss rate (or use the CAPM with a debt beta). The YTM is a good estimate only for very safe debt. A project may be discounted at the firm's WACC only if it has the same market risk as the firm AND is financed with the same debt mix, so that the interest tax saving built into the WACC is the one the project generates; otherwise start from the unlevered cost of capital of comparable firms.",
-    "keyPoints": [
-      "YTM = promised return, assumes no default",
-      "Expected return = YTM − p × L (or debt beta)",
-      "WACC only for same risk as the firm",
-      "… and the same debt mix (tax shield)"
-    ]
-  }
+    "result": "NPV = −11.11 → reject the project"
+   }
+  ],
+  "pitfalls": [
+   "Discounting 120 at a higher rate \"for the risk\" – that mixes firm-specific and market risk.",
+   "Discounting 120 without the 20% failure probability (NPV would be +11.11)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l6-10",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Promised is not expected · Folie 33"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Unlevered cost or WACC? · Folie 59"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Why does the yield to maturity generally overstate a firm's cost of debt? And when may a project be evaluated with the firm's WACC instead of its unlevered cost of capital?",
+  "modelAnswer": "Why the YTM overstates the cost of debt: the yield to maturity is the discount rate that sets the bond price equal to the promised payments (all coupons and the principal on time). It is therefore a promised return. If the firm can default, some payments may be missed and bondholders recover only part of what they are owed. The expected return – the debt cost of capital r_D – is the promised return minus the expected loss from default:\nr_D ≈ YTM − p × L, where p is the annual probability of default and L the expected loss rate in default (1 − recovery rate).\nFor very safe (investment-grade, AAA/AA) debt the difference is small and the YTM is a reasonable estimate; for risky (BB or lower) debt the YTM can overstate r_D substantially. Alternative: estimate r_D with the CAPM using a debt beta, r_D = r_f + β_D (E[R_M] − r_f).\nWhen may the firm's WACC be used for a project? The WACC is the right discount rate for a project's free cash flows only if two conditions hold:\n1. Same risk: the project has the same market (systematic) risk as the firm's average project (same asset beta), so the firm's cost of capital reflects the project's risk.\n2. Same financing: the project is financed with the same debt-to-value ratio as the firm (and the firm keeps its leverage constant), so the interest tax shield built into the WACC (via the after-tax cost of debt) is the one the project actually generates.\nIf either condition fails, the firm's WACC is wrong: for a project with a different risk, start from the unlevered cost of capital (asset beta) of comparable firms in that business and relever it to the project's own debt ratio; for an all-equity-financed project, use r_U.",
+  "keyPoints": [
+   "YTM = promised return, assumes no default",
+   "Expected return = YTM − p × L (or debt beta)",
+   "WACC only for same risk as the firm",
+   "… and the same debt mix (tax shield)"
+  ],
+  "steps": [
+   {
+    "title": "YTM is a promised return",
+    "why": "The YTM equates the bond price with the promised cash flows, assuming no default."
+   },
+   {
+    "title": "Expected return is lower with default risk",
+    "why": "When some payments may be missed, the expected return = promised return minus the expected loss.",
+    "lines": [
+     "r_D ≈ YTM − p × L",
+     "p = probability of default, L = expected loss rate (1 − recovery)",
+     "Alternative: r_D = r_f + β_D (E[R_M] − r_f)"
+    ],
+    "result": "YTM overstates r_D, especially for low-rated debt"
+   },
+   {
+    "title": "Condition 1 for using the WACC: same risk",
+    "why": "The project must have the same systematic risk (asset beta) as the firm as a whole."
+   },
+   {
+    "title": "Condition 2: same financing",
+    "why": "The project must be financed with the same debt ratio as the firm, so that the tax shield built into the WACC matches the project's own tax shield."
+   },
+   {
+    "title": "Otherwise",
+    "why": "Use the unlevered cost of capital of comparable firms in the project's industry, relevered to the project's debt ratio; for an all-equity project use r_U."
+   }
+  ]
+ }
 ]

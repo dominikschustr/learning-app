@@ -1,695 +1,724 @@
 [
-  {
-    "type": "short",
-    "id": "cf-l9-01",
-    "lecture": "l9",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Interest tax deduction: example · Folien 18–21"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A firm has EBIT of EUR 12m every year and pays 25% corporate tax. It can borrow EUR 60m at 5%. Compute, with and without the debt, the net income and the total paid to all investors (shareholders and lenders). What is the interest tax shield per year?",
-    "modelAnswer": "Interest = 60 × 5% = 3.\nWithout debt: tax 12 × 25% = 3 → net income 9 → investors get 9.\nWith debt: taxable income 12 − 3 = 9 → tax 2.25 → net income 6.75; investors get 6.75 + 3 = 9.75.\nInterest tax shield = 9.75 − 9 = 0.75 = 25% × 3.",
-    "keyPoints": [
-      "Net income with debt (EUR m): 6.75 m",
-      "Total to investors with debt (EUR m): 9.75 m",
-      "Interest tax shield (EUR m): 0.75 m"
-    ],
-    "results": [
-      {
-        "label": "Net income with debt (EUR m)",
-        "value": 6.75,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "Total to investors with debt (EUR m)",
-        "value": 9.75,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "Interest tax shield (EUR m)",
-        "value": 0.75,
-        "unit": "m",
-        "tol": 0.01
-      }
-    ],
-    "steps": [
-      {
-        "title": "Interest",
-        "lines": [
-          "60 × 5% = 3"
-        ]
-      },
-      {
-        "title": "Without debt",
-        "lines": [
-          "Tax = 12 × 25% = 3",
-          "Net income = 12 − 3 = 9",
-          "Total to investors = 9"
-        ]
-      },
-      {
-        "title": "With debt",
-        "why": "Interest is paid before tax, so it lowers the taxable income.",
-        "lines": [
-          "Taxable income = 12 − 3 = 9",
-          "Tax = 9 × 25% = 2.25",
-          "Net income = 9 − 2.25 = 6.75",
-          "Total to investors = 6.75 + 3 = 9.75"
-        ]
-      },
-      {
-        "title": "Interest tax shield",
-        "lines": [
-          "9.75 − 9 = 0.75",
-          "= τ_C × interest = 25% × 3"
-        ],
-        "result": "Interest tax shield = EUR 0.75m per year"
-      }
-    ],
-    "pitfalls": [
-      "Comparing only net income (it falls) – the question is what all investors together receive.",
-      "Taking the shield as τ_C × D instead of τ_C × interest per year."
+ {
+  "type": "short",
+  "id": "cf-l9-01",
+  "lecture": "l9",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Interest tax deduction: example · Folien 18–21"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm has EBIT of EUR 12m every year and pays 25% corporate tax. It can borrow EUR 60m at 5%. Compute, with and without the debt, the net income and the total paid to all investors (shareholders and lenders). What is the interest tax shield per year?",
+  "modelAnswer": "Interest = 60 × 5% = 3.\nWithout debt: tax 12 × 25% = 3 → net income 9 → investors get 9.\nWith debt: taxable income 12 − 3 = 9 → tax 2.25 → net income 6.75; investors get 6.75 + 3 = 9.75.\nInterest tax shield = 9.75 − 9 = 0.75 = 25% × 3.",
+  "keyPoints": [
+   "Net income with debt (EUR m): 6.75 m",
+   "Total to investors with debt (EUR m): 9.75 m",
+   "Interest tax shield (EUR m): 0.75 m"
+  ],
+  "results": [
+   {
+    "label": "Net income with debt (EUR m)",
+    "value": 6.75,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "Total to investors with debt (EUR m)",
+    "value": 9.75,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "Interest tax shield (EUR m)",
+    "value": 0.75,
+    "unit": "m",
+    "tol": 0.01
+   }
+  ],
+  "steps": [
+   {
+    "title": "Interest",
+    "lines": [
+     "60 × 5% = 3"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-02",
-    "lecture": "l9",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "MM2: the yearly tax shield and its value · Folien 24–28"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "An all-equity firm is worth EUR 800m. The corporate tax rate is 30%. The firm issues EUR 300m of permanent debt at 4% (the tax shield is as risky as the debt) and keeps it forever. What is the yearly tax shield, its present value, the value of the levered firm and the value of its equity?",
-    "modelAnswer": "Yearly shield = τ_C × r_D × D = 30% × 4% × 300 = 3.6.\nPV = 3.6 / 4% = 90 = τ_C × D.\nV_L = V_U + τ_C D = 800 + 90 = 890; equity = 890 − 300 = 590.",
-    "keyPoints": [
-      "Yearly tax shield (EUR m): 3.6 m",
-      "PV of the tax shield (EUR m): 90 m",
-      "Value of the levered firm (EUR m): 890 m",
-      "Value of equity (EUR m): 590 m"
-    ],
-    "results": [
-      {
-        "label": "Yearly tax shield (EUR m)",
-        "value": 3.6,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "PV of the tax shield (EUR m)",
-        "value": 90,
-        "unit": "m",
-        "tol": 0.1
-      },
-      {
-        "label": "Value of the levered firm (EUR m)",
-        "value": 890,
-        "unit": "m",
-        "tol": 0.5
-      },
-      {
-        "label": "Value of equity (EUR m)",
-        "value": 590,
-        "unit": "m",
-        "tol": 0.5
-      }
-    ],
-    "steps": [
-      {
-        "title": "Yearly tax shield",
-        "lines": [
-          "Interest = 4% × 300 = 12",
-          "Shield = 30% × 12 = 3.6 per year"
-        ]
-      },
-      {
-        "title": "Present value",
-        "why": "Permanent debt → the shield is a perpetuity, discounted at r_D because it is as risky as the debt.",
-        "lines": [
-          "PV = 3.6 / 4% = 90",
-          "= τ_C × D = 0.30 × 300"
-        ]
-      },
-      {
-        "title": "Firm and equity value",
-        "lines": [
-          "V_L = V_U + τ_C D = 800 + 90 = 890",
-          "E = V_L − D = 890 − 300 = 590"
-        ],
-        "result": "V_L = EUR 890m, E = EUR 590m"
-      }
-    ],
-    "pitfalls": [
-      "Adding the PV of all interest payments (300) instead of the PV of the tax shield (90).",
-      "The interest rate drops out: τ_C × D does not depend on r_D."
+   },
+   {
+    "title": "Without debt",
+    "lines": [
+     "Tax = 12 × 25% = 3",
+     "Net income = 12 − 3 = 9",
+     "Total to investors = 9"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-03",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Cost of equity with taxes · Folien 34–35"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "MM2: WACC with taxes · Folien 38–40"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A firm has an unlevered cost of capital of 10%, risk-free debt at 5% and a corporate tax rate of 25%. What is its cost of equity at a debt-to-equity ratio of (a) 0.5 and (b) 1? (c) What is its WACC at D/E = 1? Report percentages with two decimals.",
-    "modelAnswer": "With taxes: r_E = r_U + (D/E)(1 − τ_C)(r_U − r_D).\n(a) 10% + 0.5 × 0.75 × 5% = 11.88%. (b) 10% + 1 × 0.75 × 5% = 13.75% (15% without taxes).\n(c) WACC = 0.5 × 13.75% + 0.5 × 5% × 0.75 = 8.75% = r_U (1 − τ_C D/V) = 10% × (1 − 0.25 × 0.5).",
-    "keyPoints": [
-      "(a) Cost of equity at D/E = 0.5: 11.875 %",
-      "(b) Cost of equity at D/E = 1: 13.75 %",
-      "(c) WACC at D/E = 1: 8.75 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Cost of equity at D/E = 0.5",
-        "value": 11.875,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Cost of equity at D/E = 1",
-        "value": 13.75,
-        "unit": "%"
-      },
-      {
-        "label": "(c) WACC at D/E = 1",
-        "value": 8.75,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Cost of equity with taxes",
-        "why": "The government carries part of the interest, so equity gets riskier more slowly than without taxes: extra factor (1 − τ_C).",
-        "lines": [
-          "r_E = r_U + (D/E)(1 − τ_C)(r_U − r_D)",
-          "(1 − τ_C)(r_U − r_D) = 0.75 × 5% = 3.75%"
-        ]
-      },
-      {
-        "title": "(a) D/E = 0.5",
-        "lines": [
-          "r_E = 10% + 0.5 × 3.75%"
-        ],
-        "result": "(a) r_E = 11.88%"
-      },
-      {
-        "title": "(b) D/E = 1",
-        "lines": [
-          "r_E = 10% + 1 × 3.75%"
-        ],
-        "result": "(b) r_E = 13.75%"
-      },
-      {
-        "title": "(c) WACC",
-        "why": "D/E = 1 means D/V = E/V = 0.5. Debt enters after tax.",
-        "lines": [
-          "WACC = 0.5 × 13.75% + 0.5 × 5% × (1 − 0.25)",
-          "= 6.875% + 1.875%",
-          "Check: r_U (1 − τ_C D/V) = 10% × (1 − 0.125) = 8.75% ✓"
-        ],
-        "result": "(c) WACC = 8.75%"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the (1 − τ_C) factor – that is the no-tax MM II of Lecture 8.",
-      "Using D/V = 0.5 where the formula needs D/E = 1."
+   },
+   {
+    "title": "With debt",
+    "why": "Interest is paid before tax, so it lowers the taxable income.",
+    "lines": [
+     "Taxable income = 12 − 3 = 9",
+     "Tax = 9 × 25% = 2.25",
+     "Net income = 9 − 2.25 = 6.75",
+     "Total to investors = 6.75 + 3 = 9.75"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-04",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Betas with taxes · Folie 41"
-      }
+   },
+   {
+    "title": "Interest tax shield",
+    "lines": [
+     "9.75 − 9 = 0.75",
+     "= τ_C × interest = 25% × 3"
     ],
-    "verb": "calculate",
-    "prompt": "A listed comparable has an equity beta of 1.4 and a debt-to-equity ratio of 0.75. Its debt is risk-free and the corporate tax rate is 25%. Your project has the same business risk and will be financed at a target D/E of 0.4 (same tax rate). The risk-free rate is 3% and the market risk premium 5%. What are the asset beta, the project's equity beta and its cost of equity?",
-    "modelAnswer": "Unlever with taxes: β_U = β_E / (1 + (1 − τ)D/E) = 1.4 / (1 + 0.75 × 0.75) = 1.4 / 1.5625 = 0.8960.\nRelever: β_E = 0.896 × (1 + 0.75 × 0.4) = 0.896 × 1.3 = 1.1648.\nr_E = 3% + 1.1648 × 5% = 8.82%.",
-    "keyPoints": [
-      "Asset (unlevered) beta: 0.896",
-      "Equity beta at D/E = 0.4: 1.1648",
-      "Cost of equity: 8.824 %"
-    ],
-    "results": [
-      {
-        "label": "Asset (unlevered) beta",
-        "value": 0.896,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Equity beta at D/E = 0.4",
-        "value": 1.1648,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Cost of equity",
-        "value": 8.824,
-        "unit": "%"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Unlever the comparable",
-        "why": "With taxes and risk-free debt: β_E = β_U (1 + (1 − τ_C) D/E) – this is on the formula sheet.",
-        "lines": [
-          "1 + (1 − 0.25) × 0.75 = 1.5625",
-          "β_U = 1.4 / 1.5625"
-        ],
-        "result": "β_U = 0.8960"
-      },
-      {
-        "title": "Relever at the target",
-        "lines": [
-          "1 + 0.75 × 0.4 = 1.30",
-          "β_E = 0.896 × 1.30"
-        ],
-        "result": "β_E = 1.1648"
-      },
-      {
-        "title": "Cost of equity (CAPM)",
-        "lines": [
-          "r_E = 3% + 1.1648 × 5% = 3% + 5.82%"
-        ],
-        "result": "r_E = 8.82%"
-      }
-    ],
-    "pitfalls": [
-      "Using the no-tax formula β_E = β_U (1 + D/E) although τ > 0.",
-      "Relevering with the comparable's D/E instead of the project's target."
+    "result": "Interest tax shield = EUR 0.75m per year"
+   }
+  ],
+  "pitfalls": [
+   "Comparing only net income (it falls) – the question is what all investors together receive.",
+   "Taking the shield as τ_C × D instead of τ_C × interest per year."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-02",
+  "lecture": "l9",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "MM2: the yearly tax shield and its value · Folien 24–28"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "An all-equity firm is worth EUR 800m. The corporate tax rate is 30%. The firm issues EUR 300m of permanent debt at 4% (the tax shield is as risky as the debt) and keeps it forever. What is the yearly tax shield, its present value, the value of the levered firm and the value of its equity?",
+  "modelAnswer": "Yearly shield = τ_C × r_D × D = 30% × 4% × 300 = 3.6.\nPV = 3.6 / 4% = 90 = τ_C × D.\nV_L = V_U + τ_C D = 800 + 90 = 890; equity = 890 − 300 = 590.",
+  "keyPoints": [
+   "Yearly tax shield (EUR m): 3.6 m",
+   "PV of the tax shield (EUR m): 90 m",
+   "Value of the levered firm (EUR m): 890 m",
+   "Value of equity (EUR m): 590 m"
+  ],
+  "results": [
+   {
+    "label": "Yearly tax shield (EUR m)",
+    "value": 3.6,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "PV of the tax shield (EUR m)",
+    "value": 90,
+    "unit": "m",
+    "tol": 0.1
+   },
+   {
+    "label": "Value of the levered firm (EUR m)",
+    "value": 890,
+    "unit": "m",
+    "tol": 0.5
+   },
+   {
+    "label": "Value of equity (EUR m)",
+    "value": 590,
+    "unit": "m",
+    "tol": 0.5
+   }
+  ],
+  "steps": [
+   {
+    "title": "Yearly tax shield",
+    "lines": [
+     "Interest = 4% × 300 = 12",
+     "Shield = 30% × 12 = 3.6 per year"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-05",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Recapitalizing to capture the tax shield · Folien 47–49"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What is Alpenglow's share price right after the announcement? How many shares does it repurchase, and how many remain? Report shares in millions with four decimals.",
-    "modelAnswer": "V_L = V_U + τ_C D = 1,000 + 0.25 × 200 = 1,050. Before the debt is issued all of it belongs to the 40m shares: price = 1,050 / 40 = EUR 26.25 (it jumps at the announcement).\nShares bought = 200 / 26.25 = 7.6190m → 40 − 7.6190 = 32.3810m remain.",
-    "keyPoints": [
-      "Share price after the announcement (EUR): 26.25 EUR",
-      "Shares repurchased (m): 7.619 m",
-      "Shares remaining (m): 32.381 m"
-    ],
-    "results": [
-      {
-        "label": "Share price after the announcement (EUR)",
-        "value": 26.25,
-        "unit": "EUR",
-        "tol": 0.01
-      },
-      {
-        "label": "Shares repurchased (m)",
-        "value": 7.619,
-        "unit": "m",
-        "tol": 0.005
-      },
-      {
-        "label": "Shares remaining (m)",
-        "value": 32.381,
-        "unit": "m",
-        "tol": 0.005
-      }
-    ],
-    "case": "l9-recap",
-    "steps": [
-      {
-        "title": "Value with the tax shield",
-        "lines": [
-          "V_U = 40m × 25 = 1,000",
-          "PV(ITS) = τ_C D = 0.25 × 200 = 50",
-          "V_L = 1,050"
-        ]
-      },
-      {
-        "title": "Price at the announcement",
-        "why": "Markets price the shield as soon as the recap is announced: the existing shareholders capture all of it. The price cannot stay at 25, or buying at 25 what will be worth more would be free money.",
-        "lines": [
-          "P = (V_U + τ_C D) / n = 1,050 / 40"
-        ],
-        "result": "Price = EUR 26.25"
-      },
-      {
-        "title": "Repurchase at the new price",
-        "lines": [
-          "Shares bought = 200 / 26.25 = 7.6190m",
-          "Shares left = 40 − 7.6190 = 32.3810m"
-        ],
-        "result": "7.6190m bought, 32.3810m remain"
-      }
-    ],
-    "pitfalls": [
-      "Buying back at the old price of EUR 25 – the price has already risen at the announcement."
+   },
+   {
+    "title": "Present value",
+    "why": "Permanent debt → the shield is a perpetuity, discounted at r_D because it is as risky as the debt.",
+    "lines": [
+     "PV = 3.6 / 4% = 90",
+     "= τ_C × D = 0.30 × 300"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-06",
-    "lecture": "l9",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Cost of equity and WACC with taxes · Folien 34–40"
-      }
+   },
+   {
+    "title": "Firm and equity value",
+    "lines": [
+     "V_L = V_U + τ_C D = 800 + 90 = 890",
+     "E = V_L − D = 890 − 300 = 590"
     ],
-    "verb": "calculate",
-    "prompt": "(b) After the recap: what are Alpenglow's equity value, its cost of equity and its WACC? Check that the share price is still EUR 26.25. Report percentages with two decimals.",
-    "modelAnswer": "E = V_L − D = 1,050 − 200 = 850 (= 32.3810m × 26.25 ✓). D/E = 200/850 = 0.2353.\nr_E = 10% + 0.2353 × 0.75 × (10% − 5%) = 10.88%.\nWACC = (850/1,050) × 10.88% + (200/1,050) × 5% × 0.75 = 9.52% = r_U (1 − τ_C D/V) = 10% × (1 − 0.25 × 0.1905).",
-    "keyPoints": [
-      "Equity value (EUR m): 850 m",
-      "Cost of equity: 10.8824 %",
-      "WACC: 9.5238 %"
-    ],
-    "results": [
-      {
-        "label": "Equity value (EUR m)",
-        "value": 850,
-        "unit": "m",
-        "tol": 0.5
-      },
-      {
-        "label": "Cost of equity",
-        "value": 10.8824,
-        "unit": "%"
-      },
-      {
-        "label": "WACC",
-        "value": 9.5238,
-        "unit": "%"
-      }
-    ],
-    "case": "l9-recap",
-    "steps": [
-      {
-        "title": "Equity after the buyback",
-        "lines": [
-          "E = 1,050 − 200 = 850",
-          "Check: 32.3810m × 26.25 = 850 ✓"
-        ]
-      },
-      {
-        "title": "Cost of equity",
-        "lines": [
-          "D/E = 200 / 850 = 0.2353",
-          "r_E = 10% + 0.2353 × 0.75 × 5% = 10% + 0.88%"
-        ],
-        "result": "r_E = 10.88%"
-      },
-      {
-        "title": "WACC",
-        "lines": [
-          "E/V = 850/1,050 = 0.8095; D/V = 0.1905",
-          "WACC = 0.8095 × 10.88% + 0.1905 × 3.75% = 8.81% + 0.71%",
-          "Check: 10% × (1 − 0.25 × 0.1905) = 9.52% ✓"
-        ],
-        "result": "WACC = 9.52%"
-      }
-    ],
-    "pitfalls": [
-      "Using V_U (1,000) instead of V_L (1,050) for the weights.",
-      "Forgetting that debt enters the WACC after tax."
+    "result": "V_L = EUR 890m, E = EUR 590m"
+   }
+  ],
+  "pitfalls": [
+   "Adding the PV of all interest payments (300) instead of the PV of the tax shield (90).",
+   "The interest rate drops out: τ_C × D does not depend on r_D."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-03",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Cost of equity with taxes · Folien 34–35"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "MM2: WACC with taxes · Folien 38–40"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm has an unlevered cost of capital of 10%, risk-free debt at 5% and a corporate tax rate of 25%. What is its cost of equity at a debt-to-equity ratio of (a) 0.5 and (b) 1? (c) What is its WACC at D/E = 1? Report percentages with two decimals.",
+  "modelAnswer": "With taxes: r_E = r_U + (D/E)(1 − τ_C)(r_U − r_D).\n(a) 10% + 0.5 × 0.75 × 5% = 11.88%. (b) 10% + 1 × 0.75 × 5% = 13.75% (15% without taxes).\n(c) WACC = 0.5 × 13.75% + 0.5 × 5% × 0.75 = 8.75% = r_U (1 − τ_C D/V) = 10% × (1 − 0.25 × 0.5).",
+  "keyPoints": [
+   "(a) Cost of equity at D/E = 0.5: 11.875 %",
+   "(b) Cost of equity at D/E = 1: 13.75 %",
+   "(c) WACC at D/E = 1: 8.75 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Cost of equity at D/E = 0.5",
+    "value": 11.875,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Cost of equity at D/E = 1",
+    "value": 13.75,
+    "unit": "%"
+   },
+   {
+    "label": "(c) WACC at D/E = 1",
+    "value": 8.75,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Cost of equity with taxes",
+    "why": "The government carries part of the interest, so equity gets riskier more slowly than without taxes: extra factor (1 − τ_C).",
+    "lines": [
+     "r_E = r_U + (D/E)(1 − τ_C)(r_U − r_D)",
+     "(1 − τ_C)(r_U − r_D) = 0.75 × 5% = 3.75%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-07",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Target debt-equity ratio: the two WACCs · Folien 44–46"
-      }
+   },
+   {
+    "title": "(a) D/E = 0.5",
+    "lines": [
+     "r_E = 10% + 0.5 × 3.75%"
     ],
-    "verb": "calculate",
-    "prompt": "A firm expects a free cash flow of EUR 6m next year, growing at 3% per year forever. It keeps a constant target debt-to-equity ratio of 1. Its cost of equity is 11%, its cost of debt 5% and the corporate tax rate 25%. Value the firm without and with the tax shield. What is the value of the interest tax shield?",
-    "modelAnswer": "D/E = 1 → weights ½ and ½.\nPre-tax WACC = 0.5 × 11% + 0.5 × 5% = 8% = r_U → V_U = 6 / (8% − 3%) = 120.\nAfter-tax WACC = 0.5 × 11% + 0.5 × 5% × 0.75 = 7.375% → V_L = 6 / (7.375% − 3%) = 137.14.\nPV(ITS) = 137.14 − 120 = 17.14.",
-    "keyPoints": [
-      "Unlevered value V_U (EUR m): 120 m",
-      "Levered value V_L (EUR m): 137.1429 m",
-      "Value of the tax shield (EUR m): 17.1429 m"
+    "result": "(a) r_E = 11.88%"
+   },
+   {
+    "title": "(b) D/E = 1",
+    "lines": [
+     "r_E = 10% + 1 × 3.75%"
     ],
-    "results": [
-      {
-        "label": "Unlevered value V_U (EUR m)",
-        "value": 120,
-        "unit": "m",
-        "tol": 0.2
-      },
-      {
-        "label": "Levered value V_L (EUR m)",
-        "value": 137.1429,
-        "unit": "m",
-        "tol": 0.2
-      },
-      {
-        "label": "Value of the tax shield (EUR m)",
-        "value": 17.1429,
-        "unit": "m",
-        "tol": 0.2
-      }
+    "result": "(b) r_E = 13.75%"
+   },
+   {
+    "title": "(c) WACC",
+    "why": "D/E = 1 means D/V = E/V = 0.5. Debt enters after tax.",
+    "lines": [
+     "WACC = 0.5 × 13.75% + 0.5 × 5% × (1 − 0.25)",
+     "= 6.875% + 1.875%",
+     "Check: r_U (1 − τ_C D/V) = 10% × (1 − 0.125) = 8.75% ✓"
     ],
-    "steps": [
-      {
-        "title": "Weights",
-        "lines": [
-          "D/E = 1 → E/V = D/V = 0.5"
-        ]
-      },
-      {
-        "title": "Value without the shield",
-        "why": "With a constant target D/E the pre-tax WACC equals r_U.",
-        "lines": [
-          "r_pre-tax = 0.5 × 11% + 0.5 × 5% = 8%",
-          "V_U = 6 / (8% − 3%)"
-        ],
-        "result": "V_U = EUR 120m"
-      },
-      {
-        "title": "Value with the shield",
-        "lines": [
-          "r_WACC = 0.5 × 11% + 0.5 × 5% × 0.75 = 7.375%",
-          "V_L = 6 / (7.375% − 3%) = 6 / 4.375%"
-        ],
-        "result": "V_L = EUR 137.14m"
-      },
-      {
-        "title": "Tax shield",
-        "lines": [
-          "PV(ITS) = V_L − V_U = 137.14 − 120"
-        ],
-        "result": "PV(ITS) = EUR 17.14m"
-      }
+    "result": "(c) WACC = 8.75%"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the (1 − τ_C) factor – that is the no-tax MM II of Lecture 8.",
+   "Using D/V = 0.5 where the formula needs D/E = 1."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-04",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Betas with taxes · Folie 41"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A listed comparable has an equity beta of 1.4 and a debt-to-equity ratio of 0.75. Its debt is risk-free and the corporate tax rate is 25%. Your project has the same business risk and will be financed at a target D/E of 0.4 (same tax rate). The risk-free rate is 3% and the market risk premium 5%. What are the asset beta, the project's equity beta and its cost of equity?",
+  "modelAnswer": "Unlever with taxes: β_U = β_E / (1 + (1 − τ)D/E) = 1.4 / (1 + 0.75 × 0.75) = 1.4 / 1.5625 = 0.8960.\nRelever: β_E = 0.896 × (1 + 0.75 × 0.4) = 0.896 × 1.3 = 1.1648.\nr_E = 3% + 1.1648 × 5% = 8.82%.",
+  "keyPoints": [
+   "Asset (unlevered) beta: 0.896",
+   "Equity beta at D/E = 0.4: 1.1648",
+   "Cost of equity: 8.824 %"
+  ],
+  "results": [
+   {
+    "label": "Asset (unlevered) beta",
+    "value": 0.896,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Equity beta at D/E = 0.4",
+    "value": 1.1648,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Cost of equity",
+    "value": 8.824,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Unlever the comparable",
+    "why": "With taxes and risk-free debt: β_E = β_U (1 + (1 − τ_C) D/E) – this is on the formula sheet.",
+    "lines": [
+     "1 + (1 − 0.25) × 0.75 = 1.5625",
+     "β_U = 1.4 / 1.5625"
     ],
-    "pitfalls": [
-      "Using τ_C × D: with debt that grows with the firm, the shield is riskier than the debt and must be valued with the two WACCs."
+    "result": "β_U = 0.8960"
+   },
+   {
+    "title": "Relever at the target",
+    "lines": [
+     "1 + 0.75 × 0.4 = 1.30",
+     "β_E = 0.896 × 1.30"
+    ],
+    "result": "β_E = 1.1648"
+   },
+   {
+    "title": "Cost of equity (CAPM)",
+    "lines": [
+     "r_E = 3% + 1.1648 × 5% = 3% + 5.82%"
+    ],
+    "result": "r_E = 8.82%"
+   }
+  ],
+  "pitfalls": [
+   "Using the no-tax formula β_E = β_U (1 + D/E) although τ > 0.",
+   "Relevering with the comparable's D/E instead of the project's target."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-05",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Recapitalizing to capture the tax shield · Folien 47–49"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is Alpenglow's share price right after the announcement? How many shares does it repurchase, and how many remain? Report shares in millions with four decimals.",
+  "modelAnswer": "V_L = V_U + τ_C D = 1,000 + 0.25 × 200 = 1,050. Before the debt is issued all of it belongs to the 40m shares: price = 1,050 / 40 = EUR 26.25 (it jumps at the announcement).\nShares bought = 200 / 26.25 = 7.6190m → 40 − 7.6190 = 32.3810m remain.",
+  "keyPoints": [
+   "Share price after the announcement (EUR): 26.25 EUR",
+   "Shares repurchased (m): 7.619 m",
+   "Shares remaining (m): 32.381 m"
+  ],
+  "results": [
+   {
+    "label": "Share price after the announcement (EUR)",
+    "value": 26.25,
+    "unit": "EUR",
+    "tol": 0.01
+   },
+   {
+    "label": "Shares repurchased (m)",
+    "value": 7.619,
+    "unit": "m",
+    "tol": 0.005
+   },
+   {
+    "label": "Shares remaining (m)",
+    "value": 32.381,
+    "unit": "m",
+    "tol": 0.005
+   }
+  ],
+  "case": "l9-recap",
+  "steps": [
+   {
+    "title": "Value with the tax shield",
+    "lines": [
+     "V_U = 40m × 25 = 1,000",
+     "PV(ITS) = τ_C D = 0.25 × 200 = 50",
+     "V_L = 1,050"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-08",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Personal taxes · Folien 50–51"
-      }
+   },
+   {
+    "title": "Price at the announcement",
+    "why": "Markets price the shield as soon as the recap is announced: the existing shareholders capture all of it. The price cannot stay at 25, or buying at 25 what will be worth more would be free money.",
+    "lines": [
+     "P = (V_U + τ_C D) / n = 1,050 / 40"
     ],
-    "verb": "calculate",
-    "prompt": "The corporate tax rate is 30%. Investors pay 35% tax on interest income and 20% on equity income. What is the effective tax advantage of debt τ*? By how much does EUR 500m of permanent debt raise firm value, compared with the corporate-tax-only answer? Report τ* with two decimals.",
-    "modelAnswer": "τ* = 1 − (1 − τ_C)(1 − τ_e)/(1 − τ_i) = 1 − (0.70 × 0.80)/0.65 = 1 − 0.8615 = 13.85%.\nGain = τ* D = 0.1385 × 500 = 69.23 instead of τ_C D = 150.",
-    "keyPoints": [
-      "Effective tax advantage τ*: 13.8462 %",
-      "Value gain with personal taxes (EUR m): 69.2308 m",
-      "Value gain with corporate taxes only (EUR m): 150 m"
+    "result": "Price = EUR 26.25"
+   },
+   {
+    "title": "Repurchase at the new price",
+    "lines": [
+     "Shares bought = 200 / 26.25 = 7.6190m",
+     "Shares left = 40 − 7.6190 = 32.3810m"
     ],
-    "results": [
-      {
-        "label": "Effective tax advantage τ*",
-        "value": 13.8462,
-        "unit": "%"
-      },
-      {
-        "label": "Value gain with personal taxes (EUR m)",
-        "value": 69.2308,
-        "unit": "m",
-        "tol": 0.2
-      },
-      {
-        "label": "Value gain with corporate taxes only (EUR m)",
-        "value": 150,
-        "unit": "m",
-        "tol": 0.2
-      }
-    ],
-    "steps": [
-      {
-        "title": "Follow EUR 1 of EBIT",
-        "lines": [
-          "As interest: 1 − τ_i = 0.65",
-          "To shareholders: (1 − τ_C)(1 − τ_e) = 0.70 × 0.80 = 0.56"
-        ]
-      },
-      {
-        "title": "Effective tax advantage",
-        "lines": [
-          "τ* = 1 − 0.56 / 0.65 = 1 − 0.8615"
-        ],
-        "result": "τ* = 13.85%"
-      },
-      {
-        "title": "Value of the debt",
-        "lines": [
-          "τ* D = 0.1385 × 500 = 69.23",
-          "Corporate only: 0.30 × 500 = 150"
-        ],
-        "result": "+EUR 69.23m instead of +EUR 150m"
-      }
-    ],
-    "pitfalls": [
-      "Swapping τ_i and τ_e: interest income is taxed at τ_i and goes in the denominator."
+    "result": "7.6190m bought, 32.3810m remain"
+   }
+  ],
+  "pitfalls": [
+   "Buying back at the old price of EUR 25 – the price has already risen at the announcement."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-06",
+  "lecture": "l9",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Cost of equity and WACC with taxes · Folien 34–40"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) After the recap: what are Alpenglow's equity value, its cost of equity and its WACC? Check that the share price is still EUR 26.25. Report percentages with two decimals.",
+  "modelAnswer": "E = V_L − D = 1,050 − 200 = 850 (= 32.3810m × 26.25 ✓). D/E = 200/850 = 0.2353.\nr_E = 10% + 0.2353 × 0.75 × (10% − 5%) = 10.88%.\nWACC = (850/1,050) × 10.88% + (200/1,050) × 5% × 0.75 = 9.52% = r_U (1 − τ_C D/V) = 10% × (1 − 0.25 × 0.1905).",
+  "keyPoints": [
+   "Equity value (EUR m): 850 m",
+   "Cost of equity: 10.8824 %",
+   "WACC: 9.5238 %"
+  ],
+  "results": [
+   {
+    "label": "Equity value (EUR m)",
+    "value": 850,
+    "unit": "m",
+    "tol": 0.5
+   },
+   {
+    "label": "Cost of equity",
+    "value": 10.8824,
+    "unit": "%"
+   },
+   {
+    "label": "WACC",
+    "value": 9.5238,
+    "unit": "%"
+   }
+  ],
+  "case": "l9-recap",
+  "steps": [
+   {
+    "title": "Equity after the buyback",
+    "lines": [
+     "E = 1,050 − 200 = 850",
+     "Check: 32.3810m × 26.25 = 850 ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-09",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Interest above the limit saves no tax · Folien 55–58"
-      }
+   },
+   {
+    "title": "Cost of equity",
+    "lines": [
+     "D/E = 200 / 850 = 0.2353",
+     "r_E = 10% + 0.2353 × 0.75 × 5% = 10% + 0.88%"
     ],
-    "verb": "calculate",
-    "prompt": "A firm has EBIT of EUR 40m and a corporate tax rate of 25%. The law lets it deduct interest only up to 30% of EBIT. How much tax does it save per year with interest of (a) EUR 8m and (b) EUR 20m? (c) Borrowing at 6%, above what amount of debt does more debt save no more tax?",
-    "modelAnswer": "Deduction cap = 30% × 40 = 12.\n(a) 8 < 12 → saving 25% × 8 = 2. (b) Only 12 of the 20 are deductible → saving 25% × 12 = 3.\n(c) Interest 12 at 6% → D = 12 / 6% = EUR 200m; debt above that adds interest but no tax saving.",
-    "keyPoints": [
-      "(a) Tax saved with interest of 8 (EUR m): 2 m",
-      "(b) Tax saved with interest of 20 (EUR m): 3 m",
-      "(c) Debt at which the cap is reached (EUR m): 200 m"
+    "result": "r_E = 10.88%"
+   },
+   {
+    "title": "WACC",
+    "lines": [
+     "E/V = 850/1,050 = 0.8095; D/V = 0.1905",
+     "WACC = 0.8095 × 10.88% + 0.1905 × 3.75% = 8.81% + 0.71%",
+     "Check: 10% × (1 − 0.25 × 0.1905) = 9.52% ✓"
     ],
-    "results": [
-      {
-        "label": "(a) Tax saved with interest of 8 (EUR m)",
-        "value": 2,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "(b) Tax saved with interest of 20 (EUR m)",
-        "value": 3,
-        "unit": "m",
-        "tol": 0.01
-      },
-      {
-        "label": "(c) Debt at which the cap is reached (EUR m)",
-        "value": 200,
-        "unit": "m",
-        "tol": 0.5
-      }
-    ],
-    "steps": [
-      {
-        "title": "Deduction cap",
-        "lines": [
-          "30% × 40 = 12"
-        ]
-      },
-      {
-        "title": "(a) Interest 8",
-        "lines": [
-          "Fully deductible → 25% × 8"
-        ],
-        "result": "(a) EUR 2m"
-      },
-      {
-        "title": "(b) Interest 20",
-        "why": "Interest above the limit saves no tax.",
-        "lines": [
-          "Deductible: 12 → 25% × 12"
-        ],
-        "result": "(b) EUR 3m"
-      },
-      {
-        "title": "(c) Debt at the cap",
-        "lines": [
-          "D × 6% = 12 → D = 200"
-        ],
-        "result": "(c) EUR 200m"
-      }
-    ],
-    "pitfalls": [
-      "Multiplying all interest by τ_C – only deductible interest saves tax."
+    "result": "WACC = 9.52%"
+   }
+  ],
+  "pitfalls": [
+   "Using V_U (1,000) instead of V_L (1,050) for the weights.",
+   "Forgetting that debt enters the WACC after tax."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-07",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Target debt-equity ratio: the two WACCs · Folien 44–46"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm expects a free cash flow of EUR 6m next year, growing at 3% per year forever. It keeps a constant target debt-to-equity ratio of 1. Its cost of equity is 11%, its cost of debt 5% and the corporate tax rate 25%. Value the firm without and with the tax shield. What is the value of the interest tax shield?",
+  "modelAnswer": "D/E = 1 → weights ½ and ½.\nPre-tax WACC = 0.5 × 11% + 0.5 × 5% = 8% = r_U → V_U = 6 / (8% − 3%) = 120.\nAfter-tax WACC = 0.5 × 11% + 0.5 × 5% × 0.75 = 7.375% → V_L = 6 / (7.375% − 3%) = 137.14.\nPV(ITS) = 137.14 − 120 = 17.14.",
+  "keyPoints": [
+   "Unlevered value V_U (EUR m): 120 m",
+   "Levered value V_L (EUR m): 137.1429 m",
+   "Value of the tax shield (EUR m): 17.1429 m"
+  ],
+  "results": [
+   {
+    "label": "Unlevered value V_U (EUR m)",
+    "value": 120,
+    "unit": "m",
+    "tol": 0.2
+   },
+   {
+    "label": "Levered value V_L (EUR m)",
+    "value": 137.1429,
+    "unit": "m",
+    "tol": 0.2
+   },
+   {
+    "label": "Value of the tax shield (EUR m)",
+    "value": 17.1429,
+    "unit": "m",
+    "tol": 0.2
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "D/E = 1 → E/V = D/V = 0.5"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-l9-10",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Optimal leverage with taxes and distress costs · Folien 59–61"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Quiz · Folien 66–67"
-      }
+   },
+   {
+    "title": "Value without the shield",
+    "why": "With a constant target D/E the pre-tax WACC equals r_U.",
+    "lines": [
+     "r_pre-tax = 0.5 × 11% + 0.5 × 5% = 8%",
+     "V_U = 6 / (8% − 3%)"
     ],
-    "verb": "explain",
-    "prompt": "MM with taxes suggests firms should borrow as much as possible. Explain why firms nevertheless use much less debt (the low-leverage puzzle) and how the trade-off theory determines the optimal amount of debt.",
-    "modelAnswer": "With corporate taxes every euro of permanent debt adds τ_C to firm value, so MM2 taken literally says 'borrow as much as possible'. In practice the benefit is limited: (1) interest saves tax only up to taxable income (EBIT) or the legal cap (e.g. 30% of EBITDA); (2) personal taxes on interest reduce the advantage to τ* < τ_C; (3) too much debt raises the probability of financial distress, which has direct costs (lawyers, courts) and indirect costs (lost customers and suppliers, fire sales), plus agency costs. Trade-off theory: V_L = V_U + PV(interest tax shield) − PV(financial distress costs). The optimal debt D* is where one more euro of debt adds as much in expected distress costs as in tax savings (marginal benefit = marginal cost); at D* firm value is highest and the WACC lowest. Higher distress costs → lower D*.",
-    "keyPoints": [
-      "Tax benefit limited to taxable income / legal cap",
-      "Personal taxes reduce the advantage to τ*",
-      "Financial distress costs (direct and indirect) and agency costs",
-      "V_L = V_U + PV(ITS) − PV(distress costs)",
-      "D*: marginal benefit = marginal cost of debt"
+    "result": "V_U = EUR 120m"
+   },
+   {
+    "title": "Value with the shield",
+    "lines": [
+     "r_WACC = 0.5 × 11% + 0.5 × 5% × 0.75 = 7.375%",
+     "V_L = 6 / (7.375% − 3%) = 6 / 4.375%"
+    ],
+    "result": "V_L = EUR 137.14m"
+   },
+   {
+    "title": "Tax shield",
+    "lines": [
+     "PV(ITS) = V_L − V_U = 137.14 − 120"
+    ],
+    "result": "PV(ITS) = EUR 17.14m"
+   }
+  ],
+  "pitfalls": [
+   "Using τ_C × D: with debt that grows with the firm, the shield is riskier than the debt and must be valued with the two WACCs."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-08",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Personal taxes · Folien 50–51"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "The corporate tax rate is 30%. Investors pay 35% tax on interest income and 20% on equity income. What is the effective tax advantage of debt τ*? By how much does EUR 500m of permanent debt raise firm value, compared with the corporate-tax-only answer? Report τ* with two decimals.",
+  "modelAnswer": "τ* = 1 − (1 − τ_C)(1 − τ_e)/(1 − τ_i) = 1 − (0.70 × 0.80)/0.65 = 1 − 0.8615 = 13.85%.\nGain = τ* D = 0.1385 × 500 = 69.23 instead of τ_C D = 150.",
+  "keyPoints": [
+   "Effective tax advantage τ*: 13.8462 %",
+   "Value gain with personal taxes (EUR m): 69.2308 m",
+   "Value gain with corporate taxes only (EUR m): 150 m"
+  ],
+  "results": [
+   {
+    "label": "Effective tax advantage τ*",
+    "value": 13.8462,
+    "unit": "%"
+   },
+   {
+    "label": "Value gain with personal taxes (EUR m)",
+    "value": 69.2308,
+    "unit": "m",
+    "tol": 0.2
+   },
+   {
+    "label": "Value gain with corporate taxes only (EUR m)",
+    "value": 150,
+    "unit": "m",
+    "tol": 0.2
+   }
+  ],
+  "steps": [
+   {
+    "title": "Follow EUR 1 of EBIT",
+    "lines": [
+     "As interest: 1 − τ_i = 0.65",
+     "To shareholders: (1 − τ_C)(1 − τ_e) = 0.70 × 0.80 = 0.56"
     ]
-  }
+   },
+   {
+    "title": "Effective tax advantage",
+    "lines": [
+     "τ* = 1 − 0.56 / 0.65 = 1 − 0.8615"
+    ],
+    "result": "τ* = 13.85%"
+   },
+   {
+    "title": "Value of the debt",
+    "lines": [
+     "τ* D = 0.1385 × 500 = 69.23",
+     "Corporate only: 0.30 × 500 = 150"
+    ],
+    "result": "+EUR 69.23m instead of +EUR 150m"
+   }
+  ],
+  "pitfalls": [
+   "Swapping τ_i and τ_e: interest income is taxed at τ_i and goes in the denominator."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-09",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Interest above the limit saves no tax · Folien 55–58"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A firm has EBIT of EUR 40m and a corporate tax rate of 25%. The law lets it deduct interest only up to 30% of EBIT. How much tax does it save per year with interest of (a) EUR 8m and (b) EUR 20m? (c) Borrowing at 6%, above what amount of debt does more debt save no more tax?",
+  "modelAnswer": "Deduction cap = 30% × 40 = 12.\n(a) 8 < 12 → saving 25% × 8 = 2. (b) Only 12 of the 20 are deductible → saving 25% × 12 = 3.\n(c) Interest 12 at 6% → D = 12 / 6% = EUR 200m; debt above that adds interest but no tax saving.",
+  "keyPoints": [
+   "(a) Tax saved with interest of 8 (EUR m): 2 m",
+   "(b) Tax saved with interest of 20 (EUR m): 3 m",
+   "(c) Debt at which the cap is reached (EUR m): 200 m"
+  ],
+  "results": [
+   {
+    "label": "(a) Tax saved with interest of 8 (EUR m)",
+    "value": 2,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "(b) Tax saved with interest of 20 (EUR m)",
+    "value": 3,
+    "unit": "m",
+    "tol": 0.01
+   },
+   {
+    "label": "(c) Debt at which the cap is reached (EUR m)",
+    "value": 200,
+    "unit": "m",
+    "tol": 0.5
+   }
+  ],
+  "steps": [
+   {
+    "title": "Deduction cap",
+    "lines": [
+     "30% × 40 = 12"
+    ]
+   },
+   {
+    "title": "(a) Interest 8",
+    "lines": [
+     "Fully deductible → 25% × 8"
+    ],
+    "result": "(a) EUR 2m"
+   },
+   {
+    "title": "(b) Interest 20",
+    "why": "Interest above the limit saves no tax.",
+    "lines": [
+     "Deductible: 12 → 25% × 12"
+    ],
+    "result": "(b) EUR 3m"
+   },
+   {
+    "title": "(c) Debt at the cap",
+    "lines": [
+     "D × 6% = 12 → D = 200"
+    ],
+    "result": "(c) EUR 200m"
+   }
+  ],
+  "pitfalls": [
+   "Multiplying all interest by τ_C – only deductible interest saves tax."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-l9-10",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Optimal leverage with taxes and distress costs · Folien 59–61"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Quiz · Folien 66–67"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "MM with taxes suggests firms should borrow as much as possible. Explain why firms nevertheless use much less debt (the low-leverage puzzle) and how the trade-off theory determines the optimal amount of debt.",
+  "modelAnswer": "With corporate taxes every euro of permanent debt adds τ_C to firm value, so MM2 taken literally says 'borrow as much as possible'. In practice the benefit is limited: (1) interest saves tax only up to taxable income (EBIT) or the legal cap (e.g. 30% of EBITDA); (2) personal taxes on interest reduce the advantage to τ* < τ_C; (3) too much debt raises the probability of financial distress, which has direct costs (lawyers, courts) and indirect costs (lost customers and suppliers, fire sales), plus agency costs. Trade-off theory: V_L = V_U + PV(interest tax shield) − PV(financial distress costs). The optimal debt D* is where one more euro of debt adds as much in expected distress costs as in tax savings (marginal benefit = marginal cost); at D* firm value is highest and the WACC lowest. Higher distress costs → lower D*.",
+  "keyPoints": [
+   "Tax benefit limited to taxable income / legal cap",
+   "Personal taxes reduce the advantage to τ*",
+   "Financial distress costs (direct and indirect) and agency costs",
+   "V_L = V_U + PV(ITS) − PV(distress costs)",
+   "D*: marginal benefit = marginal cost of debt"
+  ],
+  "steps": [
+   {
+    "title": "MM with taxes",
+    "why": "Interest is tax-deductible, so permanent debt adds the present value of the tax shield, τ_C × D, to firm value. Taken literally: borrow as much as possible.",
+    "lines": [
+     "V_L = V_U + τ_C × D"
+    ]
+   },
+   {
+    "title": "Limit 1: taxable income",
+    "why": "Interest saves tax only up to EBIT (taxable income) and up to legal caps such as 30% of EBITDA. Beyond that, extra interest saves nothing."
+   },
+   {
+    "title": "Limit 2: personal taxes",
+    "why": "Investors pay higher personal taxes on interest than on equity income, which lowers the effective advantage to τ* < τ_C."
+   },
+   {
+    "title": "Limit 3: financial distress and agency costs",
+    "why": "More debt raises the probability of default. Direct costs (lawyers, courts) and indirect costs (lost customers and suppliers, fire sales, underinvestment) plus agency costs reduce firm value."
+   },
+   {
+    "title": "Trade-off theory",
+    "why": "Firm value balances the tax benefit against the distress costs. The optimal debt D* is where the marginal tax benefit of one more euro of debt equals its marginal expected distress cost. At D*, firm value is highest and the WACC lowest.",
+    "lines": [
+     "V_L = V_U + PV(interest tax shield) − PV(financial distress costs)"
+    ],
+    "result": "Firms with high distress costs (volatile cash flows, intangible assets) choose less debt"
+   }
+  ]
+ }
 ]
