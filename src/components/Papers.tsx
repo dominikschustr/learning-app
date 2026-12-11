@@ -1,13 +1,14 @@
 "use client";
 
-import { ArrowLeft, CheckCircle2, ChevronDown, Clock, FileText, Flag, History, Info, LayoutList, Play, Table2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, Clock, FileText, Flag, Gauge, History, Info, LayoutList, Play, Table2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { createPaperExam } from "@/lib/exam";
+import { CHANCE, paperReadiness, type Readiness } from "@/lib/readiness";
 import { paperItems, type Paper, type Question, type SubjectContent } from "@/lib/schema";
 import { itemStatus } from "@/lib/srs";
-import { examScore, useApp } from "@/lib/store";
+import { examScore, useApp, type ExamRecord } from "@/lib/store";
 import { cn, itemKey, pct } from "@/lib/utils";
 import { PaperTasks, rowsOf, SelectionBar, STATUS, TaskTable } from "./PaperTasks";
 import { Bar, Button, Chip } from "./ui";
@@ -86,6 +87,57 @@ export function OriginChip({ paper }: { paper: Paper }) {
   );
 }
 
+const TONE = {
+  good: { color: "var(--good)", chip: "border-good/30 bg-good-soft text-good" },
+  warn: { color: "var(--warn)", chip: "border-warn/30 bg-warn-soft text-warn" },
+  bad: { color: "var(--bad)", chip: "border-bad/30 bg-bad-soft text-bad" },
+} as const;
+
+/** Einschätzung, wie gut man die Klausur heute schreiben würde (aus dem letzten Stand je Aufgabe). */
+function ReadinessRow({ r, paper }: { r: Readiness; paper: Paper }) {
+  if (!r.level) {
+    return (
+      <div className="mt-4 flex items-start gap-2 text-sm text-muted">
+        <Gauge className="mt-0.5 size-4 shrink-0" />
+        <span>Einschätzung: noch keine – bearbeite ein paar Aufgaben oder schreib die Klausur.</span>
+      </div>
+    );
+  }
+  const tone = TONE[r.level.tone];
+  const gapTitle = r.gap ? paper.parts[r.gap.part].title.split(/\s[–:-]\s/)[0] : "";
+  const notes = [
+    r.open > 0 && `${r.open} ${r.open === 1 ? "Aufgabe" : "Aufgaben"} noch offen`,
+    r.coverage < 0.5 && "noch grobe Schätzung",
+    r.gap && r.gap.lost >= 0.05 * r.max && `größte Lücke: ${gapTitle} (−${fmtPoints(Math.round(r.gap.lost * 10) / 10)} P.)`,
+  ].filter(Boolean);
+  return (
+    <div className="mt-4 rounded-xl px-3 py-2.5 sm:px-4" style={{ background: `color-mix(in srgb, ${tone.color} 7%, transparent)` }}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
+        <span className="inline-flex items-center gap-1.5 font-semibold">
+          <Gauge className="size-4" style={{ color: tone.color }} /> Einschätzung
+        </span>
+        <span className="tabular-nums text-ink-2">
+          ≈ <span className="font-semibold">{fmtPoints(Math.round(r.expected * 2) / 2)}</span> / {fmtPoints(r.max)} P. · {pct(r.share)}
+        </span>
+        <Chip className={tone.chip}>{r.level.label}</Chip>
+      </div>
+      <Bar value={r.share} color={tone.color} className="mt-2 h-1.5" />
+      <details className="mt-1.5 text-xs text-muted">
+        <summary className="cursor-pointer list-none">
+          {notes.length ? notes.join(" · ") : "Alle Aufgaben bearbeitet"} · <span className="underline underline-offset-2">Wie berechnet?</span>
+        </summary>
+        <p className="mt-1.5 leading-relaxed">
+          Für jede Aufgabe zählt dein jüngster Versuch – in der Übung oder in einer geschriebenen Klausur. Daraus wird geschätzt, wie
+          wahrscheinlich du sie heute richtig hättest, und mit ihren Punkten gewichtet: beim ersten Mal richtig{" "}
+          {pct(CHANCE.first)} (mehrfach bestätigt {pct(CHANCE.firstSure)}), nach einem Fehler wieder richtig {pct(CHANCE.recovered)}, zuletzt
+          falsch {pct(CHANCE.wrong)}, noch nie bearbeitet {pct(CHANCE.open)}. Fällige Wiederholungen zählen etwas weniger. Ab 85 % „sitzt
+          sicher“, ab 70 % „gut vorbereitet“, ab 50 % „wackelig“.
+        </p>
+      </details>
+    </div>
+  );
+}
+
 /** Auswahl der Probeklausuren eines Fachs (ersetzt den zufälligen Abschlusstest). */
 export function PaperList({ content }: { content: SubjectContent }) {
   const { subject, papers } = content;
@@ -102,6 +154,9 @@ export function PaperList({ content }: { content: SubjectContent }) {
   const items = useApp((s) => s.items);
   const byId = useMemo(() => new Map(content.questions.map((q) => [q.id, q])), [content.questions]);
   const st = (q: Question) => itemStatus(items[itemKey(subject.id, q.id)]);
+  const subjectExams: ExamRecord[] = useMemo(() => allExams.filter((e) => e.subjectId === subject.id), [allExams, subject.id]);
+  // „jetzt“ für fällige Wiederholungen (beim Öffnen der Seite)
+  const [now] = useState(() => Date.now());
   // Aufgaben einzelner Klausuren auswählen und üben (eine Auswahl über alle Karten)
   const [selected, setSelected] = useState<string[]>([]);
   // aus dem Üben zurück (?open=<id>): Aufgabenliste dieser Klausur gleich aufgeklappt
@@ -205,6 +260,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
           const ids = [...new Set(rows.map((r) => r.q.id))];
           const doneQs = ids.filter((id) => st(byId.get(id)!) !== "new").length;
           const wrongQs = ids.filter((id) => st(byId.get(id)!) === "wrong").length;
+          const readiness = paperReadiness(p, (id) => items[itemKey(subject.id, id)], subjectExams, now);
           const open = openTasks.includes(p.id);
           const all = ids.every((id) => sel.has(id));
           // Stand je Teil: ein Punkt je Aufgabe in der Farbe ihres Stands
@@ -250,6 +306,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
                   </div>
                 ))}
               </div>
+              <ReadinessRow r={readiness} paper={p} />
               {/* Aufgaben der Klausur: Stand, Auswahl, einzeln üben */}
               <div className="mt-4 rounded-xl border border-line">
                 <button
