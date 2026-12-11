@@ -186,7 +186,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The change in the sales mix explains an increase in sales revenues by more than 2%, in comparison to the budget.",
     "answer": false,
-    "explanation": "False. Actual sales are 2.2% higher than the budget (+38,500 €), but the mix sub-variance is unfavourable: −52,000 € (tents, the product with the higher budgeted price, fell from 40% to 36.2% of the units sold). The increase comes from the volume sub-variance (+86,000 €) and, marginally, from the price sub-variance (+4,500 €).",
+    "explanation": "False. Actual sales are indeed 2.2% above budget (+38,500 €), but the mix did not contribute to this increase – it worked against it. Tents, the product with the higher budgeted price (250 vs 120), fell from 40% to 36.2% of the units sold, so the mix sub-variance is −52,000 € (−3.0% of the budget). The increase comes from the volume (+86,000 €) and, marginally, the price (+4,500 €).",
     "case": "alpenstein",
     "basis": [
       {
@@ -194,6 +194,59 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 4,000 T × 250 + 6,000 S × 120 = 1,000,000 + 720,000 = 1,720,000 €",
+          "Actual: 3,800 T × 260 + 6,700 S × 115 = 988,000 + 770,500 = 1,758,500 €"
+        ],
+        "result": "Overall sales variance = +38,500 € (fav., +2.2% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: T 4,000 / 10,000 = 40%, S 60%. Actual total volume: 10,500 units (+5% vs 10,000).",
+        "lines": [
+          "Budget-mix quantities: T 10,500 × 40% = 4,200; S 10,500 × 60% = 6,300",
+          "T: (4,200 − 4,000) × 250 = +50,000",
+          "S: (6,300 − 6,000) × 120 = +36,000"
+        ],
+        "result": "Volume sub-variance = +86,000 € (fav.) = 223% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: T 36.2% (budget 40%), S 63.8% (budget 60%). T has the higher budgeted price (250 vs 120), so a higher share of T makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "T: (3,800 − 4,200) × 250 = −100,000",
+          "S: (6,700 − 6,300) × 120 = +48,000"
+        ],
+        "result": "Mix sub-variance = −52,000 € (unfav.), i.e. −3.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "T: (260 − 250) × 3,800 = +38,000",
+          "S: (115 − 120) × 6,700 = −33,500",
+          "Check: volume +86,000 + mix −52,000 + price +4,500 = +38,500 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = +4,500 € (fav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "The statement claims a positive mix effect of more than 2% of the budget. Check the sign and the size of the mix sub-variance.",
+        "lines": [
+          "Mix effect: −52,000 / 1,720,000 = −3.0% (a decrease)",
+          "Overall: +38,500 / 1,720,000 = +2.2% = volume +5.0% − mix 3.0% + price 0.3%"
+        ],
+        "result": "The mix reduced revenue → false."
+      }
+    ],
+    "pitfalls": [
+      "Taking the overall +2.2% for the mix effect",
+      "Thinking 'more units sold = favourable mix' – here more cheap sleeping bags were sold, which lowers the average budgeted price per unit"
     ]
   },
   {
@@ -205,7 +258,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The change in the sales mix is unfavourable, because the overall volumes sold have increased by 5% in comparison to the budget.",
     "answer": false,
-    "explanation": "False. The 5% increase in total volume (10,500 vs 10,000 units) drives the volume sub-variance (+86,000 €, fav.), not the mix sub-variance. The mix is unfavourable because tents, which have the higher budgeted price (250 vs 120), represent a smaller share of actual sales (36.2% vs 40%).",
+    "explanation": "False. The mix is unfavourable, but not because of the total volume. The +5% (10,500 vs 10,000 units) is captured by the volume sub-variance, which is favourable (+86,000 €). The mix sub-variance holds the total constant and only looks at the proportions: tents, with the higher budgeted price (250 vs 120), fell from 40% to 36.2% of the units sold (−52,000 €).",
     "case": "alpenstein",
     "basis": [
       {
@@ -213,6 +266,59 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 4,000 T × 250 + 6,000 S × 120 = 1,000,000 + 720,000 = 1,720,000 €",
+          "Actual: 3,800 T × 260 + 6,700 S × 115 = 988,000 + 770,500 = 1,758,500 €"
+        ],
+        "result": "Overall sales variance = +38,500 € (fav., +2.2% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: T 4,000 / 10,000 = 40%, S 60%. Actual total volume: 10,500 units (+5% vs 10,000).",
+        "lines": [
+          "Budget-mix quantities: T 10,500 × 40% = 4,200; S 10,500 × 60% = 6,300",
+          "T: (4,200 − 4,000) × 250 = +50,000",
+          "S: (6,300 − 6,000) × 120 = +36,000"
+        ],
+        "result": "Volume sub-variance = +86,000 € (fav.) = 223% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: T 36.2% (budget 40%), S 63.8% (budget 60%). T has the higher budgeted price (250 vs 120), so a higher share of T makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "T: (3,800 − 4,200) × 250 = −100,000",
+          "S: (6,700 − 6,300) × 120 = +48,000"
+        ],
+        "result": "Mix sub-variance = −52,000 € (unfav.), i.e. −3.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "T: (260 − 250) × 3,800 = +38,000",
+          "S: (115 − 120) × 6,700 = −33,500",
+          "Check: volume +86,000 + mix −52,000 + price +4,500 = +38,500 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = +4,500 € (fav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "Right sign, wrong cause: an increase in total volume can only make the volume sub-variance favourable; it says nothing about the mix.",
+        "lines": [
+          "Total volume +5% → volume sub-variance +86,000 € (favourable)",
+          "Share of tents 36.2% vs 40%; budget price T 250 > S 120 → mix −52,000 €"
+        ],
+        "result": "Unfavourable mix ✓, but the cause given is wrong → false."
+      }
+    ],
+    "pitfalls": [
+      "Accepting the statement because the sign (unfavourable) is right",
+      "Mixing up the volume effect (how much in total) with the mix effect (in which proportions)"
     ]
   },
   {
@@ -224,7 +330,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The favourable volume sub-variance explains more than twice the overall variance in sales revenue, in comparison to the budget.",
     "answer": true,
-    "explanation": "True. At the budget mix, the 10,500 units sold would be 4,200 T and 6,300 S: volume sub-variance = 200 × 250 + 300 × 120 = +86,000 €, i.e. 223% of the overall variance (+38,500 €). It is partly offset by the unfavourable mix (−52,000 €).",
+    "explanation": "True. At the budget mix (40% T / 60% S), the 10,500 units sold would have been 4,200 tents and 6,300 sleeping bags: 200 × 250 + 300 × 120 = +86,000 €. The overall sales variance is only +38,500 €, so the volume sub-variance equals 223% of it – more than twice. The gap is explained by the unfavourable mix (−52,000 €), partly offset by the price (+4,500 €).",
     "case": "alpenstein",
     "basis": [
       {
@@ -232,6 +338,58 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 4,000 T × 250 + 6,000 S × 120 = 1,000,000 + 720,000 = 1,720,000 €",
+          "Actual: 3,800 T × 260 + 6,700 S × 115 = 988,000 + 770,500 = 1,758,500 €"
+        ],
+        "result": "Overall sales variance = +38,500 € (fav., +2.2% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: T 4,000 / 10,000 = 40%, S 60%. Actual total volume: 10,500 units (+5% vs 10,000).",
+        "lines": [
+          "Budget-mix quantities: T 10,500 × 40% = 4,200; S 10,500 × 60% = 6,300",
+          "T: (4,200 − 4,000) × 250 = +50,000",
+          "S: (6,300 − 6,000) × 120 = +36,000"
+        ],
+        "result": "Volume sub-variance = +86,000 € (fav.) = 223% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: T 36.2% (budget 40%), S 63.8% (budget 60%). T has the higher budgeted price (250 vs 120), so a higher share of T makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "T: (3,800 − 4,200) × 250 = −100,000",
+          "S: (6,700 − 6,300) × 120 = +48,000"
+        ],
+        "result": "Mix sub-variance = −52,000 € (unfav.), i.e. −3.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "T: (260 − 250) × 3,800 = +38,000",
+          "S: (115 − 120) × 6,700 = −33,500",
+          "Check: volume +86,000 + mix −52,000 + price +4,500 = +38,500 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = +4,500 € (fav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "Compare the volume sub-variance with the overall sales variance.",
+        "lines": [
+          "86,000 / 38,500 = 2.23 → 223%"
+        ],
+        "result": "223% > 200% → true."
+      }
+    ],
+    "pitfalls": [
+      "Thinking a sub-variance cannot be larger than the total – it can, when another sub-variance has the opposite sign",
+      "Computing the volume variance with actual quantities per product: (3,800 − 4,000) × 250 + (6,700 − 6,000) × 120 = +34,000 € – that is volume and mix together"
     ]
   },
   {
@@ -243,7 +401,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The unfavourable sales mix sub-variance is explained by the decrease in the actual selling price of sleeping bags, in comparison to the budgeted price.",
     "answer": false,
-    "explanation": "False. The mix sub-variance is computed at budgeted prices: T (3,800 − 4,200) × 250 = −100,000 €; S (6,700 − 6,300) × 120 = +48,000 € → −52,000 €. The lower price of sleeping bags (115 vs 120) impacts the price sub-variance (−33,500 € on S), not the mix sub-variance.",
+    "explanation": "False. The mix sub-variance is calculated at budgeted prices, so a change in selling prices cannot appear in it. It only reflects the shift in proportions: tents (budget price 250) fell from 40% to 36.2% of the units sold, sleeping bags (120) rose from 60% to 63.8%: T (3,800 − 4,200) × 250 = −100,000 €; S (6,700 − 6,300) × 120 = +48,000 € → −52,000 €. The lower price of sleeping bags (115 vs 120) is captured by the price sub-variance: −5 × 6,700 = −33,500 € on S.",
     "case": "alpenstein",
     "basis": [
       {
@@ -251,6 +409,60 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 4,000 T × 250 + 6,000 S × 120 = 1,000,000 + 720,000 = 1,720,000 €",
+          "Actual: 3,800 T × 260 + 6,700 S × 115 = 988,000 + 770,500 = 1,758,500 €"
+        ],
+        "result": "Overall sales variance = +38,500 € (fav., +2.2% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: T 4,000 / 10,000 = 40%, S 60%. Actual total volume: 10,500 units (+5% vs 10,000).",
+        "lines": [
+          "Budget-mix quantities: T 10,500 × 40% = 4,200; S 10,500 × 60% = 6,300",
+          "T: (4,200 − 4,000) × 250 = +50,000",
+          "S: (6,300 − 6,000) × 120 = +36,000"
+        ],
+        "result": "Volume sub-variance = +86,000 € (fav.) = 223% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: T 36.2% (budget 40%), S 63.8% (budget 60%). T has the higher budgeted price (250 vs 120), so a higher share of T makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "T: (3,800 − 4,200) × 250 = −100,000",
+          "S: (6,700 − 6,300) × 120 = +48,000"
+        ],
+        "result": "Mix sub-variance = −52,000 € (unfav.), i.e. −3.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "T: (260 − 250) × 3,800 = +38,000",
+          "S: (115 − 120) × 6,700 = −33,500",
+          "Check: volume +86,000 + mix −52,000 + price +4,500 = +38,500 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = +4,500 € (fav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "Check which prices enter each formula: the mix uses budgeted prices only; the price sub-variance uses actual − budgeted price.",
+        "lines": [
+          "Mix: T (3,800 − 4,200) × 250 + S (6,700 − 6,300) × 120 – no actual price in the formula",
+          "Price on S: (115 − 120) × 6,700 = −33,500 €",
+          "Even if sleeping bags had been sold at 120 €, the mix would still be −52,000 €"
+        ],
+        "result": "The lower price of sleeping bags explains the price sub-variance on S, not the mix → false."
+      }
+    ],
+    "pitfalls": [
+      "Merging the two effects because both are unfavourable and both concern sleeping bags – they measure different things",
+      "Valuing the mix at actual prices (260 / 115)"
     ]
   },
   {
@@ -262,7 +474,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The change in the mix of products sold is the main factor in the raw material cost variance of tents and its effect compensates that of the increase in the quantity of fabric used per tent.",
     "answer": true,
-    "explanation": "True. Material cost variance for tents: 135,470 − 144,000 = −8,530 € (fav.). Sub-variances (positive = unfavourable): volume 200 × 3 × 12 = +7,200, mix (3,800 − 4,200) × 3 × 12 = −14,400, yield 3,800 × (3.1 − 3) × 12 = +4,560, price 3,800 × 3.1 × (11.5 − 12) = −5,890. The mix (−14,400 €) is the largest and more than compensates the unfavourable yield (+4,560 €).",
+    "explanation": "True. For tents, the material cost is −8,530 € below budget (135,470 vs 144,000). Sub-variances: volume +7,200, mix −14,400, yield +4,560, price −5,890. Fewer tents were produced than the budget mix would imply (3,800 vs 4,200), so less fabric was needed: the mix is the largest sub-variance in absolute value and on its own more than offsets the extra 0.1 kg of fabric per tent (+4,560 €).",
     "case": "alpenstein",
     "basis": [
       {
@@ -270,6 +482,112 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q4 (material sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "T budget: 4,000 × 3 kg × 12 € = 144,000 €",
+          "T actual: 3,800 × 3.1 kg × 11.5 € = 135,470 €",
+          "S budget: 6,000 × 1.5 kg × 20 € = 180,000 €",
+          "S actual: 6,700 × 1.45 kg × 21 € = 204,015 €"
+        ],
+        "result": "T: −8,530 € (fav.); S: +24,015 € (unfav.); total +15,485 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: T 4,200, S 6,300 (10,500 units × budget mix 40% / 60%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (4,200 − 4,000) × 3 × 12 = +7,200 (unfav.)",
+          "S: (6,300 − 6,000) × 1.5 × 20 = +9,000 (unfav.)"
+        ],
+        "result": "Total volume = +16,200 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (3,800 − 4,200) × 3 × 12 = −14,400 (fav.)",
+          "S: (6,700 − 6,300) × 1.5 × 20 = +12,000 (unfav.)"
+        ],
+        "result": "Total mix = −2,400 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "T: 3,800 × (3.1 − 3) × 12 = +4,560 (unfav.)",
+          "S: 6,700 × (1.45 − 1.5) × 20 = −6,700 (fav.)"
+        ],
+        "result": "Total yield = −2,140 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "T: 3,800 × 3.1 × (11.5 − 12) = −5,890 (fav.)",
+          "S: 6,700 × 1.45 × (21 − 20) = +9,715 (unfav.)"
+        ],
+        "result": "Total price = +3,825 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "T",
+            "S",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+7,200",
+              "+9,000",
+              "+16,200"
+            ],
+            [
+              "Mix",
+              "−14,400",
+              "+12,000",
+              "−2,400"
+            ],
+            [
+              "Yield",
+              "+4,560",
+              "−6,700",
+              "−2,140"
+            ],
+            [
+              "Price",
+              "−5,890",
+              "+9,715",
+              "+3,825"
+            ],
+            [
+              "Total",
+              "−8,530",
+              "+24,015",
+              "+15,485"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "Two conditions must both hold: (1) the mix is the largest sub-variance of this product in absolute value; (2) on its own it offsets the unfavourable variance named in the statement. Here the unfavourable variance is the yield (3.1 kg instead of 3 kg per tent).",
+        "lines": [
+          "|−14,400| > |+7,200| > |−5,890| > |+4,560| → the mix is the main factor",
+          "Mix + yield: −14,400 + 4,560 = −9,840 € → the extra fabric is more than compensated"
+        ],
+        "result": "Both conditions hold → true."
+      }
+    ],
+    "pitfalls": [
+      "Confusing 'quantity of fabric used per tent' (yield) with 'cost per kg' (price)",
+      "Treating the negative mix variance as unfavourable – for costs, negative = favourable"
     ]
   },
   {
@@ -281,7 +599,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "When we look at the variances on the cost of raw material overall (Total T+S), the yield variance compensates the price variance.",
     "answer": false,
-    "explanation": "False. Total yield variance = +4,560 − 6,700 = −2,140 € (fav.); total price variance = −5,890 + 9,715 = +3,825 € (unfav.). The favourable yield offsets only part of the price variance.",
+    "explanation": "False. Overall (T+S), the yield variance is favourable: tents use 0.1 kg more per unit (+4,560 €), sleeping bags 0.05 kg less (−6,700 €) → −2,140 €. The price variance is unfavourable: cheaper fabric for tents (−5,890 €), but more expensive fabric for sleeping bags (+9,715 €) → +3,825 €. The favourable yield covers only about 56% of the price variance, so it does not compensate it.",
     "case": "alpenstein",
     "basis": [
       {
@@ -289,6 +607,113 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q4 (material sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "T budget: 4,000 × 3 kg × 12 € = 144,000 €",
+          "T actual: 3,800 × 3.1 kg × 11.5 € = 135,470 €",
+          "S budget: 6,000 × 1.5 kg × 20 € = 180,000 €",
+          "S actual: 6,700 × 1.45 kg × 21 € = 204,015 €"
+        ],
+        "result": "T: −8,530 € (fav.); S: +24,015 € (unfav.); total +15,485 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: T 4,200, S 6,300 (10,500 units × budget mix 40% / 60%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (4,200 − 4,000) × 3 × 12 = +7,200 (unfav.)",
+          "S: (6,300 − 6,000) × 1.5 × 20 = +9,000 (unfav.)"
+        ],
+        "result": "Total volume = +16,200 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (3,800 − 4,200) × 3 × 12 = −14,400 (fav.)",
+          "S: (6,700 − 6,300) × 1.5 × 20 = +12,000 (unfav.)"
+        ],
+        "result": "Total mix = −2,400 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "T: 3,800 × (3.1 − 3) × 12 = +4,560 (unfav.)",
+          "S: 6,700 × (1.45 − 1.5) × 20 = −6,700 (fav.)"
+        ],
+        "result": "Total yield = −2,140 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "T: 3,800 × 3.1 × (11.5 − 12) = −5,890 (fav.)",
+          "S: 6,700 × 1.45 × (21 − 20) = +9,715 (unfav.)"
+        ],
+        "result": "Total price = +3,825 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "T",
+            "S",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+7,200",
+              "+9,000",
+              "+16,200"
+            ],
+            [
+              "Mix",
+              "−14,400",
+              "+12,000",
+              "−2,400"
+            ],
+            [
+              "Yield",
+              "+4,560",
+              "−6,700",
+              "−2,140"
+            ],
+            [
+              "Price",
+              "−5,890",
+              "+9,715",
+              "+3,825"
+            ],
+            [
+              "Total",
+              "−8,530",
+              "+24,015",
+              "+15,485"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "Add up each sub-variance over both products, then compare the two totals.",
+        "lines": [
+          "Yield: +4,560 − 6,700 = −2,140 € (fav.)",
+          "Price: −5,890 + 9,715 = +3,825 € (unfav.)",
+          "Yield + price = +1,685 € → still unfavourable"
+        ],
+        "result": "|−2,140| < |+3,825| → the yield does not compensate the price → false."
+      }
+    ],
+    "pitfalls": [
+      "Looking at tents only, where price and yield have the opposite signs",
+      "Comparing signed numbers (−2,140 < 3,825) without checking which one is favourable"
     ]
   },
   {
@@ -300,7 +725,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "Among all the sub-variances on the cost of raw material and per product (T and S), the most unfavourable one is the mix variance related to the production of sleeping bags.",
     "answer": true,
-    "explanation": "True. Sleeping bags: volume 300 × 1.5 × 20 = +9,000, mix (6,700 − 6,300) × 1.5 × 20 = +12,000, yield 6,700 × (1.45 − 1.5) × 20 = −6,700, price 6,700 × 1.45 × (21 − 20) = +9,715. For tents the most unfavourable is the volume variance (+7,200). The mix variance on S (+12,000 €) is therefore the most unfavourable.",
+    "explanation": "True. Sleeping bags were produced in a higher proportion than the budget mix (6,700 vs 6,300), each needing 1.5 kg at 20 €: mix variance +12,000 € (unfav.). That is the largest unfavourable sub-variance: price S +9,715, volume S +9,000, volume T +7,200 and yield T +4,560 are all smaller; the other three sub-variances are favourable.",
     "case": "alpenstein",
     "basis": [
       {
@@ -308,6 +733,112 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q4 (material sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "T budget: 4,000 × 3 kg × 12 € = 144,000 €",
+          "T actual: 3,800 × 3.1 kg × 11.5 € = 135,470 €",
+          "S budget: 6,000 × 1.5 kg × 20 € = 180,000 €",
+          "S actual: 6,700 × 1.45 kg × 21 € = 204,015 €"
+        ],
+        "result": "T: −8,530 € (fav.); S: +24,015 € (unfav.); total +15,485 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: T 4,200, S 6,300 (10,500 units × budget mix 40% / 60%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (4,200 − 4,000) × 3 × 12 = +7,200 (unfav.)",
+          "S: (6,300 − 6,000) × 1.5 × 20 = +9,000 (unfav.)"
+        ],
+        "result": "Total volume = +16,200 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (3,800 − 4,200) × 3 × 12 = −14,400 (fav.)",
+          "S: (6,700 − 6,300) × 1.5 × 20 = +12,000 (unfav.)"
+        ],
+        "result": "Total mix = −2,400 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "T: 3,800 × (3.1 − 3) × 12 = +4,560 (unfav.)",
+          "S: 6,700 × (1.45 − 1.5) × 20 = −6,700 (fav.)"
+        ],
+        "result": "Total yield = −2,140 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "T: 3,800 × 3.1 × (11.5 − 12) = −5,890 (fav.)",
+          "S: 6,700 × 1.45 × (21 − 20) = +9,715 (unfav.)"
+        ],
+        "result": "Total price = +3,825 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "T",
+            "S",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+7,200",
+              "+9,000",
+              "+16,200"
+            ],
+            [
+              "Mix",
+              "−14,400",
+              "+12,000",
+              "−2,400"
+            ],
+            [
+              "Yield",
+              "+4,560",
+              "−6,700",
+              "−2,140"
+            ],
+            [
+              "Price",
+              "−5,890",
+              "+9,715",
+              "+3,825"
+            ],
+            [
+              "Total",
+              "−8,530",
+              "+24,015",
+              "+15,485"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "List all eight sub-variances (four per product) and rank the unfavourable (positive) ones.",
+        "lines": [
+          "Unfavourable: mix S +12,000; price S +9,715; volume S +9,000; volume T +7,200; yield T +4,560",
+          "Favourable: mix T −14,400; yield S −6,700; price T −5,890"
+        ],
+        "result": "The mix on sleeping bags (+12,000 €) is the most unfavourable → true."
+      }
+    ],
+    "pitfalls": [
+      "Picking the largest amount (mix T −14,400) – it is favourable",
+      "Comparing only yield and price and forgetting volume and mix"
     ]
   },
   {
@@ -319,7 +850,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "With regards to the production cost of tents, the favourable price variance does not offset the unfavourable yield variance.",
     "answer": false,
-    "explanation": "False. Tents: price variance 3,800 × 3.1 × (11.5 − 12) = −5,890 € (fav.) vs yield variance +4,560 € (unfav.) – the price variance more than offsets it.",
+    "explanation": "False. For tents, the fabric became cheaper (11.5 € vs 12 € per kg): price variance 3,800 × 3.1 × (−0.5) = −5,890 € (fav.). More fabric was used per tent (3.1 vs 3 kg): yield variance 3,800 × 0.1 × 12 = +4,560 € (unfav.). The price saving is larger than the yield loss, so it does offset it (net −1,330 €).",
     "case": "alpenstein",
     "basis": [
       {
@@ -327,6 +858,111 @@
         "source": "Eigene Aufgabe",
         "ref": "im Stil des Mock up exam, Part 3 – Q4 (material sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "T budget: 4,000 × 3 kg × 12 € = 144,000 €",
+          "T actual: 3,800 × 3.1 kg × 11.5 € = 135,470 €",
+          "S budget: 6,000 × 1.5 kg × 20 € = 180,000 €",
+          "S actual: 6,700 × 1.45 kg × 21 € = 204,015 €"
+        ],
+        "result": "T: −8,530 € (fav.); S: +24,015 € (unfav.); total +15,485 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: T 4,200, S 6,300 (10,500 units × budget mix 40% / 60%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (4,200 − 4,000) × 3 × 12 = +7,200 (unfav.)",
+          "S: (6,300 − 6,000) × 1.5 × 20 = +9,000 (unfav.)"
+        ],
+        "result": "Total volume = +16,200 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "T: (3,800 − 4,200) × 3 × 12 = −14,400 (fav.)",
+          "S: (6,700 − 6,300) × 1.5 × 20 = +12,000 (unfav.)"
+        ],
+        "result": "Total mix = −2,400 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "T: 3,800 × (3.1 − 3) × 12 = +4,560 (unfav.)",
+          "S: 6,700 × (1.45 − 1.5) × 20 = −6,700 (fav.)"
+        ],
+        "result": "Total yield = −2,140 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "T: 3,800 × 3.1 × (11.5 − 12) = −5,890 (fav.)",
+          "S: 6,700 × 1.45 × (21 − 20) = +9,715 (unfav.)"
+        ],
+        "result": "Total price = +3,825 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "T",
+            "S",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+7,200",
+              "+9,000",
+              "+16,200"
+            ],
+            [
+              "Mix",
+              "−14,400",
+              "+12,000",
+              "−2,400"
+            ],
+            [
+              "Yield",
+              "+4,560",
+              "−6,700",
+              "−2,140"
+            ],
+            [
+              "Price",
+              "−5,890",
+              "+9,715",
+              "+3,825"
+            ],
+            [
+              "Total",
+              "−8,530",
+              "+24,015",
+              "+15,485"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "Compare the favourable price variance with the unfavourable yield variance of tents.",
+        "lines": [
+          "Price T −5,890 + yield T +4,560 = −1,330 € → net favourable"
+        ],
+        "result": "|−5,890| > |+4,560| → the price variance does offset the yield → the statement ('does not offset') is false."
+      }
+    ],
+    "pitfalls": [
+      "Overlooking the negation 'does not offset'",
+      "Computing the price variance with budget kg (3,800 × 3 × −0.5 = −5,700) – the price variance uses the actual kg consumed"
     ]
   }
 ]

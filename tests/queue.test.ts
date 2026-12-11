@@ -14,6 +14,8 @@ const pool: Question[] = Array.from({ length: 40 }, (_, i) => ({
   statement: `Statement ${i}`,
   answer: true,
   explanation: "",
+  steps: [],
+  pitfalls: [],
   paperOnly: false,
   extra: false,
   original: false,

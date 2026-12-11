@@ -540,8 +540,8 @@ export function Explanation({
   partial?: number;
   /** richtige Antwort, die bei falscher Antwort im Kopf genannt wird (z. B. „True“) */
   answer?: string;
-  /** Multiple Choice mit Lösungsweg: Schritte unter der Erklärung */
-  q?: MCQuestion;
+  /** Multiple Choice oder Wahr/Falsch mit Lösungsweg: Schritte unter der Erklärung */
+  q?: MCQuestion | TFQuestion;
 }) {
   return (
     <motion.div
@@ -555,7 +555,7 @@ export function Explanation({
       <p className={cn("flex items-center gap-2 font-semibold", correct ? "text-good" : "text-bad")}>
         {correct ? <CheckCircle2 className="size-5" /> : <X className="size-5" />}
         {correct ? "Richtig!" : answer ? `Nicht ganz – richtig ist „${answer}“.` : "Nicht ganz."}
-        {partial !== undefined && !correct && !q?.single && (
+        {partial !== undefined && !correct && !(q?.type === "mc" && q.single) && (
           <span className="text-sm font-normal text-ink-2">
             {Math.round(partial * 100)} % der Optionen richtig beurteilt
           </span>

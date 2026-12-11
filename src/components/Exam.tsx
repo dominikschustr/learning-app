@@ -737,6 +737,14 @@ function ReviewItem({
               <TFView q={q} value={a?.kind === "tf" ? a.value : null} revealed context={context} />
               {a?.kind !== "tf" || a.value === null ? <p className="mt-3 text-sm text-bad">Nicht beantwortet.</p> : null}
               {q.explanation && <FormulaText text={q.explanation} className="mt-4 block text-sm leading-relaxed text-ink-2" />}
+              {q.steps.length > 0 && (
+                <details className="mt-4 rounded-2xl border border-line bg-surface p-4" open>
+                  <summary className="cursor-pointer text-sm font-semibold">Lösungsweg</summary>
+                  <div className="mt-3">
+                    <SolutionSteps steps={q.steps} pitfalls={q.pitfalls} />
+                  </div>
+                </details>
+              )}
             </>
           )}
           {q.type === "short" && (

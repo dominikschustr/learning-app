@@ -201,6 +201,7 @@ export const TFQuestionSchema = z.object({
   statement: z.string().min(1),
   answer: z.boolean(),
   explanation: z.string().default(""),
+  ...solution,
 });
 
 export const ShortQuestionSchema = z.object({

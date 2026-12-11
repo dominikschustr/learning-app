@@ -178,7 +178,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The change in the sales mix explains an increase in sales revenues by more than 3%, in comparison to the budget",
     "answer": false,
-    "explanation": "False. Mix sub-variance = +23,575 € (fav.). Actual sales are 3.1% higher than budget (+69,915 €), but the mix is not the main cause: it accounts for 34% of the total sales variance, whereas the volume sub-variance (+57,000 €) accounts for 82%.",
+    "explanation": "False. The +3.1% is the overall sales variance (+69,915 € on a budget of 2,280,000 €), not the mix effect. Isolated at budgeted prices, the mix sub-variance is only +23,575 €, i.e. +1.0% of the budget (34% of the overall variance). Most of the increase comes from the volume sub-variance (+57,000 €, +2.5%), while the lower price of A costs −10,660 € overall.",
     "case": "division-ab",
     "basis": [
       {
@@ -186,6 +186,59 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 3,000 A × 410 + 2,000 B × 525 = 1,230,000 + 1,050,000 = 2,280,000 €",
+          "Actual: 2,870 A × 400 + 2,255 B × 533 = 1,148,000 + 1,201,915 = 2,349,915 €"
+        ],
+        "result": "Overall sales variance = +69,915 € (fav., +3.1% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: A 3,000 / 5,000 = 60%, B 40%. Actual total volume: 5,125 units (+2.5% vs 5,000).",
+        "lines": [
+          "Budget-mix quantities: A 5,125 × 60% = 3,075; B 5,125 × 40% = 2,050",
+          "A: (3,075 − 3,000) × 410 = +30,750",
+          "B: (2,050 − 2,000) × 525 = +26,250"
+        ],
+        "result": "Volume sub-variance = +57,000 € (fav.) = 82% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: A 56% (budget 60%), B 44% (budget 40%). B has the higher budgeted price (525 vs 410), so a higher share of B makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "A: (2,870 − 3,075) × 410 = −84,050",
+          "B: (2,255 − 2,050) × 525 = +107,625"
+        ],
+        "result": "Mix sub-variance = +23,575 € (fav.), i.e. +1.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "A: (400 − 410) × 2,870 = −28,700",
+          "B: (533 − 525) × 2,255 = +18,040",
+          "Check: volume +57,000 + mix +23,575 + price −10,660 = +69,915 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = −10,660 € (unfav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "The statement attributes more than 3% of revenue growth to the mix. Compare the mix sub-variance – not the overall variance – with the budgeted revenue.",
+        "lines": [
+          "Mix effect: +23,575 / 2,280,000 = +1.0%",
+          "Overall: +69,915 / 2,280,000 = +3.1% = volume +2.5% + mix +1.0% − price 0.5%"
+        ],
+        "result": "The mix explains +1.0%, not more than 3% → false."
+      }
+    ],
+    "pitfalls": [
+      "Reading the overall variance (+3.1%) as if it were the mix effect",
+      "Measuring the mix against the overall variance (34%) instead of against the budgeted revenue, as the statement asks"
     ]
   },
   {
@@ -197,7 +250,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The change in the sales mix is favourable, because the overall volumes sold have increased by 2.5% in comparison to the budget",
     "answer": false,
-    "explanation": "False. The +2.5% in total volume drives the volume sub-variance, not the mix sub-variance. The mix is favourable because product B, which has the higher budgeted price (525 vs 410), represents a larger share of actual sales (44% vs 40%).",
+    "explanation": "False. The mix is favourable, but not for that reason. The +2.5% in total volume (5,125 vs 5,000 units) is what the volume sub-variance measures (+57,000 €); the mix sub-variance holds the total volume constant and only looks at the proportions. The mix is favourable because B, the product with the higher budgeted price (525 vs 410), rose from 40% to 44% of the units sold: +23,575 €.",
     "case": "division-ab",
     "basis": [
       {
@@ -205,6 +258,59 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 3,000 A × 410 + 2,000 B × 525 = 1,230,000 + 1,050,000 = 2,280,000 €",
+          "Actual: 2,870 A × 400 + 2,255 B × 533 = 1,148,000 + 1,201,915 = 2,349,915 €"
+        ],
+        "result": "Overall sales variance = +69,915 € (fav., +3.1% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: A 3,000 / 5,000 = 60%, B 40%. Actual total volume: 5,125 units (+2.5% vs 5,000).",
+        "lines": [
+          "Budget-mix quantities: A 5,125 × 60% = 3,075; B 5,125 × 40% = 2,050",
+          "A: (3,075 − 3,000) × 410 = +30,750",
+          "B: (2,050 − 2,000) × 525 = +26,250"
+        ],
+        "result": "Volume sub-variance = +57,000 € (fav.) = 82% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: A 56% (budget 60%), B 44% (budget 40%). B has the higher budgeted price (525 vs 410), so a higher share of B makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "A: (2,870 − 3,075) × 410 = −84,050",
+          "B: (2,255 − 2,050) × 525 = +107,625"
+        ],
+        "result": "Mix sub-variance = +23,575 € (fav.), i.e. +1.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "A: (400 − 410) × 2,870 = −28,700",
+          "B: (533 − 525) × 2,255 = +18,040",
+          "Check: volume +57,000 + mix +23,575 + price −10,660 = +69,915 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = −10,660 € (unfav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "Right sign, wrong cause. Volume and mix are separated precisely so that the total quantity and the proportions can be analysed independently.",
+        "lines": [
+          "Total volume 5,125 vs 5,000 → +2.5% → volume sub-variance +57,000 €",
+          "Share of B 44% vs 40%; budget price B 525 > A 410 → mix sub-variance +23,575 €"
+        ],
+        "result": "Favourable mix ✓, but the reason given (higher total volume) belongs to the volume sub-variance → false."
+      }
+    ],
+    "pitfalls": [
+      "Accepting the statement because the sign is right – in a true/false justification the cause must be right too",
+      "Mixing up the volume effect (how much is sold in total) with the mix effect (in which proportions)"
     ]
   },
   {
@@ -216,7 +322,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The favourable volume sub-variance explains more than 80% of the overall variance in sales revenue, in comparison to the budget",
     "answer": true,
-    "explanation": "True. Volume sub-variance = 57,000 €; total sales variance = 69,915 € → 81.5% of the total.",
+    "explanation": "True. The volume sub-variance values the 125 extra units at the budget mix (60% A / 40% B) and at budgeted prices: 75 × 410 + 50 × 525 = +57,000 €. Divided by the overall sales variance of +69,915 €, that is 81.5% – just above 80%. The rest comes from the favourable mix (+23,575 €), partly offset by the unfavourable price (−10,660 €).",
     "case": "division-ab",
     "basis": [
       {
@@ -224,6 +330,58 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 3,000 A × 410 + 2,000 B × 525 = 1,230,000 + 1,050,000 = 2,280,000 €",
+          "Actual: 2,870 A × 400 + 2,255 B × 533 = 1,148,000 + 1,201,915 = 2,349,915 €"
+        ],
+        "result": "Overall sales variance = +69,915 € (fav., +3.1% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: A 3,000 / 5,000 = 60%, B 40%. Actual total volume: 5,125 units (+2.5% vs 5,000).",
+        "lines": [
+          "Budget-mix quantities: A 5,125 × 60% = 3,075; B 5,125 × 40% = 2,050",
+          "A: (3,075 − 3,000) × 410 = +30,750",
+          "B: (2,050 − 2,000) × 525 = +26,250"
+        ],
+        "result": "Volume sub-variance = +57,000 € (fav.) = 82% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: A 56% (budget 60%), B 44% (budget 40%). B has the higher budgeted price (525 vs 410), so a higher share of B makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "A: (2,870 − 3,075) × 410 = −84,050",
+          "B: (2,255 − 2,050) × 525 = +107,625"
+        ],
+        "result": "Mix sub-variance = +23,575 € (fav.), i.e. +1.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "A: (400 − 410) × 2,870 = −28,700",
+          "B: (533 − 525) × 2,255 = +18,040",
+          "Check: volume +57,000 + mix +23,575 + price −10,660 = +69,915 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = −10,660 € (unfav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "Compare the volume sub-variance with the overall sales variance (both from the steps above).",
+        "lines": [
+          "57,000 / 69,915 = 0.815 → 81.5%"
+        ],
+        "result": "81.5% > 80% → true."
+      }
+    ],
+    "pitfalls": [
+      "Computing the volume variance with actual quantities per product: (2,870 − 3,000) × 410 + (2,255 − 2,000) × 525 = +80,575 € – that is volume and mix together (115%)",
+      "Dividing by the budgeted revenue instead of by the overall variance"
     ]
   },
   {
@@ -235,7 +393,7 @@
     "instruction": "Q3: Calculate the sales sub-variances and select the correct proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The favourable sales mix sub-variance, is explained by the increase in the actual selling price of product B, in comparison to the budget.",
     "answer": false,
-    "explanation": "False. The increase in the actual selling price of product B (533 vs 525) impacts the price sub-variance (+18,040 € on B), not the mix sub-variance, which is computed at budgeted prices.",
+    "explanation": "False. The mix sub-variance is valued at budgeted prices, so a change in the selling price cannot affect it. B's higher price (533 vs 525) appears in the price sub-variance: 8 × 2,255 = +18,040 €. The mix is favourable for a different reason: B, the product with the higher budgeted price, represents 44% of the units sold instead of 40% (+23,575 €).",
     "case": "division-ab",
     "basis": [
       {
@@ -243,6 +401,60 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q3 (sales sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall sales variance",
+        "why": "Actual revenue − budgeted revenue. For revenues a positive variance is favourable.",
+        "lines": [
+          "Budget: 3,000 A × 410 + 2,000 B × 525 = 1,230,000 + 1,050,000 = 2,280,000 €",
+          "Actual: 2,870 A × 400 + 2,255 B × 533 = 1,148,000 + 1,201,915 = 2,349,915 €"
+        ],
+        "result": "Overall sales variance = +69,915 € (fav., +3.1% of the budget)"
+      },
+      {
+        "title": "Volume sub-variance (actual total volume, budget mix, budget prices)",
+        "why": "Question answered: what if we had sold the actual total quantity, but in the budgeted proportions and at budgeted prices? Budget mix: A 3,000 / 5,000 = 60%, B 40%. Actual total volume: 5,125 units (+2.5% vs 5,000).",
+        "lines": [
+          "Budget-mix quantities: A 5,125 × 60% = 3,075; B 5,125 × 40% = 2,050",
+          "A: (3,075 − 3,000) × 410 = +30,750",
+          "B: (2,050 − 2,000) × 525 = +26,250"
+        ],
+        "result": "Volume sub-variance = +57,000 € (fav.) = 82% of the overall variance"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities, budget prices)",
+        "why": "Only the shift between products is measured, valued at budgeted prices – a change in selling prices can never show up here. Actual mix: A 56% (budget 60%), B 44% (budget 40%). B has the higher budgeted price (525 vs 410), so a higher share of B makes the mix favourable, a lower share unfavourable.",
+        "lines": [
+          "A: (2,870 − 3,075) × 410 = −84,050",
+          "B: (2,255 − 2,050) × 525 = +107,625"
+        ],
+        "result": "Mix sub-variance = +23,575 € (fav.), i.e. +1.0% of the budgeted revenue"
+      },
+      {
+        "title": "Price sub-variance (actual prices vs budget prices, actual quantities)",
+        "why": "(Actual price − budget price) × actual quantity sold, product by product.",
+        "lines": [
+          "A: (400 − 410) × 2,870 = −28,700",
+          "B: (533 − 525) × 2,255 = +18,040",
+          "Check: volume +57,000 + mix +23,575 + price −10,660 = +69,915 = overall variance ✓"
+        ],
+        "result": "Price sub-variance = −10,660 € (unfav.)"
+      },
+      {
+        "title": "Check the statement",
+        "why": "Check which prices enter each formula: volume and mix use budgeted prices only; actual prices appear only in the price sub-variance.",
+        "lines": [
+          "Mix: A (2,870 − 3,075) × 410 + B (2,255 − 2,050) × 525 – no actual price in the formula",
+          "Price on B: (533 − 525) × 2,255 = +18,040 €",
+          "Even if B had been sold at 525 €, the mix would still be +23,575 €"
+        ],
+        "result": "B's price increase explains the price sub-variance on B, not the mix → false."
+      }
+    ],
+    "pitfalls": [
+      "Reasoning 'B became more expensive, so the mix is better' – the mix compares quantities only",
+      "Valuing the mix at actual prices (400 / 533), which mixes the price effect into it"
     ]
   },
   {
@@ -254,7 +466,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "The change in the mix of products sold is the main factor in the raw material cost variance of Product A and its effect compensates that of the increase in the per kilogram cost of raw material used.",
     "answer": true,
-    "explanation": "True. Material cost variance for A = −5,136 € (fav.). The mix sub-variance for A (−13,530 €, fav.) is the largest one and more than compensates the unfavourable price variance of A (+12,054 €).",
+    "explanation": "True. For A, the material cost is −5,136 € below budget (192,864 vs 198,000). Sub-variances: volume +4,950, mix −13,530, yield −8,610, price +12,054. Fewer units of A were produced than the budget mix would imply (2,870 vs 3,075), so less material was needed: the mix is the largest sub-variance in absolute value and on its own more than offsets the higher cost per kg (32 € vs 30 €).",
     "case": "division-ab",
     "basis": [
       {
@@ -262,6 +474,112 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q4 (raw material cost sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "A budget: 3,000 × 2.2 kg × 30 € = 198,000 €",
+          "A actual: 2,870 × 2.1 kg × 32 € = 192,864 €",
+          "B budget: 2,000 × 4 kg × 25 € = 200,000 €",
+          "B actual: 2,255 × 4.1 kg × 24 € = 221,892 €"
+        ],
+        "result": "A: −5,136 € (fav.); B: +21,892 € (unfav.); total +16,756 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: A 3,075, B 2,050 (5,125 units × budget mix 60% / 40%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (3,075 − 3,000) × 2.2 × 30 = +4,950 (unfav.)",
+          "B: (2,050 − 2,000) × 4 × 25 = +5,000 (unfav.)"
+        ],
+        "result": "Total volume = +9,950 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (2,870 − 3,075) × 2.2 × 30 = −13,530 (fav.)",
+          "B: (2,255 − 2,050) × 4 × 25 = +20,500 (unfav.)"
+        ],
+        "result": "Total mix = +6,970 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "A: 2,870 × (2.1 − 2.2) × 30 = −8,610 (fav.)",
+          "B: 2,255 × (4.1 − 4) × 25 = +5,637.5 (unfav.)"
+        ],
+        "result": "Total yield = −2,972.5 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "A: 2,870 × 2.1 × (32 − 30) = +12,054 (unfav.)",
+          "B: 2,255 × 4.1 × (24 − 25) = −9,245.5 (fav.)"
+        ],
+        "result": "Total price = +2,808.5 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "A",
+            "B",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+4,950",
+              "+5,000",
+              "+9,950"
+            ],
+            [
+              "Mix",
+              "−13,530",
+              "+20,500",
+              "+6,970"
+            ],
+            [
+              "Yield",
+              "−8,610",
+              "+5,637.5",
+              "−2,972.5"
+            ],
+            [
+              "Price",
+              "+12,054",
+              "−9,245.5",
+              "+2,808.5"
+            ],
+            [
+              "Total",
+              "−5,136",
+              "+21,892",
+              "+16,756"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "Two conditions must both hold: (1) the mix is the largest sub-variance of this product in absolute value; (2) on its own it offsets the unfavourable variance named in the statement.",
+        "lines": [
+          "|−13,530| > |+12,054| > |−8,610| > |+4,950| → the mix is the main factor",
+          "Mix + price: −13,530 + 12,054 = −1,476 € → the price increase is more than compensated"
+        ],
+        "result": "Both conditions hold → true."
+      }
+    ],
+    "pitfalls": [
+      "Comparing signed values instead of amounts when looking for the 'main factor'",
+      "Treating a negative cost variance as unfavourable – for costs, negative = favourable"
     ]
   },
   {
@@ -273,7 +591,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "When we look at the variances on the cost of raw material overall (Total A+B), the yield variance compensates the price variance.",
     "answer": true,
-    "explanation": "True. Total yield variance ≈ −2,974 € (fav.); total price variance ≈ +2,809 € (unfav.) – the favourable yield more than offsets it.",
+    "explanation": "True. Overall (A+B), the yield variance is −2,972.5 € (fav.): A uses 0.1 kg less per unit (−8,610 €), B 0.1 kg more (+5,637.5 €). The price variance is +2,808.5 € (unfav.): A's material became more expensive (+12,054 €), B's cheaper (−9,245.5 €). The favourable yield is slightly larger and therefore compensates the unfavourable price variance.",
     "case": "division-ab",
     "basis": [
       {
@@ -281,6 +599,113 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q4 (raw material cost sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "A budget: 3,000 × 2.2 kg × 30 € = 198,000 €",
+          "A actual: 2,870 × 2.1 kg × 32 € = 192,864 €",
+          "B budget: 2,000 × 4 kg × 25 € = 200,000 €",
+          "B actual: 2,255 × 4.1 kg × 24 € = 221,892 €"
+        ],
+        "result": "A: −5,136 € (fav.); B: +21,892 € (unfav.); total +16,756 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: A 3,075, B 2,050 (5,125 units × budget mix 60% / 40%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (3,075 − 3,000) × 2.2 × 30 = +4,950 (unfav.)",
+          "B: (2,050 − 2,000) × 4 × 25 = +5,000 (unfav.)"
+        ],
+        "result": "Total volume = +9,950 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (2,870 − 3,075) × 2.2 × 30 = −13,530 (fav.)",
+          "B: (2,255 − 2,050) × 4 × 25 = +20,500 (unfav.)"
+        ],
+        "result": "Total mix = +6,970 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "A: 2,870 × (2.1 − 2.2) × 30 = −8,610 (fav.)",
+          "B: 2,255 × (4.1 − 4) × 25 = +5,637.5 (unfav.)"
+        ],
+        "result": "Total yield = −2,972.5 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "A: 2,870 × 2.1 × (32 − 30) = +12,054 (unfav.)",
+          "B: 2,255 × 4.1 × (24 − 25) = −9,245.5 (fav.)"
+        ],
+        "result": "Total price = +2,808.5 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "A",
+            "B",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+4,950",
+              "+5,000",
+              "+9,950"
+            ],
+            [
+              "Mix",
+              "−13,530",
+              "+20,500",
+              "+6,970"
+            ],
+            [
+              "Yield",
+              "−8,610",
+              "+5,637.5",
+              "−2,972.5"
+            ],
+            [
+              "Price",
+              "+12,054",
+              "−9,245.5",
+              "+2,808.5"
+            ],
+            [
+              "Total",
+              "−5,136",
+              "+21,892",
+              "+16,756"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "Add up each sub-variance over both products, then compare the two totals.",
+        "lines": [
+          "Yield: −8,610 + 5,637.5 = −2,972.5 € (fav.)",
+          "Price: +12,054 − 9,245.5 = +2,808.5 € (unfav.)",
+          "Yield + price = −164 € → net favourable"
+        ],
+        "result": "|−2,972.5| > |+2,808.5| → the yield compensates the price variance → true."
+      }
+    ],
+    "pitfalls": [
+      "Looking at product A only, where the yield (−8,610) does not compensate the price (+12,054)",
+      "Mixing up yield (kg per unit) and price (€ per kg)"
     ]
   },
   {
@@ -292,7 +717,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "Among all the subvariances on the cost of raw material and per product (A and B), the most unfavourable one is the price variance related to the production of A.",
     "answer": false,
-    "explanation": "False. The price variance on A is +12,054 € (unfav.), but the mix variance on B is larger: +20,500 € (unfav.).",
+    "explanation": "False. The price variance on A (+12,054 €) is unfavourable, but it is not the largest one. The mix variance on B is +20,500 €: B was produced in a higher proportion than the budget mix (2,255 vs 2,050 units), each needing 4 kg at 25 €. Ranking of the unfavourable sub-variances: mix B +20,500 > price A +12,054 > yield B +5,637.5 > volume B +5,000 > volume A +4,950.",
     "case": "division-ab",
     "basis": [
       {
@@ -300,6 +725,112 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q4 (raw material cost sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "A budget: 3,000 × 2.2 kg × 30 € = 198,000 €",
+          "A actual: 2,870 × 2.1 kg × 32 € = 192,864 €",
+          "B budget: 2,000 × 4 kg × 25 € = 200,000 €",
+          "B actual: 2,255 × 4.1 kg × 24 € = 221,892 €"
+        ],
+        "result": "A: −5,136 € (fav.); B: +21,892 € (unfav.); total +16,756 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: A 3,075, B 2,050 (5,125 units × budget mix 60% / 40%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (3,075 − 3,000) × 2.2 × 30 = +4,950 (unfav.)",
+          "B: (2,050 − 2,000) × 4 × 25 = +5,000 (unfav.)"
+        ],
+        "result": "Total volume = +9,950 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (2,870 − 3,075) × 2.2 × 30 = −13,530 (fav.)",
+          "B: (2,255 − 2,050) × 4 × 25 = +20,500 (unfav.)"
+        ],
+        "result": "Total mix = +6,970 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "A: 2,870 × (2.1 − 2.2) × 30 = −8,610 (fav.)",
+          "B: 2,255 × (4.1 − 4) × 25 = +5,637.5 (unfav.)"
+        ],
+        "result": "Total yield = −2,972.5 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "A: 2,870 × 2.1 × (32 − 30) = +12,054 (unfav.)",
+          "B: 2,255 × 4.1 × (24 − 25) = −9,245.5 (fav.)"
+        ],
+        "result": "Total price = +2,808.5 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "A",
+            "B",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+4,950",
+              "+5,000",
+              "+9,950"
+            ],
+            [
+              "Mix",
+              "−13,530",
+              "+20,500",
+              "+6,970"
+            ],
+            [
+              "Yield",
+              "−8,610",
+              "+5,637.5",
+              "−2,972.5"
+            ],
+            [
+              "Price",
+              "+12,054",
+              "−9,245.5",
+              "+2,808.5"
+            ],
+            [
+              "Total",
+              "−5,136",
+              "+21,892",
+              "+16,756"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "List all eight sub-variances (four per product) and rank the unfavourable (positive) ones.",
+        "lines": [
+          "Unfavourable: mix B +20,500; price A +12,054; yield B +5,637.5; volume B +5,000; volume A +4,950",
+          "Favourable: mix A −13,530; price B −9,245.5; yield A −8,610"
+        ],
+        "result": "The most unfavourable sub-variance is the mix on B, not the price on A → false."
+      }
+    ],
+    "pitfalls": [
+      "Ranking only the yield and price variances and forgetting volume and mix",
+      "Being confused that B's mix is favourable in sales but unfavourable in material cost – more B sold means more B material consumed"
     ]
   },
   {
@@ -311,7 +842,7 @@
     "instruction": "Q4: Calculate the raw material cost sub-variances and select the right proposition(s). Justify why you consider an answer true/false (4 points)",
     "statement": "With regards to the production cost of product B, the favourable price variance does not offset the unfavourable mix variance.",
     "answer": true,
-    "explanation": "True. Price variance on B = −9,246 € (fav.), not enough to offset the mix variance on B (+20,500 €, unfav.).",
+    "explanation": "True. For B, the cost per kg fell from 25 € to 24 €: price variance −9,245.5 € (fav.). But B was produced in a larger proportion than budgeted (2,255 vs 2,050 at the budget mix), which consumed more material: mix variance +20,500 € (unfav.). The price saving covers less than half of it; together with volume (+5,000) and yield (+5,637.5), B's material cost ends +21,892 € above budget.",
     "case": "division-ab",
     "basis": [
       {
@@ -319,6 +850,111 @@
         "source": "Mock up exam Management Control",
         "ref": "Part 3 – Q4 (raw material cost sub-variances)"
       }
+    ],
+    "steps": [
+      {
+        "title": "Overall raw material cost variance",
+        "why": "Material cost = units produced × kg per unit × cost per kg. For costs, a positive variance (actual > budget) is unfavourable.",
+        "lines": [
+          "A budget: 3,000 × 2.2 kg × 30 € = 198,000 €",
+          "A actual: 2,870 × 2.1 kg × 32 € = 192,864 €",
+          "B budget: 2,000 × 4 kg × 25 € = 200,000 €",
+          "B actual: 2,255 × 4.1 kg × 24 € = 221,892 €"
+        ],
+        "result": "A: −5,136 € (fav.); B: +21,892 € (unfav.); total +16,756 € (unfav.)"
+      },
+      {
+        "title": "Volume sub-variance (budget mix on the actual total volume)",
+        "why": "Same budget-mix quantities as in the sales analysis: A 3,075, B 2,050 (5,125 units × budget mix 60% / 40%). Valued at budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (3,075 − 3,000) × 2.2 × 30 = +4,950 (unfav.)",
+          "B: (2,050 − 2,000) × 4 × 25 = +5,000 (unfav.)"
+        ],
+        "result": "Total volume = +9,950 €"
+      },
+      {
+        "title": "Mix sub-variance (actual quantities vs budget-mix quantities)",
+        "why": "Producing more of a product than its budget-mix share uses more material for that product (unfavourable for it) and less for the other one. Budget kg/unit and budget €/kg.",
+        "lines": [
+          "A: (2,870 − 3,075) × 2.2 × 30 = −13,530 (fav.)",
+          "B: (2,255 − 2,050) × 4 × 25 = +20,500 (unfav.)"
+        ],
+        "result": "Total mix = +6,970 €"
+      },
+      {
+        "title": "Yield sub-variance (kg used per unit)",
+        "why": "Actual quantity × (actual kg/unit − budget kg/unit) × budget €/kg. Measures material efficiency – the responsibility of the plant.",
+        "lines": [
+          "A: 2,870 × (2.1 − 2.2) × 30 = −8,610 (fav.)",
+          "B: 2,255 × (4.1 − 4) × 25 = +5,637.5 (unfav.)"
+        ],
+        "result": "Total yield = −2,972.5 €"
+      },
+      {
+        "title": "Price sub-variance (cost per kg)",
+        "why": "Actual quantity × actual kg/unit × (actual €/kg − budget €/kg). Measures the purchasing price – the responsibility of whoever buys the material.",
+        "lines": [
+          "A: 2,870 × 2.1 × (32 − 30) = +12,054 (unfav.)",
+          "B: 2,255 × 4.1 × (24 − 25) = −9,245.5 (fav.)"
+        ],
+        "result": "Total price = +2,808.5 €"
+      },
+      {
+        "title": "Overview (positive = unfavourable)",
+        "why": "Each column adds up to the overall variance of step 1 – a quick check of the calculation.",
+        "table": {
+          "head": [
+            "Sub-variance",
+            "A",
+            "B",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Volume",
+              "+4,950",
+              "+5,000",
+              "+9,950"
+            ],
+            [
+              "Mix",
+              "−13,530",
+              "+20,500",
+              "+6,970"
+            ],
+            [
+              "Yield",
+              "−8,610",
+              "+5,637.5",
+              "−2,972.5"
+            ],
+            [
+              "Price",
+              "+12,054",
+              "−9,245.5",
+              "+2,808.5"
+            ],
+            [
+              "Total",
+              "−5,136",
+              "+21,892",
+              "+16,756"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check the statement",
+        "why": "Compare the favourable price variance of B with the unfavourable mix variance of B.",
+        "lines": [
+          "Price B −9,245.5 + mix B +20,500 = +11,254.5 € → still unfavourable"
+        ],
+        "result": "|−9,245.5| < |+20,500| → the price variance does not offset the mix → true."
+      }
+    ],
+    "pitfalls": [
+      "Overlooking the negation 'does not offset'",
+      "Mixing up yield (here +0.1 kg per unit of B) with price (−1 € per kg)"
     ]
   },
   {
