@@ -1,1835 +1,1877 @@
 [
-  {
-    "type": "mc",
-    "id": "cf-p6-mc01",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2025/26, MC 1 (reverse split)"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L1",
-        "ref": "Return with a stock split"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "One year ago, you bought 50 shares of Valmont SA at EUR 60 per share. During the year, Valmont did a 2-for-1 stock split (2 new shares for 1 old share). Today the stock trades at EUR 33 and has just paid a dividend of EUR 0.80 per (new) share. Your total return over the year is closest to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "-43.67%",
-        "why": "Wrong. This ignores the split: you now hold 100 shares, not 50."
-      },
-      {
-        "id": "b",
-        "text": "10.00%",
-        "why": "Wrong. 10% = 3,300 / 3,000 − 1 forgets the dividends."
-      },
-      {
-        "id": "c",
-        "text": "11.33%",
-        "why": "Wrong. 11.33% counts the dividend on only 50 shares. After the split you got it on 100 shares."
-      },
-      {
-        "id": "d",
-        "text": "12.67%",
-        "why": "Correct. (100 × 33 + 100 × 0.80) / (50 × 60) − 1 = 3,380 / 3,000 − 1 = 12.67%."
-      },
-      {
-        "id": "e",
-        "text": "13.33%",
-        "why": "Wrong. 13.33% would need a dividend of EUR 1 per share; it was EUR 0.80."
-      },
-      {
-        "id": "f",
-        "text": "None of the proposed alternatives is close to your total return.",
-        "why": "Wrong. The correct value, 12.67%, is among the options."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: a 2-for-1 split turns each old share into 2 new ones (at about half the price), so your 50 shares became 100. You paid 50 × 60 = EUR 3,000. Now you have 100 shares worth 100 × 33 = EUR 3,300, plus dividends of 100 × 0.80 = EUR 80. Total EUR 3,380 → 3,380 / 3,000 − 1 = 12.67%. Remember: after a split, multiply by the NEW number of shares – for both the price and the dividend.",
-    "steps": [
-      {
-        "title": "Shares and value",
-        "lines": [
-          "50 × 2 = 100 shares",
-          "100 × 33 + 100 × 0.80 = 3,380"
-        ]
-      },
-      {
-        "title": "Return",
-        "lines": [
-          "3,380 / 3,000 − 1"
-        ],
-        "result": "R = 12.67%"
-      }
-    ],
-    "pitfalls": [
-      "Ignoring the split: (33 + 0.80) / 60 − 1 = −43.67%.",
-      "Forgetting the dividend (10.00%)."
+ {
+  "type": "mc",
+  "id": "cf-p6-mc01",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2025/26, MC 1 (reverse split)"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L1",
+    "ref": "Return with a stock split"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "One year ago, you bought 50 shares of Valmont SA at EUR 60 per share. During the year, Valmont did a 2-for-1 stock split (2 new shares for 1 old share). Today the stock trades at EUR 33 and has just paid a dividend of EUR 0.80 per (new) share. Your total return over the year is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "-43.67%",
+    "why": "Wrong. This ignores the split: you now hold 100 shares, not 50."
+   },
+   {
+    "id": "b",
+    "text": "10.00%",
+    "why": "Wrong. 10% = 3,300 / 3,000 − 1 forgets the dividends."
+   },
+   {
+    "id": "c",
+    "text": "11.33%",
+    "why": "Wrong. 11.33% counts the dividend on only 50 shares. After the split you got it on 100 shares."
+   },
+   {
+    "id": "d",
+    "text": "12.67%",
+    "why": "Correct. (100 × 33 + 100 × 0.80) / (50 × 60) − 1 = 3,380 / 3,000 − 1 = 12.67%."
+   },
+   {
+    "id": "e",
+    "text": "13.33%",
+    "why": "Wrong. 13.33% would need a dividend of EUR 1 per share; it was EUR 0.80."
+   },
+   {
+    "id": "f",
+    "text": "None of the proposed alternatives is close to your total return.",
+    "why": "Wrong. The correct value, 12.67%, is among the options."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: a 2-for-1 split turns each old share into 2 new ones (at about half the price), so your 50 shares became 100. You paid 50 × 60 = EUR 3,000. Now you have 100 shares worth 100 × 33 = EUR 3,300, plus dividends of 100 × 0.80 = EUR 80. Total EUR 3,380 → 3,380 / 3,000 − 1 = 12.67%. Remember: after a split, multiply by the NEW number of shares – for both the price and the dividend.",
+  "steps": [
+   {
+    "title": "Shares and value",
+    "lines": [
+     "50 × 2 = 100 shares",
+     "100 × 33 + 100 × 0.80 = 3,380"
     ]
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc02",
-    "lecture": "l1",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Annualizing a return"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L1",
-        "ref": "Annualizing a sub-period return"
-      }
+   },
+   {
+    "title": "Return",
+    "lines": [
+     "3,380 / 3,000 − 1"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "A fund earned 4% over the last six months. Assuming the same return in the next six months, its annual return is closest to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "4.00%",
-        "why": "Wrong. 4% is the return of only one half-year."
-      },
-      {
-        "id": "b",
-        "text": "8.00%",
-        "why": "Wrong. 8% = 2 × 4% ignores that in the second half-year you also earn 4% on the first half-year's gain."
-      },
-      {
-        "id": "c",
-        "text": "8.16%",
-        "why": "Correct. 1.04 × 1.04 − 1 = 8.16%."
-      },
-      {
-        "id": "d",
-        "text": "16.99%",
-        "why": "Wrong. 16.99% compounds four periods, but a year has only two half-years."
-      },
-      {
-        "id": "e",
-        "text": "None of the proposed alternatives is close to the annual return.",
-        "why": "Wrong. The correct value, 8.16%, is among the options."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "In plain words: returns compound – in the second half-year you earn 4% not only on your original money but also on the gain from the first half-year. EUR 1 grows to 1.04 after six months and to 1.04 × 1.04 = 1.0816 after a year. So the annual return is 8.16%, slightly more than 2 × 4% = 8%. Remember: to annualize, multiply the growth factors (1 + r), don't add the returns."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc03",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2025/26, MC 2"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L1",
-        "ref": "Arithmetic vs geometric average"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following statements is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "The geometric average of past returns is always higher than their arithmetic average.",
-        "why": "Wrong. It's the other way round: the geometric average is never higher than the arithmetic one."
-      },
-      {
-        "id": "b",
-        "text": "The arithmetic average is the better estimate of an investment's expected return over the next year, while the geometric average better describes its past performance over the whole period.",
-        "why": "Correct. Arithmetic average → best estimate for next year; geometric average → what actually happened over the whole period."
-      },
-      {
-        "id": "c",
-        "text": "If an investment returns +50% one year and −50% the next, its geometric average return is 0%.",
-        "why": "Wrong. EUR 100 → 150 → 75: you lost 25% in total. The geometric average is about −13.4%; only the arithmetic average is 0%."
-      },
-      {
-        "id": "d",
-        "text": "The volatility of a stock measures its average return.",
-        "why": "Wrong. Volatility measures how much returns swing around, not their average."
-      },
-      {
-        "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
-        "why": "Wrong. Statement b is correct."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: there are two ways to average past returns. The arithmetic average just adds the returns and divides – it's the best guess for next year's expected return. The geometric average (CAGR) is the constant yearly rate that would produce the same end result – it describes what really happened. Example: +50% then −50%: arithmetic average 0%, but EUR 100 → 150 → 75, so you lost money; geometric average −13.4%. The geometric average is never higher than the arithmetic one. Remember: arithmetic = forecast; geometric = actual past growth."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc04",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Portfolio volatility with ρ = 0"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Portfolio volatility (two assets)"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Two stocks have volatilities of 20% and 30% and are uncorrelated. A portfolio invests 50% in each. Its volatility is closest to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "25.00%",
-        "why": "Wrong. 25% is the plain weighted average – that's only right if the stocks always move together (correlation +1)."
-      },
-      {
-        "id": "b",
-        "text": "18.03%",
-        "why": "Correct. 0.25 × 0.04 + 0.25 × 0.09 = 0.0325; √0.0325 = 18.03%."
-      },
-      {
-        "id": "c",
-        "text": "13.00%",
-        "why": "Wrong. 13% = 0.20² + 0.30² forgets the weights (0.5²) and is a variance, not a volatility."
-      },
-      {
-        "id": "d",
-        "text": "5.00%",
-        "why": "Wrong. 5% would be the result if the stocks always moved in exactly opposite directions (correlation −1), not 0."
-      },
-      {
-        "id": "e",
-        "text": "3.25%",
-        "why": "Wrong. 3.25% is the variance (0.0325). Take the square root to get the volatility."
-      },
-      {
-        "id": "f",
-        "text": "None of the proposed alternatives is close to the portfolio volatility.",
-        "why": "Wrong. The correct value, 18.03%, is among the options."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: if the stocks don't move together at all (correlation 0), their swings partly cancel, so the portfolio is less risky than the 25% average. Work with variances (volatility squared): portfolio variance = 0.5² × 0.20² + 0.5² × 0.30² = 0.0100 + 0.0225 = 0.0325. Then take the square root to get back to volatility: √0.0325 = 18.03%. Remember: add up the variances (with squared weights), then take the square root.",
-    "pitfalls": [
-      "Reporting the variance (0.0325) as a percentage.",
-      "Averaging the volatilities."
+    "result": "R = 12.67%"
+   }
+  ],
+  "pitfalls": [
+   "Ignoring the split: (33 + 0.80) / 60 − 1 = −43.67%.",
+   "Forgetting the dividend (10.00%)."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc02",
+  "lecture": "l1",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Annualizing a return"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L1",
+    "ref": "Annualizing a sub-period return"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "A fund earned 4% over the last six months. Assuming the same return in the next six months, its annual return is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "4.00%",
+    "why": "Wrong. 4% is the return of only one half-year."
+   },
+   {
+    "id": "b",
+    "text": "8.00%",
+    "why": "Wrong. 8% = 2 × 4% ignores that in the second half-year you also earn 4% on the first half-year's gain."
+   },
+   {
+    "id": "c",
+    "text": "8.16%",
+    "why": "Correct. 1.04 × 1.04 − 1 = 8.16%."
+   },
+   {
+    "id": "d",
+    "text": "16.99%",
+    "why": "Wrong. 16.99% compounds four periods, but a year has only two half-years."
+   },
+   {
+    "id": "e",
+    "text": "None of the proposed alternatives is close to the annual return.",
+    "why": "Wrong. The correct value, 8.16%, is among the options."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: returns compound – in the second half-year you earn 4% not only on your original money but also on the gain from the first half-year. EUR 1 grows to 1.04 after six months and to 1.04 × 1.04 = 1.0816 after a year. So the annual return is 8.16%, slightly more than 2 × 4% = 8%. Remember: to annualize, multiply the growth factors (1 + r), don't add the returns."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc03",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2025/26, MC 2"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L1",
+    "ref": "Arithmetic vs geometric average"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The geometric average of past returns is always higher than their arithmetic average.",
+    "why": "Wrong. It's the other way round: the geometric average is never higher than the arithmetic one."
+   },
+   {
+    "id": "b",
+    "text": "The arithmetic average is the better estimate of an investment's expected return over the next year, while the geometric average better describes its past performance over the whole period.",
+    "why": "Correct. Arithmetic average → best estimate for next year; geometric average → what actually happened over the whole period."
+   },
+   {
+    "id": "c",
+    "text": "If an investment returns +50% one year and −50% the next, its geometric average return is 0%.",
+    "why": "Wrong. EUR 100 → 150 → 75: you lost 25% in total. The geometric average is about −13.4%; only the arithmetic average is 0%."
+   },
+   {
+    "id": "d",
+    "text": "The volatility of a stock measures its average return.",
+    "why": "Wrong. Volatility measures how much returns swing around, not their average."
+   },
+   {
+    "id": "e",
+    "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+    "why": "Wrong. Statement b is correct."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: there are two ways to average past returns. The arithmetic average just adds the returns and divides – it's the best guess for next year's expected return. The geometric average (CAGR) is the constant yearly rate that would produce the same end result – it describes what really happened. Example: +50% then −50%: arithmetic average 0%, but EUR 100 → 150 → 75, so you lost money; geometric average −13.4%. The geometric average is never higher than the arithmetic one. Remember: arithmetic = forecast; geometric = actual past growth."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc04",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Portfolio volatility with ρ = 0"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Portfolio volatility (two assets)"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Two stocks have volatilities of 20% and 30% and are uncorrelated. A portfolio invests 50% in each. Its volatility is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "25.00%",
+    "why": "Wrong. 25% is the plain weighted average – that's only right if the stocks always move together (correlation +1)."
+   },
+   {
+    "id": "b",
+    "text": "18.03%",
+    "why": "Correct. 0.25 × 0.04 + 0.25 × 0.09 = 0.0325; √0.0325 = 18.03%."
+   },
+   {
+    "id": "c",
+    "text": "13.00%",
+    "why": "Wrong. 13% = 0.20² + 0.30² forgets the weights (0.5²) and is a variance, not a volatility."
+   },
+   {
+    "id": "d",
+    "text": "5.00%",
+    "why": "Wrong. 5% would be the result if the stocks always moved in exactly opposite directions (correlation −1), not 0."
+   },
+   {
+    "id": "e",
+    "text": "3.25%",
+    "why": "Wrong. 3.25% is the variance (0.0325). Take the square root to get the volatility."
+   },
+   {
+    "id": "f",
+    "text": "None of the proposed alternatives is close to the portfolio volatility.",
+    "why": "Wrong. The correct value, 18.03%, is among the options."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: if the stocks don't move together at all (correlation 0), their swings partly cancel, so the portfolio is less risky than the 25% average. Work with variances (volatility squared): portfolio variance = 0.5² × 0.20² + 0.5² × 0.30² = 0.0100 + 0.0225 = 0.0325. Then take the square root to get back to volatility: √0.0325 = 18.03%. Remember: add up the variances (with squared weights), then take the square root.",
+  "pitfalls": [
+   "Reporting the variance (0.0325) as a percentage.",
+   "Averaging the volatilities."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc05",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2025/26, MC 3"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Diversification"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "With enough stocks, diversification eliminates both firm-specific and systematic risk.",
+    "why": "Wrong. Market (systematic) risk hits all stocks at once, so it stays however many stocks you hold."
+   },
+   {
+    "id": "b",
+    "text": "In a large, well-diversified portfolio, the volatility is driven mainly by the covariances between the stocks, not by their individual variances.",
+    "why": "Correct. Each stock's own swings average out; what remains is how the stocks move together – the market risk."
+   },
+   {
+    "id": "c",
+    "text": "Adding a stock with a high volatility to a portfolio always increases the portfolio's volatility.",
+    "why": "Wrong. A volatile stock that doesn't move with the rest of the portfolio can actually LOWER its risk."
+   },
+   {
+    "id": "d",
+    "text": "Two stocks with a correlation of zero cannot be combined to reduce risk.",
+    "why": "Wrong. Any correlation below +1 helps. With correlation 0, combining two stocks clearly lowers risk."
+   },
+   {
+    "id": "e",
+    "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+    "why": "Wrong. Statement b is correct."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: in a portfolio of many stocks, each stock's own firm-specific ups and downs hardly matter – they average out. What remains is how the stocks move TOGETHER (their covariances), and that is market risk, which no amount of diversification removes. That's also why a volatile stock can lower portfolio risk if it doesn't move with the rest, and why stocks with zero correlation are great for diversification. Remember: in a big portfolio, only the 'moving together' part of risk survives."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc06",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Target risk on the capital allocation line"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Hitting a target risk or return"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The tangent portfolio has an expected return of 12% and a volatility of 20%. The risk-free rate is 2%, and you can borrow and lend at this rate. You want a volatility of 15%. Which expected return can you achieve at best?",
+  "options": [
+   {
+    "id": "a",
+    "text": "9.00%",
+    "why": "Wrong. 9% = 0.75 × 12% forgets the 2% you earn on the 25% in the safe asset."
+   },
+   {
+    "id": "b",
+    "text": "9.50%",
+    "why": "Correct. 75% in the tangent portfolio: 2% + 0.75 × (12% − 2%) = 9.5%."
+   },
+   {
+    "id": "c",
+    "text": "11.00%",
+    "why": "Wrong. 11% multiplies by the tangent portfolio's full return (12%) instead of its premium (12% − 2%)."
+   },
+   {
+    "id": "d",
+    "text": "12.00%",
+    "why": "Wrong. 12% means 100% in the tangent portfolio – that has 20% volatility, more than the 15% you want."
+   },
+   {
+    "id": "e",
+    "text": "None of the proposed alternatives is close to the expected return.",
+    "why": "Wrong. The correct value, 9.5%, is among the options."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: you mix the best risky portfolio (tangent portfolio) with the safe asset. Risk scales with the share you put into the risky part: to get 15% volatility from a portfolio with 20%, put in 15 / 20 = 75%; the other 25% goes into the safe asset. Expected return = 2% + 0.75 × (12% − 2%) = 2% + 7.5% = 9.5%. Remember: expected return = r_f + share in tangent portfolio × its risk premium.",
+  "steps": [
+   {
+    "title": "Weight",
+    "lines": [
+     "x = σ_target / σ_T = 15 / 20 = 0.75"
     ]
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc05",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2025/26, MC 3"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Diversification"
-      }
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "2% + 0.75 × 10%"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following statements is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "With enough stocks, diversification eliminates both firm-specific and systematic risk.",
-        "why": "Wrong. Market (systematic) risk hits all stocks at once, so it stays however many stocks you hold."
-      },
-      {
-        "id": "b",
-        "text": "In a large, well-diversified portfolio, the volatility is driven mainly by the covariances between the stocks, not by their individual variances.",
-        "why": "Correct. Each stock's own swings average out; what remains is how the stocks move together – the market risk."
-      },
-      {
-        "id": "c",
-        "text": "Adding a stock with a high volatility to a portfolio always increases the portfolio's volatility.",
-        "why": "Wrong. A volatile stock that doesn't move with the rest of the portfolio can actually LOWER its risk."
-      },
-      {
-        "id": "d",
-        "text": "Two stocks with a correlation of zero cannot be combined to reduce risk.",
-        "why": "Wrong. Any correlation below +1 helps. With correlation 0, combining two stocks clearly lowers risk."
-      },
-      {
-        "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
-        "why": "Wrong. Statement b is correct."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: in a portfolio of many stocks, each stock's own firm-specific ups and downs hardly matter – they average out. What remains is how the stocks move TOGETHER (their covariances), and that is market risk, which no amount of diversification removes. That's also why a volatile stock can lower portfolio risk if it doesn't move with the rest, and why stocks with zero correlation are great for diversification. Remember: in a big portfolio, only the 'moving together' part of risk survives."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc06",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Target risk on the capital allocation line"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Hitting a target risk or return"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The tangent portfolio has an expected return of 12% and a volatility of 20%. The risk-free rate is 2%, and you can borrow and lend at this rate. You want a volatility of 15%. Which expected return can you achieve at best?",
-    "options": [
-      {
-        "id": "a",
-        "text": "9.00%",
-        "why": "Wrong. 9% = 0.75 × 12% forgets the 2% you earn on the 25% in the safe asset."
-      },
-      {
-        "id": "b",
-        "text": "9.50%",
-        "why": "Correct. 75% in the tangent portfolio: 2% + 0.75 × (12% − 2%) = 9.5%."
-      },
-      {
-        "id": "c",
-        "text": "11.00%",
-        "why": "Wrong. 11% multiplies by the tangent portfolio's full return (12%) instead of its premium (12% − 2%)."
-      },
-      {
-        "id": "d",
-        "text": "12.00%",
-        "why": "Wrong. 12% means 100% in the tangent portfolio – that has 20% volatility, more than the 15% you want."
-      },
-      {
-        "id": "e",
-        "text": "None of the proposed alternatives is close to the expected return.",
-        "why": "Wrong. The correct value, 9.5%, is among the options."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: you mix the best risky portfolio (tangent portfolio) with the safe asset. Risk scales with the share you put into the risky part: to get 15% volatility from a portfolio with 20%, put in 15 / 20 = 75%; the other 25% goes into the safe asset. Expected return = 2% + 0.75 × (12% − 2%) = 2% + 7.5% = 9.5%. Remember: expected return = r_f + share in tangent portfolio × its risk premium.",
-    "steps": [
-      {
-        "title": "Weight",
-        "lines": [
-          "x = σ_target / σ_T = 15 / 20 = 0.75"
-        ]
-      },
-      {
-        "title": "Expected return",
-        "lines": [
-          "2% + 0.75 × 10%"
-        ],
-        "result": "E = 9.50%"
-      }
+    "result": "E = 9.50%"
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc07",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Separation of the risky portfolio"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Efficient frontier with a risk-free asset"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Investors can borrow and lend at the risk-free rate. Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Whatever their risk aversion, all investors combine the risk-free asset with the same tangent portfolio.",
+    "why": "True statement, so not the answer. Everyone holds the same tangent portfolio – only the amount differs."
+   },
+   {
+    "id": "b",
+    "text": "A more risk-averse investor should choose a different portfolio of risky stocks with lower volatility, rather than holding more of the risk-free asset.",
+    "why": "This is the FALSE statement, so it is the answer. A cautious investor keeps the SAME risky portfolio and simply holds more of the safe asset."
+   },
+   {
+    "id": "c",
+    "text": "The tangent portfolio has the highest Sharpe ratio of all portfolios of risky assets.",
+    "why": "True statement, so not the answer. The tangent portfolio gives the most extra return per unit of risk – the highest Sharpe ratio."
+   },
+   {
+    "id": "d",
+    "text": "Borrowing at the risk-free rate to invest more in the tangent portfolio increases both the expected return and the volatility.",
+    "why": "True statement, so not the answer. Borrowing to invest more than 100% in the tangent portfolio raises both the expected return and the risk."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: when you can borrow and lend at the risk-free rate, there is ONE best risky portfolio for everyone: the tangent portfolio, which gives the most extra return per unit of risk (highest Sharpe ratio). Cautious investors don't switch to a 'safer' risky portfolio – they just hold less of the tangent portfolio and more of the safe asset. Bold investors borrow to hold more of it, which raises both return and risk. Remember: same risky portfolio for everyone; only the amount differs."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc08",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Beta from correlation and volatilities"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Beta and the CAPM"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Stock K has a volatility of 40% and a correlation of 0.5 with the market. The market has a volatility of 20% and an expected return of 8%; the risk-free rate is 3%. Under the CAPM, the expected return of stock K is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "8.00%",
+    "why": "Correct. Beta = 0.5 × 40% / 20% = 1.0, so expected return = 3% + 1.0 × 5% = 8%."
+   },
+   {
+    "id": "b",
+    "text": "10.50%",
+    "why": "Wrong. 10.5% would need a beta of 1.5."
+   },
+   {
+    "id": "c",
+    "text": "13.00%",
+    "why": "Wrong. 13% uses beta = 40% / 20% = 2 and ignores the correlation. Only the part of the risk that moves with the market is rewarded."
+   },
+   {
+    "id": "d",
+    "text": "5.50%",
+    "why": "Wrong. 5.5% uses the correlation (0.5) as beta. Beta also depends on the ratio of volatilities."
+   },
+   {
+    "id": "e",
+    "text": "None of the proposed alternatives is close to the expected return.",
+    "why": "Wrong. The correct value, 8%, is among the options."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: K is very volatile (40%), but only half of its movement is linked to the market (correlation 0.5). Investors only get paid for the market-linked part. Beta = correlation × (stock volatility / market volatility) = 0.5 × 40% / 20% = 1.0. So K has exactly market-like risk: 3% + 1.0 × (8% − 3%) = 8%. Remember: high volatility doesn't mean high beta – the correlation matters too.",
+  "pitfalls": [
+   "Using σK / σM = 2 as beta and forgetting the correlation (gives 13.00%)."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc09",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "CAPM: only beta is priced"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "CAPM / security market line"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Under the CAPM, which of the following statements is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Two stocks with the same beta must have the same expected return, even if their volatilities differ.",
+    "why": "Correct. Only beta determines the expected return. Extra firm-specific volatility isn't rewarded."
+   },
+   {
+    "id": "b",
+    "text": "A stock with a beta of zero has an expected return of zero.",
+    "why": "Wrong. A stock with beta 0 earns the risk-free rate, not zero."
+   },
+   {
+    "id": "c",
+    "text": "A stock's expected return increases with its total volatility.",
+    "why": "Wrong. Only market risk (beta) is rewarded; total volatility also includes risk you can diversify away."
+   },
+   {
+    "id": "d",
+    "text": "A stock with a negative beta should have an expected return above the risk-free rate.",
+    "why": "Wrong. A negative-beta stock acts like insurance against market falls, so its expected return is BELOW the risk-free rate."
+   },
+   {
+    "id": "e",
+    "text": "All statements are false. (Select only in case all other statements are indeed false.)",
+    "why": "Wrong. Statement a is correct."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: in the CAPM, only beta – how strongly a stock moves with the market – decides the expected return: r_f + beta × market premium. Same beta → same expected return, no matter how volatile each stock is. Beta 0 → the stock earns the risk-free rate (not zero). Negative beta → the stock goes up when the market falls, so it works like insurance, and investors accept a return BELOW the risk-free rate for it. Remember: in the CAPM, beta is all that matters."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc10",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Competition pushes alphas to zero"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Competition pushes alphas to zero · Folie 18"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Stock X costs EUR 100 today. Investors who have seen good news expect it to be worth EUR 113 in one year (no dividend). Its required return under the CAPM is 11.2%. In a competitive market, which outcome is most likely?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Investors sell the stock until its price falls to about EUR 98.40.",
+    "why": "Wrong. The stock offers MORE than required, so investors buy it, not sell it."
+   },
+   {
+    "id": "b",
+    "text": "Investors buy the stock until its price rises to about EUR 101.62, where its alpha is zero.",
+    "why": "Correct. Buying pushes the price to 113 / 1.112 = EUR 101.62, where the expected return equals the required 11.2%."
+   },
+   {
+    "id": "c",
+    "text": "The price stays at EUR 100, because an alpha of 1.8% is too small to matter.",
+    "why": "Wrong. In a competitive market even small bargains are noticed and traded away."
+   },
+   {
+    "id": "d",
+    "text": "Investors buy the stock until its price reaches EUR 113.",
+    "why": "Wrong. At EUR 113 you would expect a 0% return – far below the required 11.2%."
+   },
+   {
+    "id": "e",
+    "text": "None of the proposed alternatives is likely.",
+    "why": "Wrong. Outcome b is clearly the most likely."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: at EUR 100 the stock is expected to return 113 / 100 − 1 = 13%, but its risk only requires 11.2%. So it's a bargain (alpha = 1.8%). Investors buy it, and the price rises until the expected return is exactly 11.2%: 113 / P = 1.112 → P = 113 / 1.112 = EUR 101.62. At that price the bargain is gone (alpha = 0). Remember: bargains get bought until the price offers exactly the required return."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc11",
+  "lecture": "l5",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Investor biases"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Individual investor biases"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Investors who believe they know more than they actually do, and who therefore trade too much, display:",
+  "options": [
+   {
+    "id": "a",
+    "text": "The disposition effect.",
+    "why": "Wrong. The disposition effect means selling winners too early and holding losers too long."
+   },
+   {
+    "id": "b",
+    "text": "Familiarity bias.",
+    "why": "Wrong. Familiarity bias means preferring what you know, like your home country or your employer."
+   },
+   {
+    "id": "c",
+    "text": "Overconfidence.",
+    "why": "Correct. Overconfident investors overestimate what they know and trade too much, losing returns to trading costs."
+   },
+   {
+    "id": "d",
+    "text": "Herd behavior.",
+    "why": "Wrong. Herd behavior means copying other investors' trades."
+   },
+   {
+    "id": "e",
+    "text": "None of the proposed alternatives.",
+    "why": "Wrong. Overconfidence is among the options."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: overconfident investors think they know more than they do. They believe they can pick winners, so they trade a lot – and the trading costs eat up their returns. Don't mix it up with: the disposition effect (selling winners too early, holding losers too long), familiarity bias (investing in what you know, e.g. your employer or home country) and herding (copying others). Remember: overconfidence → too much trading → lower returns after costs."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc12",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2023/24, Exercise 4"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Gordon growth / market return"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "A stock index stands at 5,000 points. Its constituents are expected to pay dividends worth 150 index points next year, and dividends are expected to grow by 4% per year forever. The risk-free rate is 2.5%. What is the market risk premium implied by this (fundamental) approach?",
+  "options": [
+   {
+    "id": "a",
+    "text": "3.00%",
+    "why": "Wrong. 3% = 150 / 5,000 is only the dividend yield; the growth of 4% is missing."
+   },
+   {
+    "id": "b",
+    "text": "4.50%",
+    "why": "Correct. Expected return = 3% + 4% = 7%; premium = 7% − 2.5% = 4.5%."
+   },
+   {
+    "id": "c",
+    "text": "7.00%",
+    "why": "Wrong. 7% is the expected market RETURN. Subtract the risk-free rate to get the premium."
+   },
+   {
+    "id": "d",
+    "text": "1.50%",
+    "why": "Wrong. 1.5% = 4% − 2.5% forgets the dividend yield."
+   },
+   {
+    "id": "e",
+    "text": "None of the proposed alternatives is close to the market risk premium.",
+    "why": "Wrong. The correct value, 4.5%, is among the options."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: if dividends grow at a constant rate forever, an investor's expected return = dividend yield + growth (Gordon growth model). Dividend yield = 150 / 5,000 = 3%, growth = 4%, so the expected market return = 7%. The market risk PREMIUM is the extra over the safe rate: 7% − 2.5% = 4.5%. Remember: expected return = Div₁ / P₀ + g; premium = that − r_f.",
+  "pitfalls": [
+   "Stopping at the expected market return (7%) instead of subtracting the risk-free rate."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc13",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Asset beta with net debt"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Net debt · Unlevered beta"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Nordwind AG has a market capitalization of EUR 30bn, debt of EUR 12bn and excess cash of EUR 2bn. Its equity beta is 1.2 and its debt beta is 0.2; cash is risk-free. Its asset (unlevered) beta is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "0.86",
+    "why": "Wrong. 0.86 uses gross debt (12) and ignores the debt's beta of 0.2."
+   },
+   {
+    "id": "b",
+    "text": "0.90",
+    "why": "Wrong. 0.90 uses net debt correctly, but forgets the debt's beta of 0.2."
+   },
+   {
+    "id": "c",
+    "text": "0.91",
+    "why": "Wrong. 0.91 uses gross debt (12) instead of net debt (10)."
+   },
+   {
+    "id": "d",
+    "text": "0.95",
+    "why": "Correct. 30/40 × 1.2 + 10/40 × 0.2 = 0.90 + 0.05 = 0.95."
+   },
+   {
+    "id": "e",
+    "text": "1.20",
+    "why": "Wrong. 1.2 is the equity beta. The business beta is lower, because part of it is financed with low-risk debt."
+   },
+   {
+    "id": "f",
+    "text": "None of the proposed alternatives is close to the asset beta.",
+    "why": "Wrong. The correct value, 0.95, is among the options."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: the asset beta is the risk of the business itself, without the effect of financing. Step 1 – net debt = debt − cash = 12 − 2 = 10, so the business is worth 30 + 10 = 40. Step 2 – the business beta is the weighted average of what the investors hold: 30/40 × 1.2 (equity) + 10/40 × 0.2 (debt) = 0.90 + 0.05 = 0.95. Remember: use net debt, and don't forget the debt's own beta.",
+  "steps": [
+   {
+    "title": "Net debt",
+    "lines": [
+     "12 − 2 = 10",
+     "E + D = 30 + 10 = 40"
     ]
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc07",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Separation of the risky portfolio"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Efficient frontier with a risk-free asset"
-      }
+   },
+   {
+    "title": "Asset beta",
+    "lines": [
+     "30/40 × 1.2 + 10/40 × 0.2"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Investors can borrow and lend at the risk-free rate. Which of the following statements is FALSE?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Whatever their risk aversion, all investors combine the risk-free asset with the same tangent portfolio.",
-        "why": "True statement, so not the answer. Everyone holds the same tangent portfolio – only the amount differs."
-      },
-      {
-        "id": "b",
-        "text": "A more risk-averse investor should choose a different portfolio of risky stocks with lower volatility, rather than holding more of the risk-free asset.",
-        "why": "This is the FALSE statement, so it is the answer. A cautious investor keeps the SAME risky portfolio and simply holds more of the safe asset."
-      },
-      {
-        "id": "c",
-        "text": "The tangent portfolio has the highest Sharpe ratio of all portfolios of risky assets.",
-        "why": "True statement, so not the answer. The tangent portfolio gives the most extra return per unit of risk – the highest Sharpe ratio."
-      },
-      {
-        "id": "d",
-        "text": "Borrowing at the risk-free rate to invest more in the tangent portfolio increases both the expected return and the volatility.",
-        "why": "True statement, so not the answer. Borrowing to invest more than 100% in the tangent portfolio raises both the expected return and the risk."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: when you can borrow and lend at the risk-free rate, there is ONE best risky portfolio for everyone: the tangent portfolio, which gives the most extra return per unit of risk (highest Sharpe ratio). Cautious investors don't switch to a 'safer' risky portfolio – they just hold less of the tangent portfolio and more of the safe asset. Bold investors borrow to hold more of it, which raises both return and risk. Remember: same risky portfolio for everyone; only the amount differs."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc08",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Beta from correlation and volatilities"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Beta and the CAPM"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Stock K has a volatility of 40% and a correlation of 0.5 with the market. The market has a volatility of 20% and an expected return of 8%; the risk-free rate is 3%. Under the CAPM, the expected return of stock K is closest to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "8.00%",
-        "why": "Correct. Beta = 0.5 × 40% / 20% = 1.0, so expected return = 3% + 1.0 × 5% = 8%."
-      },
-      {
-        "id": "b",
-        "text": "10.50%",
-        "why": "Wrong. 10.5% would need a beta of 1.5."
-      },
-      {
-        "id": "c",
-        "text": "13.00%",
-        "why": "Wrong. 13% uses beta = 40% / 20% = 2 and ignores the correlation. Only the part of the risk that moves with the market is rewarded."
-      },
-      {
-        "id": "d",
-        "text": "5.50%",
-        "why": "Wrong. 5.5% uses the correlation (0.5) as beta. Beta also depends on the ratio of volatilities."
-      },
-      {
-        "id": "e",
-        "text": "None of the proposed alternatives is close to the expected return.",
-        "why": "Wrong. The correct value, 8%, is among the options."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: K is very volatile (40%), but only half of its movement is linked to the market (correlation 0.5). Investors only get paid for the market-linked part. Beta = correlation × (stock volatility / market volatility) = 0.5 × 40% / 20% = 1.0. So K has exactly market-like risk: 3% + 1.0 × (8% − 3%) = 8%. Remember: high volatility doesn't mean high beta – the correlation matters too.",
-    "pitfalls": [
-      "Using σK / σM = 2 as beta and forgetting the correlation (gives 13.00%)."
+    "result": "βU = 0.95"
+   }
+  ],
+  "pitfalls": [
+   "Using gross debt (0.91).",
+   "Forgetting the debt beta (0.90)."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc14",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2023/24, Exercise 6 (arbitrage)"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "Homemade leverage"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Firms U and L have identical cash flows. U is all-equity financed and worth EUR 1,000m. L has risk-free debt worth EUR 400m, and its equity trades at EUR 650m. Assume perfect capital markets. Which statement is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "L's equity is correctly priced, because leverage adds value to a firm.",
+    "why": "Wrong. In a perfect market debt adds no value, so L's equity should be worth 1,000 − 400 = 600, not 650."
+   },
+   {
+    "id": "b",
+    "text": "Sell L's equity, buy U's equity and borrow EUR 400m on your own: you lock in a riskless profit of EUR 50m.",
+    "why": "Correct. Buying U and borrowing 400 copies L's equity for 600. Selling the real L equity at 650 earns 50 risk-free."
+   },
+   {
+    "id": "c",
+    "text": "Buy L's equity and sell U's equity short: you lock in a riskless profit of EUR 50m.",
+    "why": "Wrong. This trades the wrong way: L's equity is too EXPENSIVE, so you sell it, not buy it."
+   },
+   {
+    "id": "d",
+    "text": "There is no arbitrage, because investors cannot borrow at the same rate as firms.",
+    "why": "Wrong. A perfect market assumes investors can borrow at the same rate as firms – that's what makes this copy possible."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: U and L run the same business, so in a perfect market both firms are worth EUR 1,000m in total. L owes 400 to lenders, so its equity should be worth 1,000 − 400 = 600 – but it trades at 650, which is too expensive. You can build the same position as L's equity yourself: buy U's equity (1,000) and borrow 400 on your own – cost 600. Then sell the overpriced L equity for 650 and pocket 50, risk-free. Remember: in a perfect market debt can't add value; if it seems to, there's an arbitrage."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p6-mc15",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Relevering a beta"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L8",
+    "ref": "Relevering betas"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "A firm has an asset beta of 0.8. It finances 40% of its value with risk-free debt (D/(D + E) = 40%). Assuming perfect capital markets, its equity beta is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "0.48",
+    "why": "Wrong. 0.48 = 0.8 × 0.6 makes the equity beta smaller – but debt makes equity riskier, so its beta must go up."
+   },
+   {
+    "id": "b",
+    "text": "0.80",
+    "why": "Wrong. 0.80 is the business (asset) beta. With debt, the equity beta must be higher."
+   },
+   {
+    "id": "c",
+    "text": "1.12",
+    "why": "Wrong. 1.12 = 0.8 × 1.4 uses D/V = 0.4 instead of D/E = 0.667."
+   },
+   {
+    "id": "d",
+    "text": "1.33",
+    "why": "Correct. D/E = 0.4 / 0.6 = 0.667; β_E = 0.8 × 1.667 = 1.33."
+   },
+   {
+    "id": "e",
+    "text": "1.60",
+    "why": "Wrong. 1.60 = 0.8 × 2 would need D/E = 1, i.e. 50% debt."
+   },
+   {
+    "id": "f",
+    "text": "None of the proposed alternatives is close to the equity beta.",
+    "why": "Wrong. The correct value, 1.33, is among the options."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: debt makes equity riskier. With risk-free debt, all of the business risk lands on the shareholders: β_E = β_U × (1 + D/E). Careful: you're given D/V = 40%, not D/E. If debt is 40% of value, equity is 60%, so D/E = 40 / 60 = 0.667. β_E = 0.8 × (1 + 0.667) = 0.8 × 1.667 = 1.33. Remember: convert D/V into D/E before using the formula.",
+  "pitfalls": [
+   "Using the debt ratio 0.4 instead of D/E = 0.67 (gives 1.12)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-01a",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2025/26, Exercise 1a"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L1",
+    "ref": "Return with a stock split"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What was Valmont's total return in 2024 (from 31/12/2023 to 31/12/2024), and what was its capital gain rate?",
+  "modelAnswer": "One old share became two new shares. Total return = 2 × (47.80 + 1.20) / 90.50 − 1 = 98.00 / 90.50 − 1 = 8.29%.\nCapital gain rate = 2 × 47.80 / 90.50 − 1 = 5.64% (dividend yield 2.40 / 90.50 = 2.65%).",
+  "keyPoints": [
+   "Total return 8.29%",
+   "Capital gain 5.64%",
+   "Adjust for the split (× 2)"
+  ],
+  "results": [
+   {
+    "label": "Total return 2024",
+    "value": 8.29,
+    "unit": "%"
+   },
+   {
+    "label": "Capital gain rate",
+    "value": 5.64,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-valmont",
+  "steps": [
+   {
+    "title": "Adjust for the split",
+    "why": "Compare the value of what one old share became: two new shares, each with its dividend.",
+    "lines": [
+     "2 × (47.80 + 1.20) = 98.00"
     ]
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc09",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "CAPM: only beta is priced"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "CAPM / security market line"
-      }
+   },
+   {
+    "title": "Total return",
+    "lines": [
+     "98.00 / 90.50 − 1"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Under the CAPM, which of the following statements is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Two stocks with the same beta must have the same expected return, even if their volatilities differ.",
-        "why": "Correct. Only beta determines the expected return. Extra firm-specific volatility isn't rewarded."
-      },
-      {
-        "id": "b",
-        "text": "A stock with a beta of zero has an expected return of zero.",
-        "why": "Wrong. A stock with beta 0 earns the risk-free rate, not zero."
-      },
-      {
-        "id": "c",
-        "text": "A stock's expected return increases with its total volatility.",
-        "why": "Wrong. Only market risk (beta) is rewarded; total volatility also includes risk you can diversify away."
-      },
-      {
-        "id": "d",
-        "text": "A stock with a negative beta should have an expected return above the risk-free rate.",
-        "why": "Wrong. A negative-beta stock acts like insurance against market falls, so its expected return is BELOW the risk-free rate."
-      },
-      {
-        "id": "e",
-        "text": "All statements are false. (Select only in case all other statements are indeed false.)",
-        "why": "Wrong. Statement a is correct."
-      }
+    "result": "8.29%"
+   },
+   {
+    "title": "Capital gain",
+    "lines": [
+     "2 × 47.80 / 90.50 − 1"
     ],
-    "correct": [
-      "a"
+    "result": "5.64%"
+   }
+  ],
+  "pitfalls": [
+   "Comparing EUR 47.80 with EUR 90.50 directly (−47%)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-01b",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2025/26, Exercise 1b"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L1",
+    "ref": "Return over several periods · Geometric average"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Assuming that dividends are immediately reinvested in Valmont stock, what was the total return from 31/12/2022 to 31/12/2025? What is the annualized (geometric average) return?",
+  "modelAnswer": "Yearly returns: 2023 (90.50 + 2.10)/84.00 − 1 = 10.24%; 2024 8.29%; 2025 (51.30 + 1.30)/47.80 − 1 = 10.04%.\nTotal = (1 + 0.1024) × (1 + 0.0829) × (1 + 0.1004) − 1 = 31.36%.\nAnnualized = (1 + 0.3136)^(1/3) − 1 = 9.52%.",
+  "keyPoints": [
+   "2023 10.24%, 2024 8.29%, 2025 10.04%",
+   "Total 31.36%",
+   "Annualized 9.52%"
+  ],
+  "results": [
+   {
+    "label": "Total return 2022–2025",
+    "value": 31.36,
+    "unit": "%"
+   },
+   {
+    "label": "Annualized return",
+    "value": 9.52,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-valmont",
+  "steps": [
+   {
+    "title": "Yearly returns",
+    "lines": [
+     "2023: 92.60 / 84.00 − 1 = 10.24%",
+     "2024: 98.00 / 90.50 − 1 = 8.29%",
+     "2025: 52.60 / 47.80 − 1 = 10.04%"
     ],
-    "explanation": "In plain words: in the CAPM, only beta – how strongly a stock moves with the market – decides the expected return: r_f + beta × market premium. Same beta → same expected return, no matter how volatile each stock is. Beta 0 → the stock earns the risk-free rate (not zero). Negative beta → the stock goes up when the market falls, so it works like insurance, and investors accept a return BELOW the risk-free rate for it. Remember: in the CAPM, beta is all that matters."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc10",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Competition pushes alphas to zero"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Competition pushes alphas to zero · Folie 18"
-      }
+    "why": "With dividends reinvested, each year's total return is (end price + dividend) / start price − 1."
+   },
+   {
+    "title": "Compound",
+    "lines": [
+     "1.1024 × 1.0829 × 1.1004 = 1.3136"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Stock X costs EUR 100 today. Investors who have seen good news expect it to be worth EUR 113 in one year (no dividend). Its required return under the CAPM is 11.2%. In a competitive market, which outcome is most likely?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Investors sell the stock until its price falls to about EUR 98.40.",
-        "why": "Wrong. The stock offers MORE than required, so investors buy it, not sell it."
-      },
-      {
-        "id": "b",
-        "text": "Investors buy the stock until its price rises to about EUR 101.62, where its alpha is zero.",
-        "why": "Correct. Buying pushes the price to 113 / 1.112 = EUR 101.62, where the expected return equals the required 11.2%."
-      },
-      {
-        "id": "c",
-        "text": "The price stays at EUR 100, because an alpha of 1.8% is too small to matter.",
-        "why": "Wrong. In a competitive market even small bargains are noticed and traded away."
-      },
-      {
-        "id": "d",
-        "text": "Investors buy the stock until its price reaches EUR 113.",
-        "why": "Wrong. At EUR 113 you would expect a 0% return – far below the required 11.2%."
-      },
-      {
-        "id": "e",
-        "text": "None of the proposed alternatives is likely.",
-        "why": "Wrong. Outcome b is clearly the most likely."
-      }
+    "result": "Total = 31.36%",
+    "why": "Returns compound: multiply the growth factors (1 + r) of the three years; the product minus 1 is the total return."
+   },
+   {
+    "title": "Annualize",
+    "lines": [
+     "1.3136^(1/3) − 1"
     ],
-    "correct": [
-      "b"
+    "result": "Geometric average = 9.52%",
+    "why": "The annualized (geometric average) return is the constant yearly return that gives the same total growth: take the cube root (three years)."
+   },
+   {
+    "title": "Interpretation",
+    "why": "A buy-and-hold investor who reinvested all dividends earned 31.36% in total, i.e. 9.52% per year compounded. The arithmetic average of the yearly returns ((10.24% + 8.29% + 10.04%) / 3 = 9.52%) is practically identical here, because the yearly returns hardly vary – the gap between the two averages grows with volatility."
+   }
+  ],
+  "pitfalls": [
+   "Adding the yearly returns instead of compounding them.",
+   "Dividing the total return by 3 instead of taking the cube root."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-02a",
+  "lecture": "l2",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Portfolio return"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Portfolio return"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What are your portfolio weights and the expected return of your portfolio?",
+  "modelAnswer": "Total EUR 20,000: weight Aurora 12,000 / 20,000 = 0.60, Borealis 0.40.\nE(Rp) = 0.60 × 9% + 0.40 × 14% = 5.40% + 5.60% = 11.00%.",
+  "keyPoints": [
+   "Weights 0.60 / 0.40",
+   "E(Rp) 11.00 %"
+  ],
+  "results": [
+   {
+    "label": "Weight Aurora",
+    "value": 0.6,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Expected return",
+    "value": 11.0,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-aurora",
+  "steps": [
+   {
+    "title": "Total investment",
+    "why": "",
+    "lines": [
+     "12,000 + 8,000 = 20,000"
     ],
-    "explanation": "In plain words: at EUR 100 the stock is expected to return 113 / 100 − 1 = 13%, but its risk only requires 11.2%. So it's a bargain (alpha = 1.8%). Investors buy it, and the price rises until the expected return is exactly 11.2%: 113 / P = 1.112 → P = 113 / 1.112 = EUR 101.62. At that price the bargain is gone (alpha = 0). Remember: bargains get bought until the price offers exactly the required return."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc11",
-    "lecture": "l5",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Investor biases"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Individual investor biases"
-      }
+    "result": ""
+   },
+   {
+    "title": "Portfolio weights",
+    "why": "A weight is the share of the total amount invested in each stock.",
+    "lines": [
+     "Aurora: 12,000 / 20,000 = 0.60",
+     "Borealis: 8,000 / 20,000 = 0.40",
+     "Check: 0.60 + 0.40 = 1 ✓"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Investors who believe they know more than they actually do, and who therefore trade too much, display:",
-    "options": [
-      {
-        "id": "a",
-        "text": "The disposition effect.",
-        "why": "Wrong. The disposition effect means selling winners too early and holding losers too long."
-      },
-      {
-        "id": "b",
-        "text": "Familiarity bias.",
-        "why": "Wrong. Familiarity bias means preferring what you know, like your home country or your employer."
-      },
-      {
-        "id": "c",
-        "text": "Overconfidence.",
-        "why": "Correct. Overconfident investors overestimate what they know and trade too much, losing returns to trading costs."
-      },
-      {
-        "id": "d",
-        "text": "Herd behavior.",
-        "why": "Wrong. Herd behavior means copying other investors' trades."
-      },
-      {
-        "id": "e",
-        "text": "None of the proposed alternatives.",
-        "why": "Wrong. Overconfidence is among the options."
-      }
+    "result": "Weights: Aurora 0.60, Borealis 0.40"
+   },
+   {
+    "title": "Expected return",
+    "why": "The expected return of a portfolio is the weighted average of the expected returns; the correlation plays no role here.",
+    "lines": [
+     "E(R_P) = 0.60 × 9% + 0.40 × 14%"
     ],
-    "correct": [
-      "c"
+    "table": {
+     "head": [
+      "Stock",
+      "Weight",
+      "E(R)",
+      "Contribution"
+     ],
+     "rows": [
+      [
+       "Aurora SE",
+       "0.60",
+       "9%",
+       "5.40%"
+      ],
+      [
+       "Borealis ASA",
+       "0.40",
+       "14%",
+       "5.60%"
+      ],
+      [
+       "Portfolio",
+       "1.00",
+       "",
+       "11.00%"
+      ]
+     ]
+    },
+    "result": "Expected return = 11.00%"
+   }
+  ],
+  "pitfalls": [
+   "Using equal weights (11.5%) – weight by the amounts invested.",
+   "Bringing in the correlation of 0.2 – it only matters for the volatility."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-02b",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2022/23, Exercise 2"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Portfolio volatility (two assets)"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What is the volatility of your portfolio? Compare it with the weighted average of the two volatilities and explain the difference.",
+  "modelAnswer": "Portfolio variance with two stocks: σ_P² = x_A² σ_A² + x_B² σ_B² + 2 x_A x_B ρ σ_A σ_B = 0.6² × 0.18² + 0.4² × 0.30² + 2 × 0.6 × 0.4 × 0.2 × 0.18 × 0.30 = 0.011664 + 0.014400 + 0.005184 = 0.031248 → σ_P = √0.031248 = 17.68%.\nWeighted average of the volatilities = 0.6 × 18% + 0.4 × 30% = 22.80%.\nThe portfolio's volatility (17.68%) is 5.12 percentage points below the weighted average. The reason is diversification: the two stocks are only weakly correlated (ρ = 0.2 < 1), so they do not always move together – when one has a bad year, the other often does not, and part of their fluctuations cancel out. Only if the correlation were +1 would the portfolio volatility equal the weighted average of the volatilities. The lower the correlation, the larger the diversification benefit; the expected return, however, is unaffected by the correlation (still 11%).",
+  "keyPoints": [
+   "σp 17.68%",
+   "Weighted average 22.80 %",
+   "ρ < 1 → diversification"
+  ],
+  "results": [
+   {
+    "label": "Portfolio volatility",
+    "value": 17.68,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-aurora",
+  "steps": [
+   {
+    "title": "Variance",
+    "lines": [
+     "0.36 × 0.0324 = 0.011664",
+     "0.16 × 0.0900 = 0.014400",
+     "2 × 0.6 × 0.4 × 0.2 × 0.18 × 0.30 = 0.005184",
+     "Sum = 0.031248"
     ],
-    "explanation": "In plain words: overconfident investors think they know more than they do. They believe they can pick winners, so they trade a lot – and the trading costs eat up their returns. Don't mix it up with: the disposition effect (selling winners too early, holding losers too long), familiarity bias (investing in what you know, e.g. your employer or home country) and herding (copying others). Remember: overconfidence → too much trading → lower returns after costs."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc12",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2023/24, Exercise 4"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Gordon growth / market return"
-      }
+    "why": "Use the two-stock variance formula in decimals: two variance terms plus the covariance term (factor 2)."
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "√0.031248"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "A stock index stands at 5,000 points. Its constituents are expected to pay dividends worth 150 index points next year, and dividends are expected to grow by 4% per year forever. The risk-free rate is 2.5%. What is the market risk premium implied by this (fundamental) approach?",
-    "options": [
-      {
-        "id": "a",
-        "text": "3.00%",
-        "why": "Wrong. 3% = 150 / 5,000 is only the dividend yield; the growth of 4% is missing."
-      },
-      {
-        "id": "b",
-        "text": "4.50%",
-        "why": "Correct. Expected return = 3% + 4% = 7%; premium = 7% − 2.5% = 4.5%."
-      },
-      {
-        "id": "c",
-        "text": "7.00%",
-        "why": "Wrong. 7% is the expected market RETURN. Subtract the risk-free rate to get the premium."
-      },
-      {
-        "id": "d",
-        "text": "1.50%",
-        "why": "Wrong. 1.5% = 4% − 2.5% forgets the dividend yield."
-      },
-      {
-        "id": "e",
-        "text": "None of the proposed alternatives is close to the market risk premium.",
-        "why": "Wrong. The correct value, 4.5%, is among the options."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: if dividends grow at a constant rate forever, an investor's expected return = dividend yield + growth (Gordon growth model). Dividend yield = 150 / 5,000 = 3%, growth = 4%, so the expected market return = 7%. The market risk PREMIUM is the extra over the safe rate: 7% − 2.5% = 4.5%. Remember: expected return = Div₁ / P₀ + g; premium = that − r_f.",
-    "pitfalls": [
-      "Stopping at the expected market return (7%) instead of subtracting the risk-free rate."
+    "result": "σp = 17.68%",
+    "why": "The volatility is the square root of the variance."
+   },
+   {
+    "title": "Comparison",
+    "why": "With ρ = 0.2 < 1 the stocks partly offset each other, so the portfolio is less volatile than the weighted average of the volatilities (diversification). Only with ρ = +1 would the two be equal; the expected return does not benefit or suffer from this."
+   },
+   {
+    "title": "Size of the diversification benefit",
+    "lines": [
+     "Weighted average: 0.6 × 18% + 0.4 × 30% = 22.80%",
+     "Reduction: 22.80% − 17.68% = 5.12 percentage points"
     ]
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc13",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Asset beta with net debt"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Net debt · Unlevered beta"
-      }
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the factor 2 in the covariance term."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-03a",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2025/26, MC 4 (Sharpe ratio)"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Sharpe ratio"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Which fund should you combine with the risk-free asset? Calculate the relevant measure for both funds.",
+  "modelAnswer": "Compare Sharpe ratios: North (11% − 3%) / 16% = 0.5000; South (15% − 3%) / 28% = 0.4286. Choose Fund North: its line from the risk-free asset is steeper, so it offers more expected return for every level of volatility.",
+  "keyPoints": [
+   "Sharpe North 0.50",
+   "Sharpe South 0.43",
+   "Choose North (steeper line)"
+  ],
+  "results": [
+   {
+    "label": "Sharpe ratio North",
+    "value": 0.5,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Sharpe ratio South",
+    "value": 0.4286,
+    "unit": "",
+    "tol": 0.005
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-funds",
+  "steps": [
+   {
+    "title": "Which measure?",
+    "why": "If you can borrow and lend at the risk-free rate, you can scale any fund's risk up or down. What matters is how much excess return you get per unit of volatility – the Sharpe ratio, the slope of the line from the risk-free asset through the fund.",
+    "lines": [
+     "Sharpe ratio = (E(R) − rf) / σ"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Nordwind AG has a market capitalization of EUR 30bn, debt of EUR 12bn and excess cash of EUR 2bn. Its equity beta is 1.2 and its debt beta is 0.2; cash is risk-free. Its asset (unlevered) beta is closest to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "0.86",
-        "why": "Wrong. 0.86 uses gross debt (12) and ignores the debt's beta of 0.2."
-      },
-      {
-        "id": "b",
-        "text": "0.90",
-        "why": "Wrong. 0.90 uses net debt correctly, but forgets the debt's beta of 0.2."
-      },
-      {
-        "id": "c",
-        "text": "0.91",
-        "why": "Wrong. 0.91 uses gross debt (12) instead of net debt (10)."
-      },
-      {
-        "id": "d",
-        "text": "0.95",
-        "why": "Correct. 30/40 × 1.2 + 10/40 × 0.2 = 0.90 + 0.05 = 0.95."
-      },
-      {
-        "id": "e",
-        "text": "1.20",
-        "why": "Wrong. 1.2 is the equity beta. The business beta is lower, because part of it is financed with low-risk debt."
-      },
-      {
-        "id": "f",
-        "text": "None of the proposed alternatives is close to the asset beta.",
-        "why": "Wrong. The correct value, 0.95, is among the options."
-      }
+    "result": ""
+   },
+   {
+    "title": "Fund North",
+    "why": "",
+    "lines": [
+     "(11% − 3%) / 16% = 8% / 16%"
     ],
-    "correct": [
-      "d"
+    "result": "Sharpe ratio North = 0.5000"
+   },
+   {
+    "title": "Fund South",
+    "why": "",
+    "lines": [
+     "(15% − 3%) / 28% = 12% / 28%"
     ],
-    "explanation": "In plain words: the asset beta is the risk of the business itself, without the effect of financing. Step 1 – net debt = debt − cash = 12 − 2 = 10, so the business is worth 30 + 10 = 40. Step 2 – the business beta is the weighted average of what the investors hold: 30/40 × 1.2 (equity) + 10/40 × 0.2 (debt) = 0.90 + 0.05 = 0.95. Remember: use net debt, and don't forget the debt's own beta.",
-    "steps": [
-      {
-        "title": "Net debt",
-        "lines": [
-          "12 − 2 = 10",
-          "E + D = 30 + 10 = 40"
-        ]
-      },
-      {
-        "title": "Asset beta",
-        "lines": [
-          "30/40 × 1.2 + 10/40 × 0.2"
-        ],
-        "result": "βU = 0.95"
-      }
+    "result": "Sharpe ratio South = 0.4286"
+   },
+   {
+    "title": "Decision",
+    "why": "North has the steeper line, so it offers more expected return at every level of risk. Even if you want South's high return, borrowing to invest in North gets you there with less risk.",
+    "lines": [
+     "Target 15% with North: weight in North = (15% − 3%) / 8% = 1.5",
+     "Volatility = 1.5 × 16% = 24% < 28% (South)"
     ],
-    "pitfalls": [
-      "Using gross debt (0.91).",
-      "Forgetting the debt beta (0.90)."
-    ]
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc14",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2023/24, Exercise 6 (arbitrage)"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "Homemade leverage"
-      }
+    "result": "Choose Fund North"
+   }
+  ],
+  "pitfalls": [
+   "Choosing South because of its higher expected return – with borrowing, the Sharpe ratio decides.",
+   "Forgetting to subtract the risk-free rate (11/16 = 0.69 vs 15/28 = 0.54).",
+   "Comparing expected return per unit of variance instead of volatility."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-03b",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Target return with leverage"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Hitting a target risk or return"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) You want an expected return of 15% (the same as Fund South) using Fund North and the risk-free asset. How much do you invest in Fund North and how much do you borrow? What is the volatility of your position?",
+  "modelAnswer": "Using Fund North with weight x and the risk-free asset: E = r_f + x × (E[R_North] − r_f) → 15% = 3% + x × 8% → x = 12% / 8% = 1.5.\nWith EUR 10,000 of own money you invest 1.5 × 10,000 = EUR 15,000 in Fund North and borrow EUR 5,000 at the risk-free rate of 3%.\nVolatility = 1.5 × 16% = 24%.\nThis position earns the same expected return as Fund South (15%) with less risk (24% vs 28%), because Fund North has the higher Sharpe ratio: levering the better fund dominates buying the riskier fund.",
+  "keyPoints": [
+   "x = 1.50 → EUR 15,000 in North",
+   "Borrow EUR 5,000",
+   "σ = 24.00 % < 28 %"
+  ],
+  "results": [
+   {
+    "label": "Amount invested in North (EUR)",
+    "value": 15000,
+    "unit": "EUR",
+    "tol": 10
+   },
+   {
+    "label": "Volatility",
+    "value": 24.0,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-funds",
+  "steps": [
+   {
+    "title": "Weight",
+    "lines": [
+     "x = (15% − 3%) / (11% − 3%) = 1.5"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Firms U and L have identical cash flows. U is all-equity financed and worth EUR 1,000m. L has risk-free debt worth EUR 400m, and its equity trades at EUR 650m. Assume perfect capital markets. Which statement is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "L's equity is correctly priced, because leverage adds value to a firm.",
-        "why": "Wrong. In a perfect market debt adds no value, so L's equity should be worth 1,000 − 400 = 600, not 650."
-      },
-      {
-        "id": "b",
-        "text": "Sell L's equity, buy U's equity and borrow EUR 400m on your own: you lock in a riskless profit of EUR 50m.",
-        "why": "Correct. Buying U and borrowing 400 copies L's equity for 600. Selling the real L equity at 650 earns 50 risk-free."
-      },
-      {
-        "id": "c",
-        "text": "Buy L's equity and sell U's equity short: you lock in a riskless profit of EUR 50m.",
-        "why": "Wrong. This trades the wrong way: L's equity is too EXPENSIVE, so you sell it, not buy it."
-      },
-      {
-        "id": "d",
-        "text": "There is no arbitrage, because investors cannot borrow at the same rate as firms.",
-        "why": "Wrong. A perfect market assumes investors can borrow at the same rate as firms – that's what makes this copy possible."
-      }
+    "why": "Solve the capital allocation equation for the weight in North that gives 15%. Since 15% is above North's 11%, the weight exceeds 1 (leverage)."
+   },
+   {
+    "title": "Amounts",
+    "lines": [
+     "1.5 × 10,000 = 15,000 in North",
+     "Borrow 15,000 − 10,000 = 5,000"
     ],
-    "correct": [
-      "b"
+    "why": "A weight of 1.5 on EUR 10,000 of own money means investing EUR 15,000, of which EUR 5,000 is borrowed."
+   },
+   {
+    "title": "Volatility",
+    "lines": [
+     "1.5 × 16%"
     ],
-    "explanation": "In plain words: U and L run the same business, so in a perfect market both firms are worth EUR 1,000m in total. L owes 400 to lenders, so its equity should be worth 1,000 − 400 = 600 – but it trades at 650, which is too expensive. You can build the same position as L's equity yourself: buy U's equity (1,000) and borrow 400 on your own – cost 600. Then sell the overpriced L equity for 650 and pocket 50, risk-free. Remember: in a perfect market debt can't add value; if it seems to, there's an arbitrage."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p6-mc15",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Relevering a beta"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L8",
-        "ref": "Relevering betas"
-      }
+    "result": "24.00%",
+    "why": "Only the fund position is risky, so σ = x × σ_North."
+   },
+   {
+    "title": "Comparison with Fund South",
+    "why": "Same expected return (15%), lower volatility (24% < 28%): leveraging the fund with the higher Sharpe ratio is better than holding the riskier fund."
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-04a",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Is a stock worth adding?"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Is stock A worth adding to portfolio P?"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Calculate the beta of Atlas SA with respect to your portfolio P and the return Atlas must offer to improve your portfolio. Should you buy Atlas?",
+  "modelAnswer": "To decide whether adding a stock improves your current portfolio P, compare its expected return with the return required given its risk relative to P: r_required = r_f + β_i,P × (E[R_P] − r_f), where β_i,P measures how much of the stock's risk moves with your portfolio.\nβ(Atlas, P) = ρ × σ_Atlas / σ_P = 0.4 × 30% / 15% = 0.80.\nRequired return = 3% + 0.80 × (9% − 3%) = 7.80%.\nAtlas is expected to return 11% > 7.80%. Adding a small amount of Atlas therefore raises the Sharpe ratio of your portfolio: you get more extra return than the extra (systematic, relative to P) risk requires. → Buy Atlas.\nNote: Atlas's high total volatility (30%) does not matter directly; because it is only moderately correlated with P (0.4), much of its risk diversifies away in your portfolio.",
+  "keyPoints": [
+   "β = 0.80",
+   "Required 7.80%",
+   "11 % > required → buy"
+  ],
+  "results": [
+   {
+    "label": "Beta of Atlas with P",
+    "value": 0.8,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Required return",
+    "value": 7.8,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-addstock",
+  "steps": [
+   {
+    "title": "Beta with P",
+    "lines": [
+     "0.4 × 30% / 15%"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "A firm has an asset beta of 0.8. It finances 40% of its value with risk-free debt (D/(D + E) = 40%). Assuming perfect capital markets, its equity beta is closest to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "0.48",
-        "why": "Wrong. 0.48 = 0.8 × 0.6 makes the equity beta smaller – but debt makes equity riskier, so its beta must go up."
-      },
-      {
-        "id": "b",
-        "text": "0.80",
-        "why": "Wrong. 0.80 is the business (asset) beta. With debt, the equity beta must be higher."
-      },
-      {
-        "id": "c",
-        "text": "1.12",
-        "why": "Wrong. 1.12 = 0.8 × 1.4 uses D/V = 0.4 instead of D/E = 0.667."
-      },
-      {
-        "id": "d",
-        "text": "1.33",
-        "why": "Correct. D/E = 0.4 / 0.6 = 0.667; β_E = 0.8 × 1.667 = 1.33."
-      },
-      {
-        "id": "e",
-        "text": "1.60",
-        "why": "Wrong. 1.60 = 0.8 × 2 would need D/E = 1, i.e. 50% debt."
-      },
-      {
-        "id": "f",
-        "text": "None of the proposed alternatives is close to the equity beta.",
-        "why": "Wrong. The correct value, 1.33, is among the options."
-      }
+    "result": "β = 0.80",
+    "why": "Beta with respect to P measures the part of Atlas's risk that moves with your portfolio: correlation × ratio of volatilities."
+   },
+   {
+    "title": "Required return",
+    "lines": [
+     "3% + 0.80 × 6%"
     ],
-    "correct": [
-      "d"
+    "result": "7.80%",
+    "why": "The required return is the return that just compensates for the risk Atlas adds to P: r_f + β × (E[R_P] − r_f)."
+   },
+   {
+    "title": "Decision",
+    "why": "Atlas offers 11%, more than the 7.80% its risk requires. Adding it increases the Sharpe ratio of P, so buy (until its beta with the improved portfolio rises enough that the advantage disappears)."
+   }
+  ],
+  "pitfalls": [
+   "Comparing Atlas's 11% with P's 9% – the higher volatility does not matter, only the beta with P."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-04b",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Is a stock worth adding?"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L4",
+    "ref": "Is stock A worth adding to portfolio P?"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Calculate the beta of Boreas SA with respect to your portfolio P and the return Boreas must offer to improve your portfolio. What should you do with Boreas if you already hold some of it in P?",
+  "modelAnswer": "β(Boreas, P) = ρ × σ_Boreas / σ_P = 0.6 × 25% / 15% = 1.00.\nRequired return = 3% + 1.00 × (9% − 3%) = 9.00%.\nBoreas is expected to return only 6%, below the 9.00% required for the risk it adds to your portfolio. Holding Boreas lowers the Sharpe ratio of P: its contribution to return is too small for its contribution to risk.\nSince you already hold some Boreas, you should sell (reduce) it: selling improves the portfolio's return per unit of risk. You keep reducing until the remaining position (if any) offers exactly its required return relative to the new portfolio.",
+  "keyPoints": [
+   "β = 1.00",
+   "Required 9.00%",
+   "6 % < required → sell / reduce"
+  ],
+  "results": [
+   {
+    "label": "Beta of Boreas with P",
+    "value": 1.0,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Required return",
+    "value": 9.0,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-addstock",
+  "steps": [
+   {
+    "title": "Beta with P",
+    "lines": [
+     "0.6 × 25% / 15%"
     ],
-    "explanation": "In plain words: debt makes equity riskier. With risk-free debt, all of the business risk lands on the shareholders: β_E = β_U × (1 + D/E). Careful: you're given D/V = 40%, not D/E. If debt is 40% of value, equity is 60%, so D/E = 40 / 60 = 0.667. β_E = 0.8 × (1 + 0.667) = 0.8 × 1.667 = 1.33. Remember: convert D/V into D/E before using the formula.",
-    "pitfalls": [
-      "Using the debt ratio 0.4 instead of D/E = 0.67 (gives 1.12)."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-01a",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2025/26, Exercise 1a"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L1",
-        "ref": "Return with a stock split"
-      }
+    "result": "β = 1.00",
+    "why": "Correlation × σ_Boreas / σ_P: Boreas moves strongly with your portfolio (ρ = 0.6), so its beta with P is 1."
+   },
+   {
+    "title": "Required return",
+    "lines": [
+     "3% + 1.00 × 6%"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What was Valmont's total return in 2024 (from 31/12/2023 to 31/12/2024), and what was its capital gain rate?",
-    "modelAnswer": "One old share became two new shares. Total return = 2 × (47.80 + 1.20) / 90.50 − 1 = 98.00 / 90.50 − 1 = 8.29%.\nCapital gain rate = 2 × 47.80 / 90.50 − 1 = 5.64% (dividend yield 2.40 / 90.50 = 2.65%).",
-    "keyPoints": [
-      "Total return 8.29%",
-      "Capital gain 5.64%",
-      "Adjust for the split (× 2)"
+    "result": "9.00%",
+    "why": "With a beta of 1 relative to P, Boreas must offer at least the expected return of P itself (9%)."
+   },
+   {
+    "title": "Decision",
+    "why": "6% < 9%: Boreas adds more risk than it is paid for. Reducing the position raises the Sharpe ratio of the portfolio, so sell (reduce) Boreas."
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-05a",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Multi-factor model"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "If beta is not enough: more factors · Folie 41"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is Lumière's required return according to the four-factor model, and according to the CAPM?",
+  "modelAnswer": "Four factors: 2% + 1.1 × 6% + 0.6 × 2% − 0.4 × 3% + 0.2 × 4% = 2% + 6.6% + 1.2% − 1.2% + 0.8% = 9.40%.\nCAPM: 2% + 1.1 × 6% = 8.60%.",
+  "keyPoints": [
+   "Four-factor 9.40%",
+   "CAPM 8.60%"
+  ],
+  "results": [
+   {
+    "label": "Four-factor required return",
+    "value": 9.4,
+    "unit": "%"
+   },
+   {
+    "label": "CAPM required return",
+    "value": 8.6,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-lumiere",
+  "steps": [
+   {
+    "title": "Four-factor model",
+    "why": "Each factor adds its premium times Lumière's beta with that factor. A negative beta lowers the required return.",
+    "lines": [
+     "r = rf + β_MKT × MKT + β_SMB × SMB + β_HML × HML + β_PR1YR × PR1YR"
     ],
-    "results": [
-      {
-        "label": "Total return 2024",
-        "value": 8.29,
-        "unit": "%"
-      },
-      {
-        "label": "Capital gain rate",
-        "value": 5.64,
-        "unit": "%"
-      }
+    "result": ""
+   },
+   {
+    "title": "Factor by factor",
+    "why": "",
+    "lines": [
+     "r = 2% + 6.6% + 1.2% − 1.2% + 0.8%"
     ],
-    "paperOnly": true,
-    "case": "p6-valmont",
-    "steps": [
-      {
-        "title": "Adjust for the split",
-        "why": "Compare the value of what one old share became: two new shares, each with its dividend.",
-        "lines": [
-          "2 × (47.80 + 1.20) = 98.00"
-        ]
-      },
-      {
-        "title": "Total return",
-        "lines": [
-          "98.00 / 90.50 − 1"
-        ],
-        "result": "8.29%"
-      },
-      {
-        "title": "Capital gain",
-        "lines": [
-          "2 × 47.80 / 90.50 − 1"
-        ],
-        "result": "5.64%"
-      }
+    "table": {
+     "head": [
+      "Factor",
+      "Beta",
+      "Premium",
+      "Contribution"
+     ],
+     "rows": [
+      [
+       "Risk-free rate",
+       "",
+       "",
+       "2.0%"
+      ],
+      [
+       "Market (MKT)",
+       "1.1",
+       "6%",
+       "+6.6%"
+      ],
+      [
+       "Size (SMB)",
+       "0.6",
+       "2%",
+       "+1.2%"
+      ],
+      [
+       "Value (HML)",
+       "−0.4",
+       "3%",
+       "−1.2%"
+      ],
+      [
+       "Momentum (PR1YR)",
+       "0.2",
+       "4%",
+       "+0.8%"
+      ],
+      [
+       "Total",
+       "",
+       "",
+       "9.4%"
+      ]
+     ]
+    },
+    "result": "Four-factor required return = 9.40%"
+   },
+   {
+    "title": "CAPM",
+    "why": "The CAPM only uses the market factor.",
+    "lines": [
+     "r = 2% + 1.1 × 6% = 2% + 6.6%"
     ],
-    "pitfalls": [
-      "Comparing EUR 47.80 with EUR 90.50 directly (−47%)."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-01b",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2025/26, Exercise 1b"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L1",
-        "ref": "Return over several periods · Geometric average"
-      }
+    "result": "CAPM required return = 8.60%"
+   },
+   {
+    "title": "Why the two differ",
+    "why": "Lumière behaves like a small stock (positive SMB beta) and a past winner (positive momentum beta); both earn extra premiums. Its negative HML beta (a growth stock) lowers the required return. Net, the extra factors add 0.8 points.",
+    "lines": [],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Ignoring the negative sign of the HML beta (growth stock) – gives 11.8%.",
+   "Adding the risk-free rate to each factor premium – it is added only once.",
+   "Using a different market beta in the CAPM – here it is also 1.1."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-05b",
+  "lecture": "l5",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "Alpha under different models"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Size, value and momentum · more factors"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) An analyst expects Lumière to return 10%. What is Lumière's alpha under each model? Which alpha would you trust more, and why?",
+  "modelAnswer": "Alpha (four factors) = 10% − 9.40% = 0.60%; alpha (CAPM) = 10% − 8.60% = 1.40%.\nThe four-factor alpha is more reliable: part of the CAPM alpha is only a reward for Lumière's exposure to size and momentum, which have earned positive returns relative to the CAPM. The market portfolio is probably not exactly efficient, so the CAPM alone overstates the alpha.",
+  "keyPoints": [
+   "α four-factor 0.60%",
+   "α CAPM 1.40%",
+   "CAPM alpha partly rewards size/momentum exposure",
+   "Market portfolio not exactly efficient"
+  ],
+  "results": [
+   {
+    "label": "Alpha four-factor",
+    "value": 0.6,
+    "unit": "%",
+    "tol": 0.02
+   },
+   {
+    "label": "Alpha CAPM",
+    "value": 1.4,
+    "unit": "%",
+    "tol": 0.02
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-lumiere",
+  "steps": [
+   {
+    "title": "Definition of alpha",
+    "why": "Alpha is the expected return minus the required return of the model.",
+    "lines": [
+     "α = E(R) − r_required"
     ],
-    "verb": "calculate",
-    "prompt": "(b) Assuming that dividends are immediately reinvested in Valmont stock, what was the total return from 31/12/2022 to 31/12/2025? What is the annualized (geometric average) return?",
-    "modelAnswer": "Yearly returns: 2023 (90.50 + 2.10)/84.00 − 1 = 10.24%; 2024 8.29%; 2025 (51.30 + 1.30)/47.80 − 1 = 10.04%.\nTotal = (1 + 0.1024) × (1 + 0.0829) × (1 + 0.1004) − 1 = 31.36%.\nAnnualized = (1 + 0.3136)^(1/3) − 1 = 9.52%.",
-    "keyPoints": [
-      "2023 10.24%, 2024 8.29%, 2025 10.04%",
-      "Total 31.36%",
-      "Annualized 9.52%"
+    "result": ""
+   },
+   {
+    "title": "Alphas",
+    "why": "",
+    "lines": [
+     "Four-factor: 10% − 9.40% = 0.60%",
+     "CAPM: 10% − 8.60% = 1.40%"
     ],
-    "results": [
-      {
-        "label": "Total return 2022–2025",
-        "value": 31.36,
-        "unit": "%"
-      },
-      {
-        "label": "Annualized return",
-        "value": 9.52,
-        "unit": "%"
-      }
+    "result": "Alpha four-factor = 0.60%, alpha CAPM = 1.40%"
+   },
+   {
+    "title": "Which alpha to trust?",
+    "why": "Size, value and momentum portfolios have earned returns the CAPM cannot explain, so the market portfolio is probably not exactly efficient. Lumière is exposed to size and momentum; the CAPM counts the reward for that exposure as 'alpha'. The four-factor model prices it, so its alpha of 0.60% is the more reliable estimate of a true mispricing.",
+    "lines": [],
+    "result": "Trust the four-factor alpha (0.60%)"
+   }
+  ],
+  "pitfalls": [
+   "Thinking the bigger alpha is the better one – much of the CAPM alpha is just a factor premium.",
+   "Computing alpha as required minus expected return (sign reversed)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-06a",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2023/24 (Mod. A), Exercise 6"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Cost of debt"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Estimate Fjord's cost of debt and its cost of equity.",
+  "modelAnswer": "Cost of debt = yield − default probability × loss rate = 6% − 2% × 50% = 5.00%.\nCost of equity (CAPM) = 2.5% + 1.3 × 5% = 9.00%.",
+  "keyPoints": [
+   "rD 5.00%",
+   "rE 9.00%"
+  ],
+  "results": [
+   {
+    "label": "Cost of debt",
+    "value": 5.0,
+    "unit": "%"
+   },
+   {
+    "label": "Cost of equity",
+    "value": 9.0,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-fjord",
+  "steps": [
+   {
+    "title": "Why not simply the yield?",
+    "why": "The yield to maturity of 6% is the return investors get if Fjord pays everything as promised. With a chance of default, the expected return is lower – and the cost of debt is the expected return.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Expected loss",
+    "why": "Each year 2% of such bonds default, and investors lose 50% in a default.",
+    "lines": [
+     "Expected loss = default probability × loss rate = 2% × 50% = 1%"
     ],
-    "paperOnly": true,
-    "case": "p6-valmont",
-    "steps": [
-      {
-        "title": "Yearly returns",
-        "lines": [
-          "2023: 92.60 / 84.00 − 1 = 10.24%",
-          "2024: 98.00 / 90.50 − 1 = 8.29%",
-          "2025: 52.60 / 47.80 − 1 = 10.04%"
-        ]
-      },
-      {
-        "title": "Compound",
-        "lines": [
-          "1.1024 × 1.0829 × 1.1004 = 1.3136"
-        ],
-        "result": "Total = 31.36%"
-      },
-      {
-        "title": "Annualize",
-        "lines": [
-          "1.3136^(1/3) − 1"
-        ],
-        "result": "Geometric average = 9.52%"
-      }
+    "result": ""
+   },
+   {
+    "title": "Cost of debt",
+    "why": "",
+    "lines": [
+     "r_D = yield − expected loss = 6% − 1%"
     ],
-    "pitfalls": [
-      "Adding the yearly returns instead of compounding them.",
-      "Dividing the total return by 3 instead of taking the cube root."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-02a",
-    "lecture": "l2",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Portfolio return"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Portfolio return"
-      }
+    "result": "Cost of debt = 5.00%"
+   },
+   {
+    "title": "Cost of equity (CAPM)",
+    "why": "",
+    "lines": [
+     "r_E = rf + β_E × market risk premium",
+     "r_E = 2.5% + 1.3 × 5% = 2.5% + 6.5%"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What are your portfolio weights and the expected return of your portfolio?",
-    "modelAnswer": "Total EUR 20,000: weight Aurora 12,000 / 20,000 = 0.60, Borealis 0.40.\nE(Rp) = 0.60 × 9% + 0.40 × 14% = 5.40% + 5.60% = 11.00%.",
-    "keyPoints": [
-      "Weights 0.60 / 0.40",
-      "E(Rp) 11.00 %"
+    "result": "Cost of equity = 9.00%"
+   }
+  ],
+  "pitfalls": [
+   "Using the yield of 6% as the cost of debt – it is the promised, not the expected return.",
+   "Subtracting the full default probability (6% − 2% = 4%) – investors only lose 50% in default.",
+   "Using the after-tax cost of debt here – taxes come in only when computing the WACC."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-06b",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "WACC and unlevered cost of capital"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "WACC with taxes · Unlevered cost of capital"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What are Fjord's WACC and its unlevered cost of capital? Which rate should Fjord use for a new project with the same risk as the firm, financed with the same debt ratio?",
+  "modelAnswer": "Weights from market values: V = 900 + 300 = 1,200 → E/V = 0.75, D/V = 0.25.\nWACC = E/V × r_E + D/V × r_D × (1 − τ_C) = 0.75 × 9% + 0.25 × 5% × (1 − 0.25) = 6.75% + 0.94% = 7.69%.\nUnlevered cost of capital (pre-tax WACC) = 0.75 × 9% + 0.25 × 5% = 8.00%.\nThe difference (0.31 percentage points) is the interest tax shield: the WACC uses the after-tax cost of debt.\nFor a new project with the same risk as the firm, financed with the same debt ratio (25% debt), Fjord should discount the project's free cash flows at the WACC of 7.69%. The WACC already includes the tax benefit of the debt that the project will support. r_U = 8.00% would be the right rate for the same project financed with equity only (no tax shield), or as the starting point in the APV method.",
+  "keyPoints": [
+   "WACC 7.69%",
+   "rU 8.00%",
+   "Same risk + same leverage → WACC"
+  ],
+  "results": [
+   {
+    "label": "WACC",
+    "value": 7.69,
+    "unit": "%"
+   },
+   {
+    "label": "Unlevered cost of capital",
+    "value": 8.0,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-fjord",
+  "steps": [
+   {
+    "title": "Weights",
+    "lines": [
+     "V = 900 + 300 = 1,200",
+     "E/V = 0.75, D/V = 0.25"
     ],
-    "results": [
-      {
-        "label": "Weight Aurora",
-        "value": 0.6,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Expected return",
-        "value": 11.0,
-        "unit": "%"
-      }
+    "why": "Use market values of equity and debt."
+   },
+   {
+    "title": "WACC",
+    "lines": [
+     "0.75 × 9.00% + 0.25 × 5.00% × 0.75"
     ],
-    "paperOnly": true,
-    "case": "p6-aurora",
-    "steps": [
-      {
-        "title": "Total investment",
-        "why": "",
-        "lines": [
-          "12,000 + 8,000 = 20,000"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Portfolio weights",
-        "why": "A weight is the share of the total amount invested in each stock.",
-        "lines": [
-          "Aurora: 12,000 / 20,000 = 0.60",
-          "Borealis: 8,000 / 20,000 = 0.40",
-          "Check: 0.60 + 0.40 = 1 ✓"
-        ],
-        "result": "Weights: Aurora 0.60, Borealis 0.40"
-      },
-      {
-        "title": "Expected return",
-        "why": "The expected return of a portfolio is the weighted average of the expected returns; the correlation plays no role here.",
-        "lines": [
-          "E(R_P) = 0.60 × 9% + 0.40 × 14%"
-        ],
-        "table": {
-          "head": [
-            "Stock",
-            "Weight",
-            "E(R)",
-            "Contribution"
-          ],
-          "rows": [
-            [
-              "Aurora SE",
-              "0.60",
-              "9%",
-              "5.40%"
-            ],
-            [
-              "Borealis ASA",
-              "0.40",
-              "14%",
-              "5.60%"
-            ],
-            [
-              "Portfolio",
-              "1.00",
-              "",
-              "11.00%"
-            ]
-          ]
-        },
-        "result": "Expected return = 11.00%"
-      }
+    "result": "7.69%",
+    "why": "The WACC uses the after-tax cost of debt because interest is tax-deductible – this is how the tax shield enters the discount rate."
+   },
+   {
+    "title": "Unlevered cost of capital",
+    "lines": [
+     "0.75 × 9.00% + 0.25 × 5.00%"
     ],
-    "pitfalls": [
-      "Using equal weights (11.5%) – weight by the amounts invested.",
-      "Bringing in the correlation of 0.2 – it only matters for the volatility."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-02b",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2022/23, Exercise 2"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Portfolio volatility (two assets)"
-      }
+    "result": "8.00%",
+    "why": "The unlevered cost of capital uses the pre-tax cost of debt: it is the return required on the assets regardless of financing (the risk of the business)."
+   },
+   {
+    "title": "Which rate for the new project?",
+    "why": "Same risk as the firm and same debt ratio → the WACC is the right discount rate for its free cash flows, because it includes the tax benefit of the debt the project supports. Use r_U only if the project is financed entirely with equity (or in the APV method).",
+    "result": "Use the WACC = 7.69%"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the tax adjustment in the WACC (would give 8.00%, i.e. rU)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p6-07",
+  "lecture": "l8",
+  "difficulty": 3,
+  "basis": [
+   {
+    "kind": "own",
+    "source": "Eigene Aufgabe",
+    "ref": "im Stil von Final exam 2023/24 (Mod. A), Exercise 5"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L8",
+    "ref": "MM Proposition II"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "After the repurchase: what is Saline's share price, how many shares does it buy back, and what is its cost of equity? Explain why the share price does not change.",
+  "modelAnswer": "MM Proposition I: in perfect capital markets the leveraged recapitalisation (borrow EUR 800m, buy back shares) does not change the value of the firm, because the assets and their cash flows are unchanged. V = 50m × EUR 40 = EUR 2,000m before and after. Equity after = 2,000 − 800 = EUR 1,200m.\nThe buyback happens at the fair price of EUR 40, so Saline repurchases 800 / 40 = 20 million shares; 30 million shares remain, worth 1,200 / 30 = EUR 40 each.\nMM Proposition II: r_E = r_U + D/E × (r_U − r_D) = 10% + 800/1,200 × (10% − 4%) = 10% + 4% = 14.00%.\nWhy the share price does not change: leverage creates no value in perfect markets – the total value of the firm stays at 2,000, and shareholders who sell receive exactly the fair price, while those who remain hold shares worth the same 40. The remaining shareholders do expect a higher return (14% instead of 10%), but this is only compensation for the higher risk of levered equity, not a gain in value. (If the price rose on the announcement, selling shareholders would have to be paid more, and the gain would have to come from somewhere – there is no source of value without taxes or other imperfections.)",
+  "keyPoints": [
+   "Price stays EUR 40",
+   "20 m shares repurchased",
+   "rE = 14.00%",
+   "No value created by leverage (MM I)"
+  ],
+  "results": [
+   {
+    "label": "Share price (EUR)",
+    "value": 40,
+    "unit": "EUR"
+   },
+   {
+    "label": "Shares repurchased (million)",
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "label": "Cost of equity",
+    "value": 14.0,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "case": "p6-saline",
+  "steps": [
+   {
+    "title": "Firm and equity value",
+    "lines": [
+     "V = 50m × 40 = 2,000m (MM I)",
+     "E = 2,000 − 800 = 1,200m"
     ],
-    "verb": "calculate",
-    "prompt": "(b) What is the volatility of your portfolio? Compare it with the weighted average of the two volatilities and explain the difference.",
-    "modelAnswer": "σp² = 0.6² × 0.18² + 0.4² × 0.30² + 2 × 0.6 × 0.4 × 0.2 × 0.18 × 0.30 = 0.011664 + 0.014400 + 0.005184 = 0.031248 → σp = 17.68%.\nWeighted average = 0.6 × 18% + 0.4 × 30% = 22.80%. The portfolio is less risky because the correlation (0.2) is below +1: part of the stocks' movements offset each other (diversification).",
-    "keyPoints": [
-      "σp 17.68%",
-      "Weighted average 22.80 %",
-      "ρ < 1 → diversification"
+    "why": "MM I: firm value is unchanged by the recapitalisation; the equity is what remains after the new debt."
+   },
+   {
+    "title": "Shares",
+    "lines": [
+     "800 / 40 = 20m repurchased",
+     "50m − 20m = 30m left",
+     "1,200 / 30 = EUR 40"
     ],
-    "results": [
-      {
-        "label": "Portfolio volatility",
-        "value": 17.68,
-        "unit": "%"
-      }
+    "why": "The buyback is executed at the fair market price (EUR 40), so the number of shares repurchased is the amount spent divided by the price."
+   },
+   {
+    "title": "Cost of equity",
+    "lines": [
+     "D/E = 800 / 1,200 = 0.6667",
+     "10% + 0.6667 × 6%"
     ],
-    "paperOnly": true,
-    "case": "p6-aurora",
-    "steps": [
-      {
-        "title": "Variance",
-        "lines": [
-          "0.36 × 0.0324 = 0.011664",
-          "0.16 × 0.0900 = 0.014400",
-          "2 × 0.6 × 0.4 × 0.2 × 0.18 × 0.30 = 0.005184",
-          "Sum = 0.031248"
-        ]
-      },
-      {
-        "title": "Volatility",
-        "lines": [
-          "√0.031248"
-        ],
-        "result": "σp = 17.68%"
-      },
-      {
-        "title": "Comparison",
-        "why": "Only with ρ = +1 would σp equal the weighted average (22.80%)."
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the factor 2 in the covariance term."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-03a",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2025/26, MC 4 (Sharpe ratio)"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Sharpe ratio"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Which fund should you combine with the risk-free asset? Calculate the relevant measure for both funds.",
-    "modelAnswer": "Compare Sharpe ratios: North (11% − 3%) / 16% = 0.5000; South (15% − 3%) / 28% = 0.4286. Choose Fund North: its line from the risk-free asset is steeper, so it offers more expected return for every level of volatility.",
-    "keyPoints": [
-      "Sharpe North 0.50",
-      "Sharpe South 0.43",
-      "Choose North (steeper line)"
-    ],
-    "results": [
-      {
-        "label": "Sharpe ratio North",
-        "value": 0.5,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Sharpe ratio South",
-        "value": 0.4286,
-        "unit": "",
-        "tol": 0.005
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-funds",
-    "steps": [
-      {
-        "title": "Which measure?",
-        "why": "If you can borrow and lend at the risk-free rate, you can scale any fund's risk up or down. What matters is how much excess return you get per unit of volatility – the Sharpe ratio, the slope of the line from the risk-free asset through the fund.",
-        "lines": [
-          "Sharpe ratio = (E(R) − rf) / σ"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Fund North",
-        "why": "",
-        "lines": [
-          "(11% − 3%) / 16% = 8% / 16%"
-        ],
-        "result": "Sharpe ratio North = 0.5000"
-      },
-      {
-        "title": "Fund South",
-        "why": "",
-        "lines": [
-          "(15% − 3%) / 28% = 12% / 28%"
-        ],
-        "result": "Sharpe ratio South = 0.4286"
-      },
-      {
-        "title": "Decision",
-        "why": "North has the steeper line, so it offers more expected return at every level of risk. Even if you want South's high return, borrowing to invest in North gets you there with less risk.",
-        "lines": [
-          "Target 15% with North: weight in North = (15% − 3%) / 8% = 1.5",
-          "Volatility = 1.5 × 16% = 24% < 28% (South)"
-        ],
-        "result": "Choose Fund North"
-      }
-    ],
-    "pitfalls": [
-      "Choosing South because of its higher expected return – with borrowing, the Sharpe ratio decides.",
-      "Forgetting to subtract the risk-free rate (11/16 = 0.69 vs 15/28 = 0.54).",
-      "Comparing expected return per unit of variance instead of volatility."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-03b",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Target return with leverage"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Hitting a target risk or return"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(b) You want an expected return of 15% (the same as Fund South) using Fund North and the risk-free asset. How much do you invest in Fund North and how much do you borrow? What is the volatility of your position?",
-    "modelAnswer": "15% = 3% + x × (11% − 3%) → x = 12% / 8% = 1.50. Invest EUR 15,000 in Fund North, of which EUR 5,000 is borrowed at 3%.\nVolatility = 1.5 × 16% = 24.00% < 28% of Fund South – same expected return with less risk.",
-    "keyPoints": [
-      "x = 1.50 → EUR 15,000 in North",
-      "Borrow EUR 5,000",
-      "σ = 24.00 % < 28 %"
-    ],
-    "results": [
-      {
-        "label": "Amount invested in North (EUR)",
-        "value": 15000,
-        "unit": "EUR",
-        "tol": 10
-      },
-      {
-        "label": "Volatility",
-        "value": 24.0,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-funds",
-    "steps": [
-      {
-        "title": "Weight",
-        "lines": [
-          "x = (15% − 3%) / (11% − 3%) = 1.5"
-        ]
-      },
-      {
-        "title": "Amounts",
-        "lines": [
-          "1.5 × 10,000 = 15,000 in North",
-          "Borrow 15,000 − 10,000 = 5,000"
-        ]
-      },
-      {
-        "title": "Volatility",
-        "lines": [
-          "1.5 × 16%"
-        ],
-        "result": "24.00%"
-      }
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-04a",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Is a stock worth adding?"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Is stock A worth adding to portfolio P?"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Calculate the beta of Atlas SA with respect to your portfolio P and the return Atlas must offer to improve your portfolio. Should you buy Atlas?",
-    "modelAnswer": "β(Atlas, P) = ρ × σA / σP = 0.4 × 30% / 15% = 0.80. Required return = 3% + 0.80 × (9% − 3%) = 7.80%. Atlas offers 11% > 7.80% → buying Atlas raises the Sharpe ratio of your portfolio: buy.",
-    "keyPoints": [
-      "β = 0.80",
-      "Required 7.80%",
-      "11 % > required → buy"
-    ],
-    "results": [
-      {
-        "label": "Beta of Atlas with P",
-        "value": 0.8,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Required return",
-        "value": 7.8,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-addstock",
-    "steps": [
-      {
-        "title": "Beta with P",
-        "lines": [
-          "0.4 × 30% / 15%"
-        ],
-        "result": "β = 0.80"
-      },
-      {
-        "title": "Required return",
-        "lines": [
-          "3% + 0.80 × 6%"
-        ],
-        "result": "7.80%"
-      },
-      {
-        "title": "Decision",
-        "why": "If E(R) > rf + β × (E(RP) − rf), adding the stock increases the Sharpe ratio."
-      }
-    ],
-    "pitfalls": [
-      "Comparing Atlas's 11% with P's 9% – the higher volatility does not matter, only the beta with P."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-04b",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Is a stock worth adding?"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L4",
-        "ref": "Is stock A worth adding to portfolio P?"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(b) Calculate the beta of Boreas SA with respect to your portfolio P and the return Boreas must offer to improve your portfolio. What should you do with Boreas if you already hold some of it in P?",
-    "modelAnswer": "β(Boreas, P) = 0.6 × 25% / 15% = 1.00. Required return = 3% + 1.00 × 6% = 9.00%. Boreas offers only 6% < 9.00% → it lowers your Sharpe ratio: sell (reduce) Boreas.",
-    "keyPoints": [
-      "β = 1.00",
-      "Required 9.00%",
-      "6 % < required → sell / reduce"
-    ],
-    "results": [
-      {
-        "label": "Beta of Boreas with P",
-        "value": 1.0,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Required return",
-        "value": 9.0,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-addstock",
-    "steps": [
-      {
-        "title": "Beta with P",
-        "lines": [
-          "0.6 × 25% / 15%"
-        ],
-        "result": "β = 1.00"
-      },
-      {
-        "title": "Required return",
-        "lines": [
-          "3% + 1.00 × 6%"
-        ],
-        "result": "9.00%"
-      },
-      {
-        "title": "Decision",
-        "why": "Expected return below the required return → reducing Boreas raises the Sharpe ratio."
-      }
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-05a",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Multi-factor model"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "If beta is not enough: more factors · Folie 41"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What is Lumière's required return according to the four-factor model, and according to the CAPM?",
-    "modelAnswer": "Four factors: 2% + 1.1 × 6% + 0.6 × 2% − 0.4 × 3% + 0.2 × 4% = 2% + 6.6% + 1.2% − 1.2% + 0.8% = 9.40%.\nCAPM: 2% + 1.1 × 6% = 8.60%.",
-    "keyPoints": [
-      "Four-factor 9.40%",
-      "CAPM 8.60%"
-    ],
-    "results": [
-      {
-        "label": "Four-factor required return",
-        "value": 9.4,
-        "unit": "%"
-      },
-      {
-        "label": "CAPM required return",
-        "value": 8.6,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-lumiere",
-    "steps": [
-      {
-        "title": "Four-factor model",
-        "why": "Each factor adds its premium times Lumière's beta with that factor. A negative beta lowers the required return.",
-        "lines": [
-          "r = rf + β_MKT × MKT + β_SMB × SMB + β_HML × HML + β_PR1YR × PR1YR"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Factor by factor",
-        "why": "",
-        "lines": [
-          "r = 2% + 6.6% + 1.2% − 1.2% + 0.8%"
-        ],
-        "table": {
-          "head": [
-            "Factor",
-            "Beta",
-            "Premium",
-            "Contribution"
-          ],
-          "rows": [
-            [
-              "Risk-free rate",
-              "",
-              "",
-              "2.0%"
-            ],
-            [
-              "Market (MKT)",
-              "1.1",
-              "6%",
-              "+6.6%"
-            ],
-            [
-              "Size (SMB)",
-              "0.6",
-              "2%",
-              "+1.2%"
-            ],
-            [
-              "Value (HML)",
-              "−0.4",
-              "3%",
-              "−1.2%"
-            ],
-            [
-              "Momentum (PR1YR)",
-              "0.2",
-              "4%",
-              "+0.8%"
-            ],
-            [
-              "Total",
-              "",
-              "",
-              "9.4%"
-            ]
-          ]
-        },
-        "result": "Four-factor required return = 9.40%"
-      },
-      {
-        "title": "CAPM",
-        "why": "The CAPM only uses the market factor.",
-        "lines": [
-          "r = 2% + 1.1 × 6% = 2% + 6.6%"
-        ],
-        "result": "CAPM required return = 8.60%"
-      },
-      {
-        "title": "Why the two differ",
-        "why": "Lumière behaves like a small stock (positive SMB beta) and a past winner (positive momentum beta); both earn extra premiums. Its negative HML beta (a growth stock) lowers the required return. Net, the extra factors add 0.8 points.",
-        "lines": [],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Ignoring the negative sign of the HML beta (growth stock) – gives 11.8%.",
-      "Adding the risk-free rate to each factor premium – it is added only once.",
-      "Using a different market beta in the CAPM – here it is also 1.1."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-05b",
-    "lecture": "l5",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "Alpha under different models"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Size, value and momentum · more factors"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(b) An analyst expects Lumière to return 10%. What is Lumière's alpha under each model? Which alpha would you trust more, and why?",
-    "modelAnswer": "Alpha (four factors) = 10% − 9.40% = 0.60%; alpha (CAPM) = 10% − 8.60% = 1.40%.\nThe four-factor alpha is more reliable: part of the CAPM alpha is only a reward for Lumière's exposure to size and momentum, which have earned positive returns relative to the CAPM. The market portfolio is probably not exactly efficient, so the CAPM alone overstates the alpha.",
-    "keyPoints": [
-      "α four-factor 0.60%",
-      "α CAPM 1.40%",
-      "CAPM alpha partly rewards size/momentum exposure",
-      "Market portfolio not exactly efficient"
-    ],
-    "results": [
-      {
-        "label": "Alpha four-factor",
-        "value": 0.6,
-        "unit": "%",
-        "tol": 0.02
-      },
-      {
-        "label": "Alpha CAPM",
-        "value": 1.4,
-        "unit": "%",
-        "tol": 0.02
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-lumiere",
-    "steps": [
-      {
-        "title": "Definition of alpha",
-        "why": "Alpha is the expected return minus the required return of the model.",
-        "lines": [
-          "α = E(R) − r_required"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Alphas",
-        "why": "",
-        "lines": [
-          "Four-factor: 10% − 9.40% = 0.60%",
-          "CAPM: 10% − 8.60% = 1.40%"
-        ],
-        "result": "Alpha four-factor = 0.60%, alpha CAPM = 1.40%"
-      },
-      {
-        "title": "Which alpha to trust?",
-        "why": "Size, value and momentum portfolios have earned returns the CAPM cannot explain, so the market portfolio is probably not exactly efficient. Lumière is exposed to size and momentum; the CAPM counts the reward for that exposure as 'alpha'. The four-factor model prices it, so its alpha of 0.60% is the more reliable estimate of a true mispricing.",
-        "lines": [],
-        "result": "Trust the four-factor alpha (0.60%)"
-      }
-    ],
-    "pitfalls": [
-      "Thinking the bigger alpha is the better one – much of the CAPM alpha is just a factor premium.",
-      "Computing alpha as required minus expected return (sign reversed)."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-06a",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2023/24 (Mod. A), Exercise 6"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Cost of debt"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Estimate Fjord's cost of debt and its cost of equity.",
-    "modelAnswer": "Cost of debt = yield − default probability × loss rate = 6% − 2% × 50% = 5.00%.\nCost of equity (CAPM) = 2.5% + 1.3 × 5% = 9.00%.",
-    "keyPoints": [
-      "rD 5.00%",
-      "rE 9.00%"
-    ],
-    "results": [
-      {
-        "label": "Cost of debt",
-        "value": 5.0,
-        "unit": "%"
-      },
-      {
-        "label": "Cost of equity",
-        "value": 9.0,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-fjord",
-    "steps": [
-      {
-        "title": "Why not simply the yield?",
-        "why": "The yield to maturity of 6% is the return investors get if Fjord pays everything as promised. With a chance of default, the expected return is lower – and the cost of debt is the expected return.",
-        "lines": [],
-        "result": ""
-      },
-      {
-        "title": "Expected loss",
-        "why": "Each year 2% of such bonds default, and investors lose 50% in a default.",
-        "lines": [
-          "Expected loss = default probability × loss rate = 2% × 50% = 1%"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Cost of debt",
-        "why": "",
-        "lines": [
-          "r_D = yield − expected loss = 6% − 1%"
-        ],
-        "result": "Cost of debt = 5.00%"
-      },
-      {
-        "title": "Cost of equity (CAPM)",
-        "why": "",
-        "lines": [
-          "r_E = rf + β_E × market risk premium",
-          "r_E = 2.5% + 1.3 × 5% = 2.5% + 6.5%"
-        ],
-        "result": "Cost of equity = 9.00%"
-      }
-    ],
-    "pitfalls": [
-      "Using the yield of 6% as the cost of debt – it is the promised, not the expected return.",
-      "Subtracting the full default probability (6% − 2% = 4%) – investors only lose 50% in default.",
-      "Using the after-tax cost of debt here – taxes come in only when computing the WACC."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-06b",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "WACC and unlevered cost of capital"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "WACC with taxes · Unlevered cost of capital"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(b) What are Fjord's WACC and its unlevered cost of capital? Which rate should Fjord use for a new project with the same risk as the firm, financed with the same debt ratio?",
-    "modelAnswer": "Weights: E/V = 900/1,200 = 0.75, D/V = 0.25.\nWACC = 0.75 × 9.00% + 0.25 × 5.00% × (1 − 0.25) = 7.69%.\nrU = 0.75 × 9.00% + 0.25 × 5.00% = 8.00%.\nFor a project with the firm's risk and the same leverage, discount the free cash flows at the WACC (7.69%): it includes the tax benefit of debt. rU applies to an all-equity-financed project.",
-    "keyPoints": [
-      "WACC 7.69%",
-      "rU 8.00%",
-      "Same risk + same leverage → WACC"
-    ],
-    "results": [
-      {
-        "label": "WACC",
-        "value": 7.69,
-        "unit": "%"
-      },
-      {
-        "label": "Unlevered cost of capital",
-        "value": 8.0,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-fjord",
-    "steps": [
-      {
-        "title": "Weights",
-        "lines": [
-          "V = 900 + 300 = 1,200",
-          "E/V = 0.75, D/V = 0.25"
-        ]
-      },
-      {
-        "title": "WACC",
-        "lines": [
-          "0.75 × 9.00% + 0.25 × 5.00% × 0.75"
-        ],
-        "result": "7.69%"
-      },
-      {
-        "title": "Unlevered cost of capital",
-        "lines": [
-          "0.75 × 9.00% + 0.25 × 5.00%"
-        ],
-        "result": "8.00%"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the tax adjustment in the WACC (would give 8.00%, i.e. rU)."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p6-07",
-    "lecture": "l8",
-    "difficulty": 3,
-    "basis": [
-      {
-        "kind": "own",
-        "source": "Eigene Aufgabe",
-        "ref": "im Stil von Final exam 2023/24 (Mod. A), Exercise 5"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L8",
-        "ref": "MM Proposition II"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "After the repurchase: what is Saline's share price, how many shares does it buy back, and what is its cost of equity? Explain why the share price does not change.",
-    "modelAnswer": "MM I: V = 50m × 40 = EUR 2,000m, unchanged. Equity after = 2,000 − 800 = EUR 1,200m.\nShares repurchased = 800 / 40 = 20 million → 30 million left → price = 1,200 / 30 = EUR 40.\nMM II: rE = 10% + 800/1,200 × (10% − 4%) = 14.00%.\nThe price does not change because in a perfect market leverage creates no value: shareholders get a fair price in the buyback, and the higher expected return only compensates the higher risk of the levered equity.",
-    "keyPoints": [
-      "Price stays EUR 40",
-      "20 m shares repurchased",
-      "rE = 14.00%",
-      "No value created by leverage (MM I)"
-    ],
-    "results": [
-      {
-        "label": "Share price (EUR)",
-        "value": 40,
-        "unit": "EUR"
-      },
-      {
-        "label": "Shares repurchased (million)",
-        "value": 20,
-        "unit": ""
-      },
-      {
-        "label": "Cost of equity",
-        "value": 14.0,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "case": "p6-saline",
-    "steps": [
-      {
-        "title": "Firm and equity value",
-        "lines": [
-          "V = 50m × 40 = 2,000m (MM I)",
-          "E = 2,000 − 800 = 1,200m"
-        ]
-      },
-      {
-        "title": "Shares",
-        "lines": [
-          "800 / 40 = 20m repurchased",
-          "50m − 20m = 30m left",
-          "1,200 / 30 = EUR 40"
-        ]
-      },
-      {
-        "title": "Cost of equity",
-        "lines": [
-          "D/E = 800 / 1,200 = 0.6667",
-          "10% + 0.6667 × 6%"
-        ],
-        "result": "rE = 14.00%"
-      }
-    ],
-    "pitfalls": [
-      "Dividing the firm value of 2,000 by the remaining 30m shares (EUR 66.67)."
-    ]
-  }
+    "result": "rE = 14.00%",
+    "why": "MM II: the cost of equity rises with D/E to compensate for the higher financial risk."
+   },
+   {
+    "title": "Why the price stays at EUR 40",
+    "why": "No value is created or destroyed: the firm is still worth 2,000. Selling shareholders get exactly 40 per share, remaining shareholders keep shares worth 40. The higher expected return (14%) only compensates for the higher risk of levered equity."
+   }
+  ],
+  "pitfalls": [
+   "Dividing the firm value of 2,000 by the remaining 30m shares (EUR 66.67)."
+  ]
+ }
 ]

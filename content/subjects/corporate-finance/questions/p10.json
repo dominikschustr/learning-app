@@ -671,7 +671,7 @@
   ],
   "verb": "calculate",
   "prompt": "(a) Calculate the geometric average of these returns. Without calculations, discuss how this geometric average compares to the arithmetic average of those returns in terms of magnitude.",
-  "modelAnswer": "Geometric average = [(1.0731) × (1.0506) × (1 − 0.0420) × (1.0820)]^(1/4) − 1 = 3.97%.\nThe arithmetic average of these returns is higher than the geometric average (it is always at least as large; the more volatile the returns, the bigger the gap). (Here: arithmetic 4.09%.)",
+  "modelAnswer": "Geometric average = [(1 + 0.0731) × (1 + 0.0506) × (1 − 0.0420) × (1 + 0.0820)]^(1/4) − 1 = 1.1686^(1/4) − 1 = 3.97%.\nThe geometric average is the constant annual return that would have turned EUR 1 at the start of 2021 into the same final value (EUR 1.1686) at the end of 2024 – it is the compound annual growth rate actually earned by a buy-and-hold investor.\nThe arithmetic average simply adds the four returns and divides by four. It is always at least as large as the geometric average; both are only equal if every year has exactly the same return. The reason is volatility: a loss hurts more than an equally large gain helps (−4.20% must be followed by +4.38% just to break even), so the compounded return is dragged below the simple mean. The more volatile the returns, the larger the gap (approximately r_arith − r_geo ≈ σ²/2).\nHere the returns are fairly stable apart from 2023, so the arithmetic average (4.09%) is only slightly above the geometric average (3.97%).",
   "keyPoints": [
    "Geometric average 3.97 %",
    "Arithmetic average is higher than the geometric average"
@@ -687,31 +687,42 @@
   "case": "p10-returns",
   "steps": [
    {
-    "title": "Growth factors",
+    "title": "Convert the returns into growth factors",
+    "why": "Returns compound multiplicatively, so each year is written as (1 + r). A negative return becomes a factor below 1: −4.20% → 0.9580.",
     "lines": [
      "1.0731 × 1.0506 × 0.9580 × 1.0820",
      "= 1.1686"
-    ]
+    ],
+    "result": "EUR 1 invested at the start of 2021 grew to EUR 1.1686 by the end of 2024"
    },
    {
     "title": "Geometric average",
-    "why": "Fourth root of the total growth factor, minus 1 (formula sheet).",
+    "why": "The geometric average is the constant annual rate that produces the same total growth over the four years: take the 4th root of the total growth factor and subtract 1 (formula sheet).",
     "lines": [
-     "1.1686^(1/4) − 1"
+     "(1.1686)^(1/4) − 1",
+     "= 1.0397 − 1"
     ],
-    "result": "r_geo = 3.97%"
+    "result": "r_geo = 3.97% per year"
    },
    {
-    "title": "Comparison",
-    "why": "The arithmetic average is always ≥ the geometric average; they are only equal if all returns are the same. Volatility drags the compound return down.",
+    "title": "Comparison with the arithmetic average (no calculation needed)",
+    "why": "The arithmetic average is always ≥ the geometric average; they are only equal if all returns are identical. The gap comes from volatility: after a loss you need a larger gain to get back to where you were, so compounding penalises fluctuating returns. A rough rule: r_arith − r_geo ≈ σ²/2, i.e. the gap grows with the variance of the returns. In the exam it is enough to state the direction (arithmetic > geometric) and the reason (volatility).",
     "lines": [
-     "Arithmetic: (7.31% + 5.06% − 4.20% + 8.20%) / 4 = 4.09% > 3.97%"
-    ]
+     "Check: (7.31% + 5.06% − 4.20% + 8.20%) / 4 = 4.09%",
+     "4.09% > 3.97%"
+    ],
+    "result": "The arithmetic average is higher; the gap is small because the returns are not very volatile"
+   },
+   {
+    "title": "Which average for what?",
+    "why": "The geometric average describes the past performance actually earned over the whole period (compound growth). The arithmetic average is the better estimate of the expected return for a single future year, which is why it is used when estimating the cost of capital from historical data."
    }
   ],
   "pitfalls": [
    "Taking the 4th root of the sum of the returns instead of the product of (1 + r).",
-   "Writing −4.20% as 1.042 instead of 0.958."
+   "Writing −4.20% as 1.042 instead of 0.958.",
+   "Claiming the geometric average can exceed the arithmetic average – it never can.",
+   "Only stating \"the arithmetic average is higher\" without the reason (volatility / compounding)."
   ]
  },
  {
@@ -728,14 +739,42 @@
   ],
   "verb": "explain",
   "prompt": "(b) How does the relationship between the average return and the historical volatility of large, well-diversified portfolios differ from the relationship between the average return and the historical volatility of individual stocks? Explain briefly.",
-  "modelAnswer": "For large, well-diversified portfolios there is generally a positive relation between average return and historical volatility: portfolios with more volatility earned higher average returns.\nThere is no such relation for individual stocks. Their volatility consists largely of diversifiable (idiosyncratic) risk, which is not rewarded with a risk premium – only systematic risk is.",
+  "modelAnswer": "Large, well-diversified portfolios: historically there is a clear positive relation between volatility and average return. Asset classes with higher volatility (e.g. small stocks > S&P 500 > corporate bonds > Treasury bills) have earned higher average returns. Investors are risk averse and demand a risk premium for bearing risk that they cannot get rid of – and in a well-diversified portfolio almost all of the remaining volatility is systematic (market) risk.\nIndividual stocks: there is no such clear relation. Many highly volatile stocks earned low average returns, and stocks with similar volatility earned very different returns. The reason is that the volatility of an individual stock consists largely of firm-specific (idiosyncratic, diversifiable) risk – e.g. a failed product, a lawsuit, a management change. These shocks are independent across firms and cancel out in a large portfolio, so investors can eliminate them at no cost by diversifying.\nBecause diversifiable risk can be removed for free, the market does not pay a risk premium for it. Only systematic risk (the part that moves with the market, measured by beta) is rewarded. Hence total volatility is a good measure of risk for diversified portfolios, but not for individual stocks: for those, the relevant measure is beta, not σ.",
   "keyPoints": [
    "Large portfolios: positive relation between volatility and average return",
    "Individual stocks: no clear relation",
    "Reason: idiosyncratic risk is diversifiable and not rewarded"
   ],
   "results": [],
-  "paperOnly": true
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Large, well-diversified portfolios",
+    "why": "Historically, portfolios and asset classes with higher volatility earned higher average returns (small stocks > large stocks > corporate bonds > T-bills). Investors are risk averse and require compensation for risk they must bear. In a diversified portfolio nearly all remaining volatility is systematic, so here σ captures exactly the risk that is priced.",
+    "result": "Positive relation between volatility and average return"
+   },
+   {
+    "title": "Individual stocks",
+    "why": "Plotting individual stocks shows no clear pattern: high volatility does not reliably come with high average returns. Most of a single stock's volatility is idiosyncratic (firm-specific news such as a product failure, a strike or a lawsuit).",
+    "result": "No clear relation between volatility and average return"
+   },
+   {
+    "title": "Why the difference? Diversifiable vs systematic risk",
+    "why": "Firm-specific shocks are independent across firms and average out in a large portfolio. Since investors can eliminate idiosyncratic risk for free by diversifying, the market does not reward it with a risk premium. Only systematic (market) risk, which cannot be diversified away, earns a premium.",
+    "lines": [
+     "Total risk = systematic risk (priced) + idiosyncratic risk (not priced)"
+    ]
+   },
+   {
+    "title": "Conclusion",
+    "why": "Volatility is a meaningful risk measure for well-diversified portfolios, but not for individual stocks. For a single stock the relevant risk measure is its beta, i.e. its sensitivity to the market (systematic risk).",
+    "result": "Risk premium depends on systematic risk (beta), not on total volatility"
+   }
+  ],
+  "pitfalls": [
+   "Saying that individual stocks show a negative relation – there is simply no clear relation.",
+   "Forgetting the explanation: the key word is diversifiable (idiosyncratic) risk, which is not rewarded."
+  ]
  },
  {
   "type": "short",
@@ -751,7 +790,7 @@
   ],
   "verb": "calculate",
   "prompt": "(a) What is the portfolio of these two stocks that has the lowest risk?",
-  "modelAnswer": "With a correlation of −1 a risk-free portfolio is possible: x_A σ_A = x_B σ_B.\nx_A = σ_B / (σ_A + σ_B) = 30% / (20% + 30%) = 60%; x_B = σ_A / (σ_A + σ_B) = 20% / 50% = 40%.\nThe volatility of this portfolio is 0.",
+  "modelAnswer": "With a correlation of −1 the two stocks always move in exactly opposite directions, so their risks can be made to cancel completely. The portfolio volatility is then σ_P = |x_A σ_A − x_B σ_B|, which is zero when x_A σ_A = x_B σ_B.\nx_A × 20% = (1 − x_A) × 30% → x_A = σ_B / (σ_A + σ_B) = 30% / 50% = 60%; x_B = σ_A / (σ_A + σ_B) = 20% / 50% = 40%.\nThe minimum-risk portfolio holds 60% in A and 40% in B and has a volatility of 0 – it is risk-free. Note that the less volatile stock (A) gets the larger weight, so that both positions contribute the same amount of risk (12%) in opposite directions.",
   "keyPoints": [
    "x_A = 60 %",
    "x_B = 40 %",
@@ -773,14 +812,17 @@
   "case": "p10-stocks",
   "steps": [
    {
-    "title": "Idea",
-    "why": "With ρ = −1 the portfolio volatility is |x_A σ_A − x_B σ_B|, which can be made zero.",
+    "title": "Idea: perfect negative correlation",
+    "why": "With ρ = −1 the general formula σ_P² = x_A²σ_A² + x_B²σ_B² + 2 x_A x_B ρ σ_A σ_B becomes a perfect square: σ_P² = (x_A σ_A − x_B σ_B)². The risk of one stock exactly offsets the risk of the other if both contribute the same amount of volatility.",
     "lines": [
+     "σ_P = |x_A σ_A − x_B σ_B|",
+     "σ_P = 0  ⇔  x_A σ_A = x_B σ_B",
      "x_A × 20% = (1 − x_A) × 30%"
     ]
    },
    {
-    "title": "Weights",
+    "title": "Solve for the weights",
+    "why": "Rearranging gives x_A = σ_B / (σ_A + σ_B): each stock's weight is proportional to the OTHER stock's volatility. The less risky stock A therefore gets the larger weight.",
     "lines": [
      "x_A = 30% / (20% + 30%) = 0.60",
      "x_B = 20% / (20% + 30%) = 0.40"
@@ -789,14 +831,16 @@
    },
    {
     "title": "Check",
+    "why": "Each position contributes 12% volatility, but in opposite directions, so they cancel exactly.",
     "lines": [
      "0.6 × 20% − 0.4 × 30% = 12% − 12% = 0"
     ],
-    "result": "σ_P = 0"
+    "result": "σ_P = 0: the portfolio is risk-free"
    }
   ],
   "pitfalls": [
-   "Swapping the weights: the LESS volatile stock (A) gets the LARGER weight."
+   "Swapping the weights: the LESS volatile stock (A) gets the LARGER weight.",
+   "Applying the minimum-variance formula for ρ ≠ −1 and getting lost in algebra – with ρ = −1 the simple condition x_A σ_A = x_B σ_B is enough."
   ]
  },
  {
@@ -813,7 +857,7 @@
   ],
   "verb": "calculate",
   "prompt": "(b) What is the expected return associated to the portfolio calculated in the previous question?",
-  "modelAnswer": "E[R_P] = 0.6 × 6% + 0.4 × 12% = 3.6% + 4.8% = 8.40%.",
+  "modelAnswer": "The expected return of a portfolio is the weighted average of the expected returns of its components (this holds for any correlation): E[R_P] = 0.6 × 6% + 0.4 × 12% = 3.6% + 4.8% = 8.40%.\nInterpretation: this portfolio is risk-free (σ = 0) but earns 8.40%. In equilibrium a risk-free portfolio must earn the risk-free rate – if r_f were lower than 8.40%, investors could borrow at r_f and invest in this portfolio for a riskless profit (arbitrage).",
   "keyPoints": [
    "E[R] = 8.40 %"
   ],
@@ -828,12 +872,18 @@
   "case": "p10-stocks",
   "steps": [
    {
-    "title": "Weighted average",
+    "title": "Weighted average of the expected returns",
+    "why": "Unlike volatility, the expected return of a portfolio does not depend on the correlation: it is always the weighted average of the components' expected returns, using the weights from (a).",
     "lines": [
-     "0.6 × 6% + 0.4 × 12%",
+     "E[R_P] = x_A E[R_A] + x_B E[R_B]",
+     "= 0.6 × 6% + 0.4 × 12%",
      "= 3.6% + 4.8%"
     ],
     "result": "E[R_P] = 8.40%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The portfolio is risk-free but earns 8.40%. In a well-functioning market a riskless portfolio must earn the risk-free rate; otherwise there would be an arbitrage (borrow at r_f, invest in the portfolio)."
    }
   ]
  },
@@ -851,12 +901,13 @@
   ],
   "verb": "calculate",
   "prompt": "(a) Assume that your clients only care about maximizing the expected return of their portfolios for a given level of risk. Which fund should you combine with the risk-free asset to invest your clients' money? Justify your response and discuss whether your recommendation also applies to very risk tolerant investors.",
-  "modelAnswer": "Compare the Sharpe ratios: SR_CE = (12% − 3%) / 20% = 0.45; SR_BE = (16% − 3%) / 25% = 0.52.\nThe adviser should use the BE fund: combined with the risk-free asset it gives the steepest line (the highest expected return for every level of risk).\nThis also applies to very risk tolerant investors, because the adviser can borrow at the risk-free rate (use leverage) to reach the desired higher volatility with a correspondingly higher expected return.",
+  "modelAnswer": "If clients want the highest expected return for any given level of risk, the adviser should combine the risk-free asset with the fund that offers the highest reward per unit of risk, i.e. the highest Sharpe ratio S = (E[R] − r_f) / σ.\nSR_CE = (12% − 3%) / 20% = 0.45; SR_BE = (16% − 3%) / 25% = 0.52.\nThe Sharpe ratio is the slope of the capital allocation line (CAL) that you get by mixing a fund with the risk-free asset. The BE fund has the steeper line, so for every possible level of volatility a mix of BE and the risk-free asset gives a higher expected return than a mix of CE and the risk-free asset. Example: at a volatility of 20%, CE alone gives 12%, while 80% in BE and 20% risk-free gives 3% + 0.8 × 13% = 13.4%. The adviser should therefore use the BE fund for all clients – the choice of fund does not depend on the client's risk aversion (separation: first choose the fund with the highest Sharpe ratio, then choose how much to put in it).\nThe recommendation also applies to very risk-tolerant investors. They do not need a different (riskier) fund; instead they invest more than 100% of their wealth in the BE fund by borrowing at the risk-free rate of 3% (a leveraged position). This moves them further up the same, steepest line to the higher volatility and higher expected return they want. Very risk-averse clients simply put more in the risk-free asset. (This assumes they can borrow at the risk-free rate, as stated in the case.)",
   "keyPoints": [
+   "Criterion: highest Sharpe ratio = steepest capital allocation line",
    "Sharpe ratio CE 0.45",
    "Sharpe ratio BE 0.52",
-   "Choose the BE fund (highest Sharpe ratio)",
-   "Also for risk-tolerant clients: borrow at r_f (leverage)"
+   "Choose the BE fund: highest expected return for every level of risk",
+   "Also for risk-tolerant clients: borrow at r_f (leverage) instead of choosing another fund"
   ],
   "results": [
    {
@@ -874,25 +925,39 @@
   "case": "p10-funds",
   "steps": [
    {
-    "title": "Sharpe ratios",
-    "why": "S = (E[R] − r_f) / σ (formula sheet).",
+    "title": "Which criterion?",
+    "why": "Combining a risky fund with the risk-free asset gives a straight line in the (σ, E[R]) diagram, the capital allocation line: E[R_P] = r_f + x (E[R_fund] − r_f), σ_P = x σ_fund. Its slope is the Sharpe ratio. Clients who want the highest return for a given risk want the steepest line, so we compare Sharpe ratios – not returns or volatilities alone.",
     "lines": [
-     "CE: (12% − 3%) / 20% = 0.45",
-     "BE: (16% − 3%) / 25% = 0.52"
+     "S = (E[R] − r_f) / σ  (formula sheet)"
     ]
    },
    {
-    "title": "Choice",
-    "why": "The fund with the highest Sharpe ratio gives the steepest capital allocation line.",
-    "result": "BE fund"
+    "title": "Sharpe ratios",
+    "lines": [
+     "CE: (12% − 3%) / 20% = 9% / 20% = 0.45",
+     "BE: (16% − 3%) / 25% = 13% / 25% = 0.52"
+    ],
+    "result": "BE offers 0.52% excess return per 1% of volatility, CE only 0.45%"
    },
    {
-    "title": "Risk-tolerant investors",
-    "why": "They don't need a different fund: they invest more than 100% in BE by borrowing at 3%."
+    "title": "Choice and justification",
+    "why": "The BE fund's line lies above the CE fund's line at every level of risk. Illustration at σ = 20% (the risk of CE alone): CE gives 12%, but 80% BE + 20% risk-free gives the same risk and 3% + 0.8 × 13% = 13.4%. So every client is better off with BE, whatever their risk aversion. The fund choice is separate from the risk choice: pick the highest-Sharpe fund first, then decide how much to invest in it.",
+    "lines": [
+     "σ = 0.8 × 25% = 20%",
+     "E[R] = 3% + 0.8 × (16% − 3%) = 13.4% > 12%"
+    ],
+    "result": "Combine the BE fund with the risk-free asset"
+   },
+   {
+    "title": "Very risk-tolerant investors",
+    "why": "They want more risk and return than the BE fund alone offers – but they still should not switch funds. They borrow at the risk-free rate of 3% and invest more than 100% of their wealth in BE (a leveraged position, x > 1). This keeps them on the steepest line. Risk-averse clients do the opposite and put part of their money in the risk-free asset (x < 1). The recommendation holds for all clients as long as they can borrow at the risk-free rate.",
+    "result": "Yes, it also applies: risk-tolerant clients lever up the BE fund (x > 100%, negative weight in the risk-free asset)"
    }
   ],
   "pitfalls": [
-   "Picking the fund with the lower volatility (CE) or simply the higher return without comparing Sharpe ratios."
+   "Picking the fund with the lower volatility (CE) or simply the higher return without comparing Sharpe ratios.",
+   "Recommending the riskier fund only for risk-tolerant clients and the safer fund for risk-averse clients – the best fund is the same for everyone; only the amount invested in it differs.",
+   "Forgetting to mention borrowing at the risk-free rate (leverage) for very risk-tolerant investors."
   ]
  },
  {
@@ -909,7 +974,7 @@
   ],
   "verb": "calculate",
   "prompt": "(b) What is the fraction of your clients' portfolios that must be invested in the risk-free asset and the fund chosen in the previous question to achieve an expected return of 29%? What is the corresponding portfolio volatility?",
-  "modelAnswer": "Let x be the fraction in the BE fund: 16% x + 3% (1 − x) = 29% → x = (29% − 3%) / (16% − 3%) = 2.\nSo 200% in the BE fund and 1 − x = −100% in the risk-free asset (borrowing the full value of the portfolio).\nVolatility = 2 × 25% = 50%.",
+  "modelAnswer": "Let x be the fraction invested in the BE fund and (1 − x) in the risk-free asset. The expected return of the combination is E[R_P] = r_f + x (E[R_BE] − r_f).\n3% + x × (16% − 3%) = 29% → x = (29% − 3%) / (16% − 3%) = 26% / 13% = 2.\nSo the clients invest 200% of their wealth in the BE fund and −100% in the risk-free asset: for every EUR 100 of wealth they borrow EUR 100 at 3% and invest EUR 200 in BE. This is the leveraged position from (a) for very risk-tolerant clients.\nBecause the risk-free asset has no volatility (and no correlation with the fund), the portfolio volatility is σ_P = x × σ_BE = 2 × 25% = 50%. Doubling the exposure doubles the risk; the higher expected return is the reward for taking that extra risk along the same capital allocation line (check: (29% − 3%) / 50% = 0.52, the Sharpe ratio of BE).",
   "keyPoints": [
    "x = 2 (200 %) in the BE fund",
    "−1 (−100 %) in the risk-free asset (borrowing)",
@@ -936,25 +1001,42 @@
   "case": "p10-funds",
   "steps": [
    {
-    "title": "Weight in the fund",
+    "title": "Set up the return equation",
+    "why": "With x in the BE fund and (1 − x) in the risk-free asset, the portfolio return is a weighted average. Solve for the x that gives 29%.",
     "lines": [
      "16% x + 3% (1 − x) = 29%",
+     "3% + x (16% − 3%) = 29%",
      "x = (0.29 − 0.03) / (0.16 − 0.03) = 0.26 / 0.13 = 2"
     ],
-    "result": "x = 200%, risk-free −100%"
+    "result": "x = 200% in BE, 1 − x = −100% in the risk-free asset"
    },
    {
-    "title": "Volatility",
-    "why": "The risk-free asset has no volatility, so σ_P = x × σ_BE.",
+    "title": "Interpret the weights",
+    "why": "A weight above 100% in the fund and a negative weight in the risk-free asset means borrowing: with EUR 100 of wealth, borrow EUR 100 at 3% and invest EUR 200 in BE. The 29% target lies beyond the BE fund on the capital allocation line, so leverage is needed.",
     "lines": [
-     "2 × 25%"
+     "Return check: 2 × 16% − 1 × 3% = 32% − 3% = 29%"
+    ]
+   },
+   {
+    "title": "Portfolio volatility",
+    "why": "The risk-free asset has zero volatility, so only the fund position contributes risk: σ_P = x × σ_BE. Leverage scales risk one-for-one.",
+    "lines": [
+     "σ_P = 2 × 25%"
     ],
     "result": "σ_P = 50%"
+   },
+   {
+    "title": "Consistency check",
+    "why": "Any point on the capital allocation line has the fund's Sharpe ratio.",
+    "lines": [
+     "(29% − 3%) / 50% = 0.52 = Sharpe ratio of BE ✓"
+    ]
    }
   ],
   "pitfalls": [
    "Forgetting that the risk-free weight is negative (borrowing).",
-   "Using the CE fund although BE was chosen in (a)."
+   "Using the CE fund although BE was chosen in (a).",
+   "Computing the volatility with the portfolio-variance formula and adding risk for the risk-free asset – its σ is 0."
   ]
  },
  {
@@ -971,7 +1053,7 @@
   ],
   "verb": "calculate",
   "prompt": "(a) Assuming that Barilla's debt can be considered as risk-free, what is its asset or unlevered beta?",
-  "modelAnswer": "With risk-free debt (β_D = 0): β_U = E / (E + D) × β_E = 1.8 / 4.0 × 1.5 = 0.6750.",
+  "modelAnswer": "The unlevered (asset) beta measures the systematic risk of the firm's assets, i.e. of the business itself, independent of how it is financed. It is the value-weighted average of the equity beta and the debt beta: β_U = E/(E + D) × β_E + D/(E + D) × β_D.\nV = E + D = 1.8 + 2.2 = EUR 4.0 billion; E/V = 0.45, D/V = 0.55. With risk-free debt β_D = 0:\nβ_U = 0.45 × 1.5 + 0.55 × 0 = 0.6750.\nInterpretation: Barilla's business has much less market risk (0.675) than its shares (1.5). The equity beta is higher because the equity holders bear all of the asset risk on only 45% of the firm's value – leverage amplifies their risk.",
   "keyPoints": [
    "β_U = 0.6750"
   ],
@@ -986,23 +1068,30 @@
   "case": "p10-barilla",
   "steps": [
    {
-    "title": "Weights",
+    "title": "Market-value weights",
+    "why": "The asset beta is a portfolio beta: the firm's assets are financed by equity and debt, so their risk is the value-weighted average of the two securities' risks. Use market values.",
     "lines": [
-     "V = 1.8 + 2.2 = 4.0",
-     "E/V = 1.8 / 4.0 = 0.45"
+     "V = E + D = 1.8 + 2.2 = 4.0",
+     "E/V = 1.8 / 4.0 = 0.45",
+     "D/V = 2.2 / 4.0 = 0.55"
     ]
    },
    {
     "title": "Unlevered beta",
-    "why": "β_U = E/V β_E + D/V β_D with β_D = 0 (formula sheet).",
+    "why": "β_U = E/V β_E + D/V β_D (formula sheet). Risk-free debt has no systematic risk, so β_D = 0 and only the equity term remains.",
     "lines": [
-     "0.45 × 1.5 + 0.55 × 0"
+     "β_U = 0.45 × 1.5 + 0.55 × 0"
     ],
     "result": "β_U = 0.6750"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The business risk of Barilla (0.675) is far below the risk of its shares (1.5): equity holders carry all of the asset risk on a smaller value base, so leverage amplifies their beta."
    }
   ],
   "pitfalls": [
-   "Dividing by E instead of by V = E + D."
+   "Dividing by E instead of by V = E + D.",
+   "Using book values or the D/E ratio as the weight."
   ]
  },
  {
@@ -1019,7 +1108,7 @@
   ],
   "verb": "calculate",
   "prompt": "(b) Suppose that Barilla issues EUR 1 billion worth of new shares and uses that amount to repurchase and cancel EUR 1 billion worth of debt. If the risk of the debt does not change, what is its equity beta after this transaction?",
-  "modelAnswer": "The transaction doesn't change the assets, so β_U stays 0.6750. New capital structure: E = 2.8, D = 1.2, V = 4.0.\nβ_E = β_U × V / E = 0.6750 × 4.0 / 2.8 = 0.9643 (lower than 1.5, because leverage fell).",
+  "modelAnswer": "The transaction is a pure recapitalisation: new shares are issued and the cash is used to repay debt. The firm's assets – and therefore their risk – do not change, so the asset beta stays at β_U = 0.6750 (in perfect capital markets, MM I: capital structure does not affect the value or risk of the assets).\nNew capital structure: E = 1.8 + 1.0 = EUR 2.8 billion, D = 2.2 − 1.0 = EUR 1.2 billion, V = EUR 4.0 billion (unchanged).\nWith risk-free debt: β_E = β_U × V/E = β_U × (1 + D/E) = 0.6750 × 4.0 / 2.8 = 0.9643.\nThe equity beta falls from 1.5 to 0.9643 because the same asset risk is now spread over a larger equity base: with less leverage, each share carries less of the firm's risk.",
   "keyPoints": [
    "β_U unchanged = 0.6750",
    "E = 2.8, D = 1.2",
@@ -1036,6 +1125,11 @@
   "case": "p10-barilla",
   "steps": [
    {
+    "title": "What changes – and what doesn't",
+    "why": "Issuing equity to repay debt only changes how the assets are financed, not the assets themselves. In perfect capital markets the asset (unlevered) beta is therefore unchanged. The value of the firm stays at EUR 4.0 billion.",
+    "result": "β_U = 0.6750 (unchanged)"
+   },
+   {
     "title": "New capital structure",
     "lines": [
      "E = 1.8 + 1.0 = 2.8",
@@ -1044,16 +1138,22 @@
     ]
    },
    {
-    "title": "Equity beta",
-    "why": "With β_D = 0: β_E = β_U × V / E = β_U (1 + D/E).",
+    "title": "Relever the equity beta",
+    "why": "Rearrange β_U = E/V β_E (β_D = 0) to get β_E = β_U × V/E = β_U (1 + D/E).",
     "lines": [
-     "0.6750 × 4.0 / 2.8"
+     "β_E = 0.6750 × 4.0 / 2.8",
+     "= 0.6750 × (1 + 1.2/2.8)"
     ],
     "result": "β_E = 0.9643"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Leverage falls (D/E from 1.22 to 0.43), so the equity holders bear less financial risk: the equity beta drops from 1.5 to 0.96, moving closer to the asset beta."
    }
   ],
   "pitfalls": [
-   "Changing the asset beta: in perfect markets recapitalising doesn't change the risk of the assets."
+   "Changing the asset beta: in perfect markets recapitalising doesn't change the risk of the assets.",
+   "Forgetting that V stays at 4.0 – only the split between E and D changes."
   ]
  },
  {
@@ -1070,7 +1170,7 @@
   ],
   "verb": "calculate",
   "prompt": "(a) Assuming an interest rate on its debt of 5%, what is the highest amount ABC can borrow now such that its net income is still non-negative this coming year? What is the associated tax shield this year?",
-  "modelAnswer": "Net income is zero when interest = EBIT: D × 5% = 20 → D = 20 / 0.05 = EUR 400 million.\nTax shield this year = τ × interest = 35% × 20 = EUR 7 million.",
+  "modelAnswer": "Net income = (EBIT − interest) × (1 − τ). It is still non-negative as long as interest does not exceed EBIT. The maximum debt is therefore the amount whose interest exactly uses up EBIT:\nD × 5% = EUR 20 million → D = 20 / 0.05 = EUR 400 million.\nTax shield this year = τ × interest = 35% × 20 = EUR 7 million.\nWhy this matters: interest is only valuable as a tax deduction if there is taxable income to deduct it from. Up to EUR 400 million of debt, each euro of interest saves 35 cents of tax; beyond that, interest would exceed EBIT, net income would turn negative, and the extra interest would bring no tax saving this year.",
   "keyPoints": [
    "Maximum debt EUR 400 million",
    "Tax shield this year EUR 7 million"
@@ -1091,24 +1191,31 @@
   "case": "p10-abc",
   "steps": [
    {
-    "title": "Maximum debt",
-    "why": "Interest beyond EBIT gives no extra tax shield (net income would be negative).",
+    "title": "Condition for non-negative net income",
+    "why": "Net income = (EBIT − interest)(1 − τ) ≥ 0 requires interest ≤ EBIT. The highest debt is the level at which interest just equals EBIT. EBIT (not free cash flow) is the right number because interest is deducted from EBIT to get taxable income.",
     "lines": [
-     "Interest = EBIT = 20",
+     "Interest = EBIT = EUR 20 million",
+     "D × 5% = 20",
      "D = 20 / 0.05"
     ],
     "result": "D = EUR 400 million"
    },
    {
     "title": "Tax shield",
+    "why": "Each euro of interest reduces taxes by τ, so the interest tax shield is τ × interest.",
     "lines": [
      "35% × 20"
     ],
     "result": "EUR 7 million"
+   },
+   {
+    "title": "Why stop at EBIT?",
+    "why": "Interest above EBIT has no taxable income to offset (ignoring carry-forwards), so it gives no additional tax shield but still increases financial distress risk. This is the idea of an optimal debt level from a tax point of view."
    }
   ],
   "pitfalls": [
-   "Using the free cash flow (15) instead of EBIT (20)."
+   "Using the free cash flow (15) instead of EBIT (20).",
+   "Computing the tax shield as τ × D (35% × 400) instead of τ × interest."
   ]
  },
  {
@@ -1125,7 +1232,7 @@
   ],
   "verb": "calculate",
   "prompt": "(b) Calculate the value of ABC as an all-equity firm (i.e., in the initial setting) and then discuss whether there is a tax incentive today for ABC to choose a debt-to-equity ratio that exceeds 2.",
-  "modelAnswer": "Value as an all-equity firm (growing perpetuity): V_U = 15 / (7% − 5%) = EUR 750 million.\nA debt-to-equity ratio of 2 means D/V = 2/3, i.e. debt of 750 × 2/3 = EUR 500 million.\nThat is above the EUR 400 million threshold from (a): interest would exceed EBIT, so the extra interest gives no tax shield. There is no tax incentive to choose a debt-to-equity ratio above 2.",
+  "modelAnswer": "Value as an all-equity firm: the free cash flow grows at a constant 5% forever, so it is a growing perpetuity discounted at the unlevered cost of capital of 7%: V_U = FCF₁ / (r_U − g) = 15 / (0.07 − 0.05) = EUR 750 million.\nA debt-to-equity ratio of 2 means D = 2E, so D/V = 2 / (1 + 2) = 2/3. Based on today's value, that is debt of about 750 × 2/3 = EUR 500 million. (Strictly, the levered value would be somewhat higher because of the tax shield, which only makes the debt larger.)\nFrom (a), interest is fully tax-deductible this year only up to debt of EUR 400 million (interest = EBIT). With EUR 500 million of debt, interest would be 5% × 500 = EUR 25 million > EBIT of EUR 20 million: the extra EUR 5 million of interest would push net income below zero and generate no tax saving. Debt beyond D/E = 2 would add even more interest without any tax benefit, while increasing the risk of financial distress.\nConclusion: there is no tax incentive today for ABC to choose a debt-to-equity ratio above 2 – the tax-optimal leverage is already exceeded at D/E = 2.",
   "keyPoints": [
    "V_U = EUR 750 million",
    "D/E = 2 → D/V = 2/3 → D = EUR 500 million",
@@ -1148,29 +1255,40 @@
   "steps": [
    {
     "title": "All-equity value",
-    "why": "Gordon growth: V = FCF₁ / (r − g).",
+    "why": "The FCF of EUR 15 million grows at 5% forever, so the firm is valued as a growing perpetuity (Gordon growth) at the all-equity cost of capital of 7%.",
     "lines": [
-     "15 / (0.07 − 0.05)"
+     "V_U = FCF₁ / (r_U − g)",
+     "= 15 / (0.07 − 0.05) = 15 / 0.02"
     ],
     "result": "V_U = EUR 750 million"
    },
    {
-    "title": "Debt at D/E = 2",
+    "title": "Translate D/E = 2 into an amount of debt",
+    "why": "D/E = 2 means EUR 2 of debt for every EUR 1 of equity, i.e. debt is 2/3 of the firm's value.",
     "lines": [
-     "D/V = 2 / (1 + 2) = 2/3",
-     "750 × 2/3 = 500"
+     "D/V = D/E / (1 + D/E) = 2 / 3",
+     "D ≈ 750 × 2/3 = 500"
     ],
-    "result": "D = EUR 500 million"
+    "result": "D ≈ EUR 500 million"
+   },
+   {
+    "title": "Compare with the tax-shield limit from (a)",
+    "why": "Interest is only useful as a tax deduction up to EBIT, i.e. up to EUR 400 million of debt. At D/E = 2, interest would be EUR 25 million > EBIT of EUR 20 million: net income becomes negative and the excess interest saves no tax.",
+    "lines": [
+     "Interest = 5% × 500 = 25 > EBIT = 20",
+     "500 > 400"
+    ]
    },
    {
     "title": "Conclusion",
-    "why": "500 > 400: interest would exceed EBIT, so the extra debt brings no tax saving.",
-    "result": "No tax incentive for D/E > 2"
+    "why": "Raising D/E above 2 only adds more interest that cannot be deducted this year, while increasing financial distress costs. So the tax argument for debt is exhausted before D/E = 2.",
+    "result": "No tax incentive for a D/E ratio above 2"
    }
   ],
   "pitfalls": [
    "Using D/E = 2 as D/V = 2 (or D = 2 × 750).",
-   "Forgetting the growth rate in the perpetuity."
+   "Forgetting the growth rate in the perpetuity.",
+   "Arguing that more debt always increases value because of the tax shield – the shield only exists while interest ≤ EBIT."
   ]
  },
  {
@@ -1254,16 +1372,41 @@
   ],
   "verb": "explain",
   "prompt": "(b) Why does the stock market react, on average, with a price decline when a seasoned equity offering (SEO) is announced?",
-  "modelAnswer": "Managers know more about the firm than outside investors (information asymmetry). A firm that wants to protect its existing shareholders sells new shares only when it thinks the price is at least fair – i.e. when the shares are likely overvalued (adverse selection / lemons problem). Investors anticipate this and infer from the announcement that the firm is probably overvalued, so the price drops.\nAlternative argument: conflicts of interest between managers and shareholders – shareholders may fear that managers raise money to use it for their own benefit.",
+  "modelAnswer": "The main explanation is adverse selection due to information asymmetry (the \"lemons\" problem):\n1. Managers know more about the true value of the firm than outside investors.\n2. Managers act in the interest of existing shareholders. They prefer to issue new shares when the shares are overvalued – then new investors pay too much and existing shareholders gain. When the shares are undervalued, managers avoid issuing equity (they use internal funds or debt instead), because selling cheap shares would transfer value to new investors.\n3. Investors understand this incentive. When a firm announces an SEO, they infer that management probably believes the shares are overvalued, and they revise their estimate of the firm's value downwards.\n4. As a result, the share price drops on the announcement – on average by about 2–3% in the US. This is also why the pecking order theory predicts that firms prefer internal funds, then debt, and use new equity as a last resort.\nA second, complementary argument is agency costs: shareholders may fear that managers raise fresh cash to spend it on projects that benefit themselves (empire building, perquisites) rather than shareholders – especially if the firm has no clearly profitable investment opportunities.",
   "keyPoints": [
-   "Information asymmetry: managers know more",
-   "Adverse selection: firms issue when shares are overvalued",
-   "Investors infer overvaluation → price falls",
-   "(Also: agency conflicts managers vs shareholders)"
+   "Information asymmetry: managers know more about firm value",
+   "Adverse selection: firms prefer to issue when shares are overvalued",
+   "Investors anticipate this, infer overvaluation → price falls on the announcement",
+   "Link to pecking order: equity as last resort",
+   "(Also: agency conflicts – fear managers waste the new cash)"
   ],
   "results": [],
   "paperOnly": true,
-  "case": "p10-rights"
+  "case": "p10-rights",
+  "steps": [
+   {
+    "title": "Starting point: information asymmetry",
+    "why": "Managers have better information about the firm's prospects and true value than outside investors."
+   },
+   {
+    "title": "Managers' incentive (adverse selection)",
+    "why": "Acting for existing shareholders, managers like to sell new shares when the market price is above the true value (new investors overpay, existing shareholders gain). When shares are undervalued, they avoid issuing equity and use internal funds or debt instead.",
+    "result": "Firms that issue equity are more likely to be overvalued"
+   },
+   {
+    "title": "Investors' reaction",
+    "why": "Investors know this incentive. An SEO announcement signals that management thinks the shares are (at least) fairly priced or overvalued, so investors lower their valuation – like buyers in a used-car market who assume a car offered for sale is more likely a lemon.",
+    "result": "The share price falls on the announcement (about −2% to −3% on average)"
+   },
+   {
+    "title": "Implication: pecking order",
+    "why": "Because issuing equity is interpreted as bad news, firms prefer internal funds first, then debt, and issue new equity only as a last resort."
+   },
+   {
+    "title": "Additional explanation: agency costs",
+    "why": "Shareholders may worry that managers raise money to spend it on projects that serve managers' own interests (empire building) rather than positive-NPV investments."
+   }
+  ]
  },
  {
   "type": "short",

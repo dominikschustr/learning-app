@@ -1,1909 +1,2033 @@
 [
-  {
-    "type": "mc",
-    "id": "cf-p1-mc01",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 1"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Assume that an economy has only two risky stocks with the same market capitalization and the same volatility. Their returns are perfectly negatively correlated (ρ = −1). Which statement on idiosyncratic and systematic risk is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "The risk of the two stocks is systematic only.",
-        "why": "Wrong. If the risk were systematic, the market as a whole would fluctuate. But the two stocks cancel each other out, so the market does not move at all."
-      },
-      {
-        "id": "b",
-        "text": "The risk of the two stocks is idiosyncratic only.",
-        "why": "Correct. The two stocks always move in opposite directions by the same amount, so in the market (50/50) their movements cancel completely. All their risk can be diversified away – that is idiosyncratic risk."
-      },
-      {
-        "id": "c",
-        "text": "The risk of the two stocks is both systematic and idiosyncratic.",
-        "why": "Wrong. There is no systematic part: after combining the two stocks into the market, zero risk is left."
-      },
-      {
-        "id": "d",
-        "text": "We do not have enough information to conclude whether the stocks' risk is idiosyncratic and/or systematic.",
-        "why": "Wrong. The information is enough: same size, same volatility and perfectly opposite movements mean the market's risk is exactly zero."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: systematic risk is the risk you still have when you hold the whole market; idiosyncratic risk is the part that disappears when you diversify. Here the market consists of just these two stocks, 50/50. They have the same volatility and always move in exactly opposite directions (ρ = −1): when one gains 10%, the other loses 10%. Together, the market never moves – its volatility is zero. So nothing is left after diversification: all of the stocks' risk is idiosyncratic. Remember: systematic risk = whatever risk the market portfolio still has."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc02",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 2"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following statements is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "The volatility of a portfolio will differ, depending on the correlation between the securities in the portfolio.",
-        "why": "Correct. Correlation measures how much the stocks move together. If they often move in opposite directions, gains and losses cancel and the portfolio swings less – so volatility depends on correlation."
-      },
-      {
-        "id": "b",
-        "text": "We say a portfolio is an efficient portfolio whenever it is possible to find another portfolio that is better in terms of either expected return or volatility.",
-        "why": "Wrong. This describes an INEFFICIENT portfolio: if you can find a better one, yours is not efficient. Efficient means nothing better exists."
-      },
-      {
-        "id": "c",
-        "text": "We can rule out some efficient portfolios because they represent inferior investment choices.",
-        "why": "Wrong. We rule out INefficient portfolios, because a better alternative exists. Efficient portfolios are exactly the ones worth choosing from."
-      },
-      {
-        "id": "d",
-        "text": "Correlation between individual assets in a portfolio affects the expected return of a portfolio.",
-        "why": "Wrong. The expected return is just the weighted average of the individual expected returns. How the stocks move together does not change that average."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: the expected return of a portfolio is simply the weighted average of the stocks' expected returns – how the stocks move together does not matter for it. The risk (volatility) is different: if stocks do not move in lockstep, their ups and downs partly cancel, so the portfolio is less risky. The lower the correlation, the more they cancel. Remember: correlation changes the risk of a portfolio, never its expected return. An 'efficient' portfolio is one that cannot be beaten: no other portfolio offers more return for the same risk."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc03",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 3"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum expected return. Which statement describes investors' portfolio choice when a risk-free asset is available?",
-    "options": [
-      {
-        "id": "a",
-        "text": "As we increase the fraction invested in the efficient portfolio, we increase our expected return but not our risk proportionately.",
-        "why": "Wrong. Risk grows exactly in proportion: if you double the share in the risky portfolio, you double the volatility too. Return and risk rise together along a straight line."
-      },
-      {
-        "id": "b",
-        "text": "If we increase the fraction invested in the efficient portfolio beyond 100%, we are short selling the risk-free investment.",
-        "why": "Correct. Investing more than 100% of your money in the risky portfolio is only possible if you borrow the difference. Borrowing at the risk-free rate is the same as holding a negative amount ('short selling') of the risk-free investment."
-      },
-      {
-        "id": "c",
-        "text": "To earn the highest possible expected return for any level of volatility, we must find the portfolio that generates the flattest possible line when combined with the risk-free investment.",
-        "why": "Wrong. We want the STEEPEST line – the most extra return for each unit of risk. A flat line gives the least return per unit of risk."
-      },
-      {
-        "id": "d",
-        "text": "Only aggressive investors should invest in the tangency portfolio.",
-        "why": "Wrong. Every investor holds the tangency portfolio. Cautious investors just combine it with more of the safe asset."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: when you can lend or borrow at the risk-free rate, you only need ONE risky portfolio – the best one (the tangency portfolio, with the highest return per unit of risk). Cautious investors put part of their money in it and the rest in the risk-free asset. Bold investors borrow and put more than 100% of their money into it. Return and risk both grow in a straight line with the share you invest. Remember: everyone holds the same risky portfolio; people only differ in how much of it they hold."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc04",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 4"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The GreenFund has an expected return of 12% and a volatility of 10%. The risk-free rate is 3%. Which statement regarding the Sharpe ratio of the GreenFund is correct?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Since the Sharpe ratio is above one, it offers a good risk-return trade-off.",
-        "why": "Wrong. The Sharpe ratio is 0.9, so it is not above one – and 'above one' is not a meaningful test anyway."
-      },
-      {
-        "id": "b",
-        "text": "Since the Sharpe ratio is below one, it offers a poor risk-return trade-off.",
-        "why": "Wrong. A value below one is not automatically poor. Sharpe ratios are compared with other investments, not with the number 1."
-      },
-      {
-        "id": "c",
-        "text": "Since the Sharpe ratio is above one, it outperforms the risk-free investment.",
-        "why": "Wrong. The ratio is 0.9, not above one. To beat the risk-free rate you only need a ratio above zero."
-      },
-      {
-        "id": "d",
-        "text": "Since the Sharpe ratio is below one, it underperforms the risk-free investment.",
-        "why": "Wrong. 0.9 is positive: the fund is expected to earn 12%, which is more than the risk-free 3%."
-      },
-      {
-        "id": "e",
-        "text": "Since the Sharpe ratio is positive, it outperforms the risk-free investment.",
-        "why": "Correct. The ratio is (12% − 3%) / 10% = 0.9 > 0. A positive value means the fund's expected return is above the risk-free rate."
-      }
-    ],
-    "correct": [
-      "e"
-    ],
-    "explanation": "In plain words: the Sharpe ratio tells you how much return above the safe rate you get for each unit of risk. Here: (12% − 3%) / 10% = 0.9. There is no magic threshold at 1 – you use the Sharpe ratio to compare investments (higher is better). A positive Sharpe ratio simply means the fund is expected to earn more than the risk-free rate. Remember: Sharpe ratio = (expected return − risk-free rate) / volatility."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc05",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 5"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Suppose that the market portfolio has an expected return of 9% and a volatility of 20%. The risk-free rate is 3%. What is the slope of the security market line (SML)?",
-    "options": [
-      {
-        "id": "a",
-        "text": "6%",
-        "why": "Correct. The slope of the SML is the extra return per unit of beta, i.e. the market risk premium: 9% − 3% = 6%."
-      },
-      {
-        "id": "b",
-        "text": "9%",
-        "why": "Wrong. 9% is the market's total expected return. The slope is the EXTRA return over the risk-free rate: subtract 3%."
-      },
-      {
-        "id": "c",
-        "text": "0.25",
-        "why": "Wrong. 0.25 does not come from any correct formula here. The slope is the market risk premium (6%)."
-      },
-      {
-        "id": "d",
-        "text": "0.3",
-        "why": "Wrong. 0.3 = (9% − 3%) / 20% is the market's Sharpe ratio. It is the slope of a different line (return vs. volatility), not of the SML (return vs. beta)."
-      },
-      {
-        "id": "e",
-        "text": "0.45",
-        "why": "Wrong. 0.45 = 9% / 20% divides the total return by volatility – that is not a meaningful slope here."
-      },
-      {
-        "id": "f",
-        "text": "3",
-        "why": "Wrong. 3 = 9% / 3% just divides two returns; it has no economic meaning here."
-      },
-      {
-        "id": "g",
-        "text": "None of the proposed alternatives is close to the slope of the SML.",
-        "why": "Wrong. The correct slope, 6%, is among the options."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: the security market line (SML) shows which return a stock should earn for a given beta (its market risk). It starts at the risk-free rate (beta 0) and goes up by the market risk premium for each 1 of beta. Market risk premium = market return − risk-free rate = 9% − 3% = 6%. So the slope is 6%. The volatility of 20% is a distractor – it matters for a different line, the capital market line. Remember: SML slope = E[R_M] − r_f."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc06",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 6"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Suppose the risk-free rate is 3% and the expected market risk premium is 6%. The stock of the Smart AI Company has a beta of 1.4. Under the CAPM, what is the required return on the stock?",
-    "options": [
-      {
-        "id": "a",
-        "text": "15.6%",
-        "why": "Wrong. 15.6% = 3% + 1.4 × 9% treats 9% as the premium. But 6% already IS the premium – there is nothing to add."
-      },
-      {
-        "id": "b",
-        "text": "13.8%",
-        "why": "Wrong. 13.8% does not follow from these numbers (it would need a beta of 1.8)."
-      },
-      {
-        "id": "c",
-        "text": "11.4%",
-        "why": "Correct. 3% + 1.4 × 6% = 3% + 8.4% = 11.4%."
-      },
-      {
-        "id": "d",
-        "text": "10.2%",
-        "why": "Wrong. 10.2% = 6% + 1.4 × 3% mixes up the two numbers: beta multiplies the premium (6%), not the risk-free rate."
-      },
-      {
-        "id": "e",
-        "text": "8.4%",
-        "why": "Wrong. 8.4% = 1.4 × 6% is only the extra return for risk. You still have to add the risk-free 3%."
-      },
-      {
-        "id": "f",
-        "text": "7.2%",
-        "why": "Wrong. 7.2% = 3% + 1.4 × 3% multiplies beta by the risk-free rate instead of by the market risk premium."
-      },
-      {
-        "id": "g",
-        "text": "None of the proposed alternatives is close to the required return.",
-        "why": "Wrong. The correct value, 11.4%, is among the options."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "In plain words: the CAPM says: required return = risk-free rate + beta × market risk premium. Beta tells you how strongly the stock moves with the market – 1.4 means 40% more than the market. Careful: the question already gives the PREMIUM (6%), not the market return. So: 3% + 1.4 × 6% = 3% + 8.4% = 11.4%. Remember: if you are given the market return, subtract r_f first; if you are given the premium, use it directly."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc07",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 7"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which setting below violates a CAPM assumption?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Most investors prefer to buy and hold rather than actively trade.",
-        "why": "Wrong. Buying and holding is exactly what the CAPM predicts: everyone holds the market, which needs hardly any trading."
-      },
-      {
-        "id": "b",
-        "text": "One investor in the market is very large relative to all the others.",
-        "why": "Wrong. A large investor is no problem as long as he cannot move prices by himself – nothing in the question says he does."
-      },
-      {
-        "id": "c",
-        "text": "Very few stocks exist.",
-        "why": "Wrong. The CAPM works with any number of stocks, few or many."
-      },
-      {
-        "id": "d",
-        "text": "A significant number of investors excludes highly polluting firms from their portfolios.",
-        "why": "Correct. These investors avoid stocks for ethical reasons, not because of return or risk. That breaks the assumption that everyone holds the best (efficient) portfolio."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: the CAPM assumes that all investors pick portfolios ONLY by expected return and risk, trade at the same market prices, can borrow and lend at the risk-free rate, and agree on the numbers. Then everybody ends up holding the same best portfolio – the market. If many investors leave out certain stocks for other reasons (e.g. ethics), they no longer choose purely by return and risk, so the market portfolio need not be the best one. Remember: CAPM investors care only about return and volatility."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc08",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 8"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "From the start of 1999 to the start of 2009, the S&P 500 had a negative return. Does this mean the market risk premium we should use in the CAPM is negative?",
-    "options": [
-      {
-        "id": "a",
-        "text": "No, negative risk premiums are impossible, there is clearly an error in the estimation.",
-        "why": "Wrong. Realized returns can easily be negative for a decade – that is not an error. The issue is that ten years is too short to estimate the expected value."
-      },
-      {
-        "id": "b",
-        "text": "No, to get a reliable estimate of an expected return we need much more data.",
-        "why": "Correct. Returns are so volatile that ten years of data give a very rough estimate of the expected return. You need much longer data series."
-      },
-      {
-        "id": "c",
-        "text": "No, it is generally not advisable to use historical returns to infer the risk premium for the CAPM formula.",
-        "why": "Wrong. Using historical returns is the standard way to estimate the premium – you just need a long enough history."
-      },
-      {
-        "id": "d",
-        "text": "Yes, during this time period the risk premium is negative.",
-        "why": "Wrong. The RESULT in that period was negative, but investors still EXPECTED a positive premium. Nobody would hold risky stocks expecting to earn less than the safe rate."
-      },
-      {
-        "id": "e",
-        "text": "Yes, the data shows that the risk premium on the market proxy is negative.",
-        "why": "Wrong. The data show one bad outcome, not what investors expected. The CAPM needs the expected premium."
-      },
-      {
-        "id": "f",
-        "text": "Yes, ten years is a sufficiently long time period to infer a risk premium.",
-        "why": "Wrong. Ten years is far too short: with such volatile returns the estimate can be off by several percentage points."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: the CAPM needs the EXPECTED market risk premium – what investors expect to earn on average for bearing market risk. What actually happened in one decade can be far from that, because stock returns swing a lot (about ±20% per year). An average over only 10 years is therefore very imprecise (roughly ±6 percentage points). One bad decade with two crashes tells us little about what investors expect. Remember: estimate the premium from long data series, and don't confuse 'what happened' with 'what was expected'."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc09",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 9"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The market portfolio has an expected return of 10% and a volatility of 20%; Tesla's stock has a volatility of 40%. Given its higher volatility, should we expect Tesla to have an equity cost of capital larger than 10%?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Yes, because stock return correlations are usually positive, Tesla's beta must be above one and thus its cost of equity is larger than 10%.",
-        "why": "Wrong. A positive correlation is not enough. Beta = 2 × correlation, so it is only above one if the correlation exceeds 0.5."
-      },
-      {
-        "id": "b",
-        "text": "No, because markets are efficient, Tesla's stock cannot have an expected return higher than the market and thus its equity cost of capital must be below 10%.",
-        "why": "Wrong. Efficient markets do not limit returns to the market's 10%. Stocks with a beta above 1 should earn more than the market."
-      },
-      {
-        "id": "c",
-        "text": "Yes, higher volatility means more risk, so Tesla is riskier than the market and should therefore have an equity cost of capital larger than 10%.",
-        "why": "Wrong. Part of Tesla's volatility is company-specific and disappears in a diversified portfolio. Investors are not rewarded for that part – only for market risk (beta)."
-      },
-      {
-        "id": "d",
-        "text": "No, volatility includes diversifiable risk, and so Tesla's beta could be below or above one. Thus, we cannot say whether Tesla's equity cost of capital is larger than 10%.",
-        "why": "Correct. Some of Tesla's 40% volatility can be diversified away. Its beta (= 2 × correlation) could be above or below one, so its cost of equity could be above or below 10%."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: the cost of capital depends only on the risk you CANNOT diversify away – measured by beta. Total volatility also contains company-specific ups and downs that disappear in a diversified portfolio, and investors are not paid for those. Beta = correlation with the market × (stock volatility / market volatility) = ρ × 40% / 20% = 2ρ. If Tesla's correlation with the market is above 0.5, beta is above 1; otherwise below. Since we don't know the correlation, we cannot say. Remember: high volatility ≠ high beta."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc10",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 10"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Latteria Montello S.p.A. has a market capitalization of EUR 300 million and EUR 200 million of debt. Its equity cost of capital is 12%, its (pre-tax) debt cost of capital is 5%, and the corporate tax rate is 24%. Latteria Montello's after-tax debt cost of capital is closest to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "8.72%",
-        "why": "Wrong. 8.72% mixes equity and debt costs – it is the after-tax WACC, not the cost of debt."
-      },
-      {
-        "id": "b",
-        "text": "5%",
-        "why": "Wrong. 5% is the cost before tax. Because interest lowers taxes, the true cost after tax is lower."
-      },
-      {
-        "id": "c",
-        "text": "12%",
-        "why": "Wrong. 12% is the cost of equity, not of debt."
-      },
-      {
-        "id": "d",
-        "text": "9.2%",
-        "why": "Wrong. 9.2% is the WACC before taxes (a mix of 12% and 5%), not the cost of debt."
-      },
-      {
-        "id": "e",
-        "text": "7.08%",
-        "why": "Wrong. 7.08% is a WACC with the weights of debt and equity swapped."
-      },
-      {
-        "id": "f",
-        "text": "3.8%",
-        "why": "Correct. 5% × (1 − 0.24) = 3.8%: of every 5 euros of interest, 1.20 euros come back as tax savings."
-      },
-      {
-        "id": "g",
-        "text": "None of the proposed values is close to the correct solution.",
-        "why": "Wrong. The correct value, 3.8%, is among the options."
-      }
-    ],
-    "correct": [
-      "f"
-    ],
-    "explanation": "In plain words: interest is a tax-deductible expense. If the firm pays EUR 5 of interest, its taxable profit falls by EUR 5 and it saves 24% × 5 = EUR 1.20 of tax. So the interest really costs only 5 − 1.20 = EUR 3.80. As a rate: 5% × (1 − 0.24) = 3.8%. The market cap and the amount of debt are not needed – they would only matter for the WACC. Remember: after-tax cost of debt = r_D × (1 − tax rate)."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc11",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "MC 11"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Modigliani and Miller propose that the market value or the cost of capital of any firm is independent of its capital structure in perfect capital markets. Which statement is CORRECT in this setting?",
-    "options": [
-      {
-        "id": "a",
-        "text": "The cost of capital of unlevered equity is equal to the cost of capital of levered equity plus a risk premium that depends on the debt-equity ratio.",
-        "why": "Wrong. This is reversed: the equity WITH debt (levered) is riskier, so its cost is higher than that of unlevered equity, not lower."
-      },
-      {
-        "id": "b",
-        "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity plus a risk premium that depends on the debt-equity ratio.",
-        "why": "Correct. Shareholders of a levered firm bear the business risk plus extra risk from the debt. Their required return is r_U plus a premium that grows with the debt-to-equity ratio."
-      },
-      {
-        "id": "c",
-        "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity plus a risk premium that depends on the risk of the cash flow stream.",
-        "why": "Wrong. The risk of the business cash flows is already in r_U. The EXTRA premium comes from leverage (the D/E ratio)."
-      },
-      {
-        "id": "d",
-        "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity minus a discount that depends on the debt-equity ratio.",
-        "why": "Wrong. Debt makes equity riskier, so shareholders want a premium, not a discount."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: borrowing makes the shareholders' position riskier. The firm's business risk stays the same, but the debt holders are paid first – so all the ups and downs land on a smaller equity cushion. Shareholders therefore demand a higher return, and the more debt per unit of equity (D/E), the higher it gets. MM Proposition II: r_E = r_U + (D/E) × (r_U − r_D), where r_U is the return on the firm without debt. Remember: more debt → riskier equity → higher cost of equity."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc12",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "MM Proposition I and homemade leverage · Folien 36–42"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following statements is FALSE?",
-    "options": [
-      {
-        "id": "a",
-        "text": "In a perfect capital market, the total value of a firm's securities equals the market value of the cash flows generated by its assets.",
-        "why": "True statement, so not the answer. Debt and equity together are claims on the same cash flows, so together they are worth exactly what those cash flows are worth."
-      },
-      {
-        "id": "b",
-        "text": "Investors can replicate the leverage of a firm by borrowing on their own account (homemade leverage).",
-        "why": "True statement, so not the answer. Investors can borrow themselves to copy the firm's leverage ('homemade leverage') – that is why leverage cannot add value."
-      },
-      {
-        "id": "c",
-        "text": "A leveraged recapitalization raises the share price in a perfect market because debt is cheaper than equity.",
-        "why": "This is the FALSE statement, so it is the answer. In a perfect market a leveraged recap does not raise the share price: debt is cheaper, but it makes equity riskier and more expensive, and the two effects cancel."
-      },
-      {
-        "id": "d",
-        "text": "If capital structure matters, it must stem from a market imperfection.",
-        "why": "True statement, so not the answer. Since capital structure does not matter in a perfect market, any effect must come from an imperfection such as taxes or bankruptcy costs."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "In plain words: Modigliani–Miller say that in a perfect market, the value of a firm comes only from its business (its cash flows), not from how it is financed. Splitting the same pie into debt and equity does not make the pie bigger. Investors can borrow on their own if they want more leverage, so they won't pay extra for a firm that does it for them. Debt looks cheaper, but borrowing makes the remaining equity riskier and more expensive – the two effects cancel. Remember: in a perfect market, financing cannot create value.",
-    "extra": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc13",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Competition pushes alphas to zero · Folie 18"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Investors start buying a stock that has a positive alpha. What is the likely effect?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Its price rises and its expected return falls until the alpha is zero.",
-        "why": "Correct. Buying pushes the price up. Paying more for the same future payoffs means a lower expected return – until alpha is zero."
-      },
-      {
-        "id": "b",
-        "text": "Its price falls and its expected return rises until the alpha is zero.",
-        "why": "Wrong. Buying pushes the price UP, not down."
-      },
-      {
-        "id": "c",
-        "text": "Its price and its expected return both rise.",
-        "why": "Wrong. Price and expected return move in opposite directions: paying more for the same cash flows lowers your return."
-      },
-      {
-        "id": "d",
-        "text": "Nothing: in efficient markets a positive alpha persists.",
-        "why": "Wrong. In efficient markets such bargains disappear quickly because investors compete for them."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: alpha is the extra return a stock is expected to earn above what its risk requires. A positive alpha means the stock is a bargain. Investors buy it, which pushes its price up. But if you pay more for the same future cash flows, your return gets lower. This continues until the bargain is gone: the expected return equals the required return and alpha is zero. Remember: higher price → lower expected return.",
-    "extra": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc14",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L8",
-        "ref": "Equity issuance and dilution · Folie 45"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "A listed firm issues new shares at the market price and invests the money in a zero-NPV project. Assume perfect capital markets. Which statement is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Existing shareholders lose because earnings are spread over more shares.",
-        "why": "Wrong. This is the dilution fallacy: the new shareholders pay a fair price, and that cash exactly makes up for the extra shares."
-      },
-      {
-        "id": "b",
-        "text": "Issuing shares at their fair market value does not dilute value; gains or losses come only from the NPV of the investment.",
-        "why": "Correct. A fair-price issue gives the firm cash worth exactly as much as the new shares. Shareholders only gain or lose through the NPV of the investment – here zero."
-      },
-      {
-        "id": "c",
-        "text": "The share price falls in proportion to the number of new shares issued.",
-        "why": "Wrong. The firm's value rises by the cash it receives, so value per share stays the same."
-      },
-      {
-        "id": "d",
-        "text": "Earnings per share always rise after an equity issue.",
-        "why": "Wrong. EPS can go up or down depending on what the project earns – and in a perfect market EPS changes do not change value anyway."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: if new shareholders pay the fair market price, the firm receives exactly as much cash as the new shares are worth. Existing shareholders lose nothing – the cake gets bigger by exactly the size of the new slices. A common mistake is to think earnings are 'spread over more shares' (dilution), but the new cash offsets that. What changes value is only what the firm does with the money: a project with NPV = 0 adds nothing and loses nothing. Remember: issuing shares at a fair price is a zero-NPV deal.",
-    "extra": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc15",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L2",
-        "ref": "Negative weights · Folien 42–44"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "In portfolio formulas, what does a short position in a stock correspond to?",
-    "options": [
-      {
-        "id": "a",
-        "text": "A negative portfolio weight; the remaining weights then add up to more than one.",
-        "why": "Correct. A short position gets a negative weight. Because you invest the cash from the short sale elsewhere, the other weights add up to more than one."
-      },
-      {
-        "id": "b",
-        "text": "A weight above one.",
-        "why": "Wrong. A weight above one is the LONG position you buy with the extra cash, not the short position itself."
-      },
-      {
-        "id": "c",
-        "text": "A weight of zero, because no own money is invested.",
-        "why": "Wrong. A short position is a real bet: if the price rises, you lose. It has a negative weight, not zero."
-      },
-      {
-        "id": "d",
-        "text": "A position in the risk-free asset.",
-        "why": "Wrong. Shorting the risk-free asset means borrowing money. Shorting a stock is a negative weight in that stock."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: a portfolio weight says which share of your own money sits in each position, and the weights always add up to 1. When you short a stock, you sell a stock you don't own (you owe it). That is a negative position – its weight is negative. The money from the short sale lets you invest more than your own money elsewhere. Example: you have EUR 100, short EUR 50 of stock A (weight −0.5) and invest EUR 150 in stock B (weight 1.5). Total: −0.5 + 1.5 = 1.",
-    "extra": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-01a",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 1a – Danone"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What was the stock's total (realized) return between 31/10/2019 and 31/10/2020, and what was the capital gain rate?",
-    "modelAnswer": "Total return: (52.63 + 2.88)/58.60 − 1 = -5.27%.\nCapital gain rate: 52.63/58.60 − 1 = -10.19%.",
-    "keyPoints": [
-      "Total return: -5.273 %",
-      "Capital gain rate: -10.1877 %"
-    ],
-    "results": [
-      {
-        "label": "Total return",
-        "value": -5.273,
-        "unit": "%"
-      },
-      {
-        "label": "Capital gain rate",
-        "value": -10.1877,
-        "unit": "%"
-      }
-    ],
-    "case": "p1-danone",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Read the data",
-        "lines": [
-          "Price on 31/10/2019: P₀ = 58.60",
-          "Price on 31/10/2020: P₁ = 52.63",
-          "Dividend paid in that year: Div₁ = 2.88"
-        ]
-      },
-      {
-        "title": "Total return",
-        "why": "Total return = (end price + dividend) / start price − 1.",
-        "lines": [
-          "R = (52.63 + 2.88) / 58.60 − 1",
-          "R = 55.51 / 58.60 − 1 = 0.9473 − 1"
-        ],
-        "result": "Total return = −5.27%"
-      },
-      {
-        "title": "Capital gain rate",
-        "why": "Only the price change, without the dividend.",
-        "lines": [
-          "52.63 / 58.60 − 1 = 0.8981 − 1"
-        ],
-        "result": "Capital gain rate = −10.19%"
-      },
-      {
-        "title": "Check",
-        "lines": [
-          "Dividend yield = 2.88 / 58.60 = 4.91%",
-          "−10.19% + 4.91% = −5.27% ✓"
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the dividend in the total return."
+ {
+  "type": "mc",
+  "id": "cf-p1-mc01",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 1"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Assume that an economy has only two risky stocks with the same market capitalization and the same volatility. Their returns are perfectly negatively correlated (ρ = −1). Which statement on idiosyncratic and systematic risk is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The risk of the two stocks is systematic only.",
+    "why": "Wrong. If the risk were systematic, the market as a whole would fluctuate. But the two stocks cancel each other out, so the market does not move at all."
+   },
+   {
+    "id": "b",
+    "text": "The risk of the two stocks is idiosyncratic only.",
+    "why": "Correct. The two stocks always move in opposite directions by the same amount, so in the market (50/50) their movements cancel completely. All their risk can be diversified away – that is idiosyncratic risk."
+   },
+   {
+    "id": "c",
+    "text": "The risk of the two stocks is both systematic and idiosyncratic.",
+    "why": "Wrong. There is no systematic part: after combining the two stocks into the market, zero risk is left."
+   },
+   {
+    "id": "d",
+    "text": "We do not have enough information to conclude whether the stocks' risk is idiosyncratic and/or systematic.",
+    "why": "Wrong. The information is enough: same size, same volatility and perfectly opposite movements mean the market's risk is exactly zero."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: systematic risk is the risk you still have when you hold the whole market; idiosyncratic risk is the part that disappears when you diversify. Here the market consists of just these two stocks, 50/50. They have the same volatility and always move in exactly opposite directions (ρ = −1): when one gains 10%, the other loses 10%. Together, the market never moves – its volatility is zero. So nothing is left after diversification: all of the stocks' risk is idiosyncratic. Remember: systematic risk = whatever risk the market portfolio still has."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc02",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 2"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The volatility of a portfolio will differ, depending on the correlation between the securities in the portfolio.",
+    "why": "Correct. Correlation measures how much the stocks move together. If they often move in opposite directions, gains and losses cancel and the portfolio swings less – so volatility depends on correlation."
+   },
+   {
+    "id": "b",
+    "text": "We say a portfolio is an efficient portfolio whenever it is possible to find another portfolio that is better in terms of either expected return or volatility.",
+    "why": "Wrong. This describes an INEFFICIENT portfolio: if you can find a better one, yours is not efficient. Efficient means nothing better exists."
+   },
+   {
+    "id": "c",
+    "text": "We can rule out some efficient portfolios because they represent inferior investment choices.",
+    "why": "Wrong. We rule out INefficient portfolios, because a better alternative exists. Efficient portfolios are exactly the ones worth choosing from."
+   },
+   {
+    "id": "d",
+    "text": "Correlation between individual assets in a portfolio affects the expected return of a portfolio.",
+    "why": "Wrong. The expected return is just the weighted average of the individual expected returns. How the stocks move together does not change that average."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: the expected return of a portfolio is simply the weighted average of the stocks' expected returns – how the stocks move together does not matter for it. The risk (volatility) is different: if stocks do not move in lockstep, their ups and downs partly cancel, so the portfolio is less risky. The lower the correlation, the more they cancel. Remember: correlation changes the risk of a portfolio, never its expected return. An 'efficient' portfolio is one that cannot be beaten: no other portfolio offers more return for the same risk."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc03",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 3"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum expected return. Which statement describes investors' portfolio choice when a risk-free asset is available?",
+  "options": [
+   {
+    "id": "a",
+    "text": "As we increase the fraction invested in the efficient portfolio, we increase our expected return but not our risk proportionately.",
+    "why": "Wrong. Risk grows exactly in proportion: if you double the share in the risky portfolio, you double the volatility too. Return and risk rise together along a straight line."
+   },
+   {
+    "id": "b",
+    "text": "If we increase the fraction invested in the efficient portfolio beyond 100%, we are short selling the risk-free investment.",
+    "why": "Correct. Investing more than 100% of your money in the risky portfolio is only possible if you borrow the difference. Borrowing at the risk-free rate is the same as holding a negative amount ('short selling') of the risk-free investment."
+   },
+   {
+    "id": "c",
+    "text": "To earn the highest possible expected return for any level of volatility, we must find the portfolio that generates the flattest possible line when combined with the risk-free investment.",
+    "why": "Wrong. We want the STEEPEST line – the most extra return for each unit of risk. A flat line gives the least return per unit of risk."
+   },
+   {
+    "id": "d",
+    "text": "Only aggressive investors should invest in the tangency portfolio.",
+    "why": "Wrong. Every investor holds the tangency portfolio. Cautious investors just combine it with more of the safe asset."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: when you can lend or borrow at the risk-free rate, you only need ONE risky portfolio – the best one (the tangency portfolio, with the highest return per unit of risk). Cautious investors put part of their money in it and the rest in the risk-free asset. Bold investors borrow and put more than 100% of their money into it. Return and risk both grow in a straight line with the share you invest. Remember: everyone holds the same risky portfolio; people only differ in how much of it they hold."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc04",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 4"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The GreenFund has an expected return of 12% and a volatility of 10%. The risk-free rate is 3%. Which statement regarding the Sharpe ratio of the GreenFund is correct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Since the Sharpe ratio is above one, it offers a good risk-return trade-off.",
+    "why": "Wrong. The Sharpe ratio is 0.9, so it is not above one – and 'above one' is not a meaningful test anyway."
+   },
+   {
+    "id": "b",
+    "text": "Since the Sharpe ratio is below one, it offers a poor risk-return trade-off.",
+    "why": "Wrong. A value below one is not automatically poor. Sharpe ratios are compared with other investments, not with the number 1."
+   },
+   {
+    "id": "c",
+    "text": "Since the Sharpe ratio is above one, it outperforms the risk-free investment.",
+    "why": "Wrong. The ratio is 0.9, not above one. To beat the risk-free rate you only need a ratio above zero."
+   },
+   {
+    "id": "d",
+    "text": "Since the Sharpe ratio is below one, it underperforms the risk-free investment.",
+    "why": "Wrong. 0.9 is positive: the fund is expected to earn 12%, which is more than the risk-free 3%."
+   },
+   {
+    "id": "e",
+    "text": "Since the Sharpe ratio is positive, it outperforms the risk-free investment.",
+    "why": "Correct. The ratio is (12% − 3%) / 10% = 0.9 > 0. A positive value means the fund's expected return is above the risk-free rate."
+   }
+  ],
+  "correct": [
+   "e"
+  ],
+  "explanation": "In plain words: the Sharpe ratio tells you how much return above the safe rate you get for each unit of risk. Here: (12% − 3%) / 10% = 0.9. There is no magic threshold at 1 – you use the Sharpe ratio to compare investments (higher is better). A positive Sharpe ratio simply means the fund is expected to earn more than the risk-free rate. Remember: Sharpe ratio = (expected return − risk-free rate) / volatility."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc05",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 5"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Suppose that the market portfolio has an expected return of 9% and a volatility of 20%. The risk-free rate is 3%. What is the slope of the security market line (SML)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "6%",
+    "why": "Correct. The slope of the SML is the extra return per unit of beta, i.e. the market risk premium: 9% − 3% = 6%."
+   },
+   {
+    "id": "b",
+    "text": "9%",
+    "why": "Wrong. 9% is the market's total expected return. The slope is the EXTRA return over the risk-free rate: subtract 3%."
+   },
+   {
+    "id": "c",
+    "text": "0.25",
+    "why": "Wrong. 0.25 does not come from any correct formula here. The slope is the market risk premium (6%)."
+   },
+   {
+    "id": "d",
+    "text": "0.3",
+    "why": "Wrong. 0.3 = (9% − 3%) / 20% is the market's Sharpe ratio. It is the slope of a different line (return vs. volatility), not of the SML (return vs. beta)."
+   },
+   {
+    "id": "e",
+    "text": "0.45",
+    "why": "Wrong. 0.45 = 9% / 20% divides the total return by volatility – that is not a meaningful slope here."
+   },
+   {
+    "id": "f",
+    "text": "3",
+    "why": "Wrong. 3 = 9% / 3% just divides two returns; it has no economic meaning here."
+   },
+   {
+    "id": "g",
+    "text": "None of the proposed alternatives is close to the slope of the SML.",
+    "why": "Wrong. The correct slope, 6%, is among the options."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: the security market line (SML) shows which return a stock should earn for a given beta (its market risk). It starts at the risk-free rate (beta 0) and goes up by the market risk premium for each 1 of beta. Market risk premium = market return − risk-free rate = 9% − 3% = 6%. So the slope is 6%. The volatility of 20% is a distractor – it matters for a different line, the capital market line. Remember: SML slope = E[R_M] − r_f."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc06",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 6"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Suppose the risk-free rate is 3% and the expected market risk premium is 6%. The stock of the Smart AI Company has a beta of 1.4. Under the CAPM, what is the required return on the stock?",
+  "options": [
+   {
+    "id": "a",
+    "text": "15.6%",
+    "why": "Wrong. 15.6% = 3% + 1.4 × 9% treats 9% as the premium. But 6% already IS the premium – there is nothing to add."
+   },
+   {
+    "id": "b",
+    "text": "13.8%",
+    "why": "Wrong. 13.8% does not follow from these numbers (it would need a beta of 1.8)."
+   },
+   {
+    "id": "c",
+    "text": "11.4%",
+    "why": "Correct. 3% + 1.4 × 6% = 3% + 8.4% = 11.4%."
+   },
+   {
+    "id": "d",
+    "text": "10.2%",
+    "why": "Wrong. 10.2% = 6% + 1.4 × 3% mixes up the two numbers: beta multiplies the premium (6%), not the risk-free rate."
+   },
+   {
+    "id": "e",
+    "text": "8.4%",
+    "why": "Wrong. 8.4% = 1.4 × 6% is only the extra return for risk. You still have to add the risk-free 3%."
+   },
+   {
+    "id": "f",
+    "text": "7.2%",
+    "why": "Wrong. 7.2% = 3% + 1.4 × 3% multiplies beta by the risk-free rate instead of by the market risk premium."
+   },
+   {
+    "id": "g",
+    "text": "None of the proposed alternatives is close to the required return.",
+    "why": "Wrong. The correct value, 11.4%, is among the options."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: the CAPM says: required return = risk-free rate + beta × market risk premium. Beta tells you how strongly the stock moves with the market – 1.4 means 40% more than the market. Careful: the question already gives the PREMIUM (6%), not the market return. So: 3% + 1.4 × 6% = 3% + 8.4% = 11.4%. Remember: if you are given the market return, subtract r_f first; if you are given the premium, use it directly."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc07",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 7"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which setting below violates a CAPM assumption?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Most investors prefer to buy and hold rather than actively trade.",
+    "why": "Wrong. Buying and holding is exactly what the CAPM predicts: everyone holds the market, which needs hardly any trading."
+   },
+   {
+    "id": "b",
+    "text": "One investor in the market is very large relative to all the others.",
+    "why": "Wrong. A large investor is no problem as long as he cannot move prices by himself – nothing in the question says he does."
+   },
+   {
+    "id": "c",
+    "text": "Very few stocks exist.",
+    "why": "Wrong. The CAPM works with any number of stocks, few or many."
+   },
+   {
+    "id": "d",
+    "text": "A significant number of investors excludes highly polluting firms from their portfolios.",
+    "why": "Correct. These investors avoid stocks for ethical reasons, not because of return or risk. That breaks the assumption that everyone holds the best (efficient) portfolio."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: the CAPM assumes that all investors pick portfolios ONLY by expected return and risk, trade at the same market prices, can borrow and lend at the risk-free rate, and agree on the numbers. Then everybody ends up holding the same best portfolio – the market. If many investors leave out certain stocks for other reasons (e.g. ethics), they no longer choose purely by return and risk, so the market portfolio need not be the best one. Remember: CAPM investors care only about return and volatility."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc08",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 8"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "From the start of 1999 to the start of 2009, the S&P 500 had a negative return. Does this mean the market risk premium we should use in the CAPM is negative?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No, negative risk premiums are impossible, there is clearly an error in the estimation.",
+    "why": "Wrong. Realized returns can easily be negative for a decade – that is not an error. The issue is that ten years is too short to estimate the expected value."
+   },
+   {
+    "id": "b",
+    "text": "No, to get a reliable estimate of an expected return we need much more data.",
+    "why": "Correct. Returns are so volatile that ten years of data give a very rough estimate of the expected return. You need much longer data series."
+   },
+   {
+    "id": "c",
+    "text": "No, it is generally not advisable to use historical returns to infer the risk premium for the CAPM formula.",
+    "why": "Wrong. Using historical returns is the standard way to estimate the premium – you just need a long enough history."
+   },
+   {
+    "id": "d",
+    "text": "Yes, during this time period the risk premium is negative.",
+    "why": "Wrong. The RESULT in that period was negative, but investors still EXPECTED a positive premium. Nobody would hold risky stocks expecting to earn less than the safe rate."
+   },
+   {
+    "id": "e",
+    "text": "Yes, the data shows that the risk premium on the market proxy is negative.",
+    "why": "Wrong. The data show one bad outcome, not what investors expected. The CAPM needs the expected premium."
+   },
+   {
+    "id": "f",
+    "text": "Yes, ten years is a sufficiently long time period to infer a risk premium.",
+    "why": "Wrong. Ten years is far too short: with such volatile returns the estimate can be off by several percentage points."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: the CAPM needs the EXPECTED market risk premium – what investors expect to earn on average for bearing market risk. What actually happened in one decade can be far from that, because stock returns swing a lot (about ±20% per year). An average over only 10 years is therefore very imprecise (roughly ±6 percentage points). One bad decade with two crashes tells us little about what investors expect. Remember: estimate the premium from long data series, and don't confuse 'what happened' with 'what was expected'."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc09",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 9"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The market portfolio has an expected return of 10% and a volatility of 20%; Tesla's stock has a volatility of 40%. Given its higher volatility, should we expect Tesla to have an equity cost of capital larger than 10%?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, because stock return correlations are usually positive, Tesla's beta must be above one and thus its cost of equity is larger than 10%.",
+    "why": "Wrong. A positive correlation is not enough. Beta = 2 × correlation, so it is only above one if the correlation exceeds 0.5."
+   },
+   {
+    "id": "b",
+    "text": "No, because markets are efficient, Tesla's stock cannot have an expected return higher than the market and thus its equity cost of capital must be below 10%.",
+    "why": "Wrong. Efficient markets do not limit returns to the market's 10%. Stocks with a beta above 1 should earn more than the market."
+   },
+   {
+    "id": "c",
+    "text": "Yes, higher volatility means more risk, so Tesla is riskier than the market and should therefore have an equity cost of capital larger than 10%.",
+    "why": "Wrong. Part of Tesla's volatility is company-specific and disappears in a diversified portfolio. Investors are not rewarded for that part – only for market risk (beta)."
+   },
+   {
+    "id": "d",
+    "text": "No, volatility includes diversifiable risk, and so Tesla's beta could be below or above one. Thus, we cannot say whether Tesla's equity cost of capital is larger than 10%.",
+    "why": "Correct. Some of Tesla's 40% volatility can be diversified away. Its beta (= 2 × correlation) could be above or below one, so its cost of equity could be above or below 10%."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: the cost of capital depends only on the risk you CANNOT diversify away – measured by beta. Total volatility also contains company-specific ups and downs that disappear in a diversified portfolio, and investors are not paid for those. Beta = correlation with the market × (stock volatility / market volatility) = ρ × 40% / 20% = 2ρ. If Tesla's correlation with the market is above 0.5, beta is above 1; otherwise below. Since we don't know the correlation, we cannot say. Remember: high volatility ≠ high beta."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc10",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 10"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Latteria Montello S.p.A. has a market capitalization of EUR 300 million and EUR 200 million of debt. Its equity cost of capital is 12%, its (pre-tax) debt cost of capital is 5%, and the corporate tax rate is 24%. Latteria Montello's after-tax debt cost of capital is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "8.72%",
+    "why": "Wrong. 8.72% mixes equity and debt costs – it is the after-tax WACC, not the cost of debt."
+   },
+   {
+    "id": "b",
+    "text": "5%",
+    "why": "Wrong. 5% is the cost before tax. Because interest lowers taxes, the true cost after tax is lower."
+   },
+   {
+    "id": "c",
+    "text": "12%",
+    "why": "Wrong. 12% is the cost of equity, not of debt."
+   },
+   {
+    "id": "d",
+    "text": "9.2%",
+    "why": "Wrong. 9.2% is the WACC before taxes (a mix of 12% and 5%), not the cost of debt."
+   },
+   {
+    "id": "e",
+    "text": "7.08%",
+    "why": "Wrong. 7.08% is a WACC with the weights of debt and equity swapped."
+   },
+   {
+    "id": "f",
+    "text": "3.8%",
+    "why": "Correct. 5% × (1 − 0.24) = 3.8%: of every 5 euros of interest, 1.20 euros come back as tax savings."
+   },
+   {
+    "id": "g",
+    "text": "None of the proposed values is close to the correct solution.",
+    "why": "Wrong. The correct value, 3.8%, is among the options."
+   }
+  ],
+  "correct": [
+   "f"
+  ],
+  "explanation": "In plain words: interest is a tax-deductible expense. If the firm pays EUR 5 of interest, its taxable profit falls by EUR 5 and it saves 24% × 5 = EUR 1.20 of tax. So the interest really costs only 5 − 1.20 = EUR 3.80. As a rate: 5% × (1 − 0.24) = 3.8%. The market cap and the amount of debt are not needed – they would only matter for the WACC. Remember: after-tax cost of debt = r_D × (1 − tax rate)."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc11",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "MC 11"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Modigliani and Miller propose that the market value or the cost of capital of any firm is independent of its capital structure in perfect capital markets. Which statement is CORRECT in this setting?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cost of capital of unlevered equity is equal to the cost of capital of levered equity plus a risk premium that depends on the debt-equity ratio.",
+    "why": "Wrong. This is reversed: the equity WITH debt (levered) is riskier, so its cost is higher than that of unlevered equity, not lower."
+   },
+   {
+    "id": "b",
+    "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity plus a risk premium that depends on the debt-equity ratio.",
+    "why": "Correct. Shareholders of a levered firm bear the business risk plus extra risk from the debt. Their required return is r_U plus a premium that grows with the debt-to-equity ratio."
+   },
+   {
+    "id": "c",
+    "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity plus a risk premium that depends on the risk of the cash flow stream.",
+    "why": "Wrong. The risk of the business cash flows is already in r_U. The EXTRA premium comes from leverage (the D/E ratio)."
+   },
+   {
+    "id": "d",
+    "text": "The cost of capital of levered equity is equal to the cost of capital of unlevered equity minus a discount that depends on the debt-equity ratio.",
+    "why": "Wrong. Debt makes equity riskier, so shareholders want a premium, not a discount."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: borrowing makes the shareholders' position riskier. The firm's business risk stays the same, but the debt holders are paid first – so all the ups and downs land on a smaller equity cushion. Shareholders therefore demand a higher return, and the more debt per unit of equity (D/E), the higher it gets. MM Proposition II: r_E = r_U + (D/E) × (r_U − r_D), where r_U is the return on the firm without debt. Remember: more debt → riskier equity → higher cost of equity."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc12",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "MM Proposition I and homemade leverage · Folien 36–42"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In a perfect capital market, the total value of a firm's securities equals the market value of the cash flows generated by its assets.",
+    "why": "True statement, so not the answer. Debt and equity together are claims on the same cash flows, so together they are worth exactly what those cash flows are worth."
+   },
+   {
+    "id": "b",
+    "text": "Investors can replicate the leverage of a firm by borrowing on their own account (homemade leverage).",
+    "why": "True statement, so not the answer. Investors can borrow themselves to copy the firm's leverage ('homemade leverage') – that is why leverage cannot add value."
+   },
+   {
+    "id": "c",
+    "text": "A leveraged recapitalization raises the share price in a perfect market because debt is cheaper than equity.",
+    "why": "This is the FALSE statement, so it is the answer. In a perfect market a leveraged recap does not raise the share price: debt is cheaper, but it makes equity riskier and more expensive, and the two effects cancel."
+   },
+   {
+    "id": "d",
+    "text": "If capital structure matters, it must stem from a market imperfection.",
+    "why": "True statement, so not the answer. Since capital structure does not matter in a perfect market, any effect must come from an imperfection such as taxes or bankruptcy costs."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: Modigliani–Miller say that in a perfect market, the value of a firm comes only from its business (its cash flows), not from how it is financed. Splitting the same pie into debt and equity does not make the pie bigger. Investors can borrow on their own if they want more leverage, so they won't pay extra for a firm that does it for them. Debt looks cheaper, but borrowing makes the remaining equity riskier and more expensive – the two effects cancel. Remember: in a perfect market, financing cannot create value.",
+  "extra": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc13",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Competition pushes alphas to zero · Folie 18"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Investors start buying a stock that has a positive alpha. What is the likely effect?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Its price rises and its expected return falls until the alpha is zero.",
+    "why": "Correct. Buying pushes the price up. Paying more for the same future payoffs means a lower expected return – until alpha is zero."
+   },
+   {
+    "id": "b",
+    "text": "Its price falls and its expected return rises until the alpha is zero.",
+    "why": "Wrong. Buying pushes the price UP, not down."
+   },
+   {
+    "id": "c",
+    "text": "Its price and its expected return both rise.",
+    "why": "Wrong. Price and expected return move in opposite directions: paying more for the same cash flows lowers your return."
+   },
+   {
+    "id": "d",
+    "text": "Nothing: in efficient markets a positive alpha persists.",
+    "why": "Wrong. In efficient markets such bargains disappear quickly because investors compete for them."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: alpha is the extra return a stock is expected to earn above what its risk requires. A positive alpha means the stock is a bargain. Investors buy it, which pushes its price up. But if you pay more for the same future cash flows, your return gets lower. This continues until the bargain is gone: the expected return equals the required return and alpha is zero. Remember: higher price → lower expected return.",
+  "extra": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc14",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L8",
+    "ref": "Equity issuance and dilution · Folie 45"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "A listed firm issues new shares at the market price and invests the money in a zero-NPV project. Assume perfect capital markets. Which statement is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Existing shareholders lose because earnings are spread over more shares.",
+    "why": "Wrong. This is the dilution fallacy: the new shareholders pay a fair price, and that cash exactly makes up for the extra shares."
+   },
+   {
+    "id": "b",
+    "text": "Issuing shares at their fair market value does not dilute value; gains or losses come only from the NPV of the investment.",
+    "why": "Correct. A fair-price issue gives the firm cash worth exactly as much as the new shares. Shareholders only gain or lose through the NPV of the investment – here zero."
+   },
+   {
+    "id": "c",
+    "text": "The share price falls in proportion to the number of new shares issued.",
+    "why": "Wrong. The firm's value rises by the cash it receives, so value per share stays the same."
+   },
+   {
+    "id": "d",
+    "text": "Earnings per share always rise after an equity issue.",
+    "why": "Wrong. EPS can go up or down depending on what the project earns – and in a perfect market EPS changes do not change value anyway."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: if new shareholders pay the fair market price, the firm receives exactly as much cash as the new shares are worth. Existing shareholders lose nothing – the cake gets bigger by exactly the size of the new slices. A common mistake is to think earnings are 'spread over more shares' (dilution), but the new cash offsets that. What changes value is only what the firm does with the money: a project with NPV = 0 adds nothing and loses nothing. Remember: issuing shares at a fair price is a zero-NPV deal.",
+  "extra": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc15",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L2",
+    "ref": "Negative weights · Folien 42–44"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "In portfolio formulas, what does a short position in a stock correspond to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A negative portfolio weight; the remaining weights then add up to more than one.",
+    "why": "Correct. A short position gets a negative weight. Because you invest the cash from the short sale elsewhere, the other weights add up to more than one."
+   },
+   {
+    "id": "b",
+    "text": "A weight above one.",
+    "why": "Wrong. A weight above one is the LONG position you buy with the extra cash, not the short position itself."
+   },
+   {
+    "id": "c",
+    "text": "A weight of zero, because no own money is invested.",
+    "why": "Wrong. A short position is a real bet: if the price rises, you lose. It has a negative weight, not zero."
+   },
+   {
+    "id": "d",
+    "text": "A position in the risk-free asset.",
+    "why": "Wrong. Shorting the risk-free asset means borrowing money. Shorting a stock is a negative weight in that stock."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: a portfolio weight says which share of your own money sits in each position, and the weights always add up to 1. When you short a stock, you sell a stock you don't own (you owe it). That is a negative position – its weight is negative. The money from the short sale lets you invest more than your own money elsewhere. Example: you have EUR 100, short EUR 50 of stock A (weight −0.5) and invest EUR 150 in stock B (weight 1.5). Total: −0.5 + 1.5 = 1.",
+  "extra": true
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-01a",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 1a – Danone"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What was the stock's total (realized) return between 31/10/2019 and 31/10/2020, and what was the capital gain rate?",
+  "modelAnswer": "Total return: (52.63 + 2.88)/58.60 − 1 = -5.27%.\nCapital gain rate: 52.63/58.60 − 1 = -10.19%.",
+  "keyPoints": [
+   "Total return: -5.273 %",
+   "Capital gain rate: -10.1877 %"
+  ],
+  "results": [
+   {
+    "label": "Total return",
+    "value": -5.273,
+    "unit": "%"
+   },
+   {
+    "label": "Capital gain rate",
+    "value": -10.1877,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-danone",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Read the data",
+    "lines": [
+     "Price on 31/10/2019: P₀ = 58.60",
+     "Price on 31/10/2020: P₁ = 52.63",
+     "Dividend paid in that year: Div₁ = 2.88"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-01b",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 1b – Danone"
-      }
+   },
+   {
+    "title": "Total return",
+    "why": "Total return = (end price + dividend) / start price − 1.",
+    "lines": [
+     "R = (52.63 + 2.88) / 58.60 − 1",
+     "R = 55.51 / 58.60 − 1 = 0.9473 − 1"
     ],
-    "verb": "calculate",
-    "prompt": "(b) Assuming that dividends were immediately reinvested in Danone stock, calculate the overall return over the four years from 31/10/2019 to 31/10/2023. What is the annualized return (geometric average)?",
-    "modelAnswer": "Yearly returns: -5.27%, -37.75%, 77.12%, 15.55%.\nOverall: (1 − 5.27%)(1 − 37.75%)(1 + 77.12%)(1 + 15.55%) − 1 = 20.67%.\nGeometric average: (1 + 20.67%)^(1/4) − 1 = 4.81%.",
-    "keyPoints": [
-      "Overall return: 20.6707 %",
-      "Geometric average: 4.8095 %"
+    "result": "Total return = −5.27%"
+   },
+   {
+    "title": "Capital gain rate",
+    "why": "Only the price change, without the dividend.",
+    "lines": [
+     "52.63 / 58.60 − 1 = 0.8981 − 1"
     ],
-    "results": [
-      {
-        "label": "Overall return",
-        "value": 20.6707,
-        "unit": "%"
-      },
-      {
-        "label": "Geometric average",
-        "value": 4.8095,
-        "unit": "%"
-      }
-    ],
-    "case": "p1-danone",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Yearly total returns",
-        "why": "Each year: (price + dividend) / previous price. These growth factors show how reinvested money grows.",
-        "lines": [
-          "2020: (52.63 + 2.88) / 58.60 = 55.51 / 58.60 = 0.9473 → −5.27%",
-          "2021: (30.33 + 2.43) / 52.63 = 32.76 / 52.63 = 0.6225 → −37.75%",
-          "2022: (50.11 + 3.61) / 30.33 = 53.72 / 30.33 = 1.7712 → +77.12%",
-          "2023: (54.77 + 3.13) / 50.11 = 57.90 / 50.11 = 1.1555 → +15.55%"
-        ]
-      },
-      {
-        "title": "Overall return",
-        "why": "Multiply the growth factors (reinvested dividends compound).",
-        "lines": [
-          "0.9473 × 0.6225 = 0.5896",
-          "0.5896 × 1.7712 = 1.0444",
-          "1.0444 × 1.1555 = 1.2067",
-          "1.2067 − 1"
-        ],
-        "result": "Overall return = 20.67%"
-      },
-      {
-        "title": "Geometric average",
-        "why": "Constant yearly return that gives the same result over 4 years: 4th root.",
-        "lines": [
-          "1.2067^(1/4) = 1.0481",
-          "1.0481 − 1"
-        ],
-        "result": "Geometric average = 4.81% per year"
-      }
-    ],
-    "pitfalls": [
-      "Adding the yearly returns (49.65%) instead of multiplying the growth factors.",
-      "Dividing 20.67% by 4 instead of taking the 4th root."
+    "result": "Capital gain rate = −10.19%"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "Dividend yield = 2.88 / 58.60 = 4.91%",
+     "−10.19% + 4.91% = −5.27% ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-02a",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 2a – minimum-risk portfolio"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What is the portfolio of these two stocks that has the lowest risk?",
-    "modelAnswer": "With ρ = −1: xA = σB/(σA + σB) = 30%/45% = 66.67%, xB = 15%/45% = 33.33%. The portfolio's volatility is zero.",
-    "keyPoints": [
-      "Weight in A: 66.6667 %",
-      "Weight in B: 33.3333 %"
-    ],
-    "results": [
-      {
-        "label": "Weight in A",
-        "value": 66.6667,
-        "unit": "%"
-      },
-      {
-        "label": "Weight in B",
-        "value": 33.3333,
-        "unit": "%"
-      }
-    ],
-    "case": "p1-negcorr",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Key idea for ρ = −1",
-        "why": "The stocks always move in opposite directions, so their risks can cancel completely. The portfolio volatility is |xA σA − xB σB|; set it to zero.",
-        "lines": [
-          "xA × 15% = xB × 30% and xA + xB = 1"
-        ]
-      },
-      {
-        "title": "Solve",
-        "lines": [
-          "xA = σB / (σA + σB) = 30% / 45%",
-          "xB = σA / (σA + σB) = 15% / 45%"
-        ],
-        "result": "Weight in A = 66.67%, weight in B = 33.33%"
-      },
-      {
-        "title": "Check",
-        "lines": [
-          "0.6667 × 15% = 10% and 0.3333 × 30% = 10% → 10% − 10% = 0 ✓"
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Giving the larger weight to the riskier stock – the less volatile stock gets the larger weight."
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the dividend in the total return."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-01b",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 1b – Danone"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Assuming that dividends were immediately reinvested in Danone stock, calculate the overall return over the four years from 31/10/2019 to 31/10/2023. What is the annualized return (geometric average)?",
+  "modelAnswer": "Yearly returns: -5.27%, -37.75%, 77.12%, 15.55%.\nOverall: (1 − 5.27%)(1 − 37.75%)(1 + 77.12%)(1 + 15.55%) − 1 = 20.67%.\nGeometric average: (1 + 20.67%)^(1/4) − 1 = 4.81%.",
+  "keyPoints": [
+   "Overall return: 20.6707 %",
+   "Geometric average: 4.8095 %"
+  ],
+  "results": [
+   {
+    "label": "Overall return",
+    "value": 20.6707,
+    "unit": "%"
+   },
+   {
+    "label": "Geometric average",
+    "value": 4.8095,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-danone",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Yearly total returns",
+    "why": "Each year: (price + dividend) / previous price. These growth factors show how reinvested money grows.",
+    "lines": [
+     "2020: (52.63 + 2.88) / 58.60 = 55.51 / 58.60 = 0.9473 → −5.27%",
+     "2021: (30.33 + 2.43) / 52.63 = 32.76 / 52.63 = 0.6225 → −37.75%",
+     "2022: (50.11 + 3.61) / 30.33 = 53.72 / 30.33 = 1.7712 → +77.12%",
+     "2023: (54.77 + 3.13) / 50.11 = 57.90 / 50.11 = 1.1555 → +15.55%"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-02b",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 2b – minimum-risk portfolio"
-      }
+   },
+   {
+    "title": "Overall return",
+    "why": "Multiply the growth factors (reinvested dividends compound).",
+    "lines": [
+     "0.9473 × 0.6225 = 0.5896",
+     "0.5896 × 1.7712 = 1.0444",
+     "1.0444 × 1.1555 = 1.2067",
+     "1.2067 − 1"
     ],
-    "verb": "calculate",
-    "prompt": "(b) What is the expected return of the lowest-risk portfolio of A and B from (a), i.e. the weights that make the portfolio's volatility zero when ρ = −1?",
-    "modelAnswer": "2/3 × 8% + 1/3 × 12% = 9.33%.",
-    "keyPoints": [
-      "Expected return: 9.3333 %"
+    "result": "Overall return = 20.67%"
+   },
+   {
+    "title": "Geometric average",
+    "why": "Constant yearly return that gives the same result over 4 years: 4th root.",
+    "lines": [
+     "1.2067^(1/4) = 1.0481",
+     "1.0481 − 1"
     ],
-    "results": [
-      {
-        "label": "Expected return",
-        "value": 9.3333,
-        "unit": "%"
-      }
-    ],
-    "case": "p1-negcorr",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Weights from part (a)",
-        "why": "With ρ = −1 the two stocks move exactly against each other, and the portfolio's volatility is |xA σA − xB σB|. It is zero when the weighted volatilities are equal.",
-        "lines": [
-          "xA × 15% = xB × 30% with xA + xB = 1",
-          "xA = σB / (σA + σB) = 30 / 45 = 2/3",
-          "xB = 1 − 2/3 = 1/3"
-        ],
-        "result": "xA = 2/3, xB = 1/3"
-      },
-      {
-        "title": "Check: the volatility is zero",
-        "why": "",
-        "lines": [
-          "σ_P = |2/3 × 15% − 1/3 × 30%| = |10% − 10%| = 0"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Expected return",
-        "why": "The expected return of a portfolio is always the weighted average of the expected returns – whatever the correlation.",
-        "lines": [
-          "E = 2/3 × 8% + 1/3 × 12%",
-          "E = 5.33% + 4.00%"
-        ],
-        "result": "Expected return = 9.33%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "The portfolio is risk-free but earns 9.33%. Without arbitrage, the risk-free rate would have to be 9.33% too – otherwise you could borrow at the lower rate and invest in this portfolio.",
-        "lines": [],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Using equal weights (10%) instead of the weights from part (a).",
-      "Swapping the weights (1/3 in A, 2/3 in B = 10.67%) – the less volatile stock gets the larger weight.",
-      "Thinking the correlation changes the expected return – it only affects the risk."
+    "result": "Geometric average = 4.81% per year"
+   }
+  ],
+  "pitfalls": [
+   "Adding the yearly returns (49.65%) instead of multiplying the growth factors.",
+   "Dividing 20.67% by 4 instead of taking the 4th root."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-02a",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 2a – minimum-risk portfolio"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the portfolio of these two stocks that has the lowest risk?",
+  "modelAnswer": "With a correlation of −1 the two stocks always move in exactly opposite directions, so a combination exists in which their risks cancel completely. The portfolio volatility is σ_P = |x_A σ_A − x_B σ_B|, which is zero when x_A σ_A = x_B σ_B.\nx_A = σ_B / (σ_A + σ_B) = 30% / 45% = 66.67%; x_B = σ_A / (σ_A + σ_B) = 15% / 45% = 33.33%.\nThe lowest-risk portfolio holds 2/3 in A and 1/3 in B and has a volatility of zero (it is risk-free). The less volatile stock A gets the larger weight, so that both positions contribute the same risk (10%) in opposite directions.",
+  "keyPoints": [
+   "Weight in A: 66.6667 %",
+   "Weight in B: 33.3333 %"
+  ],
+  "results": [
+   {
+    "label": "Weight in A",
+    "value": 66.6667,
+    "unit": "%"
+   },
+   {
+    "label": "Weight in B",
+    "value": 33.3333,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-negcorr",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Key idea for ρ = −1",
+    "why": "The stocks always move in opposite directions, so their risks can cancel completely. The portfolio volatility is |xA σA − xB σB|; set it to zero.",
+    "lines": [
+     "xA × 15% = xB × 30% and xA + xB = 1"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-03a",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 3a – Nintendo"
-      }
+   },
+   {
+    "title": "Solve",
+    "lines": [
+     "xA = σB / (σA + σB) = 30% / 45%",
+     "xB = σA / (σA + σB) = 15% / 45%"
     ],
-    "verb": "calculate",
-    "prompt": "(a) According to the CAPM, which alternative investment provides the same volatility as Nintendo but a higher expected return? Calculate the portfolio weights and the expected return.",
-    "modelAnswer": "Combine the risk-free asset with the market portfolio: 16% × x = 40% → x = 2.5 in the market, −1.5 in the risk-free asset (borrowing).\nE = 8% × 2.5 + 4% × (−1.5) = 14% > 10%.",
-    "keyPoints": [
-      "Weight in the market portfolio: 2.5",
-      "Weight in the risk-free asset: -1.5",
-      "Expected return: 14 %"
-    ],
-    "results": [
-      {
-        "label": "Weight in the market portfolio",
-        "value": 2.5,
-        "unit": "",
-        "tol": 0.01
-      },
-      {
-        "label": "Weight in the risk-free asset",
-        "value": -1.5,
-        "unit": "",
-        "tol": 0.01
-      },
-      {
-        "label": "Expected return",
-        "value": 14.0,
-        "unit": "%"
-      }
-    ],
-    "case": "p1-nintendo",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Tools",
-        "why": "Under the CAPM the efficient portfolios mix the market portfolio with the risk-free asset. x = weight in the market.",
-        "lines": [
-          "σ = x × σ_M",
-          "E = x × E(R_M) + (1 − x) × rf"
-        ]
-      },
-      {
-        "title": "Same volatility as Nintendo",
-        "lines": [
-          "x × 16% = 40%",
-          "x = 40 / 16 = 2.5",
-          "Weight in the risk-free asset = 1 − 2.5 = −1.5 (borrowing)"
-        ],
-        "result": "x_M = 2.5, x_rf = −1.5"
-      },
-      {
-        "title": "Expected return",
-        "lines": [
-          "E = 2.5 × 8% + (−1.5) × 4%",
-          "E = 20% − 6%"
-        ],
-        "result": "Expected return = 14.00% (Nintendo: only 10%)"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the cost of borrowing: 2.5 × 8% = 20% is not the answer."
+    "result": "Weight in A = 66.67%, weight in B = 33.33%"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "0.6667 × 15% = 10% and 0.3333 × 30% = 10% → 10% − 10% = 0 ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-03b",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 3b – capital market line"
-      }
+   }
+  ],
+  "pitfalls": [
+   "Giving the larger weight to the riskier stock – the less volatile stock gets the larger weight."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-02b",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 2b – minimum-risk portfolio"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What is the expected return of the lowest-risk portfolio of A and B from (a), i.e. the weights that make the portfolio's volatility zero when ρ = −1?",
+  "modelAnswer": "2/3 × 8% + 1/3 × 12% = 9.33%.",
+  "keyPoints": [
+   "Expected return: 9.3333 %"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 9.3333,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-negcorr",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Weights from part (a)",
+    "why": "With ρ = −1 the two stocks move exactly against each other, and the portfolio's volatility is |xA σA − xB σB|. It is zero when the weighted volatilities are equal.",
+    "lines": [
+     "xA × 15% = xB × 30% with xA + xB = 1",
+     "xA = σB / (σA + σB) = 30 / 45 = 2/3",
+     "xB = 1 − 2/3 = 1/3"
     ],
-    "verb": "calculate",
-    "prompt": "(b) Which mix of the market and the risk-free asset offers the same expected return as Nintendo, and what is its volatility? Where do Nintendo and both portfolios lie relative to the capital market line? (replaces drawing the CML)",
-    "modelAnswer": "4% + x × (8% − 4%) = 10% → x = 1.5, σ = 1.5 × 16% = 24% < 40%.\nBoth mixes of the market and the risk-free asset lie on the CML (E = 4% + 0.25σ); Nintendo lies below it, because part of its volatility is idiosyncratic and not rewarded.",
-    "keyPoints": [
-      "Weight in the market portfolio: 1.5",
-      "Volatility: 24 %"
+    "result": "xA = 2/3, xB = 1/3"
+   },
+   {
+    "title": "Check: the volatility is zero",
+    "why": "",
+    "lines": [
+     "σ_P = |2/3 × 15% − 1/3 × 30%| = |10% − 10%| = 0"
     ],
-    "results": [
-      {
-        "label": "Weight in the market portfolio",
-        "value": 1.5,
-        "unit": "",
-        "tol": 0.01
-      },
-      {
-        "label": "Volatility",
-        "value": 24.0,
-        "unit": "%"
-      }
+    "result": ""
+   },
+   {
+    "title": "Expected return",
+    "why": "The expected return of a portfolio is always the weighted average of the expected returns – whatever the correlation.",
+    "lines": [
+     "E = 2/3 × 8% + 1/3 × 12%",
+     "E = 5.33% + 4.00%"
     ],
-    "case": "p1-nintendo",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Same expected return as Nintendo",
-        "lines": [
-          "E = rf + x × (E(R_M) − rf)",
-          "10% = 4% + x × (8% − 4%)",
-          "6% = x × 4% → x = 1.5"
-        ],
-        "result": "Weight in the market = 1.5"
-      },
-      {
-        "title": "Volatility",
-        "lines": [
-          "σ = 1.5 × 16%"
-        ],
-        "result": "Volatility = 24.00% (Nintendo: 40%)"
-      },
-      {
-        "title": "Position relative to the CML",
-        "why": "The CML is E = 4% + (4%/16%) × σ = 4% + 0.25 σ. Both mixes of the market and the risk-free asset lie on this line. Nintendo lies below it: 4% + 0.25 × 40% = 14% > 10%. Part of Nintendo's volatility is idiosyncratic and not rewarded."
-      }
-    ],
-    "pitfalls": [
-      "Thinking a single stock can lie on the CML – only efficient portfolios do."
+    "result": "Expected return = 9.33%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The portfolio is risk-free but earns 9.33%. Without arbitrage, the risk-free rate would have to be 9.33% too – otherwise you could borrow at the lower rate and invest in this portfolio.",
+    "lines": [],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Using equal weights (10%) instead of the weights from part (a).",
+   "Swapping the weights (1/3 in A, 2/3 in B = 10.67%) – the less volatile stock gets the larger weight.",
+   "Thinking the correlation changes the expected return – it only affects the risk."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-03a",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 3a – Nintendo"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) According to the CAPM, which alternative investment provides the same volatility as Nintendo but a higher expected return? Calculate the portfolio weights and the expected return.",
+  "modelAnswer": "Under the CAPM, the efficient portfolios are combinations of the risk-free asset and the market portfolio (the capital market line). A single stock like Nintendo is not efficient: part of its volatility is idiosyncratic and not rewarded. So the better alternative is a mix of the market and the risk-free asset with the same volatility as Nintendo (40%).\nWith a weight x in the market: σ = x × σ_M → x × 16% = 40% → x = 2.5. The weight in the risk-free asset is 1 − 2.5 = −1.5, i.e. the investor borrows 1.5 times their wealth at the risk-free rate and invests 2.5 times their wealth in the market.\nExpected return: E = 2.5 × 8% + (−1.5) × 4% = 20% − 6% = 14%.\nThis portfolio has the same risk as Nintendo (40%) but a higher expected return (14% vs 10%), so a mean-variance investor should prefer it.",
+  "keyPoints": [
+   "Weight in the market portfolio: 2.5",
+   "Weight in the risk-free asset: -1.5",
+   "Expected return: 14 %"
+  ],
+  "results": [
+   {
+    "label": "Weight in the market portfolio",
+    "value": 2.5,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "Weight in the risk-free asset",
+    "value": -1.5,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "Expected return",
+    "value": 14.0,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-nintendo",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Which alternative?",
+    "why": "Under the CAPM, the efficient portfolios mix the market portfolio with the risk-free asset (capital market line). Any single stock lies below this line because part of its risk is diversifiable. To match Nintendo's risk, we choose how much to invest in the market (x) and borrow or lend the rest at r_f.",
+    "lines": [
+     "σ_P = x × σ_M (the risk-free asset has no volatility)",
+     "E[R_P] = x × E[R_M] + (1 − x) × r_f"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-04a",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 4a – fundamental approach"
-      }
+   },
+   {
+    "title": "Match Nintendo's volatility",
+    "why": "Set the portfolio volatility equal to Nintendo's 40%. A weight above 1 means leverage: the investor borrows at r_f.",
+    "lines": [
+     "x × 16% = 40%",
+     "x = 40 / 16 = 2.5",
+     "Weight in the risk-free asset = 1 − 2.5 = −1.5 (borrowing)"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What is your estimate of the expected market return according to the fundamental approach?",
-    "modelAnswer": "Constant-growth model: r_M = Div₁/P₀ + g = 4% + 2% = 6%.",
-    "keyPoints": [
-      "Expected market return: 6 %"
+    "result": "x_M = 2.5, x_rf = −1.5"
+   },
+   {
+    "title": "Expected return",
+    "why": "Don't forget the cost of borrowing: the −1.5 weight in the risk-free asset subtracts 1.5 × 4%.",
+    "lines": [
+     "E = 2.5 × 8% + (−1.5) × 4%",
+     "E = 20% − 6%"
     ],
-    "results": [
-      {
-        "label": "Expected market return",
-        "value": 6.0,
-        "unit": "%"
-      }
+    "result": "Expected return = 14.00% (Nintendo: only 10%)"
+   },
+   {
+    "title": "Conclusion",
+    "why": "Same risk, 4 percentage points more expected return: the leveraged market portfolio dominates Nintendo. Investors holding Nintendo alone carry unrewarded idiosyncratic risk."
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the cost of borrowing: 2.5 × 8% = 20% is not the answer."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-03b",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 3b – capital market line"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Which mix of the market and the risk-free asset offers the same expected return as Nintendo, and what is its volatility? Where do Nintendo and both portfolios lie relative to the capital market line? (replaces drawing the CML)",
+  "modelAnswer": "Same expected return as Nintendo: 4% + x × (8% − 4%) = 10% → x = 1.5 in the market and −0.5 in the risk-free asset (borrowing half of the wealth). Its volatility is σ = 1.5 × 16% = 24%, much lower than Nintendo's 40%.\nPosition relative to the CML: the capital market line is E[R] = r_f + (E[R_M] − r_f)/σ_M × σ = 4% + 0.25 σ. Both portfolios (from (a) and (b)) are mixes of the market and the risk-free asset, so they lie exactly on the CML (check: 4% + 0.25 × 40% = 14%; 4% + 0.25 × 24% = 10%).\nNintendo lies below the CML: at a volatility of 40% the CML offers 14%, Nintendo only 10%. Equivalently, the same 10% return could be earned with only 24% volatility. The reason is that part of Nintendo's volatility is idiosyncratic (firm-specific) risk, which can be diversified away and is therefore not rewarded with a higher expected return. Only efficient portfolios lie on the CML; single stocks lie below it.",
+  "keyPoints": [
+   "Weight in the market portfolio: 1.5",
+   "Volatility: 24 %"
+  ],
+  "results": [
+   {
+    "label": "Weight in the market portfolio",
+    "value": 1.5,
+    "unit": "",
+    "tol": 0.01
+   },
+   {
+    "label": "Volatility",
+    "value": 24.0,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-nintendo",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Same expected return as Nintendo",
+    "why": "Solve the capital allocation equation for the weight in the market that gives 10%.",
+    "lines": [
+     "E = r_f + x × (E[R_M] − r_f)",
+     "10% = 4% + x × (8% − 4%)",
+     "6% = x × 4% → x = 1.5",
+     "Weight in the risk-free asset = 1 − 1.5 = −0.5 (borrowing)"
     ],
-    "case": "p1-sp500",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Fundamental approach",
-        "why": "Instead of looking at past returns, derive the expected return from today's prices and expected dividends. If dividends grow at a constant rate forever, the constant-growth (Gordon) model holds.",
-        "lines": [
-          "P₀ = Div₁ / (r − g)"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Solve for the return",
-        "why": "Rearranged, the expected return is the dividend yield plus the growth rate: you earn the dividend now and a price that grows with the dividends.",
-        "lines": [
-          "r − g = Div₁ / P₀",
-          "r = Div₁ / P₀ + g"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Plug in the market data",
-        "why": "",
-        "lines": [
-          "Dividend yield Div₁ / P₀ = 4%",
-          "Growth rate g = 2%",
-          "r_M = 4% + 2%"
-        ],
-        "result": "Expected market return = 6.00%"
-      },
-      {
-        "title": "Implied market risk premium",
-        "why": "This is what part (b) builds on: the premium is the expected market return minus the risk-free rate.",
-        "lines": [
-          "E(R_M) − rf = 6% − 1% = 5%"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Limits",
-        "why": "The estimate is only as good as the growth assumption: with g = 3% instead of 2% the market return would be 7%.",
-        "lines": [],
-        "result": ""
-      }
+    "result": "Weight in the market = 1.5"
+   },
+   {
+    "title": "Volatility",
+    "why": "Only the market position carries risk.",
+    "lines": [
+     "σ = 1.5 × 16%"
     ],
-    "pitfalls": [
-      "Adding the risk-free rate as well (4% + 2% + 1%).",
-      "Using the growth rate alone or the dividend yield alone as the expected return.",
-      "Treating 4% as the yield on last year's dividend and growing it (6.08%) – the exercise takes 4% as the expected dividend yield."
+    "result": "Volatility = 24.00% (Nintendo: 40%)"
+   },
+   {
+    "title": "Capital market line",
+    "why": "The CML connects the risk-free asset with the market portfolio. Its slope is the market's Sharpe ratio (8% − 4%) / 16% = 0.25.",
+    "lines": [
+     "CML: E[R] = 4% + 0.25 × σ"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-04b",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 4b – historical approach"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "(b) Explain briefly the historical approach as an alternative method to estimate the expected market return. What are its two main drawbacks?",
-    "modelAnswer": "The historical approach takes the average return of the market over a long sample of past returns and uses it as the estimate of the future expected market return (or the average excess return as the risk premium). Drawbacks: (1) it is data intensive but still imprecise – realized returns are so volatile that even decades of data leave a large standard error; (2) it is backward looking by construction and may not reflect current expectations.",
-    "keyPoints": [
-      "Average of past market returns as estimate",
-      "Imprecise even with much data (large standard error)",
-      "Backward looking, may not reflect current expectations"
-    ],
-    "case": "p1-sp500",
-    "paperOnly": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-05a",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 5a – EduHos"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What is EduHos's cost of capital?",
-    "modelAnswer": "3/5 × 7% + 2/5 × 3% = 5.4% (no taxes → WACC = r_U).",
-    "keyPoints": [
-      "Cost of capital: 5.4 %"
-    ],
-    "results": [
-      {
-        "label": "Cost of capital",
-        "value": 5.4,
-        "unit": "%"
-      }
-    ],
-    "case": "p1-eduhos",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Market values of equity and debt",
-        "why": "Weights are based on market values: the market capitalization for equity and the value of the debt.",
-        "lines": [
-          "E = 300",
-          "D = 200",
-          "V = E + D = 500"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Weights",
-        "why": "",
-        "lines": [
-          "E / V = 300 / 500 = 3/5 = 60%",
-          "D / V = 200 / 500 = 2/5 = 40%"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Why the weighted average",
-        "why": "In perfect capital markets (no taxes) the capital structure does not change the risk of the firm's assets. The return on the assets is shared between shareholders and debt holders, so the cost of capital of the firm is the weighted average of what each group requires.",
-        "lines": [
-          "r_U = E/V × r_E + D/V × r_D"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Cost of capital",
-        "why": "",
-        "lines": [
-          "r_U = 3/5 × 7% + 2/5 × 3%",
-          "r_U = 4.2% + 1.2%"
-        ],
-        "result": "Cost of capital = 5.40%"
-      },
-      {
-        "title": "Interpretation",
-        "why": "5.4% is the cost of capital of the firm as a whole, i.e. an average of the university and the hospital divisions. A single division can be riskier or safer than this average.",
-        "lines": [],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Using D/E = 2/3 as the debt weight.",
-      "Taking the cost of equity (7%) as the firm's cost of capital – the debt is cheaper and finances 40% of the firm.",
-      "Adding a tax shield – there are no taxes in perfect capital markets."
+   },
+   {
+    "title": "Position of each point",
+    "why": "Both portfolios are combinations of the market and the risk-free asset, so they lie on the CML. Nintendo lies below it: at its volatility the CML promises more return than Nintendo offers.",
+    "lines": [
+     "Portfolio (a): σ = 40%, E = 4% + 0.25 × 40% = 14% → on the CML",
+     "Portfolio (b): σ = 24%, E = 4% + 0.25 × 24% = 10% → on the CML",
+     "Nintendo: σ = 40%, E = 10% < 14% → below the CML"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-05b",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 5b – EduHos"
-      }
+   },
+   {
+    "title": "Why is Nintendo below the CML?",
+    "why": "Part of Nintendo's 40% volatility is idiosyncratic risk that investors can diversify away. The market only rewards systematic risk, so Nintendo's expected return is too low for its total volatility. Only efficient (fully diversified) portfolios lie on the CML."
+   }
+  ],
+  "pitfalls": [
+   "Thinking a single stock can lie on the CML – only efficient portfolios do."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-04a",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 4a – fundamental approach"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is your estimate of the expected market return according to the fundamental approach?",
+  "modelAnswer": "Constant-growth model: r_M = Div₁/P₀ + g = 4% + 2% = 6%.",
+  "keyPoints": [
+   "Expected market return: 6 %"
+  ],
+  "results": [
+   {
+    "label": "Expected market return",
+    "value": 6.0,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-sp500",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Fundamental approach",
+    "why": "Instead of looking at past returns, derive the expected return from today's prices and expected dividends. If dividends grow at a constant rate forever, the constant-growth (Gordon) model holds.",
+    "lines": [
+     "P₀ = Div₁ / (r − g)"
     ],
-    "verb": "calculate",
-    "prompt": "(b) EduHos sells its hospital division for EUR 150 million and uses the money to pay back part of its debt. The typical asset betas of hospitals and universities are 0.6 and 0.4. What is EduHos's equity beta after these transactions? What can you say about its equity beta before (no calculation needed)?",
-    "modelAnswer": "After the sale only the university remains (β_U = 0.4), debt = 200 − 150 = 50, equity = 300.\nβ_E = 0.4 × (1 + 50/300) = 0.4 × 1.1667 = 0.4667.\nBefore, EduHos had more leverage and a higher asset beta (hospitals 0.6 > 0.4), so its equity beta must have been higher than 0.4667.",
-    "keyPoints": [
-      "Equity beta after: 0.466667"
+    "result": ""
+   },
+   {
+    "title": "Solve for the return",
+    "why": "Rearranged, the expected return is the dividend yield plus the growth rate: you earn the dividend now and a price that grows with the dividends.",
+    "lines": [
+     "r − g = Div₁ / P₀",
+     "r = Div₁ / P₀ + g"
     ],
-    "results": [
-      {
-        "label": "Equity beta after",
-        "value": 0.466667,
-        "unit": "",
-        "tol": 0.005
-      }
+    "result": ""
+   },
+   {
+    "title": "Plug in the market data",
+    "why": "",
+    "lines": [
+     "Dividend yield Div₁ / P₀ = 4%",
+     "Growth rate g = 2%",
+     "r_M = 4% + 2%"
     ],
-    "case": "p1-eduhos",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Balance sheet after the sale",
-        "why": "The hospital is sold at a fair price and the money repays debt. Equity value does not change (MM).",
-        "lines": [
-          "Debt: 200 − 150 = 50",
-          "Equity: 300"
-        ]
-      },
-      {
-        "title": "Asset beta after the sale",
-        "why": "Only the university is left.",
-        "lines": [
-          "β_U = 0.4"
-        ]
-      },
-      {
-        "title": "Relever (risk-free debt)",
-        "lines": [
-          "β_E = β_U × (1 + D/E)",
-          "D/E = 50 / 300 = 0.1667",
-          "β_E = 0.4 × 1.1667"
-        ],
-        "result": "Equity beta after = 0.4667"
-      },
-      {
-        "title": "Equity beta before (no calculation)",
-        "why": "Before, EduHos had more debt (200 instead of 50) and also owned the riskier hospital (asset beta 0.6). Both raise the equity beta, so it must have been higher than 0.4667."
-      }
+    "result": "Expected market return = 6.00%"
+   },
+   {
+    "title": "Implied market risk premium",
+    "why": "This is what part (b) builds on: the premium is the expected market return minus the risk-free rate.",
+    "lines": [
+     "E(R_M) − rf = 6% − 1% = 5%"
     ],
-    "pitfalls": [
-      "Averaging the two asset betas after the hospital is already sold."
+    "result": ""
+   },
+   {
+    "title": "Limits",
+    "why": "The estimate is only as good as the growth assumption: with g = 3% instead of 2% the market return would be 7%.",
+    "lines": [],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Adding the risk-free rate as well (4% + 2% + 1%).",
+   "Using the growth rate alone or the dividend yield alone as the expected return.",
+   "Treating 4% as the yield on last year's dividend and growing it (6.08%) – the exercise takes 4% as the expected dividend yield."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-04b",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 4b – historical approach"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) Explain briefly the historical approach as an alternative method to estimate the expected market return. What are its two main drawbacks?",
+  "modelAnswer": "Historical approach: instead of deriving the expected return from today's prices (as in the fundamental approach), you look at the past. You take a long time series of realized market returns (e.g. annual returns of the S&P 500 over 50–100 years) and compute their arithmetic average. Assuming the distribution of returns is stable over time, this average is used as the estimate of the future expected market return. Usually one averages the excess returns over the risk-free rate to get the market risk premium and then adds today's risk-free rate.\nTwo main drawbacks:\n1. Imprecise estimates – data intensive but still inaccurate: realized market returns are very volatile (σ ≈ 20% per year). The standard error of the average is σ/√T, so even with 50 years of data it is about 20%/√50 ≈ 2.8%, giving a 95% confidence interval of roughly ±5.6 percentage points. You need a very long history, and even then the estimate is not precise.\n2. Backward looking: the average reflects what happened in the past, not what investors expect today. Over long periods economic conditions, risk and investors' risk aversion change, so past averages may not represent current expectations (e.g. after a long boom, the historical average is high exactly when expected future returns may be low).",
+  "keyPoints": [
+   "Average of past market returns as estimate",
+   "Imprecise even with much data (large standard error)",
+   "Backward looking, may not reflect current expectations"
+  ],
+  "case": "p1-sp500",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Idea of the historical approach",
+    "why": "Use the average of past realized market returns as an estimate of the expected future return. Assumption: returns are drawn from the same distribution every year, so the past average is an unbiased estimate of the future mean.",
+    "lines": [
+     "E[R_M] ≈ (1/T) × Σ R_M,t  (arithmetic average over T years)",
+     "Often: average excess return (R_M − r_f) = market risk premium, then add today's r_f"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-06a",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 5a – Zeta and Omicron"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "MM Proposition I · Folie 36"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) According to MM Proposition I, what are the equity value and the share price of Octo?",
-    "modelAnswer": "V_U = 8m × 30 = 240m = V_L. E_Octo = 240 − 60 = 180m → price = 180/12 = EUR 15.",
-    "keyPoints": [
-      "Equity value (EUR m): 180 m",
-      "Share price (EUR): 15 EUR"
-    ],
-    "results": [
-      {
-        "label": "Equity value (EUR m)",
-        "value": 180,
-        "unit": "m",
-        "tol": 0.05
-      },
-      {
-        "label": "Share price (EUR)",
-        "value": 15,
-        "unit": "EUR",
-        "tol": 0.01
-      }
-    ],
-    "case": "p1-hexa",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Value of Hexa (unlevered)",
-        "lines": [
-          "V_U = 8m × EUR 30 = EUR 240m"
-        ]
-      },
-      {
-        "title": "MM proposition I",
-        "why": "Identical assets → identical total value, regardless of financing.",
-        "lines": [
-          "V_L = V_U = 240m"
-        ]
-      },
-      {
-        "title": "Equity of Octo",
-        "lines": [
-          "E = 240 − 60"
-        ],
-        "result": "Equity value = EUR 180m"
-      },
-      {
-        "title": "Share price of Octo",
-        "lines": [
-          "180m / 12m shares"
-        ],
-        "result": "Share price = EUR 15"
-      }
-    ],
-    "pitfalls": [
-      "Using Hexa's share price (EUR 30) for Octo."
-    ],
-    "extra": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-06b",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 5b – arbitrage"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L7",
-        "ref": "Proof of MM I · Folien 42–44"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "(b) Suppose Octo stock trades at EUR 16. What arbitrage opportunity is available, and which assumptions are needed to exploit it?",
-    "modelAnswer": "At EUR 16, E_Octo = 192m and V_L = 252m > V_U = 240m: Octo is overpriced. Arbitrage: sell (short) Octo shares and replicate them with homemade leverage – e.g. sell 1% of Octo's shares (1.92m), buy 1% of Hexa (2.4m) and borrow 1% of Octo's debt (0.6m): net +0.12m today, identical future cash flows. It requires perfect capital markets: investors can borrow at the same rate as the firm, short selling is possible, no transaction costs or taxes.",
-    "keyPoints": [
-      "V_L = 252 > V_U = 240 → Octo overpriced",
-      "Sell Octo, buy Hexa and borrow (homemade leverage)",
-      "Riskless profit today, zero future cash flows",
-      "Needs borrowing at the firm's rate, short sales, no transaction costs"
-    ],
-    "case": "p1-hexa",
-    "paperOnly": true,
-    "extra": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-07",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Example: computing an alpha · Folie 16"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "A stock trades at EUR 40 today. Analysts expect a price of EUR 43 in one year plus a dividend of EUR 1.20. The stock's beta is 0.8, the risk-free rate 3% and the market risk premium 5%. Compute the expected return, the required return and the alpha. Is the stock over- or undervalued?",
-    "modelAnswer": "Expected return = (43 + 1.20)/40 − 1 = 10.50%. Required = 3% + 0.8 × 5% = 7.00%. α = 3.50% > 0 → undervalued (above the SML): buy.",
-    "keyPoints": [
-      "Expected return: 10.5 %",
-      "Required return: 7 %",
-      "Alpha: 3.5 %"
-    ],
-    "results": [
-      {
-        "label": "Expected return",
-        "value": 10.5,
-        "unit": "%"
-      },
-      {
-        "label": "Required return",
-        "value": 7.0,
-        "unit": "%"
-      },
-      {
-        "label": "Alpha",
-        "value": 3.5,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Expected return",
-        "lines": [
-          "E(R) = (43 + 1.20) / 40 − 1",
-          "E(R) = 44.20 / 40 − 1 = 1.105 − 1"
-        ],
-        "result": "Expected return = 10.50%"
-      },
-      {
-        "title": "Required return (CAPM)",
-        "lines": [
-          "r = 3% + 0.8 × 5% = 3% + 4%"
-        ],
-        "result": "Required return = 7.00%"
-      },
-      {
-        "title": "Alpha",
-        "lines": [
-          "α = 10.50% − 7.00%"
-        ],
-        "result": "Alpha = +3.50%"
-      },
-      {
-        "title": "Over- or undervalued?",
-        "why": "Positive alpha: the stock offers more than its market risk requires (above the SML) → buy, it is undervalued.",
-        "result": "Undervalued"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the dividend (expected return would only be 7.5%)."
-    ],
-    "extra": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc12-o",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Question 12 – interest tax shield"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "The interest tax deduction · Folien 17–21"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following statements is FALSE?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Because corporations pay taxes on their profits before interest payments are deducted, interest expenses reduce the amount of corporate tax firms must pay.",
-        "why": "This is the FALSE statement, so it is the answer. Taxes are paid on profits AFTER interest is deducted – that is exactly why interest lowers the tax bill."
-      },
-      {
-        "id": "b",
-        "text": "In general, the gain to investors from the tax deductibility of interest payments is referred to as the interest tax shield.",
-        "why": "True statement, so not the answer. The money investors gain because interest is tax-deductible is called the interest tax shield (tax rate × interest each year)."
-      },
-      {
-        "id": "c",
-        "text": "The interest tax shield is the additional amount that a firm would have paid in taxes if it were not levered.",
-        "why": "True statement, so not the answer. Seen the other way round: it is the extra tax the firm would pay if it had no debt."
-      },
-      {
-        "id": "d",
-        "text": "As Modigliani and Miller made clear in their original work, capital structure does not matter in perfect capital markets. Thus, if capital structure does matter, then it must stem from a market imperfection.",
-        "why": "True statement, so not the answer. In a perfect market financing does not matter, so if it matters in reality, it must be because of an imperfection such as taxes."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: firms first pay interest and THEN pay tax on what is left. Because interest is deducted before tax, more debt means a lower tax bill. The tax saved each year (tax rate × interest) is called the interest tax shield – it is what the firm would have paid in extra tax without debt. Statement a gets the order wrong (taxes 'before interest'), so it is false. Remember: interest is paid before tax, so debt saves taxes."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc13-o",
-    "lecture": "l11",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Question 13 – convertible bond"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L11",
-        "ref": "Bonds with options · Folien 60–62"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Explain how and why the yield on a convertible bond differs from the yield on an otherwise identical bond without a conversion feature.",
-    "options": [
-      {
-        "id": "a",
-        "text": "The option to convert the bond into stock is valuable, hence its price will be lower and its yield higher.",
-        "why": "Wrong. A right that benefits the investor makes the bond MORE valuable, so its price is higher and its yield lower."
-      },
-      {
-        "id": "b",
-        "text": "The option to convert the bond into stock is valuable, hence its price will be higher and its yield lower.",
-        "why": "Correct. The investor gets a valuable right to convert into shares and pays extra for it. A higher price for the same coupons means a lower yield."
-      },
-      {
-        "id": "c",
-        "text": "The option to convert stock into bonds is valuable, hence its price will be higher and its yield lower.",
-        "why": "Wrong. The conversion goes the other way: you convert the bond INTO shares, not shares into bonds."
-      },
-      {
-        "id": "d",
-        "text": "The option to convert the bond into stock is valuable, hence its price will be higher and its yield higher.",
-        "why": "Wrong. Price and yield always move in opposite directions: paying more for the same payments means earning a lower yield."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: a convertible bond is a normal bond plus a right for the investor to swap it into shares. If the share price rises a lot, the investor converts and profits. Such a right is worth money, so investors pay more for a convertible than for an ordinary bond with the same coupons. A higher price for the same promised payments means a lower yield. Remember: the option belongs to the investor → higher price → lower yield."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc14-o",
-    "lecture": "l10",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Question 14 – share buyback"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Share repurchases · Folien 27–29"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The management of the listed company ESCP SE decides to buy back its own shares. What could be the reason for the share buyback?",
-    "options": [
-      {
-        "id": "a",
-        "text": "To pay out excess cash and reduce leverage.",
-        "why": "Wrong. A buyback does pay out cash, but it INCREASES leverage: equity falls while debt stays the same."
-      },
-      {
-        "id": "b",
-        "text": "To signal to investors that the stock is overvalued.",
-        "why": "Wrong. Firms buy back shares when they think the stock is CHEAP. Buying expensive shares would hurt the remaining shareholders."
-      },
-      {
-        "id": "c",
-        "text": "To increase voting power at the upcoming annual general meeting.",
-        "why": "Wrong. Shares the firm holds itself (treasury shares) cannot vote, so the firm gains no voting power."
-      },
-      {
-        "id": "d",
-        "text": "To distribute excess liquidity and optimize the capital structure.",
-        "why": "Correct. The buyback pays out excess cash, and because equity shrinks, the firm moves toward a higher target leverage."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: in a share buyback the firm uses spare cash to buy its own shares. That pays cash out to shareholders, and because equity shrinks while debt stays, the firm becomes more levered – a way to move toward a target capital structure. Managers buy back shares when they think the shares are cheap (undervalued), not expensive. Shares the firm holds itself have no voting rights. Remember: buyback = pay out cash + higher leverage + 'our stock is cheap' signal."
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-06a-o",
-    "lecture": "l11",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 6a – ZeroCheating"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L11",
-        "ref": "Pricing the deal: auction IPO · Folien 34–35"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Assuming ZeroCheating would like to sell 1 million shares in its IPO, what will the winning auction offer price be?",
-    "modelAnswer": "Cumulative demand from the highest price down: 100,000 at 50.00; 300,000 at 49.60; 500,000 at 49.50; 1,000,000 at 49.40. At EUR 49.40 the bids first cover the 1 million shares → offer price EUR 49.40, paid by all winning bidders.",
-    "keyPoints": [
-      "Offer price (EUR): 49.4 EUR"
-    ],
-    "results": [
-      {
-        "label": "Offer price (EUR)",
-        "value": 49.4,
-        "unit": "EUR",
-        "tol": 0.01
-      }
-    ],
-    "case": "p1-zerocheating",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "How the auction works",
-        "why": "All winning bidders pay the same price: the highest price at which the bids together cover all shares offered. So add up the demand from the highest price downwards.",
-        "lines": [],
-        "result": ""
-      },
-      {
-        "title": "Cumulative demand",
-        "why": "",
-        "lines": [],
-        "table": {
-          "head": [
-            "Price (EUR)",
-            "Bids",
-            "Cumulative shares"
-          ],
-          "rows": [
-            [
-              "50.00",
-              "100,000",
-              "100,000"
-            ],
-            [
-              "49.60",
-              "200,000",
-              "300,000"
-            ],
-            [
-              "49.50",
-              "200,000",
-              "500,000"
-            ],
-            [
-              "49.40",
-              "500,000",
-              "1,000,000"
-            ],
-            [
-              "49.10",
-              "500,000",
-              "1,500,000"
-            ]
-          ]
-        },
-        "result": ""
-      },
-      {
-        "title": "Find the clearing price",
-        "why": "At EUR 49.50 the bids cover only half of the shares. At EUR 49.40 they reach exactly 1 million – the first price at which all shares can be sold.",
-        "lines": [
-          "49.50: 500,000 < 1,000,000",
-          "49.40: 1,000,000 ≥ 1,000,000"
-        ],
-        "result": "Offer price = EUR 49.40"
-      },
-      {
-        "title": "What the bidders pay",
-        "why": "Everyone who bid EUR 49.40 or more gets shares at EUR 49.40 – including those who bid EUR 50.00.",
-        "lines": [
-          "Proceeds = 1,000,000 × 49.40 = EUR 49.4m"
-        ],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Stopping at 49.50 – only 500,000 shares are demanded there.",
-      "Going down to 49.10 – a lower price than needed would leave money on the table.",
-      "Letting each bidder pay their own bid – in this auction all winners pay the clearing price."
+   },
+   {
+    "title": "Drawback 1: imprecise even with lots of data",
+    "why": "Market returns are very volatile, so the standard error of the average is large. You need decades of data, and even then the confidence interval is wide.",
+    "lines": [
+     "SE = σ / √T",
+     "σ ≈ 20%, T = 50 years: SE ≈ 20% / √50 ≈ 2.8%",
+     "95% interval ≈ average ± 5.6 percentage points"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-06b-o",
-    "lecture": "l11",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2023/24",
-        "ref": "Exercise 6b – IPO"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L11",
-        "ref": "The Initial Public Offering · Folien 22–24"
-      }
+   },
+   {
+    "title": "Drawback 2: backward looking",
+    "why": "The past may not reflect investors' current expectations: risk, economic conditions and risk aversion change over time. Using old data assumes the future looks like the past."
+   },
+   {
+    "title": "Contrast with the fundamental approach",
+    "why": "The fundamental approach (part (a)) is forward looking: it uses current prices and expected dividends/growth, but depends heavily on the growth assumption."
+   }
+  ],
+  "pitfalls": [
+   "Naming only one drawback – the question asks for two (imprecision and backward-looking).",
+   "Confusing the historical approach with the fundamental (dividend-discount) approach."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-05a",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 5a – EduHos"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is EduHos's cost of capital?",
+  "modelAnswer": "3/5 × 7% + 2/5 × 3% = 5.4% (no taxes → WACC = r_U).",
+  "keyPoints": [
+   "Cost of capital: 5.4 %"
+  ],
+  "results": [
+   {
+    "label": "Cost of capital",
+    "value": 5.4,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-eduhos",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Market values of equity and debt",
+    "why": "Weights are based on market values: the market capitalization for equity and the value of the debt.",
+    "lines": [
+     "E = 300",
+     "D = 200",
+     "V = E + D = 500"
     ],
-    "verb": "explain",
-    "prompt": "(b) Define what an IPO is and give two reasons why a firm may want to conduct an IPO.",
-    "modelAnswer": "An IPO (initial public offering) is the process of selling a firm's stock to the public for the first time. Reasons: (1) greater liquidity – private equity investors and founders can sell their shares and diversify; (2) better access to capital – public companies can raise much larger amounts of capital through the public markets.",
-    "keyPoints": [
-      "IPO = first sale of stock to the public",
-      "Greater liquidity: early investors can sell and diversify",
-      "Better access to (much larger amounts of) capital"
+    "result": ""
+   },
+   {
+    "title": "Weights",
+    "why": "",
+    "lines": [
+     "E / V = 300 / 500 = 3/5 = 60%",
+     "D / V = 200 / 500 = 2/5 = 40%"
     ],
-    "case": "p1-zerocheating",
-    "paperOnly": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p1-mc15-opt",
-    "lecture": "l12",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Final exam 2023/24",
-        "ref": "Multiple choice question 15"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L12",
-        "ref": "The seller's side: the mirror image · Folie 35"
-      }
+    "result": ""
+   },
+   {
+    "title": "Why the weighted average",
+    "why": "In perfect capital markets (no taxes) the capital structure does not change the risk of the firm's assets. The return on the assets is shared between shareholders and debt holders, so the cost of capital of the firm is the weighted average of what each group requires.",
+    "lines": [
+     "r_U = E/V × r_E + D/V × r_D"
     ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "What position has more downside exposure: a short position in a call or a short position in a put? That is, in the worst case, in which of these two positions would your losses be greater?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Downside exposure is larger with a short put since the downside is unlimited.",
-        "why": "Wrong. A short put loses at most the strike price, because a share price cannot fall below zero."
-      },
-      {
-        "id": "b",
-        "text": "Downside exposure is larger with a short call since the downside is unlimited.",
-        "why": "Correct. With a short call you must deliver the share at K, no matter how high its price climbs – and there is no upper limit, so the possible loss is unlimited."
-      },
-      {
-        "id": "c",
-        "text": "Downside exposure is larger with a short put since the downside can be as large as the strike price.",
-        "why": "Wrong. The short put's loss is indeed capped at K – but that is SMALLER than the unlimited loss of a short call."
-      },
-      {
-        "id": "d",
-        "text": "Downside exposure is larger with a short call since the downside can be as large as the strike price.",
-        "why": "Wrong. The short call is the riskier position, but its loss is not capped at K – it is unlimited."
-      }
+    "result": ""
+   },
+   {
+    "title": "Cost of capital",
+    "why": "",
+    "lines": [
+     "r_U = 3/5 × 7% + 2/5 × 3%",
+     "r_U = 4.2% + 1.2%"
     ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: if you SELL (write) an option, you take on the obligation, and your worst case is what the buyer gains. Short call: you must sell the share at the strike price K, however high the market price is. The share price has no upper limit, so your loss has no limit either. Short put: you must buy the share at K. The worst case is that the share becomes worthless – you lose at most K. Remember: short call = unlimited loss; short put = loss of at most the strike price.",
-    "pitfalls": [
-      "Mixing up the two: the put's loss is limited because a share price cannot become negative."
+    "result": "Cost of capital = 5.40%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "5.4% is the cost of capital of the firm as a whole, i.e. an average of the university and the hospital divisions. A single division can be riskier or safer than this average.",
+    "lines": [],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Using D/E = 2/3 as the debt weight.",
+   "Taking the cost of equity (7%) as the firm's cost of capital – the debt is cheaper and finances 40% of the firm.",
+   "Adding a tax shield – there are no taxes in perfect capital markets."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-05b",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 5b – EduHos"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) EduHos sells its hospital division for EUR 150 million and uses the money to pay back part of its debt. The typical asset betas of hospitals and universities are 0.6 and 0.4. What is EduHos's equity beta after these transactions? What can you say about its equity beta before (no calculation needed)?",
+  "modelAnswer": "After the sale, EduHos only owns the university division, so the asset beta of the firm is that of universities: β_U = 0.4. The EUR 150 million from the sale repay debt, so D = 200 − 150 = EUR 50 million. The hospital is sold at its fair value and the cash is used to repay debt at fair value, so the equity value is unchanged at EUR 300 million (MM: no value is created or destroyed).\nWith risk-free debt: β_E = β_U × (1 + D/E) = 0.4 × (1 + 50/300) = 0.4 × 1.1667 = 0.4667.\nEquity beta before (no calculation needed): it must have been higher than 0.4667, for two reasons:\n1. Business risk was higher – the firm also owned the hospital division, whose asset beta (0.6) is higher than that of the university (0.4). The firm's asset beta was a weighted average between 0.4 and 0.6.\n2. Financial risk was higher – leverage was much higher (D/E = 200/300 = 0.67 instead of 50/300 = 0.17), and more debt increases the equity beta for a given asset beta.\n(For comparison: with weights 150/500 for the hospital, β_U,before = 0.3 × 0.6 + 0.7 × 0.4 = 0.46 and β_E,before = 0.46 × (1 + 200/300) ≈ 0.77.)",
+  "keyPoints": [
+   "Equity beta after: 0.466667"
+  ],
+  "results": [
+   {
+    "label": "Equity beta after",
+    "value": 0.466667,
+    "unit": "",
+    "tol": 0.005
+   }
+  ],
+  "case": "p1-eduhos",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Balance sheet after the sale",
+    "why": "The hospital is sold for EUR 150 million and the cash repays debt. Both transactions happen at fair value, so the equity value does not change (MM).",
+    "lines": [
+     "Debt: 200 − 150 = 50",
+     "Equity: 300"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p1-07-opt",
-    "lecture": "l12",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Final exam 2023/24",
-        "ref": "Exercise 7 – Tesla call"
-      }
+   },
+   {
+    "title": "Asset beta after the sale",
+    "why": "Only the university division is left, so the firm's business risk is that of a university.",
+    "lines": [
+     "β_U = 0.4"
+    ]
+   },
+   {
+    "title": "Relever (risk-free debt)",
+    "why": "With β_D = 0, the equity beta is the asset beta scaled up by leverage.",
+    "lines": [
+     "β_E = β_U × (1 + D/E)",
+     "D/E = 50 / 300 = 0.1667",
+     "β_E = 0.4 × 1.1667"
     ],
-    "verb": "calculate",
-    "prompt": "You are considering buying a call option on the stock of Tesla Inc, which is currently trading at USD 244 per share. The option you wish to buy has a strike price of USD 235 and you pay the ask price in the table. Is this option currently in-the-money or out-of-the-money? Assuming that the stock price on February 16th 2024 is USD 265, what is the payoff of your option and what is the return on your investment?",
-    "modelAnswer": "Today max(244 − 235; 0) = 9 > 0 → the call is in-the-money.\nYou pay the ask price of the 235 call: USD 25.90.\nPayoff at maturity = max(265 − 235; 0) = USD 30.\nReturn = 30 / 25.90 − 1 = 15.83%.",
-    "keyPoints": [
-      "Intrinsic value today (USD): 9 USD",
-      "Payoff (USD): 30 USD",
-      "Return: 15.83 %"
+    "result": "Equity beta after = 0.4667"
+   },
+   {
+    "title": "Equity beta before (no calculation)",
+    "why": "Two effects both point upwards: (1) higher business risk – the firm also owned the riskier hospital division (asset beta 0.6 > 0.4), so its asset beta was above 0.4; (2) higher financial risk – debt was 200 instead of 50, so leverage amplified the asset risk more. Therefore the equity beta before must have been higher than 0.4667.",
+    "lines": [
+     "Illustration: β_U,before = 150/500 × 0.6 + 350/500 × 0.4 = 0.46",
+     "β_E,before = 0.46 × (1 + 200/300) ≈ 0.77 > 0.4667"
     ],
-    "results": [
-      {
-        "label": "Intrinsic value today (USD)",
-        "value": 9,
-        "unit": "USD",
-        "tol": 0.01
-      },
-      {
-        "label": "Payoff (USD)",
-        "value": 30,
-        "unit": "USD",
-        "tol": 0.01
-      },
-      {
-        "label": "Return",
-        "value": 15.83,
-        "unit": "%"
-      }
+    "result": "Before: higher equity beta"
+   }
+  ],
+  "pitfalls": [
+   "Averaging the two asset betas after the hospital is already sold."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-06a",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 5a – Zeta and Omicron"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "MM Proposition I · Folie 36"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) According to MM Proposition I, what are the equity value and the share price of Octo?",
+  "modelAnswer": "Hexa (unlevered) and Octo (levered) have identical assets and therefore identical future cash flows from operations. According to MM Proposition I, in perfect capital markets the total value of a firm does not depend on its capital structure, so both firms must have the same total value.\nV_U = 8 million shares × EUR 30 = EUR 240 million = V_L.\nOcto's equity is the firm value minus its debt: E = 240 − 60 = EUR 180 million.\nShare price of Octo = 180 / 12 million shares = EUR 15.\n(The different share prices of Hexa and Octo are irrelevant – only total values must be equal.)",
+  "keyPoints": [
+   "Equity value (EUR m): 180 m",
+   "Share price (EUR): 15 EUR"
+  ],
+  "results": [
+   {
+    "label": "Equity value (EUR m)",
+    "value": 180,
+    "unit": "m",
+    "tol": 0.05
+   },
+   {
+    "label": "Share price (EUR)",
+    "value": 15,
+    "unit": "EUR",
+    "tol": 0.01
+   }
+  ],
+  "case": "p1-hexa",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Value of Hexa (unlevered)",
+    "why": "Hexa is all-equity, so its firm value is its market capitalisation.",
+    "lines": [
+     "V_U = 8m × EUR 30 = EUR 240m"
+    ]
+   },
+   {
+    "title": "MM proposition I",
+    "why": "In perfect capital markets, firms with identical assets have the same total value regardless of how they are financed: leverage only splits the same cash flows differently between debt and equity holders.",
+    "lines": [
+     "V_L = V_U = 240m"
+    ]
+   },
+   {
+    "title": "Equity of Octo",
+    "why": "Equity holders get what is left after the debt holders.",
+    "lines": [
+     "E = V_L − D = 240 − 60"
     ],
-    "case": "p1-tesla",
-    "steps": [
-      {
-        "title": "Moneyness",
-        "lines": [
-          "max(244 − 235; 0) = 9 > 0"
-        ],
-        "result": "in-the-money"
-      },
-      {
-        "title": "Price paid",
-        "why": "A buyer pays the ask price of the 235 strike.",
-        "lines": [
-          "Ask = 25.90"
-        ]
-      },
-      {
-        "title": "Payoff",
-        "lines": [
-          "max(265 − 235; 0) = 30"
-        ]
-      },
-      {
-        "title": "Return",
-        "lines": [
-          "30 / 25.90 − 1"
-        ],
-        "result": "15.83%"
-      }
+    "result": "Equity value = EUR 180m"
+   },
+   {
+    "title": "Share price of Octo",
+    "lines": [
+     "180m / 12m shares"
     ],
-    "pitfalls": [
-      "Using the last sale (25.75) or the bid (25.60) instead of the ask (25.90).",
-      "Using the wrong row of the table (another strike)."
+    "result": "Share price = EUR 15"
+   }
+  ],
+  "pitfalls": [
+   "Using Hexa's share price (EUR 30) for Octo."
+  ],
+  "extra": true
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-06b",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 5b – arbitrage"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L7",
+    "ref": "Proof of MM I · Folien 42–44"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) Suppose Octo stock trades at EUR 16. What arbitrage opportunity is available, and which assumptions are needed to exploit it?",
+  "modelAnswer": "At EUR 16, Octo's equity is worth 12m × 16 = EUR 192 million, so its total value is V_L = 192 + 60 = EUR 252 million > V_U = EUR 240 million. Octo is overpriced relative to Hexa, although both firms have identical assets – MM Proposition I is violated.\nArbitrage: sell the overpriced (Octo shares) and buy the cheaper replicating portfolio (Hexa shares plus homemade leverage). Example with 1% of each firm:\n• Sell (short) 1% of Octo's shares: +1.92m today.\n• Buy 1% of Hexa's shares: −2.40m today.\n• Borrow 1% of Octo's debt on your own account: +0.60m today.\nNet cash flow today: +1.92 − 2.40 + 0.60 = +EUR 0.12 million.\nIn the future, the position has zero net cash flows: 1% of Hexa's cash flows minus interest/repayment on the personal loan is exactly what 1% of Octo's equity pays (same assets, same debt). So the investor earns a riskless profit today. Arbitrageurs keep doing this until Octo's share price falls back to EUR 15.\nRequired assumptions (perfect capital markets): investors can borrow and lend at the same rate as the firm; short selling is allowed without restrictions; no transaction costs; no taxes; the firms' cash flows are truly identical and all investors have the same information.",
+  "keyPoints": [
+   "V_L = 252 > V_U = 240 → Octo overpriced",
+   "Sell Octo, buy Hexa and borrow (homemade leverage)",
+   "Riskless profit today (+0.12m for 1%), zero future cash flows",
+   "Needs: borrowing at the firm's rate, short sales, no transaction costs/taxes"
+  ],
+  "case": "p1-hexa",
+  "paperOnly": true,
+  "extra": true,
+  "steps": [
+   {
+    "title": "Spot the mispricing",
+    "why": "If Octo trades at EUR 16, its total value exceeds Hexa's, although both have the same assets. Under MM I they should be equal.",
+    "lines": [
+     "E_Octo = 12m × 16 = 192m",
+     "V_L = 192 + 60 = 252m > V_U = 240m"
     ],
-    "paperOnly": true
-  }
+    "result": "Octo is overpriced"
+   },
+   {
+    "title": "Arbitrage strategy (homemade leverage)",
+    "why": "Sell what is too expensive (Octo equity) and build the same cash flows more cheaply: buy Hexa (same assets) and borrow on your own account to copy Octo's leverage. Example with a 1% stake:",
+    "lines": [
+     "Sell 1% of Octo shares: +1.92m",
+     "Buy 1% of Hexa shares: −2.40m",
+     "Borrow 1% of Octo's debt: +0.60m",
+     "Net today: +0.12m"
+    ]
+   },
+   {
+    "title": "Future cash flows",
+    "why": "1% of Hexa's cash flows minus payments on the personal loan = 1% of Octo's equity cash flows, which you owe because you are short Octo. The positions offset exactly.",
+    "result": "Riskless profit of EUR 0.12m today, nothing owed in the future"
+   },
+   {
+    "title": "Assumptions needed",
+    "why": "Perfect capital markets: investors can borrow at the same rate as the firm, short selling is possible, no transaction costs, no taxes, and both firms' operating cash flows are identical."
+   },
+   {
+    "title": "Outcome",
+    "why": "Arbitrageurs keep selling Octo until its price falls back to EUR 15, where V_L = V_U again."
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-07",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Example: computing an alpha · Folie 16"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "A stock trades at EUR 40 today. Analysts expect a price of EUR 43 in one year plus a dividend of EUR 1.20. The stock's beta is 0.8, the risk-free rate 3% and the market risk premium 5%. Compute the expected return, the required return and the alpha. Is the stock over- or undervalued?",
+  "modelAnswer": "Expected return = (43 + 1.20)/40 − 1 = 10.50%. Required = 3% + 0.8 × 5% = 7.00%. α = 3.50% > 0 → undervalued (above the SML): buy.",
+  "keyPoints": [
+   "Expected return: 10.5 %",
+   "Required return: 7 %",
+   "Alpha: 3.5 %"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 10.5,
+    "unit": "%"
+   },
+   {
+    "label": "Required return",
+    "value": 7.0,
+    "unit": "%"
+   },
+   {
+    "label": "Alpha",
+    "value": 3.5,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Expected return",
+    "lines": [
+     "E(R) = (43 + 1.20) / 40 − 1",
+     "E(R) = 44.20 / 40 − 1 = 1.105 − 1"
+    ],
+    "result": "Expected return = 10.50%"
+   },
+   {
+    "title": "Required return (CAPM)",
+    "lines": [
+     "r = 3% + 0.8 × 5% = 3% + 4%"
+    ],
+    "result": "Required return = 7.00%"
+   },
+   {
+    "title": "Alpha",
+    "lines": [
+     "α = 10.50% − 7.00%"
+    ],
+    "result": "Alpha = +3.50%"
+   },
+   {
+    "title": "Over- or undervalued?",
+    "why": "Positive alpha: the stock offers more than its market risk requires (above the SML) → buy, it is undervalued.",
+    "result": "Undervalued"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the dividend (expected return would only be 7.5%)."
+  ],
+  "extra": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc12-o",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Question 12 – interest tax shield"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "The interest tax deduction · Folien 17–21"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because corporations pay taxes on their profits before interest payments are deducted, interest expenses reduce the amount of corporate tax firms must pay.",
+    "why": "This is the FALSE statement, so it is the answer. Taxes are paid on profits AFTER interest is deducted – that is exactly why interest lowers the tax bill."
+   },
+   {
+    "id": "b",
+    "text": "In general, the gain to investors from the tax deductibility of interest payments is referred to as the interest tax shield.",
+    "why": "True statement, so not the answer. The money investors gain because interest is tax-deductible is called the interest tax shield (tax rate × interest each year)."
+   },
+   {
+    "id": "c",
+    "text": "The interest tax shield is the additional amount that a firm would have paid in taxes if it were not levered.",
+    "why": "True statement, so not the answer. Seen the other way round: it is the extra tax the firm would pay if it had no debt."
+   },
+   {
+    "id": "d",
+    "text": "As Modigliani and Miller made clear in their original work, capital structure does not matter in perfect capital markets. Thus, if capital structure does matter, then it must stem from a market imperfection.",
+    "why": "True statement, so not the answer. In a perfect market financing does not matter, so if it matters in reality, it must be because of an imperfection such as taxes."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: firms first pay interest and THEN pay tax on what is left. Because interest is deducted before tax, more debt means a lower tax bill. The tax saved each year (tax rate × interest) is called the interest tax shield – it is what the firm would have paid in extra tax without debt. Statement a gets the order wrong (taxes 'before interest'), so it is false. Remember: interest is paid before tax, so debt saves taxes."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc13-o",
+  "lecture": "l11",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Question 13 – convertible bond"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "Bonds with options · Folien 60–62"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Explain how and why the yield on a convertible bond differs from the yield on an otherwise identical bond without a conversion feature.",
+  "options": [
+   {
+    "id": "a",
+    "text": "The option to convert the bond into stock is valuable, hence its price will be lower and its yield higher.",
+    "why": "Wrong. A right that benefits the investor makes the bond MORE valuable, so its price is higher and its yield lower."
+   },
+   {
+    "id": "b",
+    "text": "The option to convert the bond into stock is valuable, hence its price will be higher and its yield lower.",
+    "why": "Correct. The investor gets a valuable right to convert into shares and pays extra for it. A higher price for the same coupons means a lower yield."
+   },
+   {
+    "id": "c",
+    "text": "The option to convert stock into bonds is valuable, hence its price will be higher and its yield lower.",
+    "why": "Wrong. The conversion goes the other way: you convert the bond INTO shares, not shares into bonds."
+   },
+   {
+    "id": "d",
+    "text": "The option to convert the bond into stock is valuable, hence its price will be higher and its yield higher.",
+    "why": "Wrong. Price and yield always move in opposite directions: paying more for the same payments means earning a lower yield."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: a convertible bond is a normal bond plus a right for the investor to swap it into shares. If the share price rises a lot, the investor converts and profits. Such a right is worth money, so investors pay more for a convertible than for an ordinary bond with the same coupons. A higher price for the same promised payments means a lower yield. Remember: the option belongs to the investor → higher price → lower yield."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc14-o",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Question 14 – share buyback"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Share repurchases · Folien 27–29"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The management of the listed company ESCP SE decides to buy back its own shares. What could be the reason for the share buyback?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To pay out excess cash and reduce leverage.",
+    "why": "Wrong. A buyback does pay out cash, but it INCREASES leverage: equity falls while debt stays the same."
+   },
+   {
+    "id": "b",
+    "text": "To signal to investors that the stock is overvalued.",
+    "why": "Wrong. Firms buy back shares when they think the stock is CHEAP. Buying expensive shares would hurt the remaining shareholders."
+   },
+   {
+    "id": "c",
+    "text": "To increase voting power at the upcoming annual general meeting.",
+    "why": "Wrong. Shares the firm holds itself (treasury shares) cannot vote, so the firm gains no voting power."
+   },
+   {
+    "id": "d",
+    "text": "To distribute excess liquidity and optimize the capital structure.",
+    "why": "Correct. The buyback pays out excess cash, and because equity shrinks, the firm moves toward a higher target leverage."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: in a share buyback the firm uses spare cash to buy its own shares. That pays cash out to shareholders, and because equity shrinks while debt stays, the firm becomes more levered – a way to move toward a target capital structure. Managers buy back shares when they think the shares are cheap (undervalued), not expensive. Shares the firm holds itself have no voting rights. Remember: buyback = pay out cash + higher leverage + 'our stock is cheap' signal."
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-06a-o",
+  "lecture": "l11",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 6a – ZeroCheating"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "Pricing the deal: auction IPO · Folien 34–35"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Assuming ZeroCheating would like to sell 1 million shares in its IPO, what will the winning auction offer price be?",
+  "modelAnswer": "Cumulative demand from the highest price down: 100,000 at 50.00; 300,000 at 49.60; 500,000 at 49.50; 1,000,000 at 49.40. At EUR 49.40 the bids first cover the 1 million shares → offer price EUR 49.40, paid by all winning bidders.",
+  "keyPoints": [
+   "Offer price (EUR): 49.4 EUR"
+  ],
+  "results": [
+   {
+    "label": "Offer price (EUR)",
+    "value": 49.4,
+    "unit": "EUR",
+    "tol": 0.01
+   }
+  ],
+  "case": "p1-zerocheating",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "How the auction works",
+    "why": "All winning bidders pay the same price: the highest price at which the bids together cover all shares offered. So add up the demand from the highest price downwards.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Cumulative demand",
+    "why": "",
+    "lines": [],
+    "table": {
+     "head": [
+      "Price (EUR)",
+      "Bids",
+      "Cumulative shares"
+     ],
+     "rows": [
+      [
+       "50.00",
+       "100,000",
+       "100,000"
+      ],
+      [
+       "49.60",
+       "200,000",
+       "300,000"
+      ],
+      [
+       "49.50",
+       "200,000",
+       "500,000"
+      ],
+      [
+       "49.40",
+       "500,000",
+       "1,000,000"
+      ],
+      [
+       "49.10",
+       "500,000",
+       "1,500,000"
+      ]
+     ]
+    },
+    "result": ""
+   },
+   {
+    "title": "Find the clearing price",
+    "why": "At EUR 49.50 the bids cover only half of the shares. At EUR 49.40 they reach exactly 1 million – the first price at which all shares can be sold.",
+    "lines": [
+     "49.50: 500,000 < 1,000,000",
+     "49.40: 1,000,000 ≥ 1,000,000"
+    ],
+    "result": "Offer price = EUR 49.40"
+   },
+   {
+    "title": "What the bidders pay",
+    "why": "Everyone who bid EUR 49.40 or more gets shares at EUR 49.40 – including those who bid EUR 50.00.",
+    "lines": [
+     "Proceeds = 1,000,000 × 49.40 = EUR 49.4m"
+    ],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Stopping at 49.50 – only 500,000 shares are demanded there.",
+   "Going down to 49.10 – a lower price than needed would leave money on the table.",
+   "Letting each bidder pay their own bid – in this auction all winners pay the clearing price."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-06b-o",
+  "lecture": "l11",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2023/24",
+    "ref": "Exercise 6b – IPO"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "The Initial Public Offering · Folien 22–24"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) Define what an IPO is and give two reasons why a firm may want to conduct an IPO.",
+  "modelAnswer": "An IPO (initial public offering) is the process of selling a firm's stock to the public for the first time, usually with the help of investment banks (underwriters), after which the shares are listed and traded on a stock exchange. The firm can sell new shares (primary offering, raising new capital for the firm) and/or existing shareholders can sell their shares (secondary offering).\nReasons for an IPO:\n1. Greater liquidity: before the IPO, the shares of founders, employees and private equity / venture capital investors are hard to sell. A listing creates a liquid market, so these investors can cash out, diversify their wealth and exit their investment.\n2. Better access to capital: public companies can raise much larger amounts of equity – at the IPO and later through seasoned equity offerings – from a broad base of investors, which helps finance growth.\n(Further possible points: a market price that makes valuation and stock-based compensation easier, and higher visibility. Costs: underpricing, underwriting fees, disclosure requirements and separation of ownership and control.)",
+  "keyPoints": [
+   "IPO = first sale of stock to the public",
+   "Greater liquidity: early investors can sell and diversify",
+   "Better access to (much larger amounts of) capital"
+  ],
+  "case": "p1-zerocheating",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Definition",
+    "why": "An IPO is the first sale of a firm's stock to the public, after which the shares are listed on an exchange. Primary shares raise new money for the firm; secondary shares are sold by existing owners."
+   },
+   {
+    "title": "Reason 1: liquidity",
+    "why": "Founders, employees and private-equity/VC investors can sell their shares in a liquid market, diversify and exit their investment."
+   },
+   {
+    "title": "Reason 2: access to capital",
+    "why": "Public firms can raise much larger amounts of equity, at the IPO and later through seasoned offerings, from many investors."
+   },
+   {
+    "title": "Trade-off (for a complete picture)",
+    "why": "Going public is costly: underpricing, underwriter fees (around 7% in the US), disclosure duties, and dispersed ownership that weakens the founders' control."
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p1-mc15-opt",
+  "lecture": "l12",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2023/24",
+    "ref": "Multiple choice question 15"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L12",
+    "ref": "The seller's side: the mirror image · Folie 35"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "What position has more downside exposure: a short position in a call or a short position in a put? That is, in the worst case, in which of these two positions would your losses be greater?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Downside exposure is larger with a short put since the downside is unlimited.",
+    "why": "Wrong. A short put loses at most the strike price, because a share price cannot fall below zero."
+   },
+   {
+    "id": "b",
+    "text": "Downside exposure is larger with a short call since the downside is unlimited.",
+    "why": "Correct. With a short call you must deliver the share at K, no matter how high its price climbs – and there is no upper limit, so the possible loss is unlimited."
+   },
+   {
+    "id": "c",
+    "text": "Downside exposure is larger with a short put since the downside can be as large as the strike price.",
+    "why": "Wrong. The short put's loss is indeed capped at K – but that is SMALLER than the unlimited loss of a short call."
+   },
+   {
+    "id": "d",
+    "text": "Downside exposure is larger with a short call since the downside can be as large as the strike price.",
+    "why": "Wrong. The short call is the riskier position, but its loss is not capped at K – it is unlimited."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: if you SELL (write) an option, you take on the obligation, and your worst case is what the buyer gains. Short call: you must sell the share at the strike price K, however high the market price is. The share price has no upper limit, so your loss has no limit either. Short put: you must buy the share at K. The worst case is that the share becomes worthless – you lose at most K. Remember: short call = unlimited loss; short put = loss of at most the strike price.",
+  "pitfalls": [
+   "Mixing up the two: the put's loss is limited because a share price cannot become negative."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p1-07-opt",
+  "lecture": "l12",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2023/24",
+    "ref": "Exercise 7 – Tesla call"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "You are considering buying a call option on the stock of Tesla Inc, which is currently trading at USD 244 per share. The option you wish to buy has a strike price of USD 235 and you pay the ask price in the table. Is this option currently in-the-money or out-of-the-money? Assuming that the stock price on February 16th 2024 is USD 265, what is the payoff of your option and what is the return on your investment?",
+  "modelAnswer": "A call option gives the right to buy the stock at the strike price. It is in-the-money if exercising it today would give a positive payoff, i.e. if the stock price is above the strike: max(244 − 235; 0) = USD 9 > 0 → the call is in-the-money (intrinsic value USD 9).\nAs a buyer you pay the ask price of the 235 call: USD 25.90. The premium is higher than the intrinsic value of 9 because the option also has time value (the chance that the stock rises further before maturity).\nPayoff at maturity if the stock trades at USD 265: max(265 − 235; 0) = USD 30 – you exercise, buy at 235 and the share is worth 265.\nReturn on the investment = payoff / price paid − 1 = 30 / 25.90 − 1 = 15.83%.\nFor comparison, the stock itself rises by 265/244 − 1 = 8.6%: the option return is higher because the option is a leveraged position on the stock.",
+  "keyPoints": [
+   "Intrinsic value today (USD): 9 USD",
+   "Payoff (USD): 30 USD",
+   "Return: 15.83 %"
+  ],
+  "results": [
+   {
+    "label": "Intrinsic value today (USD)",
+    "value": 9,
+    "unit": "USD",
+    "tol": 0.01
+   },
+   {
+    "label": "Payoff (USD)",
+    "value": 30,
+    "unit": "USD",
+    "tol": 0.01
+   },
+   {
+    "label": "Return",
+    "value": 15.83,
+    "unit": "%"
+   }
+  ],
+  "case": "p1-tesla",
+  "steps": [
+   {
+    "title": "Moneyness",
+    "why": "A call is in-the-money when the current stock price exceeds the strike, i.e. immediate exercise would pay something.",
+    "lines": [
+     "max(S − K; 0) = max(244 − 235; 0) = 9 > 0"
+    ],
+    "result": "in-the-money (intrinsic value USD 9)"
+   },
+   {
+    "title": "Price paid",
+    "why": "A buyer pays the ask price of the 235 strike. The premium (25.90) exceeds the intrinsic value (9) by the time value of the option.",
+    "lines": [
+     "Ask = 25.90"
+    ]
+   },
+   {
+    "title": "Payoff at maturity",
+    "why": "At S_T = 265 > K the call is exercised: buy at 235 a share worth 265.",
+    "lines": [
+     "max(265 − 235; 0) = 30"
+    ],
+    "result": "Payoff = USD 30"
+   },
+   {
+    "title": "Return",
+    "why": "Return = payoff divided by the premium paid, minus 1.",
+    "lines": [
+     "30 / 25.90 − 1"
+    ],
+    "result": "15.83%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The stock only rises by 265/244 − 1 = 8.6%, but the option returns 15.83%: options are leveraged bets on the stock (and the loss could be −100% if the stock ended below 235)."
+   }
+  ],
+  "pitfalls": [
+   "Using the last sale (25.75) or the bid (25.60) instead of the ask (25.90).",
+   "Using the wrong row of the table (another strike)."
+  ],
+  "paperOnly": true
+ }
 ]

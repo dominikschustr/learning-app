@@ -1,2144 +1,2236 @@
 [
-  {
-    "type": "mc",
-    "id": "cf-p2-mc01",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 1"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "You bought a stock one year ago for EUR 40 per share and sold it today for EUR 42 per share. It paid a EUR 1 per share dividend today. What is your realized return?",
-    "options": [
-      {
-        "id": "a",
-        "text": "0%",
-        "why": "Wrong. You did make money: the price rose by EUR 2 and you also got EUR 1 of dividends."
-      },
-      {
-        "id": "b",
-        "text": "2.5%",
-        "why": "Wrong. 2.5% = 1 / 40 counts only the dividend and forgets the price gain."
-      },
-      {
-        "id": "c",
-        "text": "5%",
-        "why": "Wrong. 5% = 2 / 40 counts only the price gain and forgets the dividend."
-      },
-      {
-        "id": "d",
-        "text": "7.5%",
-        "why": "Correct. Total gain = 2 (price) + 1 (dividend) = EUR 3; 3 / 40 = 7.5%."
-      },
-      {
-        "id": "e",
-        "text": "10%",
-        "why": "Wrong. 10% would need a gain of EUR 4 per share – you only gained EUR 3."
-      },
-      {
-        "id": "f",
-        "text": "None of the proposed alternatives is close to your realized return.",
-        "why": "Wrong. The correct value, 7.5%, is among the options."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: your return is everything you gained, divided by what you paid. You gained two things: the price went up from 40 to 42 (EUR 2), and you received a EUR 1 dividend. Total gain = EUR 3 on an investment of EUR 40 → 3 / 40 = 7.5%. That is 2.5% from the dividend plus 5% from the price increase. Remember: return = (new price + dividend − old price) / old price."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc02",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 2"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The primary function of diversification is to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "Manage systematic risk.",
-        "why": "Wrong. Market (systematic) risk hits all stocks at once, so holding more stocks does not remove it."
-      },
-      {
-        "id": "b",
-        "text": "Increase the expected return.",
-        "why": "Wrong. Diversification lowers risk; it does not raise the expected return, which is just the average of the stocks' returns."
-      },
-      {
-        "id": "c",
-        "text": "Reduce the risk of holding an investment that will fail.",
-        "why": "Wrong. This is only part of the story: diversification averages out ALL firm-specific surprises – good ones and bad ones – not just failures."
-      },
-      {
-        "id": "d",
-        "text": "Reduce idiosyncratic or unsystematic risk.",
-        "why": "Correct. In a large portfolio, firm-specific ups and downs cancel each other out, so this kind of risk disappears."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: a stock's risk has two parts. Market (systematic) risk – recessions, interest rates – hits all firms at once. Firm-specific (idiosyncratic) risk – a failed product, a lawsuit, a great new CEO – hits only one firm. If you hold many stocks, the bad surprises at some firms are offset by good surprises at others, so the firm-specific part averages out. The market part stays, because it hits everything together. Remember: diversification removes firm-specific risk, not market risk."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc03",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 3"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following statements is FALSE?",
-    "options": [
-      {
-        "id": "a",
-        "text": "We say a portfolio is an efficient portfolio whenever it is possible to find another portfolio that is better in terms of both expected return and volatility.",
-        "why": "This is the FALSE statement, so it is the answer. It describes an INEFFICIENT portfolio: if a better one exists, yours is not efficient."
-      },
-      {
-        "id": "b",
-        "text": "We can rule out inefficient portfolios because they represent inferior investment choices.",
-        "why": "True statement, so not the answer. Inefficient portfolios are beaten by others with more return or less risk, so nobody should pick them."
-      },
-      {
-        "id": "c",
-        "text": "The volatility of the portfolio will differ, depending on the correlation between the securities in the portfolio.",
-        "why": "True statement, so not the answer. The less two stocks move together, the more their swings cancel, so portfolio risk depends on correlation."
-      },
-      {
-        "id": "d",
-        "text": "Correlation between individual assets in a portfolio has no effect on the expected return of a portfolio.",
-        "why": "True statement, so not the answer. The expected return is simply the weighted average of each stock's expected return – correlation plays no role."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: a portfolio is efficient if you cannot find another one that is better – more return for the same risk, or less risk for the same return. If you CAN find a better one, your portfolio is inefficient and nobody should hold it. Correlation (how stocks move together) affects only the risk of a portfolio, because ups and downs can cancel. The expected return is just the weighted average of the stocks' returns. Remember: efficient = nothing better exists."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc04",
-    "lecture": "l3",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 4"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum possible expected return. Which statement does NOT describe investors' portfolio choice when a risk-free asset is available?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Investors' preferences will determine only how much to invest in the tangency portfolio versus the risk-free investment.",
-        "why": "True statement, so not the answer. Personal taste for risk only decides the split between the tangency portfolio and the safe asset."
-      },
-      {
-        "id": "b",
-        "text": "Conservative investors will invest a small amount in the tangency portfolio, choosing a portfolio on the line near the risk-free investment.",
-        "why": "True statement, so not the answer. Cautious investors keep most of their money safe and put only a small share into the tangency portfolio."
-      },
-      {
-        "id": "c",
-        "text": "Only aggressive investors will choose to hold the portfolio of risky assets, the tangency portfolio.",
-        "why": "This is the statement that does NOT fit, so it is the answer. ALL investors hold the tangency portfolio – cautious ones just hold less of it, mixed with the safe asset."
-      },
-      {
-        "id": "d",
-        "text": "Aggressive investors will invest more in the tangency portfolio, near it or even beyond it by buying on margin (leverage).",
-        "why": "True statement, so not the answer. Bold investors can borrow money ('buy on margin') to invest more than 100% in the tangency portfolio."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "In plain words: when a risk-free investment exists, there is ONE best risky portfolio – the tangency portfolio, which gives the most extra return per unit of risk. Every investor holds this same risky portfolio. They only differ in how much: cautious investors put a small part in it and the rest in the safe asset; bold investors borrow money and put more than 100% in it. Remember: same risky portfolio for everyone, different amounts."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc05",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 5"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following statements is FALSE?",
-    "options": [
-      {
-        "id": "a",
-        "text": "When a stock's alpha is not zero, investors can improve upon the performance of the market portfolio.",
-        "why": "True statement, so not the answer. A stock with alpha ≠ 0 is mispriced, so investors can do better than the market by buying more or less of it."
-      },
-      {
-        "id": "b",
-        "text": "When the market portfolio is efficient, all stocks are on the capital market line.",
-        "why": "This is the FALSE statement, so it is the answer. Stocks lie on the SML (return vs. beta). Only efficient portfolios lie on the CML; single stocks are below it because part of their risk is not rewarded."
-      },
-      {
-        "id": "c",
-        "text": "Investors holding only the market portfolio can improve their performance by comparing the expected return of each security with its required return from the SML.",
-        "why": "True statement, so not the answer. If a stock is expected to earn more than the SML requires, it is a bargain; if less, it is overpriced – investors can use that."
-      },
-      {
-        "id": "d",
-        "text": "The Sharpe ratio of a portfolio will increase if we sell stocks with negative alphas.",
-        "why": "True statement, so not the answer. A negative-alpha stock earns less than its risk deserves. Selling it improves the portfolio's return per unit of risk (its Sharpe ratio)."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: there are two lines that are easy to mix up. The SML (security market line) plots return against BETA and shows what each stock should earn for its market risk – if the market is efficient, every stock lies on it (alpha = 0). The CML (capital market line) plots return against total VOLATILITY and only the best portfolios lie on it. A single stock also carries firm-specific risk that earns no reward, so it sits below the CML. Alpha = how much more (or less) a stock is expected to earn than its risk requires. Remember: stocks lie on the SML, not on the CML."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc06",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 6"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Suppose the risk-free rate is 2% and the expected market risk premium is 5%. Company XY has a beta of 1.2. Under the CAPM, what is its expected return?",
-    "options": [
-      {
-        "id": "a",
-        "text": "4%",
-        "why": "Wrong. 4% is far too low – it would mean a beta of only 0.4."
-      },
-      {
-        "id": "b",
-        "text": "5.6%",
-        "why": "Wrong. 5.6% = 2% + 1.2 × 3% treats 5% as the market return and subtracts 2% again – but 5% already IS the premium."
-      },
-      {
-        "id": "c",
-        "text": "6%",
-        "why": "Wrong. 6% = 1.2 × 5% is only the risk premium of the stock. You still need to add the risk-free 2%."
-      },
-      {
-        "id": "d",
-        "text": "8%",
-        "why": "Correct. 2% + 1.2 × 5% = 2% + 6% = 8%."
-      },
-      {
-        "id": "e",
-        "text": "10%",
-        "why": "Wrong. 10% would need a beta of 1.6."
-      },
-      {
-        "id": "f",
-        "text": "None of the proposed alternatives is close to the expected return.",
-        "why": "Wrong. The correct value, 8%, is among the options."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: the CAPM says: expected return = risk-free rate + beta × market risk premium. Beta (here 1.2) says how strongly the stock moves with the market. The question already gives the PREMIUM (5%), so: 2% + 1.2 × 5% = 2% + 6% = 8%. Remember: if you are given the premium, use it directly; only if you are given the market return do you subtract r_f first."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc07",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 7"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The tendency to hang on to losers and sell winners is known as the:",
-    "options": [
-      {
-        "id": "a",
-        "text": "cascade effect.",
-        "why": "Wrong. A cascade is when people ignore their own information and simply copy what others do."
-      },
-      {
-        "id": "b",
-        "text": "disposition effect.",
-        "why": "Correct. Holding on to losers and selling winners is exactly the disposition effect."
-      },
-      {
-        "id": "c",
-        "text": "overconfidence bias.",
-        "why": "Wrong. Overconfidence means thinking you know more than you do – it leads to trading too much."
-      },
-      {
-        "id": "d",
-        "text": "herd behavior bias.",
-        "why": "Wrong. Herd behavior means copying other investors, not treating your own winners and losers differently."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: many investors like to sell winners quickly to 'lock in' a gain, and keep losers in the hope they will come back – selling would mean admitting the loss. This is called the disposition effect. It is a mistake: whether a stock gained or lost in the past tells you nothing about its future, and it often costs taxes too. Remember: disposition effect = sell winners too early, hold losers too long."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc08",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 8"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "If a firm's excess cash holdings are greater than its debt, using net debt as the measure of leverage will result in:",
-    "options": [
-      {
-        "id": "a",
-        "text": "its unlevered beta and cost of capital equaling zero.",
-        "why": "Wrong. The business itself still has risk. Having lots of cash does not make the business riskless."
-      },
-      {
-        "id": "b",
-        "text": "its unlevered beta and cost of capital being higher than its equity beta and equity cost of capital.",
-        "why": "Correct. The equity contains safe cash, which dilutes the risk. The business on its own is therefore riskier than the equity: unlevered beta > equity beta."
-      },
-      {
-        "id": "c",
-        "text": "the risk of the firm's equity being increased by its cash holdings.",
-        "why": "Wrong. Cash is risk-free, so it LOWERS the risk of the equity rather than raising it."
-      },
-      {
-        "id": "d",
-        "text": "the risk of the firm's debt being increased by its cash holdings.",
-        "why": "Wrong. If the firm has more cash than debt, the debt is very safe – the cash does not make it riskier."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: net debt = debt minus cash. If a firm has more cash than debt, its net debt is negative. Think of the shareholders as owning two things: a risky business plus a pile of safe cash. The safe cash makes their shares LESS risky than the business alone. So if we strip out the cash to see the business by itself (unlevering), we find that the business is riskier than the shares: the unlevered beta and cost of capital are higher than the equity's. Remember: extra cash makes equity safer than the underlying business."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc09",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 9"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The market has an expected return of 10% and a volatility of 20%; Amazon's stock has a volatility of 30%. Should we expect Amazon to have an equity cost of capital larger than 10%?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Yes, because a correlation cannot exceed one, Amazon's beta must be above one.",
-        "why": "Wrong. A correlation of at most 1 only means beta is at most 1.5. Beta is above 1 only if the correlation is above 2/3 – and we don't know that."
-      },
-      {
-        "id": "b",
-        "text": "No, volatility includes diversifiable risk, so Amazon's beta could be below or above one; we cannot say.",
-        "why": "Correct. Some of Amazon's volatility can be diversified away. Its beta (1.5 × correlation) could be above or below one, so we cannot say."
-      },
-      {
-        "id": "c",
-        "text": "Yes, higher volatility means more risk, so Amazon should have a cost of capital above 10%.",
-        "why": "Wrong. Total volatility includes firm-specific risk, which investors are not rewarded for. Only beta matters for the cost of capital."
-      },
-      {
-        "id": "d",
-        "text": "No, because markets are efficient, Amazon cannot have an expected return above the market.",
-        "why": "Wrong. Efficient markets do not cap returns at the market's 10%. A stock with beta above 1 should earn more than the market."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: the cost of capital depends only on market risk (beta), not on total volatility. Part of Amazon's 30% volatility is company-specific and disappears in a diversified portfolio – investors are not paid for that part. Beta = correlation with the market × (30% / 20%) = 1.5 × correlation. If the correlation is above 2/3, beta is above 1; otherwise below. We don't know the correlation, so we can't tell. Remember: high volatility does not automatically mean high beta."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc10",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 10"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Guanciale S.p.A. has a market capitalization of EUR 30 million and EUR 10 million of debt. Its equity cost of capital is 10%, its debt cost of capital 4%, and the corporate tax rate 32%. What is its after-tax WACC?",
-    "options": [
-      {
-        "id": "a",
-        "text": "7.60%",
-        "why": "Wrong. 7.60% does not come out of the WACC formula with weights 75% / 25%."
-      },
-      {
-        "id": "b",
-        "text": "8.18%",
-        "why": "Correct. 0.75 × 10% + 0.25 × 4% × (1 − 0.32) = 7.5% + 0.68% = 8.18%."
-      },
-      {
-        "id": "c",
-        "text": "8.5%",
-        "why": "Wrong. 8.5% = 0.75 × 10% + 0.25 × 4% forgets that interest saves taxes – that is the WACC before tax."
-      },
-      {
-        "id": "d",
-        "text": "9.2%",
-        "why": "Wrong. 9.2% is too high – even the WACC before taxes is only 8.5%."
-      },
-      {
-        "id": "e",
-        "text": "None of the proposed values is close to the correct solution.",
-        "why": "Wrong. The correct value, 8.18%, is among the options."
-      }
-    ],
-    "correct": [
-      "b"
-    ],
-    "explanation": "In plain words: the WACC is the average cost of all the firm's money, weighted by how much comes from each source. Total value = 30 + 10 = 40, so 75% is equity and 25% is debt. Debt is cheaper after tax because interest saves taxes: 4% × (1 − 0.32) = 2.72%. WACC = 0.75 × 10% + 0.25 × 2.72% = 7.5% + 0.68% = 8.18%. Remember: WACC = E/V × r_E + D/V × r_D × (1 − tax rate)."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc11",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "MC 11"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Assuming perfect capital markets, which of the following statements is CORRECT?",
-    "options": [
-      {
-        "id": "a",
-        "text": "When the cost of debt is lower than the cost of equity, leverage decreases a firm's cost of capital.",
-        "why": "Wrong. In a perfect market cheaper debt is exactly offset by more expensive equity, so the overall cost of capital stays the same."
-      },
-      {
-        "id": "b",
-        "text": "A firm's cost of capital depends on its capital structure and equals its equity cost of capital only if the firm is unlevered.",
-        "why": "Wrong. In a perfect market the overall cost of capital does NOT depend on the financing mix – it always equals the cost of capital of the unlevered firm."
-      },
-      {
-        "id": "c",
-        "text": "As a firm increases its debt-to-equity ratio, its equity beta increases, but its asset beta tends to decrease.",
-        "why": "Wrong. The asset beta measures the business risk and does not change with debt. Only the equity beta goes up."
-      },
-      {
-        "id": "d",
-        "text": "When a positive-beta firm pays out a large amount of excess cash as a special dividend, the overall riskiness of its assets (including cash) will increase.",
-        "why": "Correct. Cash is completely safe (beta 0). Once it is paid out, only the risky business assets are left, so their average risk rises."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: in a perfect market (no taxes, no bankruptcy costs), how a firm is financed does not change its overall cost of capital. Debt is cheaper, but the more debt you add, the riskier and more expensive equity becomes – the two effects cancel. The risk of the business (asset beta) does not change at all. Cash is risk-free (beta 0). If the firm pays out its cash, only the risky operating business is left, so the average risk of what remains goes up. Remember: paying out safe cash makes the remaining assets riskier."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc12",
-    "lecture": "l6",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L6",
-        "ref": "Unlevering the comparable's beta · Folien 43–46"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "A project is valued with the equity beta of a comparable firm that has a lot of debt, without unlevering it. What is the consequence?",
-    "options": [
-      {
-        "id": "a",
-        "text": "The project's cost of capital is overstated.",
-        "why": "Correct. The equity beta contains extra risk from the comparable's debt, so it is too high for the project – the cost of capital comes out too high."
-      },
-      {
-        "id": "b",
-        "text": "The project's cost of capital is understated.",
-        "why": "Wrong. Debt pushes the equity beta UP, so using it makes the cost of capital too high, not too low."
-      },
-      {
-        "id": "c",
-        "text": "There is no effect, because beta measures business risk only.",
-        "why": "Wrong. The EQUITY beta measures business risk plus the extra risk from debt. Only the asset (unlevered) beta measures business risk alone."
-      },
-      {
-        "id": "d",
-        "text": "It only matters if there are corporate taxes.",
-        "why": "Wrong. Debt raises the equity beta even without taxes, so you must always unlever."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: a comparable firm's equity beta measures two kinds of risk: the risk of its business and the extra risk from its debt (shareholders are paid last, so debt makes their position riskier). Our project only has the business risk. So we must first remove the debt effect ('unlever'): β_U = E/V × β_E + D/V × β_D. With a lot of debt, β_E is much higher than β_U. Using β_E directly makes the project look riskier than it is → cost of capital too high → NPV too low. Remember: always unlever a comparable's beta first.",
-    "extra": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc13",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L1",
-        "ref": "Stock price indices · Folien 29–32"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following indices is a (gross) total return index, i.e. reinvests dividends?",
-    "options": [
-      {
-        "id": "a",
-        "text": "S&P 500",
-        "why": "Wrong. The S&P 500 is a price index – dividends are not reinvested."
-      },
-      {
-        "id": "b",
-        "text": "CAC 40",
-        "why": "Wrong. The CAC 40 is a price index; its total return version has a different name (CAC 40 GR)."
-      },
-      {
-        "id": "c",
-        "text": "DAX 40",
-        "why": "Correct. The DAX 40 is a performance index: dividends are reinvested."
-      },
-      {
-        "id": "d",
-        "text": "Dow Jones",
-        "why": "Wrong. The Dow Jones is a price index (weighted by share prices) without dividends."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "In plain words: when a company pays a dividend, its share price drops by about that amount. A price index only follows prices, so it 'loses' every dividend. A total return (performance) index pretends the dividends are reinvested in the shares, so it shows what an investor really earned. Germany's DAX 40 is such a performance index. The S&P 500, CAC 40 and Dow Jones are price indices (total return versions exist, but under other names). Remember: DAX = total return index.",
-    "extra": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc14",
-    "lecture": "l5",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "slides",
-        "source": "Folien L5",
-        "ref": "Three patterns the CAPM misses · Folien 37–41"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following is NOT one of the patterns (anomalies) that earned a positive alpha relative to the CAPM?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Small firms (low market capitalization)",
-        "why": "Not the answer – this IS an anomaly. Small firms historically earned more than the CAPM predicts (size effect)."
-      },
-      {
-        "id": "b",
-        "text": "Stocks with a high book-to-market ratio (value stocks)",
-        "why": "Not the answer – this IS an anomaly. Value stocks (high book-to-market) historically earned more than predicted."
-      },
-      {
-        "id": "c",
-        "text": "Past 6–12-month winners",
-        "why": "Not the answer – this IS an anomaly. Stocks that rose in the last 6–12 months tended to keep rising (momentum)."
-      },
-      {
-        "id": "d",
-        "text": "High-beta stocks earning more than the CAPM predicts",
-        "why": "Correct – this is NOT an anomaly. High-beta stocks did not earn more than the CAPM predicts; they rather earned a bit less."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: the CAPM says that, once you account for beta, no stock should earn extra (alpha = 0). In real data, three groups did earn more than predicted: small firms (size effect), cheap firms with a high book-to-market ratio (value effect) and recent winners (momentum). High-beta stocks did NOT earn more than the CAPM says – if anything they earned a bit less. Remember the three classic anomalies: size, value, momentum.",
-    "extra": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc15",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "case",
-        "source": "Übungsblatt 2022/23",
-        "ref": "Part 2 · Exercise 2"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L3",
-        "ref": "Diversification and risk · Folien 54–57"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "The variance of a portfolio of stocks tends to be lower than the variance of an individual stock due to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "the diversification effect.",
-        "why": "Correct. Firm-specific ups and downs partly cancel when you combine stocks, so the portfolio swings less."
-      },
-      {
-        "id": "b",
-        "text": "the systematic risk.",
-        "why": "Wrong. Systematic risk is what is LEFT after diversification – it does not lower the variance."
-      },
-      {
-        "id": "c",
-        "text": "the market risk.",
-        "why": "Wrong. Market risk is the same as systematic risk; it cannot be diversified away."
-      },
-      {
-        "id": "d",
-        "text": "the covariance.",
-        "why": "Wrong. The covariances describe the part of risk that remains. The reduction comes from stocks not moving perfectly together – that is diversification."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: stocks don't move in perfect lockstep. When you combine them, one stock's bad day is partly offset by another's good day. That is why a portfolio swings less than a single stock – the diversification effect. It only fails if all stocks always move exactly together (correlation +1). Remember: imperfect correlation → swings cancel → lower portfolio risk.",
-    "extra": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-01a",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 1a – ABC"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What was the total return (assuming dividend reinvestment) from 1 October 2021 to 31 October 2022?",
-    "modelAnswer": "Sub-period 1: (340.40 + 4)/350.40 − 1 = -1.71%. Sub-period 2: 380.20/340.40 − 1 = 11.69%.\nTotal: (1 -0.0171)(1 + 0.1169) − 1 = 9.78%.",
-    "keyPoints": [
-      "Total return: 9.7796 %"
-    ],
-    "results": [
-      {
-        "label": "Total return",
-        "value": 9.7796,
-        "unit": "%"
-      }
-    ],
-    "case": "p2-abc",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Split the period at the dividend date",
-        "why": "A dividend is paid in the middle of the period. With reinvestment, compute the return up to the dividend date and from there to the end, then chain them.",
-        "lines": [
-          "Sub-period 1: 1 Oct 2021 → 9 May 2022",
-          "Sub-period 2: 9 May 2022 → 31 Oct 2022"
-        ]
-      },
-      {
-        "title": "Sub-period 1 (with dividend)",
-        "lines": [
-          "(340.40 + 4) / 350.40 = 344.40 / 350.40 = 0.9829"
-        ],
-        "result": "R₁ = −1.71%"
-      },
-      {
-        "title": "Sub-period 2 (no dividend)",
-        "lines": [
-          "380.20 / 340.40 = 1.1169"
-        ],
-        "result": "R₂ = +11.69%"
-      },
-      {
-        "title": "Chain the growth factors",
-        "lines": [
-          "0.9829 × 1.1169 = 1.0978",
-          "1.0978 − 1"
-        ],
-        "result": "Total return = 9.78%"
-      }
-    ],
-    "pitfalls": [
-      "Computing (380.20 + 4) / 350.40 − 1 = 9.65% – this ignores that the reinvested dividend also grows in sub-period 2."
+ {
+  "type": "mc",
+  "id": "cf-p2-mc01",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 1"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "You bought a stock one year ago for EUR 40 per share and sold it today for EUR 42 per share. It paid a EUR 1 per share dividend today. What is your realized return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0%",
+    "why": "Wrong. You did make money: the price rose by EUR 2 and you also got EUR 1 of dividends."
+   },
+   {
+    "id": "b",
+    "text": "2.5%",
+    "why": "Wrong. 2.5% = 1 / 40 counts only the dividend and forgets the price gain."
+   },
+   {
+    "id": "c",
+    "text": "5%",
+    "why": "Wrong. 5% = 2 / 40 counts only the price gain and forgets the dividend."
+   },
+   {
+    "id": "d",
+    "text": "7.5%",
+    "why": "Correct. Total gain = 2 (price) + 1 (dividend) = EUR 3; 3 / 40 = 7.5%."
+   },
+   {
+    "id": "e",
+    "text": "10%",
+    "why": "Wrong. 10% would need a gain of EUR 4 per share – you only gained EUR 3."
+   },
+   {
+    "id": "f",
+    "text": "None of the proposed alternatives is close to your realized return.",
+    "why": "Wrong. The correct value, 7.5%, is among the options."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: your return is everything you gained, divided by what you paid. You gained two things: the price went up from 40 to 42 (EUR 2), and you received a EUR 1 dividend. Total gain = EUR 3 on an investment of EUR 40 → 3 / 40 = 7.5%. That is 2.5% from the dividend plus 5% from the price increase. Remember: return = (new price + dividend − old price) / old price."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc02",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 2"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The primary function of diversification is to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Manage systematic risk.",
+    "why": "Wrong. Market (systematic) risk hits all stocks at once, so holding more stocks does not remove it."
+   },
+   {
+    "id": "b",
+    "text": "Increase the expected return.",
+    "why": "Wrong. Diversification lowers risk; it does not raise the expected return, which is just the average of the stocks' returns."
+   },
+   {
+    "id": "c",
+    "text": "Reduce the risk of holding an investment that will fail.",
+    "why": "Wrong. This is only part of the story: diversification averages out ALL firm-specific surprises – good ones and bad ones – not just failures."
+   },
+   {
+    "id": "d",
+    "text": "Reduce idiosyncratic or unsystematic risk.",
+    "why": "Correct. In a large portfolio, firm-specific ups and downs cancel each other out, so this kind of risk disappears."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: a stock's risk has two parts. Market (systematic) risk – recessions, interest rates – hits all firms at once. Firm-specific (idiosyncratic) risk – a failed product, a lawsuit, a great new CEO – hits only one firm. If you hold many stocks, the bad surprises at some firms are offset by good surprises at others, so the firm-specific part averages out. The market part stays, because it hits everything together. Remember: diversification removes firm-specific risk, not market risk."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc03",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 3"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "We say a portfolio is an efficient portfolio whenever it is possible to find another portfolio that is better in terms of both expected return and volatility.",
+    "why": "This is the FALSE statement, so it is the answer. It describes an INEFFICIENT portfolio: if a better one exists, yours is not efficient."
+   },
+   {
+    "id": "b",
+    "text": "We can rule out inefficient portfolios because they represent inferior investment choices.",
+    "why": "True statement, so not the answer. Inefficient portfolios are beaten by others with more return or less risk, so nobody should pick them."
+   },
+   {
+    "id": "c",
+    "text": "The volatility of the portfolio will differ, depending on the correlation between the securities in the portfolio.",
+    "why": "True statement, so not the answer. The less two stocks move together, the more their swings cancel, so portfolio risk depends on correlation."
+   },
+   {
+    "id": "d",
+    "text": "Correlation between individual assets in a portfolio has no effect on the expected return of a portfolio.",
+    "why": "True statement, so not the answer. The expected return is simply the weighted average of each stock's expected return – correlation plays no role."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: a portfolio is efficient if you cannot find another one that is better – more return for the same risk, or less risk for the same return. If you CAN find a better one, your portfolio is inefficient and nobody should hold it. Correlation (how stocks move together) affects only the risk of a portfolio, because ups and downs can cancel. The expected return is just the weighted average of the stocks' returns. Remember: efficient = nothing better exists."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc04",
+  "lecture": "l3",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 4"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Assume all investors want to hold a portfolio that, for a given level of volatility, has the maximum possible expected return. Which statement does NOT describe investors' portfolio choice when a risk-free asset is available?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Investors' preferences will determine only how much to invest in the tangency portfolio versus the risk-free investment.",
+    "why": "True statement, so not the answer. Personal taste for risk only decides the split between the tangency portfolio and the safe asset."
+   },
+   {
+    "id": "b",
+    "text": "Conservative investors will invest a small amount in the tangency portfolio, choosing a portfolio on the line near the risk-free investment.",
+    "why": "True statement, so not the answer. Cautious investors keep most of their money safe and put only a small share into the tangency portfolio."
+   },
+   {
+    "id": "c",
+    "text": "Only aggressive investors will choose to hold the portfolio of risky assets, the tangency portfolio.",
+    "why": "This is the statement that does NOT fit, so it is the answer. ALL investors hold the tangency portfolio – cautious ones just hold less of it, mixed with the safe asset."
+   },
+   {
+    "id": "d",
+    "text": "Aggressive investors will invest more in the tangency portfolio, near it or even beyond it by buying on margin (leverage).",
+    "why": "True statement, so not the answer. Bold investors can borrow money ('buy on margin') to invest more than 100% in the tangency portfolio."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: when a risk-free investment exists, there is ONE best risky portfolio – the tangency portfolio, which gives the most extra return per unit of risk. Every investor holds this same risky portfolio. They only differ in how much: cautious investors put a small part in it and the rest in the safe asset; bold investors borrow money and put more than 100% in it. Remember: same risky portfolio for everyone, different amounts."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc05",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 5"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When a stock's alpha is not zero, investors can improve upon the performance of the market portfolio.",
+    "why": "True statement, so not the answer. A stock with alpha ≠ 0 is mispriced, so investors can do better than the market by buying more or less of it."
+   },
+   {
+    "id": "b",
+    "text": "When the market portfolio is efficient, all stocks are on the capital market line.",
+    "why": "This is the FALSE statement, so it is the answer. Stocks lie on the SML (return vs. beta). Only efficient portfolios lie on the CML; single stocks are below it because part of their risk is not rewarded."
+   },
+   {
+    "id": "c",
+    "text": "Investors holding only the market portfolio can improve their performance by comparing the expected return of each security with its required return from the SML.",
+    "why": "True statement, so not the answer. If a stock is expected to earn more than the SML requires, it is a bargain; if less, it is overpriced – investors can use that."
+   },
+   {
+    "id": "d",
+    "text": "The Sharpe ratio of a portfolio will increase if we sell stocks with negative alphas.",
+    "why": "True statement, so not the answer. A negative-alpha stock earns less than its risk deserves. Selling it improves the portfolio's return per unit of risk (its Sharpe ratio)."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: there are two lines that are easy to mix up. The SML (security market line) plots return against BETA and shows what each stock should earn for its market risk – if the market is efficient, every stock lies on it (alpha = 0). The CML (capital market line) plots return against total VOLATILITY and only the best portfolios lie on it. A single stock also carries firm-specific risk that earns no reward, so it sits below the CML. Alpha = how much more (or less) a stock is expected to earn than its risk requires. Remember: stocks lie on the SML, not on the CML."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc06",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 6"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Suppose the risk-free rate is 2% and the expected market risk premium is 5%. Company XY has a beta of 1.2. Under the CAPM, what is its expected return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "4%",
+    "why": "Wrong. 4% is far too low – it would mean a beta of only 0.4."
+   },
+   {
+    "id": "b",
+    "text": "5.6%",
+    "why": "Wrong. 5.6% = 2% + 1.2 × 3% treats 5% as the market return and subtracts 2% again – but 5% already IS the premium."
+   },
+   {
+    "id": "c",
+    "text": "6%",
+    "why": "Wrong. 6% = 1.2 × 5% is only the risk premium of the stock. You still need to add the risk-free 2%."
+   },
+   {
+    "id": "d",
+    "text": "8%",
+    "why": "Correct. 2% + 1.2 × 5% = 2% + 6% = 8%."
+   },
+   {
+    "id": "e",
+    "text": "10%",
+    "why": "Wrong. 10% would need a beta of 1.6."
+   },
+   {
+    "id": "f",
+    "text": "None of the proposed alternatives is close to the expected return.",
+    "why": "Wrong. The correct value, 8%, is among the options."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: the CAPM says: expected return = risk-free rate + beta × market risk premium. Beta (here 1.2) says how strongly the stock moves with the market. The question already gives the PREMIUM (5%), so: 2% + 1.2 × 5% = 2% + 6% = 8%. Remember: if you are given the premium, use it directly; only if you are given the market return do you subtract r_f first."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc07",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 7"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The tendency to hang on to losers and sell winners is known as the:",
+  "options": [
+   {
+    "id": "a",
+    "text": "cascade effect.",
+    "why": "Wrong. A cascade is when people ignore their own information and simply copy what others do."
+   },
+   {
+    "id": "b",
+    "text": "disposition effect.",
+    "why": "Correct. Holding on to losers and selling winners is exactly the disposition effect."
+   },
+   {
+    "id": "c",
+    "text": "overconfidence bias.",
+    "why": "Wrong. Overconfidence means thinking you know more than you do – it leads to trading too much."
+   },
+   {
+    "id": "d",
+    "text": "herd behavior bias.",
+    "why": "Wrong. Herd behavior means copying other investors, not treating your own winners and losers differently."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: many investors like to sell winners quickly to 'lock in' a gain, and keep losers in the hope they will come back – selling would mean admitting the loss. This is called the disposition effect. It is a mistake: whether a stock gained or lost in the past tells you nothing about its future, and it often costs taxes too. Remember: disposition effect = sell winners too early, hold losers too long."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc08",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 8"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "If a firm's excess cash holdings are greater than its debt, using net debt as the measure of leverage will result in:",
+  "options": [
+   {
+    "id": "a",
+    "text": "its unlevered beta and cost of capital equaling zero.",
+    "why": "Wrong. The business itself still has risk. Having lots of cash does not make the business riskless."
+   },
+   {
+    "id": "b",
+    "text": "its unlevered beta and cost of capital being higher than its equity beta and equity cost of capital.",
+    "why": "Correct. The equity contains safe cash, which dilutes the risk. The business on its own is therefore riskier than the equity: unlevered beta > equity beta."
+   },
+   {
+    "id": "c",
+    "text": "the risk of the firm's equity being increased by its cash holdings.",
+    "why": "Wrong. Cash is risk-free, so it LOWERS the risk of the equity rather than raising it."
+   },
+   {
+    "id": "d",
+    "text": "the risk of the firm's debt being increased by its cash holdings.",
+    "why": "Wrong. If the firm has more cash than debt, the debt is very safe – the cash does not make it riskier."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: net debt = debt minus cash. If a firm has more cash than debt, its net debt is negative. Think of the shareholders as owning two things: a risky business plus a pile of safe cash. The safe cash makes their shares LESS risky than the business alone. So if we strip out the cash to see the business by itself (unlevering), we find that the business is riskier than the shares: the unlevered beta and cost of capital are higher than the equity's. Remember: extra cash makes equity safer than the underlying business."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc09",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 9"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The market has an expected return of 10% and a volatility of 20%; Amazon's stock has a volatility of 30%. Should we expect Amazon to have an equity cost of capital larger than 10%?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, because a correlation cannot exceed one, Amazon's beta must be above one.",
+    "why": "Wrong. A correlation of at most 1 only means beta is at most 1.5. Beta is above 1 only if the correlation is above 2/3 – and we don't know that."
+   },
+   {
+    "id": "b",
+    "text": "No, volatility includes diversifiable risk, so Amazon's beta could be below or above one; we cannot say.",
+    "why": "Correct. Some of Amazon's volatility can be diversified away. Its beta (1.5 × correlation) could be above or below one, so we cannot say."
+   },
+   {
+    "id": "c",
+    "text": "Yes, higher volatility means more risk, so Amazon should have a cost of capital above 10%.",
+    "why": "Wrong. Total volatility includes firm-specific risk, which investors are not rewarded for. Only beta matters for the cost of capital."
+   },
+   {
+    "id": "d",
+    "text": "No, because markets are efficient, Amazon cannot have an expected return above the market.",
+    "why": "Wrong. Efficient markets do not cap returns at the market's 10%. A stock with beta above 1 should earn more than the market."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: the cost of capital depends only on market risk (beta), not on total volatility. Part of Amazon's 30% volatility is company-specific and disappears in a diversified portfolio – investors are not paid for that part. Beta = correlation with the market × (30% / 20%) = 1.5 × correlation. If the correlation is above 2/3, beta is above 1; otherwise below. We don't know the correlation, so we can't tell. Remember: high volatility does not automatically mean high beta."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc10",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 10"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Guanciale S.p.A. has a market capitalization of EUR 30 million and EUR 10 million of debt. Its equity cost of capital is 10%, its debt cost of capital 4%, and the corporate tax rate 32%. What is its after-tax WACC?",
+  "options": [
+   {
+    "id": "a",
+    "text": "7.60%",
+    "why": "Wrong. 7.60% does not come out of the WACC formula with weights 75% / 25%."
+   },
+   {
+    "id": "b",
+    "text": "8.18%",
+    "why": "Correct. 0.75 × 10% + 0.25 × 4% × (1 − 0.32) = 7.5% + 0.68% = 8.18%."
+   },
+   {
+    "id": "c",
+    "text": "8.5%",
+    "why": "Wrong. 8.5% = 0.75 × 10% + 0.25 × 4% forgets that interest saves taxes – that is the WACC before tax."
+   },
+   {
+    "id": "d",
+    "text": "9.2%",
+    "why": "Wrong. 9.2% is too high – even the WACC before taxes is only 8.5%."
+   },
+   {
+    "id": "e",
+    "text": "None of the proposed values is close to the correct solution.",
+    "why": "Wrong. The correct value, 8.18%, is among the options."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "In plain words: the WACC is the average cost of all the firm's money, weighted by how much comes from each source. Total value = 30 + 10 = 40, so 75% is equity and 25% is debt. Debt is cheaper after tax because interest saves taxes: 4% × (1 − 0.32) = 2.72%. WACC = 0.75 × 10% + 0.25 × 2.72% = 7.5% + 0.68% = 8.18%. Remember: WACC = E/V × r_E + D/V × r_D × (1 − tax rate)."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc11",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "MC 11"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Assuming perfect capital markets, which of the following statements is CORRECT?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When the cost of debt is lower than the cost of equity, leverage decreases a firm's cost of capital.",
+    "why": "Wrong. In a perfect market cheaper debt is exactly offset by more expensive equity, so the overall cost of capital stays the same."
+   },
+   {
+    "id": "b",
+    "text": "A firm's cost of capital depends on its capital structure and equals its equity cost of capital only if the firm is unlevered.",
+    "why": "Wrong. In a perfect market the overall cost of capital does NOT depend on the financing mix – it always equals the cost of capital of the unlevered firm."
+   },
+   {
+    "id": "c",
+    "text": "As a firm increases its debt-to-equity ratio, its equity beta increases, but its asset beta tends to decrease.",
+    "why": "Wrong. The asset beta measures the business risk and does not change with debt. Only the equity beta goes up."
+   },
+   {
+    "id": "d",
+    "text": "When a positive-beta firm pays out a large amount of excess cash as a special dividend, the overall riskiness of its assets (including cash) will increase.",
+    "why": "Correct. Cash is completely safe (beta 0). Once it is paid out, only the risky business assets are left, so their average risk rises."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: in a perfect market (no taxes, no bankruptcy costs), how a firm is financed does not change its overall cost of capital. Debt is cheaper, but the more debt you add, the riskier and more expensive equity becomes – the two effects cancel. The risk of the business (asset beta) does not change at all. Cash is risk-free (beta 0). If the firm pays out its cash, only the risky operating business is left, so the average risk of what remains goes up. Remember: paying out safe cash makes the remaining assets riskier."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc12",
+  "lecture": "l6",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L6",
+    "ref": "Unlevering the comparable's beta · Folien 43–46"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "A project is valued with the equity beta of a comparable firm that has a lot of debt, without unlevering it. What is the consequence?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The project's cost of capital is overstated.",
+    "why": "Correct. The equity beta contains extra risk from the comparable's debt, so it is too high for the project – the cost of capital comes out too high."
+   },
+   {
+    "id": "b",
+    "text": "The project's cost of capital is understated.",
+    "why": "Wrong. Debt pushes the equity beta UP, so using it makes the cost of capital too high, not too low."
+   },
+   {
+    "id": "c",
+    "text": "There is no effect, because beta measures business risk only.",
+    "why": "Wrong. The EQUITY beta measures business risk plus the extra risk from debt. Only the asset (unlevered) beta measures business risk alone."
+   },
+   {
+    "id": "d",
+    "text": "It only matters if there are corporate taxes.",
+    "why": "Wrong. Debt raises the equity beta even without taxes, so you must always unlever."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: a comparable firm's equity beta measures two kinds of risk: the risk of its business and the extra risk from its debt (shareholders are paid last, so debt makes their position riskier). Our project only has the business risk. So we must first remove the debt effect ('unlever'): β_U = E/V × β_E + D/V × β_D. With a lot of debt, β_E is much higher than β_U. Using β_E directly makes the project look riskier than it is → cost of capital too high → NPV too low. Remember: always unlever a comparable's beta first.",
+  "extra": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc13",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L1",
+    "ref": "Stock price indices · Folien 29–32"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following indices is a (gross) total return index, i.e. reinvests dividends?",
+  "options": [
+   {
+    "id": "a",
+    "text": "S&P 500",
+    "why": "Wrong. The S&P 500 is a price index – dividends are not reinvested."
+   },
+   {
+    "id": "b",
+    "text": "CAC 40",
+    "why": "Wrong. The CAC 40 is a price index; its total return version has a different name (CAC 40 GR)."
+   },
+   {
+    "id": "c",
+    "text": "DAX 40",
+    "why": "Correct. The DAX 40 is a performance index: dividends are reinvested."
+   },
+   {
+    "id": "d",
+    "text": "Dow Jones",
+    "why": "Wrong. The Dow Jones is a price index (weighted by share prices) without dividends."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: when a company pays a dividend, its share price drops by about that amount. A price index only follows prices, so it 'loses' every dividend. A total return (performance) index pretends the dividends are reinvested in the shares, so it shows what an investor really earned. Germany's DAX 40 is such a performance index. The S&P 500, CAC 40 and Dow Jones are price indices (total return versions exist, but under other names). Remember: DAX = total return index.",
+  "extra": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc14",
+  "lecture": "l5",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "slides",
+    "source": "Folien L5",
+    "ref": "Three patterns the CAPM misses · Folien 37–41"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following is NOT one of the patterns (anomalies) that earned a positive alpha relative to the CAPM?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Small firms (low market capitalization)",
+    "why": "Not the answer – this IS an anomaly. Small firms historically earned more than the CAPM predicts (size effect)."
+   },
+   {
+    "id": "b",
+    "text": "Stocks with a high book-to-market ratio (value stocks)",
+    "why": "Not the answer – this IS an anomaly. Value stocks (high book-to-market) historically earned more than predicted."
+   },
+   {
+    "id": "c",
+    "text": "Past 6–12-month winners",
+    "why": "Not the answer – this IS an anomaly. Stocks that rose in the last 6–12 months tended to keep rising (momentum)."
+   },
+   {
+    "id": "d",
+    "text": "High-beta stocks earning more than the CAPM predicts",
+    "why": "Correct – this is NOT an anomaly. High-beta stocks did not earn more than the CAPM predicts; they rather earned a bit less."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: the CAPM says that, once you account for beta, no stock should earn extra (alpha = 0). In real data, three groups did earn more than predicted: small firms (size effect), cheap firms with a high book-to-market ratio (value effect) and recent winners (momentum). High-beta stocks did NOT earn more than the CAPM says – if anything they earned a bit less. Remember the three classic anomalies: size, value, momentum.",
+  "extra": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc15",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "case",
+    "source": "Übungsblatt 2022/23",
+    "ref": "Part 2 · Exercise 2"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L3",
+    "ref": "Diversification and risk · Folien 54–57"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "The variance of a portfolio of stocks tends to be lower than the variance of an individual stock due to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "the diversification effect.",
+    "why": "Correct. Firm-specific ups and downs partly cancel when you combine stocks, so the portfolio swings less."
+   },
+   {
+    "id": "b",
+    "text": "the systematic risk.",
+    "why": "Wrong. Systematic risk is what is LEFT after diversification – it does not lower the variance."
+   },
+   {
+    "id": "c",
+    "text": "the market risk.",
+    "why": "Wrong. Market risk is the same as systematic risk; it cannot be diversified away."
+   },
+   {
+    "id": "d",
+    "text": "the covariance.",
+    "why": "Wrong. The covariances describe the part of risk that remains. The reduction comes from stocks not moving perfectly together – that is diversification."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: stocks don't move in perfect lockstep. When you combine them, one stock's bad day is partly offset by another's good day. That is why a portfolio swings less than a single stock – the diversification effect. It only fails if all stocks always move exactly together (correlation +1). Remember: imperfect correlation → swings cancel → lower portfolio risk.",
+  "extra": true
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-01a",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 1a – ABC"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What was the total return (assuming dividend reinvestment) from 1 October 2021 to 31 October 2022?",
+  "modelAnswer": "Sub-period 1: (340.40 + 4)/350.40 − 1 = -1.71%. Sub-period 2: 380.20/340.40 − 1 = 11.69%.\nTotal: (1 -0.0171)(1 + 0.1169) − 1 = 9.78%.",
+  "keyPoints": [
+   "Total return: 9.7796 %"
+  ],
+  "results": [
+   {
+    "label": "Total return",
+    "value": 9.7796,
+    "unit": "%"
+   }
+  ],
+  "case": "p2-abc",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Split the period at the dividend date",
+    "why": "A dividend is paid in the middle of the period. With reinvestment, compute the return up to the dividend date and from there to the end, then chain them.",
+    "lines": [
+     "Sub-period 1: 1 Oct 2021 → 9 May 2022",
+     "Sub-period 2: 9 May 2022 → 31 Oct 2022"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-01b",
-    "lecture": "l1",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 1b – ABC"
-      }
+   },
+   {
+    "title": "Sub-period 1 (with dividend)",
+    "lines": [
+     "(340.40 + 4) / 350.40 = 344.40 / 350.40 = 0.9829"
     ],
-    "verb": "calculate",
-    "prompt": "(b) What was the capital gain from 1 October 2021 to 9 May 2022? What was the dividend yield over this period?",
-    "modelAnswer": "Capital gain: 340.40/350.40 − 1 = -2.85%. Dividend yield: 4/350.40 = 1.14%. Together -1.71%.",
-    "keyPoints": [
-      "Capital gain rate: -2.8539 %",
-      "Dividend yield: 1.1416 %"
+    "result": "R₁ = −1.71%"
+   },
+   {
+    "title": "Sub-period 2 (no dividend)",
+    "lines": [
+     "380.20 / 340.40 = 1.1169"
     ],
-    "results": [
-      {
-        "label": "Capital gain rate",
-        "value": -2.8539,
-        "unit": "%"
-      },
-      {
-        "label": "Dividend yield",
-        "value": 1.1416,
-        "unit": "%"
-      }
+    "result": "R₂ = +11.69%"
+   },
+   {
+    "title": "Chain the growth factors",
+    "lines": [
+     "0.9829 × 1.1169 = 1.0978",
+     "1.0978 − 1"
     ],
-    "case": "p2-abc",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Capital gain rate",
-        "why": "Only the price change from 1 October 2021 to 9 May 2022.",
-        "lines": [
-          "340.40 / 350.40 − 1 = 0.9715 − 1"
-        ],
-        "result": "Capital gain rate = −2.85%"
-      },
-      {
-        "title": "Dividend yield",
-        "why": "Dividend divided by the price at the start of the period.",
-        "lines": [
-          "4 / 350.40"
-        ],
-        "result": "Dividend yield = 1.14%"
-      },
-      {
-        "title": "Check",
-        "lines": [
-          "−2.85% + 1.14% = −1.71% = total return of sub-period 1 ✓"
-        ]
-      }
+    "result": "Total return = 9.78%"
+   }
+  ],
+  "pitfalls": [
+   "Computing (380.20 + 4) / 350.40 − 1 = 9.65% – this ignores that the reinvested dividend also grows in sub-period 2."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-01b",
+  "lecture": "l1",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 1b – ABC"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What was the capital gain from 1 October 2021 to 9 May 2022? What was the dividend yield over this period?",
+  "modelAnswer": "Capital gain: 340.40/350.40 − 1 = -2.85%. Dividend yield: 4/350.40 = 1.14%. Together -1.71%.",
+  "keyPoints": [
+   "Capital gain rate: -2.8539 %",
+   "Dividend yield: 1.1416 %"
+  ],
+  "results": [
+   {
+    "label": "Capital gain rate",
+    "value": -2.8539,
+    "unit": "%"
+   },
+   {
+    "label": "Dividend yield",
+    "value": 1.1416,
+    "unit": "%"
+   }
+  ],
+  "case": "p2-abc",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Capital gain rate",
+    "why": "Only the price change from 1 October 2021 to 9 May 2022.",
+    "lines": [
+     "340.40 / 350.40 − 1 = 0.9715 − 1"
     ],
-    "pitfalls": [
-      "Dividing the dividend by the price on the dividend date (340.40) instead of the start price."
+    "result": "Capital gain rate = −2.85%"
+   },
+   {
+    "title": "Dividend yield",
+    "why": "Dividend divided by the price at the start of the period.",
+    "lines": [
+     "4 / 350.40"
+    ],
+    "result": "Dividend yield = 1.14%"
+   },
+   {
+    "title": "Check",
+    "lines": [
+     "−2.85% + 1.14% = −1.71% = total return of sub-period 1 ✓"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-02a",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 2a – portfolio return"
-      }
+   }
+  ],
+  "pitfalls": [
+   "Dividing the dividend by the price on the dividend date (340.40) instead of the start price."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-02a",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 2a – portfolio return"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the expected return of your portfolio?",
+  "modelAnswer": "Weights 2/3 and 1/3: 2/3 × 8% + 1/3 × 20% = 12%.",
+  "keyPoints": [
+   "Expected return: 12 %"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 12.0,
+    "unit": "%"
+   }
+  ],
+  "case": "p2-port",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Total investment",
+    "why": "",
+    "lines": [
+     "2,000 + 1,000 = 3,000"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What is the expected return of your portfolio?",
-    "modelAnswer": "Weights 2/3 and 1/3: 2/3 × 8% + 1/3 × 20% = 12%.",
-    "keyPoints": [
-      "Expected return: 12 %"
+    "result": ""
+   },
+   {
+    "title": "Portfolio weights",
+    "why": "A weight is the share of the total amount invested in each stock.",
+    "lines": [
+     "xA = 2,000 / 3,000 = 2/3",
+     "xB = 1,000 / 3,000 = 1/3"
     ],
-    "results": [
-      {
-        "label": "Expected return",
-        "value": 12.0,
-        "unit": "%"
-      }
+    "result": ""
+   },
+   {
+    "title": "Expected return",
+    "why": "The expected return of a portfolio is the weighted average of the expected returns. The correlation and the volatilities play no role here.",
+    "lines": [
+     "E = xA × E(RA) + xB × E(RB)",
+     "E = 2/3 × 8% + 1/3 × 20%"
     ],
-    "case": "p2-port",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Total investment",
-        "why": "",
-        "lines": [
-          "2,000 + 1,000 = 3,000"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Portfolio weights",
-        "why": "A weight is the share of the total amount invested in each stock.",
-        "lines": [
-          "xA = 2,000 / 3,000 = 2/3",
-          "xB = 1,000 / 3,000 = 1/3"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Expected return",
-        "why": "The expected return of a portfolio is the weighted average of the expected returns. The correlation and the volatilities play no role here.",
-        "lines": [
-          "E = xA × E(RA) + xB × E(RB)",
-          "E = 2/3 × 8% + 1/3 × 20%"
-        ],
-        "table": {
-          "head": [
-            "Stock",
-            "Weight",
-            "E(R)",
-            "Contribution"
-          ],
-          "rows": [
-            [
-              "A",
-              "2/3",
-              "8%",
-              "5.33%"
-            ],
-            [
-              "B",
-              "1/3",
-              "20%",
-              "6.67%"
-            ],
-            [
-              "Portfolio",
-              "1",
-              "",
-              "12.00%"
-            ]
-          ]
-        },
-        "result": "Expected return = 12.00%"
-      }
+    "table": {
+     "head": [
+      "Stock",
+      "Weight",
+      "E(R)",
+      "Contribution"
+     ],
+     "rows": [
+      [
+       "A",
+       "2/3",
+       "8%",
+       "5.33%"
+      ],
+      [
+       "B",
+       "1/3",
+       "20%",
+       "6.67%"
+      ],
+      [
+       "Portfolio",
+       "1",
+       "",
+       "12.00%"
+      ]
+     ]
+    },
+    "result": "Expected return = 12.00%"
+   }
+  ],
+  "pitfalls": [
+   "Using equal weights (14%) – weight by the amounts invested.",
+   "Bringing in the correlation of 0.4 – it matters for the volatility, not for the expected return."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-02b",
+  "lecture": "l2",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 2b – portfolio risk"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) What is the volatility of your portfolio?",
+  "modelAnswer": "Var = (2/3)² × 0.25² + (1/3)² × 0.5² + 2 × (2/3)(1/3) × 0.4 × 0.25 × 0.5 = 0.0778 → σ = 27.89%.",
+  "keyPoints": [
+   "Volatility: 27.8887 %"
+  ],
+  "results": [
+   {
+    "label": "Volatility",
+    "value": 27.8887,
+    "unit": "%"
+   }
+  ],
+  "case": "p2-port",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "The formula",
+    "why": "With a correlation below 1 the stocks partly offset each other, so the volatility is not simply the weighted average. Use the variance of a two-stock portfolio.",
+    "lines": [
+     "Var = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
+     "Weights from (a): xA = 2/3, xB = 1/3"
     ],
-    "pitfalls": [
-      "Using equal weights (14%) – weight by the amounts invested.",
-      "Bringing in the correlation of 0.4 – it matters for the volatility, not for the expected return."
+    "result": ""
+   },
+   {
+    "title": "Variance – term by term",
+    "why": "Work in decimals (25% = 0.25) to avoid mixing units.",
+    "lines": [
+     "Var = 0.02778 + 0.02778 + 0.02222 = 0.07778"
+    ],
+    "table": {
+     "head": [
+      "Term",
+      "Calculation",
+      "Value"
+     ],
+     "rows": [
+      [
+       "xA² σA²",
+       "(2/3)² × 0.25² = 0.4444 × 0.0625",
+       "0.02778"
+      ],
+      [
+       "xB² σB²",
+       "(1/3)² × 0.50² = 0.1111 × 0.25",
+       "0.02778"
+      ],
+      [
+       "2 xA xB ρ σA σB",
+       "2 × 2/3 × 1/3 × 0.4 × 0.25 × 0.50",
+       "0.02222"
+      ]
+     ]
+    },
+    "result": "Variance = 0.07778"
+   },
+   {
+    "title": "Volatility",
+    "why": "The volatility is the square root of the variance.",
+    "lines": [
+     "σ = √0.07778 = 0.2789"
+    ],
+    "result": "Volatility = 27.89%"
+   },
+   {
+    "title": "Diversification effect",
+    "why": "The weighted average of the volatilities would be 33.33%. Because ρ = 0.4 < 1, the portfolio is 5.44 percentage points less volatile.",
+    "lines": [
+     "2/3 × 25% + 1/3 × 50% = 33.33%",
+     "33.33% − 27.89% = 5.44 points"
+    ],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Taking the weighted average of the volatilities (33.33%) – correct only if ρ = 1.",
+   "Forgetting the factor 2 in the covariance term (Var = 0.06667 → 25.82%).",
+   "Forgetting the square root and reporting the variance (7.78%) as volatility."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-03a",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 3a – sustainable vs unsustainable"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What are the expected return and the volatility of the market portfolio (a 50–50 combination of the two portfolios)?",
+  "modelAnswer": "E(R_M) = 0.5 × 12% + 0.5 × 17% = 14.5%.\nVar = 0.25 × 0.04 + 0.25 × 0.0441 + 2 × 0.25 × 0.6 × 0.2 × 0.21 = 0.033625 → σ_M = 18.34%.",
+  "keyPoints": [
+   "E(R_M): 14.5 %",
+   "σ_M: 18.3371 %"
+  ],
+  "results": [
+   {
+    "label": "E(R_M)",
+    "value": 14.5,
+    "unit": "%"
+   },
+   {
+    "label": "σ_M",
+    "value": 18.3371,
+    "unit": "%"
+   }
+  ],
+  "case": "p2-esg",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Expected return of the market",
+    "lines": [
+     "E(R_M) = 0.5 × 12% + 0.5 × 17% = 6% + 8.5%"
+    ],
+    "result": "E(R_M) = 14.50%",
+    "why": "The market portfolio here is a 50–50 combination of the two portfolios. Its expected return is the weighted average of their expected returns (correlation plays no role for the mean)."
+   },
+   {
+    "title": "Variance of the market – term by term",
+    "lines": [
+     "0.5² × 0.20² = 0.25 × 0.04 = 0.0100",
+     "0.5² × 0.21² = 0.25 × 0.0441 = 0.011025",
+     "2 × 0.5 × 0.5 × 0.6 × 0.20 × 0.21 = 0.0126",
+     "Var = 0.0100 + 0.011025 + 0.0126 = 0.033625"
+    ],
+    "why": "Because the correlation (0.6) is below 1, the volatility is not the weighted average. Use the two-asset variance formula Var = x₁²σ₁² + x₂²σ₂² + 2 x₁ x₂ ρ σ₁ σ₂, in decimals."
+   },
+   {
+    "title": "Volatility of the market",
+    "lines": [
+     "σ_M = √0.033625 = 0.1834"
+    ],
+    "result": "σ_M = 18.34%",
+    "why": "The volatility is the square root of the variance. It is below the weighted average of the volatilities (0.5 × 20% + 0.5 × 21% = 20.5%) – the diversification benefit of combining two imperfectly correlated portfolios."
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the covariance term (σ_M would be 14.6%)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-03b",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 3b – is the market efficient?"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Does the CAPM hold in this economy? (Hint: is the market portfolio efficient?) Support your answer with the beta and the CAPM required return of the sustainable portfolio.",
+  "modelAnswer": "Cov(S, M) = 0.5 × 0.04 + 0.5 × 0.6 × 0.2 × 0.21 = 0.0326 → β_S = 0.9695; required return = 3% + 0.9695 × 11.5% = 14.15% > 12%.\nThe sustainable portfolio has a negative alpha (the unsustainable one a positive alpha). Equivalently, the Sharpe ratio of the unsustainable portfolio (14/21 = 0.67) exceeds that of the market (0.63), so the market is not efficient and the CAPM does not hold.",
+  "keyPoints": [
+   "Beta sustainable: 0.969517",
+   "Required return sustainable: 14.1494 %"
+  ],
+  "results": [
+   {
+    "label": "Beta sustainable",
+    "value": 0.969517,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Required return sustainable",
+    "value": 14.1494,
+    "unit": "%"
+   }
+  ],
+  "case": "p2-esg",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Covariance of the sustainable portfolio with the market",
+    "why": "The market is 0.5 S + 0.5 U, so Cov(S, M) = 0.5 × Var(S) + 0.5 × Cov(S, U).",
+    "lines": [
+     "Var(S) = 0.20² = 0.04",
+     "Cov(S, U) = 0.6 × 0.20 × 0.21 = 0.0252",
+     "Cov(S, M) = 0.5 × 0.04 + 0.5 × 0.0252 = 0.0200 + 0.0126 = 0.0326"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-02b",
-    "lecture": "l2",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 2b – portfolio risk"
-      }
+   },
+   {
+    "title": "Beta of the sustainable portfolio",
+    "lines": [
+     "β_S = Cov(S, M) / Var(M) = 0.0326 / 0.033625"
     ],
-    "verb": "calculate",
-    "prompt": "(b) What is the volatility of your portfolio?",
-    "modelAnswer": "Var = (2/3)² × 0.25² + (1/3)² × 0.5² + 2 × (2/3)(1/3) × 0.4 × 0.25 × 0.5 = 0.0778 → σ = 27.89%.",
-    "keyPoints": [
-      "Volatility: 27.8887 %"
+    "result": "β_S = 0.9695"
+   },
+   {
+    "title": "CAPM required return",
+    "lines": [
+     "Market risk premium = 14.5% − 3% = 11.5%",
+     "r_S = 3% + 0.9695 × 11.5% = 3% + 11.15%"
     ],
-    "results": [
-      {
-        "label": "Volatility",
-        "value": 27.8887,
-        "unit": "%"
-      }
+    "result": "Required return = 14.15%"
+   },
+   {
+    "title": "Does the CAPM hold?",
+    "why": "The sustainable portfolio only offers 12% < 14.15%: negative alpha (and the unsustainable one a positive alpha). Then the market is not efficient. Same conclusion with Sharpe ratios: unsustainable (17 − 3)/21 = 0.67 > market (14.5 − 3)/18.34 = 0.63.",
+    "result": "No – the market portfolio is not efficient, so the CAPM does not hold"
+   }
+  ],
+  "pitfalls": [
+   "Dividing the covariance by Var(S) instead of Var(M)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-04a",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 3a – ESCP Corporation"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Is your broker right? Support your answer with ESCP's beta, its required return and its alpha.",
+  "modelAnswer": "β = 0 × 10%/20% = 0 → required return = 2%. ESCP offers 5% → α = +3%: adding a small position raises the Sharpe ratio of your portfolio, so the broker is right – even though ESCP's return is far below the market's.",
+  "keyPoints": [
+   "Beta: 0",
+   "Required return: 2 %",
+   "Alpha: 3 %"
+  ],
+  "results": [
+   {
+    "label": "Beta",
+    "value": 0,
+    "unit": "",
+    "tol": 0.005
+   },
+   {
+    "label": "Required return",
+    "value": 2.0,
+    "unit": "%"
+   },
+   {
+    "label": "Alpha",
+    "value": 3.0,
+    "unit": "%"
+   }
+  ],
+  "case": "p2-broker",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Beta of ESCP",
+    "why": "Zero correlation with the market → beta = 0.",
+    "lines": [
+     "β = ρ × σ_ESCP / σ_M = 0 × 10% / 20%"
     ],
-    "case": "p2-port",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "The formula",
-        "why": "With a correlation below 1 the stocks partly offset each other, so the volatility is not simply the weighted average. Use the variance of a two-stock portfolio.",
-        "lines": [
-          "Var = xA² σA² + xB² σB² + 2 xA xB ρ σA σB",
-          "Weights from (a): xA = 2/3, xB = 1/3"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Variance – term by term",
-        "why": "Work in decimals (25% = 0.25) to avoid mixing units.",
-        "lines": [
-          "Var = 0.02778 + 0.02778 + 0.02222 = 0.07778"
-        ],
-        "table": {
-          "head": [
-            "Term",
-            "Calculation",
-            "Value"
-          ],
-          "rows": [
-            [
-              "xA² σA²",
-              "(2/3)² × 0.25² = 0.4444 × 0.0625",
-              "0.02778"
-            ],
-            [
-              "xB² σB²",
-              "(1/3)² × 0.50² = 0.1111 × 0.25",
-              "0.02778"
-            ],
-            [
-              "2 xA xB ρ σA σB",
-              "2 × 2/3 × 1/3 × 0.4 × 0.25 × 0.50",
-              "0.02222"
-            ]
-          ]
-        },
-        "result": "Variance = 0.07778"
-      },
-      {
-        "title": "Volatility",
-        "why": "The volatility is the square root of the variance.",
-        "lines": [
-          "σ = √0.07778 = 0.2789"
-        ],
-        "result": "Volatility = 27.89%"
-      },
-      {
-        "title": "Diversification effect",
-        "why": "The weighted average of the volatilities would be 33.33%. Because ρ = 0.4 < 1, the portfolio is 5.44 percentage points less volatile.",
-        "lines": [
-          "2/3 × 25% + 1/3 × 50% = 33.33%",
-          "33.33% − 27.89% = 5.44 points"
-        ],
-        "result": ""
-      }
+    "result": "Beta = 0"
+   },
+   {
+    "title": "Required return",
+    "lines": [
+     "r = 2% + 0 × (14% − 2%)"
     ],
-    "pitfalls": [
-      "Taking the weighted average of the volatilities (33.33%) – correct only if ρ = 1.",
-      "Forgetting the factor 2 in the covariance term (Var = 0.06667 → 25.82%).",
-      "Forgetting the square root and reporting the variance (7.78%) as volatility."
+    "result": "Required return = 2.00%"
+   },
+   {
+    "title": "Alpha",
+    "lines": [
+     "α = 5% − 2%"
+    ],
+    "result": "Alpha = +3.00%"
+   },
+   {
+    "title": "Is the broker right?",
+    "why": "Yes. With a positive alpha, adding a small position of ESCP raises the Sharpe ratio of your portfolio. Its low return compared with the market (5% vs 14%) is irrelevant – it adds no market risk."
+   }
+  ],
+  "pitfalls": [
+   "Rejecting ESCP because 5% < 14%."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-04b",
+  "lecture": "l4",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 3b – SML and CML"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) What can you conclude about the valuation of ESCP (over-, under- or correctly valued)? Is it above or below the SML? Above or below the CML?",
+  "modelAnswer": "ESCP is undervalued: its expected return (5%) exceeds its required return (2%), so it lies above the SML (positive alpha). On the CML, a portfolio with 10% volatility earns 2% + (12%/20%) × 10% = 8% > 5%, so ESCP lies below the CML – like any single stock, its volatility is idiosyncratic risk that is not rewarded.",
+  "keyPoints": [
+   "Undervalued (positive alpha)",
+   "Above the SML",
+   "Below the CML (8% for 10% volatility)",
+   "Its risk is idiosyncratic, not rewarded"
+  ],
+  "case": "p2-broker",
+  "paperOnly": true
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-05a",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 4a – Music Star & Co."
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) What is the asset (unlevered) beta of the private firm?",
+  "modelAnswer": "β_U = E/(D + E) × β_E for each comparable:\nMusic Star: 50/150 × 1.2 = 0.4000\nVirtuoso Instruments: 200/275 × 0.8 = 0.5818\nVivaMo: 110/120 × 0.6 = 0.5500\nAverage = 0.5106.",
+  "keyPoints": [
+   "Asset beta: 0.510606"
+  ],
+  "results": [
+   {
+    "label": "Asset beta",
+    "value": 0.510606,
+    "unit": "",
+    "tol": 0.005
+   }
+  ],
+  "case": "p2-music",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Why unlever first",
+    "why": "The comparables have very different leverage (Music Star D/E = 2, VivaMo D/E = 0.09). Leverage raises the equity beta, so the equity betas mix business risk and financial risk. The asset beta keeps only the business risk.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "The formula",
+    "why": "No taxes and zero debt betas: the asset beta is the equity beta weighted with the equity share of firm value.",
+    "lines": [
+     "β_U = E/(D + E) × β_E + D/(D + E) × β_D",
+     "β_D = 0 → β_U = E/(D + E) × β_E"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Unlever each comparable",
+    "why": "Use the debt and equity values from the table.",
+    "lines": [
+     "Music Star: 50 / (100 + 50) × 1.20 = 0.3333 × 1.20 = 0.4000",
+     "Virtuoso: 200 / (75 + 200) × 0.80 = 0.7273 × 0.80 = 0.5818",
+     "VivaMo: 110 / (10 + 110) × 0.60 = 0.9167 × 0.60 = 0.5500"
+    ],
+    "table": {
+     "head": [
+      "Firm",
+      "β_E",
+      "D",
+      "E",
+      "E/(D + E)",
+      "β_U"
+     ],
+     "rows": [
+      [
+       "Music Star",
+       "1.20",
+       "100",
+       "50",
+       "0.3333",
+       "0.4000"
+      ],
+      [
+       "Virtuoso Instruments",
+       "0.80",
+       "75",
+       "200",
+       "0.7273",
+       "0.5818"
+      ],
+      [
+       "VivaMo",
+       "0.60",
+       "10",
+       "110",
+       "0.9167",
+       "0.5500"
+      ]
+     ]
+    },
+    "result": ""
+   },
+   {
+    "title": "Average asset beta",
+    "why": "The private firm is in the same business, so its asset beta is estimated as the average of the comparables' asset betas.",
+    "lines": [
+     "(0.4000 + 0.5818 + 0.5500) / 3 = 1.5318 / 3"
+    ],
+    "result": "Asset beta = 0.5106"
+   }
+  ],
+  "pitfalls": [
+   "Averaging the equity betas (0.87) – the firms have very different leverage.",
+   "Using D/(D + E) instead of E/(D + E) as the multiplier.",
+   "Unlevering with the private firm's D/E of 1 – each comparable is unlevered with its own debt and equity."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-05b",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 4b – equity beta"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(b) Take the private firm's asset beta from (a) (the average unlevered beta of the three comparable firms). What is the private firm's equity beta at its debt-to-equity ratio of 1?",
+  "modelAnswer": "β_E = β_U (1 + D/E) = 0.5106 × 2 = 1.0212.",
+  "keyPoints": [
+   "Equity beta: 1.02121"
+  ],
+  "results": [
+   {
+    "label": "Equity beta",
+    "value": 1.021212,
+    "unit": "",
+    "tol": 0.01
+   }
+  ],
+  "case": "p2-music",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Asset beta from part (a)",
+    "why": "The asset beta is the risk of the business. Now add back the financial risk of the private firm's own leverage.",
+    "lines": [
+     "β_U = 0.5106"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Relevering formula",
+    "why": "With zero debt beta, all the business risk is carried by the equity. The less equity there is per unit of assets, the riskier it becomes: β_E = β_U × V/E = β_U × (1 + D/E).",
+    "lines": [
+     "β_E = β_U × (1 + D/E)"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Plug in D/E = 1",
+    "why": "A D/E of 1 means half of the firm is financed with debt, so the equity carries the business risk on half the capital – its beta doubles.",
+    "lines": [
+     "β_E = 0.5106 × (1 + 1) = 0.5106 × 2"
+    ],
+    "result": "Equity beta = 1.0212"
+   }
+  ],
+  "pitfalls": [
+   "Using D/V = 0.5 in place of D/E = 1 (gives 0.766).",
+   "Dividing by (1 + D/E) as when unlevering (gives 0.255) – relevering must raise the beta.",
+   "Averaging the comparables' equity betas instead of relevering the asset beta."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-06a",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 5a – Zeta and Omicron"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) According to MM Proposition I, what are the equity value and the stock price of Omicron?",
+  "modelAnswer": "Zeta (unlevered) and Omicron (levered) have identical assets, so they generate the same operating cash flows. MM Proposition I: in perfect capital markets the total value of a firm is independent of its capital structure, so V_L = V_U.\nV_U = 10 million shares × EUR 22 = EUR 220 million = V_L.\nOmicron's equity = firm value − debt = 220 − 60 = EUR 160 million.\nShare price = 160 / 20 million shares = EUR 8.",
+  "keyPoints": [
+   "Equity value (EUR m): 160 m",
+   "Share price (EUR): 8 EUR"
+  ],
+  "results": [
+   {
+    "label": "Equity value (EUR m)",
+    "value": 160,
+    "unit": "m",
+    "tol": 0.05
+   },
+   {
+    "label": "Share price (EUR)",
+    "value": 8,
+    "unit": "EUR",
+    "tol": 0.01
+   }
+  ],
+  "case": "p2-zeta",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Value of Zeta (unlevered)",
+    "lines": [
+     "V_U = 10m × EUR 22 = EUR 220m"
+    ],
+    "why": "Zeta is all-equity, so its firm value equals its market capitalisation."
+   },
+   {
+    "title": "MM proposition I",
+    "lines": [
+     "V_L = V_U = 220m"
+    ],
+    "why": "Same assets → same cash flows → same total value, however they are split between debt and equity holders (perfect capital markets)."
+   },
+   {
+    "title": "Equity of Omicron",
+    "lines": [
+     "E = 220 − 60"
+    ],
+    "result": "Equity value = EUR 160m",
+    "why": "Equity holders own the firm value that remains after the debt."
+   },
+   {
+    "title": "Share price of Omicron",
+    "lines": [
+     "160m / 20m shares"
+    ],
+    "result": "Share price = EUR 8"
+   }
+  ],
+  "pitfalls": [
+   "Using Zeta's share price (EUR 22) for Omicron."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-06b",
+  "lecture": "l7",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 5b – arbitrage"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) Suppose Omicron stock currently trades at EUR 11 per share. What arbitrage opportunity is available? Which assumptions are necessary to exploit it?",
+  "modelAnswer": "At EUR 11 per share, Omicron's equity is worth 20m × 11 = EUR 220 million, so its total value is V_L = 220 + 60 = EUR 280 million > V_U = EUR 220 million. Omicron is overpriced relative to Zeta, although both have identical assets – a violation of MM Proposition I.\nArbitrage: sell the overpriced security and replicate it cheaply with homemade leverage. Per 1% of each firm:\n• Sell (short) 1% of Omicron's shares: +2.2m today.\n• Buy 1% of Zeta's shares: −2.2m today.\n• Borrow 1% of Omicron's debt on personal account: +0.6m today.\nNet today: +EUR 0.6 million. In the future, 1% of Zeta's cash flows minus the payments on the personal loan exactly equals the cash flows owed on the short Omicron position (same assets, same leverage), so the future net cash flow is zero. This is a riskless profit; arbitrageurs keep trading until Omicron's price falls back to EUR 8.\nAssumptions needed (perfect capital markets): investors can borrow at the same interest rate as the firm, short selling is possible, no transaction costs, no taxes, and both firms' cash flows are truly identical.",
+  "keyPoints": [
+   "V_L = 280 > V_U = 220 → Omicron overpriced",
+   "Short Omicron, buy Zeta and borrow (homemade leverage)",
+   "Riskless profit today",
+   "Borrowing at the firm's rate, short sales, no frictions"
+  ],
+  "case": "p2-zeta",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Spot the mispricing",
+    "why": "Compare total values: under MM I they must be equal because the assets are identical.",
+    "lines": [
+     "E_Omicron = 20m × 11 = 220m",
+     "V_L = 220 + 60 = 280m > V_U = 220m"
+    ],
+    "result": "Omicron is overpriced"
+   },
+   {
+    "title": "Arbitrage strategy (homemade leverage)",
+    "why": "Sell Omicron and copy its cash flows by buying Zeta and borrowing on your own account in the same proportion as Omicron's debt. Example with a 1% stake:",
+    "lines": [
+     "Sell 1% of Omicron shares: +2.2m",
+     "Buy 1% of Zeta shares: −2.2m",
+     "Borrow 1% of Omicron's debt: +0.6m",
+     "Net today: +0.6m"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-03a",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 3a – sustainable vs unsustainable"
-      }
+   },
+   {
+    "title": "Future cash flows",
+    "why": "Zeta's cash flows minus your loan payments replicate Omicron's equity cash flows exactly, which you owe on the short position.",
+    "result": "Riskless profit of EUR 0.6m today, zero future cash flows"
+   },
+   {
+    "title": "Assumptions needed",
+    "why": "Perfect capital markets: investors borrow at the same rate as the firm, short sales are allowed, no transaction costs, no taxes, identical cash flows."
+   },
+   {
+    "title": "Outcome",
+    "why": "The selling pressure lowers Omicron's price until V_L = V_U, i.e. EUR 8 per share."
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-07",
+  "lecture": "l8",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 4 – Mast-Jägermeister"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Mast-Jägermeister SE has common stock worth EUR 200 million and debt worth EUR 100 million. Investors expect a 15% return on the stock and a 6% return on the debt. Assume perfect capital markets. (a) MJ issues EUR 100 million of new stock to buy back all its debt: what is its cost of equity afterwards? (b) Instead, MJ issues EUR 50 million of new debt (same risk) to repurchase shares: what is its cost of equity afterwards?",
+  "modelAnswer": "In perfect capital markets the cost of capital of the firm's assets (r_U) does not depend on how they are financed (MM). First compute it from the current capital structure: V = 200 + 100 = 300, r_U = 200/300 × 15% + 100/300 × 6% = 10% + 2% = 12%.\n(a) After issuing EUR 100m of stock to repay all debt, MJ is all-equity. Equity holders now bear exactly the risk of the assets, so r_E = r_U = 12% (lower than 15%, because the financial risk from leverage disappears).\n(b) Issuing EUR 50m of debt to repurchase shares gives D = 150, E = 150, D/E = 1. MM Proposition II: r_E = r_U + D/E × (r_U − r_D) = 12% + 1 × (12% − 6%) = 18%. More leverage makes the equity riskier, so shareholders require a higher return. The WACC stays at 12% (0.5 × 18% + 0.5 × 6%) – cheaper debt is exactly offset by more expensive equity.",
+  "keyPoints": [
+   "(a) Cost of equity: 12 %",
+   "(b) Cost of equity: 18 %"
+  ],
+  "results": [
+   {
+    "label": "(a) Cost of equity",
+    "value": 12.0,
+    "unit": "%"
+   },
+   {
+    "label": "(b) Cost of equity",
+    "value": 18.0,
+    "unit": "%"
+   }
+  ],
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Unlevered cost of capital",
+    "why": "r_U is the return required on the firm's assets. In perfect capital markets it is the value-weighted average of the cost of equity and debt, and it does not change when the capital structure changes.",
+    "lines": [
+     "V = 200 + 100 = 300",
+     "r_U = (200/300) × 15% + (100/300) × 6%",
+     "r_U = 10% + 2%"
     ],
-    "verb": "calculate",
-    "prompt": "(a) What are the expected return and the volatility of the market portfolio (a 50–50 combination of the two portfolios)?",
-    "modelAnswer": "E(R_M) = 0.5 × 12% + 0.5 × 17% = 14.5%.\nVar = 0.25 × 0.04 + 0.25 × 0.0441 + 2 × 0.25 × 0.6 × 0.2 × 0.21 = 0.033625 → σ_M = 18.34%.",
-    "keyPoints": [
-      "E(R_M): 14.5 %",
-      "σ_M: 18.3371 %"
-    ],
-    "results": [
-      {
-        "label": "E(R_M)",
-        "value": 14.5,
-        "unit": "%"
-      },
-      {
-        "label": "σ_M",
-        "value": 18.3371,
-        "unit": "%"
-      }
-    ],
-    "case": "p2-esg",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Expected return of the market",
-        "lines": [
-          "E(R_M) = 0.5 × 12% + 0.5 × 17% = 6% + 8.5%"
-        ],
-        "result": "E(R_M) = 14.50%"
-      },
-      {
-        "title": "Variance of the market – term by term",
-        "lines": [
-          "0.5² × 0.20² = 0.25 × 0.04 = 0.0100",
-          "0.5² × 0.21² = 0.25 × 0.0441 = 0.011025",
-          "2 × 0.5 × 0.5 × 0.6 × 0.20 × 0.21 = 0.0126",
-          "Var = 0.0100 + 0.011025 + 0.0126 = 0.033625"
-        ]
-      },
-      {
-        "title": "Volatility of the market",
-        "lines": [
-          "σ_M = √0.033625 = 0.1834"
-        ],
-        "result": "σ_M = 18.34%"
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the covariance term (σ_M would be 14.6%)."
+    "result": "r_U = 12.00%"
+   },
+   {
+    "title": "(a) All equity",
+    "why": "Without debt, equity holders bear exactly the asset risk and no financial risk, so they require r_U.",
+    "result": "(a) r_E = r_U = 12.00%"
+   },
+   {
+    "title": "(b) New capital structure",
+    "why": "EUR 50m of new debt is used to buy back EUR 50m of shares; total value stays at 300.",
+    "lines": [
+     "D = 100 + 50 = 150",
+     "E = 200 − 50 = 150",
+     "D/E = 1"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-03b",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 3b – is the market efficient?"
-      }
+   },
+   {
+    "title": "(b) MM Proposition II",
+    "why": "The cost of equity rises linearly with D/E: equity holders are compensated for the extra financial risk.",
+    "lines": [
+     "r_E = r_U + (D/E) × (r_U − r_D)",
+     "r_E = 12% + 1 × (12% − 6%) = 12% + 6%"
     ],
-    "verb": "calculate",
-    "prompt": "(b) Does the CAPM hold in this economy? (Hint: is the market portfolio efficient?) Support your answer with the beta and the CAPM required return of the sustainable portfolio.",
-    "modelAnswer": "Cov(S, M) = 0.5 × 0.04 + 0.5 × 0.6 × 0.2 × 0.21 = 0.0326 → β_S = 0.9695; required return = 3% + 0.9695 × 11.5% = 14.15% > 12%.\nThe sustainable portfolio has a negative alpha (the unsustainable one a positive alpha). Equivalently, the Sharpe ratio of the unsustainable portfolio (14/21 = 0.67) exceeds that of the market (0.63), so the market is not efficient and the CAPM does not hold.",
-    "keyPoints": [
-      "Beta sustainable: 0.969517",
-      "Required return sustainable: 14.1494 %"
+    "result": "(b) r_E = 18.00%"
+   },
+   {
+    "title": "Check: WACC unchanged",
+    "lines": [
+     "0.5 × 18% + 0.5 × 6% = 12% = r_U ✓"
     ],
-    "results": [
-      {
-        "label": "Beta sustainable",
-        "value": 0.969517,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Required return sustainable",
-        "value": 14.1494,
-        "unit": "%"
-      }
+    "why": "More (cheap) debt does not lower the overall cost of capital in perfect markets – equity becomes more expensive by exactly enough."
+   }
+  ],
+  "pitfalls": [
+   "Starting MM II from the old r_E (15%) instead of r_U (12%)."
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc12-o",
+  "lecture": "l9",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Question 12 – taxes and firm value"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "MM2: debt, tax, and firm value · Folien 23–28"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Select the option below that correctly completes the dots in the following sentence: “With corporate taxes and without bankruptcy costs, the value of a company . . . as the debt-to-equity ratio increases.”",
+  "options": [
+   {
+    "id": "a",
+    "text": "increases",
+    "why": "Correct. More debt → more interest → more tax saved. With no bankruptcy costs to offset it, firm value rises."
+   },
+   {
+    "id": "b",
+    "text": "decreases",
+    "why": "Wrong. Value would only fall if the costs of debt (e.g. bankruptcy costs) were larger than the tax saving – but these costs are excluded here."
+   },
+   {
+    "id": "c",
+    "text": "remains constant",
+    "why": "Wrong. Constant value is the result in a perfect market WITHOUT taxes. With taxes, debt saves money and adds value."
+   },
+   {
+    "id": "d",
+    "text": "None of the suggested options is correct.",
+    "why": "Wrong. 'Increases' is correct."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "In plain words: interest is deducted before taxes are calculated, so a firm with debt pays less tax. Each year it saves 'tax rate × interest' – the interest tax shield. That saving is extra money for investors, so it adds to firm value: V_L = V_U + PV(tax shield). Usually more debt also raises the risk of bankruptcy, which costs money – but here bankruptcy costs are excluded. So nothing offsets the tax saving and value keeps rising with more debt. Remember: taxes alone favor debt; bankruptcy costs are what hold it back."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc13-o",
+  "lecture": "l10",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Question 13 – uses of free cash flow"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L10",
+    "ref": "Uses of free cash flow · Folien 16–17"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "What options does a firm have to spend its free cash flow (after it has satisfied all interest obligations)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use it to repurchase shares.",
+    "why": "Wrong. Buying back shares is possible, but it is not the only use – so 'all of the above' is the better answer."
+   },
+   {
+    "id": "b",
+    "text": "Use it to pay dividends.",
+    "why": "Wrong. Paying dividends is possible, but it is not the only use."
+   },
+   {
+    "id": "c",
+    "text": "Use it to make investments.",
+    "why": "Wrong. Investing is possible, but it is not the only use."
+   },
+   {
+    "id": "d",
+    "text": "All of the suggested possibilities.",
+    "why": "Correct. The firm can invest the cash, pay dividends or buy back shares – all three are possible."
+   },
+   {
+    "id": "e",
+    "text": "None of the suggested possibilities.",
+    "why": "Wrong. All three uses are possible, so 'none' cannot be right."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: free cash flow is the cash left after the firm has paid its costs, investments it must make and its interest. The firm can keep it – investing in new projects or saving it as cash – or give it to shareholders, either as dividends or by buying back shares. All three uses are possible. Remember: free cash flow is either reinvested or paid out (dividends or buybacks)."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc14-o",
+  "lecture": "l11",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Question 14 – sources of equity"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "Sources of funding · Folien 13–16"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "What is the most important source for public companies to raise equity capital?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Angel investors.",
+    "why": "Wrong. Angel investors put relatively small amounts into very young private firms."
+   },
+   {
+    "id": "b",
+    "text": "Bond investors.",
+    "why": "Wrong. Bond investors lend money (debt); they do not provide equity."
+   },
+   {
+    "id": "c",
+    "text": "Institutional investors.",
+    "why": "Correct. Pension funds, insurers, mutual funds and endowments buy most of the shares when public companies issue equity."
+   },
+   {
+    "id": "d",
+    "text": "Venture capitalists.",
+    "why": "Wrong. Venture capitalists finance private start-ups before they go public."
+   },
+   {
+    "id": "e",
+    "text": "None of the above.",
+    "why": "Wrong. Institutional investors are the right answer."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "In plain words: when a public company sells new shares (in an IPO or a later offering), most of them are bought by large professional investors – pension funds, insurance companies, mutual funds and university endowments. Angel investors and venture capitalists finance young private start-ups, not listed firms. Bond investors lend money (debt), they don't buy shares. Remember: big public equity issues are bought mostly by institutional investors."
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-05a-o",
+  "lecture": "l9",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 5a – Pernod Ricard"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "MM2 and the value of the interest tax shield · Folien 26–28"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Everything else being equal, and assuming that the risk of the tax shield is the same as that of the loan, what is the impact of the new loan on the firm's value?",
+  "modelAnswer": "Permanent debt, shield as risky as the debt: PV(tax shield) = τ_C × r_D × D / r_D = τ_C × D = 30% × 5bn = EUR 1.5 billion. The loan increases firm value by EUR 1.5 billion (the 2% rate drops out).",
+  "keyPoints": [
+   "Increase in firm value (EUR bn): 1.5 bn"
+  ],
+  "results": [
+   {
+    "label": "Increase in firm value (EUR bn)",
+    "value": 1.5,
+    "unit": "bn",
+    "tol": 0.01
+   }
+  ],
+  "case": "p2-pernod",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Where the value comes from",
+    "why": "Interest is tax-deductible. Every euro of interest lowers the tax bill by τ_C euros – that is the interest tax shield. Everything else stays the same, so the new loan adds the present value of these savings.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Yearly tax shield",
+    "why": "",
+    "lines": [
+     "Interest = 2% × 5bn = 0.1bn per year",
+     "Tax shield = 30% × 0.1bn = 0.03bn per year"
     ],
-    "case": "p2-esg",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Covariance of the sustainable portfolio with the market",
-        "why": "The market is 0.5 S + 0.5 U, so Cov(S, M) = 0.5 × Var(S) + 0.5 × Cov(S, U).",
-        "lines": [
-          "Var(S) = 0.20² = 0.04",
-          "Cov(S, U) = 0.6 × 0.20 × 0.21 = 0.0252",
-          "Cov(S, M) = 0.5 × 0.04 + 0.5 × 0.0252 = 0.0200 + 0.0126 = 0.0326"
-        ]
-      },
-      {
-        "title": "Beta of the sustainable portfolio",
-        "lines": [
-          "β_S = Cov(S, M) / Var(M) = 0.0326 / 0.033625"
-        ],
-        "result": "β_S = 0.9695"
-      },
-      {
-        "title": "CAPM required return",
-        "lines": [
-          "Market risk premium = 14.5% − 3% = 11.5%",
-          "r_S = 3% + 0.9695 × 11.5% = 3% + 11.15%"
-        ],
-        "result": "Required return = 14.15%"
-      },
-      {
-        "title": "Does the CAPM hold?",
-        "why": "The sustainable portfolio only offers 12% < 14.15%: negative alpha (and the unsustainable one a positive alpha). Then the market is not efficient. Same conclusion with Sharpe ratios: unsustainable (17 − 3)/21 = 0.67 > market (14.5 − 3)/18.34 = 0.63.",
-        "result": "No – the market portfolio is not efficient, so the CAPM does not hold"
-      }
+    "result": "EUR 30m of taxes saved every year"
+   },
+   {
+    "title": "Present value",
+    "why": "The bond is perpetual, so the shield is a perpetuity. It is as risky as the loan, so discount it at the loan's rate of 2%.",
+    "lines": [
+     "PV = 0.03bn / 2% = 1.5bn"
     ],
-    "pitfalls": [
-      "Dividing the covariance by Var(S) instead of Var(M)."
+    "result": "PV(tax shield) = EUR 1.5bn"
+   },
+   {
+    "title": "Shortcut for permanent debt",
+    "why": "The interest rate cancels out: PV = τ_C × r_D × D / r_D = τ_C × D.",
+    "lines": [
+     "PV = 30% × 5bn = 1.5bn"
+    ],
+    "result": "The loan raises firm value by EUR 1.5bn"
+   }
+  ],
+  "pitfalls": [
+   "Adding the PV of all interest payments (5bn) – only the tax saved on the interest creates value.",
+   "Counting only one year's shield (EUR 0.03bn) – the debt is permanent, so is the shield.",
+   "Discounting the shield at a different rate (e.g. the cost of equity) although it is as risky as the loan."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-05b-o",
+  "lecture": "l9",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 5b – limits of the tax benefit"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L9",
+    "ref": "Limits to the tax benefit of debt · Folien 55–61"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) Briefly discuss a practical limitation of the tax benefit of debt.",
+  "modelAnswer": "The tax benefit of debt in (a) assumes that the firm can deduct all interest every year at the full corporate tax rate. In practice this is limited:\n1. Limited taxable income: interest only saves taxes if the firm has enough earnings (EBIT) to deduct it from. Once interest exceeds EBIT, extra debt generates no further tax shield in that year (only possibly through loss carry-forwards). In addition, many countries cap interest deductibility, e.g. at 30% of EBITDA (EU interest limitation rule). Since future earnings are uncertain, the expected tax shield is smaller than τ_C × D.\n2. Costs of financial distress: more debt increases the probability of default, with direct costs (legal fees, administration) and indirect costs (lost customers and suppliers, fire sales, underinvestment). These offset the tax benefit at high debt levels (trade-off theory).\n3. Personal taxes: investors pay higher personal taxes on interest income than on equity income, which reduces the effective tax advantage of debt from τ_C to τ*.\nTherefore the EUR 1.5 billion from (a) is an upper bound; the optimal amount of debt balances the tax benefits against these costs.",
+  "keyPoints": [
+   "Interest saves tax only up to EBIT / taxable income (and legal caps such as 30% of EBITDA)",
+   "Also accepted: financial distress costs (trade-off theory)",
+   "Also accepted: personal taxes reduce the advantage to τ*",
+   "So τ_C × D is an upper bound"
+  ],
+  "case": "p2-pernod",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Assumption behind τ_C × D",
+    "why": "The value in (a) assumes the firm can deduct all interest, every year, forever, at a 30% tax rate."
+   },
+   {
+    "title": "Limitation 1: enough taxable income",
+    "why": "Interest reduces taxes only if there is EBIT to deduct it from. Interest above EBIT brings no tax saving that year. Laws also cap deductibility (e.g. 30% of EBITDA in the EU). Because earnings are uncertain, the expected shield is smaller."
+   },
+   {
+    "title": "Limitation 2: financial distress costs",
+    "why": "More debt raises the probability of default. Direct and indirect distress costs reduce firm value and offset the tax shield at high leverage (trade-off theory)."
+   },
+   {
+    "title": "Limitation 3: personal taxes",
+    "why": "Interest income is often taxed more heavily at the personal level than equity income, which lowers the effective tax advantage of debt to τ*."
+   },
+   {
+    "title": "Conclusion",
+    "why": "τ_C × D is an upper bound for the value of the tax shield; in practice firms choose debt where the marginal tax benefit equals the marginal cost."
+   }
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-06a-o",
+  "lecture": "l11",
+  "difficulty": 2,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 6a – Air France-KLM"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "Rights offer · Folien 42–43"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "(a) Assuming perfect capital markets, what will the share price be after the rights issue?",
+  "modelAnswer": "Three new shares at 1.17 for each old share at 4.296:\nP_after = (1 × 4.296 + 3 × 1.17) / 4 = (4.296 + 3.51) / 4 = EUR 1.9515.",
+  "keyPoints": [
+   "Share price after the rights issue (EUR): 1.9515 EUR"
+  ],
+  "results": [
+   {
+    "label": "Share price after the rights issue (EUR)",
+    "value": 1.9515,
+    "unit": "EUR",
+    "tol": 0.001
+   }
+  ],
+  "case": "p2-airfrance",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Look at one block of shares",
+    "why": "Each existing share comes with the right to buy three new shares. So consider one old share plus the three new shares it can buy: after the issue they are four identical shares.",
+    "lines": [],
+    "result": ""
+   },
+   {
+    "title": "Value of the block after the issue",
+    "why": "In perfect markets the old share keeps its value of EUR 4.296, and the firm receives EUR 1.17 for every new share.",
+    "lines": [
+     "1 old share: 4.296",
+     "Cash raised: 3 × 1.17 = 3.51",
+     "Total: 4.296 + 3.51 = 7.806"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Theoretical ex-rights price",
+    "why": "The value is spread over the four shares.",
+    "lines": [
+     "P = (1 × 4.296 + 3 × 1.17) / 4 = 7.806 / 4"
+    ],
+    "result": "Share price after the rights issue = EUR 1.9515"
+   },
+   {
+    "title": "Check for the whole firm",
+    "why": "The same price follows from firm-wide totals.",
+    "lines": [
+     "Shares after = 643m × 4 = 2,572m",
+     "Value = 643m × 4.296 + 643m × 3 × 1.17 = 2,762.3m + 2,256.9m = 5,019.2m",
+     "5,019.2m / 2,572m = 1.9515 ✓"
+    ],
+    "result": ""
+   },
+   {
+    "title": "Why shareholders do not lose",
+    "why": "The price falls a lot, but the right is worth exactly the difference: a shareholder who sells the right gets 4.296 − 1.9515 = 2.3445, and one who exercises pays 3 × 1.17 for shares worth 3 × 1.9515. Either way, wealth stays the same.",
+    "lines": [
+     "Value of the rights per old share = 3 × (1.9515 − 1.17) = 2.3445"
+    ],
+    "result": ""
+   }
+  ],
+  "pitfalls": [
+   "Using 3 old shares for 1 new one – here each existing share gives the right to buy three new shares.",
+   "Averaging the two prices with equal weight ((4.296 + 1.17) / 2 = 2.733) – there are three new shares per old share.",
+   "Concluding that shareholders lose 55% of their wealth – the rights make up for the price drop."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-06b-o",
+  "lecture": "l11",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Altklausur 2022/23",
+    "ref": "Exercise 6b – SEO"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L11",
+    "ref": "The Seasoned Equity Offering · Folien 39–43"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "(b) Define a seasoned equity offering (SEO) in one sentence and briefly describe two types of SEOs.",
+  "modelAnswer": "A seasoned equity offering (SEO) is an issue of new shares by a firm that is already publicly listed (i.e. after its IPO), in order to raise additional equity capital.\nTwo types:\n1. Cash offer: the new shares are offered to all investors in the market (usually via underwriters). New investors can buy them; if the shares are sold below their value, existing shareholders lose because value is transferred to the new buyers.\n2. Rights offer: the new shares are offered only to existing shareholders, in proportion to their current holdings (e.g. one right per share, n rights to buy one new share at a fixed subscription price). Shareholders can exercise or sell their rights. This protects existing shareholders against underpricing: even if the subscription price is low, they keep their share of the firm's value (they receive the value through the rights).\n(SEOs can also be primary – new shares that raise money for the firm – or secondary – existing large shareholders sell their shares, and the firm receives no money.)",
+  "keyPoints": [
+   "SEO: a public firm issues new shares",
+   "Cash offer: to all investors",
+   "Rights offer: only to existing shareholders"
+  ],
+  "case": "p2-airfrance",
+  "paperOnly": true,
+  "steps": [
+   {
+    "title": "Definition",
+    "why": "An SEO is a new issue of shares by a company whose shares are already publicly traded, i.e. after its IPO."
+   },
+   {
+    "title": "Type 1: cash offer",
+    "why": "New shares are sold to any investor, typically through underwriters. If priced too low, value is transferred from existing to new shareholders."
+   },
+   {
+    "title": "Type 2: rights offer",
+    "why": "New shares are offered only to existing shareholders, in proportion to their holdings, at a set subscription price. Rights can be exercised or sold, so existing shareholders are protected against underpricing."
+   },
+   {
+    "title": "Additional distinction",
+    "why": "Primary SEO: new shares, the firm receives the money. Secondary SEO: existing shareholders sell their shares, the firm receives nothing."
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc15-opt",
+  "lecture": "l12",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2022/23",
+    "ref": "Group A · Multiple choice question 15"
+   },
+   {
+    "kind": "slides",
+    "source": "Folien L12",
+    "ref": "Rationale of option strategies · Folie 27"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following positions benefits if the stock price increases?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Long position in a call.",
+    "why": "Wrong. True on its own – a call gains when the price rises – but it is not the only one, so 'all of the above' is better."
+   },
+   {
+    "id": "b",
+    "text": "Short position in a put.",
+    "why": "Wrong. True on its own – the put is not used and you keep the premium – but it is not the only one."
+   },
+   {
+    "id": "c",
+    "text": "A long position in the stock.",
+    "why": "Wrong. True on its own – owning the share gains directly – but it is not the only one."
+   },
+   {
+    "id": "d",
+    "text": "All of the above.",
+    "why": "Correct. Long call, short put and long stock all gain when the price rises."
+   },
+   {
+    "id": "e",
+    "text": "None of the above.",
+    "why": "Wrong. All three positions benefit from a rising price."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "In plain words: ask for each position 'Do I win when the price goes up?' Long call: you have the right to buy at the fixed price K – the higher the market price, the more that right is worth. Short put: you promised to buy at K if the buyer wants to sell; when the price rises, nobody sells to you at K and you keep the premium. Long stock: you own the share, so a higher price is a direct gain. Remember: long call, short put and long stock all bet on rising prices.",
+  "pitfalls": [
+   "Forgetting that a SHORT put is a bet on a rising (or stable) price."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-07-opt",
+  "lecture": "l12",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2022/23",
+    "ref": "Group A · Exercise 7 – short call"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Assume you have shorted (sold) a call option on the stock of a company with a strike or exercise price of EUR 10. The option will expire in exactly six months' time. Draw your payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 5, EUR 15 and EUR 20 at expiration.)",
+  "modelAnswer": "Payoff of a short call = −max(S_T − 10; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nFlat at 0 from S_T = 0 up to the strike 10 (the call is not exercised), then falling with slope −1 without a floor: −5 at 15, −10 at 20.\nThe six months to maturity do not change the payoff at expiration.",
+  "keyPoints": [
+   "Payoff at EUR 5 (EUR): 0 EUR",
+   "Payoff at EUR 15 (EUR): -5 EUR",
+   "Payoff at EUR 20 (EUR): -10 EUR"
+  ],
+  "results": [
+   {
+    "label": "Payoff at EUR 5 (EUR)",
+    "value": 0,
+    "unit": "EUR"
+   },
+   {
+    "label": "Payoff at EUR 15 (EUR)",
+    "value": -5,
+    "unit": "EUR"
+   },
+   {
+    "label": "Payoff at EUR 20 (EUR)",
+    "value": -10,
+    "unit": "EUR"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Payoff function",
+    "lines": [
+     "−max(S_T − 10; 0)"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-04a",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 3a – ESCP Corporation"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Is your broker right? Support your answer with ESCP's beta, its required return and its alpha.",
-    "modelAnswer": "β = 0 × 10%/20% = 0 → required return = 2%. ESCP offers 5% → α = +3%: adding a small position raises the Sharpe ratio of your portfolio, so the broker is right – even though ESCP's return is far below the market's.",
-    "keyPoints": [
-      "Beta: 0",
-      "Required return: 2 %",
-      "Alpha: 3 %"
-    ],
-    "results": [
-      {
-        "label": "Beta",
-        "value": 0,
-        "unit": "",
-        "tol": 0.005
-      },
-      {
-        "label": "Required return",
-        "value": 2.0,
-        "unit": "%"
-      },
-      {
-        "label": "Alpha",
-        "value": 3.0,
-        "unit": "%"
-      }
-    ],
-    "case": "p2-broker",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Beta of ESCP",
-        "why": "Zero correlation with the market → beta = 0.",
-        "lines": [
-          "β = ρ × σ_ESCP / σ_M = 0 × 10% / 20%"
-        ],
-        "result": "Beta = 0"
-      },
-      {
-        "title": "Required return",
-        "lines": [
-          "r = 2% + 0 × (14% − 2%)"
-        ],
-        "result": "Required return = 2.00%"
-      },
-      {
-        "title": "Alpha",
-        "lines": [
-          "α = 5% − 2%"
-        ],
-        "result": "Alpha = +3.00%"
-      },
-      {
-        "title": "Is the broker right?",
-        "why": "Yes. With a positive alpha, adding a small position of ESCP raises the Sharpe ratio of your portfolio. Its low return compared with the market (5% vs 14%) is irrelevant – it adds no market risk."
-      }
-    ],
-    "pitfalls": [
-      "Rejecting ESCP because 5% < 14%."
+   },
+   {
+    "title": "Points of the graph",
+    "table": {
+     "head": [
+      "Stock price at expiration",
+      "0",
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "rows": [
+      [
+       "Payoff (EUR)",
+       "0",
+       "0",
+       "0",
+       "−5",
+       "−10"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Drawing",
+    "why": "Kink at K = 10: flat at 0 to the left, slope −1 to the right (unlimited loss)."
+   }
+  ],
+  "pitfalls": [
+   "Drawing the long call (rising line) instead of the short call.",
+   "Putting the kink somewhere other than the strike."
+  ],
+  "paperOnly": true
+ },
+ {
+  "type": "mc",
+  "id": "cf-p2-mc15-optb",
+  "lecture": "l12",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Question 15 – positions that gain when the price falls"
+   }
+  ],
+  "single": true,
+  "paperOnly": true,
+  "prompt": "Which of the following positions benefits if the stock price decreases?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Long position in a call.",
+    "why": "Wrong. A call is the right to BUY at K – it gains when the price rises, not when it falls."
+   },
+   {
+    "id": "b",
+    "text": "Short position in a put.",
+    "why": "Wrong. The put writer must buy the share at K even when it is worth less – a falling price is a loss."
+   },
+   {
+    "id": "c",
+    "text": "A long position in the stock.",
+    "why": "Wrong. If you own the share, a falling price is a direct loss."
+   },
+   {
+    "id": "d",
+    "text": "All of the above.",
+    "why": "Wrong. None of the three positions gains from a falling price."
+   },
+   {
+    "id": "e",
+    "text": "None of the above.",
+    "why": "Correct. All three positions lose when the price falls. The winners would be a long put, a short call or short stock – not listed here."
+   }
+  ],
+  "correct": [
+   "e"
+  ],
+  "explanation": "In plain words: all three listed positions are bets on a RISING price, so they all lose when the price falls. Long call: the right to buy at K is worth less. Short put: you must buy at K although the share is now worth less. Long stock: your share loses value. Positions that win from a falling price would be a long put, a short call or a short sale of the stock – none of them is offered. Remember: to profit from a falling price you need a long put, short call or short stock.",
+  "pitfalls": [
+   "Thinking a short put gains when the price falls: the put HOLDER gains, the writer loses."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p2-07-optb",
+  "lecture": "l12",
+  "difficulty": 1,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock-Klausur 2022/23",
+    "ref": "Exercise 7 – short put"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Assume you have shorted (sold) a put option on the stock of a company with a strike or exercise price of EUR 15. The option will expire in exactly two years' time. Draw your payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 0, EUR 10 and EUR 20 at expiration.)",
+  "modelAnswer": "Payoff of a short put = −max(15 − S_T; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nThe line starts at (0, −15), rises with slope +1 to (15, 0) and stays flat at 0 above the strike: −5 at 10, 0 at 20. The worst case is −15 (= −K).",
+  "keyPoints": [
+   "Payoff at EUR 0 (EUR): -15 EUR",
+   "Payoff at EUR 10 (EUR): -5 EUR",
+   "Payoff at EUR 20 (EUR): 0 EUR"
+  ],
+  "results": [
+   {
+    "label": "Payoff at EUR 0 (EUR)",
+    "value": -15,
+    "unit": "EUR"
+   },
+   {
+    "label": "Payoff at EUR 10 (EUR)",
+    "value": -5,
+    "unit": "EUR"
+   },
+   {
+    "label": "Payoff at EUR 20 (EUR)",
+    "value": 0,
+    "unit": "EUR"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Payoff function",
+    "lines": [
+     "−max(15 − S_T; 0)"
     ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-04b",
-    "lecture": "l4",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 3b – SML and CML"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "(b) What can you conclude about the valuation of ESCP (over-, under- or correctly valued)? Is it above or below the SML? Above or below the CML?",
-    "modelAnswer": "ESCP is undervalued: its expected return (5%) exceeds its required return (2%), so it lies above the SML (positive alpha). On the CML, a portfolio with 10% volatility earns 2% + (12%/20%) × 10% = 8% > 5%, so ESCP lies below the CML – like any single stock, its volatility is idiosyncratic risk that is not rewarded.",
-    "keyPoints": [
-      "Undervalued (positive alpha)",
-      "Above the SML",
-      "Below the CML (8% for 10% volatility)",
-      "Its risk is idiosyncratic, not rewarded"
-    ],
-    "case": "p2-broker",
-    "paperOnly": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-05a",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 4a – Music Star & Co."
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) What is the asset (unlevered) beta of the private firm?",
-    "modelAnswer": "β_U = E/(D + E) × β_E for each comparable:\nMusic Star: 50/150 × 1.2 = 0.4000\nVirtuoso Instruments: 200/275 × 0.8 = 0.5818\nVivaMo: 110/120 × 0.6 = 0.5500\nAverage = 0.5106.",
-    "keyPoints": [
-      "Asset beta: 0.510606"
-    ],
-    "results": [
-      {
-        "label": "Asset beta",
-        "value": 0.510606,
-        "unit": "",
-        "tol": 0.005
-      }
-    ],
-    "case": "p2-music",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Why unlever first",
-        "why": "The comparables have very different leverage (Music Star D/E = 2, VivaMo D/E = 0.09). Leverage raises the equity beta, so the equity betas mix business risk and financial risk. The asset beta keeps only the business risk.",
-        "lines": [],
-        "result": ""
-      },
-      {
-        "title": "The formula",
-        "why": "No taxes and zero debt betas: the asset beta is the equity beta weighted with the equity share of firm value.",
-        "lines": [
-          "β_U = E/(D + E) × β_E + D/(D + E) × β_D",
-          "β_D = 0 → β_U = E/(D + E) × β_E"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Unlever each comparable",
-        "why": "Use the debt and equity values from the table.",
-        "lines": [
-          "Music Star: 50 / (100 + 50) × 1.20 = 0.3333 × 1.20 = 0.4000",
-          "Virtuoso: 200 / (75 + 200) × 0.80 = 0.7273 × 0.80 = 0.5818",
-          "VivaMo: 110 / (10 + 110) × 0.60 = 0.9167 × 0.60 = 0.5500"
-        ],
-        "table": {
-          "head": [
-            "Firm",
-            "β_E",
-            "D",
-            "E",
-            "E/(D + E)",
-            "β_U"
-          ],
-          "rows": [
-            [
-              "Music Star",
-              "1.20",
-              "100",
-              "50",
-              "0.3333",
-              "0.4000"
-            ],
-            [
-              "Virtuoso Instruments",
-              "0.80",
-              "75",
-              "200",
-              "0.7273",
-              "0.5818"
-            ],
-            [
-              "VivaMo",
-              "0.60",
-              "10",
-              "110",
-              "0.9167",
-              "0.5500"
-            ]
-          ]
-        },
-        "result": ""
-      },
-      {
-        "title": "Average asset beta",
-        "why": "The private firm is in the same business, so its asset beta is estimated as the average of the comparables' asset betas.",
-        "lines": [
-          "(0.4000 + 0.5818 + 0.5500) / 3 = 1.5318 / 3"
-        ],
-        "result": "Asset beta = 0.5106"
-      }
-    ],
-    "pitfalls": [
-      "Averaging the equity betas (0.87) – the firms have very different leverage.",
-      "Using D/(D + E) instead of E/(D + E) as the multiplier.",
-      "Unlevering with the private firm's D/E of 1 – each comparable is unlevered with its own debt and equity."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-05b",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 4b – equity beta"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(b) Take the private firm's asset beta from (a) (the average unlevered beta of the three comparable firms). What is the private firm's equity beta at its debt-to-equity ratio of 1?",
-    "modelAnswer": "β_E = β_U (1 + D/E) = 0.5106 × 2 = 1.0212.",
-    "keyPoints": [
-      "Equity beta: 1.02121"
-    ],
-    "results": [
-      {
-        "label": "Equity beta",
-        "value": 1.021212,
-        "unit": "",
-        "tol": 0.01
-      }
-    ],
-    "case": "p2-music",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Asset beta from part (a)",
-        "why": "The asset beta is the risk of the business. Now add back the financial risk of the private firm's own leverage.",
-        "lines": [
-          "β_U = 0.5106"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Relevering formula",
-        "why": "With zero debt beta, all the business risk is carried by the equity. The less equity there is per unit of assets, the riskier it becomes: β_E = β_U × V/E = β_U × (1 + D/E).",
-        "lines": [
-          "β_E = β_U × (1 + D/E)"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Plug in D/E = 1",
-        "why": "A D/E of 1 means half of the firm is financed with debt, so the equity carries the business risk on half the capital – its beta doubles.",
-        "lines": [
-          "β_E = 0.5106 × (1 + 1) = 0.5106 × 2"
-        ],
-        "result": "Equity beta = 1.0212"
-      }
-    ],
-    "pitfalls": [
-      "Using D/V = 0.5 in place of D/E = 1 (gives 0.766).",
-      "Dividing by (1 + D/E) as when unlevering (gives 0.255) – relevering must raise the beta.",
-      "Averaging the comparables' equity betas instead of relevering the asset beta."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-06a",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 5a – Zeta and Omicron"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) According to MM Proposition I, what are the equity value and the stock price of Omicron?",
-    "modelAnswer": "V_U = 10m × 22 = 220m = V_L → E = 220 − 60 = 160m → price = 160/20 = EUR 8.",
-    "keyPoints": [
-      "Equity value (EUR m): 160 m",
-      "Share price (EUR): 8 EUR"
-    ],
-    "results": [
-      {
-        "label": "Equity value (EUR m)",
-        "value": 160,
-        "unit": "m",
-        "tol": 0.05
-      },
-      {
-        "label": "Share price (EUR)",
-        "value": 8,
-        "unit": "EUR",
-        "tol": 0.01
-      }
-    ],
-    "case": "p2-zeta",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Value of Zeta (unlevered)",
-        "lines": [
-          "V_U = 10m × EUR 22 = EUR 220m"
-        ]
-      },
-      {
-        "title": "MM proposition I",
-        "lines": [
-          "V_L = V_U = 220m"
-        ]
-      },
-      {
-        "title": "Equity of Omicron",
-        "lines": [
-          "E = 220 − 60"
-        ],
-        "result": "Equity value = EUR 160m"
-      },
-      {
-        "title": "Share price of Omicron",
-        "lines": [
-          "160m / 20m shares"
-        ],
-        "result": "Share price = EUR 8"
-      }
-    ],
-    "pitfalls": [
-      "Using Zeta's share price (EUR 22) for Omicron."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-06b",
-    "lecture": "l7",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 5b – arbitrage"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "(b) Suppose Omicron stock currently trades at EUR 11 per share. What arbitrage opportunity is available? Which assumptions are necessary to exploit it?",
-    "modelAnswer": "At EUR 11, E = 220m and V_L = 280m > V_U = 220m: Omicron is overpriced. Sell Omicron's shares short and create the same levered position with homemade leverage: buy Zeta shares and borrow – e.g. per 1%: sell Omicron shares for 2.2m, buy 1% of Zeta for 2.2m and borrow 0.6m → +0.6m today with identical future cash flows. Required: investors can borrow at the same rate as the firm, short selling is allowed, no transaction costs or taxes (perfect capital markets).",
-    "keyPoints": [
-      "V_L = 280 > V_U = 220 → Omicron overpriced",
-      "Short Omicron, buy Zeta and borrow (homemade leverage)",
-      "Riskless profit today",
-      "Borrowing at the firm's rate, short sales, no frictions"
-    ],
-    "case": "p2-zeta",
-    "paperOnly": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-07",
-    "lecture": "l8",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 4 – Mast-Jägermeister"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Mast-Jägermeister SE has common stock worth EUR 200 million and debt worth EUR 100 million. Investors expect a 15% return on the stock and a 6% return on the debt. Assume perfect capital markets. (a) MJ issues EUR 100 million of new stock to buy back all its debt: what is its cost of equity afterwards? (b) Instead, MJ issues EUR 50 million of new debt (same risk) to repurchase shares: what is its cost of equity afterwards?",
-    "modelAnswer": "r_U = 2/3 × 15% + 1/3 × 6% = 12%.\n(a) All equity → r_E = r_U = 12%.\n(b) D = 150, E = 150 → r_E = 12% + 1 × (12% − 6%) = 18%.",
-    "keyPoints": [
-      "(a) Cost of equity: 12 %",
-      "(b) Cost of equity: 18 %"
-    ],
-    "results": [
-      {
-        "label": "(a) Cost of equity",
-        "value": 12.0,
-        "unit": "%"
-      },
-      {
-        "label": "(b) Cost of equity",
-        "value": 18.0,
-        "unit": "%"
-      }
-    ],
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Unlevered cost of capital",
-        "lines": [
-          "V = 200 + 100 = 300",
-          "r_U = (200/300) × 15% + (100/300) × 6%",
-          "r_U = 10% + 2%"
-        ],
-        "result": "r_U = 12.00%"
-      },
-      {
-        "title": "(a) All equity",
-        "why": "Without debt, equity holders bear exactly the asset risk.",
-        "result": "(a) r_E = r_U = 12.00%"
-      },
-      {
-        "title": "(b) New capital structure",
-        "lines": [
-          "D = 100 + 50 = 150",
-          "E = 200 − 50 = 150",
-          "D/E = 1"
-        ]
-      },
-      {
-        "title": "(b) MM II",
-        "lines": [
-          "r_E = r_U + (D/E) × (r_U − r_D)",
-          "r_E = 12% + 1 × (12% − 6%) = 12% + 6%"
-        ],
-        "result": "(b) r_E = 18.00%"
-      }
-    ],
-    "pitfalls": [
-      "Starting MM II from the old r_E (15%) instead of r_U (12%)."
-    ]
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc12-o",
-    "lecture": "l9",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Question 12 – taxes and firm value"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "MM2: debt, tax, and firm value · Folien 23–28"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Select the option below that correctly completes the dots in the following sentence: “With corporate taxes and without bankruptcy costs, the value of a company . . . as the debt-to-equity ratio increases.”",
-    "options": [
-      {
-        "id": "a",
-        "text": "increases",
-        "why": "Correct. More debt → more interest → more tax saved. With no bankruptcy costs to offset it, firm value rises."
-      },
-      {
-        "id": "b",
-        "text": "decreases",
-        "why": "Wrong. Value would only fall if the costs of debt (e.g. bankruptcy costs) were larger than the tax saving – but these costs are excluded here."
-      },
-      {
-        "id": "c",
-        "text": "remains constant",
-        "why": "Wrong. Constant value is the result in a perfect market WITHOUT taxes. With taxes, debt saves money and adds value."
-      },
-      {
-        "id": "d",
-        "text": "None of the suggested options is correct.",
-        "why": "Wrong. 'Increases' is correct."
-      }
-    ],
-    "correct": [
-      "a"
-    ],
-    "explanation": "In plain words: interest is deducted before taxes are calculated, so a firm with debt pays less tax. Each year it saves 'tax rate × interest' – the interest tax shield. That saving is extra money for investors, so it adds to firm value: V_L = V_U + PV(tax shield). Usually more debt also raises the risk of bankruptcy, which costs money – but here bankruptcy costs are excluded. So nothing offsets the tax saving and value keeps rising with more debt. Remember: taxes alone favor debt; bankruptcy costs are what hold it back."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc13-o",
-    "lecture": "l10",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Question 13 – uses of free cash flow"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L10",
-        "ref": "Uses of free cash flow · Folien 16–17"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "What options does a firm have to spend its free cash flow (after it has satisfied all interest obligations)?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Use it to repurchase shares.",
-        "why": "Wrong. Buying back shares is possible, but it is not the only use – so 'all of the above' is the better answer."
-      },
-      {
-        "id": "b",
-        "text": "Use it to pay dividends.",
-        "why": "Wrong. Paying dividends is possible, but it is not the only use."
-      },
-      {
-        "id": "c",
-        "text": "Use it to make investments.",
-        "why": "Wrong. Investing is possible, but it is not the only use."
-      },
-      {
-        "id": "d",
-        "text": "All of the suggested possibilities.",
-        "why": "Correct. The firm can invest the cash, pay dividends or buy back shares – all three are possible."
-      },
-      {
-        "id": "e",
-        "text": "None of the suggested possibilities.",
-        "why": "Wrong. All three uses are possible, so 'none' cannot be right."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: free cash flow is the cash left after the firm has paid its costs, investments it must make and its interest. The firm can keep it – investing in new projects or saving it as cash – or give it to shareholders, either as dividends or by buying back shares. All three uses are possible. Remember: free cash flow is either reinvested or paid out (dividends or buybacks)."
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc14-o",
-    "lecture": "l11",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Question 14 – sources of equity"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L11",
-        "ref": "Sources of funding · Folien 13–16"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "What is the most important source for public companies to raise equity capital?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Angel investors.",
-        "why": "Wrong. Angel investors put relatively small amounts into very young private firms."
-      },
-      {
-        "id": "b",
-        "text": "Bond investors.",
-        "why": "Wrong. Bond investors lend money (debt); they do not provide equity."
-      },
-      {
-        "id": "c",
-        "text": "Institutional investors.",
-        "why": "Correct. Pension funds, insurers, mutual funds and endowments buy most of the shares when public companies issue equity."
-      },
-      {
-        "id": "d",
-        "text": "Venture capitalists.",
-        "why": "Wrong. Venture capitalists finance private start-ups before they go public."
-      },
-      {
-        "id": "e",
-        "text": "None of the above.",
-        "why": "Wrong. Institutional investors are the right answer."
-      }
-    ],
-    "correct": [
-      "c"
-    ],
-    "explanation": "In plain words: when a public company sells new shares (in an IPO or a later offering), most of them are bought by large professional investors – pension funds, insurance companies, mutual funds and university endowments. Angel investors and venture capitalists finance young private start-ups, not listed firms. Bond investors lend money (debt), they don't buy shares. Remember: big public equity issues are bought mostly by institutional investors."
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-05a-o",
-    "lecture": "l9",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 5a – Pernod Ricard"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "MM2 and the value of the interest tax shield · Folien 26–28"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Everything else being equal, and assuming that the risk of the tax shield is the same as that of the loan, what is the impact of the new loan on the firm's value?",
-    "modelAnswer": "Permanent debt, shield as risky as the debt: PV(tax shield) = τ_C × r_D × D / r_D = τ_C × D = 30% × 5bn = EUR 1.5 billion. The loan increases firm value by EUR 1.5 billion (the 2% rate drops out).",
-    "keyPoints": [
-      "Increase in firm value (EUR bn): 1.5 bn"
-    ],
-    "results": [
-      {
-        "label": "Increase in firm value (EUR bn)",
-        "value": 1.5,
-        "unit": "bn",
-        "tol": 0.01
-      }
-    ],
-    "case": "p2-pernod",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Where the value comes from",
-        "why": "Interest is tax-deductible. Every euro of interest lowers the tax bill by τ_C euros – that is the interest tax shield. Everything else stays the same, so the new loan adds the present value of these savings.",
-        "lines": [],
-        "result": ""
-      },
-      {
-        "title": "Yearly tax shield",
-        "why": "",
-        "lines": [
-          "Interest = 2% × 5bn = 0.1bn per year",
-          "Tax shield = 30% × 0.1bn = 0.03bn per year"
-        ],
-        "result": "EUR 30m of taxes saved every year"
-      },
-      {
-        "title": "Present value",
-        "why": "The bond is perpetual, so the shield is a perpetuity. It is as risky as the loan, so discount it at the loan's rate of 2%.",
-        "lines": [
-          "PV = 0.03bn / 2% = 1.5bn"
-        ],
-        "result": "PV(tax shield) = EUR 1.5bn"
-      },
-      {
-        "title": "Shortcut for permanent debt",
-        "why": "The interest rate cancels out: PV = τ_C × r_D × D / r_D = τ_C × D.",
-        "lines": [
-          "PV = 30% × 5bn = 1.5bn"
-        ],
-        "result": "The loan raises firm value by EUR 1.5bn"
-      }
-    ],
-    "pitfalls": [
-      "Adding the PV of all interest payments (5bn) – only the tax saved on the interest creates value.",
-      "Counting only one year's shield (EUR 0.03bn) – the debt is permanent, so is the shield.",
-      "Discounting the shield at a different rate (e.g. the cost of equity) although it is as risky as the loan."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-05b-o",
-    "lecture": "l9",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 5b – limits of the tax benefit"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L9",
-        "ref": "Limits to the tax benefit of debt · Folien 55–61"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "(b) Briefly discuss a practical limitation of the tax benefit of debt.",
-    "modelAnswer": "Firms can use interest to reduce the tax payable only if they generate sufficient earnings: the tax benefit of interest is limited by EBIT (and by legal caps such as 30% of EBITDA). Other limits: costs of financial distress / bankruptcy, agency costs, and personal taxes on interest income, which reduce the effective tax advantage to τ*.",
-    "keyPoints": [
-      "Interest saves tax only up to EBIT / taxable income (and legal caps)",
-      "Also accepted: financial distress costs, agency costs, personal taxes (τ*)"
-    ],
-    "case": "p2-pernod",
-    "paperOnly": true
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-06a-o",
-    "lecture": "l11",
-    "difficulty": 2,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 6a – Air France-KLM"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L11",
-        "ref": "Rights offer · Folien 42–43"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "(a) Assuming perfect capital markets, what will the share price be after the rights issue?",
-    "modelAnswer": "Three new shares at 1.17 for each old share at 4.296:\nP_after = (1 × 4.296 + 3 × 1.17) / 4 = (4.296 + 3.51) / 4 = EUR 1.9515.",
-    "keyPoints": [
-      "Share price after the rights issue (EUR): 1.9515 EUR"
-    ],
-    "results": [
-      {
-        "label": "Share price after the rights issue (EUR)",
-        "value": 1.9515,
-        "unit": "EUR",
-        "tol": 0.001
-      }
-    ],
-    "case": "p2-airfrance",
-    "paperOnly": true,
-    "steps": [
-      {
-        "title": "Look at one block of shares",
-        "why": "Each existing share comes with the right to buy three new shares. So consider one old share plus the three new shares it can buy: after the issue they are four identical shares.",
-        "lines": [],
-        "result": ""
-      },
-      {
-        "title": "Value of the block after the issue",
-        "why": "In perfect markets the old share keeps its value of EUR 4.296, and the firm receives EUR 1.17 for every new share.",
-        "lines": [
-          "1 old share: 4.296",
-          "Cash raised: 3 × 1.17 = 3.51",
-          "Total: 4.296 + 3.51 = 7.806"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Theoretical ex-rights price",
-        "why": "The value is spread over the four shares.",
-        "lines": [
-          "P = (1 × 4.296 + 3 × 1.17) / 4 = 7.806 / 4"
-        ],
-        "result": "Share price after the rights issue = EUR 1.9515"
-      },
-      {
-        "title": "Check for the whole firm",
-        "why": "The same price follows from firm-wide totals.",
-        "lines": [
-          "Shares after = 643m × 4 = 2,572m",
-          "Value = 643m × 4.296 + 643m × 3 × 1.17 = 2,762.3m + 2,256.9m = 5,019.2m",
-          "5,019.2m / 2,572m = 1.9515 ✓"
-        ],
-        "result": ""
-      },
-      {
-        "title": "Why shareholders do not lose",
-        "why": "The price falls a lot, but the right is worth exactly the difference: a shareholder who sells the right gets 4.296 − 1.9515 = 2.3445, and one who exercises pays 3 × 1.17 for shares worth 3 × 1.9515. Either way, wealth stays the same.",
-        "lines": [
-          "Value of the rights per old share = 3 × (1.9515 − 1.17) = 2.3445"
-        ],
-        "result": ""
-      }
-    ],
-    "pitfalls": [
-      "Using 3 old shares for 1 new one – here each existing share gives the right to buy three new shares.",
-      "Averaging the two prices with equal weight ((4.296 + 1.17) / 2 = 2.733) – there are three new shares per old share.",
-      "Concluding that shareholders lose 55% of their wealth – the rights make up for the price drop."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-06b-o",
-    "lecture": "l11",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Altklausur 2022/23",
-        "ref": "Exercise 6b – SEO"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L11",
-        "ref": "The Seasoned Equity Offering · Folien 39–43"
-      }
-    ],
-    "verb": "explain",
-    "prompt": "(b) Define a seasoned equity offering (SEO) in one sentence and briefly describe two types of SEOs.",
-    "modelAnswer": "An SEO is an issue of new shares by a firm that is already publicly traded. Two types: (1) cash offer – the new shares are offered to all investors; (2) rights offer – the new shares are offered only to existing shareholders (protecting them from underpricing and wealth transfers).",
-    "keyPoints": [
-      "SEO: a public firm issues new shares",
-      "Cash offer: to all investors",
-      "Rights offer: only to existing shareholders"
-    ],
-    "case": "p2-airfrance",
-    "paperOnly": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc15-opt",
-    "lecture": "l12",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Final exam 2022/23",
-        "ref": "Group A · Multiple choice question 15"
-      },
-      {
-        "kind": "slides",
-        "source": "Folien L12",
-        "ref": "Rationale of option strategies · Folie 27"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following positions benefits if the stock price increases?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Long position in a call.",
-        "why": "Wrong. True on its own – a call gains when the price rises – but it is not the only one, so 'all of the above' is better."
-      },
-      {
-        "id": "b",
-        "text": "Short position in a put.",
-        "why": "Wrong. True on its own – the put is not used and you keep the premium – but it is not the only one."
-      },
-      {
-        "id": "c",
-        "text": "A long position in the stock.",
-        "why": "Wrong. True on its own – owning the share gains directly – but it is not the only one."
-      },
-      {
-        "id": "d",
-        "text": "All of the above.",
-        "why": "Correct. Long call, short put and long stock all gain when the price rises."
-      },
-      {
-        "id": "e",
-        "text": "None of the above.",
-        "why": "Wrong. All three positions benefit from a rising price."
-      }
-    ],
-    "correct": [
-      "d"
-    ],
-    "explanation": "In plain words: ask for each position 'Do I win when the price goes up?' Long call: you have the right to buy at the fixed price K – the higher the market price, the more that right is worth. Short put: you promised to buy at K if the buyer wants to sell; when the price rises, nobody sells to you at K and you keep the premium. Long stock: you own the share, so a higher price is a direct gain. Remember: long call, short put and long stock all bet on rising prices.",
-    "pitfalls": [
-      "Forgetting that a SHORT put is a bet on a rising (or stable) price."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-07-opt",
-    "lecture": "l12",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Final exam 2022/23",
-        "ref": "Group A · Exercise 7 – short call"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Assume you have shorted (sold) a call option on the stock of a company with a strike or exercise price of EUR 10. The option will expire in exactly six months' time. Draw your payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 5, EUR 15 and EUR 20 at expiration.)",
-    "modelAnswer": "Payoff of a short call = −max(S_T − 10; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nFlat at 0 from S_T = 0 up to the strike 10 (the call is not exercised), then falling with slope −1 without a floor: −5 at 15, −10 at 20.\nThe six months to maturity do not change the payoff at expiration.",
-    "keyPoints": [
-      "Payoff at EUR 5 (EUR): 0 EUR",
-      "Payoff at EUR 15 (EUR): -5 EUR",
-      "Payoff at EUR 20 (EUR): -10 EUR"
-    ],
-    "results": [
-      {
-        "label": "Payoff at EUR 5 (EUR)",
-        "value": 0,
-        "unit": "EUR"
-      },
-      {
-        "label": "Payoff at EUR 15 (EUR)",
-        "value": -5,
-        "unit": "EUR"
-      },
-      {
-        "label": "Payoff at EUR 20 (EUR)",
-        "value": -10,
-        "unit": "EUR"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Payoff function",
-        "lines": [
-          "−max(S_T − 10; 0)"
-        ]
-      },
-      {
-        "title": "Points of the graph",
-        "table": {
-          "head": [
-            "Stock price at expiration",
-            "0",
-            "5",
-            "10",
-            "15",
-            "20"
-          ],
-          "rows": [
-            [
-              "Payoff (EUR)",
-              "0",
-              "0",
-              "0",
-              "−5",
-              "−10"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "Drawing",
-        "why": "Kink at K = 10: flat at 0 to the left, slope −1 to the right (unlimited loss)."
-      }
-    ],
-    "pitfalls": [
-      "Drawing the long call (rising line) instead of the short call.",
-      "Putting the kink somewhere other than the strike."
-    ],
-    "paperOnly": true
-  },
-  {
-    "type": "mc",
-    "id": "cf-p2-mc15-optb",
-    "lecture": "l12",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Question 15 – positions that gain when the price falls"
-      }
-    ],
-    "single": true,
-    "paperOnly": true,
-    "prompt": "Which of the following positions benefits if the stock price decreases?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Long position in a call.",
-        "why": "Wrong. A call is the right to BUY at K – it gains when the price rises, not when it falls."
-      },
-      {
-        "id": "b",
-        "text": "Short position in a put.",
-        "why": "Wrong. The put writer must buy the share at K even when it is worth less – a falling price is a loss."
-      },
-      {
-        "id": "c",
-        "text": "A long position in the stock.",
-        "why": "Wrong. If you own the share, a falling price is a direct loss."
-      },
-      {
-        "id": "d",
-        "text": "All of the above.",
-        "why": "Wrong. None of the three positions gains from a falling price."
-      },
-      {
-        "id": "e",
-        "text": "None of the above.",
-        "why": "Correct. All three positions lose when the price falls. The winners would be a long put, a short call or short stock – not listed here."
-      }
-    ],
-    "correct": [
-      "e"
-    ],
-    "explanation": "In plain words: all three listed positions are bets on a RISING price, so they all lose when the price falls. Long call: the right to buy at K is worth less. Short put: you must buy at K although the share is now worth less. Long stock: your share loses value. Positions that win from a falling price would be a long put, a short call or a short sale of the stock – none of them is offered. Remember: to profit from a falling price you need a long put, short call or short stock.",
-    "pitfalls": [
-      "Thinking a short put gains when the price falls: the put HOLDER gains, the writer loses."
-    ]
-  },
-  {
-    "type": "short",
-    "id": "cf-p2-07-optb",
-    "lecture": "l12",
-    "difficulty": 1,
-    "basis": [
-      {
-        "kind": "exam",
-        "source": "Mock-Klausur 2022/23",
-        "ref": "Exercise 7 – short put"
-      }
-    ],
-    "verb": "calculate",
-    "prompt": "Assume you have shorted (sold) a put option on the stock of a company with a strike or exercise price of EUR 15. The option will expire in exactly two years' time. Draw your payoff at expiration as a function of the stock price at expiration. Label the axes. (In the app: give the payoff at a stock price of EUR 0, EUR 10 and EUR 20 at expiration.)",
-    "modelAnswer": "Payoff of a short put = −max(15 − S_T; 0).\nAxes: x = stock price at expiration (EUR), y = payoff at expiration (EUR).\nThe line starts at (0, −15), rises with slope +1 to (15, 0) and stays flat at 0 above the strike: −5 at 10, 0 at 20. The worst case is −15 (= −K).",
-    "keyPoints": [
-      "Payoff at EUR 0 (EUR): -15 EUR",
-      "Payoff at EUR 10 (EUR): -5 EUR",
-      "Payoff at EUR 20 (EUR): 0 EUR"
-    ],
-    "results": [
-      {
-        "label": "Payoff at EUR 0 (EUR)",
-        "value": -15,
-        "unit": "EUR"
-      },
-      {
-        "label": "Payoff at EUR 10 (EUR)",
-        "value": -5,
-        "unit": "EUR"
-      },
-      {
-        "label": "Payoff at EUR 20 (EUR)",
-        "value": 0,
-        "unit": "EUR"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Payoff function",
-        "lines": [
-          "−max(15 − S_T; 0)"
-        ]
-      },
-      {
-        "title": "Points of the graph",
-        "table": {
-          "head": [
-            "Stock price at expiration",
-            "0",
-            "5",
-            "10",
-            "15",
-            "20"
-          ],
-          "rows": [
-            [
-              "Payoff (EUR)",
-              "−15",
-              "−10",
-              "−5",
-              "0",
-              "0"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "Drawing",
-        "why": "Kink at K = 15: slope +1 to the left (from −15 at S_T = 0), flat at 0 to the right."
-      }
-    ],
-    "pitfalls": [
-      "Drawing the long put (falling line above zero).",
-      "Letting the line go below −15: the stock price cannot be negative."
-    ],
-    "paperOnly": true
-  }
+   },
+   {
+    "title": "Points of the graph",
+    "table": {
+     "head": [
+      "Stock price at expiration",
+      "0",
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "rows": [
+      [
+       "Payoff (EUR)",
+       "−15",
+       "−10",
+       "−5",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Drawing",
+    "why": "Kink at K = 15: slope +1 to the left (from −15 at S_T = 0), flat at 0 to the right."
+   }
+  ],
+  "pitfalls": [
+   "Drawing the long put (falling line above zero).",
+   "Letting the line go below −15: the stock price cannot be negative."
+  ],
+  "paperOnly": true
+ }
 ]
