@@ -15,7 +15,8 @@ const paper = PaperSchema.parse({
 });
 
 const NOW = 1_000_000_000;
-const exam = (finishedAt: number, results: Record<string, boolean | null>): ExamRecord => ({
+/** standardmäßig eine andere Klausur, die Aufgaben mit „p“ teilt */
+const exam = (finishedAt: number, results: Record<string, boolean | null>, extra: Partial<ExamRecord> = {}): ExamRecord => ({
   id: "e",
   subjectId: "s",
   finishedAt,
@@ -26,8 +27,13 @@ const exam = (finishedAt: number, results: Record<string, boolean | null>): Exam
   results,
   partial: {},
   shortGrades: {},
-  paper: "p",
+  paper: "other",
+  ...extra,
 });
+
+const points = { a: 1, b: 1, c: 4, d: 4 };
+const written = (at: number, results: Record<string, boolean | null>, extra: Partial<ExamRecord> = {}) =>
+  exam(at, results, { id: `e${at}`, paper: "p", points, ...extra });
 
 describe("Einschätzung einer Probeklausur", () => {
   it("gibt ohne bearbeitete Aufgabe keine Stufe, rechnet offene Aufgaben aber vorsichtig", () => {
@@ -71,6 +77,31 @@ describe("Einschätzung einer Probeklausur", () => {
   it("ignoriert unbewertete Klausurantworten", () => {
     const r = paperReadiness(paper, () => undefined, [exam(NOW, { c: null })], NOW);
     expect(r.open).toBe(4);
+  });
+
+  it("übernimmt nach einer geschriebenen Klausur genau deren Punktzahl, auch wenn danach geübt wurde", () => {
+    const e = written(NOW - 9000, { a: true, b: false, c: true, d: false }, {
+      shortGrades: { d: { score: 50 } } as unknown as ExamRecord["shortGrades"],
+    });
+    const r = paperReadiness(paper, () => review(undefined, false, NOW - 1000), [e], NOW);
+    expect(r.expected).toBeCloseTo(1 + 0 + 4 + 2);
+    expect(r.share).toBeCloseTo(0.7);
+    expect(r.level?.label).toBe("Gut vorbereitet");
+    expect(r.gap).toEqual({ part: 1, lost: 2 });
+    expect(r.exam).toEqual({ id: e.id, at: NOW - 9000 });
+  });
+
+  it("nimmt bei mehreren Abgaben die jüngste, nicht die beste", () => {
+    const best = written(NOW - 9000, { a: true, b: true, c: true, d: true });
+    const last = written(NOW - 1000, { a: true, b: true, c: false, d: false });
+    expect(paperReadiness(paper, () => undefined, [last, best], NOW).expected).toBeCloseTo(2);
+  });
+
+  it("schätzt weiter, solange Antworten der letzten Abgabe unbewertet sind", () => {
+    const e = written(NOW - 1000, { a: true, b: true, c: null, d: null });
+    const r = paperReadiness(paper, () => undefined, [e], NOW);
+    expect(r.exam).toBeNull();
+    expect(r.pending).toEqual({ id: e.id, count: 2 });
   });
 
   it("ordnet Stufen nach dem erwarteten Anteil", () => {

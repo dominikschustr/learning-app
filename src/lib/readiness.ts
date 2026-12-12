@@ -1,10 +1,12 @@
 import { paperItems, type Paper } from "./schema";
 import { isDue, itemStatus, type ItemState } from "./srs";
-import { questionCredit, type ExamRecord } from "./store";
+import { examScore, questionCredit, type ExamRecord } from "./store";
 
 /**
  * Einschätzung, wie gut man eine Probeklausur heute schreiben würde.
  *
+ * Wurde die Klausur im Klausurmodus geschrieben und ist sie fertig bewertet, gilt genau
+ * diese Punktzahl (die der jüngsten Abgabe). Sonst wird aus den Aufgaben geschätzt:
  * Je Aufgabe zählt der jüngste Beleg: der letzte Übungsversuch (Leitner-Stand) oder,
  * falls neuer, das Ergebnis in einer geschriebenen Klausur. Daraus wird eine
  * Trefferchance geschätzt und mit den Punkten der Aufgabe gewichtet.
@@ -43,7 +45,42 @@ export type Readiness = {
   gap: { part: number; lost: number } | null;
   /** null, solange noch keine Aufgabe bearbeitet wurde */
   level: ReadinessLevel | null;
+  /** Klausur, deren Punktzahl übernommen wurde (null = aus den Aufgaben geschätzt) */
+  exam: { id: string; at: number } | null;
+  /** jüngste Abgabe, bei der noch offene Antworten unbewertet sind */
+  pending: { id: string; count: number } | null;
 };
+
+/** Offene Antworten einer Abgabe, die noch keine Bewertung haben. */
+const ungraded = (e: ExamRecord) => e.questionIds.filter((id) => e.results[id] === null).length;
+
+/** Echte Punktzahl einer fertig bewerteten Abgabe, dieselbe wie auf der Auswertungsseite. */
+function examReadiness(paper: Paper, e: ExamRecord): Readiness {
+  const { score } = examScore(e);
+  const items = paperItems(paper);
+  const max = items.reduce((s, i) => s + i.points, 0);
+  return {
+    ...summarize(paper, score * max, max, (i) => questionCredit(e, i.q)),
+    coverage: 1,
+    open: 0,
+    level: readinessLevel(score),
+    exam: { id: e.id, at: e.finishedAt },
+    pending: null,
+  };
+}
+
+/** Anteil und Teil mit den meisten verlorenen Punkten. */
+function summarize(paper: Paper, expected: number, max: number, creditOf: (item: ReturnType<typeof paperItems>[number]) => number) {
+  const lost = paper.parts.map(() => 0);
+  for (const i of paperItems(paper)) lost[i.part] += i.points * (1 - creditOf(i));
+  const worst = lost.reduce((b, l, i) => (l > lost[b] ? i : b), 0);
+  return {
+    expected,
+    max,
+    share: max ? expected / max : 0,
+    gap: paper.parts.length > 1 && lost[worst] > 0 ? { part: worst, lost: lost[worst] } : null,
+  };
+}
 
 export function readinessLevel(share: number): ReadinessLevel {
   if (share >= 0.85) return { label: "Sitzt sicher", tone: "good" };
@@ -83,6 +120,12 @@ export function paperReadiness(
   exams: ExamRecord[],
   now: number,
 ): Readiness {
+  const latest = exams
+    .filter((e) => e.paper === paper.id)
+    .reduce<ExamRecord | null>((b, e) => (!b || e.finishedAt > b.finishedAt ? e : b), null);
+  const missing = latest ? ungraded(latest) : 0;
+  if (latest && !missing) return examReadiness(paper, latest);
+
   // jüngstes Klausurergebnis je Frage
   const fromExam = new Map<string, { at: number; credit: number }>();
   for (const e of exams) {
@@ -94,7 +137,7 @@ export function paperReadiness(
   }
 
   const items = paperItems(paper);
-  const lost = paper.parts.map(() => 0);
+  const chances = new Map<string, number>();
   let expected = 0;
   let max = 0;
   let covered = 0;
@@ -112,18 +155,16 @@ export function paperReadiness(
     }
     if (!openIds.has(it.q)) covered += it.points;
     expected += it.points * chance;
-    lost[it.part] += it.points * (1 - chance);
+    chances.set(it.q, chance);
     max += it.points;
   }
-  const share = max ? expected / max : 0;
-  const worst = lost.reduce((b, l, i) => (l > lost[b] ? i : b), 0);
+  const sum = summarize(paper, expected, max, (i) => chances.get(i.q) ?? CHANCE.open);
   return {
-    expected,
-    max,
-    share,
+    ...sum,
     coverage: max ? covered / max : 0,
     open: openIds.size,
-    gap: paper.parts.length > 1 && lost[worst] > 0 ? { part: worst, lost: lost[worst] } : null,
-    level: covered > 0 ? readinessLevel(share) : null,
+    level: covered > 0 ? readinessLevel(sum.share) : null,
+    exam: null,
+    pending: latest ? { id: latest.id, count: missing } : null,
   };
 }

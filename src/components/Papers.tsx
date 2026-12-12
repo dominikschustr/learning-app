@@ -93,19 +93,32 @@ const TONE = {
   bad: { color: "var(--bad)", chip: "border-bad/30 bg-bad-soft text-bad" },
 } as const;
 
-/** Einschätzung, wie gut man die Klausur heute schreiben würde (aus dem letzten Stand je Aufgabe). */
-function ReadinessRow({ r, paper }: { r: Readiness; paper: Paper }) {
+/** Einschätzung, wie gut man die Klausur kann: Punktzahl der letzten Abgabe, sonst geschätzt aus dem letzten Stand je Aufgabe. */
+function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; subjectId: string }) {
+  const reviewHref = (id: string) => `/s/${subjectId}/exam?review=${id}`;
+  const pending = r.pending && (
+    <p className="mt-1.5 text-xs text-warn">
+      Deine letzte Klausur zählt, sobald alles bewertet ist ({r.pending.count} {r.pending.count === 1 ? "Antwort" : "Antworten"} offen) ·{" "}
+      <Link href={reviewHref(r.pending.id)} className="font-semibold underline underline-offset-2">
+        Jetzt bewerten
+      </Link>
+    </p>
+  );
   if (!r.level) {
     return (
       <div className="mt-4 flex items-start gap-2 text-sm text-muted">
         <Gauge className="mt-0.5 size-4 shrink-0" />
-        <span>Einschätzung: noch keine – bearbeite ein paar Aufgaben oder schreib die Klausur.</span>
+        <div>
+          Einschätzung: noch keine – bearbeite ein paar Aufgaben oder schreib die Klausur.
+          {pending}
+        </div>
       </div>
     );
   }
   const tone = TONE[r.level.tone];
   const gapTitle = r.gap ? paper.parts[r.gap.part].title.split(/\s[–:-]\s/)[0] : "";
   const notes = [
+    r.exam && `Punktzahl deiner Klausur vom ${new Date(r.exam.at).toLocaleDateString("de-DE")}`,
     r.open > 0 && `${r.open} ${r.open === 1 ? "Aufgabe" : "Aufgaben"} noch offen`,
     r.coverage < 0.5 && "noch grobe Schätzung",
     r.gap && r.gap.lost >= 0.05 * r.max && `größte Lücke: ${gapTitle} (−${fmtPoints(Math.round(r.gap.lost * 10) / 10)} P.)`,
@@ -117,11 +130,21 @@ function ReadinessRow({ r, paper }: { r: Readiness; paper: Paper }) {
           <Gauge className="size-4" style={{ color: tone.color }} /> Einschätzung
         </span>
         <span className="tabular-nums text-ink-2">
-          ≈ <span className="font-semibold">{fmtPoints(Math.round(r.expected * 2) / 2)}</span> / {fmtPoints(r.max)} P. · {pct(r.share)}
+          {!r.exam && "≈ "}
+          <span className="font-semibold">{fmtPoints(r.exam ? r.expected : Math.round(r.expected * 2) / 2)}</span> / {fmtPoints(r.max)} P. · {pct(r.share)}
         </span>
         <Chip className={tone.chip}>{r.level.label}</Chip>
       </div>
       <Bar value={r.share} color={tone.color} className="mt-2 h-1.5" />
+      {pending}
+      {r.exam ? (
+        <p className="mt-1.5 text-xs text-muted">
+          {notes.join(" · ")} ·{" "}
+          <Link href={reviewHref(r.exam.id)} className="underline underline-offset-2">
+            Auswertung ansehen
+          </Link>
+        </p>
+      ) : (
       <details className="mt-1.5 text-xs text-muted">
         <summary className="cursor-pointer list-none">
           {notes.length ? notes.join(" · ") : "Alle Aufgaben bearbeitet"} · <span className="underline underline-offset-2">Wie berechnet?</span>
@@ -131,9 +154,11 @@ function ReadinessRow({ r, paper }: { r: Readiness; paper: Paper }) {
           wahrscheinlich du sie heute richtig hättest, und mit ihren Punkten gewichtet: beim ersten Mal richtig{" "}
           {pct(CHANCE.first)} (mehrfach bestätigt {pct(CHANCE.firstSure)}), nach einem Fehler wieder richtig {pct(CHANCE.recovered)}, zuletzt
           falsch {pct(CHANCE.wrong)}, noch nie bearbeitet {pct(CHANCE.open)}. Fällige Wiederholungen zählen etwas weniger. Ab 85 % „sitzt
-          sicher“, ab 70 % „gut vorbereitet“, ab 50 % „wackelig“.
+          sicher“, ab 70 % „gut vorbereitet“, ab 50 % „wackelig“. Sobald du die Klausur im Klausurmodus
+          geschrieben hast, steht hier stattdessen deine echte Punktzahl.
         </p>
       </details>
+      )}
     </div>
   );
 }
@@ -306,7 +331,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
                   </div>
                 ))}
               </div>
-              <ReadinessRow r={readiness} paper={p} />
+              <ReadinessRow r={readiness} paper={p} subjectId={subject.id} />
               {/* Aufgaben der Klausur: Stand, Auswahl, einzeln üben */}
               <div className="mt-4 rounded-xl border border-line">
                 <button
