@@ -14,7 +14,7 @@ import {
   type ReminderSupport,
 } from "@/lib/push";
 import { cn } from "@/lib/utils";
-import { Button } from "./ui";
+import { Button, Switch } from "./ui";
 
 /** Unterstützung erst im Browser ermitteln (auf dem Server gibt es kein navigator). */
 function useSupport(): ReminderSupport | null {
@@ -22,25 +22,6 @@ function useSupport(): ReminderSupport | null {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- einmalig nach dem Mounten, Browser-API
   useEffect(() => setSupport(reminderSupport()), []);
   return support;
-}
-
-function Switch({ checked, disabled, onChange, label }: { checked: boolean; disabled?: boolean; onChange: (v: boolean) => void; label: string }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      disabled={disabled}
-      onClick={() => onChange(!checked)}
-      className={cn(
-        "relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition disabled:opacity-50",
-        checked ? "bg-accent" : "bg-line-strong",
-      )}
-    >
-      <span className={cn("inline-block size-5 rounded-full bg-white shadow transition", checked ? "translate-x-6" : "translate-x-1")} />
-    </button>
-  );
 }
 
 function IosHint() {

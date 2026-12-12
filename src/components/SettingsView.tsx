@@ -9,6 +9,7 @@ import { formatDuration, usageStats } from "@/lib/usage";
 import { useNow } from "@/lib/useNow";
 import { dayKey } from "@/lib/utils";
 import { AccountSettings } from "./AccountSettings";
+import { FunSettings } from "./FunSettings";
 import { OriginalsUpload } from "./Originals";
 import { ReminderSettings } from "./ReminderSettings";
 import { Button, Skeleton } from "./ui";
@@ -67,6 +68,8 @@ export function SettingsView() {
       </section>
 
       <ReminderSettings />
+
+      <FunSettings />
 
       <AiSettings />
 

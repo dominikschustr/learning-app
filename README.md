@@ -160,6 +160,14 @@ zu den *Klausuraufgaben* ihres Kapitels. In der Aufgaben-Tabelle bilden sie die 
 *Zusatzaufgaben* (ohne Punkte), beim Üben trägt die Frage das Etikett „Zusatzaufgabe“. Beispiel:
 `content/subjects/accounting/questions/extra-t1.json` (Single vs. two statements, nature vs. function).
 
+## Spaßmodus
+
+Unter *Einstellungen → Spaßmodus* (je Gerät, von Haus aus aus): alberne Töne und Sprüche nach jeder Antwort,
+Emoji-Regen bei Combos (3, 5, 10, 15, 20 …), eine Fassrolle bei 10 richtigen in Folge, eine Ente zum Fangen und ein
+Urteil am Ende der Session. In Klausuren passiert nichts davon, bei „Bewegung reduzieren“ entfallen die Animationen.
+„Töne“ lässt sich getrennt ausschalten. Sprüche und Belohnungen stehen in [`src/lib/fun.ts`](src/lib/fun.ts), die Töne
+in [`src/lib/funsounds.ts`](src/lib/funsounds.ts) (per Web Audio erzeugt, keine Audiodateien).
+
 ## Original-Klausuren zum Herunterladen
 
 Bei jeder Probeklausur, zu der das Original vorliegt, gibt es auf der Karte einen Knopf „Original“ (PDF). Repo und

@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { shortAttempt } from "@/lib/attempts";
+import { funAnswer, funVerdict, useFun } from "@/lib/fun";
 import { answerXp } from "@/lib/gamification";
 import { gradeShortAnswer, selfGrade } from "@/lib/grade";
-import { groanIfAdrian } from "@/lib/groan";
 import { cloudConfigured } from "@/lib/cloud";
 import { currentMarkIndex, highlightedIn, splitMarks, toggleQuestionMark, useHighlights } from "@/lib/highlights";
 import { MODE_TITLE, buildQueue, optionOrder, type PracticeMode } from "@/lib/queue";
@@ -225,7 +225,7 @@ function Session({
         srs: !retry,
         detail: { m: retry ? "retry" : "practice", ...(shownAt.current && ms > 0 ? { ms } : {}), ...detail },
       });
-      if (correct) groanIfAdrian();
+      funAnswer({ correct, combo: newCombo });
       announce(event);
       refreshNow();
       setCombo(newCombo);
@@ -603,6 +603,7 @@ function Summary({
   const right = outcomes.filter((o) => o.correct).length;
   const acc = outcomes.length ? right / outcomes.length : 0;
   const mistakes = outcomes.filter((o) => !o.correct).map((o) => o.q);
+  const fun = useFun((s) => s.on);
 
   useEffect(() => {
     if (acc >= 0.8) celebrate(acc === 1);
@@ -622,6 +623,7 @@ function Summary({
                 ? "Guter Fortschritt."
                 : "Dranbleiben!"}
       </h1>
+      {fun && outcomes.length > 0 && <p className="mt-2 text-ink-2">{funVerdict(acc)}</p>}
       {skipped > 0 && (
         <p className="mt-2 text-sm text-muted">
           {skipped} {skipped === 1 ? "Frage" : "Fragen"} übersprungen – sie kommen in einer späteren Session wieder.

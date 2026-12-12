@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { useAuth, useAuthHydrated } from "@/lib/auth";
-import { startGroanUnlock } from "@/lib/groan";
+import { startFunAudio, useFun } from "@/lib/fun";
 import { startHighlights, useHighlights } from "@/lib/highlights";
 import { startAutoPublish } from "@/lib/leaderboard";
 import { refreshReminder } from "@/lib/push";
@@ -13,6 +13,7 @@ import { useTimer } from "@/lib/timer";
 import { useToasts } from "@/lib/toast";
 import { startUsageTracking } from "@/lib/usage";
 import { AuthScreen } from "./AuthScreen";
+import { FunLayer } from "./FunLayer";
 import { Icon } from "./Icon";
 import { WeekWinner } from "./WeekWinner";
 
@@ -25,6 +26,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     void useApp.persist.rehydrate();
     void useHighlights.persist.rehydrate();
     void useTimer.persist.rehydrate();
+    void useFun.persist.rehydrate();
   }, []);
   // Automatische Synchronisation erst, wenn der lokale Stand geladen ist
   useEffect(() => (hydrated ? startAutoSync() : undefined), [hydrated]);
@@ -33,8 +35,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => (hydrated ? startUsageTracking() : undefined), [hydrated]);
   // Markierte Fragen der Lerngruppe laden und aktuell halten
   useEffect(() => (hydrated ? startHighlights() : undefined), [hydrated]);
-  // Ton für richtige Antworten freischalten (nur bei Adrian, siehe groan.ts)
-  useEffect(() => startGroanUnlock(), []);
+  // Töne des Spaßmodus bei der ersten Eingabe freischalten
+  useEffect(() => startFunAudio(), []);
   // Erinnerung ans Tagesziel: Abo dieses Geräts beim Start (und nach Kontowechsel) prüfen und melden
   const uid = useAuth((s) => s.session?.uid);
   useEffect(() => {
@@ -49,6 +51,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <>
       {children}
       <Toaster />
+      <FunLayer />
       {hydrated && <WeekWinner />}
     </>
   );
