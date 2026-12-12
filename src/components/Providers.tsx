@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { useAuth, useAuthHydrated } from "@/lib/auth";
+import { startGroanUnlock } from "@/lib/groan";
 import { startHighlights, useHighlights } from "@/lib/highlights";
 import { startAutoPublish } from "@/lib/leaderboard";
 import { refreshReminder } from "@/lib/push";
@@ -32,6 +33,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => (hydrated ? startUsageTracking() : undefined), [hydrated]);
   // Markierte Fragen der Lerngruppe laden und aktuell halten
   useEffect(() => (hydrated ? startHighlights() : undefined), [hydrated]);
+  // Ton für richtige Antworten freischalten (nur bei Adrian, siehe groan.ts)
+  useEffect(() => startGroanUnlock(), []);
   // Erinnerung ans Tagesziel: Abo dieses Geräts beim Start (und nach Kontowechsel) prüfen und melden
   const uid = useAuth((s) => s.session?.uid);
   useEffect(() => {

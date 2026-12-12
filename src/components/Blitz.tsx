@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { XP } from "@/lib/gamification";
+import { groanIfAdrian } from "@/lib/groan";
 import type { SubjectContent, TFQuestion } from "@/lib/schema";
 import { useApp, useHydrated, type AnswerEvent } from "@/lib/store";
 import { announceAll, celebrate } from "@/lib/toast";
@@ -178,6 +179,7 @@ function Run({
           detail: { m: "blitz", tf: v },
         }),
       );
+      if (correct) groanIfAdrian();
       const entry = { q, correct };
       logRef.current = [...logRef.current, entry];
       setLog(logRef.current);
