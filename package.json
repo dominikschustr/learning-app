@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "originals": "node scripts/originals.mjs",
     "new-subject": "node scripts/new-subject.mjs",
     "test:rules": "firebase emulators:exec --only auth,firestore --project demo-lernwerk \"NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-lernwerk NEXT_PUBLIC_FIRESTORE_EMULATOR=127.0.0.1:8080 NEXT_PUBLIC_AUTH_EMULATOR=127.0.0.1:9099 vitest run tests/firestore.test.ts\""
   },

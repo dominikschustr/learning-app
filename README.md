@@ -26,6 +26,7 @@ npm run dev
 | `npm run build` | Statische Seite nach `out/` bauen (validiert alle Inhalte) |
 | `npm test` | Tests für Bewertung, Spaced Repetition, Level, Rangliste und Inhalte |
 | `npm run lint` | ESLint |
+| `npm run originals` | Liste der Original-Klausuren aus dem Ordner `Originale/` neu erzeugen (siehe unten) |
 | `npm run new-subject -- <id> "<Name>" <Kürzel>` | Neues Fach anlegen (siehe [content/README.md](content/README.md)) |
 | `npm run test:rules` | Konten und Firestore-Regeln in den lokalen Firebase-Emulatoren testen (braucht Java und `firebase-tools`; läuft auch automatisch in GitHub Actions) |
 
@@ -60,7 +61,8 @@ Die App läuft nur mit Konto. Konten, Lernstände und Rangliste liegen in einem 
 Was die Regeln sicherstellen: Den Lernstand (`progress/{uid}`) kann nur das eigene Konto lesen und schreiben;
 die Rangliste (`users/{uid}`: Name, XP, Tagesstand, Tagesziel, Streak) und die markierten Fragen
 (`highlights/{uid}`: Name und markierte Fragen) sehen alle Angemeldeten, ändern kann jedes Konto nur den
-eigenen Eintrag.
+eigenen Eintrag. Die Original-Klausuren (`originals/{hash}`) können alle Angemeldeten laden; hochladen lassen sich
+nur genau die Dateien aus der Liste in den Regeln.
 
 ### 3. Mitteilungen (Tagesziel und Rangliste)
 
@@ -157,6 +159,22 @@ gemeinsame Liste. Karteikarten-Markierungen bleiben privat.
 zu den *Klausuraufgaben* ihres Kapitels. In der Aufgaben-Tabelle bilden sie die hervorgehobene Gruppe
 *Zusatzaufgaben* (ohne Punkte), beim Üben trägt die Frage das Etikett „Zusatzaufgabe“. Beispiel:
 `content/subjects/accounting/questions/extra-t1.json` (Single vs. two statements, nature vs. function).
+
+## Original-Klausuren zum Herunterladen
+
+Bei jeder Probeklausur, zu der das Original vorliegt, gibt es auf der Karte einen Knopf „Original“ (PDF). Repo und
+Website sind öffentlich, deshalb liegen die PDFs **nicht** hier, sondern in Firestore und sind nur nach Anmeldung
+abrufbar. Im Repo stehen nur Bezeichnung, Größe und Prüfsummen (`content/originals.json`).
+
+Neue Originale hinzufügen:
+
+1. PDF in den Ordner `Originale/` legen (steht in `.gitignore`), Name `<fach>__<klausur-id>__<Bezeichnung>.pdf`,
+   z. B. `accounting__exam-2024__Klausur.pdf`. Vorher Namen, Matrikelnummern und Kommentare anderer entfernen.
+2. `npm run originals` – aktualisiert `content/originals.json` und die Liste in `firestore.rules`; committen und pushen.
+3. Nach dem Deploy in der App angemeldet `/settings/?originale=1` öffnen und alle PDFs aus `Originale/` auswählen.
+   Schon vorhandene werden übersprungen.
+
+Aus der Liste entfernte Dateien sind nach dem nächsten Deploy gesperrt.
 
 ## Umzug von der alten Vercel-Adresse
 

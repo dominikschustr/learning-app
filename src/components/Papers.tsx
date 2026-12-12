@@ -10,6 +10,7 @@ import { paperItems, type Paper, type Question, type SubjectContent } from "@/li
 import { itemStatus } from "@/lib/srs";
 import { examScore, useApp, type ExamRecord } from "@/lib/store";
 import { cn, itemKey, pct } from "@/lib/utils";
+import { OriginalDownloads } from "./Originals";
 import { PaperTasks, rowsOf, SelectionBar, STATUS, TaskTable } from "./PaperTasks";
 import { Bar, Button, Chip } from "./ui";
 
@@ -398,6 +399,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
                   {done.length > 0 && ` · ${done.length}× geschrieben`}
                 </span>
               </div>
+              <OriginalDownloads subject={subject} paper={p} />
             </div>
           );
         })}

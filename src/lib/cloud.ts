@@ -7,6 +7,7 @@ import type { Entry, Stats } from "./ranking";
  * - progress/{uid}: Lernstand als JSON mit Versionsnummer – nur das eigene Konto darf lesen und schreiben.
  * - users/{uid}: Name und Stand für die Rangliste – alle Angemeldeten dürfen lesen, nur das eigene Konto schreiben.
  * - highlights/{uid}: Fragen, die ein Konto für seine Lerngruppe markiert hat – alle Angemeldeten lesen, nur das eigene Konto schreibt.
+ * - originals/{sha256}: Stücke der Original-Klausuren (PDF) – alle Angemeldeten lesen, hochladen lassen sich nur die bekannten Dateien.
  */
 
 const env = (k: string) => (typeof process !== "undefined" ? process.env[k] : undefined);
@@ -303,4 +304,36 @@ export async function highlightRename(uid: string, token: string, name: string):
 export async function highlightDelete(uid: string, token: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`highlights/${uid}`));
   if (!res.ok && res.status !== 404) await fail(res, "Löschen");
+}
+
+// ---------- Original-Klausuren ----------
+
+/** Ein Stück einer Original-Klausur laden; null = noch nicht hochgeladen. */
+export async function originalGet(token: string, id: string): Promise<Uint8Array<ArrayBuffer> | null> {
+  const res = await call(token, "GET", doc(`originals/${id}`));
+  if (res.status === 404) return null;
+  if (!res.ok) return fail(res, "Herunterladen");
+  const json = (await res.json()) as { fields?: { b?: { bytesValue?: string } } };
+  const bin = atob(json.fields?.b?.bytesValue ?? "");
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/** Liegt das Stück schon in Firestore? (ohne den Inhalt zu laden) */
+export async function originalExists(token: string, id: string): Promise<boolean> {
+  const res = await call(token, "GET", doc(`originals/${id}`), { "mask.fieldPaths": "x" });
+  if (res.status === 404) return false;
+  if (!res.ok) return fail(res, "Prüfen");
+  return true;
+}
+
+/** Ein Stück hochladen (id = SHA-256 des Inhalts, von den Regeln geprüft). */
+export async function originalPut(token: string, id: string, data: Uint8Array): Promise<void> {
+  let bin = "";
+  for (let i = 0; i < data.length; i += 0x8000) bin += String.fromCharCode(...data.subarray(i, i + 0x8000));
+  const res = await call(token, "PATCH", doc(`originals/${id}`), { "currentDocument.exists": "false" }, {
+    fields: { b: { bytesValue: btoa(bin) } },
+  });
+  if (!res.ok && res.status !== 409) await fail(res, "Hochladen");
 }

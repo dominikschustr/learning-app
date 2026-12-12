@@ -12,6 +12,7 @@ const ROOT = `http://${EMULATOR}/v1/projects/${PROJECT}/databases/(default)/docu
 
 const auth = await import("@/lib/auth");
 const cloud = await import("@/lib/cloud");
+const originals = await import("@/lib/originals");
 
 const stats = (patch = {}) => ({
   name: "Anna",
@@ -204,6 +205,34 @@ describe.skipIf(!EMULATOR || !AUTH)("Konten und Firestore-Regeln", () => {
     await cloud.pushDelete("dev1", anna.token);
     await cloud.pushPut("dev1", anna.token, sub);
     expect(await raw("DELETE", "push/dev1", anna.token)).toBe(200);
+  });
+
+  it("Original-Klausuren: nur Angemeldete laden, hochladen lassen sich nur die bekannten Dateien", async () => {
+    // künstliches Stück in voller Größe, das scripts/originals.mjs mit in die Regeln schreibt
+    const [chunk] = await originals.splitFile(Uint8Array.from({ length: originals.CHUNK }, (_, i) => i % 251));
+    const body = (text: string) => ({ fields: { b: { bytesValue: btoa(text) } } });
+
+    expect(await cloud.originalExists(anna.token, chunk.id)).toBe(false);
+    expect(await cloud.originalGet(anna.token, chunk.id)).toBeNull();
+    // richtige id, falscher Inhalt – und ohne Anmeldung gar nichts
+    expect(await raw("PATCH", `originals/${chunk.id}`, anna.token, body("etwas anderes"))).toBe(403);
+    expect(await raw("PATCH", `originals/${chunk.id}`, undefined, body("etwas anderes"))).toBe(403);
+
+    await cloud.originalPut(anna.token, chunk.id, chunk.data);
+    // noch einmal hochladen ist kein Fehler
+    await cloud.originalPut(ben.token, chunk.id, chunk.data);
+    expect(await cloud.originalExists(ben.token, chunk.id)).toBe(true);
+    const back = await cloud.originalGet(ben.token, chunk.id);
+    expect(Buffer.compare(Buffer.from(back!), Buffer.from(chunk.data))).toBe(0);
+
+    expect(await raw("GET", `originals/${chunk.id}`)).toBe(403);
+    expect(await raw("GET", "originals", anna.token)).toBe(403);
+    expect(await raw("PATCH", `originals/${chunk.id}`, anna.token, body("überschrieben".replace("ü", "ue")))).toBe(403);
+    expect(await raw("DELETE", `originals/${chunk.id}`, anna.token)).toBe(403);
+    // Dateien, die nicht in der Liste stehen
+    const [foreign] = await originals.splitFile(new Uint8Array([1, 2, 3]));
+    await expect(cloud.originalPut(anna.token, foreign.id, foreign.data)).rejects.toThrow();
+    expect(await raw("GET", `originals/${foreign.id}`, anna.token)).toBe(403);
   });
 
   it("Konto löschen: Lernstand, Eintrag und Konto sind weg", async () => {
