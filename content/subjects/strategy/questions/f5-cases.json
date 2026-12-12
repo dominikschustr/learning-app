@@ -7,6 +7,57 @@
     "verb": "explain",
     "prompt": "Run a VRIO analysis of three of Maison Brot's resources or capabilities and state the outcome for each.",
     "modelAnswer": "Ovens: valuable but not rare (anyone can buy them) → competitive parity. Sourdough culture and bakers' tacit know-how: valuable (taste customers pay for), rare, inimitable (history, tacit knowledge, causal ambiguity), organized (apprenticeship training transmits it) → sustained advantage. Local brand: valuable and rare locally; hard to imitate because built over decades; organized through shops and consistent quality → sustained advantage locally (may not be VRIO in another city). Locations: valuable, rare-ish, but can be bought or matched over time → temporary advantage.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "vrio",
+          "title": "VRIO analysis of Maison Brot",
+          "items": [
+            {
+              "label": "Ovens",
+              "tag": "Competitive parity",
+              "tone": "warn",
+              "vrio": "ynn-",
+              "points": [
+                "Valuable, but anyone can buy them."
+              ]
+            },
+            {
+              "label": "Sourdough culture and bakers' know-how",
+              "tag": "Sustained advantage",
+              "tone": "good",
+              "vrio": "yyyy",
+              "points": [
+                "**V:** taste customers pay for.",
+                "**I:** history, tacit knowledge, causal ambiguity.",
+                "**O:** apprenticeship training transmits it."
+              ]
+            },
+            {
+              "label": "Local brand",
+              "tag": "Sustained advantage (locally)",
+              "tone": "good",
+              "vrio": "yyyy",
+              "points": [
+                "**V, R:** valuable and rare locally.",
+                "**I:** built over decades.",
+                "**O:** exploited through shops and consistent quality. May not be VRIO in another city."
+              ]
+            },
+            {
+              "label": "Locations",
+              "tag": "Temporary advantage",
+              "tone": "warn",
+              "vrio": "ypn-",
+              "points": [
+                "Rare-ish, but can be bought or matched over time."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The advantage lies in what cannot be bought: know-how and local reputation, not equipment."
+    },
     "keyPoints": [
       "Ovens → parity",
       "Know-how/culture with V, R, I, O → sustained",
@@ -23,6 +74,98 @@
     "verb": "explain",
     "prompt": "Map the retailer's activities onto Porter's value chain and identify which activities drive willingness-to-pay and which drive cost.",
     "modelAnswer": "Primary: inbound logistics – receiving lenses and frames; operations – cutting and assembly in its own lab; outbound logistics – 48-hour shipping; marketing & sales – social media, online shop; service – home try-on and 30-day returns. Support: procurement (lens supplier), technology development (frame design, web platform), HRM (lab technicians), infrastructure. WTP drivers: in-house design, home try-on, fast delivery, returns, brand. Cost drivers: own lab and direct online sales (no shops, no middlemen) lower costs; try-on and returns raise them. The system combines lower prices with convenience.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "Primary activities",
+          "items": [
+            {
+              "label": "Inbound logistics",
+              "points": [
+                "Receiving lenses and frames."
+              ]
+            },
+            {
+              "label": "Operations",
+              "points": [
+                "Cutting and assembly in its own lab."
+              ]
+            },
+            {
+              "label": "Outbound logistics",
+              "points": [
+                "48-hour shipping."
+              ]
+            },
+            {
+              "label": "Marketing & sales",
+              "points": [
+                "Social media, online shop."
+              ]
+            },
+            {
+              "label": "Service",
+              "points": [
+                "Home try-on and 30-day returns."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Support activities",
+          "items": [
+            {
+              "label": "Procurement",
+              "points": [
+                "Lens supplier."
+              ]
+            },
+            {
+              "label": "Technology development",
+              "points": [
+                "Frame design, web platform."
+              ]
+            },
+            {
+              "label": "HRM",
+              "points": [
+                "Lab technicians."
+              ]
+            },
+            {
+              "label": "Infrastructure",
+              "points": [
+                "Supports the whole chain."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "What drives value, what drives cost?",
+          "items": [
+            {
+              "label": "Willingness-to-pay",
+              "tone": "good",
+              "points": [
+                "In-house design, home try-on, fast delivery, returns, brand."
+              ]
+            },
+            {
+              "label": "Cost",
+              "tone": "warn",
+              "points": [
+                "**Lower:** own lab and direct online sales (no shops, no middlemen).",
+                "**Higher:** try-on and returns."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The activities work as a system: lower prices **combined** with convenience."
+    },
     "keyPoints": [
       "Correct primary activities",
       "Support activities",
@@ -38,6 +181,60 @@
     "verb": "explain",
     "prompt": "Use the concepts of threshold/distinctive resources and dynamic capabilities to explain the company's challenge.",
     "modelAnswer": "In film photography, chemistry know-how, film manufacturing and retail distribution were distinctive resources (VRIO). With digital and smartphones, they lost value: chemistry became irrelevant, distribution through photo shops shrank; new threshold resources were sensors, software and electronics, and distinctive ones platforms and ecosystems. VRIO assumes stable markets. The company needed dynamic capabilities – sensing the shift, seizing digital opportunities and reconfiguring its resource base (new skills, business model) – but routines and success created blindness (link to awareness and Einstellung).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "The resource base lost its value",
+          "items": [
+            {
+              "label": "Film photography",
+              "tag": "distinctive then (VRIO)",
+              "tone": "bad",
+              "points": [
+                "Chemistry know-how, film manufacturing, retail distribution.",
+                "Chemistry became irrelevant, distribution through photo shops shrank."
+              ]
+            },
+            {
+              "label": "Digital and smartphones",
+              "tag": "needed now",
+              "tone": "good",
+              "points": [
+                "**Threshold:** sensors, software and electronics.",
+                "**Distinctive:** platforms and ecosystems."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Dynamic capabilities the company needed",
+          "items": [
+            {
+              "label": "Sensing",
+              "points": [
+                "Recognize the shift."
+              ]
+            },
+            {
+              "label": "Seizing",
+              "points": [
+                "Take the digital opportunities."
+              ]
+            },
+            {
+              "label": "Reconfiguring",
+              "points": [
+                "Rebuild the resource base: new skills, new business model."
+              ]
+            }
+          ],
+          "intro": "VRIO assumes stable markets. When the market shifts, a firm must be able to change its resource base."
+        }
+      ],
+      "conclusion": "Routines and past success created **blindness** (link to awareness and Einstellung): the challenge was not a lack of resources, but the inability to renew them."
+    },
     "keyPoints": [
       "Former distinctive resources",
       "Shift of threshold/distinctive resources",

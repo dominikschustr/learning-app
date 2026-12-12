@@ -7,6 +7,46 @@
     "verb": "explain",
     "prompt": "Identify the two vertical-integration moves and discuss benefits and risks of each.",
     "modelAnswer": "Buying factories = backward integration: + speed and control over quality and lead times (fast reaction to trends), less dependence on Asian suppliers, capture of the production margin; − capital and fixed costs, factory-management capabilities needed, less flexibility in volumes, higher labour costs in Portugal. Own stores = forward integration: + control of brand presentation, customer data, capture of retail margin, less power of department stores; − real-estate costs and risks, retail capabilities, conflict with department stores. Both fit a fast-fashion model if speed is the source of advantage.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two vertical-integration moves",
+          "items": [
+            {
+              "label": "Buying factories",
+              "tag": "backward integration",
+              "pros": [
+                "Speed and control over quality and lead times (fast reaction to trends).",
+                "Less dependence on Asian suppliers.",
+                "Capture of the production margin."
+              ],
+              "cons": [
+                "Capital and fixed costs.",
+                "Factory-management capabilities needed.",
+                "Less flexibility in volumes.",
+                "Higher labour costs in Portugal."
+              ]
+            },
+            {
+              "label": "Own stores",
+              "tag": "forward integration",
+              "pros": [
+                "Control of brand presentation.",
+                "Customer data.",
+                "Capture of retail margin, less power of department stores."
+              ],
+              "cons": [
+                "Real-estate costs and risks.",
+                "Retail capabilities needed.",
+                "Conflict with department stores."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Both fit a **fast-fashion model** if speed is the source of advantage."
+    },
     "keyPoints": [
       "Backward identified with benefits/risks",
       "Forward identified with benefits/risks",
@@ -22,6 +62,69 @@
     "verb": "explain",
     "prompt": "Use Yip's globalization drivers and the CAGE framework to compare the two options.",
     "modelAnswer": "Drivers: market – demand for convenient home cooking exists in both, but tastes differ strongly in Japan; cost – recipes, software and brand can be reused, but logistics and sourcing are local, so scale benefits are limited; government – food-safety and import rules (stricter and more different in Japan); competitive – local rivals and global players already present. CAGE: Austria – low cultural, administrative (EU), geographic and economic distance → existing recipes, suppliers and logistics partly transferable. Japan – high cultural (cuisine, language), administrative, geographic distance → heavy adaptation, local partner or JV needed. Conclusion: Austria first; Japan only with a partner.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Yip's globalization drivers",
+          "items": [
+            {
+              "label": "Market",
+              "tone": "warn",
+              "points": [
+                "Demand for convenient home cooking exists in both, but tastes differ strongly in Japan."
+              ]
+            },
+            {
+              "label": "Cost",
+              "tone": "warn",
+              "points": [
+                "Recipes, software and brand can be reused, but logistics and sourcing are **local** → limited scale benefits."
+              ]
+            },
+            {
+              "label": "Government",
+              "tone": "warn",
+              "points": [
+                "Food-safety and import rules: stricter and more different in Japan."
+              ]
+            },
+            {
+              "label": "Competitive",
+              "tone": "warn",
+              "points": [
+                "Local rivals and global players already present."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "CAGE distance",
+          "items": [
+            {
+              "label": "Austria",
+              "tag": "low distance",
+              "tone": "good",
+              "points": [
+                "**C**ultural, **A**dministrative (EU), **G**eographic and **E**conomic distance are all low.",
+                "Existing recipes, suppliers and logistics are partly transferable."
+              ]
+            },
+            {
+              "label": "Japan",
+              "tag": "high distance",
+              "tone": "bad",
+              "points": [
+                "High **c**ultural (cuisine, language), **a**dministrative and **g**eographic distance.",
+                "Heavy adaptation, local partner or JV needed."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "**Austria first**; Japan only with a partner."
+    },
     "keyPoints": [
       "Drivers applied",
       "CAGE for Austria",
@@ -38,6 +141,58 @@
     "verb": "explain",
     "prompt": "Classify the options with Ansoff's matrix and assess their relatedness to the core business.",
     "modelAnswer": "(1) Market penetration – existing products, existing market; lowest risk. (2) Product development – new products for existing customers; related diversification, shares brand, design, sourcing and customers → synergies, also reduces winter dependence. (3) Diversification into hotels – new product and new business model; weakly related (shared brand and customer base, but different capabilities: hospitality, real estate), high capital needs → highest risk; the synergy test (worth more inside the group?) is doubtful.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "quad",
+          "title": "Ansoff's matrix",
+          "items": [
+            {
+              "label": "(1) Market penetration",
+              "tag": "lowest risk",
+              "tone": "good",
+              "points": [
+                "Existing products, existing market."
+              ]
+            },
+            {
+              "label": "(2) Product development",
+              "tag": "related",
+              "tone": "warn",
+              "points": [
+                "New products for existing customers.",
+                "Shares brand, design, sourcing and customers → synergies. Also reduces winter dependence."
+              ]
+            },
+            {
+              "label": "Market development",
+              "tag": "not proposed",
+              "points": [
+                "Existing products, new market."
+              ]
+            },
+            {
+              "label": "(3) Diversification: hotels",
+              "tag": "highest risk",
+              "tone": "bad",
+              "points": [
+                "New product **and** new business model.",
+                "Weakly related: shared brand and customer base, but different capabilities (hospitality, real estate). High capital needs."
+              ]
+            }
+          ],
+          "x": [
+            "Existing products",
+            "New products"
+          ],
+          "y": [
+            "Existing market",
+            "New market"
+          ]
+        }
+      ],
+      "conclusion": "Relatedness falls and risk rises from (1) to (3). For hotels the synergy test (worth more inside the group?) is **doubtful**."
+    },
     "keyPoints": [
       "(1) penetration",
       "(2) product development / related",

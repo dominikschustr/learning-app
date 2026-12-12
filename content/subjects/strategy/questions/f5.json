@@ -7,6 +7,39 @@
     "verb": "explain",
     "prompt": "Using a VRIO analysis, assess whether Dyson's patent portfolio and its engineering team provide a sustained competitive advantage in vacuum cleaners.",
     "modelAnswer": "Patent portfolio (robots, cameras, AI, aerodynamics, motors): valuable – protects the bagless cyclone and digital motor technologies customers pay a premium for; rare – unique technologies; inimitable – legally protected, Dyson aggressively litigates (Hoover paid damages); organized – Dyson invests heavily in R&D and defends IP, and its direct sales and stores exploit the technology → sustained competitive advantage (until patents expire, which is why continuous innovation matters). Engineering team (UK, Singapore, China): valuable and rare (scarce engineers, Dyson Institute) but imitable – rivals can hire engineers, and non-competes are limited → temporary competitive advantage on its own.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "vrio",
+          "title": "VRIO analysis of Dyson",
+          "items": [
+            {
+              "label": "Patent portfolio",
+              "tag": "Sustained advantage",
+              "tone": "good",
+              "vrio": "yyyy",
+              "points": [
+                "**V:** protects the bagless cyclone and digital motor technologies customers pay a premium for (robots, cameras, AI, aerodynamics, motors).",
+                "**R:** unique technologies.",
+                "**I:** legally protected, Dyson aggressively litigates (Hoover paid damages).",
+                "**O:** invests heavily in R&D, defends IP; direct sales and stores exploit the technology."
+              ]
+            },
+            {
+              "label": "Engineering team",
+              "tag": "Temporary advantage",
+              "tone": "warn",
+              "vrio": "yyn-",
+              "points": [
+                "**V, R:** scarce engineers in the UK, Singapore and China, Dyson Institute.",
+                "**I – no:** rivals can hire engineers, and non-competes are limited."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Patents give a sustained advantage, but only **until they expire**. That is why continuous innovation matters. The team alone gives only a temporary one."
+    },
     "keyPoints": [
       "Patents: V, R, I, O each argued with case facts",
       "Patents → sustained advantage (with limit: expiry)",
@@ -22,6 +55,51 @@
     "verb": "explain",
     "prompt": "Explain the difference between resources and capabilities, and between threshold and distinctive resources. Give an example for each.",
     "modelAnswer": "Resources are the assets an organization has or can call upon (nouns), e.g. client data, cash, skilled employees, a brand. Capabilities are the ways these assets are deployed (verbs), e.g. using client data to improve production, managing cash flows, training employees. Threshold resources and capabilities are those needed to compete at all and achieve parity, e.g. adequate technical specifications for a game console or a booking website for a hotel. Distinctive resources and capabilities are superior and create competitive advantage, e.g. Dyson's digital motor know-how or Nintendo's ability to design new forms of play. What is threshold or distinctive changes as the industry evolves.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "quad",
+          "title": "Two distinctions, four examples",
+          "items": [
+            {
+              "label": "Resources",
+              "tag": "what we have (nouns)",
+              "points": [
+                "Assets an organization has or can call upon.",
+                "**E.g.** client data, cash, skilled employees, a brand."
+              ]
+            },
+            {
+              "label": "Capabilities",
+              "tag": "what we do (verbs)",
+              "points": [
+                "The ways these assets are deployed.",
+                "**E.g.** using client data to improve production, managing cash flows, training employees."
+              ]
+            },
+            {
+              "label": "Threshold",
+              "tag": "parity",
+              "tone": "warn",
+              "points": [
+                "Needed to compete **at all**.",
+                "**E.g.** adequate technical specifications for a game console, a booking website for a hotel."
+              ]
+            },
+            {
+              "label": "Distinctive",
+              "tag": "advantage",
+              "tone": "good",
+              "points": [
+                "Superior, create **competitive advantage**.",
+                "**E.g.** Dyson's digital motor know-how, Nintendo's ability to design new forms of play."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "What is threshold or distinctive **changes** as the industry evolves."
+    },
     "keyPoints": [
       "Resources = what we have, example",
       "Capabilities = what we do, example",
@@ -38,6 +116,61 @@
     "verb": "explain",
     "prompt": "Why do firms need dynamic capabilities? Illustrate with an example.",
     "modelAnswer": "VRIO resources can produce a sustained advantage, but only if industries and markets stay stable. Over the long term, environments change: resources get imitated, become common practice or redundant. Dynamic capabilities (Teece) are the ability to create, extend or modify the firm's resources and capabilities to meet changing environments. Example: Nintendo repeatedly reinvented its offering (Game Boy, DS, Wii, Switch, mobile games) when technology and customers changed; Dyson extended motor and airflow know-how from vacuums to hair dryers and air purifiers; VfB Stuttgart built a repeatable scouting and development process that survives the sale of its best players.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "Why firms need them",
+          "items": [
+            {
+              "label": "VRIO assumes stability",
+              "points": [
+                "VRIO resources produce a sustained advantage only if industries and markets **stay stable**."
+              ]
+            },
+            {
+              "label": "Environments change",
+              "tone": "bad",
+              "points": [
+                "Over the long term, resources get imitated, become common practice or redundant."
+              ]
+            },
+            {
+              "label": "Dynamic capabilities (Teece)",
+              "tone": "good",
+              "points": [
+                "The ability to **create, extend or modify** the firm's resources and capabilities to meet changing environments."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Examples",
+          "items": [
+            {
+              "label": "Nintendo",
+              "points": [
+                "Repeatedly **reinvented** its offering (Game Boy, DS, Wii, Switch, mobile games) when technology and customers changed."
+              ]
+            },
+            {
+              "label": "Dyson",
+              "points": [
+                "**Extended** motor and airflow know-how from vacuums to hair dryers and air purifiers."
+              ]
+            },
+            {
+              "label": "VfB Stuttgart",
+              "points": [
+                "Built a **repeatable** scouting and development process that survives the sale of its best players."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "VRIO explains an advantage today, dynamic capabilities explain how it is renewed tomorrow."
+    },
     "keyPoints": [
       "Stable-market assumption of VRIO",
       "Imitation / obsolescence over time",

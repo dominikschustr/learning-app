@@ -7,6 +7,61 @@
     "verb": "explain",
     "prompt": "Using Porter's Five Forces, assess the attractiveness of the European budget airline industry.",
     "modelAnswer": "Rivalry: high – many carriers, undifferentiated seats, high fixed costs (aircraft) and price wars. Threat of entry: moderate – aircraft can be leased, but slots at good airports, scale and brand are barriers. Substitutes: moderate to high on short routes – high-speed trains, cars, buses, video calls; switching costs are low. Buyers: high power – price-sensitive travellers with price-comparison sites and no switching costs. Suppliers: high – aircraft makers form a duopoly (Airbus, Boeing), airports and fuel suppliers have power, unions for pilots. Conclusion: an unattractive industry with low average profitability; only firms with a clear cost advantage (scale, high utilization) earn sustained profits.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "forces",
+          "title": "Five Forces: European budget airlines",
+          "items": [
+            {
+              "label": "Rivalry",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Many carriers, undifferentiated seats.",
+                "High fixed costs (aircraft) and price wars."
+              ]
+            },
+            {
+              "label": "Threat of entry",
+              "tag": "moderate",
+              "level": 2,
+              "points": [
+                "Aircraft can be leased.",
+                "But slots at good airports, scale and brand are barriers."
+              ]
+            },
+            {
+              "label": "Substitutes",
+              "tag": "moderate to high",
+              "level": 2,
+              "points": [
+                "Strong on short routes: high-speed trains, cars, buses, video calls.",
+                "Switching costs are low."
+              ]
+            },
+            {
+              "label": "Buyers",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Price-sensitive travellers with price-comparison sites and no switching costs."
+              ]
+            },
+            {
+              "label": "Suppliers",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Aircraft makers form a **duopoly** (Airbus, Boeing).",
+                "Airports and fuel suppliers have power, unions for pilots."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "An **unattractive** industry with low average profitability. Only firms with a clear cost advantage (scale, high utilization) earn sustained profits."
+    },
     "keyPoints": [
       "Rivalry high with reasons",
       "Entry barriers discussed",
@@ -24,6 +79,84 @@
     "verb": "explain",
     "prompt": "Explain how the three steps scan, assess and translate turn PESTEL from a checklist into a strategic analysis. Illustrate with the ski resort industry.",
     "modelAnswer": "Scan: pick the factors that matter for ski resorts – environmental (shorter, less reliable snow seasons due to climate change), social (changing leisure habits, wellness tourism), economic (disposable income, energy prices for snow cannons and lifts), legal (water use rules for artificial snow). Assess: rate impact and predictability – global warming is a high-impact, fairly predictable trend to plan on; energy prices are an uncertainty that calls for scenarios. Translate: for whom is it a threat or an opportunity? Low-altitude resorts are threatened; high-altitude resorts and four-season mountain tourism gain; snow-making suppliers benefit. PESTEL then feeds the Five Forces (e.g. substitutes like beach holidays become more attractive).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "letters",
+          "title": "Step 1 – Scan: only factors that matter for ski resorts",
+          "items": [
+            {
+              "label": "Economic",
+              "points": [
+                "Disposable income, energy prices for snow cannons and lifts."
+              ]
+            },
+            {
+              "label": "Social",
+              "points": [
+                "Changing leisure habits, wellness tourism."
+              ]
+            },
+            {
+              "label": "Environmental",
+              "points": [
+                "Shorter, less reliable snow seasons due to climate change."
+              ]
+            },
+            {
+              "label": "Legal",
+              "points": [
+                "Water use rules for artificial snow."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Step 2 – Assess: impact and predictability",
+          "items": [
+            {
+              "label": "Trend",
+              "tag": "plan on it",
+              "tone": "bad",
+              "points": [
+                "Global warming: high impact, fairly predictable."
+              ]
+            },
+            {
+              "label": "Uncertainty",
+              "tag": "scenarios",
+              "tone": "warn",
+              "points": [
+                "Energy prices."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Step 3 – Translate: threat or opportunity for whom?",
+          "items": [
+            {
+              "label": "Threatened",
+              "tone": "bad",
+              "points": [
+                "Low-altitude resorts."
+              ]
+            },
+            {
+              "label": "Gain",
+              "tone": "good",
+              "points": [
+                "High-altitude resorts and four-season mountain tourism.",
+                "Snow-making suppliers benefit."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Scan alone is a checklist. Assess and translate turn it into strategy, and PESTEL then feeds the Five Forces (e.g. substitutes like beach holidays become more attractive)."
+    },
     "keyPoints": [
       "Scan: industry-specific factors",
       "Assess: impact and predictability, trend vs uncertainty",
@@ -39,6 +172,34 @@
     "verb": "state",
     "prompt": "State three contributions and three limitations of Porter's Five Forces model.",
     "modelAnswer": "Contributions: simplifies micro-economic theory and promotes systems thinking; shows that rivalry is not the only force determining profitability; helps predict long-term returns and shows that growth alone does not make an industry attractive. Limitations: industry-level analysis rather than finer product-market segments; forces assumed independent although interdependent; forces not prioritized; assumes rigid industry boundaries; static view of the current forces.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Porter's Five Forces",
+          "items": [
+            {
+              "label": "Three contributions",
+              "tone": "good",
+              "points": [
+                "Simplifies micro-economic theory and promotes **systems thinking**.",
+                "Shows that **rivalry is not the only force** determining profitability.",
+                "Helps predict long-term returns: growth alone does not make an industry attractive."
+              ]
+            },
+            {
+              "label": "Three limitations",
+              "tone": "bad",
+              "points": [
+                "**Industry-level** analysis rather than finer product-market segments.",
+                "Forces are assumed **independent** although interdependent, and are not prioritized.",
+                "Assumes rigid industry boundaries and gives a **static** view of the current forces."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Three contributions",
       "Three limitations"

@@ -204,6 +204,73 @@ export const TFQuestionSchema = z.object({
   ...solution,
 });
 
+/** Ein Baustein einer gegliederten Musterlösung. Texte dürfen **fett** enthalten. */
+export const OutlineItemSchema = z.object({
+  label: z.string().min(1),
+  /** kurze Einordnung neben dem Titel, z. B. „high“, „temporary advantage“ */
+  tag: z.string().default(""),
+  /** Farbe: good = grün, bad = rot, warn = gelb */
+  tone: z.enum(["none", "good", "bad", "warn"]).default("none"),
+  /** forces: Stärke 1–3; lifecycle: Phase 1–5 (Introduction, Growth, Shakeout, Maturity, Decline) */
+  level: z.number().int().min(1).max(5).optional(),
+  /** vrio: je Frage y (ja), p (teilweise), n (nein) oder - (nicht geprüft), z. B. „yyn-“ */
+  vrio: z.string().regex(/^[ypn-]{4}$/).optional(),
+  /** map: Position in Prozent [x, y], y von unten */
+  at: z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]).optional(),
+  points: z.array(z.string().min(1)).default([]),
+  /** Vor- und Nachteile (grün mit +, rot mit −) */
+  pros: z.array(z.string().min(1)).default([]),
+  cons: z.array(z.string().min(1)).default([]),
+});
+
+export const OutlineBlockSchema = z
+  .object({
+    layout: z.enum([
+      "cards", // Kacheln nebeneinander
+      "rows", // Zeilen: Begriff links, Erklärung rechts
+      "letters", // Zeilen mit großem Anfangsbuchstaben (PESTEL, VRIO, CAGE)
+      "flow", // nummerierte Schritte mit Pfeilen
+      "quad", // 2×2 (ERRC, Ansoff); x = Spaltenköpfe, y = Zeilenköpfe
+      "forces", // Five-Forces-Kreuz mit Stärke, darunter die Begründungen
+      "vrio", // Matrix V/R/I/O mit Ergebnis, darunter die Begründungen
+      "lifecycle", // Lebenszyklus-Kurve mit Markierung, darunter die Begründungen
+      "map", // Positionierungskarte; x/y = [Achse, Anfang, Ende]
+    ]),
+    title: z.string().default(""),
+    intro: z.string().default(""),
+    x: z.array(z.string().min(1)).optional(),
+    y: z.array(z.string().min(1)).optional(),
+    items: z.array(OutlineItemSchema).min(1),
+  })
+  .superRefine((b, ctx) => {
+    const need = (ok: boolean, message: string) => ok || ctx.addIssue({ code: "custom", message: `${b.title || b.layout}: ${message}` });
+    if (b.layout === "quad") need(b.items.length === 4, "quad braucht genau 4 Bausteine");
+    if (b.layout === "forces") {
+      need(b.items.every((i) => forceOf(i.label) && i.level && i.level <= 3), "forces braucht je Baustein eine der fünf Kräfte und level 1–3");
+    }
+    if (b.layout === "vrio") need(b.items.every((i) => i.vrio && i.tag), "vrio braucht je Baustein vrio und tag (Ergebnis)");
+    if (b.layout === "lifecycle") need(b.items.some((i) => i.level), "lifecycle braucht mindestens eine Phase (level)");
+    if (b.layout === "map") need(b.items.every((i) => i.at) && b.x?.length === 3 && b.y?.length === 3, "map braucht at sowie x und y mit je 3 Angaben");
+  });
+
+/** Welche der fünf Kräfte meint dieser Titel? */
+export function forceOf(label: string): "rivalry" | "entry" | "substitutes" | "buyers" | "suppliers" | undefined {
+  const l = label.toLowerCase();
+  if (l.includes("rival")) return "rivalry";
+  if (l.includes("entr")) return "entry";
+  if (l.includes("substitut")) return "substitutes";
+  if (l.includes("buyer")) return "buyers";
+  if (l.includes("supplier")) return "suppliers";
+}
+
+/** Gegliederte Musterlösung mit Grafiken; ersetzt in der Anzeige den Fließtext `modelAnswer` (der bleibt ausklappbar). */
+export const OutlineSchema = z.object({
+  blocks: z.array(OutlineBlockSchema).min(1),
+  conclusion: z.string().default(""),
+  /** Hinweis zur Bewertung, z. B. andere zulässige Antworten */
+  note: z.string().default(""),
+});
+
 export const ShortQuestionSchema = z.object({
   ...base,
   type: z.literal("short"),
@@ -214,6 +281,8 @@ export const ShortQuestionSchema = z.object({
   keyPoints: z.array(z.string().min(1)).min(1),
   /** Rechenaufgabe: Ergebnisse werden automatisch geprüft statt per KI/Selbstbewertung */
   results: z.array(CalcResultSchema).default([]),
+  /** gegliederte Musterlösung mit Grafiken (z. B. Strategy) */
+  outline: OutlineSchema.optional(),
   ...solution,
 });
 
@@ -372,6 +441,9 @@ export type CalcResult = z.infer<typeof CalcResultSchema>;
 export type Basis = z.infer<typeof BasisSchema>;
 export type Step = z.infer<typeof StepSchema>;
 export type Table = z.infer<typeof TableSchema>;
+export type Outline = z.infer<typeof OutlineSchema>;
+export type OutlineBlock = z.infer<typeof OutlineBlockSchema>;
+export type OutlineItem = z.infer<typeof OutlineItemSchema>;
 
 export type SubjectContent = {
   subject: Subject;

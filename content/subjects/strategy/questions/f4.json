@@ -7,6 +7,49 @@
     "verb": "explain",
     "prompt": "Apply the four actions framework (Eliminate, Reduce, Raise, Create) to Nintendo's Wii.",
     "modelAnswer": "Eliminate: the race for graphics power and high-definition processing, complex controllers with many buttons. Reduce: technical specifications and production costs, game complexity and learning costs for new players, price of the console. Raise: fun, social and family play, accessibility for non-gamers (elderly, families). Create: motion control with the Wiimote, physical activity and party games (Wii Sports, Wii Fit). Result: a new market space of casual and family gamers (noncustomers of Sony and Microsoft) with lower costs and high value – value innovation rather than technological competition.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "quad",
+          "title": "ERRC grid for the Wii",
+          "items": [
+            {
+              "label": "Eliminate",
+              "tone": "bad",
+              "points": [
+                "The race for graphics power and high-definition processing.",
+                "Complex controllers with many buttons."
+              ]
+            },
+            {
+              "label": "Raise",
+              "tone": "good",
+              "points": [
+                "Fun, social and family play.",
+                "Accessibility for non-gamers (elderly, families)."
+              ]
+            },
+            {
+              "label": "Reduce",
+              "tone": "warn",
+              "points": [
+                "Technical specifications and production costs.",
+                "Game complexity and learning costs for new players.",
+                "Price of the console."
+              ]
+            },
+            {
+              "label": "Create",
+              "points": [
+                "Motion control with the Wiimote.",
+                "Physical activity and party games (Wii Sports, Wii Fit)."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A **new market space** of casual and family gamers (noncustomers of Sony and Microsoft) with lower costs and high value: value innovation rather than technological competition."
+    },
     "keyPoints": [
       "Eliminate with concrete feature",
       "Reduce with concrete feature",
@@ -23,6 +66,64 @@
     "verb": "explain",
     "prompt": "What are strategic groups, how are they identified, and why are they useful for strategic analysis?",
     "modelAnswer": "Strategic groups are sets of organizations in an industry that share similar strategic characteristics. They are identified along two types of dimensions: scope of activities (product range, geography, number of segments, distribution channels) and resource commitment (branding and marketing effort, vertical integration, quality, R&D, size) – e.g. supermarkets, convenience stores and corner shops in grocery retail. They are useful because (1) they show with whom a firm actually competes and on which dimensions – rivalry is most intense within groups; (2) they reveal unoccupied spaces that may be white spaces or black holes; (3) they highlight mobility barriers that protect a group and limit moves between groups.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Definition",
+          "items": [
+            {
+              "label": "Strategic groups",
+              "points": [
+                "Sets of organizations in an industry that share **similar strategic characteristics**, e.g. supermarkets, convenience stores and corner shops in grocery retail."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "How to identify them: two types of dimensions",
+          "items": [
+            {
+              "label": "Scope of activities",
+              "points": [
+                "Product range, geography, number of segments, distribution channels."
+              ]
+            },
+            {
+              "label": "Resource commitment",
+              "points": [
+                "Branding and marketing effort, vertical integration, quality, R&D, size."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Why they are useful",
+          "items": [
+            {
+              "label": "Real competitors",
+              "points": [
+                "Show with whom a firm **actually competes** and on which dimensions. Rivalry is most intense within groups."
+              ]
+            },
+            {
+              "label": "Unoccupied spaces",
+              "points": [
+                "Reveal spaces that may be **white spaces or black holes**."
+              ]
+            },
+            {
+              "label": "Mobility barriers",
+              "points": [
+                "Highlight what protects a group and limits moves between groups."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Definition",
       "Scope and resource-commitment dimensions with examples",
@@ -37,6 +138,65 @@
     "verb": "explain",
     "prompt": "Present the six red-ocean traps identified by Kim & Mauborgne.",
     "modelAnswer": "1) Making existing customers happier – instead focus on noncustomers. 2) Treating market-creating strategies as niche strategies – market creation de-segments markets. 3) Confusing technology innovation with market creation – value innovation matters. 4) Equating creative destruction with market creation – new markets need not destroy existing ones. 5) Equating market creation with differentiation – it also requires lower costs and prices. 6) Equating market creation with low-cost strategies – it also requires differentiation.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Six red-ocean traps: wrong belief → correction",
+          "items": [
+            {
+              "label": "1. Existing customers",
+              "tag": "make them happier",
+              "tone": "bad",
+              "points": [
+                "Focus on **noncustomers** instead."
+              ]
+            },
+            {
+              "label": "2. Niche strategy",
+              "tag": "create = niche",
+              "tone": "bad",
+              "points": [
+                "Market creation **de-segments** markets."
+              ]
+            },
+            {
+              "label": "3. Technology innovation",
+              "tag": "tech = market",
+              "tone": "bad",
+              "points": [
+                "What matters is **value innovation**."
+              ]
+            },
+            {
+              "label": "4. Creative destruction",
+              "tag": "create = destroy",
+              "tone": "bad",
+              "points": [
+                "New markets need **not destroy** existing ones."
+              ]
+            },
+            {
+              "label": "5. Differentiation",
+              "tag": "only unique",
+              "tone": "bad",
+              "points": [
+                "It also requires **lower costs and prices**."
+              ]
+            },
+            {
+              "label": "6. Low-cost strategy",
+              "tag": "only cheap",
+              "tone": "bad",
+              "points": [
+                "It also requires **differentiation**."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Traps 5 and 6 belong together: market creation needs differentiation **and** low cost at the same time."
+    },
     "keyPoints": [
       "Noncustomers",
       "De-segmenting, not niche",

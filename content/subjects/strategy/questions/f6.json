@@ -7,6 +7,42 @@
     "verb": "explain",
     "prompt": "Describe Ryanair's (or another low-cost airline's) business model with the three components value creation, value configuration and value capture.",
     "modelAnswer": "Value creation: cheap point-to-point flights for price-sensitive leisure and business travellers who value price over comfort. Value configuration: one aircraft type (lower maintenance and training costs), high aircraft utilization and fast turnarounds, secondary airports with low fees, direct online sales, no free extras, standardized processes. Value capture: margin from very low costs per seat plus ancillary revenues (luggage, seat choice, priority boarding, partner offers) – low base fares fill planes, extras and cost discipline generate the margin.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "Ryanair's business model",
+          "items": [
+            {
+              "label": "Value creation",
+              "tag": "for whom?",
+              "points": [
+                "**Cheap point-to-point flights** for price-sensitive leisure and business travellers who value price over comfort."
+              ]
+            },
+            {
+              "label": "Value configuration",
+              "tag": "how?",
+              "points": [
+                "One aircraft type → lower maintenance and training costs.",
+                "High aircraft utilization and fast turnarounds.",
+                "Secondary airports with low fees.",
+                "Direct online sales, no free extras, standardized processes."
+              ]
+            },
+            {
+              "label": "Value capture",
+              "tag": "how does it earn?",
+              "points": [
+                "Very low costs per seat.",
+                "**Ancillary revenues:** luggage, seat choice, priority boarding, partner offers."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Low base fares fill the planes; extras and cost discipline generate the margin. All three parts fit the same low-cost logic."
+    },
     "keyPoints": [
       "Customer segment and need",
       "Configuration of activities consistent with low cost",
@@ -21,6 +57,78 @@
     "verb": "explain",
     "prompt": "Explain the risk of being “stuck in the middle” and under which conditions a firm can combine cost leadership and differentiation.",
     "modelAnswer": "Porter's generic strategies require a clear choice between lower costs and higher perceived value, because they call for different activities, structures and cultures (centralized, specialized, operations-driven vs flexible, marketing- and R&D-driven). A firm that tries to do both risks having neither the lowest cost nor the highest value and ends up with poor performance (JCPenney vs Walmart and Macy's). Combining both is possible when activities are compartmentalized (different units for different positions) or when value innovation creates a new market space where the firm eliminates and reduces costly factors while raising and creating valued ones (blue ocean, e.g. CitizenM, Nintendo Wii) – such dual advantage is usually limited in time.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Why a clear choice is needed",
+          "items": [
+            {
+              "label": "Cost leadership",
+              "tag": "lower costs",
+              "points": [
+                "Centralized, specialized, **operations-driven**."
+              ]
+            },
+            {
+              "label": "Differentiation",
+              "tag": "higher perceived value",
+              "points": [
+                "Flexible, **marketing- and R&D-driven**."
+              ]
+            }
+          ],
+          "intro": "The two strategies call for different activities, structures and cultures."
+        },
+        {
+          "layout": "flow",
+          "title": "Stuck in the middle",
+          "items": [
+            {
+              "label": "A firm tries to do both",
+              "points": [
+                "Conflicting activities and structures."
+              ]
+            },
+            {
+              "label": "Neither lowest cost nor highest value",
+              "tone": "bad",
+              "points": [
+                "No clear position for customers."
+              ]
+            },
+            {
+              "label": "Poor performance",
+              "tone": "bad",
+              "points": [
+                "JCPenney vs Walmart and Macy's."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "When combining both is possible",
+          "items": [
+            {
+              "label": "Compartmentalization",
+              "tone": "good",
+              "points": [
+                "Different units for different positions."
+              ]
+            },
+            {
+              "label": "Value innovation (blue ocean)",
+              "tone": "good",
+              "points": [
+                "Eliminate and reduce costly factors while raising and creating valued ones, e.g. CitizenM, Nintendo Wii."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Combining both is the exception, and such a dual advantage is usually **limited in time**."
+    },
     "keyPoints": [
       "Different activities/structures for each strategy",
       "Unclear position → poor performance (example)",
@@ -36,6 +144,81 @@
     "verb": "explain",
     "prompt": "A premium chocolate maker considers selling a low-priced line in supermarkets to boost growth. Discuss the move with the generic strategies framework.",
     "modelAnswer": "Today the firm pursues (focused) differentiation: high quality, brand, premium price, selective channels. A low-priced supermarket line moves towards cost leadership in a broad market, where it competes with players having scale and input-cost advantages. Risks: stuck in the middle (not cheap enough vs mass brands, brand dilution vs premium rivals), cannibalization of the premium line, conflicts in the value chain (sourcing, production standards, sales force). Conditions for success: compartmentalize the activities (separate brand, separate production and sourcing) or create a genuinely new value curve. Otherwise growth comes better from deepening the differentiation position (new premium segments, geographies).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "From which position to which?",
+          "items": [
+            {
+              "label": "Today",
+              "tag": "(focused) differentiation",
+              "tone": "good",
+              "points": [
+                "High quality, brand, premium price, selective channels."
+              ]
+            },
+            {
+              "label": "New line",
+              "tag": "towards cost leadership",
+              "tone": "warn",
+              "points": [
+                "Broad market, low price.",
+                "Competes with players having **scale and input-cost advantages**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Risks",
+          "items": [
+            {
+              "label": "Stuck in the middle",
+              "tone": "bad",
+              "points": [
+                "Not cheap enough vs mass brands, brand dilution vs premium rivals."
+              ]
+            },
+            {
+              "label": "Cannibalization",
+              "tone": "bad",
+              "points": [
+                "The cheap line takes sales from the premium line."
+              ]
+            },
+            {
+              "label": "Value-chain conflicts",
+              "tone": "bad",
+              "points": [
+                "Sourcing, production standards, sales force."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Conditions for success",
+          "items": [
+            {
+              "label": "Compartmentalize",
+              "tone": "good",
+              "points": [
+                "Separate brand, separate production and sourcing."
+              ]
+            },
+            {
+              "label": "New value curve",
+              "tone": "good",
+              "points": [
+                "Create something genuinely new."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Otherwise growth comes better from **deepening the differentiation position**: new premium segments, new geographies."
+    },
     "keyPoints": [
       "Current position identified",
       "New line implies cost logic and broader scope",

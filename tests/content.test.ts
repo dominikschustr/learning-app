@@ -19,6 +19,9 @@ describe("Content", () => {
   });
 });
 
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ShortResult } from "@/components/Questions";
 import { getFormulas, getFrameworks, getSummaries, getTexts } from "@/lib/content";
 import { paperItems } from "@/lib/schema";
 
@@ -235,6 +238,34 @@ describe("Formelübersicht", () => {
       for (const f of getFormulas(c.subject.id)) {
         expect(() => renderFormula(f), f.id).not.toThrow();
         expect(f.vars.length, f.id).toBeGreaterThan(0);
+      }
+  });
+});
+
+describe("Gegliederte Musterlösungen", () => {
+  it("jede offene Strategy-Frage hat eine gegliederte Antwort", () => {
+    const c = loadAllContent().find((s) => s.subject.id === "strategy")!;
+    const missing = c.questions.filter((q) => q.type === "short" && !q.outline).map((q) => q.id);
+    expect(missing).toEqual([]);
+  });
+
+  it("die Auswertung zeigt jede gegliederte Antwort samt Fließtext", () => {
+    for (const c of loadAllContent())
+      for (const q of c.questions) {
+        if (q.type !== "short" || !q.outline) continue;
+        const html = renderToStaticMarkup(createElement(ShortResult, { q, grade: null }));
+        expect(html, q.id).toContain("Als Fließtext");
+        expect(html, q.id).not.toContain("**");
+      }
+  });
+
+  it("Hervorhebungen (**fett**) sind immer geschlossen", () => {
+    for (const c of loadAllContent())
+      for (const q of c.questions) {
+        if (q.type !== "short" || !q.outline) continue;
+        const { blocks, conclusion, note } = q.outline;
+        const texts = [conclusion, note, ...blocks.flatMap((b) => [b.intro, ...b.items.flatMap((i) => [...i.points, ...i.pros, ...i.cons])])];
+        for (const t of texts) expect(t.split("**").length % 2, `${q.id}: ${t}`).toBe(1);
       }
   });
 });

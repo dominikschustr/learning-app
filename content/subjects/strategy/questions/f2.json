@@ -7,6 +7,76 @@
     "verb": "explain",
     "prompt": "Explain the four sources of endogeneity using the question “Does a larger marketing budget increase a firm's sales?”.",
     "modelAnswer": "Reverse causation: firms with higher sales may get larger budgets (budgets are often set as % of sales). Omitted variable: a confounder such as firm size or a booming market raises both budget and sales, creating a spurious correlation. Measurement error: “marketing budget” or “sales” may be badly measured (which spending counts, which period, which markets?). Selection bias: the sample may contain only surviving or listed firms, or only firms that chose to report – so the relation is not representative. To claim causality: theory, temporal ordering, controlled or natural experiments (e.g. randomly switching off ads in some regions, as eBay did).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Four sources of endogeneity: budget → sales?",
+          "items": [
+            {
+              "label": "Reverse causation",
+              "tag": "sales → budget",
+              "tone": "bad",
+              "points": [
+                "Firms with higher sales may get larger budgets (budgets are often set as % of sales)."
+              ]
+            },
+            {
+              "label": "Omitted variable",
+              "tag": "third factor",
+              "tone": "bad",
+              "points": [
+                "A confounder such as **firm size** or a **booming market** raises both budget and sales → spurious correlation."
+              ]
+            },
+            {
+              "label": "Measurement error",
+              "tag": "bad data",
+              "tone": "bad",
+              "points": [
+                "“Marketing budget” or “sales” may be badly measured: which spending counts, which period, which markets?"
+              ]
+            },
+            {
+              "label": "Selection bias",
+              "tag": "wrong sample",
+              "tone": "bad",
+              "points": [
+                "Only surviving or listed firms, or only firms that chose to report → the relation is not representative."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "What is needed to claim causality",
+          "items": [
+            {
+              "label": "Theory",
+              "tone": "good",
+              "points": [
+                "A plausible mechanism."
+              ]
+            },
+            {
+              "label": "Temporal ordering",
+              "tone": "good",
+              "points": [
+                "The cause comes before the effect."
+              ]
+            },
+            {
+              "label": "Experiment",
+              "tone": "good",
+              "points": [
+                "Controlled or natural, e.g. randomly switching off ads in some regions, as eBay did."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A correlation between budget and sales is not enough: each of the four sources could produce it without any effect of marketing."
+    },
     "keyPoints": [
       "Reverse causation applied to the example",
       "Omitted/confounding variable applied",
@@ -23,6 +93,70 @@
     "verb": "explain",
     "prompt": "A CEO wants to copy the strategy of a famous unicorn because “all successful platforms grew fast before making profits”. Identify two biases in this reasoning and propose how the board should review the decision.",
     "modelAnswer": "Survivorship bias: the CEO only looks at successful platforms; many that also grew fast before profits failed and are invisible, so fast growth may not cause success. Saliency/halo effect: one memorable success story is used as the analogy and its reputation is taken as evidence. Possible further biases: confirmation bias, over-optimism. Review: an independent reviewer applies the Kahneman checklist – ask for several comparable cases including failures (reference-class forecasting), check where the numbers come from (anchoring), run a premortem (“imagine the strategy failed in three years – why?”), and set up a red team arguing against the plan.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two biases in the reasoning",
+          "items": [
+            {
+              "label": "Survivorship bias",
+              "tone": "bad",
+              "points": [
+                "The CEO only looks at **successful** platforms.",
+                "Many that also grew fast before profits **failed and are invisible** → fast growth may not cause success."
+              ]
+            },
+            {
+              "label": "Saliency / halo effect",
+              "tone": "bad",
+              "points": [
+                "One memorable success story is used as the analogy.",
+                "Its **reputation** is taken as evidence."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "How the board should review the decision",
+          "items": [
+            {
+              "label": "Independent reviewer",
+              "points": [
+                "Applies the Kahneman checklist."
+              ]
+            },
+            {
+              "label": "Reference class",
+              "points": [
+                "Ask for several comparable cases **including failures**."
+              ]
+            },
+            {
+              "label": "Check the numbers",
+              "points": [
+                "Where do they come from (anchoring)?"
+              ]
+            },
+            {
+              "label": "Premortem",
+              "points": [
+                "“Imagine the strategy failed in three years – why?”"
+              ]
+            },
+            {
+              "label": "Red team",
+              "points": [
+                "Argues against the plan."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The unicorn shows that the strategy can work, not that it usually does. The board needs the failures too.",
+      "note": "Possible further biases: confirmation bias, over-optimism."
+    },
     "keyPoints": [
       "Survivorship bias explained",
       "Second bias (halo, saliency, confirmation, over-optimism) explained",
@@ -38,6 +172,61 @@
     "verb": "explain",
     "prompt": "Why is categorization both useful and dangerous for strategic decision-makers?",
     "modelAnswer": "Useful: putting things into categories with prototypes lets us respond quickly; diagnosing a problem is itself an act of categorization, and mapping an industry requires understanding categorical boundaries. Dangerous: categories bring prototypes that think for us – representativeness (conjunction fallacy), out-group homogeneity, in-group favoritism and dichotomous (black-and-white) thinking. A decision is a binary go/no-go, but strategic problems are ambiguous, so black-and-white reasoning can misidentify and mis-solve the problem. Expertise helps to see real similarities, but can lead to entrenchment (Einstellung). Remedy: check the assumptions behind each similarity judgement.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "A double-edged tool",
+          "items": [
+            {
+              "label": "Useful",
+              "tone": "good",
+              "points": [
+                "Categories with prototypes let us **respond quickly**.",
+                "Diagnosing a problem is itself an act of categorization.",
+                "Mapping an industry requires understanding categorical boundaries."
+              ]
+            },
+            {
+              "label": "Dangerous",
+              "tone": "bad",
+              "points": [
+                "Prototypes **think for us**: representativeness (conjunction fallacy), out-group homogeneity, in-group favoritism.",
+                "**Dichotomous** (black-and-white) thinking."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Why this matters for strategic decisions",
+          "items": [
+            {
+              "label": "Binary vs ambiguous",
+              "tone": "warn",
+              "points": [
+                "A decision is a binary go/no-go, but strategic problems are ambiguous. Black-and-white reasoning can **misidentify and mis-solve** the problem."
+              ]
+            },
+            {
+              "label": "Expertise cuts both ways",
+              "tone": "warn",
+              "points": [
+                "It helps to see real similarities, but can lead to **entrenchment** (Einstellung)."
+              ]
+            },
+            {
+              "label": "Remedy",
+              "tone": "good",
+              "points": [
+                "Check the assumptions behind each similarity judgement."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Categories are indispensable for speed, but every similarity judgement rests on assumptions that must be checked."
+    },
     "keyPoints": [
       "Speed / diagnosis as categorization / industry mapping",
       "Prototype-driven biases (representativeness, in-/out-group, dichotomous thinking)",

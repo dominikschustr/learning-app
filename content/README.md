@@ -211,6 +211,22 @@ haben; dann ersetzt der Lösungsweg die Musterlösung in der Anzeige. `modelAnsw
 }
 ```
 
+**Gegliederte Musterlösung** (Kurzantworten, optional): `outline` ersetzt in der Anzeige den Fließtext `modelAnswer` durch
+Abschnitte mit passender Grafik; der Fließtext bleibt Pflicht (KI-Bewertung) und ist darunter ausklappbar. Beide müssen
+inhaltlich übereinstimmen. Je Abschnitt ein `layout`: `cards`, `rows`, `letters` (PESTEL), `flow`, `quad` (ERRC, Ansoff),
+`forces` (`level` 1–3), `vrio` (`vrio` je Frage y/p/n/-, Ergebnis in `tag`), `lifecycle` (`level` = Phase 1–5) und `map`
+(`at` = [x, y] in Prozent). `tone` färbt einen Baustein (`good`, `bad`, `warn`), `pros`/`cons` sind Vor- und Nachteile,
+`**fett**` hebt Schlüsselbegriffe hervor. Beispiel: Strategy (alle offenen Fragen).
+
+```json
+"outline": {
+  "blocks": [{ "layout": "letters", "title": "Fostering factors", "items": [
+    { "label": "Social", "tone": "good", "points": ["Growing awareness of mental health, accelerated by **Covid-19**."] }
+  ] }],
+  "conclusion": "What matters is which incumbent is prepared for the factor."
+}
+```
+
 `cards/l01.json`
 
 ```json

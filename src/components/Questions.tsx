@@ -9,6 +9,7 @@ import type { Case, MCQuestion, Question, ShortQuestion, TFQuestion } from "@/li
 import { shortPassed, type OptionVerdict } from "@/lib/scoring";
 import type { ShortGrade } from "@/lib/store";
 import { cn, itemKey } from "@/lib/utils";
+import { AnswerOutline } from "./AnswerOutline";
 import { FormulaText } from "./FormulaText";
 import { MarkableText } from "./MarkableText";
 import { BasisLine, DataTable, SolutionSteps } from "./Solution";
@@ -518,6 +519,8 @@ export function ShortResult({
           <div className="mt-3">
             <SolutionSteps steps={q.steps} pitfalls={q.pitfalls} />
           </div>
+        ) : q.outline ? (
+          <AnswerOutline outline={q.outline} prose={q.modelAnswer} />
         ) : (
           <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-2">
             <FormulaText text={q.modelAnswer} />

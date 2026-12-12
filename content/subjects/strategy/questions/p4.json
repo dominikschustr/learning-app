@@ -7,6 +7,108 @@
     "verb": "explain",
     "prompt": "Using PESTEL and the industry life cycle, characterize the evolution of the European car industry and its consequences for Volkswagen. (4 points)",
     "modelAnswer": "PESTEL: political/legal – EU ban on new combustion cars from 2035 and stricter CO₂ fleet targets, EU tariffs on Chinese EVs (up to 35 %), industrial policy and the influence of Lower Saxony; economic – European car sales below pre-Covid level, price pressure from Chinese EVs and Tesla, high energy and labour costs in Germany; social – slower EV adoption after Germany ended its subsidy in December 2023, urban customers less attached to car ownership; technological – batteries and software become the core of the car (software-defined vehicle), Asian battery suppliers lead; environmental – climate targets drive electrification. Life cycle: two overlapping cycles – the combustion-engine car is mature and entering decline (stagnating volumes, overcapacity, consolidation, price competition), while the EV is in growth with new entrants (BYD, Tesla), uncertain dominant design and changing key success factors. Consequences for VW: its strengths (engines, gearboxes, German plants) belong to the declining cycle; overcapacity in Germany (job cuts, Dresden); profits in China disappear as local EV makers win; VW must finance the transition from shrinking combustion profits and build new capabilities (batteries, software).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "letters",
+          "title": "PESTEL: the European car industry",
+          "items": [
+            {
+              "label": "Political/Legal",
+              "tone": "bad",
+              "points": [
+                "EU ban on new combustion cars from 2035, stricter CO₂ fleet targets.",
+                "EU tariffs on Chinese EVs (up to 35 %), industrial policy, influence of Lower Saxony."
+              ]
+            },
+            {
+              "label": "Economic",
+              "tone": "bad",
+              "points": [
+                "European car sales below pre-Covid level.",
+                "Price pressure from Chinese EVs and Tesla; high energy and labour costs in Germany."
+              ]
+            },
+            {
+              "label": "Social",
+              "tone": "warn",
+              "points": [
+                "Slower EV adoption after Germany ended its subsidy in December 2023.",
+                "Urban customers less attached to car ownership."
+              ]
+            },
+            {
+              "label": "Technological",
+              "tone": "warn",
+              "points": [
+                "Batteries and software become the **core of the car** (software-defined vehicle); Asian battery suppliers lead."
+              ]
+            },
+            {
+              "label": "Environmental",
+              "points": [
+                "Climate targets drive electrification."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "lifecycle",
+          "title": "Two overlapping life cycles",
+          "items": [
+            {
+              "label": "Electric car",
+              "level": 2,
+              "points": [
+                "**In growth:** new entrants (BYD, Tesla), uncertain dominant design, changing key success factors."
+              ]
+            },
+            {
+              "label": "Combustion car",
+              "level": 5,
+              "points": [
+                "**Mature and entering decline:** stagnating volumes, overcapacity, consolidation, price competition."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Consequences for Volkswagen",
+          "items": [
+            {
+              "label": "Strengths in the wrong cycle",
+              "tone": "bad",
+              "points": [
+                "Engines, gearboxes and German plants belong to the **declining** cycle."
+              ]
+            },
+            {
+              "label": "Overcapacity in Germany",
+              "tone": "bad",
+              "points": [
+                "Job cuts, Dresden."
+              ]
+            },
+            {
+              "label": "China",
+              "tone": "bad",
+              "points": [
+                "Profits disappear as local EV makers win."
+              ]
+            },
+            {
+              "label": "Financing the transition",
+              "tone": "warn",
+              "points": [
+                "Shrinking combustion profits must pay for new capabilities (batteries, software)."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "VW must manage **decline and growth at the same time**."
+    },
     "keyPoints": [
       "At least three relevant PESTEL factors labelled",
       "Life-cycle stage: combustion mature/declining vs EV growth, with evidence",
@@ -23,6 +125,64 @@
     "verb": "explain",
     "prompt": "Assess the attractiveness of the European car industry using Porter's Five Forces. (4 points)",
     "modelAnswer": "Rivalry: high – stagnating demand, overcapacity, high fixed costs (plants, R&D), price cuts by Tesla and Chinese brands, many established rivals (Stellantis, Renault, BMW, Mercedes, Toyota, Hyundai). Threat of entry: historically low (capital, scale, dealer networks, regulation), but rising – the EV lowers technical barriers (no complex engine), and Chinese firms with cost and battery advantages (BYD and others) enter Europe; tariffs only partly protect. Substitutes: moderate – public transport, car sharing, bikes and remote work in cities; low switching costs for those who can avoid cars. Buyers: fleet and leasing companies and rental firms negotiate hard; private buyers compare prices online and wait for discounts; dealers are captive but powerful in some markets. Suppliers: increasingly strong – battery-cell makers (CATL, LG and others) and chip suppliers capture a large share of value, software and tech firms hold critical know-how; classic component suppliers are weaker. Conclusion: an unattractive industry with low and falling margins for volume carmakers; value shifts to battery, software and chip suppliers and to cost leaders such as BYD – a reason for VW's integration into batteries and software.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "forces",
+          "title": "Five Forces: the European car industry",
+          "items": [
+            {
+              "label": "Rivalry",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Stagnating demand, overcapacity, high fixed costs (plants, R&D).",
+                "Price cuts by Tesla and Chinese brands.",
+                "Many established rivals: Stellantis, Renault, BMW, Mercedes, Toyota, Hyundai."
+              ]
+            },
+            {
+              "label": "Threat of entry",
+              "tag": "low, but rising",
+              "level": 2,
+              "points": [
+                "**Historically low:** capital, scale, dealer networks, regulation.",
+                "**Rising:** the EV lowers technical barriers (no complex engine); Chinese firms with cost and battery advantages (BYD and others) enter. Tariffs only partly protect."
+              ]
+            },
+            {
+              "label": "Substitutes",
+              "tag": "moderate",
+              "level": 2,
+              "points": [
+                "Public transport, car sharing, bikes and remote work in cities.",
+                "Low switching costs for those who can avoid cars."
+              ]
+            },
+            {
+              "label": "Buyers",
+              "tag": "strong (fleets)",
+              "level": 3,
+              "points": [
+                "Fleet, leasing and rental companies negotiate hard.",
+                "Private buyers compare prices online and wait for discounts.",
+                "Dealers are captive, but powerful in some markets."
+              ]
+            },
+            {
+              "label": "Suppliers",
+              "tag": "increasingly strong",
+              "level": 3,
+              "points": [
+                "**Battery-cell makers** (CATL, LG and others) and chip suppliers capture a large share of value.",
+                "Software and tech firms hold critical know-how; classic component suppliers are weaker."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "An **unattractive** industry with low and falling margins for volume carmakers. Value shifts to battery, software and chip suppliers and to cost leaders such as BYD: a reason for VW's integration into batteries and software."
+    },
     "keyPoints": [
       "Rivalry (overcapacity, price war)",
       "Entry barriers falling with EV, Chinese entrants",
@@ -41,6 +201,116 @@
     "verb": "explain",
     "prompt": "Consider two hypothetical statements in a VW management meeting: (a) “We have already spent billions on Cariad – turning to Rivian now would waste all of it.” (b) “In China our sales fell in the very years we launched most EVs there – so EVs are hurting our sales.” Identify the biases and the problems of causal reasoning, relate them to the Cariad story, and propose how such decisions should be prepared. (4 points)",
     "modelAnswer": "(a) Sunk-cost fallacy / escalation of commitment: the money spent on Cariad is gone whatever VW decides; only the future costs and benefits of continuing alone vs partnering with Rivian matter. The Cariad story also suggests overconfidence and planning fallacy (building a group-wide software platform from scratch on an unrealistic timeline), and a not-invented-here / self-image bias in an engineering culture used to making everything in-house. (b) Correlation vs causation: both falling sales and more EV launches are driven by a third factor – the shift of the Chinese market to cheap local EVs and BYD's price war (omitted variable); reverse causation is possible – VW launched EVs because its combustion sales were falling; timing and selection also matter (early EVs were not competitive). Remedies: independent review with a checklist (Kahneman, Lovallo & Sibony), outside view with a reference class (other carmakers' in-house software projects), premortem, ask what a new CEO without the past investment would do, red team and explicit dissent, analyse data properly (compare with competitors, control for market trends, look at before/after or natural experiments).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Statement (a): “Turning to Rivian would waste the billions”",
+          "items": [
+            {
+              "label": "Sunk-cost fallacy",
+              "tag": "escalation of commitment",
+              "tone": "bad",
+              "points": [
+                "The money is gone **whatever VW decides**. Only the future costs and benefits of continuing alone vs partnering with Rivian matter."
+              ]
+            },
+            {
+              "label": "Overconfidence, planning fallacy",
+              "tag": "Cariad story",
+              "tone": "bad",
+              "points": [
+                "A group-wide software platform from scratch on an unrealistic timeline."
+              ]
+            },
+            {
+              "label": "Not-invented-here / self-image bias",
+              "tag": "Cariad story",
+              "tone": "bad",
+              "points": [
+                "An engineering culture used to making everything in-house."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Statement (b): “EVs are hurting our sales in China”",
+          "items": [
+            {
+              "label": "Omitted variable",
+              "tone": "bad",
+              "points": [
+                "A **third factor** drives both falling sales and more EV launches: the shift of the Chinese market to cheap local EVs and BYD's price war."
+              ]
+            },
+            {
+              "label": "Reverse causation",
+              "tone": "bad",
+              "points": [
+                "VW launched EVs **because** its combustion sales were falling."
+              ]
+            },
+            {
+              "label": "Timing and selection",
+              "tone": "warn",
+              "points": [
+                "Early EVs were not competitive."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "How to prepare such decisions",
+          "items": [
+            {
+              "label": "Independent review",
+              "tone": "good",
+              "points": [
+                "With a checklist (Kahneman, Lovallo & Sibony)."
+              ]
+            },
+            {
+              "label": "Outside view",
+              "tone": "good",
+              "points": [
+                "Reference class: other carmakers' in-house software projects."
+              ]
+            },
+            {
+              "label": "Premortem",
+              "tone": "good",
+              "points": [
+                "Imagine the project has failed and ask why."
+              ]
+            },
+            {
+              "label": "Newcomer test",
+              "tone": "good",
+              "points": [
+                "What would a new CEO without the past investment do?"
+              ]
+            },
+            {
+              "label": "Red team",
+              "tone": "good",
+              "points": [
+                "Explicit dissent."
+              ]
+            },
+            {
+              "label": "Proper data analysis",
+              "tone": "good",
+              "points": [
+                "Compare with competitors, control for market trends, look at before/after or natural experiments."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "(a) looks **back** at money already spent, (b) confuses **correlation with causation**. Both need an outside view."
+    },
     "keyPoints": [
       "Sunk-cost bias / escalation in (a)",
       "Further bias in the Cariad story (overconfidence, planning fallacy, NIH)",
@@ -57,6 +327,74 @@
     "verb": "explain",
     "prompt": "Which of Volkswagen's resources remain valuable in the shift to electric and software-defined cars, which lose value, and which dynamic capabilities does VW need? Use the Rivian joint venture as an example. (3 points)",
     "modelAnswer": "Remaining valuable: brands and brand portfolio (Škoda to Porsche), global scale in purchasing and assembly, manufacturing and quality know-how, dealer and service network, access to capital, platforms such as the modular EV platform, relationships with regulators. Losing value: combustion-engine and gearbox know-how and plants, parts of the supplier network, competencies built for mechanical engineering – once distinctive, now threshold or obsolete; rigid structures and processes can become core rigidities. Dynamic capabilities: sensing (recognizing early that software, batteries and Chinese competitors change the industry), seizing (fast decisions, new business models, partnerships), reconfiguring (moving people, plants and capital from combustion to EVs and software, changing culture). Rivian JV: an example of reconfiguring and seizing – instead of building software alone (Cariad), VW acquires capabilities through a partnership; it shows the capability to recognize own limits and combine external resources.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "VW's resources in the shift",
+          "items": [
+            {
+              "label": "Remain valuable",
+              "tone": "good",
+              "points": [
+                "Brands and brand portfolio (Škoda to Porsche).",
+                "Global scale in purchasing and assembly; manufacturing and quality know-how.",
+                "Dealer and service network, access to capital.",
+                "Platforms such as the modular EV platform; relationships with regulators."
+              ]
+            },
+            {
+              "label": "Lose value",
+              "tone": "bad",
+              "points": [
+                "Combustion-engine and gearbox know-how and plants, parts of the supplier network.",
+                "Competencies built for mechanical engineering: once distinctive, now **threshold or obsolete**.",
+                "Rigid structures and processes can become **core rigidities**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Dynamic capabilities VW needs",
+          "items": [
+            {
+              "label": "Sensing",
+              "points": [
+                "Recognize early that software, batteries and Chinese competitors change the industry."
+              ]
+            },
+            {
+              "label": "Seizing",
+              "points": [
+                "Fast decisions, new business models, partnerships."
+              ]
+            },
+            {
+              "label": "Reconfiguring",
+              "points": [
+                "Move people, plants and capital from combustion to EVs and software; change the culture."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Example",
+          "items": [
+            {
+              "label": "Rivian joint venture",
+              "tag": "seizing + reconfiguring",
+              "tone": "good",
+              "points": [
+                "Instead of building software alone (Cariad), VW **acquires capabilities through a partnership**.",
+                "Shows the capability to recognize own limits and combine external resources."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Resources that remain valuable",
       "Resources losing value (combustion, rigidities)",
@@ -73,6 +411,59 @@
     "verb": "explain",
     "prompt": "Discuss the strategic consequences of producing its own battery cells through PowerCo. (3 points)",
     "modelAnswer": "PowerCo is backward vertical integration into a critical input. Benefits: secure supply and reduce dependence on powerful Asian cell makers (CATL and others), capture part of the value that shifts to batteries, control over cost, chemistry and technology roadmap, closer coordination between cell and car design (as BYD shows), local production for European and North American rules and subsidies. Costs and risks: very high capital needs (several factories) while profits fall; new capabilities needed in chemistry and mass production where Asian rivals have years of learning; scale risk – if EV demand grows more slowly than planned (as in Germany after the subsidy ended), factories are underused; technology risk – a new battery chemistry could make investments obsolete; less flexibility than buying from the market. Alternatives: long-term supply contracts, joint ventures or minority stakes with cell makers, staged investment. Conclusion: justified for a strategic input with powerful suppliers, but it should be staged and combined with partnerships.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "PowerCo: own battery cells",
+          "items": [
+            {
+              "label": "A critical input made in-house",
+              "tag": "backward integration",
+              "pros": [
+                "**Secure supply**, less dependence on powerful Asian cell makers (CATL and others).",
+                "Captures part of the value that shifts to batteries.",
+                "Control over cost, chemistry and technology roadmap.",
+                "Closer coordination between cell and car design (as BYD shows).",
+                "Local production for European and North American rules and subsidies."
+              ],
+              "cons": [
+                "**Very high capital needs** (several factories) while profits fall.",
+                "New capabilities in chemistry and mass production, where Asian rivals have years of learning.",
+                "**Scale risk:** factories are underused if EV demand grows more slowly than planned (as in Germany after the subsidy ended).",
+                "**Technology risk:** a new battery chemistry could make investments obsolete.",
+                "Less flexibility than buying from the market."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Alternatives",
+          "items": [
+            {
+              "label": "Contracts",
+              "points": [
+                "Long-term supply contracts."
+              ]
+            },
+            {
+              "label": "Partnerships",
+              "points": [
+                "Joint ventures or minority stakes with cell makers."
+              ]
+            },
+            {
+              "label": "Staged investment",
+              "points": [
+                "Build capacity step by step."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Justified for a **strategic input with powerful suppliers**, but it should be staged and combined with partnerships."
+    },
     "keyPoints": [
       "Correct label (backward integration)",
       "Benefits (supply security, value capture, control)",
@@ -89,6 +480,81 @@
     "verb": "explain",
     "prompt": "BYD is expanding in Europe with low-priced EVs. Considering competitive dynamics, how should Volkswagen respond? (2 points)",
     "modelAnswer": "Competitor analysis: market similarity rising – BYD enters VW's core segments (compact and mid-size cars) in VW's home market; resource similarity low in Europe (VW: brands, dealers, plants; BYD: battery and cost leadership, vertical integration). AMA: BYD is aware of and motivated by Europe's large market and able to undercut prices; VW is highly motivated to defend its home market. Velocity: standard cycle with fast-moving EV technology. Options: a head-on price war would hurt VW more because of its higher costs; better – reduce costs (capacity cuts, platforms, own cells), launch affordable EVs (e.g. a €20,000-class model), exploit advantages BYD lacks (brands, dealer and service network, trust, local production), and rely on tariffs only as temporary protection. A reasoned choice with its trade-off is expected.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Competitor analysis",
+          "items": [
+            {
+              "label": "Market similarity",
+              "tag": "rising",
+              "tone": "bad",
+              "points": [
+                "BYD enters VW's core segments (compact and mid-size cars) in VW's **home market**."
+              ]
+            },
+            {
+              "label": "Resource similarity",
+              "tag": "low in Europe",
+              "tone": "warn",
+              "points": [
+                "**VW:** brands, dealers, plants. **BYD:** battery and cost leadership, vertical integration."
+              ]
+            },
+            {
+              "label": "AMA",
+              "tone": "bad",
+              "points": [
+                "**BYD:** aware of and motivated by Europe's large market, able to undercut prices.",
+                "**VW:** highly motivated to defend its home market."
+              ]
+            },
+            {
+              "label": "Velocity",
+              "tag": "standard cycle",
+              "points": [
+                "With fast-moving EV technology."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Options for VW",
+          "items": [
+            {
+              "label": "Head-on price war",
+              "tag": "avoid",
+              "tone": "bad",
+              "points": [
+                "Would hurt VW **more** because of its higher costs."
+              ]
+            },
+            {
+              "label": "Own advantages",
+              "tag": "better",
+              "tone": "good",
+              "points": [
+                "Reduce costs: capacity cuts, platforms, own cells.",
+                "Launch affordable EVs (e.g. a €20,000-class model).",
+                "Exploit what BYD lacks: brands, dealer and service network, trust, local production."
+              ]
+            },
+            {
+              "label": "Tariffs",
+              "tag": "only temporary",
+              "tone": "warn",
+              "points": [
+                "Rely on them only as temporary protection."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Lower costs and affordable EVs combined with VW's own strengths, **not** a price war.",
+      "note": "A reasoned choice with its trade-off is expected."
+    },
     "keyPoints": [
       "Similarity / AMA assessment of BYD",
       "Market velocity",

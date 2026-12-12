@@ -7,6 +7,71 @@
     "verb": "explain",
     "prompt": "Design GymNova's offer with the Eliminate–Reduce–Raise–Create grid and explain why it could be a blue ocean.",
     "modelAnswer": "Eliminate: long contracts, pools, saunas, large machine floors, mirrors and show-off culture. Reduce: opening hours and club size (small neighbourhood studios), number of machines, price (about €35). Raise: personal guidance and coaching, friendliness, convenience (near home/work, no waiting). Create: fixed 30-minute guided circuit sessions, booking via app, community for beginners, maybe tracking of progress. Blue ocean: targets noncustomers (intimidated, time-poor people) rather than competing for existing gym users; lowers costs (small spaces, few machines) while raising value → value innovation, not a niche of the red ocean.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "quad",
+          "title": "ERRC grid for GymNova",
+          "items": [
+            {
+              "label": "Eliminate",
+              "tone": "bad",
+              "points": [
+                "Long contracts.",
+                "Pools, saunas, large machine floors.",
+                "Mirrors and show-off culture."
+              ]
+            },
+            {
+              "label": "Raise",
+              "tone": "good",
+              "points": [
+                "Personal guidance and coaching, friendliness.",
+                "Convenience: near home/work, no waiting."
+              ]
+            },
+            {
+              "label": "Reduce",
+              "tone": "warn",
+              "points": [
+                "Opening hours and club size (small neighbourhood studios).",
+                "Number of machines.",
+                "Price (about €35)."
+              ]
+            },
+            {
+              "label": "Create",
+              "points": [
+                "Fixed 30-minute guided circuit sessions.",
+                "Booking via app, maybe tracking of progress.",
+                "Community for beginners."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Why it could be a blue ocean",
+          "items": [
+            {
+              "label": "Noncustomers",
+              "tone": "good",
+              "points": [
+                "Targets **intimidated, time-poor** people rather than competing for existing gym users."
+              ]
+            },
+            {
+              "label": "Lower cost + higher value",
+              "tone": "good",
+              "points": [
+                "Small spaces and few machines lower costs while value rises → **value innovation**."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Not a niche of the red ocean, but a new market space: cheaper to run and more valuable for people who avoid gyms today."
+    },
     "keyPoints": [
       "E, R, R, C each with concrete features",
       "Noncustomers",
@@ -22,6 +87,133 @@
     "verb": "explain",
     "prompt": "Draw a strategic group map with two dimensions, identify mobility barriers and discuss one empty space.",
     "modelAnswer": "Dimensions (example): scope – number of outlets/geographical coverage; resource commitment – quality and vertical integration into roasting. Groups: global chains (many outlets, medium quality), specialty roasters (few outlets, high quality, integrated), bakery chains (many outlets, low quality/price), independents (one outlet, medium/variable). Mobility barriers: brand and capital for many outlets, roasting know-how and sourcing relations for specialty, real-estate access. Empty space: many outlets with specialty-level quality – white space if scalable (e.g. automation, central roasting) or black hole if quality cannot be maintained at scale.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "map",
+          "title": "Strategic group map (example)",
+          "items": [
+            {
+              "label": "Global chains",
+              "at": [
+                82,
+                52
+              ]
+            },
+            {
+              "label": "Specialty roasters",
+              "tone": "good",
+              "at": [
+                26,
+                88
+              ]
+            },
+            {
+              "label": "Bakery chains",
+              "at": [
+                72,
+                16
+              ]
+            },
+            {
+              "label": "Independents",
+              "at": [
+                20,
+                44
+              ]
+            },
+            {
+              "label": "Empty space",
+              "tone": "warn",
+              "at": [
+                80,
+                90
+              ]
+            }
+          ],
+          "x": [
+            "Number of outlets / geographical coverage",
+            "one",
+            "many"
+          ],
+          "y": [
+            "Quality and integration into roasting",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "The groups",
+          "items": [
+            {
+              "label": "Global chains",
+              "points": [
+                "Many outlets, medium quality."
+              ]
+            },
+            {
+              "label": "Specialty roasters",
+              "points": [
+                "Few outlets, high quality, vertically integrated into roasting."
+              ]
+            },
+            {
+              "label": "Bakery chains",
+              "points": [
+                "Many outlets, low quality/price."
+              ]
+            },
+            {
+              "label": "Independents",
+              "points": [
+                "One outlet, medium/variable quality."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Mobility barriers",
+          "items": [
+            {
+              "label": "Many outlets",
+              "tone": "warn",
+              "points": [
+                "Brand and capital, real-estate access."
+              ]
+            },
+            {
+              "label": "Specialty",
+              "tone": "warn",
+              "points": [
+                "Roasting know-how and sourcing relations."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "The empty space: many outlets with specialty-level quality",
+          "items": [
+            {
+              "label": "White space",
+              "tone": "good",
+              "points": [
+                "If it is **scalable**, e.g. through automation or central roasting."
+              ]
+            },
+            {
+              "label": "Black hole",
+              "tone": "bad",
+              "points": [
+                "If quality cannot be maintained at scale."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Two meaningful dimensions",
       "Groups placed",
@@ -38,6 +230,86 @@
     "verb": "explain",
     "prompt": "Locate the industry in its life cycle and explain the consequences for the Five Forces and for a remaining start-up.",
     "modelAnswer": "The industry moved from introduction/growth into a shakeout (stagnation, price cuts, exits), heading towards maturity. Consequences: rivalry rises (price competition, overcapacity); buyer power rises – supermarkets concentrate demand and integrate backwards with private labels; threat of entry falls (investors cautious); supplier power (pea protein, co-manufacturers) declines as demand slows. A remaining start-up needs a clear position: cost leadership with scale, or focused differentiation (taste, specific product, food service), or consolidation (merge, become supplier of private labels).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "lifecycle",
+          "title": "Where is the industry?",
+          "items": [
+            {
+              "label": "Shakeout",
+              "level": 3,
+              "points": [
+                "Moved from introduction/growth into stagnation, price cuts and exits. Heading towards maturity."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Consequences for the Five Forces",
+          "items": [
+            {
+              "label": "Rivalry",
+              "tag": "rises ↑",
+              "tone": "bad",
+              "points": [
+                "Price competition, overcapacity."
+              ]
+            },
+            {
+              "label": "Buyer power",
+              "tag": "rises ↑",
+              "tone": "bad",
+              "points": [
+                "Supermarkets concentrate demand and integrate backwards with private labels."
+              ]
+            },
+            {
+              "label": "Threat of entry",
+              "tag": "falls ↓",
+              "tone": "good",
+              "points": [
+                "Investors are cautious."
+              ]
+            },
+            {
+              "label": "Supplier power",
+              "tag": "falls ↓",
+              "tone": "good",
+              "points": [
+                "Pea protein and co-manufacturers lose power as demand slows."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Options for a remaining start-up",
+          "items": [
+            {
+              "label": "Cost leadership",
+              "points": [
+                "With scale."
+              ]
+            },
+            {
+              "label": "Focused differentiation",
+              "points": [
+                "Taste, specific product, food service."
+              ]
+            },
+            {
+              "label": "Consolidation",
+              "points": [
+                "Merge, or become supplier of private labels."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "In a shakeout only firms with a **clear position** survive."
+    },
     "keyPoints": [
       "Stage: shakeout with evidence",
       "Changes in forces (rivalry, buyers, entry)",

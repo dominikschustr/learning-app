@@ -7,6 +7,86 @@
     "verb": "explain",
     "prompt": "Classify the three chains with Porter's generic strategies and discuss which one is most at risk of being stuck in the middle.",
     "modelAnswer": "A: cost leadership – low cost, broad market (standardization, self check-in, many countries). B: focused differentiation – unique experience, high price, narrow niche (historic Tuscany boutique). C: broad market with mid-level price and features – at risk of being stuck in the middle: it cannot match A's costs and not B's uniqueness; it competes with many similar business hotels. It needs a clear choice (e.g. differentiation for business travellers through service and loyalty, or efficiency) or a value innovation.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Porter's generic strategies",
+          "items": [
+            {
+              "label": "Chain A",
+              "tag": "Cost leadership",
+              "tone": "good",
+              "points": [
+                "Low cost, broad market: standardization, self check-in, many countries."
+              ]
+            },
+            {
+              "label": "Chain B",
+              "tag": "Focused differentiation",
+              "tone": "good",
+              "points": [
+                "Unique experience, high price, narrow niche (historic Tuscany boutique)."
+              ]
+            },
+            {
+              "label": "Chain C",
+              "tag": "Risk: stuck in the middle",
+              "tone": "bad",
+              "points": [
+                "Broad market with mid-level price and features."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Why C is most at risk",
+          "items": [
+            {
+              "label": "vs Chain A",
+              "tone": "bad",
+              "points": [
+                "Cannot match A's **costs**."
+              ]
+            },
+            {
+              "label": "vs Chain B",
+              "tone": "bad",
+              "points": [
+                "Cannot match B's **uniqueness**."
+              ]
+            },
+            {
+              "label": "vs similar hotels",
+              "tone": "bad",
+              "points": [
+                "Competes with many similar business hotels."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Way out",
+          "items": [
+            {
+              "label": "Clear choice",
+              "points": [
+                "Differentiation for business travellers (service and loyalty), **or** efficiency."
+              ]
+            },
+            {
+              "label": "Value innovation",
+              "points": [
+                "A new value curve instead of a compromise."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "C is most at risk because it has neither the lowest cost nor a reason to pay more."
+    },
     "keyPoints": [
       "A cost leadership",
       "B focused differentiation",
@@ -23,6 +103,44 @@
     "verb": "explain",
     "prompt": "Describe the business model with value creation, value configuration and value capture.",
     "modelAnswer": "Value creation: for consumers – cheap food and a sense of fighting waste; for shops – revenue from food that would be thrown away, new customers, image; for society – less food waste. Value configuration: a two-sided platform matching shops and users; app with geolocation and pick-up slots; no logistics of its own (users collect); network effects in cities. Value capture: commission per bag and annual shop fee; shops capture the remaining price; consumers capture the discount. Margin comes from scale with low variable costs.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "The business model in three parts",
+          "items": [
+            {
+              "label": "Value creation",
+              "tag": "for whom?",
+              "points": [
+                "**Consumers:** cheap food and a sense of fighting waste.",
+                "**Shops:** revenue from food that would be thrown away, new customers, image.",
+                "**Society:** less food waste."
+              ]
+            },
+            {
+              "label": "Value configuration",
+              "tag": "how?",
+              "points": [
+                "A **two-sided platform** matching shops and users.",
+                "App with geolocation and pick-up slots.",
+                "No logistics of its own (users collect); network effects in cities."
+              ]
+            },
+            {
+              "label": "Value capture",
+              "tag": "who earns what?",
+              "points": [
+                "**Platform:** commission per bag and annual shop fee.",
+                "**Shops:** capture the remaining price.",
+                "**Consumers:** capture the discount."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Margin comes from **scale with low variable costs**."
+    },
     "keyPoints": [
       "Creation for both sides",
       "Configuration (platform, no logistics)",
@@ -38,6 +156,73 @@
     "verb": "explain",
     "prompt": "Identify the sources of the airline's cost advantage and one challenge to sustaining it.",
     "modelAnswer": "Input costs: lower airport fees at secondary airports, bulk purchasing of aircraft and fuel. Economies of scale: 4,000 weekly flights spread fixed costs (maintenance, IT, marketing); one aircraft type for maintenance and training. Economies of learning: experienced crews perform fast turnarounds, raising aircraft utilization (experience curve). Challenges: labour regulation and pilot unions (labour is not a resource like capital), rising fuel prices, maintaining acceptable quality and safety, rivals copying the model.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Sources of the cost advantage",
+          "items": [
+            {
+              "label": "Input costs",
+              "tone": "good",
+              "points": [
+                "Lower airport fees at secondary airports.",
+                "Bulk purchasing of aircraft and fuel."
+              ]
+            },
+            {
+              "label": "Economies of scale",
+              "tone": "good",
+              "points": [
+                "4,000 weekly flights spread fixed costs (maintenance, IT, marketing).",
+                "One aircraft type for maintenance and training."
+              ]
+            },
+            {
+              "label": "Economies of learning",
+              "tone": "good",
+              "points": [
+                "Experienced crews perform fast turnarounds → higher aircraft utilization (experience curve)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Challenges to sustaining it",
+          "items": [
+            {
+              "label": "Labour",
+              "tone": "bad",
+              "points": [
+                "Labour regulation and pilot unions: labour is not a resource like capital."
+              ]
+            },
+            {
+              "label": "Fuel",
+              "tone": "bad",
+              "points": [
+                "Rising prices."
+              ]
+            },
+            {
+              "label": "Quality and safety",
+              "tone": "bad",
+              "points": [
+                "Must stay acceptable despite cost pressure."
+              ]
+            },
+            {
+              "label": "Imitation",
+              "tone": "bad",
+              "points": [
+                "Rivals copy the model."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Input costs",
       "Economies of scale",

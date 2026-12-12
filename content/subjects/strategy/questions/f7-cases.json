@@ -7,6 +7,88 @@
     "verb": "explain",
     "prompt": "Predict the leader's response using market similarity, resource similarity and the drivers awareness, motivation and ability.",
     "modelAnswer": "Market similarity: high – same customers (owners of the leader's machines), same product. Resource similarity: low – the retailer has stores, scale in grocery and low costs; the leader has brand, boutiques, patents and design. Awareness: high (direct attack on core product). Motivation: very high – capsules are the profit engine. Ability: high – brand, legal resources (patents), boutique experience, possibility of new capsule formats or limited editions. Conclusion: a strong, fast response is likely – e.g. lawsuits, new capsule system, emphasis on premium quality and service rather than price cuts (which would cannibalize margins).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "map",
+          "title": "Competitor analysis",
+          "items": [
+            {
+              "label": "Retailer vs leader",
+              "tone": "bad",
+              "at": [
+                22,
+                82
+              ]
+            }
+          ],
+          "x": [
+            "Resource similarity",
+            "low",
+            "high"
+          ],
+          "y": [
+            "Market similarity",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "How similar are the two?",
+          "items": [
+            {
+              "label": "Market similarity",
+              "tag": "high",
+              "tone": "bad",
+              "points": [
+                "Same customers (owners of the leader's machines), same product."
+              ]
+            },
+            {
+              "label": "Resource similarity",
+              "tag": "low",
+              "tone": "good",
+              "points": [
+                "**Retailer:** stores, scale in grocery, low costs.",
+                "**Leader:** brand, boutiques, patents, design."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Will the leader respond? (AMA)",
+          "items": [
+            {
+              "label": "Awareness",
+              "tag": "high",
+              "tone": "bad",
+              "points": [
+                "Direct attack on the core product."
+              ]
+            },
+            {
+              "label": "Motivation",
+              "tag": "very high",
+              "tone": "bad",
+              "points": [
+                "Capsules are the **profit engine**."
+              ]
+            },
+            {
+              "label": "Ability",
+              "tag": "high",
+              "tone": "bad",
+              "points": [
+                "Brand, legal resources (patents), boutique experience, possibility of new capsule formats or limited editions."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A **strong, fast response** is likely: lawsuits, a new capsule system, emphasis on premium quality and service. Price cuts are less likely because they would cannibalize margins."
+    },
     "keyPoints": [
       "Market similarity",
       "Resource similarity",
@@ -23,6 +105,38 @@
     "verb": "explain",
     "prompt": "Discuss in which case a first-mover strategy is more promising and why.",
     "modelAnswer": "Ferries: slow-cycle market – imitation is slow and costly anyway, demand is uncertain, certification and learning costs are high, early ships may be of lower quality; customers buy rarely and can wait to see results → a fast second can learn from the pioneer's mistakes; first-mover advantages are weak (though early relationships with authorities may help). AI tutoring app: fast-cycle market – low barriers, quick imitation; first-mover advantages (market share, loyalty, data and brand) exist but are short-lived, so the firm must keep adapting quickly. Research: first-mover advantages appear mainly in fast-moving markets.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two markets, two speeds",
+          "items": [
+            {
+              "label": "Ferries",
+              "tag": "slow cycle → fast second",
+              "tone": "warn",
+              "points": [
+                "Imitation is slow and costly anyway.",
+                "Demand is uncertain, certification and learning costs are high, early ships may be of lower quality.",
+                "Customers buy rarely and can wait to see results.",
+                "First-mover advantages are weak (though early relationships with authorities may help)."
+              ]
+            },
+            {
+              "label": "AI tutoring app",
+              "tag": "fast cycle → first mover",
+              "tone": "good",
+              "points": [
+                "Low barriers, quick imitation.",
+                "First-mover advantages exist: market share, loyalty, data and brand.",
+                "They are **short-lived**, so the firm must keep adapting quickly."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "First is more promising for the **app**. For ferries a fast second can learn from the pioneer's mistakes. Research: first-mover advantages appear mainly in fast-moving markets."
+    },
     "keyPoints": [
       "Ferries = slow cycle, second-mover logic",
       "First-mover disadvantages named",
@@ -39,6 +153,101 @@
     "verb": "explain",
     "prompt": "Explain these moves with D'Aveni's value lines and their consequences for other players.",
     "modelAnswer": "Move 1: by offering premium quality at mid-range prices, the Chinese maker shifts the value line – customers now expect more quality per euro; premium (D) and mid-range (M) players must improve quality or cut prices to stay on the line. Move 2: the mid-range brand cuts its price at constant quality – another shift; cost leaders (L) and differentiators (D) must adapt again. Players that do not respond fall below the value line and become uncompetitive (U). Competitive advantage is temporary in such dynamic markets.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "map",
+          "title": "Value lines (schematic)",
+          "items": [
+            {
+              "label": "L – cost leader",
+              "at": [
+                18,
+                18
+              ]
+            },
+            {
+              "label": "M – mid-range",
+              "at": [
+                50,
+                48
+              ]
+            },
+            {
+              "label": "D – premium",
+              "at": [
+                84,
+                80
+              ]
+            },
+            {
+              "label": "Move 1",
+              "tone": "good",
+              "at": [
+                46,
+                84
+              ]
+            },
+            {
+              "label": "Move 2",
+              "tone": "warn",
+              "at": [
+                22,
+                48
+              ]
+            },
+            {
+              "label": "U – uncompetitive",
+              "tone": "bad",
+              "at": [
+                78,
+                22
+              ]
+            }
+          ],
+          "x": [
+            "Price",
+            "low",
+            "high"
+          ],
+          "y": [
+            "Quality",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "What the moves do",
+          "items": [
+            {
+              "label": "Move 1: premium quality at mid-range prices",
+              "tone": "good",
+              "points": [
+                "The Chinese maker **shifts the value line**: customers now expect more quality per euro.",
+                "Premium (D) and mid-range (M) players must improve quality or cut prices to stay on the line."
+              ]
+            },
+            {
+              "label": "Move 2: price cut at constant quality",
+              "tone": "warn",
+              "points": [
+                "The mid-range brand shifts the line **again**.",
+                "Cost leaders (L) and differentiators (D) must adapt once more."
+              ]
+            },
+            {
+              "label": "No response",
+              "tone": "bad",
+              "points": [
+                "These players fall **below the value line** and become uncompetitive (U)."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Competitive advantage is **temporary** in such dynamic markets."
+    },
     "keyPoints": [
       "Value line concept",
       "Move 1 effect",

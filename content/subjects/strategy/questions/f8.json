@@ -7,6 +7,65 @@
     "verb": "explain",
     "prompt": "Oura faces audiences that apply different categories to its ring. Explain why category ambiguity is both a liability and an asset, and recommend one positioning option.",
     "modelAnswer": "Liability: audiences evaluate through categories; Oura confuses retailers (which aisle?), customers (no stable price anchor, “what does it replace?”) and investors (inconsistent peers → valuation discount, Zuckerman's categorical imperative); specialists tend to be evaluated better than spanners. Asset: broad appeal and several growth engines (wellness, sport, fashion, health), no head-on comparison with the Apple Watch or jewellers, and strategic flexibility valued by VC investors. Recommendation (example): option E “one core, many frames” – a stable core identity around sleep and recovery science (central, durable attribute), with audience-specific lines and channels (Gucci edition, clinical partnerships). This orchestrates conformity and distinctiveness, but needs tight coordination to avoid identity drift. Alternatives (A or D) are acceptable if argued with their risks.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Category ambiguity: liability and asset",
+          "items": [
+            {
+              "label": "Liability",
+              "tone": "bad",
+              "points": [
+                "Audiences evaluate **through categories** (Zuckerman's categorical imperative).",
+                "**Retailers:** which aisle?",
+                "**Customers:** no stable price anchor, “what does it replace?”",
+                "**Investors:** inconsistent peers → valuation discount.",
+                "Specialists tend to be evaluated better than spanners."
+              ]
+            },
+            {
+              "label": "Asset",
+              "tone": "good",
+              "points": [
+                "Broad appeal and several **growth engines**: wellness, sport, fashion, health.",
+                "No head-on comparison with the Apple Watch or jewellers.",
+                "Strategic flexibility valued by VC investors."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Recommendation (example): option E “one core, many frames”",
+          "items": [
+            {
+              "label": "Stable core",
+              "tone": "good",
+              "points": [
+                "Identity around sleep and recovery science (central, durable attribute)."
+              ]
+            },
+            {
+              "label": "Many frames",
+              "tone": "good",
+              "points": [
+                "Audience-specific lines and channels: Gucci edition, clinical partnerships."
+              ]
+            },
+            {
+              "label": "Risk",
+              "tone": "bad",
+              "points": [
+                "Needs tight coordination to avoid **identity drift**."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Option E orchestrates conformity and distinctiveness: one core that audiences understand, several frames for growth.",
+      "note": "Alternatives (A or D) are acceptable if argued with their risks."
+    },
     "keyPoints": [
       "Liabilities with mechanism (categories, price anchor, analysts)",
       "Assets (growth engines, avoids comparison, options)",
@@ -22,6 +81,57 @@
     "verb": "explain",
     "prompt": "Explain the concept of optimal distinctiveness and its three dimensions according to Zhao et al. (2017).",
     "modelAnswer": "Firms face a tension: strategic management says differentiate to gain competitive advantage; institutional theory says conform to norms to gain legitimacy. Optimal distinctiveness means being “as different as legitimately possible” (Deephouse's strategic balance). Zhao et al. argue it is a dynamic management process: (1) orchestration – combine dimensions, either integratively (familiar elements in a distinctive combination) or compensatorily (deviate strongly on one dimension and conform on another); (2) stakeholder multiplicity – customers, investors, regulators and employees evaluate with different criteria (US vs French wine classifications); (3) temporality – early in an industry differentiation is rewarded, later conformity pressure rises, so positioning must be reviewed over time.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "The tension",
+          "items": [
+            {
+              "label": "Strategic management",
+              "tag": "differentiate",
+              "points": [
+                "Be different to gain **competitive advantage**."
+              ]
+            },
+            {
+              "label": "Institutional theory",
+              "tag": "conform",
+              "points": [
+                "Follow norms to gain **legitimacy**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Three dimensions (Zhao et al.): a dynamic management process",
+          "items": [
+            {
+              "label": "(1) Orchestration",
+              "points": [
+                "**Integrative:** familiar elements in a distinctive combination.",
+                "**Compensatory:** deviate strongly on one dimension and conform on another."
+              ]
+            },
+            {
+              "label": "(2) Stakeholder multiplicity",
+              "points": [
+                "Customers, investors, regulators and employees evaluate with **different criteria** (US vs French wine classifications)."
+              ]
+            },
+            {
+              "label": "(3) Temporality",
+              "points": [
+                "Early in an industry differentiation is rewarded, later conformity pressure rises → review the positioning over time."
+              ]
+            }
+          ],
+          "intro": "Optimal distinctiveness means being **“as different as legitimately possible”** (Deephouse's strategic balance)."
+        }
+      ],
+      "conclusion": "The optimum is not a fixed point: it must be managed across dimensions, audiences and time."
+    },
     "keyPoints": [
       "Tension differentiation vs legitimacy",
       "Orchestration (integrative / compensatory)",
@@ -37,6 +147,46 @@
     "verb": "explain",
     "prompt": "Why might a high-status and a middle-status organization react differently to an opportunity to deviate from industry conventions?",
     "modelAnswer": "Categories hierarchize actors. According to middle-status conformity (Phillips & Zuckerman 2001), high-status actors are secure: deviation is read as visionary and does not threaten their position, so they can innovate (Stokowski playing Schoenberg). Low-status actors have little to lose and may deviate to get noticed (Katims in Seattle). Middle-status actors aspire to the top and fear falling, so conformity is their safest way to signal quality (Ormandy's conventional programmes in Philadelphia). Hence the middle-status firm is more likely to avoid the deviation, while the high-status firm can afford it.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Status shapes the freedom to deviate",
+          "items": [
+            {
+              "label": "Low status",
+              "tag": "little to lose",
+              "tone": "good",
+              "points": [
+                "May deviate to get **noticed**.",
+                "**E.g.** Katims in Seattle."
+              ]
+            },
+            {
+              "label": "Middle status",
+              "tag": "conforms most",
+              "tone": "bad",
+              "points": [
+                "Aspires to the top and **fears falling**.",
+                "Conformity is the safest way to signal quality.",
+                "**E.g.** Ormandy's conventional programmes in Philadelphia."
+              ]
+            },
+            {
+              "label": "High status",
+              "tag": "secure",
+              "tone": "good",
+              "points": [
+                "Deviation is read as **visionary** and does not threaten the position.",
+                "**E.g.** Stokowski playing Schoenberg."
+              ]
+            }
+          ],
+          "intro": "Categories **hierarchize** actors. Middle-status conformity (Phillips & Zuckerman 2001):"
+        }
+      ],
+      "conclusion": "The middle-status firm is more likely to **avoid** the deviation, while the high-status firm can afford it."
+    },
     "keyPoints": [
       "Status hierarchy via categories",
       "High status: secure, can deviate",

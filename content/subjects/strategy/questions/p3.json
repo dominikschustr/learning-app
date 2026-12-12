@@ -7,6 +7,77 @@
     "verb": "explain",
     "prompt": "Using PESTEL, identify two macro-environmental factors that hinder and two that foster Burberry's development, and explain for whom each factor is a threat or an opportunity. (3 points)",
     "modelAnswer": "Hindering: (Economic) slowdown of aspirational luxury demand in China and the US, inflation squeezing middle-class budgets – a threat for brands that rely on aspirational buyers (Burberry, Coach), much less for top houses whose wealthy clients keep spending; (Political/Legal) the abolition of UK tax-free shopping for tourists in 2021 – a threat for a London-centred brand, an opportunity for stores in Paris and Milan; (Political) tariffs and geopolitical tension affecting trade with China and the US. Fostering: (Social) interest in heritage, “quiet luxury”, durable quality and British culture – an opportunity for a brand with an authentic history and iconic products; (Environmental/Social) demand for durable, repairable and second-hand products – the trench coat is a long-lasting classic, resale and repair services can build on it; (Technological) digital marketing and e-commerce, where Burberry was a pioneer, allow direct customer relationships; (Environmental) changing weather and wet climates sustain demand for outerwear. Translation: the same trends threaten brands in the middle of the luxury market while favouring the top houses and brands with a clear, authentic positioning.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "letters",
+          "title": "Hindering factors: threat for whom?",
+          "items": [
+            {
+              "label": "Economic",
+              "tone": "bad",
+              "points": [
+                "Slowdown of aspirational luxury demand in China and the US, inflation squeezing middle-class budgets.",
+                "**Threat** for brands that rely on aspirational buyers (Burberry, Coach). **Much less** for top houses whose wealthy clients keep spending."
+              ]
+            },
+            {
+              "label": "Political/Legal",
+              "tone": "bad",
+              "points": [
+                "Abolition of UK tax-free shopping for tourists in 2021.",
+                "**Threat** for a London-centred brand, **opportunity** for stores in Paris and Milan."
+              ]
+            },
+            {
+              "label": "Political",
+              "tone": "bad",
+              "points": [
+                "Tariffs and geopolitical tension affecting trade with China and the US."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "letters",
+          "title": "Fostering factors: opportunity for whom?",
+          "items": [
+            {
+              "label": "Social",
+              "tone": "good",
+              "points": [
+                "Interest in heritage, “quiet luxury”, durable quality and British culture.",
+                "**Opportunity** for a brand with an authentic history and iconic products."
+              ]
+            },
+            {
+              "label": "Environmental/Social",
+              "tone": "good",
+              "points": [
+                "Demand for durable, repairable and second-hand products.",
+                "The trench coat is a long-lasting classic; resale and repair services can build on it."
+              ]
+            },
+            {
+              "label": "Technological",
+              "tone": "good",
+              "points": [
+                "Digital marketing and e-commerce, where Burberry was a **pioneer**, allow direct customer relationships."
+              ]
+            },
+            {
+              "label": "Environmental",
+              "tone": "good",
+              "points": [
+                "Changing weather and wet climates sustain demand for outerwear."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "**Translation:** the same trends threaten brands in the **middle** of the luxury market, while favouring the top houses and brands with a clear, authentic positioning.",
+      "note": "Two factors per side are enough; the others are alternatives."
+    },
     "keyPoints": [
       "Two hindering factors labelled and explained",
       "Two fostering factors labelled and explained",
@@ -22,6 +93,149 @@
     "verb": "explain",
     "prompt": "Build a strategic group map of the fashion and luxury market with two relevant dimensions. Where is Burberry located, which mobility barriers separate it from the top-tier luxury houses, and what does the 2022–2024 attempt to move up mean in terms of strategic groups? (3 points)",
     "modelAnswer": "Dimensions (example): price level / exclusivity (resource commitment: craftsmanship, scarcity, brand heat) and product scope (outerwear specialist vs full luxury range incl. leather goods). Groups: top-tier luxury (Hermès, Chanel, Louis Vuitton, Dior – very high prices, full range, own stores, waiting lists), heritage/aspirational luxury (Burberry, Mulberry – high but lower prices, strong in one category), accessible luxury (Coach, Michael Kors – low luxury prices, outlets, department stores), premium outerwear (Barbour). Burberry: heritage/aspirational luxury, strongest in outerwear and scarves. Mobility barriers to the top tier: decades of credibility in leather goods and couture, perceived scarcity and exclusivity, an ultra-wealthy client base and clienteling, prime store networks, financial scale for marketing; Burberry's past (licences, the check's “chav” image, outlets) weakens its claim. Implication: the 2022–24 move tried to jump into a group protected by high barriers, competing with rivals that have far more resources and legitimacy – it raised prices without the status to justify them and lost aspirational customers in its original group. Burberry Forward retreats to its own group and strengthens its position there.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "map",
+          "title": "Strategic group map (example)",
+          "items": [
+            {
+              "label": "Top-tier luxury",
+              "tone": "good",
+              "at": [
+                82,
+                88
+              ]
+            },
+            {
+              "label": "Heritage luxury (Burberry)",
+              "tone": "bad",
+              "at": [
+                42,
+                62
+              ]
+            },
+            {
+              "label": "Accessible luxury",
+              "at": [
+                66,
+                30
+              ]
+            },
+            {
+              "label": "Premium outerwear",
+              "at": [
+                20,
+                36
+              ]
+            }
+          ],
+          "x": [
+            "Product scope",
+            "specialist (outerwear)",
+            "full luxury range"
+          ],
+          "y": [
+            "Price level / exclusivity",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "The groups",
+          "items": [
+            {
+              "label": "Top-tier luxury",
+              "tone": "good",
+              "points": [
+                "Hermès, Chanel, Louis Vuitton, Dior: very high prices, full range, own stores, waiting lists."
+              ]
+            },
+            {
+              "label": "Heritage/aspirational luxury",
+              "tone": "bad",
+              "points": [
+                "**Burberry**, Mulberry: high but lower prices, strong in one category. Burberry is strongest in outerwear and scarves."
+              ]
+            },
+            {
+              "label": "Accessible luxury",
+              "points": [
+                "Coach, Michael Kors: low luxury prices, outlets, department stores."
+              ]
+            },
+            {
+              "label": "Premium outerwear",
+              "points": [
+                "Barbour."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Mobility barriers to the top tier",
+          "items": [
+            {
+              "label": "Credibility",
+              "tone": "warn",
+              "points": [
+                "**Decades** of credibility in leather goods and couture."
+              ]
+            },
+            {
+              "label": "Exclusivity",
+              "tone": "warn",
+              "points": [
+                "Perceived scarcity, an ultra-wealthy client base and clienteling."
+              ]
+            },
+            {
+              "label": "Resources",
+              "tone": "warn",
+              "points": [
+                "Prime store networks, financial scale for marketing."
+              ]
+            },
+            {
+              "label": "Burberry's past",
+              "tone": "bad",
+              "points": [
+                "Licences, the check's “chav” image and outlets weaken its claim."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "What the 2022–24 move up means",
+          "items": [
+            {
+              "label": "Jump into a protected group",
+              "points": [
+                "High barriers, rivals with far more resources and legitimacy."
+              ]
+            },
+            {
+              "label": "Prices without status",
+              "tone": "bad",
+              "points": [
+                "It raised prices without the status to justify them and **lost aspirational customers** in its original group."
+              ]
+            },
+            {
+              "label": "Burberry Forward",
+              "tone": "good",
+              "points": [
+                "Retreats to its own group and strengthens its position there."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Price can be changed overnight, group membership cannot: the mobility barriers to the top tier are status and credibility."
+    },
     "keyPoints": [
       "Two meaningful dimensions",
       "Groups placed, Burberry located",
@@ -38,6 +252,62 @@
     "verb": "explain",
     "prompt": "Describe Burberry's organizational identity (central, durable and distinctive attributes) and discuss how the 2022–2024 push into high-priced leather goods and fashion-led collections, and then “Burberry Forward”, relate to this identity. (4 points)",
     "modelAnswer": "Central: British heritage brand of functional luxury, built around outerwear – gabardine and the trench coat. Durable: history since 1856, the trench coat of the First World War, the check, the Equestrian Knight logo, British weather and culture. Distinctive: “Britishness” and outerwear expertise distinguish it from the French and Italian houses; the check is instantly recognizable. 2022–24 push: high-priced leather goods and fashion-led collections moved the brand away from its central attribute (outerwear) and towards the codes of French and Italian houses where it is less distinctive and less credible; repeated identity changes (new logo and monogram under Tisci, back to the Knight under Lee) blurred what Burberry stands for, and price increases contradicted the expectations of its core customers. Burberry Forward realigns strategy with identity: outerwear and scarves as the core, “timeless British luxury”, campaigns around British weather – identity as a resource rather than a constraint. Nuance: identity must also evolve; the check's “chav” episode shows that distinctive attributes can be read differently by audiences, so Burberry must manage how they are used.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Burberry's identity",
+          "items": [
+            {
+              "label": "Central",
+              "points": [
+                "British heritage brand of **functional luxury**, built around outerwear: gabardine and the trench coat."
+              ]
+            },
+            {
+              "label": "Durable",
+              "points": [
+                "History since 1856, the trench coat of the First World War, the check, the Equestrian Knight logo, British weather and culture."
+              ]
+            },
+            {
+              "label": "Distinctive",
+              "points": [
+                "**“Britishness”** and outerwear expertise distinguish it from the French and Italian houses; the check is instantly recognizable."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "How the two strategies relate to it",
+          "items": [
+            {
+              "label": "2022–24 push",
+              "tag": "contradicts identity",
+              "tone": "bad",
+              "points": [
+                "High-priced leather goods and fashion-led collections moved **away from the central attribute** (outerwear).",
+                "Towards the codes of French and Italian houses, where it is less distinctive and less credible.",
+                "Repeated identity changes (new logo and monogram under Tisci, back to the Knight under Lee) **blurred** what Burberry stands for.",
+                "Price increases contradicted the expectations of core customers."
+              ]
+            },
+            {
+              "label": "Burberry Forward",
+              "tag": "realigns",
+              "tone": "good",
+              "points": [
+                "Outerwear and scarves as the core, “timeless British luxury”.",
+                "Campaigns around British weather.",
+                "Identity as a **resource** rather than a constraint."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Strategy works when it builds on identity. **Nuance:** identity must also evolve. The check's “chav” episode shows that audiences can read distinctive attributes differently, so Burberry must manage how they are used."
+    },
     "keyPoints": [
       "Central attributes",
       "Durable attributes",
@@ -55,6 +325,97 @@
     "verb": "explain",
     "prompt": "Using the concepts of the categorical imperative and optimal distinctiveness, explain why customers and investors reacted negatively to Burberry's attempt to become a top-tier luxury house, and propose how Burberry could orchestrate conformity and differentiation. (4 points)",
     "modelAnswer": "Categorical imperative: audiences evaluate firms through categories; Burberry was categorized as heritage British outerwear / aspirational luxury. Claiming membership in top-tier luxury with higher prices and fashion-led collections confused audiences: aspirational customers found the brand too expensive, top-tier customers did not see it as legitimate – an illegitimacy discount (falling sales, share price, exit from the FTSE 100). Optimal distinctiveness: firms should be as different as legitimately possible – conform enough to be recognized as a legitimate luxury brand, differ enough to stand out. Burberry's move was too conforming in the wrong place (copying the leather-goods and pricing playbook of the French houses) and too distinct from what audiences expected of it. Orchestration: compensatory – conform to luxury codes (quality, craftsmanship, store experience) while differentiating strongly on Britishness and outerwear; integrative – combine familiar elements in new ways (the trench and check reinterpreted, outerwear-led leather goods). Stakeholder multiplicity: core customers want heritage and iconic products, fashion critics want novelty, investors want growth – serve them through different lines and frames (runway vs core collection). Temporality: after a period of confusion, emphasize conformity with Burberry's own category first, then innovate. Burberry Forward follows this logic.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "Categorical imperative: why the reaction was negative",
+          "items": [
+            {
+              "label": "Audiences evaluate through categories",
+              "points": [
+                "Burberry was categorized as heritage British outerwear / **aspirational** luxury."
+              ]
+            },
+            {
+              "label": "Burberry claims another category",
+              "tone": "warn",
+              "points": [
+                "Top-tier luxury, with higher prices and fashion-led collections."
+              ]
+            },
+            {
+              "label": "Audiences are confused",
+              "tone": "bad",
+              "points": [
+                "Aspirational customers found the brand **too expensive**; top-tier customers did not see it as **legitimate**."
+              ]
+            },
+            {
+              "label": "Illegitimacy discount",
+              "tone": "bad",
+              "points": [
+                "Falling sales, falling share price, exit from the FTSE 100."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Optimal distinctiveness: as different as legitimately possible",
+          "items": [
+            {
+              "label": "Too conforming",
+              "tone": "bad",
+              "points": [
+                "In the wrong place: copied the leather-goods and pricing playbook of the French houses."
+              ]
+            },
+            {
+              "label": "Too distinct",
+              "tone": "bad",
+              "points": [
+                "From what audiences expected of Burberry."
+              ]
+            }
+          ],
+          "intro": "**Conform** enough to be recognized as a legitimate luxury brand, **differ** enough to stand out."
+        },
+        {
+          "layout": "rows",
+          "title": "How to orchestrate conformity and differentiation",
+          "items": [
+            {
+              "label": "Compensatory",
+              "tone": "good",
+              "points": [
+                "**Conform** to luxury codes (quality, craftsmanship, store experience), **differentiate** strongly on Britishness and outerwear."
+              ]
+            },
+            {
+              "label": "Integrative",
+              "tone": "good",
+              "points": [
+                "Combine familiar elements in new ways: trench and check reinterpreted, outerwear-led leather goods."
+              ]
+            },
+            {
+              "label": "Stakeholder multiplicity",
+              "points": [
+                "Core customers want heritage and iconic products, fashion critics novelty, investors growth → different lines and frames (runway vs core collection)."
+              ]
+            },
+            {
+              "label": "Temporality",
+              "points": [
+                "After a period of confusion, **first** emphasize conformity with Burberry's own category, **then** innovate."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Conform on luxury quality, differ on Britishness and outerwear. Burberry Forward follows this logic."
+    },
     "keyPoints": [
       "Categorical imperative explains the negative reactions",
       "Optimal distinctiveness defined",
@@ -72,6 +433,77 @@
     "verb": "explain",
     "prompt": "Since 2006 Burberry has bought back most of its licences and shifted from wholesale to its own stores and website, while it licensed its beauty business to Coty in 2017. Discuss the strategic consequences of this forward integration and explain why beauty was treated differently. (3 points)",
     "modelAnswer": "Buying back licences and opening own stores and e-commerce is forward vertical integration into production and distribution of branded goods. Benefits: control over brand image, product quality and pricing (ending the uncontrolled check of the 2000s), capture of retail and licensing margins, direct customer data and relationships (digital leadership), less dependence on department stores and their discounting. Costs and risks: high fixed costs (store leases, staff), capital tied up in stores and stock (unsold stock, the 2018 burning controversy), new capabilities needed (retail, merchandising, e-commerce), lower flexibility when demand falls – as in 2023–24 when operating leverage hurt profits. Beauty: fragrances and cosmetics require different capabilities (formulation, mass distribution in perfumeries and duty-free, large marketing budgets) and scale that a specialist like Coty has – make-or-buy logic: the market (licence) is more efficient when the activity is far from the core and the brand can be protected by contract; a licence brings royalties with low capital. Conclusion: integrate where control of the brand and customer is critical (apparel, outerwear, leather goods, own stores), use contracts where capabilities and scale lie elsewhere.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Integrating licences, stores and e-commerce",
+          "items": [
+            {
+              "label": "Production and distribution of branded goods",
+              "tag": "forward integration",
+              "pros": [
+                "**Control** over brand image, product quality and pricing (ends the uncontrolled check of the 2000s).",
+                "Capture of retail and licensing margins.",
+                "Direct customer data and relationships (digital leadership).",
+                "Less dependence on department stores and their discounting."
+              ],
+              "cons": [
+                "High fixed costs (store leases, staff).",
+                "Capital tied up in stores and stock (unsold stock, the 2018 burning controversy).",
+                "New capabilities needed: retail, merchandising, e-commerce.",
+                "Lower flexibility when demand falls: in 2023–24 operating leverage hurt profits."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Why beauty was treated differently: make-or-buy logic",
+          "items": [
+            {
+              "label": "Different capabilities",
+              "points": [
+                "Formulation, mass distribution in perfumeries and duty-free, large marketing budgets."
+              ]
+            },
+            {
+              "label": "Scale",
+              "points": [
+                "A specialist like **Coty** has it, Burberry does not."
+              ]
+            },
+            {
+              "label": "Licence is more efficient",
+              "tone": "good",
+              "points": [
+                "The activity is far from the core, and the brand can be protected by contract.",
+                "Brings royalties with low capital."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Rule of thumb",
+          "items": [
+            {
+              "label": "Integrate",
+              "tone": "good",
+              "points": [
+                "Where control of brand and customer is **critical**: apparel, outerwear, leather goods, own stores."
+              ]
+            },
+            {
+              "label": "Use contracts",
+              "points": [
+                "Where capabilities and scale lie **elsewhere**: beauty."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Correct label: forward integration (buying back licences, own retail)",
       "Benefits (control, margin, data)",
@@ -88,6 +520,71 @@
     "verb": "explain",
     "prompt": "Top-tier houses such as Hermès, Chanel or Louis Vuitton raised prices repeatedly and experimented boldly (e.g. Louis Vuitton's collaboration with the streetwear brand Supreme) without losing legitimacy, while Burberry was punished for similar moves. Explain this difference with the relationship between status and conformity. (3 points)",
     "modelAnswer": "Categories hierarchize actors; status shapes who can afford to deviate. Middle-status conformity (Phillips & Zuckerman 2001): high-status actors (Hermès, Chanel, Louis Vuitton) have a secure position – their price increases and unexpected collaborations are read as confidence or creativity and do not question their membership in top-tier luxury; low-status actors have little to lose. Middle-status actors such as Burberry – recognized as luxury, but below the top houses and with a past of licences and the check's “chav” image – are most exposed: their claim to belong is fragile, so audiences sanction deviations that seem to contradict expectations (higher prices, streetwear-inspired collections, new logos). Durand & Kremp's orchestras show the same: low-status conductors innovated, middle-status Ormandy conformed, high-status Stokowski deviated. Implication: Burberry should deviate cautiously, reinforce its core signals (outerwear, Britishness, quality) and rebuild status before experimenting.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Middle-status conformity (Phillips & Zuckerman 2001)",
+          "items": [
+            {
+              "label": "Low status",
+              "tag": "little to lose",
+              "tone": "good",
+              "points": [
+                "Can deviate to be noticed.",
+                "**Orchestras:** low-status conductors innovated."
+              ]
+            },
+            {
+              "label": "Middle status: Burberry",
+              "tag": "most exposed",
+              "tone": "bad",
+              "points": [
+                "Recognized as luxury, but below the top houses and with a past of licences and the check's “chav” image.",
+                "Its claim to belong is **fragile** → audiences sanction deviations (higher prices, streetwear-inspired collections, new logos).",
+                "**Orchestras:** Ormandy conformed."
+              ]
+            },
+            {
+              "label": "High status: Hermès, Chanel, Louis Vuitton",
+              "tag": "secure",
+              "tone": "good",
+              "points": [
+                "Price increases and unexpected collaborations are read as **confidence or creativity**.",
+                "Their membership in top-tier luxury is not questioned.",
+                "**Orchestras:** Stokowski deviated."
+              ]
+            }
+          ],
+          "intro": "Categories hierarchize actors; status shapes **who can afford to deviate**."
+        },
+        {
+          "layout": "flow",
+          "title": "Implication for Burberry",
+          "items": [
+            {
+              "label": "Deviate cautiously",
+              "points": [
+                "Each deviation is judged more harshly than at the top houses."
+              ]
+            },
+            {
+              "label": "Reinforce the core signals",
+              "points": [
+                "Outerwear, Britishness, quality."
+              ]
+            },
+            {
+              "label": "Rebuild status",
+              "points": [
+                "Only then experiment."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The same move is read differently depending on **who** makes it. The orchestra examples come from Durand & Kremp."
+    },
     "keyPoints": [
       "Status hierarchy through categories",
       "High status → freedom to deviate",

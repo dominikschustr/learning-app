@@ -7,6 +7,53 @@
     "verb": "explain",
     "prompt": "Give an example of backward and forward vertical integration for a premium coffee chain and discuss the strategic consequences of one of them.",
     "modelAnswer": "Backward: buying coffee farms or a roasting plant; forward: selling capsules through own e-commerce and subscription instead of supermarkets (or owning cafés if it is a roaster). Consequences of backward integration into farms: + control over quality and traceability (supports differentiation and a sustainability identity), supply security, reduces suppliers' power, captures the margin; − high capital needs and fixed costs, agricultural risks (climate, prices), capabilities in farming differ from retail, lower flexibility to change origins, possible criticism if labour conditions are poor. Conclusion: worthwhile only if quality/traceability is a distinctive resource; otherwise long-term contracts or partnerships achieve control at lower cost.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two directions",
+          "items": [
+            {
+              "label": "Backward",
+              "tag": "towards suppliers",
+              "points": [
+                "Buying coffee farms or a roasting plant."
+              ]
+            },
+            {
+              "label": "Forward",
+              "tag": "towards customers",
+              "points": [
+                "Selling capsules through own e-commerce and subscription instead of supermarkets (or owning cafés if it is a roaster)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Consequences of one move",
+          "items": [
+            {
+              "label": "Backward integration into farms",
+              "pros": [
+                "Control over quality and traceability (supports differentiation and a sustainability identity).",
+                "Supply security.",
+                "Reduces suppliers' power.",
+                "Captures the margin."
+              ],
+              "cons": [
+                "High capital needs and fixed costs.",
+                "Agricultural risks (climate, prices).",
+                "Capabilities in farming differ from retail.",
+                "Lower flexibility to change origins.",
+                "Possible criticism if labour conditions are poor."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Worthwhile only if quality/traceability is a **distinctive resource**. Otherwise long-term contracts or partnerships achieve control at lower cost."
+    },
     "keyPoints": [
       "Correct backward example",
       "Correct forward example",
@@ -23,6 +70,66 @@
     "verb": "explain",
     "prompt": "Present Yip's four globalization drivers and explain how a firm checks whether its resources are consistent with international expansion.",
     "modelAnswer": "Market drivers: similar customer needs and tastes, global customers, transferable marketing. Cost drivers: economies of scale and learning, sourcing advantages, high development costs requiring large markets. Government drivers: trade policies, regulation and standards, host-government policies (can encourage or block). Competitive drivers: rivals already international, interdependence of countries, need to follow customers or competitors. Consistency check: run VRIO for the target country – are the resources (brand, content, technology, community) still valuable, rare and inimitable there, and is the organization able to exploit them abroad (local language, partners, management capacity)? Use CAGE distance (cultural, administrative, geographic, economic) to assess how much adaptation is needed, and choose an entry mode (export, licensing, JV, subsidiary) accordingly.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "quad",
+          "title": "Yip's four globalization drivers",
+          "items": [
+            {
+              "label": "Market drivers",
+              "points": [
+                "Similar customer needs and tastes, global customers, transferable marketing."
+              ]
+            },
+            {
+              "label": "Cost drivers",
+              "points": [
+                "Economies of scale and learning, sourcing advantages, high development costs requiring large markets."
+              ]
+            },
+            {
+              "label": "Government drivers",
+              "points": [
+                "Trade policies, regulation and standards, host-government policies (can encourage **or** block)."
+              ]
+            },
+            {
+              "label": "Competitive drivers",
+              "points": [
+                "Rivals already international, interdependence of countries, need to follow customers or competitors."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Are the resources consistent with expansion?",
+          "items": [
+            {
+              "label": "VRIO for the target country",
+              "points": [
+                "Are the resources (brand, content, technology, community) **still** valuable, rare and inimitable there?",
+                "Is the organization able to exploit them abroad (local language, partners, management capacity)?"
+              ]
+            },
+            {
+              "label": "CAGE distance",
+              "points": [
+                "Cultural, administrative, geographic, economic: how much **adaptation** is needed?"
+              ]
+            },
+            {
+              "label": "Entry mode",
+              "points": [
+                "Choose accordingly: export, licensing, JV, subsidiary."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The drivers explain **why** to go abroad, VRIO and CAGE show **whether** the firm can."
+    },
     "keyPoints": [
       "Market drivers",
       "Cost drivers",

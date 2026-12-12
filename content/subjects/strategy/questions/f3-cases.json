@@ -7,6 +7,61 @@
     "verb": "explain",
     "prompt": "Assess the attractiveness of the e-bike sharing industry with Porter's Five Forces.",
     "modelAnswer": "Rivalry: high – many operators, undifferentiated service, price competition, high fixed costs (fleet), bankruptcies. Threat of entry: moderate – capital is available, but city permits and caps on operators are a legal entry barrier, scale matters for density. Substitutes: high – public transport, scooters, own bikes, walking; switching costs near zero. Buyers: high power – price transparency through apps, no switching costs; cities as “buyers” of permits also powerful. Suppliers: fairly high – concentrated bike makers; cities control access. Conclusion: an unattractive industry; value is captured by suppliers, cities and users; only scale players or those with exclusive city contracts can earn profits.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "forces",
+          "title": "Five Forces: e-bike sharing",
+          "items": [
+            {
+              "label": "Rivalry",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Many operators, undifferentiated service, price competition.",
+                "High fixed costs (fleet), bankruptcies."
+              ]
+            },
+            {
+              "label": "Threat of entry",
+              "tag": "moderate",
+              "level": 2,
+              "points": [
+                "Capital is available.",
+                "But city permits and caps on operators are a **legal entry barrier**, and scale matters for density."
+              ]
+            },
+            {
+              "label": "Substitutes",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Public transport, scooters, own bikes, walking.",
+                "Switching costs near zero."
+              ]
+            },
+            {
+              "label": "Buyers",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Price transparency through apps, no switching costs.",
+                "Cities as “buyers” of permits are also powerful."
+              ]
+            },
+            {
+              "label": "Suppliers",
+              "tag": "fairly high",
+              "level": 3,
+              "points": [
+                "Concentrated bike makers; cities control access."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "An **unattractive** industry: value is captured by suppliers, cities and users. Only scale players or those with exclusive city contracts can earn profits."
+    },
     "keyPoints": [
       "Rivalry",
       "Entry barriers (permits, scale)",
@@ -25,6 +80,95 @@
     "verb": "explain",
     "prompt": "Apply PESTEL with the steps scan, assess and translate. Name at least one factor per relevant category.",
     "modelAnswer": "Scan: Legal – EU ban on new combustion-engine cars from 2035, emission standards; Political – trade tensions and tariffs with China and the US, subsidies for EVs; Economic – interest rates and car demand, energy prices; Technological – shift to battery-electric drivetrains (no exhaust system); Social – urban attitudes towards cars, demand for sustainable mobility; Environmental – climate policy, CO₂ targets. Assess: the EV shift and the 2035 ban are high-impact, fairly predictable trends; tariffs and energy prices are uncertainties → scenarios. Translate: a major threat for exhaust-system makers, an opportunity for battery and power-electronics suppliers; the firm must redeploy capabilities (metal processing, thermal management).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "letters",
+          "title": "Step 1 – Scan",
+          "items": [
+            {
+              "label": "Political",
+              "points": [
+                "Trade tensions and tariffs with China and the US, subsidies for EVs."
+              ]
+            },
+            {
+              "label": "Economic",
+              "points": [
+                "Interest rates and car demand, energy prices."
+              ]
+            },
+            {
+              "label": "Social",
+              "points": [
+                "Urban attitudes towards cars, demand for sustainable mobility."
+              ]
+            },
+            {
+              "label": "Technological",
+              "points": [
+                "Shift to battery-electric drivetrains (**no exhaust system**)."
+              ]
+            },
+            {
+              "label": "Environmental",
+              "points": [
+                "Climate policy, CO₂ targets."
+              ]
+            },
+            {
+              "label": "Legal",
+              "points": [
+                "EU ban on new combustion-engine cars from 2035, emission standards."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Step 2 – Assess",
+          "items": [
+            {
+              "label": "Trends",
+              "tag": "high impact, fairly predictable",
+              "tone": "bad",
+              "points": [
+                "The EV shift and the 2035 ban → **plan** on them."
+              ]
+            },
+            {
+              "label": "Uncertainties",
+              "tag": "hard to predict",
+              "tone": "warn",
+              "points": [
+                "Tariffs and energy prices → work with **scenarios**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Step 3 – Translate: for whom?",
+          "items": [
+            {
+              "label": "Major threat",
+              "tone": "bad",
+              "points": [
+                "Makers of exhaust systems."
+              ]
+            },
+            {
+              "label": "Opportunity",
+              "tone": "good",
+              "points": [
+                "Suppliers of batteries and power electronics."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The firm must redeploy its capabilities (metal processing, thermal management) to products the electric car still needs."
+    },
     "keyPoints": [
       "Industry-specific factors in several categories",
       "Assess: trend vs uncertainty",
@@ -40,6 +184,78 @@
     "verb": "explain",
     "prompt": "Criticise the consultant's conclusion using the Five Forces and its limitations.",
     "modelAnswer": "Growth ≠ attractiveness: the Five Forces show where value is captured. Supplier power is very high – three labels own most of the catalogue, content is differentiated and indispensable (they capture most revenue). Buyer power is high – low switching costs, similar catalogues. Rivalry is strong – big tech players bundle music as a complement (they can afford low margins). Entry barriers are moderate–high (licences, scale) but entrants are powerful firms. Limits: forces are interdependent (bundling links rivalry and buyer power), industry boundaries are blurred (music vs podcasts, video), the analysis is static. Conclusion: a growing but structurally unattractive industry for pure players.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "forces",
+          "title": "Who captures the value?",
+          "items": [
+            {
+              "label": "Supplier power",
+              "tag": "very high",
+              "level": 3,
+              "points": [
+                "Three labels own most of the catalogue.",
+                "Content is differentiated and indispensable → they capture most revenue."
+              ]
+            },
+            {
+              "label": "Buyer power",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Low switching costs, similar catalogues."
+              ]
+            },
+            {
+              "label": "Rivalry",
+              "tag": "strong",
+              "level": 3,
+              "points": [
+                "Big tech players bundle music as a **complement** and can afford low margins."
+              ]
+            },
+            {
+              "label": "Entry barriers",
+              "tag": "moderate–high",
+              "level": 2,
+              "points": [
+                "Licences and scale protect, but entrants are powerful firms."
+              ]
+            }
+          ],
+          "intro": "Growth ≠ attractiveness: the Five Forces show **where value is captured**, not how fast the market grows."
+        },
+        {
+          "layout": "cards",
+          "title": "Limits of the model",
+          "items": [
+            {
+              "label": "Interdependent forces",
+              "tone": "warn",
+              "points": [
+                "Bundling links rivalry and buyer power."
+              ]
+            },
+            {
+              "label": "Blurred boundaries",
+              "tone": "warn",
+              "points": [
+                "Music vs podcasts, video."
+              ]
+            },
+            {
+              "label": "Static analysis",
+              "tone": "warn",
+              "points": [
+                "A snapshot of today's forces."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A growing but **structurally unattractive** industry for pure players. The consultant confuses growth with attractiveness."
+    },
     "keyPoints": [
       "Growth is not attractiveness",
       "Supplier power (labels)",

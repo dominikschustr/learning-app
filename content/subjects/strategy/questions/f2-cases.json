@@ -7,6 +7,69 @@
     "verb": "explain",
     "prompt": "Assess the causal claim using the sources of endogeneity and propose how FitLoop could test it.",
     "modelAnswer": "Reverse causation: users who are already motivated and loyal are the ones who join challenges. Omitted variable: intrinsic motivation, fitness level or free time drives both challenge participation and retention. Selection / survivorship bias: the sample includes only users still subscribed after 12 months – those who cancelled are missing. Measurement: what counts as “joining” a challenge? Test: a randomized experiment – randomly invite half of new users to challenges (A/B test) and compare cancellation rates.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Why “challenges cause loyalty” may be wrong",
+          "items": [
+            {
+              "label": "Reverse causation",
+              "tone": "bad",
+              "points": [
+                "Users who are **already** motivated and loyal are the ones who join challenges."
+              ]
+            },
+            {
+              "label": "Omitted variable",
+              "tone": "bad",
+              "points": [
+                "Intrinsic motivation, fitness level or free time drives **both** challenge participation and retention."
+              ]
+            },
+            {
+              "label": "Selection / survivorship bias",
+              "tone": "bad",
+              "points": [
+                "The sample includes only users still subscribed after 12 months. Those who cancelled are missing."
+              ]
+            },
+            {
+              "label": "Measurement",
+              "tone": "warn",
+              "points": [
+                "What counts as “joining” a challenge?"
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "How FitLoop could test it: a randomized experiment (A/B test)",
+          "items": [
+            {
+              "label": "Randomize",
+              "points": [
+                "Randomly invite **half** of the new users to challenges."
+              ]
+            },
+            {
+              "label": "Wait",
+              "points": [
+                "Both groups differ only in the invitation, not in motivation."
+              ]
+            },
+            {
+              "label": "Compare",
+              "points": [
+                "Compare the **cancellation rates** of the two groups."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The correlation does not prove the claim. Only a randomized experiment rules out that motivated users select themselves into challenges."
+    },
     "keyPoints": [
       "Reverse causation",
       "Confounder (motivation)",
@@ -23,6 +86,69 @@
     "verb": "explain",
     "prompt": "Identify at least four biases with the Kahneman, Lovallo & Sibony checklist and propose remedies.",
     "modelAnswer": "Self-interest bias: bonuses of the deal team depend on closing → review with extra care. Saliency bias: one memorable 2015 analogy → ask for several comparable deals incl. failures (reference class). Anchoring / over-optimism: 25 % synergies from one case, single scenario → independent estimates, outside view, worst case. Groupthink: CEO states view first, no dissent → silence the leader, solicit dissent privately, red team. Possibly disaster neglect → premortem. Also the affect heuristic (CEO in love with the deal).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Biases and remedies",
+          "items": [
+            {
+              "label": "Self-interest bias",
+              "tone": "bad",
+              "points": [
+                "Bonuses of the deal team depend on closing.",
+                "**Remedy:** review with extra care."
+              ]
+            },
+            {
+              "label": "Saliency bias",
+              "tone": "bad",
+              "points": [
+                "One memorable 2015 analogy.",
+                "**Remedy:** ask for several comparable deals incl. failures (reference class)."
+              ]
+            },
+            {
+              "label": "Anchoring / over-optimism",
+              "tone": "bad",
+              "points": [
+                "25 % synergies from one case, single scenario.",
+                "**Remedy:** independent estimates, outside view, worst case."
+              ]
+            },
+            {
+              "label": "Groupthink",
+              "tone": "bad",
+              "points": [
+                "The CEO states their view first, no dissent.",
+                "**Remedy:** silence the leader, solicit dissent privately, red team."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Also possible",
+          "items": [
+            {
+              "label": "Disaster neglect",
+              "tone": "warn",
+              "points": [
+                "**Remedy:** premortem."
+              ]
+            },
+            {
+              "label": "Affect heuristic",
+              "tone": "warn",
+              "points": [
+                "The CEO is in love with the deal."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The proposal needs an independent review before the decision: each bias has its own remedy in the checklist."
+    },
     "keyPoints": [
       "Self-interest",
       "Saliency / analogy",
@@ -40,6 +166,73 @@
     "verb": "explain",
     "prompt": "Which biases related to expertise and information filtering are at work, and how could the company counter them?",
     "modelAnswer": "Einstellung effect / cognitive entrenchment: her expertise makes her prioritize the known solution (better printed guides) over new, more appropriate ones. Confirmation bias: she relies on past evidence that fits her belief (“we have always seen that”) – selective exposure and retention. Possibly in-group favoritism (experts vs “strangers”) and dichotomous thinking (experts OR users). Countermeasures: bring in outside views and data on traveller behaviour, assign a red team to build the app case, run a small experiment, ask what a newcomer CEO would do.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Biases at work",
+          "items": [
+            {
+              "label": "Einstellung effect / cognitive entrenchment",
+              "tone": "bad",
+              "points": [
+                "Her expertise makes her prioritize the **known** solution (better printed guides) over new, more appropriate ones."
+              ]
+            },
+            {
+              "label": "Confirmation bias",
+              "tone": "bad",
+              "points": [
+                "She relies on past evidence that fits her belief (“we have always seen that”): **selective exposure and retention**."
+              ]
+            },
+            {
+              "label": "Also possible",
+              "tone": "warn",
+              "points": [
+                "In-group favoritism (experts vs “strangers”).",
+                "Dichotomous thinking (experts **or** users)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Countermeasures",
+          "items": [
+            {
+              "label": "Outside view",
+              "tone": "good",
+              "points": [
+                "Bring in outside views and data on traveller behaviour."
+              ]
+            },
+            {
+              "label": "Red team",
+              "tone": "good",
+              "points": [
+                "Assign a team to build the app case."
+              ]
+            },
+            {
+              "label": "Small experiment",
+              "tone": "good",
+              "points": [
+                "Test instead of debating."
+              ]
+            },
+            {
+              "label": "Newcomer question",
+              "tone": "good",
+              "points": [
+                "Ask what a newcomer CEO would do."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Expertise filters information here: the company must deliberately bring in evidence that contradicts it."
+    },
     "keyPoints": [
       "Einstellung / entrenchment",
       "Confirmation bias mechanisms",

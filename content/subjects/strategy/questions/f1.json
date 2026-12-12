@@ -7,6 +7,87 @@
     "verb": "explain",
     "prompt": "Explain the difference between operational effectiveness and strategy (Porter 1996). Why is operational effectiveness not sufficient for a sustainable competitive advantage?",
     "modelAnswer": "Operational effectiveness means performing similar activities better than rivals – faster, cheaper, with fewer defects – which moves a firm towards the productivity frontier. Strategy means performing different activities or similar activities in a different way to deliver a unique mix of value. OE is not sufficient because best practices are quickly imitated: as everyone benchmarks, firms converge, the frontier shifts outward for all and nobody gains a relative advantage (competitive convergence). A sustainable advantage requires a unique position, trade-offs (what not to do) and fit among activities, which makes the whole system hard to imitate.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "The difference",
+          "items": [
+            {
+              "label": "Operational effectiveness",
+              "tag": "same activities, better",
+              "tone": "warn",
+              "points": [
+                "Performing **similar** activities better than rivals: faster, cheaper, with fewer defects.",
+                "Moves a firm **towards** the productivity frontier."
+              ]
+            },
+            {
+              "label": "Strategy",
+              "tag": "different activities",
+              "tone": "good",
+              "points": [
+                "Performing **different** activities, or similar activities in a **different way**.",
+                "Delivers a unique mix of value."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Why operational effectiveness is not sufficient",
+          "items": [
+            {
+              "label": "Best practices are quickly imitated",
+              "points": [
+                "Everyone benchmarks everyone else."
+              ]
+            },
+            {
+              "label": "Firms converge",
+              "points": [
+                "The productivity frontier shifts outward for **all**."
+              ]
+            },
+            {
+              "label": "Nobody gains a relative advantage",
+              "tone": "bad",
+              "points": [
+                "This is **competitive convergence**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "What makes an advantage sustainable",
+          "items": [
+            {
+              "label": "Unique position",
+              "tone": "good",
+              "points": [
+                "Serve a distinct mix of value."
+              ]
+            },
+            {
+              "label": "Trade-offs",
+              "tone": "good",
+              "points": [
+                "Choose what **not** to do."
+              ]
+            },
+            {
+              "label": "Fit among activities",
+              "tone": "good",
+              "points": [
+                "Makes the whole system hard to imitate."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Operational effectiveness is necessary, but not sufficient: a sustainable advantage comes from a unique position protected by trade-offs and fit."
+    },
     "keyPoints": [
       "OE = same activities done better (productivity frontier)",
       "Strategy = different activities / different ways, unique position",
@@ -22,6 +103,74 @@
     "verb": "explain",
     "prompt": "Present Mintzberg's five Ps of strategy and explain the difference between deliberate and emergent strategies.",
     "modelAnswer": "Plan: a consciously intended course of action. Ploy: a manoeuvre to outwit a competitor. Pattern: consistency in behaviour over time, intended or not. Position: the place of the organization in its environment (its niche). Perspective: a shared, ingrained way of seeing the world (culture). Comparing plan and pattern gives the distinction: intended strategies that are realized are deliberate; intended strategies that are not realized are unrealized; realized strategies that formed without (or despite) intentions are emergent. In practice realized strategy mixes both, e.g. Honda's US success emerged and was later made deliberate.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Mintzberg's five Ps",
+          "items": [
+            {
+              "label": "Plan",
+              "points": [
+                "A consciously **intended** course of action."
+              ]
+            },
+            {
+              "label": "Ploy",
+              "points": [
+                "A manoeuvre to outwit a competitor."
+              ]
+            },
+            {
+              "label": "Pattern",
+              "points": [
+                "**Consistency in behaviour** over time, intended or not."
+              ]
+            },
+            {
+              "label": "Position",
+              "points": [
+                "The place of the organization in its environment (its niche)."
+              ]
+            },
+            {
+              "label": "Perspective",
+              "points": [
+                "A shared, ingrained way of seeing the world (culture)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Comparing plan and pattern",
+          "items": [
+            {
+              "label": "Deliberate",
+              "tone": "good",
+              "points": [
+                "Intended **and** realized."
+              ]
+            },
+            {
+              "label": "Unrealized",
+              "tone": "bad",
+              "points": [
+                "Intended, but **not** realized."
+              ]
+            },
+            {
+              "label": "Emergent",
+              "tone": "warn",
+              "points": [
+                "Realized, but formed **without** (or despite) intentions."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "In practice realized strategy mixes both: Honda's US success emerged and was later made deliberate."
+    },
     "keyPoints": [
       "Plan, ploy, pattern, position, perspective with a short meaning each",
       "Deliberate = intended and realized",
@@ -37,6 +186,61 @@
     "verb": "explain",
     "prompt": "Why does the emergence of large organizations matter for strategy? Contrast the views of Chandler and Perrow.",
     "modelAnswer": "Chandler sees firms as engines of efficiency: railroads and the telegraph created volumes and speeds that markets could not coordinate, so firms that invested in large-scale plants, national distribution and professional management achieved high throughput and lower unit costs; structure follows strategy. Perrow argues that large organizations absorbed society: they also won because they kept the gains and externalized costs (accidents, unemployment, pollution) onto workers, communities and the state, and took over functions of family and community; networks of small firms would have been an alternative. Both agree organizations structure economic and social life – so the boundaries of the firm (what to internalize or outsource) are strategic choices with economic and social consequences, visible today in platforms and global value chains.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two views of large organizations",
+          "items": [
+            {
+              "label": "Chandler",
+              "tag": "engines of efficiency",
+              "tone": "good",
+              "points": [
+                "Railroads and the telegraph created volumes and speeds that markets could not coordinate.",
+                "Firms that invested in **large-scale plants, national distribution and professional management** achieved high throughput and lower unit costs.",
+                "**Structure follows strategy.**"
+              ]
+            },
+            {
+              "label": "Perrow",
+              "tag": "a society of organizations",
+              "tone": "bad",
+              "points": [
+                "Large organizations **absorbed society**: they took over functions of family and community.",
+                "They also won because they kept the gains and **externalized costs** (accidents, unemployment, pollution) onto workers, communities and the state.",
+                "Networks of small firms would have been an **alternative**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Why it matters for strategy",
+          "items": [
+            {
+              "label": "Common ground",
+              "points": [
+                "Both agree that organizations structure economic and social life."
+              ]
+            },
+            {
+              "label": "Implication",
+              "points": [
+                "The **boundaries of the firm** (what to internalize or outsource) are strategic choices with economic and social consequences."
+              ]
+            },
+            {
+              "label": "Today",
+              "points": [
+                "Visible in platforms and global value chains."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Chandler explains why large firms are efficient, Perrow who pays for it. Both make the boundaries of the firm a strategic question."
+    },
     "keyPoints": [
       "Chandler: administrative coordination, throughput, structure follows strategy",
       "Perrow: society of organizations, externalized costs, alternative of small-firm networks",

@@ -7,6 +7,87 @@
     "verb": "explain",
     "prompt": "Where is the connected home-fitness industry in its life cycle in 2022? Explain how this stage affects the Five Forces and assess the attractiveness of the industry. (4 points)",
     "modelAnswer": "Stage: after an introduction phase (Peloton's bike from 2014) and an exceptional Covid-driven growth phase (revenue more than doubled to ≈ $4bn, ≈ 3 million subscriptions), the industry is in a shakeout in 2022 (demand collapsing after gyms reopened, inventories, price cuts, layoffs, share price −90 %), moving towards maturity. Effects: rivalry becomes high – overcapacity, high fixed costs (factories, studios, instructors), price cuts and discounts (Peloton Bike −$300, iFIT discounts); buyers gain power – they compare offers on Amazon and in retail, wait for discounts, rent instead of buying; threat of new entrants for hardware falls – investors are cautious and hardware plus content requires capital – but asset-light entrants attack via software (Apple Fitness+ at $9.99 on any device); substitutes are strong – reopened gyms and boutique studios, cheap non-connected bikes with free YouTube workouts, outdoor sport; suppliers: contract manufacturers such as Rexon serve many brands (moderate power), chip shortages and shipping costs raised input costs, music rights are costly. Conclusion: the industry has become unattractive for hardware-centred players; profits will go to firms with scale, a loyal subscriber base or an asset-light software model.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "lifecycle",
+          "title": "Stage in 2022: shakeout, moving towards maturity",
+          "items": [
+            {
+              "label": "2014",
+              "level": 1,
+              "points": [
+                "**Introduction:** Peloton's bike from 2014."
+              ]
+            },
+            {
+              "label": "Covid",
+              "level": 2,
+              "points": [
+                "**Growth:** revenue more than doubled to ≈ $4bn, ≈ 3 million subscriptions."
+              ]
+            },
+            {
+              "label": "2022",
+              "level": 3,
+              "points": [
+                "**Shakeout:** demand collapses after gyms reopened; inventories, price cuts, layoffs, share price −90 %."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "forces",
+          "title": "How this stage affects the Five Forces",
+          "items": [
+            {
+              "label": "Rivalry",
+              "tag": "high",
+              "level": 3,
+              "points": [
+                "Overcapacity and high fixed costs (factories, studios, instructors).",
+                "Price cuts and discounts (Peloton Bike −$300, iFIT discounts)."
+              ]
+            },
+            {
+              "label": "Buyers",
+              "tag": "gain power",
+              "level": 3,
+              "points": [
+                "Compare offers on Amazon and in retail, wait for discounts, rent instead of buying."
+              ]
+            },
+            {
+              "label": "Threat of new entrants",
+              "tag": "mixed",
+              "level": 2,
+              "points": [
+                "**Hardware: falls.** Investors are cautious, and hardware plus content requires capital.",
+                "**Software: rises.** Asset-light entrants attack, e.g. Apple Fitness+ at $9.99 on any device."
+              ]
+            },
+            {
+              "label": "Substitutes",
+              "tag": "strong",
+              "level": 3,
+              "points": [
+                "Reopened gyms and boutique studios, cheap non-connected bikes with free YouTube workouts, outdoor sport."
+              ]
+            },
+            {
+              "label": "Suppliers",
+              "tag": "moderate",
+              "level": 2,
+              "points": [
+                "Contract manufacturers such as Rexon serve many brands.",
+                "Chip shortages and shipping costs raised input costs; music rights are costly."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The industry has become **unattractive for hardware-centred players**. Profits will go to firms with scale, a loyal subscriber base or an asset-light software model."
+    },
     "keyPoints": [
       "Stage identified (shakeout → maturity) with evidence",
       "Rivalry high (price cuts, fixed costs, overcapacity)",
@@ -24,6 +105,59 @@
     "verb": "explain",
     "prompt": "Which generic strategy did Peloton pursue until 2021? Discuss whether the 2022 moves – lower hardware prices, sales on Amazon and through sporting-goods retailers, rental – risk leaving Peloton “stuck in the middle”. (3 points)",
     "modelAnswer": "Until 2021: differentiation – a premium connected bike and tread with large screens, star instructors, live studio classes and a strong community, sold direct through its own website and showrooms at premium prices (bike ≈ $2,000 + $39/month); low churn shows high willingness to pay. 2022 moves: price cuts, Amazon and sporting-goods retailers and rental push Peloton towards a broad, price-sensitive mass market. There, cost leadership requires scale in manufacturing, cheap inputs and retail know-how that iFIT/NordicTrack and cheap bike makers have, while Peloton has just outsourced manufacturing and carries high content costs. Risks: neither the lowest cost nor the strongest premium image; dilution of the premium brand when the bike is discounted next to cheaper machines; conflicts between own showrooms and retailers. Counter-argument: if the profit pool is the subscription, cheaper hardware is a deliberate “razor and blades” move to grow members while keeping differentiated content – not stuck in the middle as long as the content stays clearly differentiated and the brand is protected (e.g. premium Bike+ vs entry Bike).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "From premium to mass market",
+          "items": [
+            {
+              "label": "Until 2021",
+              "tag": "differentiation",
+              "tone": "good",
+              "points": [
+                "Premium connected bike and tread with large screens, star instructors, live studio classes, strong community.",
+                "Sold direct (own website, showrooms) at premium prices: bike ≈ $2,000 + $39/month.",
+                "Low churn shows **high willingness to pay**."
+              ]
+            },
+            {
+              "label": "2022 moves",
+              "tag": "towards low price",
+              "tone": "warn",
+              "points": [
+                "Price cuts, Amazon and sporting-goods retailers, rental.",
+                "Push Peloton towards a **broad, price-sensitive** mass market."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Stuck in the middle? Both sides",
+          "items": [
+            {
+              "label": "Yes, there is a risk",
+              "tone": "bad",
+              "points": [
+                "**No cost advantage:** cost leadership needs manufacturing scale, cheap inputs and retail know-how, which iFIT/NordicTrack and cheap bike makers have. Peloton has just outsourced manufacturing and carries high content costs.",
+                "**Brand dilution:** the bike is discounted next to cheaper machines.",
+                "**Channel conflict:** own showrooms vs retailers."
+              ]
+            },
+            {
+              "label": "Counter-argument",
+              "tone": "good",
+              "points": [
+                "If the **subscription** is the profit pool, cheaper hardware is a deliberate “razor and blades” move to grow members.",
+                "The differentiated content stays."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Not stuck in the middle **as long as** the content stays clearly differentiated and the brand is protected (e.g. premium Bike+ vs entry Bike). Otherwise it has neither the lowest cost nor the strongest premium image."
+    },
     "keyPoints": [
       "Pre-2022 strategy = differentiation with evidence",
       "2022 moves = shift towards low price / broad mass market",
@@ -40,6 +174,77 @@
     "verb": "explain",
     "prompt": "Locate Peloton's key resources and capabilities in its value chain and use a VRIO analysis to assess whether (1) its instructors, content and community and (2) its hardware give it a sustained competitive advantage. (4 points)",
     "modelAnswer": "Value chain: technology development (software, screen interface, class production), operations – after July 2022 outsourced to the Taiwanese contract manufacturer Rexon (Tonic and the Ohio plant abandoned), outbound logistics (delivery and installation, costly air freight in 2021), marketing & sales (showrooms, own website, now Amazon and retailers), service (subscription content, community, leaderboard). (1) Instructors, content and community: valuable – members name them as the reason to stay, churn ≈ 1–1.5 %; rare – rivals offer trainer videos or studio classes but not the same star instructors and live community; hard to imitate – the community, culture and instructors' following are path-dependent, causally ambiguous and benefit from network effects, although rivals can hire instructors and Apple copies the format cheaply; organized – the subscription model and live classes exploit it → sustained (or at least long-lasting) advantage. (2) Hardware: valuable (design, screen, integrated experience) but no longer rare – bikes and treads are widely available, Rexon also builds for other brands, and the design can be imitated; the Tread+ recall even damaged trust → competitive parity or temporary advantage at best. Conclusion: the advantage lies in content and community (service activities), not in hardware – consistent with the move to outsource manufacturing.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Where the resources sit in the value chain",
+          "items": [
+            {
+              "label": "Technology development",
+              "points": [
+                "Software, screen interface, class production."
+              ]
+            },
+            {
+              "label": "Operations",
+              "points": [
+                "After July 2022 **outsourced** to the Taiwanese contract manufacturer Rexon (Tonic and the Ohio plant abandoned)."
+              ]
+            },
+            {
+              "label": "Outbound logistics",
+              "points": [
+                "Delivery and installation, costly air freight in 2021."
+              ]
+            },
+            {
+              "label": "Marketing & sales",
+              "points": [
+                "Showrooms, own website, now Amazon and retailers."
+              ]
+            },
+            {
+              "label": "Service",
+              "tone": "good",
+              "points": [
+                "Subscription content, community, leaderboard."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "vrio",
+          "title": "VRIO analysis",
+          "items": [
+            {
+              "label": "(1) Instructors, content, community",
+              "tag": "Sustained (or long-lasting) advantage",
+              "tone": "good",
+              "vrio": "yypy",
+              "points": [
+                "**Valuable:** members name them as the reason to stay, churn ≈ 1–1.5 %.",
+                "**Rare:** rivals offer trainer videos or studio classes, but not the same star instructors and live community.",
+                "**Hard to imitate:** path-dependent, causally ambiguous, network effects. But rivals can hire instructors, and Apple copies the format cheaply.",
+                "**Organized:** the subscription model and live classes exploit it."
+              ]
+            },
+            {
+              "label": "(2) Hardware",
+              "tag": "Parity or temporary at best",
+              "tone": "warn",
+              "vrio": "ynn-",
+              "points": [
+                "**Valuable:** design, screen, integrated experience.",
+                "**No longer rare:** bikes and treads are widely available, Rexon also builds for other brands.",
+                "**Imitable:** the design can be copied; the Tread+ recall even damaged trust."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The advantage lies in **content and community** (service activities), not in hardware. This is consistent with the move to outsource manufacturing."
+    },
     "keyPoints": [
       "Value-chain location of resources (technology dev., outsourced operations, sales, service)",
       "VRIO for instructors/content/community with evidence (churn)",
@@ -56,6 +261,71 @@
     "verb": "explain",
     "prompt": "Propose an Eliminate–Reduce–Raise–Create grid that could take Peloton out of the red ocean of connected fitness equipment. (3 points)",
     "modelAnswer": "Example: Eliminate – the need to buy an expensive machine before using the service; costly own manufacturing and air freight. Reduce – hardware price and specifications (rent or lease, refurbished machines, use any bike or TV), the number of hardware categories, showroom network. Raise – software and coaching personalization (training plans, progress tracking), community and social features, flexibility (app usable anywhere: gym, outdoors, travel). Create – an app-first membership for people without Peloton hardware, programmes for groups the industry neglects (older adults, rehabilitation, beginners who dislike gyms), B2B offers for hotels, offices and insurers, partnerships with gyms instead of fighting them. Target noncustomers: people who never wanted a $1,500 machine at home. Check the traps: not only differentiation – also lower costs (asset-light, leasing); value innovation, not technology for its own sake.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "quad",
+          "title": "ERRC grid for Peloton (example)",
+          "items": [
+            {
+              "label": "Eliminate",
+              "tone": "bad",
+              "points": [
+                "The need to buy an **expensive machine** before using the service.",
+                "Costly own manufacturing and air freight."
+              ]
+            },
+            {
+              "label": "Raise",
+              "tone": "good",
+              "points": [
+                "Software and coaching personalization (training plans, progress tracking).",
+                "Community and social features.",
+                "Flexibility: app usable anywhere (gym, outdoors, travel)."
+              ]
+            },
+            {
+              "label": "Reduce",
+              "tone": "warn",
+              "points": [
+                "Hardware price and specifications (rent or lease, refurbished machines, use any bike or TV).",
+                "Number of hardware categories, showroom network."
+              ]
+            },
+            {
+              "label": "Create",
+              "points": [
+                "An **app-first membership** for people without Peloton hardware.",
+                "Programmes for neglected groups: older adults, rehabilitation, beginners who dislike gyms.",
+                "B2B offers for hotels, offices and insurers.",
+                "Partnerships with gyms instead of fighting them."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Why this leaves the red ocean",
+          "items": [
+            {
+              "label": "Noncustomers",
+              "tone": "good",
+              "points": [
+                "People who never wanted a $1,500 machine at home."
+              ]
+            },
+            {
+              "label": "Traps avoided",
+              "tone": "good",
+              "points": [
+                "Not only differentiation, **also lower costs** (asset-light, leasing).",
+                "Value innovation, not technology for its own sake."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Eliminate with concrete factor",
       "Reduce with concrete factor",
@@ -73,6 +343,109 @@
     "verb": "explain",
     "prompt": "Identify three biases that may explain Peloton's expansion decisions of 2020–2021 (Precor, the Ohio factory, capacity planning). A board member now argues (hypothetical statement): “We paid $420m for Precor and its factories – we must keep them running at full capacity.” Which bias does this reveal, and how should Peloton's decision process be improved? (3 points)",
     "modelAnswer": "Biases in 2020–21: (1) over-optimism / planning fallacy and anchoring – capacity was planned on the exceptional lockdown demand, treated as a lasting change in behaviour; (2) confirmation bias and overconfidence – evidence that demand might normalize when gyms reopen (vaccines, reopening) was discounted; success in 2020 reinforced the founder's conviction; (3) group dynamics and power – a founder-CEO with large voting control through dual-class shares and an enthusiastic board make dissent less likely (groupthink, leader stating his view first); also halo effect from the rising share price. Board statement: sunk-cost fallacy / escalation of commitment – the $420m is spent whatever Peloton decides; only future cash flows of keeping or selling Precor's factories matter (Peloton has just decided to outsource manufacturing). Remedies (Kahneman, Lovallo & Sibony; Sunstein & Hastie): independent review with the checklist, outside view with a reference class (demand after past fitness booms, other firms after Covid), scenarios instead of extrapolation, premortem (“it is 2023 and the factory stands empty – why?”), ask what an incoming CEO would do, invite dissent explicitly (red team, anonymous input, leader speaks last), and governance checks on a controlling founder.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Three biases in 2020–21",
+          "items": [
+            {
+              "label": "(1) Over-optimism / planning fallacy, anchoring",
+              "tone": "bad",
+              "points": [
+                "Capacity was planned on the **exceptional lockdown demand**, treated as a lasting change in behaviour."
+              ]
+            },
+            {
+              "label": "(2) Confirmation bias, overconfidence",
+              "tone": "bad",
+              "points": [
+                "Evidence that demand might normalize (vaccines, gyms reopening) was discounted.",
+                "Success in 2020 reinforced the founder's conviction."
+              ]
+            },
+            {
+              "label": "(3) Group dynamics and power",
+              "tone": "bad",
+              "points": [
+                "A founder-CEO with large voting control (dual-class shares) and an enthusiastic board make dissent less likely: **groupthink**, leader stating their view first.",
+                "Also a **halo effect** from the rising share price."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "The board statement",
+          "items": [
+            {
+              "label": "Sunk-cost fallacy",
+              "tag": "escalation of commitment",
+              "tone": "bad",
+              "points": [
+                "The $420m is **spent whatever Peloton decides**.",
+                "Only the future cash flows of keeping or selling Precor's factories matter (Peloton has just decided to outsource manufacturing)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Better decision process (Kahneman, Lovallo & Sibony; Sunstein & Hastie)",
+          "items": [
+            {
+              "label": "Independent review",
+              "tone": "good",
+              "points": [
+                "With the checklist."
+              ]
+            },
+            {
+              "label": "Outside view",
+              "tone": "good",
+              "points": [
+                "Reference class: demand after past fitness booms, other firms after Covid."
+              ]
+            },
+            {
+              "label": "Scenarios",
+              "tone": "good",
+              "points": [
+                "Instead of extrapolation."
+              ]
+            },
+            {
+              "label": "Premortem",
+              "tone": "good",
+              "points": [
+                "“It is 2023 and the factory stands empty – why?”"
+              ]
+            },
+            {
+              "label": "Newcomer test",
+              "tone": "good",
+              "points": [
+                "Ask what an incoming CEO would do."
+              ]
+            },
+            {
+              "label": "Invite dissent",
+              "tone": "good",
+              "points": [
+                "Red team, anonymous input, leader speaks last."
+              ]
+            },
+            {
+              "label": "Governance",
+              "tone": "good",
+              "points": [
+                "Checks on a controlling founder."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Bias 1 (over-optimism / anchoring on lockdown demand)",
       "Bias 2 (confirmation / overconfidence / halo)",
@@ -90,6 +463,103 @@
     "verb": "explain",
     "prompt": "How likely is iFIT (owner of NordicTrack and ProForm) to respond to Peloton's price cuts and its move onto Amazon and into sporting-goods retailers? Base your answer on the competitor analysis and the drivers of competitive behaviour, and consider the velocity of the market. (3 points)",
     "modelAnswer": "Market similarity: high and rising – both sell connected bikes and treadmills with a subscription; with lower prices and the move onto Amazon and into sporting-goods retailers Peloton now enters iFIT's core price range and its home channels. Resource similarity: partial – iFIT has broad retail distribution, a wide product range and manufacturing know-how, Peloton has the stronger content brand, star instructors and community. Awareness: very high – they are the two best-known connected-fitness brands. Motivation: high – Peloton's move threatens iFIT's volume in retail and on Amazon, and the shrinking market makes every customer count. Ability: moderate to high – iFIT can cut prices and push promotions with retailers, but it is also hit by the downturn. Velocity: standard/fast-cycle for hardware (features and prices are quickly imitated), slower for content and community. Conclusion: a response is likely and would come mainly through price, promotions and retail placement rather than content; Peloton should avoid a pure price war and compete on what iFIT cannot easily match – instructors, community and subscription value.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "map",
+          "title": "Competitor analysis: the overlap is growing",
+          "items": [
+            {
+              "label": "Before 2022",
+              "at": [
+                50,
+                56
+              ]
+            },
+            {
+              "label": "2022: Amazon + retail",
+              "tone": "bad",
+              "at": [
+                50,
+                88
+              ]
+            }
+          ],
+          "x": [
+            "Resource similarity",
+            "low",
+            "high"
+          ],
+          "y": [
+            "Market similarity",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "How similar are Peloton and iFIT?",
+          "items": [
+            {
+              "label": "Market similarity",
+              "tag": "high and rising",
+              "tone": "bad",
+              "points": [
+                "Both sell connected bikes and treadmills with a subscription.",
+                "With lower prices, Amazon and sporting-goods retailers, Peloton now enters iFIT's **core price range and home channels**."
+              ]
+            },
+            {
+              "label": "Resource similarity",
+              "tag": "partial",
+              "tone": "warn",
+              "points": [
+                "**iFIT:** broad retail distribution, wide product range, manufacturing know-how.",
+                "**Peloton:** stronger content brand, star instructors, community."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Drivers of the response (AMA) and velocity",
+          "items": [
+            {
+              "label": "Awareness",
+              "tag": "very high",
+              "tone": "bad",
+              "points": [
+                "The two best-known connected-fitness brands."
+              ]
+            },
+            {
+              "label": "Motivation",
+              "tag": "high",
+              "tone": "bad",
+              "points": [
+                "The move threatens iFIT's volume in retail and on Amazon; in a shrinking market every customer counts."
+              ]
+            },
+            {
+              "label": "Ability",
+              "tag": "moderate to high",
+              "tone": "warn",
+              "points": [
+                "Can cut prices and push promotions with retailers, but is also hit by the downturn."
+              ]
+            },
+            {
+              "label": "Velocity",
+              "tag": "standard/fast cycle",
+              "points": [
+                "Hardware features and prices are quickly imitated; content and community more slowly."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A response is **likely**, mainly through price, promotions and retail placement rather than content. Peloton should avoid a pure price war and compete on what iFIT cannot easily match: instructors, community and subscription value."
+    },
     "keyPoints": [
       "Market similarity (rising with the move into retail/Amazon)",
       "Resource similarity",

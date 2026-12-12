@@ -7,6 +7,87 @@
     "verb": "explain",
     "prompt": "Describe the company's identity with Albert & Whetten's attributes and evaluate the CEO's proposals.",
     "modelAnswer": "Central: high-quality, durable outdoor gear with an environmental mission. Durable: founded by climbers in 1973, long history of repairs and donations. Distinctive: activism, repair service, refusal of discounts – unlike mainstream fashion brands. Proposals: Black Friday and fast fashion contradict central (durability), durable (anti-consumerism history) and distinctive attributes; audiences (loyal customers, employees, NGOs) may see them as inauthentic; growth comes at the cost of identity and differentiation. Alternative: growth consistent with identity – resale/repair platform, new outdoor categories, international expansion.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Identity (Albert & Whetten)",
+          "items": [
+            {
+              "label": "Central",
+              "points": [
+                "High-quality, durable outdoor gear with an **environmental mission**."
+              ]
+            },
+            {
+              "label": "Durable",
+              "points": [
+                "Founded by climbers in 1973, long history of repairs and donations."
+              ]
+            },
+            {
+              "label": "Distinctive",
+              "points": [
+                "Activism, repair service, refusal of discounts: unlike mainstream fashion brands."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Evaluation: Black Friday and fast fashion contradict all three",
+          "items": [
+            {
+              "label": "vs central",
+              "tone": "bad",
+              "points": [
+                "Contradicts product **durability**."
+              ]
+            },
+            {
+              "label": "vs durable",
+              "tone": "bad",
+              "points": [
+                "Contradicts the **anti-consumerism** history."
+              ]
+            },
+            {
+              "label": "vs distinctive",
+              "tone": "bad",
+              "points": [
+                "Makes the firm look like mainstream brands."
+              ]
+            },
+            {
+              "label": "Audience reactions",
+              "tone": "bad",
+              "points": [
+                "Loyal customers, employees and NGOs may see the proposals as **inauthentic**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Alternative: growth consistent with identity",
+          "items": [
+            {
+              "label": "Resale/repair platform",
+              "tone": "good"
+            },
+            {
+              "label": "New outdoor categories",
+              "tone": "good"
+            },
+            {
+              "label": "International expansion",
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "The CEO's growth would come at the cost of identity **and** differentiation."
+    },
     "keyPoints": [
       "Central",
       "Durable",
@@ -24,6 +105,76 @@
     "verb": "explain",
     "prompt": "Explain the market's reaction with the categorical imperative and category spanning, and propose an orchestration.",
     "modelAnswer": "The bank spans two categories (banking and consumer electronics). Categorical imperative (Zuckerman): audiences organized by category – bank analysts lack peers to value hardware (illegitimacy discount); tech reviewers apply the smartphone prototype and judge it against specialists (generalists evaluated lower). Demand side: confusion, perceived lack of commitment. Supply side: coordination costs, diluted resources. Orchestration: compensatory – conform on the banking core and move the hardware into a partnership with an established phone maker (familiar device, distinctive banking software) – or integrative: offer the assistant as an app on existing phones.",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "Why the market reacts negatively",
+          "items": [
+            {
+              "label": "Category spanning",
+              "points": [
+                "The bank spans two categories: banking and consumer electronics."
+              ]
+            },
+            {
+              "label": "Categorical imperative (Zuckerman)",
+              "points": [
+                "Audiences are organized by category and evaluate through it."
+              ]
+            },
+            {
+              "label": "Illegitimacy discount",
+              "tone": "bad",
+              "points": [
+                "**Bank analysts** lack peers to value the hardware.",
+                "**Tech reviewers** apply the smartphone prototype and judge it against specialists (generalists are evaluated lower)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Two mechanisms",
+          "items": [
+            {
+              "label": "Demand side",
+              "tone": "bad",
+              "points": [
+                "Confusion, perceived lack of commitment."
+              ]
+            },
+            {
+              "label": "Supply side",
+              "tone": "bad",
+              "points": [
+                "Coordination costs, diluted resources."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Proposed orchestration",
+          "items": [
+            {
+              "label": "Compensatory",
+              "tone": "good",
+              "points": [
+                "**Conform** on the banking core and move the hardware into a partnership with an established phone maker: familiar device, distinctive banking software."
+              ]
+            },
+            {
+              "label": "Integrative",
+              "tone": "good",
+              "points": [
+                "Offer the assistant as an **app on existing phones**."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "keyPoints": [
       "Category spanning identified",
       "Categorical imperative / illegitimacy discount",
@@ -40,6 +191,62 @@
     "verb": "explain",
     "prompt": "Using status and optimal distinctiveness, explain how the three schools are likely to be evaluated and which should be most cautious.",
     "modelAnswer": "High-status school: secure position – deviation is read as visionary; audiences (students, rankings, recruiters) grant it legitimacy. Low-status/new school: little to lose, deviation helps to be noticed; in a novel category, experimentation is rewarded. Mid-ranked school: middle-status conformity (Phillips & Zuckerman) – its claim to quality is fragile, a non-standard degree may look like a lack of focus, so it should be most cautious. Optimal distinctiveness: be as different as legitimately possible – e.g. compensatory orchestration (conventional core MBA, distinctive elective track) and consider different stakeholders (rankings, employers, students).",
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Status and freedom to deviate",
+          "items": [
+            {
+              "label": "Low-status / new school",
+              "tag": "little to lose",
+              "tone": "good",
+              "points": [
+                "Deviation helps to be noticed.",
+                "In a novel category, experimentation is rewarded."
+              ]
+            },
+            {
+              "label": "Mid-ranked school",
+              "tag": "most cautious",
+              "tone": "bad",
+              "points": [
+                "**Middle-status conformity** (Phillips & Zuckerman): its claim to quality is fragile.",
+                "A non-standard degree may look like a lack of focus."
+              ]
+            },
+            {
+              "label": "High-status school",
+              "tag": "secure",
+              "tone": "good",
+              "points": [
+                "Deviation is read as **visionary**.",
+                "Students, rankings and recruiters grant it legitimacy."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Optimal distinctiveness: as different as legitimately possible",
+          "items": [
+            {
+              "label": "Compensatory orchestration",
+              "points": [
+                "Conventional core MBA, distinctive elective track."
+              ]
+            },
+            {
+              "label": "Stakeholder multiplicity",
+              "points": [
+                "Consider rankings, employers and students: they evaluate differently."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The **mid-ranked** school should be most cautious: it can lose its status, but is not secure enough to deviate."
+    },
     "keyPoints": [
       "High status can deviate",
       "Middle status conforms most → most cautious",
