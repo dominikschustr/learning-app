@@ -157,6 +157,37 @@ export const SOUNDS = {
     }
     return 0.36;
   },
+  /** Gans: ein tiefes, empörtes HONK */
+  honk(ctx, out, t) {
+    const env = envelope(ctx, out, t, 0.42, 1, 0.02, 0.7);
+    const a = filter(ctx, env, "bandpass", 700, 3);
+    const b = filter(ctx, env, "bandpass", 1600, 5);
+    const o = osc(ctx, a, t, 0.42, "sawtooth", [[0, 210], [0.07, 300], [0.3, 275], [0.42, 190]]);
+    o.connect(b);
+    return 0.42;
+  },
+  /** Lotusflöte: rauf und wieder runter */
+  whistle(ctx, out, t) {
+    const o = osc(ctx, envelope(ctx, out, t, 0.9, 0.2, 0.03, 0.8), t, 0.9, "sine", [[0, 480], [0.45, 1500], [0.9, 620]]);
+    wobble(ctx, o, t, 0.9, 7, 18);
+    return 0.9;
+  },
+  /** Glitzern: schnelle Töne nach oben */
+  sparkle(ctx, out, t) {
+    [1046.5, 1318.5, 1568, 2093, 2637, 3136].forEach((n, i) => {
+      const at = t + i * 0.07;
+      osc(ctx, envelope(ctx, out, at, 0.45, 0.14, 0.005, 0.1), at, 0.45, "sine", [[0, n]]);
+    });
+    return 0.8;
+  },
+  /** Kuh */
+  moo(ctx, out, t) {
+    const dur = 1.2;
+    const lp = filter(ctx, envelope(ctx, out, t, dur, 0.4, 0.12, 0.7), "lowpass", 350, 3);
+    ramp(lp.frequency, t, [[0, 260], [0.4, 800], [dur, 420]]);
+    wobble(ctx, osc(ctx, lp, t, dur, "sawtooth", [[0, 120], [0.3, 158], [0.8, 150], [dur, 105]]), t, dur, 5, 3);
+    return dur;
+  },
 } satisfies Record<string, Build>;
 
 export type SoundName = keyof typeof SOUNDS;

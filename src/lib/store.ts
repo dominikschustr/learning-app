@@ -145,7 +145,7 @@ type Actions = {
   updateExamRecord(id: string, patch: Partial<ExamRecord>): void;
   discardExam(): void;
   setBlitzBest(subjectId: string, score: number): void;
-  /** Schaltet EVENT_ACHIEVEMENTS frei; gibt die neu freigeschalteten zurück. */
+  /** Schaltet Achievements frei, die nicht aus dem Lernstand folgen (Rangliste, Enten im Spaßmodus); gibt die neu freigeschalteten zurück. */
   unlockAchievements(ids: string[]): AchievementDef[];
   setDailyGoal(goal: number): void;
   toggleMark(key: string): void;
@@ -210,8 +210,8 @@ export function visibleStreak(streak: Streak, now: number): number {
 type AchievementInput = Pick<Data, "activity" | "cards" | "items" | "bestCombo" | "dailyGoal" | "streak" | "exams" | "blitzBest" | "xp"> &
   Partial<Pick<Data, "achievements" | "focus" | "weekly" | "daily">>;
 
-/** Achievements, die Rangliste und Spaßmodus-Ente freischalten (nicht aus dem eigenen Lernstand berechenbar). */
-export const EVENT_ACHIEVEMENTS = ["rank-overtake", "rank-podium", "rank-week-podium", "rank-day-1", "duck-1"] as const;
+/** Achievements, die die Rangliste freischaltet (nicht aus dem eigenen Lernstand berechenbar). */
+export const BOARD_ACHIEVEMENTS = ["rank-overtake", "rank-podium", "rank-week-podium", "rank-day-1"] as const;
 
 /** Aktueller Stand je Achievement, vergleichbar mit dessen target. */
 export function achievementProgress(d: AchievementInput, now: number): Record<string, number> {
@@ -253,7 +253,7 @@ export function achievementProgress(d: AchievementInput, now: number): Record<st
     "daily-30": completedDays(d.daily),
     "league-win": leagueWins(d.weekly),
     "league-win-3": leagueWins(d.weekly),
-    ...Object.fromEntries(EVENT_ACHIEVEMENTS.map((id) => [id, d.achievements?.[id] ? 1 : 0])),
+    ...Object.fromEntries(BOARD_ACHIEVEMENTS.map((id) => [id, d.achievements?.[id] ? 1 : 0])),
   };
 }
 

@@ -4,6 +4,8 @@ import { ArrowRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRigh
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
+import { duckProgress } from "@/lib/ducks";
+import { useFun } from "@/lib/fun";
 import { ACHIEVEMENTS, levelInfo, titleFor } from "@/lib/gamification";
 import { READINESS_TARGET, countdown, examDateFor, fmtExamDate, studyPlan, type PlanEntry, type Priority } from "@/lib/plan";
 import { subjectStats } from "@/lib/progress";
@@ -53,6 +55,7 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
   const s = useApp();
   const now = useNow();
   const today = s.activity[dayKey(now)] ?? 0;
+  const fun = useFun();
   const unlockedCount = ACHIEVEMENTS.filter((a) => s.achievements[a.id]).length;
   const lvl = levelInfo(s.xp);
   const streak = visibleStreak(s.streak, now);
@@ -240,7 +243,7 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
           </div>
           <Achievements
             unlocked={s.achievements}
-            progress={{ ...achievementProgress(s, now), "daily-goal": today }}
+            progress={{ ...achievementProgress(s, now), "daily-goal": today, ...duckProgress(fun) }}
             targets={{ "daily-goal": s.dailyGoal }}
           />
         </div>
