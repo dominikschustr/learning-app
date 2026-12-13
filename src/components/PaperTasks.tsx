@@ -147,7 +147,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
 
 /**
  * Aufgaben in Gruppen als Tabelle mit Kapitel-, Fragetyp- und Standfilter, Auswahl und „Auswahl üben“ – für die
- * Klausuraufgaben und für die Übungen (Online-Tests, Übungsblätter, Übungsfragen).
+ * Klausuraufgaben und für die Übungen (Online-Tests, Übungsblätter, Vorlesungsfragen).
  */
 export function TaskBrowser({
   subject,

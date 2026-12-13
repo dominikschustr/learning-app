@@ -16,25 +16,29 @@ const ICON: Record<TaskSet, typeof Play> = { all: Table2, quiz: MessageCircleQue
 
 /**
  * Aufgaben-Tabelle der Übungen eines Fachs: alle zusammen oder nur Online-Tests (z. B. MyLab), Übungsblätter bzw.
- * Übungsfragen – dasselbe System wie die Klausuraufgaben: nach Kapitel, Fragetyp und Stand filtern, einzelne Aufgaben
+ * Vorlesungsfragen – dasselbe System wie die Klausuraufgaben: nach Kapitel, Fragetyp und Stand filtern, einzelne Aufgaben
  * auswählen und üben.
  */
 export function SetTasks({
   subject,
   questions,
   caseTitles,
+  pastExamIds,
 }: {
   subject: Subject;
   /** Übungsfragen des Fachs (ohne reine Klausuraufgaben) */
   questions: Question[];
   /** Fall-id → Titel, als Untertitel der Position */
   caseTitles: Record<string, string>;
+  /** Fragen, die in einer Altklausur stehen – nicht unter „Vorlesungsfragen“ */
+  pastExamIds: string[];
 }) {
   const hydrated = useHydrated();
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const available = useMemo(() => availableSets(questions), [questions]);
+  const pastExam = useMemo(() => new Set(pastExamIds), [pastExamIds]);
+  const available = useMemo(() => availableSets(questions, pastExam), [questions, pastExam]);
   const raw = params.get("set");
   const set: TaskSet = isTaskSet(raw) && available.includes(raw) ? raw : (available[0] ?? "own");
   const lecture = params.get("lecture") ?? "";
@@ -42,13 +46,13 @@ export function SetTasks({
     all: "Alle Übungen",
     quiz: subject.quizLabel,
     tutorial: subject.tutorialLabel,
-    own: "Übungsfragen",
+    own: "Vorlesungsfragen",
   };
   const note = set === "quiz" ? subject.quizNote : set === "tutorial" ? subject.tutorialNote : undefined;
 
   const groups = useMemo<Group[]>(
     () =>
-      taskSetGroups(set, questions, subject.lectures).map((g) => ({
+      taskSetGroups(set, questions, subject.lectures, pastExam).map((g) => ({
         id: g.id,
         eyebrow: g.eyebrow,
         title: g.title,
@@ -62,7 +66,7 @@ export function SetTasks({
           points: 0,
         })),
       })),
-    [set, questions, subject.lectures, caseTitles],
+    [set, questions, subject.lectures, caseTitles, pastExam],
   );
 
   const base = `/s/${subject.id}`;

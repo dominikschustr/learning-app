@@ -2,7 +2,8 @@ import { paperItems, type Paper, type Question } from "./schema";
 
 /**
  * Aufgaben-Tabellen der Übungen (wie die Klausuraufgaben): „all“ = alle Übungen eines Fachs zusammen, „quiz“ = Aufgaben
- * aus Online-Tests der Vorlesung (z. B. MyLab), „tutorial“ = Aufgaben der Übungsblätter, „own“ = die übrigen Übungsfragen.
+ * aus Online-Tests der Vorlesung (z. B. MyLab), „tutorial“ = Aufgaben der Übungsblätter, „own“ = Vorlesungsfragen (Folien,
+ * Theorievideos, Fälle) ohne Altklausuraufgaben. Die stehen nur unter „all“ und in der Tabelle der Klausuraufgaben.
  */
 export const TASK_SETS = ["all", "quiz", "tutorial", "own"] as const;
 export type TaskSet = (typeof TASK_SETS)[number];
@@ -16,22 +17,33 @@ export function taskSetHref(subjectId: string, set: TaskSet, lecture?: string, t
   return `/s/${subjectId}/tasks?set=${set}${lecture ? `&lecture=${lecture}` : ""}${type ? `&type=${type}` : ""}`;
 }
 
-const inSet: Record<TaskSet, (q: Question) => boolean> = {
+/** ids aller Fragen, die in einer Altklausur stehen (neue Probeklausuren zählen nicht). */
+export function pastExamIds(papers: Paper[]): string[] {
+  return [...new Set(papers.filter((p) => p.origin.kind === "altklausur").flatMap((p) => paperItems(p).map((i) => i.q)))];
+}
+
+/** Altklausuraufgabe: steht in einer Altklausur oder hat eine Klausur als erste Grundlage. */
+function isPastExam(q: Question, pastExam: ReadonlySet<string>): boolean {
+  return pastExam.has(q.id) || q.basis[0]?.kind === "exam";
+}
+
+const inSet: Record<TaskSet, (q: Question, pastExam: ReadonlySet<string>) => boolean> = {
   all: () => true,
   quiz: (q) => q.quiz,
   tutorial: (q) => q.tutorial,
-  own: (q) => !q.quiz && !q.tutorial,
+  own: (q, pastExam) => !q.quiz && !q.tutorial && !isPastExam(q, pastExam),
 };
 
 /** Fragen eines Satzes in der Reihenfolge der Dateien – ohne reine Klausuraufgaben, die haben ihre eigene Tabelle. */
-export function taskSetQuestions(set: TaskSet, questions: Question[]): Question[] {
-  return questions.filter((q) => !q.paperOnly && inSet[set](q));
+export function taskSetQuestions(set: TaskSet, questions: Question[], pastExam: ReadonlySet<string>): Question[] {
+  return questions.filter((q) => !q.paperOnly && inSet[set](q, pastExam));
 }
 
-/** Sätze, zwischen denen man im Fach wählen kann; „all“ nur, wenn es mehr als einen Satz gibt. */
-export function availableSets(questions: Question[]): TaskSet[] {
-  const sets = (["quiz", "tutorial", "own"] as const).filter((s) => taskSetQuestions(s, questions).length > 0);
-  return sets.length > 1 ? ["all", ...sets] : sets;
+/** Sätze, zwischen denen man im Fach wählen kann; „all“ nur, wenn es mehr zeigt als ein einzelner Satz. */
+export function availableSets(questions: Question[], pastExam: ReadonlySet<string>): TaskSet[] {
+  const count = (s: TaskSet) => taskSetQuestions(s, questions, pastExam).length;
+  const sets = (["quiz", "tutorial", "own"] as const).filter((s) => count(s) > 0);
+  return sets.length === 1 && count(sets[0]) === count("all") ? sets : count("all") ? ["all", ...sets] : [];
 }
 
 export type TaskSetGroup = {
@@ -43,24 +55,29 @@ export type TaskSetGroup = {
 };
 
 /** Herkunft einer Übungsaufgabe, z. B. „MyLab Test 3 · Question 1b“. */
-export function exerciseSlot(q: Question): string {
-  return [q.basis[0]?.source, q.basis[0]?.ref].filter(Boolean).join(" · ") || "Übungsfrage";
+export function exerciseSlot(q: Question, fallback = "Vorlesungsfrage"): string {
+  return [q.basis[0]?.source, q.basis[0]?.ref].filter(Boolean).join(" · ") || fallback;
 }
 
 /**
  * Gruppen der Tabelle: Übungsblätter je Quelle („Document 1 · Part 1 – Risk and Return“ → Überschrift „Document 1“,
  * Titel „Part 1 – Risk and Return“), alle anderen Sätze je Kapitel – unter „all“ im Kapitel erst die Online-Tests, dann
- * die Übungsblätter, dann die übrigen Übungsfragen.
+ * die Übungsblätter, dann die Vorlesungsfragen, zuletzt die Altklausuraufgaben.
  */
-export function taskSetGroups(set: TaskSet, questions: Question[], lectures: { id: string; title: string }[]): TaskSetGroup[] {
-  const qs = taskSetQuestions(set, questions);
+export function taskSetGroups(
+  set: TaskSet,
+  questions: Question[],
+  lectures: { id: string; title: string }[],
+  pastExam: ReadonlySet<string>,
+): TaskSetGroup[] {
+  const qs = taskSetQuestions(set, questions, pastExam);
   if (set !== "tutorial") {
-    const rank = (q: Question) => (q.quiz ? 0 : q.tutorial ? 1 : 2);
+    const rank = (q: Question) => (q.quiz ? 0 : q.tutorial ? 1 : isPastExam(q, pastExam) ? 3 : 2);
     return lectures.flatMap((l, i) => {
       const own = qs.filter((q) => q.lecture === l.id).sort((a, b) => rank(a) - rank(b));
       if (!own.length) return [];
       const [code, ...rest] = l.title.split(" · ");
-      return [{ id: l.id, eyebrow: `Kapitel ${i + 1} · ${code}`, title: rest.join(" · ") || code, rows: own.map((q) => ({ q, slot: exerciseSlot(q) })) }];
+      return [{ id: l.id, eyebrow: `Kapitel ${i + 1} · ${code}`, title: rest.join(" · ") || code, rows: own.map((q) => ({ q, slot: exerciseSlot(q, isPastExam(q, pastExam) ? "Altklausuraufgabe" : undefined) })) }];
     });
   }
   const groups = new Map<string, TaskSetGroup>();
