@@ -588,6 +588,14 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
     {
       title: "Aus der Vorlesung",
       modes: [
+        // alle Übungen in einer Tabelle – das Gegenstück zur Aufgaben-Tabelle der Klausuren
+        {
+          href: taskSetHref(subject.id, "all"),
+          icon: Table2,
+          title: "Alle Übungen",
+          meta: `${summary.items.filter((i) => s.items[itemKey(subject.id, i.id)]).length}/${summary.items.length} bearbeitet`,
+          note: "Aufgaben-Tabelle: nach Kapitel filtern und auswählen",
+        },
         ...(quiz.n
           ? [
               {

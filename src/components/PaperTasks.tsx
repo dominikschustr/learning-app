@@ -8,7 +8,7 @@ import { paperItems, type Paper, type Question, type Subject, type SubjectConten
 import { itemStatus, type ItemStatus } from "@/lib/srs";
 import { highlightedIn, useHighlightIndex, whoText } from "@/lib/highlights";
 import { markKey, useApp } from "@/lib/store";
-import { ADD_MARKED, markedExercises, shortTopic } from "@/lib/tasksets";
+import { ADD_MARKED, exerciseSlot, markedExercises, shortTopic } from "@/lib/tasksets";
 import { cn, itemKey } from "@/lib/utils";
 import { MarkButton } from "./MarkButton";
 import { formulaPlain } from "./FormulaText";
@@ -113,7 +113,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
       rows: marked.map((q) => ({
         key: `exercise:${q.id}`,
         q,
-        slot: [q.basis[0]?.source, q.basis[0]?.ref].filter(Boolean).join(" · ") || "Übungsfrage",
+        slot: exerciseSlot(q),
         section: (q.case && caseTitle.get(q.case)) || "",
         topic: formulaPlain(shortTopic(q)),
         points: 0,
@@ -147,7 +147,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
 
 /**
  * Aufgaben in Gruppen als Tabelle mit Kapitel-, Fragetyp- und Standfilter, Auswahl und „Auswahl üben“ – für die
- * Klausuraufgaben und für Aufgabensätze aus der Vorlesung (Übungsaufgaben, Übungsblätter).
+ * Klausuraufgaben und für die Übungen (Online-Tests, Übungsblätter, Übungsfragen).
  */
 export function TaskBrowser({
   subject,

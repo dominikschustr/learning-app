@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ClipboardCheck, FileText, Layers, LayoutGrid, ListChecks, MessageCircleQuestion, NotebookPen, ScrollText, Sigma, Trophy, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ClipboardCheck, FileText, Layers, LayoutGrid, ListChecks, MessageCircleQuestion, NotebookPen, ScrollText, Sigma, Table2, Trophy, Users } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -85,6 +85,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
   const slides = subject.look === "slides";
   // Nachschlagen und Lesezeichen: schmale Links über den Übungs-Kacheln
   const links = [
+    { href: taskSetHref(subject.id, "all", chapterId), icon: Table2, label: "Übungs-Tabelle" },
     ...(hasText
       ? [{ href: `${base}/c/${chapterId}/text`, icon: ScrollText, label: slides ? "Zusammenfassung" : "Nachlesen" }]
       : []),

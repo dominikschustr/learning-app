@@ -1,10 +1,10 @@
 import { paperItems, type Paper, type Question } from "./schema";
 
 /**
- * Aufgabensätze mit eigener Aufgaben-Tabelle (wie die Klausuraufgaben): „quiz“ = Übungsaufgaben der Vorlesung
- * (z. B. MyLab-Tests), „tutorial“ = Aufgaben der Übungsblätter.
+ * Aufgaben-Tabellen der Übungen (wie die Klausuraufgaben): „all“ = alle Übungen eines Fachs zusammen, „quiz“ = Aufgaben
+ * aus Online-Tests der Vorlesung (z. B. MyLab), „tutorial“ = Aufgaben der Übungsblätter, „own“ = die übrigen Übungsfragen.
  */
-export const TASK_SETS = ["quiz", "tutorial"] as const;
+export const TASK_SETS = ["all", "quiz", "tutorial", "own"] as const;
 export type TaskSet = (typeof TASK_SETS)[number];
 
 export function isTaskSet(v: string | null | undefined): v is TaskSet {
@@ -16,9 +16,22 @@ export function taskSetHref(subjectId: string, set: TaskSet, lecture?: string, t
   return `/s/${subjectId}/tasks?set=${set}${lecture ? `&lecture=${lecture}` : ""}${type ? `&type=${type}` : ""}`;
 }
 
-/** Fragen eines Satzes in der Reihenfolge der Dateien. */
+const inSet: Record<TaskSet, (q: Question) => boolean> = {
+  all: () => true,
+  quiz: (q) => q.quiz,
+  tutorial: (q) => q.tutorial,
+  own: (q) => !q.quiz && !q.tutorial,
+};
+
+/** Fragen eines Satzes in der Reihenfolge der Dateien – ohne reine Klausuraufgaben, die haben ihre eigene Tabelle. */
 export function taskSetQuestions(set: TaskSet, questions: Question[]): Question[] {
-  return questions.filter((q) => (set === "quiz" ? q.quiz : q.tutorial));
+  return questions.filter((q) => !q.paperOnly && inSet[set](q));
+}
+
+/** Sätze, zwischen denen man im Fach wählen kann; „all“ nur, wenn es mehr als einen Satz gibt. */
+export function availableSets(questions: Question[]): TaskSet[] {
+  const sets = (["quiz", "tutorial", "own"] as const).filter((s) => taskSetQuestions(s, questions).length > 0);
+  return sets.length > 1 ? ["all", ...sets] : sets;
 }
 
 export type TaskSetGroup = {
@@ -29,37 +42,35 @@ export type TaskSetGroup = {
   rows: { q: Question; slot: string }[];
 };
 
+/** Herkunft einer Übungsaufgabe, z. B. „MyLab Test 3 · Question 1b“. */
+export function exerciseSlot(q: Question): string {
+  return [q.basis[0]?.source, q.basis[0]?.ref].filter(Boolean).join(" · ") || "Übungsfrage";
+}
+
 /**
- * Gruppen der Tabelle: Übungsaufgaben je Kapitel (Position = Test und Frage), Übungsblätter je Quelle
- * („Document 1 · Part 1 – Risk and Return“ → Überschrift „Document 1“, Titel „Part 1 – Risk and Return“).
+ * Gruppen der Tabelle: Übungsblätter je Quelle („Document 1 · Part 1 – Risk and Return“ → Überschrift „Document 1“,
+ * Titel „Part 1 – Risk and Return“), alle anderen Sätze je Kapitel – unter „all“ im Kapitel erst die Online-Tests, dann
+ * die Übungsblätter, dann die übrigen Übungsfragen.
  */
 export function taskSetGroups(set: TaskSet, questions: Question[], lectures: { id: string; title: string }[]): TaskSetGroup[] {
   const qs = taskSetQuestions(set, questions);
+  if (set !== "tutorial") {
+    const rank = (q: Question) => (q.quiz ? 0 : q.tutorial ? 1 : 2);
+    return lectures.flatMap((l, i) => {
+      const own = qs.filter((q) => q.lecture === l.id).sort((a, b) => rank(a) - rank(b));
+      if (!own.length) return [];
+      const [code, ...rest] = l.title.split(" · ");
+      return [{ id: l.id, eyebrow: `Kapitel ${i + 1} · ${code}`, title: rest.join(" · ") || code, rows: own.map((q) => ({ q, slot: exerciseSlot(q) })) }];
+    });
+  }
   const groups = new Map<string, TaskSetGroup>();
   for (const q of qs) {
-    const b = q.basis[0];
-    const ref = b ? [b.source, b.ref].filter(Boolean).join(" · ") : q.id;
-    let key: string;
-    let head: () => Omit<TaskSetGroup, "rows">;
-    let slot: string;
-    if (set === "quiz") {
-      key = q.lecture;
-      slot = ref;
-      head = () => {
-        const i = lectures.findIndex((l) => l.id === q.lecture);
-        const [code, ...rest] = (lectures[i]?.title ?? q.lecture).split(" · ");
-        return { id: key, eyebrow: `Kapitel ${i + 1} · ${code}`, title: rest.join(" · ") || code };
-      };
-    } else {
-      key = b?.source ?? "";
-      slot = b?.ref || ref;
-      head = () => {
-        const [first, ...rest] = key.split(" · ");
-        return { id: key, eyebrow: rest.length ? first : "Übungsblatt", title: rest.join(" · ") || first };
-      };
+    const key = q.basis[0]?.source ?? "";
+    if (!groups.has(key)) {
+      const [first, ...rest] = key.split(" · ");
+      groups.set(key, { id: key, eyebrow: rest.length ? first : "Übungsblatt", title: rest.join(" · ") || first, rows: [] });
     }
-    if (!groups.has(key)) groups.set(key, { ...head(), rows: [] });
-    groups.get(key)!.rows.push({ q, slot });
+    groups.get(key)!.rows.push({ q, slot: q.basis[0]?.ref || exerciseSlot(q) });
   }
   return [...groups.values()];
 }
