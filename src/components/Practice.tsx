@@ -11,7 +11,7 @@ import { gradeShortAnswer, selfGrade } from "@/lib/grade";
 import { cloudConfigured } from "@/lib/cloud";
 import { currentMarkIndex, highlightedIn, splitMarks, toggleQuestionMark, useHighlights } from "@/lib/highlights";
 import { MODE_TITLE, buildQueue, optionOrder, type PracticeMode } from "@/lib/queue";
-import { TASK_SETS, taskSetHref, type TaskSet } from "@/lib/tasksets";
+import { ADD_MARKED, TASK_SETS, taskSetHref, type TaskSet } from "@/lib/tasksets";
 import type { Question, SubjectContent } from "@/lib/schema";
 import type { RenderedFormula } from "@/lib/tex";
 import { gradeMC, gradeTF, shortPassed, toggleOption, type MCResult } from "@/lib/scoring";
@@ -80,6 +80,8 @@ export function Practice({
   const typeFilter = params.get("type") ?? undefined;
   // aus der Aufgaben-Tabelle eines Aufgabensatzes (Übungsaufgaben, Übungsblätter) gestartet → zurück zu dieser Tabelle
   const fromSet = TASK_SETS.find((s) => s === params.get("from"));
+  // Tabelle der Klausuraufgaben mit zugeschalteten markierten Übungsaufgaben → „Zurück“ zeigt sie wieder
+  const addMarked = params.get("add") === "marked";
   const random = params.get("order") === "random";
   const [run, setRun] = useState(0);
   // Markierte Fragen: erst starten, wenn die Liste der Lerngruppe da ist (oder nicht geladen werden kann)
@@ -105,6 +107,7 @@ export function Practice({
       fromPaper={fromPaper}
       fromSet={fromSet}
       typeFilter={typeFilter}
+      addMarked={addMarked}
       onRestart={() => setRun((r) => r + 1)}
     />
   );
@@ -123,6 +126,7 @@ function Session({
   fromPaper,
   fromSet,
   typeFilter,
+  addMarked,
 }: {
   content: SubjectContent;
   formulas: RenderedFormula[];
@@ -139,6 +143,8 @@ function Session({
   fromSet?: TaskSet;
   /** Fragetyp-Filter der Aufgabentabelle (z. B. „mc“) */
   typeFilter?: string;
+  /** In der Aufgabentabelle waren die markierten Übungsaufgaben zugeschaltet */
+  addMarked?: boolean;
 }) {
   const { subject } = content;
   const caseOf = useCaseOf(content.cases);
@@ -149,7 +155,7 @@ function Session({
     : ids && fromPaper
     ? `${base}/exam?open=${fromPaper}#paper-${fromPaper}`
     : ids
-    ? `${base}/exam?view=tasks${lecture ? `&lecture=${lecture}` : ""}${typeFilter ? `&type=${typeFilter}` : ""}`
+    ? `${base}/exam?view=tasks${lecture ? `&lecture=${lecture}` : ""}${typeFilter ? `&type=${typeFilter}` : ""}${addMarked ? `&${ADD_MARKED}` : ""}`
     : lecture
       ? `${base}/c/${lecture}`
       : base;

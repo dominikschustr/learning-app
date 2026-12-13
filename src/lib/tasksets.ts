@@ -1,4 +1,4 @@
-import type { Question } from "./schema";
+import { paperItems, type Paper, type Question } from "./schema";
 
 /**
  * Aufgabensätze mit eigener Aufgaben-Tabelle (wie die Klausuraufgaben): „quiz“ = Übungsaufgaben der Vorlesung
@@ -62,4 +62,31 @@ export function taskSetGroups(set: TaskSet, questions: Question[], lectures: { i
     groups.get(key)!.rows.push({ q, slot });
   }
   return [...groups.values()];
+}
+
+/** URL-Zusatz der Klausuraufgaben-Tabelle: markierte Übungsaufgaben mit anzeigen. */
+export const ADD_MARKED = "add=marked";
+
+/**
+ * Markierte Aufgaben aus den Übungen – alles, was nicht ohnehin in der Tabelle der Klausuraufgaben steht (Probeklausuren,
+ * Zusatzaufgaben), nach Kapiteln sortiert.
+ */
+export function markedExercises(
+  questions: Question[],
+  papers: Paper[],
+  lectures: { id: string }[],
+  marked: { has(id: string): boolean },
+): Question[] {
+  const inPapers = new Set(papers.flatMap((p) => paperItems(p).map((i) => i.q)));
+  const pos = new Map(lectures.map((l, i) => [l.id, i]));
+  return questions
+    .filter((q) => marked.has(q.id) && !q.extra && !q.paperOnly && !inPapers.has(q.id))
+    .sort((a, b) => (pos.get(a.lecture) ?? 0) - (pos.get(b.lecture) ?? 0));
+}
+
+/** Text einer Frage für eine Tabellenzeile: Thema, sonst der gekürzte Fragetext. */
+export function shortTopic(q: Question, max = 80): string {
+  if (q.topic) return q.topic;
+  const text = (q.type === "tf" ? q.statement : q.prompt).replace(/\s+/g, " ").trim();
+  return text.length <= max ? text : `${text.slice(0, max).replace(/\s+\S*$/, "")} …`;
 }

@@ -1,15 +1,17 @@
 "use client";
 
-import { Bookmark, Check, Minus, Play, Shuffle, Users, X } from "lucide-react";
+import { Bookmark, Check, Minus, Play, Plus, Shuffle, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { paperItems, type Paper, type Question, type Subject, type SubjectContent } from "@/lib/schema";
 import { itemStatus, type ItemStatus } from "@/lib/srs";
-import { useHighlightIndex, whoText } from "@/lib/highlights";
+import { highlightedIn, useHighlightIndex, whoText } from "@/lib/highlights";
 import { markKey, useApp } from "@/lib/store";
+import { ADD_MARKED, markedExercises, shortTopic } from "@/lib/tasksets";
 import { cn, itemKey } from "@/lib/utils";
 import { MarkButton } from "./MarkButton";
+import { formulaPlain } from "./FormulaText";
 import { ExtraBadge } from "./Questions";
 import { fmtPoints, slotLabel } from "./Papers";
 import { Bar, ButtonLink } from "./ui";
@@ -67,7 +69,10 @@ export function rowsOf(paper: Paper, byId: Map<string, Question>): Row[] {
   });
 }
 
-/** Alle Aufgaben der Probeklausuren als Tabelle: Thema, Kapitel, Stand – einzeln oder als Auswahl üben. */
+/**
+ * Alle Aufgaben der Probeklausuren als Tabelle: Thema, Kapitel, Stand – einzeln oder als Auswahl üben. Auf Wunsch
+ * (?add=marked) kommen die markierten Aufgaben aus den Übungen dazu.
+ */
 export function PaperTasks({ content, papers }: { content: SubjectContent; papers: Paper[] }) {
   const byId = useMemo(() => new Map(content.questions.map((q) => [q.id, q])), [content.questions]);
   // Aufgaben außerhalb der Probeklausuren als eigene, hervorgehobene Gruppen vor den Klausuren: Originalaufgaben aus
@@ -95,14 +100,46 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
       ...papers.map((p, i) => ({ id: p.id, eyebrow: `Klausur ${i + 1}`, title: p.title, extra: false, rows: rowsOf(p, byId) })),
     ];
   }, [papers, byId, content.questions, content.cases]);
-  const subjectId = content.subject.id;
+  const { id: subjectId, lectures } = content.subject;
+  const highlights = useHighlightIndex();
+  const exercises = useMemo<Group>(() => {
+    const caseTitle = new Map(content.cases.map((c) => [c.id, c.title.split(" – ")[0]]));
+    const marked = markedExercises(content.questions, papers, lectures, highlightedIn(highlights, subjectId));
+    return {
+      id: "exercises",
+      eyebrow: "Aus den Übungen",
+      title: "Markierte Übungsaufgaben",
+      extra: false,
+      rows: marked.map((q) => ({
+        key: `exercise:${q.id}`,
+        q,
+        slot: [q.basis[0]?.source, q.basis[0]?.ref].filter(Boolean).join(" · ") || "Übungsfrage",
+        section: (q.case && caseTitle.get(q.case)) || "",
+        topic: formulaPlain(shortTopic(q)),
+        points: 0,
+      })),
+    };
+  }, [content.questions, content.cases, papers, lectures, highlights, subjectId]);
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const added = params.get("add") === "marked";
+  const toggleAdded = () => {
+    const next = new URLSearchParams(params);
+    if (added) next.delete("add");
+    else next.set("add", "marked");
+    router.replace(`${pathname}?${next}`, { scroll: false });
+  };
+  const exerciseIds = new Set(exercises.rows.map((r) => r.q.id));
   return (
     <TaskBrowser
       subject={content.subject}
       groups={groups}
-      query="view=tasks"
+      addable={{ group: exercises, on: added, toggle: toggleAdded }}
+      query={added ? `view=tasks&${ADD_MARKED}` : "view=tasks"}
       practiceHref={(ids, chapter, type) =>
-        `/s/${subjectId}/practice?mode=papers&q=${ids.join(",")}${chapter === "all" ? "" : `&lecture=${chapter}`}${type === "all" ? "" : `&type=${type}`}`
+        // mit Übungsaufgaben in der Auswahl: „pick“ kennt beide Töpfe, „papers“ nur die Klausuraufgaben
+        `/s/${subjectId}/practice?mode=${ids.some((id) => exerciseIds.has(id)) ? "pick" : "papers"}&q=${ids.join(",")}${chapter === "all" ? "" : `&lecture=${chapter}`}${type === "all" ? "" : `&type=${type}`}${added ? `&${ADD_MARKED}` : ""}`
       }
     />
   );
@@ -114,13 +151,16 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
  */
 export function TaskBrowser({
   subject,
-  groups,
+  groups: baseGroups,
+  addable,
   query,
   practiceHref: hrefFor,
   showPoints = true,
 }: {
   subject: Subject;
   groups: Group[];
+  /** Gruppe, die sich per Chip zuschalten lässt (markierte Aufgaben aus den Übungen) – steht dann vor den anderen */
+  addable?: { group: Group; on: boolean; toggle: () => void };
   /** fester Teil der URL dieser Ansicht, z. B. „view=tasks“ oder „set=quiz“ (Filter werden angehängt) */
   query: string;
   /** Link zum Üben der Auswahl; chapter bzw. type sind „all“, wenn nicht gefiltert */
@@ -148,6 +188,8 @@ export function TaskBrowser({
   const setChapter = (c: string) => go(c, type);
   const [status, setStatus] = useState<StatusFilter>("all");
   const [selected, setSelected] = useState<string[]>([]);
+  const addGroup = addable?.on && addable.group.rows.length ? addable.group : null;
+  const groups = useMemo(() => (addGroup ? [addGroup, ...baseGroups] : baseGroups), [addGroup, baseGroups]);
 
   const byId = useMemo(() => new Map(groups.flatMap((g) => g.rows).map((r) => [r.q.id, r.q])), [groups]);
   const setType = (t: TypeFilter | "all") => {
@@ -195,6 +237,10 @@ export function TaskBrowser({
   const myCount = inChapter.filter((q) => highlightedBy(q).some((h) => h.me)).length;
   const othersCount = inChapter.filter((q) => highlightedBy(q).some((h) => !h.me)).length;
 
+  // zuschaltbare Aufgaben, die zum gewählten Kapitel und Fragetyp passen (Zahl am Chip)
+  const addCount =
+    addable?.group.rows.filter((r) => (chapter === "all" || r.q.lecture === chapter) && (type === "all" || typeOf(r.q) === type)).length ?? 0;
+
   const sel = new Set(selected);
   const toggle = (ids: string[], on: boolean) =>
     setSelected((cur) => (on ? [...new Set([...cur, ...ids])] : cur.filter((id) => !ids.includes(id))));
@@ -210,7 +256,7 @@ export function TaskBrowser({
   const someVisible = !allVisible && visibleIds.some((id) => sel.has(id));
 
   return (
-    <div className={cn(selected.length > 0 && "pb-24")}>
+    <div className={cn(pickedInOrder.length > 0 && "pb-24")}>
       <p className="text-sm text-muted">
         {current ? `${current.code}: ` : ""}
         {current?.n ?? unique.length} {type === "all" ? "Aufgaben" : `${TYPES.find(([k]) => k === type)![1]}-Aufgaben`} ·{" "}
@@ -294,6 +340,24 @@ export function TaskBrowser({
         </div>
       </div>
 
+      {/* Markierte Aufgaben aus den Übungen dazunehmen – ergänzt die Tabelle, die Filter oben gelten auch für sie */}
+      {addable && (addable.group.rows.length > 0 || addable.on) && (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted">Ergänzen</span>
+          <FilterChip
+            active={addable.on}
+            onClick={addable.toggle}
+            title={
+              addable.on
+                ? "Markierte Aufgaben aus den Übungen wieder ausblenden"
+                : "Aufgaben aus den Übungen, die du oder deine Lerngruppe markiert habt, mit in die Tabelle nehmen"
+            }
+          >
+            {addable.on ? <Check className="size-3.5" /> : <Plus className="size-3.5" />} Markierte aus den Übungen · {addCount}
+          </FilterChip>
+        </div>
+      )}
+
       {visibleIds.length > 0 && (
         <button
           type="button"
@@ -375,7 +439,7 @@ export function TaskBrowser({
       </div>
 
       {/* Auswahlleiste */}
-      {selected.length > 0 && (
+      {pickedInOrder.length > 0 && (
         <SelectionBar count={pickedInOrder.length} onClear={() => setSelected([])} href={practiceHref(pickedInOrder)} />
       )}
     </div>
