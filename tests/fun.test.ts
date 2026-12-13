@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { comboPrize, funVerdict, isAdrian, pickFresh, soundFor } from "../src/lib/fun";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { catchDuck, comboPrize, funVerdict, isAdrian, pickFresh, soundFor, useFun } from "../src/lib/fun";
+import { ACHIEVEMENTS } from "../src/lib/gamification";
+import { achievementProgress, useApp } from "../src/lib/store";
+import { useToasts } from "../src/lib/toast";
 
 const first = <T,>(l: readonly T[]) => l[0];
 
@@ -48,5 +51,26 @@ describe("Auswahl und Belohnungen", () => {
   });
   it("hat für jede Trefferquote ein Urteil", () => {
     expect(new Set([0, 0.2, 0.5, 0.7, 0.9, 1].map(funVerdict)).size).toBe(6);
+  });
+});
+
+describe("Enten-Abzeichen", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("gibt es für die erste Ente, und nur einmal", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    useApp.getState().reset();
+    useToasts.setState({ toasts: [] });
+    useFun.setState({ on: true, sound: false, ducks: 0 });
+    const { target, title } = ACHIEVEMENTS.find((a) => a.id === "duck-1")!;
+    expect(achievementProgress(useApp.getState(), Date.now())["duck-1"]).toBe(0);
+
+    catchDuck({ x: 0.5, y: 0.9 });
+    catchDuck({ x: 0.5, y: 0.9 });
+
+    expect(useFun.getState().ducks).toBe(2);
+    expect(useApp.getState().achievements["duck-1"]).toBeTruthy();
+    expect(achievementProgress(useApp.getState(), Date.now())["duck-1"]).toBe(target);
+    expect(useToasts.getState().toasts.map((t) => t.title)).toEqual([title]);
   });
 });

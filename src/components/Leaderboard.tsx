@@ -161,7 +161,7 @@ function LeaderboardInner() {
     if (meWeek && meWeek.weekNow > 0 && meWeek.rank <= 3 && bySort.week.filter((r) => r.weekNow > 0).length >= 4) unlock.push("rank-week-podium");
     const meToday = bySort.today.find((r) => r.id === session.uid);
     if (meToday && meToday.rank === 1 && meToday.todayNow > 0 && teamDay(bySort.today).active >= 3) unlock.push("rank-day-1");
-    const fresh = useApp.getState().unlockBoardAchievements(unlock);
+    const fresh = useApp.getState().unlockAchievements(unlock);
     if (fresh.length) announce({ xp: 0, levelUp: null, goalReached: false, achievements: fresh });
   }, [board.loadedAt, board.entries, session]);
 

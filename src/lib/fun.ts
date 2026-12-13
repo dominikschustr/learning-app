@@ -4,6 +4,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useAuth } from "./auth";
 import { playSound, unlockAudio, type SoundName } from "./funsounds";
+import { useApp } from "./store";
+import { announce } from "./toast";
 
 /**
  * Spaßmodus: Töne, Sprüche, Emoji-Regen, Fassrolle und eine Ente. Schalter unter Einstellungen, gilt je Gerät
@@ -186,13 +188,15 @@ export function funAnswer({ correct, combo, quick = false }: { correct: boolean;
   say(prize ?? pickFresh(correct ? GOOD_QUIPS : BAD_QUIPS));
 }
 
-/** Eine Ente wurde angeklickt. */
+/** Eine Ente wurde angeklickt. Beim ersten Mal gibt es das Abzeichen (auch für alle, die schon vorher Enten gefangen haben). */
 export function catchDuck(origin: { x: number; y: number }) {
   const ducks = useFun.getState().ducks + 1;
   useFun.setState({ ducks });
   if (useFun.getState().sound) playSound("quack");
   void emojiRain(["🪶", "💛"], origin, 18);
   say(q("🦆", ducks === 1 ? "Quak! Deine erste Ente." : `Quak! Schon ${ducks} Enten gefangen.`));
+  const achievements = useApp.getState().unlockAchievements(["duck-1"]);
+  if (achievements.length) announce({ xp: 0, levelUp: null, goalReached: false, achievements });
 }
 
 /** Kostprobe für die Einstellungen. */

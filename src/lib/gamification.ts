@@ -99,4 +99,5 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "level-5", title: "Aufsteiger", description: "Level 5 erreicht", howTo: "Sammle XP bis Level 5 – jede Antwort zählt.", icon: "trending-up", target: 5 },
   { id: "level-10", title: "Zweistellig", description: "Level 10 erreicht", howTo: "Sammle XP bis Level 10.", icon: "trending-up", target: 10 },
   { id: "level-15", title: "Oberliga", description: "Level 15 erreicht", howTo: "Sammle XP bis Level 15.", icon: "crown", target: 15 },
+  { id: "duck-1", title: "Ente gut, alles gut", description: "Erste Ente erlegt", howTo: "Schalte in den Einstellungen den Spaßmodus ein und erwische die Ente, wenn sie unten durchs Bild watschelt.", icon: "drumstick", target: 1 },
 ];
