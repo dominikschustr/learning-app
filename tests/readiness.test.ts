@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHANCE, DUE_FACTOR, examChance, paperReadiness, readinessLevel } from "@/lib/readiness";
+import { CHANCE, DUE_FACTOR, examChance, paperReadiness, readinessLevel, toGrade } from "@/lib/readiness";
 import { PaperSchema } from "@/lib/schema";
 import { review, type ItemState } from "@/lib/srs";
 import type { ExamRecord } from "@/lib/store";
@@ -102,6 +102,17 @@ describe("Einschätzung einer Probeklausur", () => {
     const r = paperReadiness(paper, () => undefined, [e], NOW);
     expect(r.exam).toBeNull();
     expect(r.pending).toEqual({ id: e.id, count: 2 });
+  });
+
+  it("rechnet jede Klausur auf die Notenskala 0–20 um", () => {
+    // 7 von 10 Punkten → 14 von 20
+    const e = written(NOW - 1000, { a: true, b: true, c: true, d: false }, {
+      shortGrades: { d: { score: 25 } } as unknown as ExamRecord["shortGrades"],
+    });
+    expect(toGrade(paperReadiness(paper, () => undefined, [e], NOW).share)).toBeCloseTo(14);
+    expect(toGrade(63 / 90)).toBeCloseTo(14);
+    expect(toGrade(0)).toBe(0);
+    expect(toGrade(1)).toBe(20);
   });
 
   it("ordnet Stufen nach dem erwarteten Anteil", () => {

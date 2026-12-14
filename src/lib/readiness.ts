@@ -29,6 +29,12 @@ export const CHANCE = {
 /** Fällige Wiederholung: etwas vergessen seit dem letzten Mal. */
 export const DUE_FACTOR = 0.9;
 
+/** Notenskala der Einschätzung: jede Klausur wird auf 0–20 umgerechnet, egal wie viele Punkte sie hat. */
+export const GRADE_MAX = 20;
+
+/** Anteil der Punkte (0–1) als Note auf der Skala 0–20. */
+export const toGrade = (share: number): number => share * GRADE_MAX;
+
 export type ReadinessLevel = { label: string; tone: "good" | "warn" | "bad" };
 
 export type Readiness = {

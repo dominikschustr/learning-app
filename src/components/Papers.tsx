@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { createPaperExam } from "@/lib/exam";
-import { CHANCE, paperReadiness, type Readiness } from "@/lib/readiness";
+import { CHANCE, GRADE_MAX, paperReadiness, toGrade, type Readiness } from "@/lib/readiness";
 import { paperItems, type Paper, type Question, type SubjectContent } from "@/lib/schema";
 import { itemStatus } from "@/lib/srs";
 import { examScore, useApp, type ExamRecord } from "@/lib/store";
@@ -94,7 +94,7 @@ const TONE = {
   bad: { color: "var(--bad)", chip: "border-bad/30 bg-bad-soft text-bad" },
 } as const;
 
-/** Einschätzung, wie gut man die Klausur kann: Punktzahl der letzten Abgabe, sonst geschätzt aus dem letzten Stand je Aufgabe. */
+/** Einschätzung auf der Notenskala 0–20, wie gut man die Klausur kann: Ergebnis der letzten Abgabe, sonst geschätzt aus dem letzten Stand je Aufgabe. */
 function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; subjectId: string }) {
   const reviewHref = (id: string) => `/s/${subjectId}/exam?review=${id}`;
   const pending = r.pending && (
@@ -119,10 +119,10 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
   const tone = TONE[r.level.tone];
   const gapTitle = r.gap ? paper.parts[r.gap.part].title.split(/\s[–:-]\s/)[0] : "";
   const notes = [
-    r.exam && `Punktzahl deiner Klausur vom ${new Date(r.exam.at).toLocaleDateString("de-DE")}`,
+    r.exam && `Ergebnis deiner Klausur vom ${new Date(r.exam.at).toLocaleDateString("de-DE")}`,
     r.open > 0 && `${r.open} ${r.open === 1 ? "Aufgabe" : "Aufgaben"} noch offen`,
     r.coverage < 0.5 && "noch grobe Schätzung",
-    r.gap && r.gap.lost >= 0.05 * r.max && `größte Lücke: ${gapTitle} (−${fmtPoints(Math.round(r.gap.lost * 10) / 10)} P.)`,
+    r.gap && r.gap.lost >= 0.05 * r.max && `größte Lücke: ${gapTitle} (−${fmtPoints(Math.round(toGrade(r.gap.lost / r.max) * 10) / 10)} P.)`,
   ].filter(Boolean);
   return (
     <div className="mt-4 rounded-xl px-3 py-2.5 sm:px-4" style={{ background: `color-mix(in srgb, ${tone.color} 7%, transparent)` }}>
@@ -132,7 +132,7 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
         </span>
         <span className="tabular-nums text-ink-2">
           {!r.exam && "≈ "}
-          <span className="font-semibold">{fmtPoints(r.exam ? r.expected : Math.round(r.expected * 2) / 2)}</span> / {fmtPoints(r.max)} P. · {pct(r.share)}
+          <span className="font-semibold">{fmtPoints(r.exam ? toGrade(r.share) : Math.round(toGrade(r.share) * 2) / 2)}</span> / {GRADE_MAX} P. · {pct(r.share)}
         </span>
         <Chip className={tone.chip}>{r.level.label}</Chip>
       </div>
@@ -154,9 +154,10 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
           Für jede Aufgabe zählt dein jüngster Versuch – in der Übung oder in einer geschriebenen Klausur. Daraus wird geschätzt, wie
           wahrscheinlich du sie heute richtig hättest, und mit ihren Punkten gewichtet: beim ersten Mal richtig{" "}
           {pct(CHANCE.first)} (mehrfach bestätigt {pct(CHANCE.firstSure)}), nach einem Fehler wieder richtig {pct(CHANCE.recovered)}, zuletzt
-          falsch {pct(CHANCE.wrong)}, noch nie bearbeitet {pct(CHANCE.open)}. Fällige Wiederholungen zählen etwas weniger. Ab 85 % „sitzt
+          falsch {pct(CHANCE.wrong)}, noch nie bearbeitet {pct(CHANCE.open)}. Fällige Wiederholungen zählen etwas weniger. Das Ergebnis ist
+          auf {GRADE_MAX} Punkte umgerechnet, egal wie viele Punkte die Klausur hat. Ab 85 % „sitzt
           sicher“, ab 70 % „gut vorbereitet“, ab 50 % „wackelig“. Sobald du die Klausur im Klausurmodus
-          geschrieben hast, steht hier stattdessen deine echte Punktzahl.
+          geschrieben hast, steht hier stattdessen dein echtes Ergebnis.
         </p>
       </details>
       )}
@@ -308,7 +309,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <OriginChip paper={p} />
-                  {done.length > 0 && <Chip>Bestwert {fmtPoints(best * max)} / {fmtPoints(max)} P. · {pct(best)}</Chip>}
+                  {done.length > 0 && <Chip>Bestwert {fmtPoints(toGrade(best))} / {GRADE_MAX} P. · {pct(best)}</Chip>}
                 </div>
               </div>
               <div className="mt-4 grid gap-1.5 text-sm">
