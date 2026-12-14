@@ -20,6 +20,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { chapterFormat, createExam, gradeExam, isAnswered } from "@/lib/exam";
 import { XP } from "@/lib/gamification";
 import { gradeShortAnswer, selfGrade } from "@/lib/grade";
+import { GRADE_MAX, toGrade } from "@/lib/readiness";
 import type { Case, Lecture, Question, QuestionType, SubjectContent } from "@/lib/schema";
 import { gradeMC, shortPassed, toggleOption } from "@/lib/scoring";
 import { examScore, questionCredit, useApp, useHydrated, type ActiveExam, type AnswerEvent, type ExamRecord, type ShortGrade } from "@/lib/store";
@@ -548,9 +549,13 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
                 : `Auswertung Abschlusstest · ${subject.examFormat.name}`}
           </p>
           <h1 className="display text-4xl sm:text-5xl mt-1">
-            {paper ? `${fmtPoints(sc.earned)} von ${fmtPoints(sc.max)} Punkten` : `${sc.correct} von ${sc.total} richtig`}
+            {paper ? `${fmtPoints(toGrade(sc.score))} von ${GRADE_MAX} Punkten` : `${sc.correct} von ${sc.total} richtig`}
           </h1>
           <div className="mt-2 flex flex-wrap gap-2">
+            {/* Punkte des Klausurbogens, zu denen sich die Teile unten addieren – nur wenn sie nicht ohnehin 20 ergeben */}
+            {paper && Math.abs(sc.max - GRADE_MAX) > 0.005 && (
+              <Chip>{fmtPoints(sc.earned)} von {fmtPoints(sc.max)} Klausurpunkten</Chip>
+            )}
             {paper ? <Chip>{sc.correct} von {sc.total} Fragen ganz richtig</Chip> : <Chip>mit Teilpunkten {pct(sc.partialScore)}</Chip>}
             <Chip>{formatClock(record.durationSec)} Min</Chip>
             {isBest && exams.length > 1 && <Chip className="border-good/40 text-good">Neuer Bestwert</Chip>}

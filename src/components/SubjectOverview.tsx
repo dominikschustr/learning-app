@@ -38,6 +38,7 @@ import { subjectStats, type SubjectStats } from "@/lib/progress";
 import type { SubjectSummary } from "@/lib/schema";
 import { useAuth } from "@/lib/auth";
 import { cloudConfigured } from "@/lib/cloud";
+import { GRADE_MAX, toGrade } from "@/lib/readiness";
 import { highlightedIn, highlightersOf, splitMarks, useHighlightIndex, useHighlights, whoText } from "@/lib/highlights";
 import { chapterBests, examScore, markedIds, useApp, useHydrated, type ExamRecord } from "@/lib/store";
 import { LevelBadge } from "./ChapterView";
@@ -495,7 +496,7 @@ function ExamHistory({ exams, summary }: { exams: ExamRecord[]; summary: Subject
               <span className="min-w-0 flex-1 text-sm">
                 <span className="block truncate font-semibold">
                   {e.paper
-                    ? `${summary.papers.find((p) => p.id === e.paper)?.title ?? "Probeklausur"} · ${fmtPoints(sc.earned)}/${fmtPoints(sc.max)} P.`
+                    ? `${summary.papers.find((p) => p.id === e.paper)?.title ?? "Probeklausur"} · ${fmtPoints(toGrade(sc.score))}/${GRADE_MAX} P.`
                     : `Abschlusstest · ${sc.correct}/${sc.total} richtig`}
                   {sc.score === best && <Chip className="ml-2">Bestwert</Chip>}
                 </span>
