@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Bookmark, PartyPopper, RotateCcw, Sigma, SkipForward, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, ListChecks, PartyPopper, RotateCcw, Sigma, SkipForward, Users } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -23,6 +23,7 @@ import { FormulaDrawer, sideBySide } from "./FormulaDrawer";
 import { MarkButton, MarkNote } from "./MarkButton";
 import { Explanation, MCView, ShortInput, ShortResult, TFView, useCaseOf } from "./Questions";
 import { SessionBar, XpFloat } from "./SessionBar";
+import { SessionOverview } from "./SessionOverview";
 import { Button, ButtonLink, Skeleton } from "./ui";
 
 type Entry = { q: Question; order: string[]; retry: boolean };
@@ -180,6 +181,9 @@ function Session({
   });
   const [index, setIndex] = useState(0);
   const [outcomes, setOutcomes] = useState<Outcome[]>([]);
+  // Ergebnis je beantworteter Stelle im Durchgang (zweite Versuche zählen einzeln) – für die Übersicht
+  const [results, setResults] = useState<ReadonlyMap<Entry, boolean>>(() => new Map());
+  const [overviewOpen, setOverviewOpen] = useState(false);
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [sessionXp, setSessionXp] = useState(0);
@@ -204,6 +208,7 @@ function Session({
   // wiederhergestellte Frage: kein erneutes „+XP“
   const [restored, setRestored] = useState(false);
   const closeFormulas = useCallback(() => setFormulasOpen(false), []);
+  const closeOverview = useCallback(() => setOverviewOpen(false), []);
 
   const entry = queue[index];
   const done = index >= queue.length;
@@ -244,6 +249,7 @@ function Session({
       setRestored(false);
       // vorher übersprungen und jetzt doch beantwortet
       if (skippedEntries.current.delete(entry)) setSkipped((n) => n - 1);
+      setResults((r) => new Map(r).set(entry, correct));
       if (!retry) setOutcomes((o) => [...o, { q, correct }]);
       if (!correct && !retry) {
         // Falsche Frage kommt in dieser Session noch einmal
@@ -326,7 +332,8 @@ function Session({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!entry) return;
+      // die Übersicht verdeckt die Aufgabe: Tasten gehören ihr
+      if (!entry || overviewOpen) return;
       // Tasten in der Formelsammlung (oder solange sie die Aufgabe verdeckt) gehören nicht der Frage
       if (formulasOpen && (!sideBySide() || (e.target as HTMLElement)?.closest?.("[data-formula-drawer]"))) return;
       const tag = (e.target as HTMLElement)?.tagName;
@@ -369,7 +376,7 @@ function Session({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [entry, revealed, canContinue, next, back, check, pickTf, subject.id, skip, formulasOpen]);
+  }, [entry, revealed, canContinue, next, back, check, pickTf, subject.id, skip, formulasOpen, overviewOpen]);
 
   if (retryMode) {
     return <Session content={content} formulas={formulas} mode={mode} onRestart={onRestart} only={retryMode} />;
@@ -450,8 +457,9 @@ function Session({
     >
       <SessionBar exitHref={home} progress={index / queue.length} combo={combo} xp={sessionXp} color={subject.color} />
 
-      <div className="mb-4 flex items-center justify-between gap-3 text-xs text-muted">
-        <span className="min-w-0 truncate">
+      {/* Handy: Titel in eigener Zeile, die Knöpfe brauchen die ganze Breite */}
+      <div className="mb-4 flex items-center justify-between gap-x-3 gap-y-1 text-xs text-muted max-sm:flex-wrap">
+        <span className="min-w-0 truncate max-sm:basis-full">
           {only
             ? "Fehler wiederholen"
             : mode === "quiz" || fromSet === "quiz"
@@ -460,10 +468,19 @@ function Session({
                 ? subject.tutorialLabel
                 : MODE_TITLE[mode]} · {lectureTitle}
         </span>
-        <span className="flex shrink-0 items-center gap-2">
-          <span className="tabular-nums">
-            {index + 1} / {queue.length}
-          </span>
+        <span className="flex shrink-0 items-center gap-2 max-sm:-ml-3 max-sm:gap-0.5">
+          <button
+            type="button"
+            onClick={() => {
+              setFormulasOpen(false);
+              setOverviewOpen(true);
+            }}
+            title="Was in diesem Durchgang noch ansteht"
+            aria-label={`Aufgabe ${index + 1} von ${queue.length} – Übersicht über den Durchgang öffnen`}
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold tabular-nums text-muted transition hover:bg-surface-2 hover:text-ink"
+          >
+            <ListChecks className="size-4" /> {index + 1} / {queue.length}
+          </button>
           {formulas.length > 0 && (
             <button
               type="button"
@@ -573,6 +590,16 @@ function Session({
           </Button>
         )}
       </div>
+
+      <SessionOverview
+        open={overviewOpen}
+        onClose={closeOverview}
+        subject={subject}
+        queue={queue}
+        index={index}
+        results={results}
+        caseOf={caseOf}
+      />
 
       {formulas.length > 0 && (
         <FormulaDrawer
