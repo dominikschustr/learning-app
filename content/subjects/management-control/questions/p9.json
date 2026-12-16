@@ -887,5 +887,539 @@
       "conclusion": "Lead = progress of the action, lag = result of the action. Both refer to the CPV, not to the objective behind it.",
       "note": "Own practice task, so this is a suggested solution. Alternatives – lag: number of signal failures on the northern line per month; lead: share of the signalling budget spent compared with the plan."
     }
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-01",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Who is responsible for management control?",
+    "prompt": "The managing director of NordLine Rail says: “Management control is the job of our controller. The managers of the lines should concentrate on their trains.” Which answer is correct? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "He is right, because only the controller has the skills to interpret the figures.",
+        "why": "Wrong: the controller prepares and explains the figures, but the decisions are taken by the managers."
+      },
+      {
+        "id": "b",
+        "text": "He is right, because management control mainly consists in checking the work of managers.",
+        "why": "Wrong: “control” has a broad meaning here: steering performance, not inspecting people."
+      },
+      {
+        "id": "c",
+        "text": "Managers are responsible for management control; the controller supports them.",
+        "why": "Right: managers set objectives, monitor results and decide on actions. The controller helps to design and run the system (business partner)."
+      },
+      {
+        "id": "d",
+        "text": "Responsibility lies with the finance department, because the indicators are financial.",
+        "why": "Wrong: indicators can be financial and non-financial, e.g. punctuality. And the process belongs to the managers."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Management control is a performance steering process carried out by managers in their responsibility centres. The controller acts as a business partner.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-02",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Controllability: assembly plant",
+    "prompt": "The manager of the new Corvo Bikes plant in Portugal decides on staff and work organisation. Head office decides on production volumes, purchasing contracts and machines. The manager is to be evaluated on the ROCE of the plant. What is the main criticism? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The span of accountability is wider than the span of control.",
+        "why": "Right: ROCE includes revenues and assets, which head office decides. The manager only controls part of the costs."
+      },
+      {
+        "id": "b",
+        "text": "The span of control is wider than the span of accountability.",
+        "why": "Wrong: it is the other way round: the manager is held accountable for more than they can decide."
+      },
+      {
+        "id": "c",
+        "text": "ROCE is a non-financial indicator and does not suit a plant.",
+        "why": "Wrong: ROCE is a financial indicator (operating profit / capital employed)."
+      },
+      {
+        "id": "d",
+        "text": "ROCE is not suitable for evaluating an investment centre.",
+        "why": "Wrong: ROCE is the typical indicator for an investment centre. But this plant is a cost centre."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Controllability principle: the span of accountability should match the span of control. A suitable indicator would be the labour hours or the assembly cost per bike.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-03",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "Activity vs profitability",
+    "prompt": "The sales of a supplier of Corvo Bikes rise by 12%, from €300m to €336m. Its operating profit margin falls from 6% to 5%. What follows for its operating profit? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "It rises by 12%, because profit follows sales.",
+        "why": "Wrong: this would only be true with an unchanged margin."
+      },
+      {
+        "id": "b",
+        "text": "It rises by 11%, i.e. growth of 12% minus one point of margin.",
+        "why": "Wrong: percentages of different bases cannot be subtracted. Calculate both profits in euros."
+      },
+      {
+        "id": "c",
+        "text": "It falls by 1%, because the margin has fallen by one point.",
+        "why": "Wrong: one point of margin is one sixth of the old margin. The profit falls by 1.2 / 18 = 6.7%."
+      },
+      {
+        "id": "d",
+        "text": "It falls by €1.2m, although activity has grown.",
+        "why": "Right: 300 × 6% = €18.0m, 336 × 5% = €16.8m. Growth in sales does not guarantee growth in profit."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Activity indicators (sales, growth) and profitability indicators (margin, operating profit) answer different questions. Always calculate the profit in euros: sales × margin.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-04",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Predicting future performance",
+    "prompt": "NordLine Rail monitors only the maintenance cost of its trains. Last quarter it was exactly on budget. Which additional indicator would best warn of rising costs in the coming months? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Maintenance cost per train in the same quarter of last year.",
+        "why": "Wrong: this only describes the past in another financial form."
+      },
+      {
+        "id": "b",
+        "text": "Share of faults reported by the sensors that have not been repaired yet.",
+        "why": "Right: unrepaired faults today become expensive repairs tomorrow. This non-financial indicator looks ahead."
+      },
+      {
+        "id": "c",
+        "text": "Maintenance cost as a percentage of sales.",
+        "why": "Wrong: a ratio makes the cost more comparable, but it still measures the consequences of past actions."
+      },
+      {
+        "id": "d",
+        "text": "Net income of the last quarter.",
+        "why": "Wrong: net income is even more aggregated and says nothing about the condition of the trains."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Financial indicators measure the consequences of past actions and are poor at predicting. They should be complemented by non-financial indicators on the causes.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-05",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "A performance model is a simplification",
+    "prompt": "The performance model of Corvo Bikes contains four goals and eight lines of action. A manager says: “This model is useless, because it does not show everything that influences our results.” Which reply is the most convincing? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manager is right: a model is only useful if it contains all influences.",
+        "why": "Wrong: a complete model would be as complicated as reality and would no longer show priorities."
+      },
+      {
+        "id": "b",
+        "text": "The model is objective and must therefore not be questioned by managers.",
+        "why": "Wrong: a performance model is a subjective representation. Managers should discuss it and bring their views together."
+      },
+      {
+        "id": "c",
+        "text": "The model should be replaced by one financial indicator, which covers everything.",
+        "why": "Wrong: a financial indicator sums up results but does not show the lines of action that lead to them."
+      },
+      {
+        "id": "d",
+        "text": "A model simplifies on purpose; it must be revised if an important cause is missing.",
+        "why": "Right: simplification makes the main cause-and-effect links clear to everyone. The learning function keeps the model up to date."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "A performance model shows goals, lines of action and the assumed links between them. It is a simplified, subjective representation that can change (learning).",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-06",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Calculating the selling price variance",
+    "prompt": "Corvo Bikes budgeted 2,000 repair kits at a selling price of €30. It actually sold 2,300 kits at €28. What is the selling price variance on sales? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "−€4,600 (unfavourable)",
+        "why": "Right: (28 − 30) × 2,300 = −€4,600. A price variance is valued on the actual quantity."
+      },
+      {
+        "id": "b",
+        "text": "−€4,000 (unfavourable)",
+        "why": "Wrong: this uses the budgeted quantity (2 × 2,000). Price variances are valued on the actual quantity."
+      },
+      {
+        "id": "c",
+        "text": "+€4,400 (favourable)",
+        "why": "Wrong: this is the total variance on sales: 64,400 − 60,000."
+      },
+      {
+        "id": "d",
+        "text": "+€9,000 (favourable)",
+        "why": "Wrong: this is the volume variance: 300 × €30."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Volume: 300 × 30 = +9,000. Price: 2,300 × (−2) = −4,600. Sum: +4,400 = 64,400 − 60,000. The lower price may have helped to sell more kits (crossed effect).",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-02",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "DuPont formula: margin and asset turnover",
+    "prompt": "Calculate the operating profit margin, the asset turnover and the return on capital employed (operating profit / capital employed) of Corvo Bikes for 2025. Velmo has a return of 12% (margin 10% × turnover 1.2). Which lever explains the difference? What would the return of Corvo be with the plant in Portugal if sales and operating profit stayed the same? (2 points)",
+    "modelAnswer": "Operating profit margin = 4.8 / 60 = 8%. Asset turnover = 60 / 30 = 2.0. Return = 8% × 2.0 = 16% (check: 4.8 / 30 = 16%).\nCorvo has a lower margin than Velmo (8% against 10%) but a much higher asset turnover (2.0 against 1.2). The difference is explained by the asset turnover: contract manufacturers assemble the bikes, so Corvo needs fewer assets of its own.\nWith the plant: capital employed = 30 + 10 = €40m, asset turnover = 60 / 40 = 1.5, return = 8% × 1.5 = 12%. The return falls by 4 points, unless the plant increases sales (shorter delivery times) or the margin.",
+    "keyPoints": [
+      "Margin 8%, asset turnover 2.0, return 16%",
+      "Asset turnover explains the advantage over Velmo (fewer own assets), not the margin",
+      "With the plant: capital employed €40m, turnover 1.5, return 12%"
+    ],
+    "case": "corvo-results",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "DuPont formula applied to a case"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Operating profit margin",
+        "value": 8,
+        "unit": "%"
+      },
+      {
+        "label": "Asset turnover",
+        "value": 2
+      },
+      {
+        "label": "Return on capital employed",
+        "value": 16,
+        "unit": "%"
+      },
+      {
+        "label": "Return with the plant in Portugal",
+        "value": 12,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Operating profit margin",
+        "why": "How much of each euro of sales remains as operating profit?",
+        "lines": [
+          "4.8 / 60 = 8%"
+        ],
+        "result": "8%"
+      },
+      {
+        "title": "Asset turnover",
+        "why": "How many euros of sales does each euro of capital employed generate?",
+        "lines": [
+          "60 / 30 = 2.0"
+        ],
+        "result": "2.0"
+      },
+      {
+        "title": "Return on capital employed",
+        "why": "DuPont formula: margin × asset turnover.",
+        "lines": [
+          "8% × 2.0 = 16%",
+          "Check: 4.8 / 30 = 16%"
+        ],
+        "result": "16%"
+      },
+      {
+        "title": "Compare the two levers",
+        "why": "Put both levers side by side. The one in which Corvo is better explains its advantage.",
+        "table": {
+          "head": [
+            "",
+            "Corvo",
+            "Velmo",
+            "Better"
+          ],
+          "rows": [
+            [
+              "Margin",
+              "8%",
+              "10%",
+              "Velmo"
+            ],
+            [
+              "Asset turnover",
+              "2.0",
+              "1.2",
+              "Corvo"
+            ],
+            [
+              "Return",
+              "16%",
+              "12%",
+              "Corvo"
+            ]
+          ]
+        },
+        "result": "The asset turnover: assembly is outsourced, so Corvo needs fewer assets."
+      },
+      {
+        "title": "With the plant in Portugal",
+        "why": "Only the capital employed changes. The margin stays at 8%, the turnover falls.",
+        "lines": [
+          "Capital employed: 30 + 10 = €40m",
+          "Asset turnover: 60 / 40 = 1.5",
+          "8% × 1.5 = 12%"
+        ],
+        "result": "12%, unless the plant increases sales or the margin"
+      }
+    ],
+    "pitfalls": [
+      "Calculating the asset turnover the wrong way round (30 / 60 = 0.5).",
+      "Explaining the advantage of Corvo with its margin, although its margin is lower.",
+      "Concluding that the plant is a bad decision: a lower return in the short term says nothing about delivery times and market share."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-03",
+    "lecture": "s78",
+    "difficulty": 3,
+    "verb": "calculate",
+    "topic": "Volume, mix and selling price variances",
+    "prompt": "Break down the variance on the total margin in Germany into sales volume, sales mix and selling price. State whether each variance is favourable or unfavourable, and explain in one sentence why the margin is below budget although more bikes were sold. (3 points)",
+    "modelAnswer": "Total variance = 682 000 − 710 000 = −28 000 € (unfavourable).\nVolume: budgeted average margin = 710 000 / 1 000 = 710 €; (1 100 − 1 000) × 710 = +71 000 € (favourable).\nMix: at the budgeted mix (70% / 30%), 1 100 bikes would be 770 City and 330 Cargo. (880 − 770) × 500 + (220 − 330) × 1 200 = 55 000 − 132 000 = −77 000 € (unfavourable).\nSelling price: 880 × (1 950 − 2 000) + 220 × (4 600 − 4 500) = −44 000 + 22 000 = −22 000 € (unfavourable).\nCheck: 71 000 − 77 000 − 22 000 = −28 000 €.\nExplanation: customers bought more City bikes, which have a low margin, instead of Cargo bikes with a high margin, and City bikes were also sold at a lower price.",
+    "keyPoints": [
+      "Volume +71 000 € (favourable)",
+      "Mix −77 000 € (unfavourable)",
+      "Selling price −22 000 € (unfavourable); sum = −28 000 €",
+      "Explanation: shift from high-margin Cargo to low-margin City bikes, plus lower City price"
+    ],
+    "case": "corvo-results",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "like Final exam 2018, Part 2 – Q2 (volume and mix)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Sales volume (+ = favourable)",
+        "value": 71000,
+        "unit": "€"
+      },
+      {
+        "label": "Sales mix (+ = favourable)",
+        "value": -77000,
+        "unit": "€"
+      },
+      {
+        "label": "Selling price (+ = favourable)",
+        "value": -22000,
+        "unit": "€"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Total variance",
+        "why": "Actual margin − budgeted margin.",
+        "lines": [
+          "682 000 − 710 000 = −28 000 €"
+        ],
+        "result": "−28 000 € (unfavourable)"
+      },
+      {
+        "title": "Volume",
+        "why": "100 more bikes are sold. At an unchanged mix, each one brings the budgeted average margin.",
+        "lines": [
+          "Average margin: 710 000 / 1 000 = 710 €",
+          "(1 100 − 1 000) × 710 = +71 000 €"
+        ],
+        "result": "+71 000 € (favourable)"
+      },
+      {
+        "title": "Mix",
+        "why": "Compare the actual quantities with 1 100 bikes at the budgeted mix of 70% City and 30% Cargo. Use the budgeted unit margins.",
+        "table": {
+          "head": [
+            "",
+            "At budget mix",
+            "Actual",
+            "Difference",
+            "× margin"
+          ],
+          "rows": [
+            [
+              "City",
+              "770",
+              "880",
+              "+110",
+              "× 500 = +55 000 €"
+            ],
+            [
+              "Cargo",
+              "330",
+              "220",
+              "−110",
+              "× 1 200 = −132 000 €"
+            ]
+          ]
+        },
+        "lines": [
+          "55 000 − 132 000 = −77 000 €"
+        ],
+        "result": "−77 000 € (unfavourable)"
+      },
+      {
+        "title": "Selling price",
+        "why": "Price difference × quantity actually sold. The unit costs are as budgeted, so there is no cost variance.",
+        "lines": [
+          "City: 880 × (1 950 − 2 000) = −44 000 €",
+          "Cargo: 220 × (4 600 − 4 500) = +22 000 €"
+        ],
+        "result": "−22 000 € (unfavourable)"
+      },
+      {
+        "title": "Check and explanation",
+        "why": "The three effects must add up to the total variance.",
+        "lines": [
+          "71 000 − 77 000 − 22 000 = −28 000 €"
+        ],
+        "result": "More bikes, but fewer Cargo bikes with a high margin and a lower price for City bikes"
+      }
+    ],
+    "pitfalls": [
+      "Calculating the volume variance per model (180 × 500 − 80 × 1 200) and then adding a mix variance: the mix would be counted twice.",
+      "Valuing the mix with the actual margins (450 and 1 300) instead of the budgeted ones.",
+      "Calculating the price variance with the budgeted quantities."
+    ]
   }
 ]

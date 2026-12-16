@@ -118,6 +118,12 @@ describe("Management Control – Objective oder CPV", () => {
     expect(starts.size).toBe(tables);
   });
 
+  it.each(["p8", "p9"])("%s greift alle Kapitel auf und hat 20 Punkte", (id) => {
+    const items = paperItems(mc.papers.find((p) => p.id === id)!);
+    expect(new Set(items.map((i) => byId.get(i.q)!.lecture))).toEqual(new Set(mc.subject.lectures.map((l) => l.id)));
+    expect(items.reduce((s, i) => s + i.points, 0)).toBeCloseTo(20, 6);
+  });
+
   it("beim Üben kommt zu einer Aussage immer die ganze Tabelle", () => {
     const papers = paperQuestions(mc);
     const queue = (ids: string[], random = false) =>

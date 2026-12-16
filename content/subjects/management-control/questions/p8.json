@@ -888,5 +888,490 @@
       "conclusion": "Lead = progress of the action, lag = result of the action. Both refer to the CPV, not to the objective behind it.",
       "note": "Own practice task, so this is a suggested solution. Alternatives – lag: average distance between the starting point of the tour and the first customer; lead: share of the depot budget spent compared with the plan."
     }
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-01",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Qualities of a measurement: punctuality",
+    "prompt": "FreshCrate measures punctuality as the share of deliveries within the chosen time slot. Drivers write down the arrival times from memory at the end of their shift. Which quality of a measurement is mainly missing? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validity: the indicator does not reflect the objective of punctuality.",
+        "why": "Wrong: the share of deliveries within the slot is exactly what punctuality means for customers."
+      },
+      {
+        "id": "b",
+        "text": "Reliability: the figures contain a large margin of error.",
+        "why": "Right: the right thing is measured, but times noted from memory are inaccurate. A timestamp from the delivery app would solve this."
+      },
+      {
+        "id": "c",
+        "text": "Relevance: the indicator is of no use to the managers of the depots.",
+        "why": "Wrong: depot managers need this information to steer their tours. The problem is how the data are collected."
+      },
+      {
+        "id": "d",
+        "text": "Ease of implementation: the indicator is too expensive to produce.",
+        "why": "Wrong: writing down times costs almost nothing. It is easy, but not accurate."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Ask two separate questions: does the indicator measure the right thing (validity)? Is the figure accurate (reliability)? Here the answer is yes to the first and no to the second.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-02",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Cost centre: hospital laundry",
+    "prompt": "The laundry of Saint-Aubin Hospital cleans whatever the wards send. Its manager organises the staff and the use of detergent. The management of the hospital decides on the machines. Which type of responsibility centre and which indicator fit best? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cost centre, evaluated on the total cost of the laundry compared with the original budget.",
+        "why": "Wrong: the type is correct, but the total cost also rises when the wards send more laundry. The manager does not control this."
+      },
+      {
+        "id": "b",
+        "text": "Profit centre, evaluated on an internal margin per ward.",
+        "why": "Wrong: the manager does not act on revenues: neither price nor volume is decided in the laundry."
+      },
+      {
+        "id": "c",
+        "text": "Cost centre, evaluated on the cost per kg of laundry.",
+        "why": "Right: the manager acts on costs only. The cost per kg removes most of the effect of the volume, which the wards decide."
+      },
+      {
+        "id": "d",
+        "text": "Investment centre, evaluated on the return on the machines.",
+        "why": "Wrong: the machines are chosen by the management of the hospital, so assets are not controllable."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Two steps: 1. What can the manager act on? Costs only → cost centre. 2. Which part of the cost is controllable? The consumption per kg, not the volume.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-03",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "Value creation vs profitability",
+    "prompt": "FreshCrate earns a NOPAT of €3.0m on capital employed of €40m. The cost of capital is 9%. Which statement is correct? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "FreshCrate is profitable but destroys €0.6m of value.",
+        "why": "Right: capital costs 40 × 9% = €3.6m. 3.0 − 3.6 = −€0.6m. The profit does not cover what investors expect for their risk."
+      },
+      {
+        "id": "b",
+        "text": "FreshCrate creates €3.0m of value because its NOPAT is positive.",
+        "why": "Wrong: a positive profit is not enough: the cost of the capital employed must be deducted first."
+      },
+      {
+        "id": "c",
+        "text": "FreshCrate creates value because its ROCE of 7.5% is above zero.",
+        "why": "Wrong: ROCE (3 / 40 = 7.5%) must be compared with the cost of capital of 9%, not with zero."
+      },
+      {
+        "id": "d",
+        "text": "FreshCrate makes a loss of €0.6m in its income statement.",
+        "why": "Wrong: the −€0.6m is a value creation figure (EVA). The income statement still shows a profit."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "EVA = NOPAT − capital employed × cost of capital = 3.0 − 3.6 = −€0.6m. Same result with rates: ROCE 7.5% < 9%.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-04",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Advantages of financial indicators",
+    "prompt": "FreshCrate compares its depots in Milan, Turin and Bologna every month on their operating margin. Which argument best supports this use of a financial indicator? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "It shows why one depot performs better than another and which action to take.",
+        "why": "Wrong: this is a limitation: a concise figure does not explain the causes."
+      },
+      {
+        "id": "b",
+        "text": "It announces early how customers will behave in the coming months.",
+        "why": "Wrong: financial indicators measure the consequences of past actions and are poor at predicting the future."
+      },
+      {
+        "id": "c",
+        "text": "It covers all dimensions of performance, including freshness and punctuality.",
+        "why": "Wrong: it covers the financial dimension only. Freshness and punctuality need their own indicators."
+      },
+      {
+        "id": "d",
+        "text": "It sums up performance in one inexpensive figure that can be compared between depots.",
+        "why": "Right: concise, easy to compare and aggregate, inexpensive: these are the typical advantages of financial indicators."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Advantages: concise, relatively reliable, comparable and easy to aggregate, inexpensive. Limitations: partial view, no causes, short-term focus, poor prediction.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-05",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Performance includes the consumption of resources",
+    "prompt": "The new fast-track unit of Saint-Aubin Hospital cuts the average waiting time from four to two hours. In the same period, the cost per emergency patient rises by 45%. How should the management assess the performance of the unit? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Performance has clearly improved, because cost is irrelevant in a public hospital.",
+        "why": "Wrong: non-profit organisations also have limited resources. Saint-Aubin even has the goal of a balanced budget."
+      },
+      {
+        "id": "b",
+        "text": "The goal is reached, but performance also depends on the resources consumed, so the extra cost must be weighed against it.",
+        "why": "Right: the definition of performance takes into account the goals and the cost of the activity. The management has to arbitrate."
+      },
+      {
+        "id": "c",
+        "text": "Performance has clearly fallen, because the cost per patient is the only valid measure.",
+        "why": "Wrong: performance cannot be reduced to cost. Shorter waiting times are a goal for patients."
+      },
+      {
+        "id": "d",
+        "text": "Performance cannot be assessed, because waiting time is not a financial indicator.",
+        "why": "Wrong: performance can be financial and non-financial. Both can be measured here."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Performance = goals reached and resources consumed. When two goals conflict (short waiting times, balanced budget), the management has to set priorities.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-06",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Variance on fixed costs",
+    "prompt": "A FreshCrate depot budgeted a fixed rent of €30,000 per month. The actual rent is €33,000. In the same month, the depot delivered 8% more orders than budgeted, and its capacity was sufficient. How should the variance of €3,000 be interpreted? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "As an unfavourable volume variance, because more orders were delivered.",
+        "why": "Wrong: fixed costs only change with volume if the relevant range is exceeded. The capacity was sufficient here."
+      },
+      {
+        "id": "b",
+        "text": "As an unfavourable yield variance, because too much space was used per order.",
+        "why": "Wrong: a yield variance concerns the input consumed per unit, e.g. kg of material. A fixed rent has no such consumption."
+      },
+      {
+        "id": "c",
+        "text": "As an unfavourable price variance.",
+        "why": "Right: within the relevant range, fixed costs do not depend on volume. The rent itself has become more expensive."
+      },
+      {
+        "id": "d",
+        "text": "As a favourable variance, because the rent per order has fallen.",
+        "why": "Wrong: the rent per order rises slightly (33,000 / 1.08 = 30,556). Besides, a cost above budget reduces income."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Variances on fixed costs are mostly price variances. They are volume variances only if the relevant range of activity is exceeded, e.g. if a second depot has to be rented.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-02",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Responsibility centre – city depot",
+    "prompt": "What type of responsibility centre is the Milan depot? Explain your answer and propose a suitable financial indicator to evaluate its manager. (2 points)",
+    "modelAnswer": "The Milan depot is a profit centre. The manager acts on revenues (discounts, local advertising) and on costs (rosters, hiring, quantity of food ordered and wasted). The manager does not act on assets: head office decides on the building, the vans and the route planning program. It is therefore not an investment centre.\nIndicator: controllable margin of the depot, i.e. sales − food used valued at the budgeted purchase price − staff costs − local advertising. The depreciation of the building, vans and software and the difference in purchase prices are left out, because head office decides on them. This respects the controllability principle: the span of accountability matches the span of control.",
+    "keyPoints": [
+      "Profit centre",
+      "The manager acts on revenues (discounts, advertising) and costs (staff, food quantities) but not on assets (building, vans, software decided by head office)",
+      "Indicator: controllable margin / operating profit of the depot",
+      "Excludes what head office decides: depreciation and purchase prices (controllability principle)"
+    ],
+    "case": "freshcrate-milan",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "like Final exam 2018, Part 2 and Mock up exam, Part 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "1 · What can the manager act on?",
+          "items": [
+            {
+              "label": "Revenues",
+              "tag": "yes",
+              "tone": "good",
+              "points": [
+                "Discounts in the app and local advertising."
+              ]
+            },
+            {
+              "label": "Costs",
+              "tag": "yes, partly",
+              "tone": "good",
+              "points": [
+                "Rosters, hiring, quantity of food ordered and stored.",
+                "Not the purchase price: head office negotiates it."
+              ]
+            },
+            {
+              "label": "Assets",
+              "tag": "no",
+              "tone": "bad",
+              "points": [
+                "Building, vans and route planning program are decided by head office."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "2 · From the type to the indicator",
+          "items": [
+            {
+              "label": "Profit centre",
+              "points": [
+                "Revenues and costs, but **not** assets. So ROCE would not be fair."
+              ]
+            },
+            {
+              "label": "Controllable margin",
+              "tone": "good",
+              "points": [
+                "Sales − food at the **budgeted** purchase price − staff − local advertising.",
+                "Left out: depreciation and differences in purchase prices, because head office decides on them."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Profit centre, evaluated on its controllable margin: the span of accountability then matches the span of control.",
+      "note": "Own practice task, so this is a suggested solution. Typical mistake: choosing “investment centre” because the depot uses vans and a building. What counts is who decides on them."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-03",
+    "lecture": "s78",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Volume, yield, selling price and purchase price variances",
+    "prompt": "Break down the variance on the margin of the Milan depot into sales volume, yield (food used per crate), selling price and purchase price of food. State whether each variance is favourable or unfavourable, and name two variances that may be linked. (3 points)",
+    "modelAnswer": "Total variance = 190 944 − 200 000 = −9 056 € (unfavourable).\nSales volume: (10 800 − 10 000) × 20 = +16 000 € (favourable).\nYield: 10 800 × (5.0 − 5.2) × 4.00 = −8 640 € (unfavourable).\nSelling price: 10 800 × (39 − 40) = −10 800 € (unfavourable).\nPurchase price: 10 800 × 5.2 × (4.00 − 4.10) = −5 616 € (unfavourable).\nCheck: 16 000 − 8 640 − 10 800 − 5 616 = −9 056 €.\nPossible link: the discounts lowered the selling price and probably helped to sell more crates (volume +16 000 €, price −10 800 €, net +5 200 €).",
+    "keyPoints": [
+      "Sales volume +16 000 € (favourable)",
+      "Yield −8 640 € (unfavourable)",
+      "Selling price −10 800 € (unfavourable)",
+      "Purchase price −5 616 € (unfavourable); sum = −9 056 €",
+      "Possible link: lower selling price (discounts) → higher volume"
+    ],
+    "case": "freshcrate-milan",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "like Final exam 2025, Exercise 1 – Q2"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Sales volume (+ = favourable)",
+        "value": 16000,
+        "unit": "€"
+      },
+      {
+        "label": "Yield (+ = favourable)",
+        "value": -8640,
+        "unit": "€"
+      },
+      {
+        "label": "Selling price (+ = favourable)",
+        "value": -10800,
+        "unit": "€"
+      },
+      {
+        "label": "Purchase price (+ = favourable)",
+        "value": -5616,
+        "unit": "€"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Total variance",
+        "why": "For a margin: actual − budget. Negative means unfavourable.",
+        "lines": [
+          "190 944 − 200 000 = −9 056 €"
+        ],
+        "result": "−9 056 € (unfavourable)"
+      },
+      {
+        "title": "Sales volume",
+        "why": "Only the volume changes. Each additional crate brings the budgeted margin: 40 − 5.0 × 4.00 = 20 €.",
+        "lines": [
+          "(10 800 − 10 000) × 20 = +16 000 €"
+        ],
+        "result": "+16 000 € (favourable)"
+      },
+      {
+        "title": "Yield",
+        "why": "Each crate needs 0.2 kg more food than planned. Use the actual volume and the budgeted purchase price.",
+        "lines": [
+          "10 800 × (5.0 − 5.2) × 4.00 = −8 640 €"
+        ],
+        "result": "−8 640 € (unfavourable)"
+      },
+      {
+        "title": "Selling price",
+        "why": "Each crate actually sold brings in 1 € less.",
+        "lines": [
+          "10 800 × (39 − 40) = −10 800 €"
+        ],
+        "result": "−10 800 € (unfavourable)"
+      },
+      {
+        "title": "Purchase price of food",
+        "why": "Each kg actually used costs 0.10 € more. The actual quantity is 10 800 × 5.2 = 56 160 kg.",
+        "lines": [
+          "56 160 × (4.00 − 4.10) = −5 616 €"
+        ],
+        "result": "−5 616 € (unfavourable)"
+      },
+      {
+        "title": "Check and possible link",
+        "why": "The four effects must add up to the total variance.",
+        "lines": [
+          "16 000 − 8 640 − 10 800 − 5 616 = −9 056 €",
+          "Discounts → lower price, but more crates sold: 16 000 − 10 800 = +5 200 €"
+        ],
+        "result": "Matches. Selling price and volume are probably linked."
+      }
+    ],
+    "pitfalls": [
+      "Valuing the volume variance with the selling price (800 × 40 €) instead of the unit margin of 20 €.",
+      "Calculating the price variances with the budgeted volume of 10 000 crates.",
+      "Using 5.0 kg instead of the actual 5.2 kg for the purchase price variance.",
+      "Giving a cost increase a positive sign: more kg and a higher price per kg both reduce the margin."
+    ]
   }
 ]
