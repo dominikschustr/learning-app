@@ -2314,5 +2314,677 @@
         "ref": ""
       }
     ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-01",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Qualities of a measurement: punctuality",
+    "prompt": "FreshCrate delivers food ordered online. It measures punctuality as the share of deliveries within the chosen time slot. Drivers write down the arrival times from memory at the end of their shift. Which quality of a measurement is mainly missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validity: the indicator does not reflect the objective of punctuality.",
+        "why": "Wrong: the share of deliveries within the slot is exactly what punctuality means for customers."
+      },
+      {
+        "id": "b",
+        "text": "Reliability: the figures contain a large margin of error.",
+        "why": "Right: the right thing is measured, but times noted from memory are inaccurate. A timestamp from the delivery app would solve this."
+      },
+      {
+        "id": "c",
+        "text": "Relevance: the indicator is of no use to the managers of the depots.",
+        "why": "Wrong: depot managers need this information to steer their tours. The problem is how the data are collected."
+      },
+      {
+        "id": "d",
+        "text": "Ease of implementation: the indicator is too expensive to produce.",
+        "why": "Wrong: writing down times costs almost nothing. It is easy, but not accurate."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Ask two separate questions: does the indicator measure the right thing (validity)? Is the figure accurate (reliability)? Here the answer is yes to the first and no to the second.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-02",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Cost centre: hospital laundry",
+    "prompt": "The laundry of a hospital cleans whatever the wards send. Its manager organises the staff and the use of detergent. The management of the hospital decides on the machines. Which type of responsibility centre and which indicator fit best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cost centre, evaluated on the total cost of the laundry compared with the original budget.",
+        "why": "Wrong: the type is correct, but the total cost also rises when the wards send more laundry. The manager does not control this."
+      },
+      {
+        "id": "b",
+        "text": "Profit centre, evaluated on an internal margin per ward.",
+        "why": "Wrong: the manager does not act on revenues: neither price nor volume is decided in the laundry."
+      },
+      {
+        "id": "c",
+        "text": "Cost centre, evaluated on the cost per kg of laundry.",
+        "why": "Right: the manager acts on costs only. The cost per kg removes most of the effect of the volume, which the wards decide."
+      },
+      {
+        "id": "d",
+        "text": "Investment centre, evaluated on the return on the machines.",
+        "why": "Wrong: the machines are chosen by the management of the hospital, so assets are not controllable."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Two steps: 1. What can the manager act on? Costs only → cost centre. 2. Which part of the cost is controllable? The consumption per kg, not the volume.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-03",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "Value creation vs profitability",
+    "prompt": "A food delivery company earns a NOPAT of €3.0m on capital employed of €40m. The cost of capital is 9%. Which statement is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The company is profitable but destroys €0.6m of value.",
+        "why": "Right: capital costs 40 × 9% = €3.6m. 3.0 − 3.6 = −€0.6m. The profit does not cover what investors expect for their risk."
+      },
+      {
+        "id": "b",
+        "text": "The company creates €3.0m of value because its NOPAT is positive.",
+        "why": "Wrong: a positive profit is not enough: the cost of the capital employed must be deducted first."
+      },
+      {
+        "id": "c",
+        "text": "The company creates value because its ROCE of 7.5% is above zero.",
+        "why": "Wrong: ROCE (3 / 40 = 7.5%) must be compared with the cost of capital of 9%, not with zero."
+      },
+      {
+        "id": "d",
+        "text": "The company makes a loss of €0.6m in its income statement.",
+        "why": "Wrong: the −€0.6m is a value creation figure (EVA). The income statement still shows a profit."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "EVA = NOPAT − capital employed × cost of capital = 3.0 − 3.6 = −€0.6m. Same result with rates: ROCE 7.5% < 9%.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-04",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Advantages of financial indicators",
+    "prompt": "A food delivery company compares its depots in Milan, Turin and Bologna every month on their operating margin. Which argument best supports this use of a financial indicator?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It shows why one depot performs better than another and which action to take.",
+        "why": "Wrong: this is a limitation: a concise figure does not explain the causes."
+      },
+      {
+        "id": "b",
+        "text": "It announces early how customers will behave in the coming months.",
+        "why": "Wrong: financial indicators measure the consequences of past actions and are poor at predicting the future."
+      },
+      {
+        "id": "c",
+        "text": "It covers all dimensions of performance, including freshness and punctuality.",
+        "why": "Wrong: it covers the financial dimension only. Freshness and punctuality need their own indicators."
+      },
+      {
+        "id": "d",
+        "text": "It sums up performance in one inexpensive figure that can be compared between depots.",
+        "why": "Right: concise, easy to compare and aggregate, inexpensive: these are the typical advantages of financial indicators."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Advantages: concise, relatively reliable, comparable and easy to aggregate, inexpensive. Limitations: partial view, no causes, short-term focus, poor prediction.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-05",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Performance includes the consumption of resources",
+    "prompt": "A public hospital with the goal of a balanced budget opens a fast-track unit for minor injuries. The unit cuts the average waiting time from four to two hours. In the same period, the cost per emergency patient rises by 45%. How should the management assess the performance of the unit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Performance has clearly improved, because cost is irrelevant in a public hospital.",
+        "why": "Wrong: non-profit organisations also have limited resources. This hospital even has the goal of a balanced budget."
+      },
+      {
+        "id": "b",
+        "text": "The goal is reached, but performance also depends on the resources consumed, so the extra cost must be weighed against it.",
+        "why": "Right: the definition of performance takes into account the goals and the cost of the activity. The management has to arbitrate."
+      },
+      {
+        "id": "c",
+        "text": "Performance has clearly fallen, because the cost per patient is the only valid measure.",
+        "why": "Wrong: performance cannot be reduced to cost. Shorter waiting times are a goal for patients."
+      },
+      {
+        "id": "d",
+        "text": "Performance cannot be assessed, because waiting time is not a financial indicator.",
+        "why": "Wrong: performance can be financial and non-financial. Both can be measured here."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Performance = goals reached and resources consumed. When two goals conflict (short waiting times, balanced budget), the management has to set priorities.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p8-06",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Variance on fixed costs",
+    "prompt": "A delivery depot budgeted a fixed rent of €30,000 per month. The actual rent is €33,000. In the same month, the depot delivered 8% more orders than budgeted, and its capacity was sufficient. How should the variance of €3,000 be interpreted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As an unfavourable volume variance, because more orders were delivered.",
+        "why": "Wrong: fixed costs only change with volume if the relevant range is exceeded. The capacity was sufficient here."
+      },
+      {
+        "id": "b",
+        "text": "As an unfavourable yield variance, because too much space was used per order.",
+        "why": "Wrong: a yield variance concerns the input consumed per unit, e.g. kg of material. A fixed rent has no such consumption."
+      },
+      {
+        "id": "c",
+        "text": "As an unfavourable price variance.",
+        "why": "Right: within the relevant range, fixed costs do not depend on volume. The rent itself has become more expensive."
+      },
+      {
+        "id": "d",
+        "text": "As a favourable variance, because the rent per order has fallen.",
+        "why": "Wrong: the rent per order rises slightly (33,000 / 1.08 = 30,556). Besides, a cost above budget reduces income."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Variances on fixed costs are mostly price variances. They are volume variances only if the relevant range of activity is exceeded, e.g. if a second depot has to be rented.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-01",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Who is responsible for management control?",
+    "prompt": "The managing director of a railway company says: “Management control is the job of our controller. The managers of the lines should concentrate on their trains.” Which answer is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "He is right, because only the controller has the skills to interpret the figures.",
+        "why": "Wrong: the controller prepares and explains the figures, but the decisions are taken by the managers."
+      },
+      {
+        "id": "b",
+        "text": "He is right, because management control mainly consists in checking the work of managers.",
+        "why": "Wrong: “control” has a broad meaning here: steering performance, not inspecting people."
+      },
+      {
+        "id": "c",
+        "text": "Managers are responsible for management control; the controller supports them.",
+        "why": "Right: managers set objectives, monitor results and decide on actions. The controller helps to design and run the system (business partner)."
+      },
+      {
+        "id": "d",
+        "text": "Responsibility lies with the finance department, because the indicators are financial.",
+        "why": "Wrong: indicators can be financial and non-financial, e.g. punctuality. And the process belongs to the managers."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Management control is a performance steering process carried out by managers in their responsibility centres. The controller acts as a business partner.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-02",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Controllability: assembly plant",
+    "prompt": "The manager of a new bicycle assembly plant decides on staff and work organisation. Head office decides on production volumes, purchasing contracts and machines. The manager is to be evaluated on the ROCE of the plant. What is the main criticism?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The span of accountability is wider than the span of control.",
+        "why": "Right: ROCE includes revenues and assets, which head office decides. The manager only controls part of the costs."
+      },
+      {
+        "id": "b",
+        "text": "The span of control is wider than the span of accountability.",
+        "why": "Wrong: it is the other way round: the manager is held accountable for more than they can decide."
+      },
+      {
+        "id": "c",
+        "text": "ROCE is a non-financial indicator and does not suit a plant.",
+        "why": "Wrong: ROCE is a financial indicator (operating profit / capital employed)."
+      },
+      {
+        "id": "d",
+        "text": "ROCE is not suitable for evaluating an investment centre.",
+        "why": "Wrong: ROCE is the typical indicator for an investment centre. But this plant is a cost centre."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Controllability principle: the span of accountability should match the span of control. A suitable indicator would be the labour hours or the assembly cost per bike.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-03",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "Activity vs profitability",
+    "prompt": "The sales of a bicycle parts supplier rise by 12%, from €300m to €336m. Its operating profit margin falls from 6% to 5%. What follows for its operating profit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It rises by 12%, because profit follows sales.",
+        "why": "Wrong: this would only be true with an unchanged margin."
+      },
+      {
+        "id": "b",
+        "text": "It rises by 11%, i.e. growth of 12% minus one point of margin.",
+        "why": "Wrong: percentages of different bases cannot be subtracted. Calculate both profits in euros."
+      },
+      {
+        "id": "c",
+        "text": "It falls by 1%, because the margin has fallen by one point.",
+        "why": "Wrong: one point of margin is one sixth of the old margin. The profit falls by 1.2 / 18 = 6.7%."
+      },
+      {
+        "id": "d",
+        "text": "It falls by €1.2m, although activity has grown.",
+        "why": "Right: 300 × 6% = €18.0m, 336 × 5% = €16.8m. Growth in sales does not guarantee growth in profit."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Activity indicators (sales, growth) and profitability indicators (margin, operating profit) answer different questions. Always calculate the profit in euros: sales × margin.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-04",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Predicting future performance",
+    "prompt": "A railway company monitors only the maintenance cost of its trains. Last quarter it was exactly on budget. Which additional indicator would best warn of rising costs in the coming months?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Maintenance cost per train in the same quarter of last year.",
+        "why": "Wrong: this only describes the past in another financial form."
+      },
+      {
+        "id": "b",
+        "text": "Share of faults reported by the sensors that have not been repaired yet.",
+        "why": "Right: unrepaired faults today become expensive repairs tomorrow. This non-financial indicator looks ahead."
+      },
+      {
+        "id": "c",
+        "text": "Maintenance cost as a percentage of sales.",
+        "why": "Wrong: a ratio makes the cost more comparable, but it still measures the consequences of past actions."
+      },
+      {
+        "id": "d",
+        "text": "Net income of the last quarter.",
+        "why": "Wrong: net income is even more aggregated and says nothing about the condition of the trains."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Financial indicators measure the consequences of past actions and are poor at predicting. They should be complemented by non-financial indicators on the causes.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-05",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "A performance model is a simplification",
+    "prompt": "The performance model of a bicycle manufacturer contains four goals and eight lines of action. A manager says: “This model is useless, because it does not show everything that influences our results.” Which reply is the most convincing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manager is right: a model is only useful if it contains all influences.",
+        "why": "Wrong: a complete model would be as complicated as reality and would no longer show priorities."
+      },
+      {
+        "id": "b",
+        "text": "The model is objective and must therefore not be questioned by managers.",
+        "why": "Wrong: a performance model is a subjective representation. Managers should discuss it and bring their views together."
+      },
+      {
+        "id": "c",
+        "text": "The model should be replaced by one financial indicator, which covers everything.",
+        "why": "Wrong: a financial indicator sums up results but does not show the lines of action that lead to them."
+      },
+      {
+        "id": "d",
+        "text": "A model simplifies on purpose; it must be revised if an important cause is missing.",
+        "why": "Right: simplification makes the main cause-and-effect links clear to everyone. The learning function keeps the model up to date."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "A performance model shows goals, lines of action and the assumed links between them. It is a simplified, subjective representation that can change (learning).",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-p9-06",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Calculating the selling price variance",
+    "prompt": "A bicycle manufacturer budgeted 2,000 repair kits at a selling price of €30. It actually sold 2,300 kits at €28. What is the selling price variance on sales?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−€4,600 (unfavourable)",
+        "why": "Right: (28 − 30) × 2,300 = −€4,600. A price variance is valued on the actual quantity."
+      },
+      {
+        "id": "b",
+        "text": "−€4,000 (unfavourable)",
+        "why": "Wrong: this uses the budgeted quantity (2 × 2,000). Price variances are valued on the actual quantity."
+      },
+      {
+        "id": "c",
+        "text": "+€4,400 (favourable)",
+        "why": "Wrong: this is the total variance on sales: 64,400 − 60,000."
+      },
+      {
+        "id": "d",
+        "text": "+€9,000 (favourable)",
+        "why": "Wrong: this is the volume variance: 300 × €30."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Volume: 300 × 30 = +9,000. Price: 2,300 × (−2) = −4,600. Sum: +4,400 = 64,400 − 60,000. The lower price may have helped to sell more kits (crossed effect).",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ],
+    "mcSet": true
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-07",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Lead indicator for a CPV",
+    "prompt": "A library has the critical performance variable “Install self-service machines”. Which is the best lead indicator for it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Share of loans made at the machines",
+        "why": "Wrong: this is a lag indicator: it shows whether the machines are used once they have been installed."
+      },
+      {
+        "id": "b",
+        "text": "Average waiting time at the desk",
+        "why": "Wrong: this measures the objective behind the CPV. It also depends on other factors, e.g. the number of staff."
+      },
+      {
+        "id": "c",
+        "text": "Share of the planned machines installed on schedule",
+        "why": "Right: it shows the progress of the action before any result is visible, so managers can still react."
+      },
+      {
+        "id": "d",
+        "text": "Number of young users per month",
+        "why": "Wrong: this belongs to a different objective and has no direct link to the machines."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Lead = progress of the action. Lag = result of the action. An indicator of the objective is neither of the two for this CPV.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-08",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Checking an O/CPV grid",
+    "prompt": "An O/CPV grid contains the objective “Reduce staff turnover”. No critical performance variable is linked to it. What does this mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The company has an objective but no lever to reach it; a CPV must be added or the objective questioned.",
+        "why": "Right: every objective needs at least one line of action, otherwise it remains a wish."
+      },
+      {
+        "id": "b",
+        "text": "The grid is correct, because objectives do not need critical performance variables.",
+        "why": "Wrong: the purpose of the grid is to link objectives (where?) with lines of action (how?)."
+      },
+      {
+        "id": "c",
+        "text": "The objective must be turned into a critical performance variable.",
+        "why": "Wrong: “Reduce staff turnover” is an expected result. Moving it does not create a lever."
+      },
+      {
+        "id": "d",
+        "text": "One indicator for staff turnover is enough to solve the problem.",
+        "why": "Wrong: an indicator measures the result but does not say how to improve it."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Check the grid in both directions: does every objective have at least one CPV? Does every CPV serve at least one objective?",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ]
   }
 ]

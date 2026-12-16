@@ -19,8 +19,8 @@
     "basis": [
       {
         "kind": "own",
-        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
-        "ref": "Fallaufgabe 1"
+        "source": "S1a · Management control: an overview",
+        "ref": "Eigene Fallaufgabe 1"
       },
       {
         "kind": "slides",
@@ -87,6 +87,137 @@
   },
   {
     "type": "short",
+    "id": "sa-p8-04",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Control cycle: regulation and learning",
+    "prompt": "The control cycle fulfils two functions at the level of an entity. Name both functions and show with one example each how they appear in the emergency department.",
+    "modelAnswer": "Regulation: the results are used to update action plans or targets. Example: in March the waiting time is 3.5 instead of 3.0 hours, so the head of department adds an evening shift in April. The model itself does not change: more staff should mean shorter waiting times.\nLearning: the results are used to question the performance model itself. Example: the analysis of 500 files shows that patients mainly wait for laboratory results. This cause was not in the model before. It becomes a new line of action with its own target.",
+    "keyPoints": [
+      "Regulation: results lead to updated action plans or targets",
+      "Example of regulation: evening shift after the target was missed",
+      "Learning: the performance model itself (dimensions, causal links) is questioned and updated",
+      "Example of learning: “time until the laboratory result” becomes a new line of action with a target"
+    ],
+    "case": "saint-aubin-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S1a · Management control: an overview",
+        "ref": "Eigene Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "From the missed target to a better model",
+          "items": [
+            {
+              "label": "Regulation",
+              "points": [
+                "Waiting time 3.5 h instead of 3.0 h → **evening shift** added in April.",
+                "The action plan changes, the model does not: more staff should mean less waiting."
+              ],
+              "tag": "correct the action"
+            },
+            {
+              "label": "Learning",
+              "points": [
+                "The shift does not help. 500 files show: patients wait for **laboratory results**.",
+                "The model changes: a new line of action with its own target."
+              ],
+              "tag": "question the model",
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Regulation asks: are we doing enough? Learning asks: are we working on the right causes?",
+      "note": "Own practice task, so this is a suggested solution. Typical mistake: calling every corrective action “learning”. It is only learning if the performance model changes."
+    },
+    "tutorial": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-04",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Validity and reliability of a punctuality indicator",
+    "prompt": "Assess the punctuality indicator of NordLine with regard to validity and reliability. Propose one improvement.",
+    "modelAnswer": "Reliability: high. The position system records every arrival automatically and to the second, so the margin of error is very small.\nValidity: low. The indicator does not reflect what passengers understand by punctuality. Cancelled trains do not count, delays at the stations in between are ignored, and a train that is nine minutes late counts as on time. The figure can even improve if a late train is cancelled.\nImprovement: measure the share of planned stops reached less than five minutes late and count cancelled trains as late.",
+    "keyPoints": [
+      "Reliability high: automatic recording, small margin of error",
+      "Validity low: cancelled trains and intermediate stations are missing, generous limit of ten minutes",
+      "Improvement, e.g. count cancelled trains as late, measure at every station, stricter limit"
+    ],
+    "case": "nordline-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S1a · Management control: an overview",
+        "ref": "Eigene Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two different questions",
+          "items": [
+            {
+              "label": "Reliability: is the figure accurate?",
+              "points": [
+                "Yes: every arrival is recorded **automatically** and to the second."
+              ],
+              "tag": "high",
+              "tone": "good"
+            },
+            {
+              "label": "Validity: does it measure the right thing?",
+              "points": [
+                "No: **cancelled trains** and delays at other stations are missing.",
+                "Nine minutes late still counts as on time.",
+                "Cancelling a late train even improves the figure."
+              ],
+              "tag": "low",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Improvement",
+          "items": [
+            {
+              "label": "New indicator",
+              "points": [
+                "Share of **all planned stops** reached less than five minutes late; cancelled trains count as late."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "An indicator can be very accurate and still measure the wrong thing.",
+      "note": "Own practice task, so this is a suggested solution. Other improvements are possible, e.g. weighting trains by the number of passengers."
+    },
+    "tutorial": true
+  },
+  {
+    "type": "short",
     "id": "sa-ks-s1b-01",
     "lecture": "s1b",
     "difficulty": 2,
@@ -104,8 +235,8 @@
     "basis": [
       {
         "kind": "own",
-        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
-        "ref": "Fallaufgabe 2"
+        "source": "S1b · Responsibility centres",
+        "ref": "Eigene Fallaufgabe 1"
       },
       {
         "kind": "slides",
@@ -152,6 +283,209 @@
   },
   {
     "type": "short",
+    "id": "sa-p8-02",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Responsibility centre – city depot",
+    "prompt": "What type of responsibility centre is the Milan depot? Explain your answer and propose a suitable financial indicator to evaluate its manager.",
+    "modelAnswer": "The Milan depot is a profit centre. The manager acts on revenues (discounts, local advertising) and on costs (rosters, hiring, quantity of food ordered and wasted). The manager does not act on assets: head office decides on the building, the vans and the route planning program. It is therefore not an investment centre.\nIndicator: controllable margin of the depot, i.e. sales − food used valued at the budgeted purchase price − staff costs − local advertising. The depreciation of the building, vans and software and the difference in purchase prices are left out, because head office decides on them. This respects the controllability principle: the span of accountability matches the span of control.",
+    "keyPoints": [
+      "Profit centre",
+      "The manager acts on revenues (discounts, advertising) and costs (staff, food quantities) but not on assets (building, vans, software decided by head office)",
+      "Indicator: controllable margin / operating profit of the depot",
+      "Excludes what head office decides: depreciation and purchase prices (controllability principle)"
+    ],
+    "case": "freshcrate-milan",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S1b · Responsibility centres",
+        "ref": "Eigene Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "1 · What can the manager act on?",
+          "items": [
+            {
+              "label": "Revenues",
+              "tag": "yes",
+              "tone": "good",
+              "points": [
+                "Discounts in the app and local advertising."
+              ]
+            },
+            {
+              "label": "Costs",
+              "tag": "yes, partly",
+              "tone": "good",
+              "points": [
+                "Rosters, hiring, quantity of food ordered and stored.",
+                "Not the purchase price: head office negotiates it."
+              ]
+            },
+            {
+              "label": "Assets",
+              "tag": "no",
+              "tone": "bad",
+              "points": [
+                "Building, vans and route planning program are decided by head office."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "2 · From the type to the indicator",
+          "items": [
+            {
+              "label": "Profit centre",
+              "points": [
+                "Revenues and costs, but **not** assets. So ROCE would not be fair."
+              ]
+            },
+            {
+              "label": "Controllable margin",
+              "tone": "good",
+              "points": [
+                "Sales − food at the **budgeted** purchase price − staff − local advertising.",
+                "Left out: depreciation and differences in purchase prices, because head office decides on them."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Profit centre, evaluated on its controllable margin: the span of accountability then matches the span of control.",
+      "note": "Own practice task, so this is a suggested solution. Typical mistake: choosing “investment centre” because the depot uses vans and a building. What counts is who decides on them."
+    },
+    "tutorial": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-05",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Controllable costs of a line manager",
+    "prompt": "Calculate the variance on the operating profit of the northern line and the variance on the costs that its manager controls (+ = favourable). What type of responsibility centre is the line, and is operating profit a suitable indicator for its manager?",
+    "modelAnswer": "Variance on operating profit: 2.0 − 5.0 = −€3.0m (unfavourable).\nControllable costs: staff and cleaning/on-board service. Budget 14.5 + 4.5 = 19.0; actual 14.0 + 4.0 = 18.0. Variance: 19.0 − 18.0 = +€1.0m (favourable).\nType: cost centre. The manager acts on costs only. Ticket prices are set by the region, and head office decides on trains and signalling.\nOperating profit is not suitable: it contains revenues, track access fees, depreciation and head office costs, which the manager does not control. The controllability principle is not respected. The manager looks unsuccessful (−3.0) although the controllable costs were €1.0m below budget. Better: controllable costs compared with the budget, together with quality indicators such as cleanliness, so that savings do not harm the service.",
+    "keyPoints": [
+      "Variance on operating profit −€3.0m (unfavourable)",
+      "Variance on controllable costs +€1.0m (favourable): staff and cleaning/on-board service",
+      "Cost centre: no control over ticket prices, trains, signalling",
+      "Operating profit not suitable (controllability principle); better: controllable costs, plus quality indicators"
+    ],
+    "case": "nordline-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S1b · Responsibility centres",
+        "ref": "Eigene Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Variance on operating profit (+ = favourable)",
+        "value": -3,
+        "unit": "€m"
+      },
+      {
+        "label": "Variance on controllable costs (+ = favourable)",
+        "value": 1,
+        "unit": "€m"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Variance on operating profit",
+        "why": "For a profit: actual − budget.",
+        "lines": [
+          "2.0 − 5.0 = −€3.0m"
+        ],
+        "result": "−€3.0m (unfavourable)"
+      },
+      {
+        "title": "Which lines does the manager control?",
+        "why": "Go through the table line by line and look in the text for who decides.",
+        "table": {
+          "head": [
+            "Line",
+            "Who decides?",
+            "Controllable?"
+          ],
+          "rows": [
+            [
+              "Ticket revenues",
+              "Region (prices)",
+              "No"
+            ],
+            [
+              "Staff",
+              "Line manager (rosters)",
+              "Yes"
+            ],
+            [
+              "Cleaning and on-board service",
+              "Line manager",
+              "Yes"
+            ],
+            [
+              "Track access fees",
+              "Owner of the network",
+              "No"
+            ],
+            [
+              "Depreciation of trains",
+              "Head office",
+              "No"
+            ],
+            [
+              "Allocated head office costs",
+              "Head office",
+              "No"
+            ]
+          ]
+        },
+        "result": "Controllable: staff, cleaning and on-board service"
+      },
+      {
+        "title": "Variance on controllable costs",
+        "why": "For costs, a lower actual figure is favourable: budget − actual.",
+        "lines": [
+          "Budget: 14.5 + 4.5 = €19.0m",
+          "Actual: 14.0 + 4.0 = €18.0m",
+          "19.0 − 18.0 = +€1.0m"
+        ],
+        "result": "+€1.0m (favourable)"
+      },
+      {
+        "title": "Type of centre and suitable indicator",
+        "why": "The manager acts on costs, but not on revenues or assets. So the line is a cost centre.",
+        "result": "Cost centre. Operating profit breaks the controllability principle. Better: controllable costs plus quality indicators, e.g. cleanliness"
+      }
+    ],
+    "pitfalls": [
+      "Choosing “profit centre” because the table contains revenues. What counts is who decides on them.",
+      "Treating depreciation as controllable, although head office chooses the trains.",
+      "Giving lower costs a negative sign: spending less than budgeted is favourable."
+    ],
+    "tutorial": true
+  },
+  {
+    "type": "short",
     "id": "sa-ks-s1c-01",
     "lecture": "s1c",
     "difficulty": 2,
@@ -168,8 +502,8 @@
     "basis": [
       {
         "kind": "own",
-        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
-        "ref": "Fallaufgabe 3"
+        "source": "S1c · Financial performance & indicators",
+        "ref": "Eigene Fallaufgabe 1"
       },
       {
         "kind": "slides",
@@ -259,6 +593,226 @@
   },
   {
     "type": "short",
+    "id": "sa-p8-07",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "ROCE and value creation: new analyser",
+    "prompt": "Calculate the ROCE (NOPAT / capital employed) and the value created (NOPAT − capital employed × cost of capital) of LabCentral, first for 2025 and then with the new analyser. Should LabCentral buy the analyser?",
+    "modelAnswer": "2025: ROCE = 1.5 / 12.5 = 12%. Value created = 1.5 − 12.5 × 8% = 1.5 − 1.0 = €0.5m.\nWith the analyser: NOPAT = 1.75, capital employed = 15.0. ROCE = 1.75 / 15.0 = 11.7%. Value created = 1.75 − 15.0 × 8% = 1.75 − 1.2 = €0.55m.\nDecision: yes, buy it. The analyser earns 0.25 / 2.5 = 10%, which is more than the cost of capital of 8%, so value creation rises by €0.05m. The ROCE falls only because 10% is below the current average of 12%. A manager evaluated on ROCE alone would wrongly reject the project.",
+    "keyPoints": [
+      "2025: ROCE 12%, value created €0.5m",
+      "With analyser: ROCE 11.7%, value created €0.55m",
+      "Buy: the return of the project (10%) is above the cost of capital (8%)",
+      "ROCE as the only criterion would lead to the wrong decision"
+    ],
+    "case": "saint-aubin-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S1c · Financial performance & indicators",
+        "ref": "Eigene Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "ROCE 2025",
+        "value": 12,
+        "unit": "%"
+      },
+      {
+        "label": "Value created 2025",
+        "value": 0.5,
+        "unit": "€m"
+      },
+      {
+        "label": "ROCE with analyser",
+        "value": 11.67,
+        "unit": "%"
+      },
+      {
+        "label": "Value created with analyser",
+        "value": 0.55,
+        "unit": "€m"
+      }
+    ],
+    "steps": [
+      {
+        "title": "ROCE 2025",
+        "why": "How much profit after tax does each euro of capital generate?",
+        "lines": [
+          "1.5 / 12.5 = 12%"
+        ],
+        "result": "12%"
+      },
+      {
+        "title": "Value created in 2025",
+        "why": "Deduct what the capital costs. Only the rest is value created.",
+        "lines": [
+          "Cost of capital: 12.5 × 8% = €1.0m",
+          "1.5 − 1.0 = €0.5m"
+        ],
+        "result": "€0.5m"
+      },
+      {
+        "title": "Figures with the analyser",
+        "why": "Both NOPAT and capital employed increase.",
+        "lines": [
+          "NOPAT: 1.5 + 0.25 = €1.75m",
+          "Capital employed: 12.5 + 2.5 = €15.0m",
+          "ROCE: 1.75 / 15.0 = 11.7%",
+          "Value created: 1.75 − 15.0 × 8% = €0.55m"
+        ],
+        "result": "ROCE 11.7%, value created €0.55m"
+      },
+      {
+        "title": "Decision",
+        "why": "Compare the return of the project itself with the cost of capital.",
+        "lines": [
+          "0.25 / 2.5 = 10% > 8%"
+        ],
+        "result": "Buy the analyser: value creation rises by €0.05m, although the ROCE falls"
+      }
+    ],
+    "pitfalls": [
+      "Rejecting the project because the ROCE falls from 12% to 11.7%.",
+      "Comparing the project with the current ROCE of 12% instead of the cost of capital of 8%.",
+      "Calculating the cost of capital on the additional €2.5m only, but using the total NOPAT."
+    ],
+    "tutorial": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-02",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "DuPont formula: margin and asset turnover",
+    "prompt": "Calculate the operating profit margin, the asset turnover and the return on capital employed (operating profit / capital employed) of Corvo Bikes for 2025. Velmo has a return of 12% (margin 10% × turnover 1.2). Which lever explains the difference? What would the return of Corvo be with the plant in Portugal if sales and operating profit stayed the same?",
+    "modelAnswer": "Operating profit margin = 4.8 / 60 = 8%. Asset turnover = 60 / 30 = 2.0. Return = 8% × 2.0 = 16% (check: 4.8 / 30 = 16%).\nCorvo has a lower margin than Velmo (8% against 10%) but a much higher asset turnover (2.0 against 1.2). The difference is explained by the asset turnover: contract manufacturers assemble the bikes, so Corvo needs fewer assets of its own.\nWith the plant: capital employed = 30 + 10 = €40m, asset turnover = 60 / 40 = 1.5, return = 8% × 1.5 = 12%. The return falls by 4 points, unless the plant increases sales (shorter delivery times) or the margin.",
+    "keyPoints": [
+      "Margin 8%, asset turnover 2.0, return 16%",
+      "Asset turnover explains the advantage over Velmo (fewer own assets), not the margin",
+      "With the plant: capital employed €40m, turnover 1.5, return 12%"
+    ],
+    "case": "corvo-results",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S1c · Financial performance & indicators",
+        "ref": "Eigene Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Operating profit margin",
+        "value": 8,
+        "unit": "%"
+      },
+      {
+        "label": "Asset turnover",
+        "value": 2
+      },
+      {
+        "label": "Return on capital employed",
+        "value": 16,
+        "unit": "%"
+      },
+      {
+        "label": "Return with the plant in Portugal",
+        "value": 12,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Operating profit margin",
+        "why": "How much of each euro of sales remains as operating profit?",
+        "lines": [
+          "4.8 / 60 = 8%"
+        ],
+        "result": "8%"
+      },
+      {
+        "title": "Asset turnover",
+        "why": "How many euros of sales does each euro of capital employed generate?",
+        "lines": [
+          "60 / 30 = 2.0"
+        ],
+        "result": "2.0"
+      },
+      {
+        "title": "Return on capital employed",
+        "why": "DuPont formula: margin × asset turnover.",
+        "lines": [
+          "8% × 2.0 = 16%",
+          "Check: 4.8 / 30 = 16%"
+        ],
+        "result": "16%"
+      },
+      {
+        "title": "Compare the two levers",
+        "why": "Put both levers side by side. The one in which Corvo is better explains its advantage.",
+        "table": {
+          "head": [
+            "",
+            "Corvo",
+            "Velmo",
+            "Better"
+          ],
+          "rows": [
+            [
+              "Margin",
+              "8%",
+              "10%",
+              "Velmo"
+            ],
+            [
+              "Asset turnover",
+              "2.0",
+              "1.2",
+              "Corvo"
+            ],
+            [
+              "Return",
+              "16%",
+              "12%",
+              "Corvo"
+            ]
+          ]
+        },
+        "result": "The asset turnover: assembly is outsourced, so Corvo needs fewer assets."
+      },
+      {
+        "title": "With the plant in Portugal",
+        "why": "Only the capital employed changes. The margin stays at 8%, the turnover falls.",
+        "lines": [
+          "Capital employed: 30 + 10 = €40m",
+          "Asset turnover: 60 / 40 = 1.5",
+          "8% × 1.5 = 12%"
+        ],
+        "result": "12%, unless the plant increases sales or the margin"
+      }
+    ],
+    "pitfalls": [
+      "Calculating the asset turnover the wrong way round (30 / 60 = 0.5).",
+      "Explaining the advantage of Corvo with its margin, although its margin is lower.",
+      "Concluding that the plant is a bad decision: a lower return in the short term says nothing about delivery times and market share."
+    ],
+    "tutorial": true
+  },
+  {
+    "type": "short",
     "id": "sa-ks-s2a-01",
     "lecture": "s2a",
     "difficulty": 2,
@@ -276,8 +830,8 @@
     "basis": [
       {
         "kind": "own",
-        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
-        "ref": "Fallaufgabe 4"
+        "source": "S2a · Evaluating financial-type indicators",
+        "ref": "Eigene Fallaufgabe 1"
       },
       {
         "kind": "slides",
@@ -348,6 +902,133 @@
   },
   {
     "type": "short",
+    "id": "sa-p8-06",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Evaluating a hospital on financial figures only",
+    "prompt": "Assess the proposal of the region to evaluate the hospital only on its annual result and the cost per patient. Give one advantage and two limitations, and apply them to the case.",
+    "modelAnswer": "Advantage: the two figures are concise, inexpensive, relatively reliable (based on accounting data) and easy to compare with other hospitals financed by the region.\nLimitation 1 – partial view: the main goals of the hospital (short waiting times, few infections, satisfied patients) do not appear. The cost per patient could fall because patients are sent home too early, and the hospital would look better.\nLimitation 2 – no causes: a deficit does not show why it occurred or what to do. The slow laboratory, for example, would never have been discovered with these two figures.\nConclusion: keep the two figures but add non-financial indicators, e.g. waiting time and infection rate.",
+    "keyPoints": [
+      "Advantage: concise, reliable, inexpensive or easy to compare between hospitals",
+      "Limitation: partial view – waiting time, infections and satisfaction are missing",
+      "Second limitation: no causes / no guidance for action, short-term focus or poor prediction",
+      "Applied to the case"
+    ],
+    "case": "saint-aubin-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S2a · Evaluating financial-type indicators",
+        "ref": "Eigene Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "One advantage, two limitations",
+          "items": [
+            {
+              "label": "Easy to compare",
+              "points": [
+                "Concise, inexpensive and based on accounting data. The region can **compare** its hospitals."
+              ],
+              "tag": "for",
+              "tone": "good"
+            },
+            {
+              "label": "Partial view",
+              "points": [
+                "Waiting times, infections and satisfaction are missing – the **main goals** of a hospital.",
+                "Cost per patient also falls if patients are sent home too early."
+              ],
+              "tag": "against",
+              "tone": "bad"
+            },
+            {
+              "label": "No causes",
+              "points": [
+                "A deficit does not say why it occurred. The slow **laboratory** would not have been discovered."
+              ],
+              "tag": "against",
+              "tone": "bad"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Keep both figures, but add non-financial indicators such as waiting time and infection rate.",
+      "note": "Own practice task, so this is a suggested solution. Also correct: short-term focus (training is cut to reach this year's result) and poor prediction of future performance."
+    },
+    "tutorial": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-06",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Risks of a bonus on operating profit",
+    "prompt": "Explain two risks of the planned bonus system, using the limitations of financial indicators. Propose one non-financial indicator against each risk.",
+    "modelAnswer": "Risk 1 – short-term focus: managers postpone maintenance and training because the costs reduce this year's profit, while the benefits only appear later. NordLine will pay with more faults, delays and unhappy passengers. Indicator: share of planned maintenance work completed on schedule (or share of conductors trained).\nRisk 2 – partial view and poor prediction: operating profit does not show that punctuality, security or satisfaction are getting worse. It only reacts when passengers have already left. Indicator: share of trains on time, or share of passengers who feel safe on board.",
+    "keyPoints": [
+      "Risk: short-term focus – maintenance and training are postponed",
+      "Matching indicator, e.g. % of planned maintenance completed or % of conductors trained",
+      "Second risk: partial view, late signal or no causes – quality problems remain invisible",
+      "Matching indicator, e.g. punctuality, passengers' sense of security, satisfaction"
+    ],
+    "case": "nordline-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S2a · Evaluating financial-type indicators",
+        "ref": "Eigene Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Risk → non-financial indicator",
+          "items": [
+            {
+              "label": "Short-term focus",
+              "points": [
+                "Maintenance and training cost money **now**, their benefit comes **later**. So they are postponed.",
+                "Indicator: share of planned maintenance work completed on schedule."
+              ],
+              "tag": "risk 1",
+              "tone": "bad"
+            },
+            {
+              "label": "Partial view, late signal",
+              "points": [
+                "Profit does not show falling punctuality or security. It reacts only when passengers have **already left**.",
+                "Indicator: share of passengers who feel safe on board."
+              ],
+              "tag": "risk 2",
+              "tone": "bad"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Combine operating profit with a few non-financial indicators. Then postponing maintenance no longer pays off.",
+      "note": "Own practice task, so this is a suggested solution. Also correct: profit does not explain the causes of a variance; and it is not controllable for the line manager (Session 1b)."
+    },
+    "tutorial": true
+  },
+  {
+    "type": "short",
     "id": "sa-ks-s2b-01",
     "lecture": "s2b",
     "difficulty": 2,
@@ -365,8 +1046,8 @@
     "basis": [
       {
         "kind": "own",
-        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
-        "ref": "Fallaufgabe 5"
+        "source": "S2b · Defining & modelling performance",
+        "ref": "Eigene Fallaufgabe 1"
       },
       {
         "kind": "slides",
@@ -429,6 +1110,181 @@
   },
   {
     "type": "short",
+    "id": "sa-p8-05",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Stakeholders and conflicting expectations",
+    "prompt": "Identify three stakeholders of the hospital and one expectation of each. Then describe one conflict between these expectations and explain what the management should do about it.",
+    "modelAnswer": "Stakeholders: patients (short waiting times, a safe stay, good information); the region as the financing body (balanced budget by 2027); employees, e.g. nurses (more staff, predictable working hours).\nConflict: more nurses would shorten waiting times and relieve the teams, but they increase costs and make it harder to balance the budget.\nWhat to do: clarify the goals and set priorities (arbitration), because not all expectations can be fully met at the same time. The management decides, for example, that waiting time and safety come first and the budget is a limit that must be respected. It then looks for lines of action that serve several stakeholders, e.g. faster laboratory results (less waiting without more nurses) or joint purchasing of medicines (lower cost without loss of quality).",
+    "keyPoints": [
+      "Three stakeholders, e.g. patients, region, nurses/employees",
+      "One fitting expectation for each",
+      "A conflict, e.g. more staff (nurses, patients) vs balanced budget (region)",
+      "Clarify goals and set priorities (arbitration), then choose lines of action that serve several stakeholders"
+    ],
+    "case": "saint-aubin-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S2b · Defining & modelling performance",
+        "ref": "Eigene Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "1 · Stakeholders and expectations",
+          "items": [
+            {
+              "label": "Patients",
+              "points": [
+                "Short waiting times, a safe stay, good information."
+              ]
+            },
+            {
+              "label": "Region",
+              "points": [
+                "Balanced budget by 2027, because it finances the hospital."
+              ]
+            },
+            {
+              "label": "Nurses",
+              "points": [
+                "More staff and predictable working hours."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "2 · Conflict and solution",
+          "items": [
+            {
+              "label": "Conflict",
+              "points": [
+                "More nurses → less waiting and less pressure, but **higher costs** → budget at risk."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Set priorities",
+              "points": [
+                "The management clarifies the goals and decides which come first. This is **arbitration**."
+              ]
+            },
+            {
+              "label": "Find lines of action that serve several goals",
+              "points": [
+                "Faster laboratory results: less waiting without more nurses.",
+                "Joint purchasing of medicines: lower cost without loss of quality."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Goals come from the expectations of stakeholders. Where these conflict, the management has to decide.",
+      "note": "Own practice task, so this is a suggested solution. Other stakeholders are possible, e.g. families, doctors, partner hospitals or suppliers."
+    },
+    "tutorial": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-07",
+    "lecture": "s2b",
+    "difficulty": 3,
+    "verb": "explain",
+    "topic": "Building a simple performance model",
+    "prompt": "Build a simple performance model for the goal “Win 2 million additional passengers”. Use three lines of action from the text and explain the assumed cause-and-effect link for each. Then name one link that should be checked and say how.",
+    "modelAnswer": "Line of action 1: introduce a single ticket for trains, buses and trams → travelling becomes easier → people who avoided the train because of complicated prices start to use it.\nLine of action 2: renew the signalling system on the northern line → fewer delays → commuters can rely on the train and leave their car at home.\nLine of action 3: train all 1,200 conductors in conflict management → passengers feel safer on evening trains → more journeys in the evening.\nLink to check: a performance model is a subjective representation, so its links are assumptions. It is not certain that people stay away because of the complicated prices; the reason could be too few trains. Check: survey people who do not use the train, or compare passenger numbers before and after the introduction of the ticket in July.",
+    "keyPoints": [
+      "Three lines of action from the text, e.g. single ticket, new signalling system, conflict management training",
+      "A plausible cause-and-effect link to more passengers for each",
+      "The links are assumptions (subjective representation)",
+      "One link to check, with a method, e.g. survey or comparison before/after"
+    ],
+    "case": "nordline-steering",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S2b · Defining & modelling performance",
+        "ref": "Eigene Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "1 · Line of action → effect → goal",
+          "items": [
+            {
+              "label": "Single ticket",
+              "points": [
+                "Travelling becomes **easier** → people who avoided four price systems take the train."
+              ]
+            },
+            {
+              "label": "New signalling system",
+              "points": [
+                "Fewer delays → commuters can **rely** on the train."
+              ]
+            },
+            {
+              "label": "Conflict management training",
+              "points": [
+                "Passengers feel **safer** → more journeys in the evening."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "2 · Check one link",
+          "items": [
+            {
+              "label": "Assumption",
+              "points": [
+                "People stay away because prices are complicated."
+              ],
+              "tag": "not certain",
+              "tone": "warn"
+            },
+            {
+              "label": "Check",
+              "points": [
+                "Survey people who do **not** use the train, or compare passenger numbers before and after July."
+              ]
+            },
+            {
+              "label": "Update the model",
+              "points": [
+                "If too few trains are the real reason, add a new line of action."
+              ],
+              "tag": "learning",
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "A performance model shows goals, lines of action and assumed links. It is subjective, so it has to be tested.",
+      "note": "Own practice task, so this is a suggested solution. Other lines of action are fine if the link to the number of passengers is explained, e.g. bridges instead of level crossings → fewer accidents and closures."
+    },
+    "tutorial": true
+  },
+  {
+    "type": "short",
     "id": "sa-ks-s34-01",
     "lecture": "s34",
     "difficulty": 2,
@@ -447,8 +1303,8 @@
     "basis": [
       {
         "kind": "own",
-        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
-        "ref": "Fallaufgabe 6"
+        "source": "S3&4 · Dashboards & KPIs",
+        "ref": "Eigene Fallaufgabe 1"
       },
       {
         "kind": "slides",
@@ -507,6 +1363,142 @@
   },
   {
     "type": "short",
+    "id": "sa-ks-s34-02",
+    "lecture": "s34",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Lead and lag indicators for a CPV",
+    "prompt": "A bicycle manufacturer wants to reduce its carbon footprint. One critical performance variable is “Send bikes to Northern Europe by train rather than by truck”. Propose one lead indicator and one lag indicator to monitor this critical performance variable. Justify your answers.",
+    "modelAnswer": "Lead indicator: percentage of planned routes to Northern Europe for which a rail contract has been signed (contracts signed / contracts planned, monthly). Justification: this is an action indicator. It shows whether the switch is progressing before any bike travels by train. If a contract is missing, managers can react early, e.g. by contacting another rail operator. It is easy to implement, as it only requires the project plan.\nLag indicator: percentage of bikes sent to Northern Europe by train (in %, monthly). Justification: this is a result indicator. It is valid because it directly measures what the CPV aims to achieve, and reliable because it is based on shipping data.",
+    "keyPoints": [
+      "Lead indicator = progress of the action, e.g. % of planned rail contracts signed",
+      "Justification of lead: early signal, managers can still react; easy to implement",
+      "Lag indicator = result of this CPV, e.g. % of bikes sent by train. Not “CO2 per bike”: this measures the objective",
+      "Justification of lag: directly measures the expected result (validity), based on shipping data (reliability)"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S3&4 · Dashboards & KPIs",
+        "ref": "Eigene Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "From the action to the result",
+          "items": [
+            {
+              "label": "Lead indicator (action)",
+              "tag": "before the result",
+              "points": [
+                "**Percentage of planned rail contracts signed** (contracts signed / contracts planned, monthly).",
+                "Why: a delay is visible **before** the first bike travels by train, so managers can still react."
+              ]
+            },
+            {
+              "label": "Lag indicator (result)",
+              "tag": "after the result",
+              "tone": "good",
+              "points": [
+                "**Percentage of bikes sent to Northern Europe by train** (in %, monthly).",
+                "Why: it directly measures what the CPV should achieve (valid) and uses shipping data (reliable)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "What to avoid",
+          "items": [
+            {
+              "label": "Typical mistake",
+              "tone": "bad",
+              "points": [
+                "“CO2 per bike” as a lag indicator: it measures the **objective** and also depends on the material of the frames. You would not know whether the train is the reason."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Lead = progress of the action, lag = result of the action. Both refer to the CPV, not to the objective behind it.",
+      "note": "Own practice task, so this is a suggested solution. Alternatives – lead: share of employees in logistics trained in rail bookings; lag: share of transport kilometres covered by rail."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-ks-s34-03",
+    "lecture": "s34",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Improving a dashboard",
+    "prompt": "Every quarter, the manager of a call centre receives a dashboard with 45 indicators. 40 of them are financial. It arrives six weeks after the end of the quarter and contains no targets. The manager wants to use it to reduce waiting times for callers. Name three weaknesses of this dashboard and propose one improvement for each.",
+    "modelAnswer": "Weakness 1 – too many indicators that do not fit the purpose: 45 indicators hide what matters, and 40 financial ones say nothing about waiting times. Improvement: choose 5 to 10 indicators from the performance model, e.g. average waiting time, share of calls answered within 30 seconds, share of problems solved in the first call.\nWeakness 2 – too late and too rare: after six weeks, the manager can no longer react. Improvement: weekly or daily figures from the telephone system, even if they are slightly less precise.\nWeakness 3 – no targets: without a comparison, a figure cannot be judged. Improvement: show target, actual figure, variance and trend for each indicator, e.g. target 80% of calls within 30 seconds, actual 64%.",
+    "keyPoints": [
+      "Too many, mostly financial indicators; choose a few that are linked to waiting times",
+      "Too late and too rare; weekly or daily information",
+      "No targets; add target, variance and trend",
+      "Improvements fit the purpose (relevance)"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S3&4 · Dashboards & KPIs",
+        "ref": "Eigene Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Weakness → improvement",
+          "items": [
+            {
+              "label": "Too many, wrong focus",
+              "tone": "bad",
+              "points": [
+                "45 indicators hide what matters; 40 financial ones say nothing about waiting times.",
+                "Better: **5 to 10** indicators from the performance model, e.g. share of calls answered within 30 seconds."
+              ]
+            },
+            {
+              "label": "Too late",
+              "tone": "bad",
+              "points": [
+                "After six weeks, the manager can no longer react.",
+                "Better: **weekly or daily** figures from the telephone system."
+              ]
+            },
+            {
+              "label": "No targets",
+              "tone": "bad",
+              "points": [
+                "Without a comparison, a figure cannot be judged.",
+                "Better: **target, actual, variance and trend**, e.g. target 80%, actual 64%."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A dashboard is good if its user can decide something with it: few indicators, in time, compared with a target.",
+      "note": "Own practice task, so this is a suggested solution. Also correct: no lead indicators, no link between indicators and lines of action, no charts or colours."
+    }
+  },
+  {
+    "type": "short",
     "id": "sa-ks-s78-01",
     "lecture": "s78",
     "difficulty": 2,
@@ -525,8 +1517,8 @@
     "basis": [
       {
         "kind": "own",
-        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
-        "ref": "Fallaufgabe 7"
+        "source": "S7&8 · Analysing results: variance analysis (VMYP)",
+        "ref": "Eigene Fallaufgabe 1"
       },
       {
         "kind": "slides",
@@ -614,5 +1606,236 @@
       "Using the budgeted volume of 5 000 cakes for yield and prices.",
       "Giving the higher wage a positive sign: a higher cost reduces the margin."
     ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-03",
+    "lecture": "s78",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Volume, yield, selling price and purchase price variances",
+    "prompt": "Break down the variance on the margin of the Milan depot into sales volume, yield (food used per crate), selling price and purchase price of food. State whether each variance is favourable or unfavourable, and name two variances that may be linked.",
+    "modelAnswer": "Total variance = 190 944 − 200 000 = −9 056 € (unfavourable).\nSales volume: (10 800 − 10 000) × 20 = +16 000 € (favourable).\nYield: 10 800 × (5.0 − 5.2) × 4.00 = −8 640 € (unfavourable).\nSelling price: 10 800 × (39 − 40) = −10 800 € (unfavourable).\nPurchase price: 10 800 × 5.2 × (4.00 − 4.10) = −5 616 € (unfavourable).\nCheck: 16 000 − 8 640 − 10 800 − 5 616 = −9 056 €.\nPossible link: the discounts lowered the selling price and probably helped to sell more crates (volume +16 000 €, price −10 800 €, net +5 200 €).",
+    "keyPoints": [
+      "Sales volume +16 000 € (favourable)",
+      "Yield −8 640 € (unfavourable)",
+      "Selling price −10 800 € (unfavourable)",
+      "Purchase price −5 616 € (unfavourable); sum = −9 056 €",
+      "Possible link: lower selling price (discounts) → higher volume"
+    ],
+    "case": "freshcrate-milan",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S7&8 · Analysing results: variance analysis (VMYP)",
+        "ref": "Eigene Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Sales volume (+ = favourable)",
+        "value": 16000,
+        "unit": "€"
+      },
+      {
+        "label": "Yield (+ = favourable)",
+        "value": -8640,
+        "unit": "€"
+      },
+      {
+        "label": "Selling price (+ = favourable)",
+        "value": -10800,
+        "unit": "€"
+      },
+      {
+        "label": "Purchase price (+ = favourable)",
+        "value": -5616,
+        "unit": "€"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Total variance",
+        "why": "For a margin: actual − budget. Negative means unfavourable.",
+        "lines": [
+          "190 944 − 200 000 = −9 056 €"
+        ],
+        "result": "−9 056 € (unfavourable)"
+      },
+      {
+        "title": "Sales volume",
+        "why": "Only the volume changes. Each additional crate brings the budgeted margin: 40 − 5.0 × 4.00 = 20 €.",
+        "lines": [
+          "(10 800 − 10 000) × 20 = +16 000 €"
+        ],
+        "result": "+16 000 € (favourable)"
+      },
+      {
+        "title": "Yield",
+        "why": "Each crate needs 0.2 kg more food than planned. Use the actual volume and the budgeted purchase price.",
+        "lines": [
+          "10 800 × (5.0 − 5.2) × 4.00 = −8 640 €"
+        ],
+        "result": "−8 640 € (unfavourable)"
+      },
+      {
+        "title": "Selling price",
+        "why": "Each crate actually sold brings in 1 € less.",
+        "lines": [
+          "10 800 × (39 − 40) = −10 800 €"
+        ],
+        "result": "−10 800 € (unfavourable)"
+      },
+      {
+        "title": "Purchase price of food",
+        "why": "Each kg actually used costs 0.10 € more. The actual quantity is 10 800 × 5.2 = 56 160 kg.",
+        "lines": [
+          "56 160 × (4.00 − 4.10) = −5 616 €"
+        ],
+        "result": "−5 616 € (unfavourable)"
+      },
+      {
+        "title": "Check and possible link",
+        "why": "The four effects must add up to the total variance.",
+        "lines": [
+          "16 000 − 8 640 − 10 800 − 5 616 = −9 056 €",
+          "Discounts → lower price, but more crates sold: 16 000 − 10 800 = +5 200 €"
+        ],
+        "result": "Matches. Selling price and volume are probably linked."
+      }
+    ],
+    "pitfalls": [
+      "Valuing the volume variance with the selling price (800 × 40 €) instead of the unit margin of 20 €.",
+      "Calculating the price variances with the budgeted volume of 10 000 crates.",
+      "Using 5.0 kg instead of the actual 5.2 kg for the purchase price variance.",
+      "Giving a cost increase a positive sign: more kg and a higher price per kg both reduce the margin."
+    ],
+    "tutorial": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-03",
+    "lecture": "s78",
+    "difficulty": 3,
+    "verb": "calculate",
+    "topic": "Volume, mix and selling price variances",
+    "prompt": "Break down the variance on the total margin in Germany into sales volume, sales mix and selling price. State whether each variance is favourable or unfavourable, and explain in one sentence why the margin is below budget although more bikes were sold.",
+    "modelAnswer": "Total variance = 682 000 − 710 000 = −28 000 € (unfavourable).\nVolume: budgeted average margin = 710 000 / 1 000 = 710 €; (1 100 − 1 000) × 710 = +71 000 € (favourable).\nMix: at the budgeted mix (70% / 30%), 1 100 bikes would be 770 City and 330 Cargo. (880 − 770) × 500 + (220 − 330) × 1 200 = 55 000 − 132 000 = −77 000 € (unfavourable).\nSelling price: 880 × (1 950 − 2 000) + 220 × (4 600 − 4 500) = −44 000 + 22 000 = −22 000 € (unfavourable).\nCheck: 71 000 − 77 000 − 22 000 = −28 000 €.\nExplanation: customers bought more City bikes, which have a low margin, instead of Cargo bikes with a high margin, and City bikes were also sold at a lower price.",
+    "keyPoints": [
+      "Volume +71 000 € (favourable)",
+      "Mix −77 000 € (unfavourable)",
+      "Selling price −22 000 € (unfavourable); sum = −28 000 €",
+      "Explanation: shift from high-margin Cargo to low-margin City bikes, plus lower City price"
+    ],
+    "case": "corvo-results",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "S7&8 · Analysing results: variance analysis (VMYP)",
+        "ref": "Eigene Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Sales volume (+ = favourable)",
+        "value": 71000,
+        "unit": "€"
+      },
+      {
+        "label": "Sales mix (+ = favourable)",
+        "value": -77000,
+        "unit": "€"
+      },
+      {
+        "label": "Selling price (+ = favourable)",
+        "value": -22000,
+        "unit": "€"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Total variance",
+        "why": "Actual margin − budgeted margin.",
+        "lines": [
+          "682 000 − 710 000 = −28 000 €"
+        ],
+        "result": "−28 000 € (unfavourable)"
+      },
+      {
+        "title": "Volume",
+        "why": "100 more bikes are sold. At an unchanged mix, each one brings the budgeted average margin.",
+        "lines": [
+          "Average margin: 710 000 / 1 000 = 710 €",
+          "(1 100 − 1 000) × 710 = +71 000 €"
+        ],
+        "result": "+71 000 € (favourable)"
+      },
+      {
+        "title": "Mix",
+        "why": "Compare the actual quantities with 1 100 bikes at the budgeted mix of 70% City and 30% Cargo. Use the budgeted unit margins.",
+        "table": {
+          "head": [
+            "",
+            "At budget mix",
+            "Actual",
+            "Difference",
+            "× margin"
+          ],
+          "rows": [
+            [
+              "City",
+              "770",
+              "880",
+              "+110",
+              "× 500 = +55 000 €"
+            ],
+            [
+              "Cargo",
+              "330",
+              "220",
+              "−110",
+              "× 1 200 = −132 000 €"
+            ]
+          ]
+        },
+        "lines": [
+          "55 000 − 132 000 = −77 000 €"
+        ],
+        "result": "−77 000 € (unfavourable)"
+      },
+      {
+        "title": "Selling price",
+        "why": "Price difference × quantity actually sold. The unit costs are as budgeted, so there is no cost variance.",
+        "lines": [
+          "City: 880 × (1 950 − 2 000) = −44 000 €",
+          "Cargo: 220 × (4 600 − 4 500) = +22 000 €"
+        ],
+        "result": "−22 000 € (unfavourable)"
+      },
+      {
+        "title": "Check and explanation",
+        "why": "The three effects must add up to the total variance.",
+        "lines": [
+          "71 000 − 77 000 − 22 000 = −28 000 €"
+        ],
+        "result": "More bikes, but fewer Cargo bikes with a high margin and a lower price for City bikes"
+      }
+    ],
+    "pitfalls": [
+      "Calculating the volume variance per model (180 × 500 − 80 × 1 200) and then adding a mix variance: the mix would be counted twice.",
+      "Valuing the mix with the actual margins (450 and 1 300) instead of the budgeted ones.",
+      "Calculating the price variance with the budgeted quantities."
+    ],
+    "tutorial": true
   }
 ]
