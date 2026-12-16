@@ -1,0 +1,1407 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-p7-01",
+    "lecture": "s2b",
+    "difficulty": 1,
+    "topic": "Environmental performance and cause-and-effect links",
+    "prompt": "A restaurant chain eliminates disposable packaging to be “zero waste”. It replaces take-away containers with reusable glass jars requiring daily washing and transport between outlets. A year later, total energy use and water consumption have increased. What does this example show about environmental performance? (1 point)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Achieving environmental sustainability always implies higher costs.",
+        "why": "Wrong: the example says nothing about costs, only about energy and water – and “always” is a generalization a single case cannot support."
+      },
+      {
+        "id": "b",
+        "text": "The organisation failed to model the full cause-effect chain of its actions towards environmental sustainability.",
+        "why": "Right: jars → daily washing and transport → more water and energy. These side effects of the line of action were missing from the performance model."
+      },
+      {
+        "id": "c",
+        "text": "The line of action addressed one dimension of environmental performance while ignoring others.",
+        "why": "Right: waste was reduced, but water and energy consumption – two other environmental dimensions – were left out."
+      },
+      {
+        "id": "d",
+        "text": "The firm should ignore short-term results in its quest for environmental sustainability.",
+        "why": "Wrong: it is precisely the results after one year that reveal the problem. Ignoring them would switch off regulation and learning."
+      }
+    ],
+    "correct": [
+      "b",
+      "c"
+    ],
+    "explanation": "Environmental performance is multidimensional (waste, water, energy, emissions …). A performance model must link each line of action to all the goals it affects, including the negative effects. Here only the link “jars → less waste” was modelled, so improving one dimension worsened two others.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "MCQ – Question 1"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-02",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "EBITDA margin vs net profit margin",
+    "prompt": "Two automotive manufacturers, Company A and Company B, both report a net profit margin of 8% for the year. However, Company A's EBITDA margin is 18%, while Company B's is 11%. Which of the following reflections interpret these figures? Select all that apply. (2 points)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Differences between the two firms' EBITDA margins may arise from asset intensity.",
+        "why": "Right: A loses 10 points between EBITDA and net income, B only 3. A plausible reason is heavier depreciation at A because it owns more plants and machines (B may outsource or lease)."
+      },
+      {
+        "id": "b",
+        "text": "Company A's higher EBITDA margin suggests that its operations generate more cash after taking depreciation and financing effects into account.",
+        "why": "Wrong: EBITDA is measured before depreciation, interest and taxes. After these items, both companies are at the same 8%."
+      },
+      {
+        "id": "c",
+        "text": "Company B's lower EBITDA margin means it is less efficient in using its production assets.",
+        "why": "Wrong: a margin compares profit with sales, not with assets. Efficiency in using assets is shown by the asset turnover or ROCE."
+      },
+      {
+        "id": "d",
+        "text": "Profitability indicators at different levels (EBITDA, EBIT, NOPAT, Net Income) provide complementary, not contradictory, views of performance.",
+        "why": "Right: each level adds further costs (depreciation, taxes, interest). Breaking net income down into interim results shows how the income is obtained."
+      },
+      {
+        "id": "e",
+        "text": "To assess underlying operational efficiency across firms, EBIT or NOPAT is often more appropriate than net income alone.",
+        "why": "Right: EBIT and NOPAT exclude the financing structure (interest) but include the use of the assets (depreciation), so operations are more comparable."
+      }
+    ],
+    "correct": [
+      "a",
+      "d",
+      "e"
+    ],
+    "explanation": "Start from the gap between the two levels: A 18% − 8% = 10 points, B 11% − 8% = 3 points. The gap contains depreciation and amortization, interest and taxes. So the same net margin can hide very different business models, e.g. in asset intensity or debt.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "MCQ – Question 2"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-03",
+    "lecture": "s1a",
+    "difficulty": 3,
+    "topic": "Tensions between the functions of the budget",
+    "prompt": "In the budgeting process, different functions may come into conflict. Select the statement(s) that illustrate(s) the inherent tensions among these functions. (2 points)",
+    "options": [
+      {
+        "id": "a",
+        "text": "When the budget is used to motivate performance, managers may set excessively high targets to drive effort, yet these targets may risk misalignment with the firm's strategic priorities.",
+        "why": "Right: motivation vs strategic alignment. The BUDG case solution names exactly this tension: high targets can motivate but divert effort away from strategic priorities."
+      },
+      {
+        "id": "b",
+        "text": "While revising objectives (budget revision) in response to changing external conditions can improve the regulation function, it may undermine employees' motivation and sense of accountability.",
+        "why": "Right: regulation vs motivation. Incentives need stable targets, whereas regulation requires revisions (reforecasting)."
+      },
+      {
+        "id": "c",
+        "text": "While horizontal coordination relies on interdepartmental information sharing, incentive systems that tie bonuses to target attainment may encourage managers to withhold or delay information during budget negotiations.",
+        "why": "Right: coordination vs motivation. Coordination needs honest forecasts, a bonus rewards cautious ones."
+      },
+      {
+        "id": "d",
+        "text": "The anticipation function of budget may incentivize local managers to focus their planning effort on short-term financial targets, establish “easily attainable” targets (budget slack), which, in turn, may undermine sustained learning over time.",
+        "why": "Right: anticipation vs learning. Planning reduced to safe short-term figures leaves no reason to question and update the performance model."
+      }
+    ],
+    "correct": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "Check for each statement whether two budget functions are named and pull in opposite directions. Functions from the course: anticipation, regulation, learning, and in decentralised organisations motivation, coordination, strategic alignment. All four statements pass. The last one is the most debatable, because budget slack comes mainly from using the budget for evaluation; there is no official answer key for this exam.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "MCQ – Question 3"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-04",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "ROCE vs EVA: qualities of an indicator",
+    "prompt": "As the manager of the division of a multinational company, you learnt that your CEO decided to stop assessing your contribution to value creation based on EVA. ROCE will be used instead for that purpose. Which of the following criteria can help explain that ROCE was preferred to EVA? Select all that apply. (2 points)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validity",
+        "why": "Wrong: for value creation, EVA is more valid. It deducts the cost of the capital employed; ROCE does not show whether the return covers that cost."
+      },
+      {
+        "id": "b",
+        "text": "Reliability",
+        "why": "Right: ROCE relies on accounting data (operating profit, capital employed). EVA also needs an estimated cost of capital (WACC) and adjustments, so its margin of error is larger."
+      },
+      {
+        "id": "c",
+        "text": "Ease of implementation",
+        "why": "Right: ROCE is cheaper and faster to compute, and easier for division managers to read and compare."
+      },
+      {
+        "id": "d",
+        "text": "Relevance",
+        "why": "Wrong: relevance means fit with the intended use. The use here is to assess the contribution to value creation, and EVA fits that use better."
+      }
+    ],
+    "correct": [
+      "b",
+      "c"
+    ],
+    "explanation": "The course describes this as a compromise: more comprehensive indicators have greater validity but often pose reliability problems. Switching from EVA to ROCE gives up validity and relevance for value creation in exchange for reliability and ease of implementation.",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "MCQ – Question 4"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p7-01",
+    "lecture": "s78",
+    "difficulty": 1,
+    "verb": "calculate",
+    "topic": "Total variance on margin",
+    "prompt": "Calculate the total variance on margin. Is it favorable or not? Has the budget been met? (2 points)",
+    "modelAnswer": "Total variance = actual margin − budgeted margin = 292 560 − 250 000 = +42 560 € (+17.0%). It is favourable, because the actual margin is higher than budgeted.\nHas the budget been met? On the overall margin, yes: the target is exceeded by 17%. But not on every component: volume is 345 instead of 400 units (−13.75%), revenues are 1 104 000 € instead of 1 200 000 € (−96 000 €, −8%), and the material price is 980 € instead of 950 €. Selling price (3 200 vs 3 000 €) and yield (2.4 vs 2.5 kg) are better than budgeted. An overall favourable variance can therefore hide poor performance on some sub-variances, which is why it must be broken down.",
+    "keyPoints": [
+      "Total variance = 292 560 − 250 000 = +42 560 €",
+      "Favourable (actual margin higher than budget, about +17%)",
+      "Budget met on the overall margin",
+      "But not on all components: volume/revenues below budget, material price above budget"
+    ],
+    "case": "diamond",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 1 – Q1"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Calculate the total variance",
+        "why": "For a margin, the variance is always actual − budget.",
+        "lines": [
+          "Actual margin: 292 560 €",
+          "Budgeted margin: 250 000 €",
+          "292 560 − 250 000 = +42 560 €",
+          "42 560 / 250 000 = +17.0%"
+        ],
+        "result": "+42 560 €"
+      },
+      {
+        "title": "Favourable or not?",
+        "why": "A margin above budget increases income. The sign is therefore read directly: positive = favourable.",
+        "result": "Favourable (F)"
+      },
+      {
+        "title": "Has the budget been met?",
+        "why": "Overall yes, but look at each line of the table. A favourable total does not mean that every target was reached.",
+        "table": {
+          "head": [
+            "Component",
+            "Budget",
+            "Actual",
+            "Target met?"
+          ],
+          "rows": [
+            [
+              "Margin (€)",
+              "250 000",
+              "292 560",
+              "Yes (+17.0%)"
+            ],
+            [
+              "Sales volume",
+              "400",
+              "345",
+              "No (−13.75%)"
+            ],
+            [
+              "Sales revenues (€)",
+              "1 200 000",
+              "1 104 000",
+              "No (−8.0%)"
+            ],
+            [
+              "Selling price (€)",
+              "3 000",
+              "3 200",
+              "Yes (+6.7%)"
+            ],
+            [
+              "Material yield (kg/unit)",
+              "2.5",
+              "2.4",
+              "Yes (−4.0%)"
+            ],
+            [
+              "Material price (€/kg)",
+              "950",
+              "980",
+              "No (+3.2%)"
+            ]
+          ]
+        },
+        "result": "Budget met on the total margin, but not on volume, revenues and material price"
+      }
+    ],
+    "pitfalls": [
+      "Calculating budget − actual and then calling +42 560 € unfavourable.",
+      "Answering only “yes, budget met” without mentioning that volume and revenues are below target.",
+      "Comparing actual with flexible budget 1 instead of the original budget: 292 560 − 215 625 is not the total variance."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p7-02",
+    "lecture": "s78",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Volume, yield, selling price and material price variances",
+    "prompt": "Using the table provided by the management controller, calculate the monetary impact of the following four factors — sales volume, material yield, sales price, and material price — on the total margin variance, and state whether each variance is favorable or unfavorable. (5 points)",
+    "modelAnswer": "Each flexible budget changes one parameter, so the difference between two neighbouring columns isolates one cause.\nSales volume: FB1 − budget = 215 625 − 250 000 = −34 375 € (unfavourable). Check: −55 units × 625 € budgeted unit margin.\nMaterial yield: FB2 − FB1 = 248 400 − 215 625 = +32 775 € (favourable). Check: 345 × 0.1 kg × 950 €.\nSales price: FB3 − FB2 = 317 400 − 248 400 = +69 000 € (favourable). Check: 345 × 200 €.\nMaterial price: actual − FB3 = 292 560 − 317 400 = −24 840 € (unfavourable). Check: 345 × 2.4 kg × 30 €.\nSum: −34 375 + 32 775 + 69 000 − 24 840 = +42 560 € = total variance.",
+    "keyPoints": [
+      "Sales volume: −34 375 € (unfavourable)",
+      "Material yield: +32 775 € (favourable)",
+      "Sales price: +69 000 € (favourable)",
+      "Material price: −24 840 € (unfavourable)",
+      "Sum = +42 560 € = total variance"
+    ],
+    "case": "diamond",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 1 – Q2"
+      }
+    ],
+    "results": [
+      {
+        "label": "Sales volume (+ = favourable)",
+        "value": -34375,
+        "unit": "€"
+      },
+      {
+        "label": "Material yield (+ = favourable)",
+        "value": 32775,
+        "unit": "€"
+      },
+      {
+        "label": "Sales price (+ = favourable)",
+        "value": 69000,
+        "unit": "€"
+      },
+      {
+        "label": "Material price (+ = favourable)",
+        "value": -24840,
+        "unit": "€"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Read the table: which column changes what?",
+        "why": "From the budget to the actual figures, exactly one parameter switches to its actual value in each column. The difference in margin between two neighbouring columns is the effect of that parameter.",
+        "table": {
+          "head": [
+            "Transition",
+            "What changes",
+            "Cause"
+          ],
+          "rows": [
+            [
+              "Budget → FB 1",
+              "Volume 400 → 345",
+              "Sales volume"
+            ],
+            [
+              "FB 1 → FB 2",
+              "Yield 2.5 → 2.4 kg",
+              "Material yield"
+            ],
+            [
+              "FB 2 → FB 3",
+              "Selling price 3 000 → 3 200 €",
+              "Sales price"
+            ],
+            [
+              "FB 3 → Actual",
+              "Material price 950 → 980 €",
+              "Material price"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Sales volume variance",
+        "why": "55 fewer units are sold, each at the budgeted unit margin of 3 000 − 2 375 = 625 €.",
+        "lines": [
+          "FB 1 − budget: 215 625 − 250 000 = −34 375 €",
+          "Check: (345 − 400) × 625 = −34 375 €"
+        ],
+        "result": "−34 375 € (unfavourable)"
+      },
+      {
+        "title": "Material yield variance",
+        "why": "Each unit needs 0.1 kg less material, valued at the budgeted price, for the actual volume.",
+        "lines": [
+          "FB 2 − FB 1: 248 400 − 215 625 = +32 775 €",
+          "Check: 345 × (2.5 − 2.4) × 950 = +32 775 €"
+        ],
+        "result": "+32 775 € (favourable)"
+      },
+      {
+        "title": "Sales price variance",
+        "why": "Every unit actually sold brings in 200 € more.",
+        "lines": [
+          "FB 3 − FB 2: 317 400 − 248 400 = +69 000 €",
+          "Check: 345 × (3 200 − 3 000) = +69 000 €"
+        ],
+        "result": "+69 000 € (favourable)"
+      },
+      {
+        "title": "Material price variance",
+        "why": "Every kg actually used costs 30 € more. A higher cost reduces the margin, hence the minus sign.",
+        "lines": [
+          "Actual − FB 3: 292 560 − 317 400 = −24 840 €",
+          "Check: 345 × 2.4 × (950 − 980) = −24 840 €"
+        ],
+        "result": "−24 840 € (unfavourable)"
+      },
+      {
+        "title": "Check against the total variance",
+        "why": "The sub-variances must add up to the result of question 1.",
+        "lines": [
+          "−34 375 + 32 775 + 69 000 − 24 840 = +42 560 €"
+        ],
+        "result": "Matches the total variance of +42 560 €"
+      }
+    ],
+    "pitfalls": [
+      "Comparing every flexible budget with the budget instead of with the previous column: the effects then accumulate.",
+      "Valuing the volume variance with the selling price (55 × 3 000 €) instead of the unit margin – the question is about the margin.",
+      "Calculating the material price variance with 2.5 kg instead of the actual 2.4 kg.",
+      "Calling a higher material price favourable because the number went up."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p7-03",
+    "lecture": "s78",
+    "difficulty": 3,
+    "verb": "explain",
+    "topic": "Interpreting variances and corrective actions",
+    "prompt": "What conclusions can be drawn from the answers to questions 1 and 2, and what actions could potentially be taken? (6 points: 1 pt for identification of the significant variances, 3 pts for explaining their possible causes and 2 pts for proposing priority corrective actions)",
+    "modelAnswer": "1) Significant variances (1 pt). The overall variance is favourable (+42 560 €), but only thanks to the selling price (+69 000 €, the largest effect) and the yield (+32 775 €). Two variances are unfavourable: sales volume (−34 375 €) and material price (−24 840 €). Without the price increase, the margin would be below budget (42 560 − 69 000 = −26 440 €).\n2) Possible causes (3 pts). Selling price and volume: the price was raised by 6.7% (3 200 instead of 3 000 €), or fewer discounts were granted; some jewelers may have bought less or switched to competitors, so volume fell by 13.75%. The two variances are probably linked (crossed effect); net effect +34 625 €. Volume may also have fallen for external reasons: a weaker jewellery market, a new competitor or an over-optimistic budget. Material price and yield: Purchasing paid 980 instead of 950 €/kg, because of higher market prices for rough gems, smaller purchase quantities (lost discounts) or deliberately better quality. Better stones create less waste when cut, which would explain the yield of 2.4 instead of 2.5 kg; net effect +7 935 €. The yield may also come from more skilled cutters or better machines.\n3) Priority actions (2 pts). Priority 1 – volume (Sales Department): find out whether the loss comes from the price or from the market (customer survey, competitors' prices, market share); then adjust the price selectively, e.g. volume discounts for key jewelers, rather than cutting it for everyone. Priority 2 – material price (Purchasing Department): renegotiate, compare suppliers, sign framework contracts; but do not buy lower quality if it would destroy the yield gain. In addition, secure the good yield (Production Department): document the practices and update the standard if it is lasting. Decisions should be coordinated by the division director, Jane Sea, because the causes cross departments.\nLimits: one month only, only material costs are included, and the table shows the size of the effects but not their causes – these must be confirmed with the departments.",
+    "keyPoints": [
+      "Significant variances: selling price +69 000 € and volume −34 375 € first; yield +32 775 € and material price −24 840 €",
+      "Favourable total hides two unfavourable variances",
+      "Possible link: higher selling price → lower volume (or market/competition)",
+      "Possible link: more expensive, better material → better yield (or skills/machines)",
+      "Action on volume: analyse price sensitivity and market, targeted pricing (Sales)",
+      "Action on material price: renegotiate/compare suppliers without losing quality (Purchasing)"
+    ],
+    "case": "diamond",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 1 – Q3"
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "1 · Significant variances (1 pt), ranked by size",
+          "intro": "The total of **+42 560 €** is favourable only thanks to the price increase: without it, the margin would be **26 440 € below** budget.",
+          "items": [
+            {
+              "label": "Selling price",
+              "tag": "+69 000 €",
+              "tone": "good",
+              "points": [
+                "Largest effect: 3 200 instead of 3 000 € (+6.7%)."
+              ]
+            },
+            {
+              "label": "Sales volume",
+              "tag": "−34 375 €",
+              "tone": "bad",
+              "points": [
+                "345 instead of 400 units (−13.75%): the largest **unfavourable** variance."
+              ]
+            },
+            {
+              "label": "Material yield",
+              "tag": "+32 775 €",
+              "tone": "good",
+              "points": [
+                "2.4 instead of 2.5 kg per unit."
+              ]
+            },
+            {
+              "label": "Material price",
+              "tag": "−24 840 €",
+              "tone": "bad",
+              "points": [
+                "980 instead of 950 € per kg (+3.2%)."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "2 · Possible causes (3 pts): look for linked variances",
+          "items": [
+            {
+              "label": "Selling price ↔ volume",
+              "tag": "net +34 625 €",
+              "points": [
+                "The price increase (or fewer discounts) may have led jewelers to buy **less** or switch to competitors.",
+                "Why it matters: the two variances are then **one decision**, not a success and a failure.",
+                "Other causes of the lower volume: weaker market, new competitor, over-optimistic budget."
+              ]
+            },
+            {
+              "label": "Material price ↔ yield",
+              "tag": "net +7 935 €",
+              "points": [
+                "Purchasing may have bought **better, more expensive** rough stones, which create less waste when cut.",
+                "Other causes of the higher price: market price of gems, smaller order quantities, weak negotiation.",
+                "Other causes of the better yield: more skilled cutters, better machines."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "3 · Priority corrective actions (2 pts)",
+          "items": [
+            {
+              "label": "Recover volume",
+              "tag": "Sales Department",
+              "points": [
+                "First diagnose: price or market? (customer survey, competitors' prices, market share)",
+                "Then act selectively, e.g. volume discounts for key jewelers, instead of cutting the price for everyone."
+              ]
+            },
+            {
+              "label": "Contain the material price",
+              "tag": "Purchasing Department",
+              "points": [
+                "Renegotiate, compare suppliers, sign framework contracts.",
+                "Do **not** switch to lower quality if that destroys the yield gain."
+              ]
+            },
+            {
+              "label": "Secure the yield",
+              "tag": "Production Department",
+              "points": [
+                "Document good practices; update the standard if the improvement lasts."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The budget is met, but the result rests on a price increase that may be costing customers. Because the causes cross departments, the division director (Jane Sea) should coordinate the actions.",
+      "note": "Suggested solution based on the course material – there is no official answer key for this exam. Other plausible causes and actions are acceptable if they fit the figures. Limits worth mentioning: one month only, only material costs, and the table shows effects, not causes."
+    }
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o01",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "1. Ensure the chemical safety of deliveries",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "o"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Objective (where do we want to go?). It is a result the company wants to achieve for its customers (“conditions that guarantee chemical safety”, “preventing accidents”). It says where to go, not how.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 1)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o02",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "2. Reduce delivery times",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "o"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Objective (where do we want to go?). It is an expected result with a target in the newsletter: 80% of the domestic tonnage within seven days by April.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 2)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o03",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "3. Improve compliance with deadlines negotiated with customers",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "o"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Objective (where do we want to go?). It is an expected result with a target: 100% on-time delivery within six months.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 3)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o04",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "4. Create a new team to liaise with transport providers",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is an action: the team is a means to prevent accidents and meet deadlines, not an end in itself.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 4)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o05",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "5. Manufacture products in closer factories",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is a lever: shorter distances serve shorter delivery times and better compliance with deadlines.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 5)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o06",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "6. Integrate industrial processes into automated production lines",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is a lever to make production more efficient and therefore faster.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 6)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o07",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "7. Build a new warehouse for finished goods in Lyon to centralize orders",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is an investment that serves to process domestic orders more efficiently. Nobody builds a warehouse for its own sake.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 7)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o08",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "8. Implement a warehouse management software (real-time order tracking)",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is a tool: tracking orders helps to meet the deadlines.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 8)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o09",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "9. Implement a reference forecasting program",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is a tool: predicting orders helps to adapt production, buy raw materials at a lower cost and meet the programme on time.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 9)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o10",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "10. Reduce raw material costs",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "o"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Objective (where do we want to go?). It is the expected result of better forecasting (“we will then be able to order raw materials at a lower cost”). It does not say how the costs are reduced, so it is an outcome.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 10)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o11",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "11. Adopt a barcode system for products",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is a means to reduce errors in order preparation and so deliver correctly and on time.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 11)"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-p7-o12",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Objective or CPV?",
+    "instruction": "1. A number of performance dimensions can be drawn from this company newsletter. Categorize items from the following list of performance dimensions into objectives or critical performance variables by checking the appropriate box (3 points).",
+    "prompt": "12. Equip forklift trucks with video reading devices",
+    "options": [
+      {
+        "id": "o",
+        "text": "Objective"
+      },
+      {
+        "id": "v",
+        "text": "Critical Performance Variable"
+      }
+    ],
+    "correct": [
+      "v"
+    ],
+    "single": true,
+    "shuffle": false,
+    "explanation": "Critical performance variable (how do we get there?). It is a means to help pickers find the right products and make fewer errors.",
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q1 (item 12)"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p7-04",
+    "lecture": "s34",
+    "difficulty": 3,
+    "verb": "explain",
+    "topic": "Building an O/CPV grid",
+    "prompt": "Build the O/CPV grid corresponding to your classification above. Be sure to check the relevant links between objectives and critical performance variables (according to what is explained in the company's newsletter). Note that you may reformulate the objectives or the CPVs if you deem it is necessary. (4 points)",
+    "modelAnswer": "Columns = objectives (reformulated with a verb, a target and a date where the newsletter gives one): O1 Ensure the chemical safety of deliveries (reduce accidents to zero); O2 Reduce delivery times: 80% of domestic tonnage within 7 days by April; O3 Deliver 100% of orders within the negotiated deadline within six months; O4 Reduce raw material costs.\nRows = CPVs with links (× = explained in the newsletter, (×) = plausible but not stated):\nCPV 1: Create a team to pass relevant information to transport providers in time → O1 ×, O3 ×\nCPV 2: Increase the share of products manufactured in factories close to customers → O1 (×), O2 ×, O3 ×\nCPV 3: Integrate industrial processes into automated production lines → O2 ×, O3 ×\nCPV 4: Centralize domestic orders in the new finished goods warehouse in Lyon → O2 ×, O3 ×\nCPV 5: Track all orders in real time with warehouse management software → O2 (×), O3 ×\nCPV 6: Predict customer orders with a reference forecasting program → O2 (×), O3 ×, O4 ×\nCPV 7: Identify all products with barcodes → O2 (×), O3 ×\nCPV 8: Equip forklift trucks with video reading devices → O2 (×), O3 ×\nJustification: the liaison team serves safety and deadlines (“essential to ensuring that these deadlines are met and to preventing accidents”); closer factories, automation and the Lyon warehouse are introduced “to achieve these objectives”, i.e. delivery time and deadlines; software, barcodes and forklifts improve tracking and reduce errors; forecasting is the only CPV linked to raw material costs.\nConsistency test: no empty row and no empty column, but O1 and O4 each depend on a single clearly stated CPV and O3 is linked to all of them.",
+    "keyPoints": [
+      "Double-entry table: objectives in columns, CPVs in rows",
+      "4 objectives: safety, delivery times, compliance with deadlines, raw material costs",
+      "8 CPVs: team, closer factories, automation, Lyon warehouse, software, forecasting, barcodes, forklifts",
+      "Liaison team → safety and deadlines",
+      "Closer factories / automation / warehouse → delivery times and deadlines",
+      "Forecasting → raw material costs (and deadlines)",
+      "Software / barcodes / forklifts → deadlines (fewer errors, tracking)"
+    ],
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q2"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Put the objectives in the columns and sharpen the wording",
+        "why": "An objective contains a verb, must be targetable and must be understood by everyone in the same way. The newsletter gives a target and a date for O2 and O3; for O1 and O4 they are missing.",
+        "table": {
+          "head": [
+            "",
+            "Objective (reformulated)",
+            "Target given"
+          ],
+          "rows": [
+            [
+              "O1",
+              "Ensure the chemical safety of deliveries",
+              "None"
+            ],
+            [
+              "O2",
+              "Reduce delivery times (domestic market)",
+              "80% in 7 days by April"
+            ],
+            [
+              "O3",
+              "Comply with negotiated deadlines",
+              "100% within six months"
+            ],
+            [
+              "O4",
+              "Reduce raw material costs",
+              "None"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Put the CPVs in the rows and check the links",
+        "why": "For each CPV, ask: which objective does the newsletter say it serves? × = explained in the newsletter, (×) = plausible, but not stated there. In the exam, simple crosses are enough.",
+        "table": {
+          "head": [
+            "",
+            "O1",
+            "O2",
+            "O3",
+            "O4"
+          ],
+          "rows": [
+            [
+              "CPV 1: Create a team to pass relevant information to transport providers in time",
+              "×",
+              "",
+              "×",
+              ""
+            ],
+            [
+              "CPV 2: Increase the share of products manufactured in factories close to customers",
+              "(×)",
+              "×",
+              "×",
+              ""
+            ],
+            [
+              "CPV 3: Integrate industrial processes into automated production lines",
+              "",
+              "×",
+              "×",
+              ""
+            ],
+            [
+              "CPV 4: Centralize domestic orders in the new finished goods warehouse in Lyon",
+              "",
+              "×",
+              "×",
+              ""
+            ],
+            [
+              "CPV 5: Track all orders in real time with warehouse management software",
+              "",
+              "(×)",
+              "×",
+              ""
+            ],
+            [
+              "CPV 6: Predict customer orders with a reference forecasting program",
+              "",
+              "(×)",
+              "×",
+              "×"
+            ],
+            [
+              "CPV 7: Identify all products with barcodes",
+              "",
+              "(×)",
+              "×",
+              ""
+            ],
+            [
+              "CPV 8: Equip forklift trucks with video reading devices",
+              "",
+              "(×)",
+              "×",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Justify the links with the text",
+        "lines": [
+          "CPV 1 → O1, O3: transport providers are essential for deadlines and for preventing accidents",
+          "CPV 2, 3, 4 → O2, O3: introduced “to achieve these objectives”",
+          "CPV 5 → O3: real-time tracking shows delays early enough to react",
+          "CPV 6 → O3, O4: containers are available on time; raw materials can be ordered at a lower cost",
+          "CPV 7, 8 → O3: fewer errors in order preparation"
+        ]
+      },
+      {
+        "title": "Consistency test",
+        "why": "Look for empty rows (useless CPV), empty columns (objective without a lever) and columns that are too full or too thin.",
+        "lines": [
+          "No empty row, no empty column",
+          "O1 and O4: only one clearly stated CPV each",
+          "O3: all eight CPVs; O2 has almost the same profile"
+        ],
+        "result": "The grid is formally complete but unbalanced – this is the starting point for question 3"
+      }
+    ],
+    "pitfalls": [
+      "Swapping rows and columns or mixing objectives and CPVs in the same list.",
+      "Putting a cross everywhere: a grid without selection does not help to set priorities.",
+      "Inventing links the newsletter does not mention without marking them as your own assumption.",
+      "Using a different classification from your answer to question 1."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p7-05",
+    "lecture": "s34",
+    "difficulty": 3,
+    "verb": "explain",
+    "topic": "Critical assessment of an O/CPV framework",
+    "prompt": "What criticisms and/or questions does this O/CPV framework, which you have developed based on information from the company newsletter, inspire you? What improvements can you suggest? (4 points)",
+    "modelAnswer": "Criticisms of the objectives: (1) Incomplete: “exceptional customer service” is called the goal that drives the company, but customer satisfaction is not an objective; there is also no profitability objective, although the warehouse, automation, software and the new team are expensive. (2) Not all targetable: safety (O1) and raw material costs (O4) have no target and no date. (3) O2 and O3 overlap: they are served by almost the same CPVs – are they really two objectives? (4) Possible conflict: faster deliveries (O2) can endanger safety (O1).\nCriticisms of the CPVs and links: (5) Unbalanced grid: O1 and O4 depend on only one clearly stated CPV, while O3 is linked to all eight. Safety is the most critical risk for a chemical company but has the weakest support. (6) The CPVs are mostly technical projects and investments; people are missing (training of pickers, drivers and the new team). Barcodes and forklift readers are really one CPV. (7) The figures are inconsistent: 16% and 40% refer to orders, the 80% target to tonnage; and on-time delivery is said to “rise” from 98.6% to 94%.\nImprovements: add customer satisfaction and a financial objective (e.g. ROCE or logistics cost per ton); set targets and dates for O1 and O4; add safety CPVs (train staff and transport providers, select and audit carriers) and a purchasing CPV (renegotiate supplier contracts); merge CPV 7 and 8; define one unit of measurement for delivery times; show the strength or direction of the links with +/− instead of crosses.",
+    "keyPoints": [
+      "Missing objectives: customer satisfaction/service quality, profitability or return on the investments",
+      "O1 and O4 without target or date",
+      "O2 and O3 overlap; conflict between speed and safety",
+      "Unbalanced: O1 and O4 with only one CPV, O3 with all CPVs",
+      "CPVs are technical projects, human levers (training) missing; barcodes and forklifts redundant",
+      "Improvements matching the criticisms: add objectives/targets, add safety and purchasing CPVs, merge CPVs"
+    ],
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q3"
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Criticism → improvement",
+          "intro": "Strongest structure for 4 points: give each criticism its **own improvement**. About four well-argued pairs are enough.",
+          "items": [
+            {
+              "label": "Missing objectives",
+              "points": [
+                "“Exceptional customer service” is the declared goal, yet **customer satisfaction** is not in the grid.",
+                "No **financial** objective although warehouse, automation, software and team are expensive."
+              ],
+              "pros": [
+                "Add customer satisfaction and a profitability objective, e.g. logistics cost per ton or ROCE."
+              ]
+            },
+            {
+              "label": "Objectives not targetable",
+              "points": [
+                "Safety (O1) and raw material costs (O4) have **no target and no date**. Progress cannot be measured."
+              ],
+              "pros": [
+                "E.g. “zero transport accidents in 2025”, “raw material costs −5% by December”."
+              ]
+            },
+            {
+              "label": "O1 and O4 too thin",
+              "points": [
+                "Each depends on only **one** clearly stated CPV. For a chemical company, safety is the most critical risk but has the weakest support."
+              ],
+              "pros": [
+                "Add CPVs: train staff and drivers, select and audit carriers; renegotiate supplier contracts."
+              ]
+            },
+            {
+              "label": "O2 and O3 overlap",
+              "points": [
+                "Nearly the same CPVs serve both. Are they really two objectives?"
+              ],
+              "pros": [
+                "Merge them, or separate them clearly: **speed** (O2) vs **reliability** of the promise (O3)."
+              ]
+            },
+            {
+              "label": "Conflict speed ↔ safety",
+              "points": [
+                "Time pressure can increase handling and transport accidents. Crosses do not show **negative** effects."
+              ],
+              "pros": [
+                "Use + and − instead of crosses; make safety a condition for faster delivery."
+              ]
+            },
+            {
+              "label": "CPVs one-sided",
+              "points": [
+                "Almost only technical projects; **people** are missing. Barcodes and forklift readers are really one lever."
+              ],
+              "pros": [
+                "Add training and involvement of pickers; merge CPV 7 and 8."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Questions about the data",
+          "items": [
+            {
+              "label": "Orders or tonnage?",
+              "points": [
+                "16% and 40% refer to **orders**, the 80% target to **tonnage**. The progress is not comparable."
+              ]
+            },
+            {
+              "label": "“Rises” to 94%?",
+              "points": [
+                "On-time delivery falls from 98.6% (7 days) to **94%** (14 days). The 14-day category needs the most attention."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The grid has no empty rows or columns, but it describes a logistics project more than the performance of the company: customers, profitability, safety levers and people are under-represented.",
+      "note": "Suggested solution based on the course material – there is no official answer key for this exam. Other criticisms are acceptable if they refer to your own grid."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p7-06",
+    "lecture": "s34",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Lead and lag indicators for a CPV",
+    "prompt": "Propose one lead indicator and one lag indicator to monitor the critical performance variable “Manufacture products in closer factories”. Justify your answers (3 points)",
+    "modelAnswer": "Lag (result) indicator: share of the domestic tonnage manufactured in a factory less than, for example, 200 km from the customer (in %, monthly). Justification: it directly measures the expected result of this CPV, i.e. whether products are really made closer to customers. It is valid, reliable (production and delivery data) and easy to compute.\nLead (action) indicator: number of product lines transferred to and qualified in closer factories compared with the plan (in %). Justification: it measures the means used. If transfers fall behind, the share of nearby production will not increase in the following months, so managers can react early (release budget, recruit, speed up the qualification).\nTogether: the lead indicator shows whether the action plan is progressing, the lag indicator whether it has produced the result. Delivery time is not a good lag indicator here: it measures the objective “reduce delivery times”, which also depends on the other CPVs.",
+    "keyPoints": [
+      "Lag indicator = result of the CPV itself, e.g. % of tonnage produced within x km of the customer",
+      "Lead indicator = means/levers, e.g. % of planned product lines transferred to closer factories",
+      "Justification of lag: directly captures the expected result",
+      "Justification of lead: early signal, allows corrective action before the result is visible"
+    ],
+    "case": "chemical-labs",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q4"
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "From the means to the result",
+          "items": [
+            {
+              "label": "Lead indicator (action)",
+              "tag": "means",
+              "points": [
+                "**Product lines transferred** to and qualified in closer factories, in % of the plan.",
+                "Why: it measures the **lever**. A delay here announces that the result will be missed, while there is still time to react."
+              ]
+            },
+            {
+              "label": "Lag indicator (result)",
+              "tag": "result",
+              "tone": "good",
+              "points": [
+                "**Share of domestic tonnage manufactured less than 200 km from the customer** (in %, monthly).",
+                "Why: it directly measures what the CPV should achieve – production that is really closer."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Check the quality of the indicators",
+          "items": [
+            {
+              "label": "Valid",
+              "points": [
+                "Both refer to the **CPV**, not to an objective."
+              ]
+            },
+            {
+              "label": "Reliable",
+              "points": [
+                "Production and delivery data are recorded; the distance limit must be defined once and kept."
+              ]
+            },
+            {
+              "label": "Easy to implement",
+              "points": [
+                "Monthly, at low cost, easy to read as a percentage with a target."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The lead indicator shows whether the plan is progressing, the lag indicator whether it has worked. You need both.",
+      "note": "Suggested solution based on the course material – there is no official answer key for this exam. Alternatives – lag: average distance between factory and customer; lead: share of the relocation budget spent, or capacity installed in closer factories. Typical mistake: delivery time as lag indicator – it measures objective O2 and also depends on the other CPVs."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p7-07",
+    "lecture": "s34",
+    "difficulty": 3,
+    "verb": "explain",
+    "topic": "Relevance of an indicator for its users",
+    "prompt": "Assess the relevance of the information communicated to transport providers: First, specify under which condition the index would be considered relevant for transport providers in this context. Then, provide one argument supporting the relevance of the transport risk index for transport providers. Next, develop three distinct critiques questioning the relevance of this index for transport providers. Finally, suggest two possible improvements to enhance the relevance of the index for transport providers. (6 points)",
+    "modelAnswer": "Condition: an indicator is relevant if it is adapted to its intended use. Here the users are the transport providers and the use is to make deliveries safer. The index is relevant if it helps them to take the right decisions in time: choice of vehicle, loading, handling, route and behaviour in an emergency.\nArgument in favour: the index condenses several risk factors (flammability, toxicity, corrosivity, container strength, volume) into one level, shown on every container by a simple colour code. A driver or loader sees at a glance which containers need special care, without any chemical knowledge.\nCritique 1 – the aggregate hides the type of danger: a flammable, a toxic and a corrosive product can have the same index but require different vehicles, protective equipment and emergency measures. Factors can also offset each other, e.g. high toxicity and a strong container.\nCritique 2 – the classes are too broad and give no instruction: an index of 2.1 and one of 6 are both “moderate”. The label does not say what to do differently at each level.\nCritique 3 – it does not match the transport situation: the index is calculated internally per product, without the transport providers. Distance, route, temperature and products loaded together are missing. In addition, the label is only seen on the container at loading, too late to choose the most suitable vehicle.\nImprovement 1: show the main hazard next to the overall level (flammable / toxic / corrosive, with sub-scores) and add a concrete instruction per level, e.g. type of vehicle, load securing, protective equipment.\nImprovement 2: develop the index together with the transport providers, include transport factors and send it digitally with the order before pick-up, so that the vehicle can be planned.",
+    "keyPoints": [
+      "Condition: relevant = adapted to the intended use, i.e. helps transport providers decide (vehicle, handling, route) to make deliveries safer",
+      "For: simple, synthetic, visible colour code on each container",
+      "Critique: aggregation hides the type of hazard (flammable/toxic/corrosive)",
+      "Critique: broad classes/thresholds without instructions for action",
+      "Critique: designed internally, transport factors missing, information arrives too late",
+      "Improvement: show type of hazard with instructions per level",
+      "Improvement: co-design with transport providers and send the information before pick-up"
+    ],
+    "case": "chemical-labs-index",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "Final exam AF01 Management Control, 19 December 2025",
+        "ref": "Exercise 2 – Q5"
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "1 · Condition and argument in favour",
+          "items": [
+            {
+              "label": "When is the index relevant?",
+              "tag": "condition",
+              "points": [
+                "Relevance = **adapted to the intended use**. Users: transport providers. Use: safer deliveries.",
+                "So it must help them **decide in time**: vehicle, loading, handling, route, emergency measures."
+              ]
+            },
+            {
+              "label": "Simple signal on every container",
+              "tag": "for",
+              "tone": "good",
+              "points": [
+                "Five risk factors are condensed into **one level** with a colour code.",
+                "A driver sees at a glance which containers need special care, without chemical knowledge."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "2 · Three distinct critiques",
+          "items": [
+            {
+              "label": "Type of danger hidden",
+              "tone": "bad",
+              "points": [
+                "Flammable, toxic and corrosive products can have the **same index** but need different vehicles, equipment and emergency measures.",
+                "Factors can offset each other: high toxicity + strong container = “moderate”."
+              ]
+            },
+            {
+              "label": "Classes too broad, no instruction",
+              "tone": "bad",
+              "points": [
+                "2.1 and 6 are both “moderate”, although the risk differs widely.",
+                "The label does not say **what to do** at each level."
+              ]
+            },
+            {
+              "label": "Does not fit the transport situation",
+              "tone": "bad",
+              "points": [
+                "Calculated **internally** per product: distance, route, temperature and products loaded together are missing.",
+                "Visible only on the container at loading – **too late** to choose the vehicle."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "3 · Two improvements",
+          "items": [
+            {
+              "label": "Show the hazard and the action",
+              "tone": "good",
+              "points": [
+                "Main hazard (flammable / toxic / corrosive) with sub-scores next to the overall level.",
+                "One instruction per level: vehicle type, load securing, protective equipment."
+              ]
+            },
+            {
+              "label": "Co-design and inform earlier",
+              "tone": "good",
+              "points": [
+                "Define factors and thresholds **with the transport providers**, including transport conditions.",
+                "Send the index digitally with the order, **before pick-up**."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "The index is a good warning signal, but it does not yet support the decision transport providers have to take: which vehicle and which precautions for which product.",
+      "note": "Suggested solution based on the course material – there is no official answer key for this exam. Stay with relevance (use by the transport providers). Pure reliability arguments, e.g. measurement errors, only count if you explain the effect on their decisions."
+    }
+  }
+]
