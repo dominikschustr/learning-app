@@ -1,4 +1,5 @@
 import { inOwnSet, type Question } from "./schema";
+import { withWholeTables } from "./tables";
 import { isDue, itemStatus, weakness, type ItemState } from "./srs";
 import { itemKey, shuffle } from "./utils";
 
@@ -79,17 +80,17 @@ export function buildQueue(opts: {
         // (Teilfragen eines Falls bleiben auch gemischt zusammen)
         const byId = new Map((opts.papers ?? []).map((q) => [q.id, q]));
         const qs = unique(opts.ids.flatMap((id) => byId.get(id) ?? []));
-        return opts.random ? groupCases(shuffle(qs), qs) : qs;
+        return withWholeTables(opts.random ? groupCases(shuffle(qs), qs) : qs, opts.papers ?? []);
       }
       // alle Aufgaben der Probeklausuren zu diesem Kapitel, in Klausurreihenfolge (Teilfragen a, b bleiben zusammen)
       const qs = (opts.papers ?? []).filter((q) => !opts.lecture || q.lecture === opts.lecture);
-      return opts.random ? groupCases(shuffle(qs), qs) : qs;
+      return withWholeTables(opts.random ? groupCases(shuffle(qs), qs) : qs, opts.papers ?? []);
     }
     case "pick": {
       // aus der Fehleranalyse: genau diese Fragen (Übungsfragen und Klausuraufgaben), Teilfragen eines Falls zusammen
       const byId = new Map(unique([...opts.questions, ...(opts.papers ?? [])]).map((q) => [q.id, q]));
       const qs = unique((opts.ids ?? []).flatMap((id) => byId.get(id) ?? []));
-      return groupCases(opts.random ? shuffle(qs) : qs, qs);
+      return withWholeTables(groupCases(opts.random ? shuffle(qs) : qs, qs), [...byId.values()]);
     }
     case "marked":
     case "others": {

@@ -16,12 +16,13 @@ import type { Question, SubjectContent } from "@/lib/schema";
 import type { RenderedFormula } from "@/lib/tex";
 import { gradeMC, gradeTF, shortPassed, toggleOption, type MCResult } from "@/lib/scoring";
 import { markKey, useApp, useHydrated, type AttemptDetail, type ShortGrade } from "@/lib/store";
-import { announce, celebrate } from "@/lib/toast";
+import { isMC, tableKey, tableRange } from "@/lib/tables";
+import { announce, announceAll, celebrate } from "@/lib/toast";
 import { refreshNow } from "@/lib/useNow";
 import { cn, pct } from "@/lib/utils";
 import { FormulaDrawer, sideBySide } from "./FormulaDrawer";
 import { MarkButton, MarkNote } from "./MarkButton";
-import { Explanation, MCView, ShortInput, ShortResult, TFView, useCaseOf } from "./Questions";
+import { ChoiceTable, Explanation, MCView, ShortInput, ShortResult, TFView, useCaseOf } from "./Questions";
 import { SessionBar, XpFloat } from "./SessionBar";
 import { SessionOverview } from "./SessionOverview";
 import { Button, ButtonLink, Skeleton } from "./ui";
@@ -37,8 +38,10 @@ type Snap = {
   shortGrade: ShortGrade | null;
   revealed: boolean;
   wasCorrect: boolean;
+  /** Ankreuztabelle: gewählte Antwort je Frage */
+  table: Record<string, string[]>;
 };
-const BLANK: Snap = { selected: [], tf: null, text: "", mc: null, shortGrade: null, revealed: false, wasCorrect: false };
+const BLANK: Snap = { selected: [], tf: null, text: "", mc: null, shortGrade: null, revealed: false, wasCorrect: false, table: {} };
 
 /** Titel und Hinweis, wenn eine Session leer ist */
 const EMPTY: Partial<Record<PracticeMode, [string, string]>> = {
@@ -196,6 +199,7 @@ function Session({
   const [text, setText] = useState("");
   const [mc, setMc] = useState<MCResult | null>(null);
   const [shortGrade, setShortGrade] = useState<ShortGrade | null>(null);
+  const [table, setTable] = useState<Record<string, string[]>>({});
   const [pending, setPending] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [wasCorrect, setWasCorrect] = useState(false);
@@ -212,6 +216,10 @@ function Session({
 
   const entry = queue[index];
   const done = index >= queue.length;
+  // Zuordnungsaufgaben („Objective oder CPV?“) stehen zusammen in einer Tabelle; index zeigt dann auf ihre erste Zeile
+  const range = tableRange(queue.map((e) => e.q), index);
+  const isTable = !!range;
+  const last = range ? range.end : index;
 
   // Antwortdauer fürs Versuchs-Log: ab Anzeige der Frage bis zum Abschicken (ohne Wartezeit auf die KI-Bewertung)
   const shownAt = useRef(0);
@@ -254,7 +262,9 @@ function Session({
       if (!correct && !retry) {
         // Falsche Frage kommt in dieser Session noch einmal
         setQueue((qs) => {
-          const at = Math.min(qs.length, index + 3);
+          let at = Math.min(qs.length, index + 3);
+          // nicht mitten in eine Ankreuztabelle schieben
+          while (at < qs.length && tableKey(qs[at].q) && tableKey(qs[at].q) === tableKey(qs[at - 1].q)) at++;
           return [...qs.slice(0, at), { q, order: optionOrder(q), retry: true }, ...qs.slice(at)];
         });
       }
@@ -262,8 +272,56 @@ function Session({
     [entry, combo, answer, subject.id, index],
   );
 
+  /** Ankreuztabelle auswerten: jede Zeile zählt als eigene Frage; Fehler lassen sich am Ende der Session wiederholen. */
+  const finishTable = useCallback(() => {
+    const rows = queue.slice(index, last + 1);
+    if (!rows.every((e) => table[e.q.id]?.length)) return;
+    const ms = Math.round((Date.now() - shownAt.current) / rows.length);
+    let run = combo;
+    let best = bestCombo;
+    let xpSum = 0;
+    let boosted = false;
+    const graded = rows.map((e) => ({ e, sel: table[e.q.id], correct: isMC(e.q) && gradeMC(e.q, table[e.q.id]).correct }));
+    const events = graded.map(({ e, sel, correct }) => {
+      run = correct ? run + 1 : 0;
+      best = Math.max(best, run);
+      const event = answer({
+        subjectId: subject.id,
+        itemId: e.q.id,
+        correct,
+        xp: answerXp({ correct, difficulty: e.q.difficulty, combo: run }),
+        combo: run,
+        srs: true,
+        detail: { m: "practice", ...(shownAt.current && ms > 0 ? { ms } : {}), sel },
+      });
+      xpSum += event.xp;
+      boosted ||= !!event.boosted;
+      return event;
+    });
+    const allRight = graded.every((g) => g.correct);
+    funAnswer({ correct: allRight, combo: run });
+    announceAll(events);
+    refreshNow();
+    setCombo(run);
+    setBestCombo(best);
+    setSessionXp((s) => s + xpSum);
+    setLastXp((l) => ({ amount: xpSum, n: l.n + 1, boosted }));
+    setWasCorrect(allRight);
+    setRevealed(true);
+    setRestored(false);
+    const unskipped = rows.filter((e) => skippedEntries.current.delete(e)).length;
+    if (unskipped) setSkipped((n) => n - unskipped);
+    setResults((r) => {
+      const next = new Map(r);
+      for (const g of graded) next.set(g.e, g.correct);
+      return next;
+    });
+    setOutcomes((o) => [...o, ...graded.map((g) => ({ q: g.e.q, correct: g.correct }))]);
+  }, [queue, index, last, table, combo, bestCombo, answer, subject.id]);
+
   const check = useCallback(async () => {
     if (!entry || revealed) return;
+    if (isTable) return finishTable();
     const q = entry.q;
     if (q.type === "mc") {
       if (!selected.length) return;
@@ -283,7 +341,7 @@ function Session({
         setRevealed(true); // Selbstbewertung anzeigen
       }
     }
-  }, [entry, revealed, selected, finish, pending, text, caseOf]);
+  }, [entry, revealed, isTable, finishTable, selected, finish, pending, text, caseOf]);
 
   const pickTf = useCallback(
     (v: boolean) => {
@@ -297,38 +355,38 @@ function Session({
   /** Zu einer anderen Frage wechseln: Stand der aktuellen merken, den der Zielfrage (falls schon besucht) laden. */
   const go = useCallback(
     (to: number) => {
-      if (entry) snaps.current.set(entry, { selected, tf, text, mc, shortGrade, revealed, wasCorrect });
+      if (entry) snaps.current.set(entry, { selected, tf, text, mc, shortGrade, revealed, wasCorrect, table });
       const snap = (queue[to] && snaps.current.get(queue[to])) || BLANK;
       setDir(to < index ? -1 : 1);
       setIndex(to);
       setSelected(snap.selected);
       setTf(snap.tf);
       setText(snap.text);
+      setTable(snap.table);
       setMc(snap.mc);
       setShortGrade(snap.shortGrade);
       setRevealed(snap.revealed);
       setWasCorrect(snap.wasCorrect);
       setRestored(snap !== BLANK);
     },
-    [entry, queue, index, selected, tf, text, mc, shortGrade, revealed, wasCorrect],
+    [entry, queue, index, selected, tf, text, mc, shortGrade, revealed, wasCorrect, table],
   );
-  const next = useCallback(() => go(index + 1), [go, index]);
+  const next = useCallback(() => go(last + 1), [go, last]);
   const back = useCallback(() => {
-    if (index > 0 && !pending) go(index - 1);
-  }, [go, index, pending]);
+    if (index > 0 && !pending) go(tableRange(queue.map((e) => e.q), index - 1)?.start ?? index - 1);
+  }, [go, index, pending, queue]);
 
   const canContinue = revealed && (entry?.q.type !== "short" || !!shortGrade);
 
   /** Frage auslassen: zählt weder als richtig noch als falsch, Lernstand bleibt unverändert. */
   const skip = useCallback(() => {
     if (!entry || revealed || pending) return;
-    if (!skippedEntries.current.has(entry)) {
-      skippedEntries.current.add(entry);
-      setSkipped((n) => n + 1);
-    }
+    const fresh = queue.slice(index, last + 1).filter((e) => !skippedEntries.current.has(e));
+    for (const e of fresh) skippedEntries.current.add(e);
+    if (fresh.length) setSkipped((n) => n + fresh.length);
     setCombo(0);
     next();
-  }, [entry, revealed, pending, next]);
+  }, [entry, revealed, pending, next, queue, index, last]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -348,6 +406,8 @@ function Session({
       }
       // Ergebnisfelder von Rechenaufgaben: Enter prüft, Buchstaben sind Eingabe
       if (e.metaKey || e.ctrlKey || e.altKey || inText || tag === "INPUT") return;
+      // Ankreuztabelle: Markieren und Ankreuzen gehen nur je Zeile
+      if (isTable && (e.key === "m" || /^[0-9]$/.test(e.key))) return;
       if (e.key === "m") {
         void toggleQuestionMark(markKey("q", subject.id, entry.q.id));
         return;
@@ -376,7 +436,7 @@ function Session({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [entry, revealed, canContinue, next, back, check, pickTf, subject.id, skip, formulasOpen, overviewOpen]);
+  }, [entry, revealed, canContinue, next, back, check, pickTf, subject.id, skip, formulasOpen, overviewOpen, isTable]);
 
   if (retryMode) {
     return <Session content={content} formulas={formulas} mode={mode} onRestart={onRestart} only={retryMode} />;
@@ -445,6 +505,8 @@ function Session({
   }
 
   const q = entry.q;
+  const tableRows = isTable ? queue.slice(index, last + 1).map((e) => e.q).filter(isMC) : [];
+  const tableFilled = tableRows.filter((x) => table[x.id]?.length).length;
   const lectureTitle = subject.lectures.find((l) => l.id === q.lecture)?.title;
 
   return (
@@ -481,7 +543,7 @@ function Session({
             aria-label={`Aufgabe ${index + 1} von ${queue.length} – Übersicht über den Durchgang öffnen`}
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold tabular-nums text-muted transition hover:bg-surface-2 hover:text-ink"
           >
-            <ListChecks className="size-4" /> {index + 1} / {queue.length}
+            <ListChecks className="size-4" /> {last > index ? `${index + 1}–${last + 1}` : index + 1} / {queue.length}
           </button>
           {formulas.length > 0 && (
             <button
@@ -493,7 +555,7 @@ function Session({
               <Sigma className="size-4" /> Formeln
             </button>
           )}
-          <MarkButton kind="q" subjectId={subject.id} id={q.id} shortcut="M" />
+          {!isTable && <MarkButton kind="q" subjectId={subject.id} id={q.id} shortcut="M" />}
         </span>
       </div>
 
@@ -517,10 +579,37 @@ function Session({
               <RotateCcw className="size-3" /> Zweiter Versuch
             </span>
           )}
-          <MarkNote subjectId={subject.id} id={q.id} className={cn("mb-3", entry.retry && "ml-2")} />
+          {!isTable && <MarkNote subjectId={subject.id} id={q.id} className={cn("mb-3", entry.retry && "ml-2")} />}
           <XpFloat amount={lastXp.amount} boosted={lastXp.boosted} trigger={revealed && !restored ? lastXp.n : 0} />
 
-          {q.type === "mc" && (
+          {isTable && (
+            <>
+              <ChoiceTable
+                questions={tableRows}
+                selected={(x) => table[x.id] ?? []}
+                onToggle={(x, id) => setTable((t) => ({ ...t, [x.id]: toggleOption(x, t[x.id] ?? [], id) }))}
+                revealed={revealed}
+                context={caseOf(q)}
+                rowExtra={(x) => (
+                  <span className="-ml-2 mt-1 flex flex-wrap items-center gap-2">
+                    <MarkButton kind="q" subjectId={subject.id} id={x.id} label={false} />
+                    <MarkNote subjectId={subject.id} id={x.id} />
+                  </span>
+                )}
+              />
+              {revealed && (
+                <p
+                  className={cn(
+                    "mt-4 rounded-2xl border p-4 font-semibold",
+                    wasCorrect ? "border-good/30 bg-good-soft text-good" : "border-bad/30 bg-bad-soft text-bad",
+                  )}
+                >
+                  {tableRows.filter((x) => gradeMC(x, table[x.id] ?? []).correct).length} von {tableRows.length} richtig zugeordnet
+                </p>
+              )}
+            </>
+          )}
+          {!isTable && q.type === "mc" && (
             <MCView
               q={q}
               order={entry.order}
@@ -585,10 +674,10 @@ function Session({
         ) : q.type === "tf" || (q.type === "short" && revealed) ? null : (
           <Button
             onClick={() => void check()}
-            disabled={(q.type === "mc" && !selected.length) || (q.type === "short" && (pending || revealed || !text.trim()))}
+            disabled={(isTable ? tableFilled < tableRows.length : q.type === "mc" && !selected.length) || (q.type === "short" && (pending || revealed || !text.trim()))}
             className="min-w-40 shadow-soft"
           >
-            {q.type === "short" && !q.results.length ? "Bewerten" : "Prüfen"}
+            {q.type === "short" && !q.results.length ? "Bewerten" : isTable ? `Prüfen · ${tableFilled}/${tableRows.length}` : "Prüfen"}
           </Button>
         )}
       </div>

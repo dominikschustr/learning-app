@@ -8,6 +8,7 @@ import { paperItems, type Paper, type Question, type Subject, type SubjectConten
 import { itemStatus, type ItemStatus } from "@/lib/srs";
 import { highlightedIn, useHighlightIndex, whoText } from "@/lib/highlights";
 import { markKey, useApp } from "@/lib/store";
+import { tableRange } from "@/lib/tables";
 import { ADD_MARKED, exerciseSlot, markedExercises, shortTopic } from "@/lib/tasksets";
 import { cn, itemKey } from "@/lib/utils";
 import { MarkButton } from "./MarkButton";
@@ -25,7 +26,18 @@ export type Row = {
   section: string;
   topic: string;
   points: number;
+  /** Ankreuztabelle („Objective oder CPV?“): alle Fragen der Tabelle, die hier in einer Zeile stehen (q = erste) */
+  all?: Question[];
 };
+
+const questionsOf = (r: Row): Question[] => r.all ?? [r.q];
+/** ids aller Fragen hinter diesen Zeilen, jede einmal */
+export const idsOf = (rows: Row[]): string[] => [...new Set(rows.flatMap(questionsOf).map((q) => q.id))];
+
+/** Gemeinsamer Stand mehrerer Fragen: falsch, sobald eine falsch ist; offen, solange eine offen ist. */
+function statusOf(all: ItemStatus[]): ItemStatus {
+  return (["wrong", "new", "recovered"] as const).find((s) => all.includes(s)) ?? "first";
+}
 
 export type Group = { id: string; eyebrow: string; title: string; extra: boolean; rows: Row[] };
 
@@ -57,14 +69,24 @@ const code = (title: string) => title.split(" · ")[0];
 
 /** Zeilen einer Klausur: jede Teilaufgabe einzeln, mit Position, Thema und Punkten. */
 export function rowsOf(paper: Paper, byId: Map<string, Question>): Row[] {
-  return paperItems(paper).flatMap((i) => {
-    const q = byId.get(i.q);
-    if (!q) return [];
+  const items = paperItems(paper).filter((i) => byId.has(i.q));
+  const qs = items.map((i) => byId.get(i.q));
+  return items.flatMap((i, n) => {
+    const q = qs[n]!;
+    // Ankreuztabelle: eine Zeile für alle Aussagen
+    const table = tableRange(qs, n);
+    if (table && table.start !== n) return [];
     const part = paper.parts[i.part];
     const section = part.sections[i.section].title;
-    const slot = slotLabel({ part: i.part, partTitle: part.title, instructions: "", section: "", letter: i.letter, points: i.points });
+    const slot = slotLabel({ part: i.part, partTitle: part.title, instructions: "", section: "", letter: table ? "" : i.letter, points: i.points });
     // Thema: eigenes Feld der Frage, sonst Aufgabentitel bzw. Thema des Klausurteils
     const topic = q.topic || section || part.title.split(/\s[–:-]\s/).slice(1).join(" – ") || part.title;
+    if (table) {
+      const rows = items.slice(table.start, table.end + 1);
+      const all = qs.slice(table.start, table.end + 1).flatMap((x) => x ?? []);
+      const points = rows.reduce((s, r) => s + r.points, 0);
+      return [{ key: `${paper.id}:${q.id}`, q, slot, section: "", topic: `${topic} – ${all.length} Aussagen in einer Tabelle`, points, all }];
+    }
     return [{ key: `${paper.id}:${q.id}`, q, slot, section, topic, points: i.points }];
   });
 }
@@ -191,7 +213,7 @@ export function TaskBrowser({
   const addGroup = addable?.on && addable.group.rows.length ? addable.group : null;
   const groups = useMemo(() => (addGroup ? [addGroup, ...baseGroups] : baseGroups), [addGroup, baseGroups]);
 
-  const byId = useMemo(() => new Map(groups.flatMap((g) => g.rows).map((r) => [r.q.id, r.q])), [groups]);
+  const byId = useMemo(() => new Map(groups.flatMap((g) => g.rows).flatMap(questionsOf).map((q) => [q.id, q])), [groups]);
   const setType = (t: TypeFilter | "all") => {
     // Auswahl auf den neuen Fragetyp beschränken, damit keine unsichtbaren Aufgaben mitgeübt werden
     if (t !== "all") setSelected((cur) => cur.filter((id) => byId.get(id) && typeOf(byId.get(id)!) === t));
@@ -199,20 +221,21 @@ export function TaskBrowser({
   };
 
   const st = (q: Question) => itemStatus(items[itemKey(subject.id, q.id)]);
-  const passes = (r: Row) => {
-    if (chapter !== "all" && r.q.lecture !== chapter) return false;
-    if (type !== "all" && typeOf(r.q) !== type) return false;
-    const s = st(r.q);
+  const passes = (r: Row) => questionsOf(r).some((q) => passesQ(q));
+  const passesQ = (q: Question) => {
+    if (chapter !== "all" && q.lecture !== chapter) return false;
+    if (type !== "all" && typeOf(q) !== type) return false;
+    const s = st(q);
     if (status === "open") return s === "new";
     if (status === "done") return s !== "new";
     if (status === "wrong") return s === "wrong";
-    if (status === "marked") return highlightedBy(r.q).some((h) => h.me);
-    if (status === "others") return highlightedBy(r.q).some((h) => !h.me);
+    if (status === "marked") return highlightedBy(q).some((h) => h.me);
+    if (status === "others") return highlightedBy(q).some((h) => !h.me);
     return true;
   };
 
   // Gesamtstand über alle Aufgaben (jede Frage einmal, auch wenn sie in zwei Klausuren steht)
-  const allQs = [...new Map(groups.flatMap((g) => g.rows).map((r) => [r.q.id, r.q])).values()];
+  const allQs = [...new Map(groups.flatMap((g) => g.rows).flatMap(questionsOf).map((q) => [q.id, q])).values()];
   // Kacheln und Zähler beziehen sich auf den gewählten Fragetyp (z. B. nur MC-Fragen je Kapitel)
   const unique = type === "all" ? allQs : allQs.filter((q) => typeOf(q) === type);
   const doneCount = unique.filter((q) => st(q) !== "new").length;
@@ -251,7 +274,7 @@ export function TaskBrowser({
 
   const visible = groups.map((g) => ({ ...g, rows: g.rows.filter(passes) })).filter((g) => g.rows.length);
   // „Alle auswählen“ gilt für alles, was der aktuelle Filter zeigt (jede Frage einmal)
-  const visibleIds = [...new Set(visible.flatMap((g) => g.rows.map((r) => r.q.id)))];
+  const visibleIds = idsOf(visible.flatMap((g) => g.rows));
   const allVisible = visibleIds.length > 0 && visibleIds.every((id) => sel.has(id));
   const someVisible = !allVisible && visibleIds.some((id) => sel.has(id));
 
@@ -386,7 +409,7 @@ export function TaskBrowser({
 
       <div className="mt-6 space-y-6">
         {visible.map(({ id, eyebrow, title, extra, rows }) => {
-          const ids = [...new Set(rows.map((r) => r.q.id))];
+          const ids = idsOf(rows);
           const all = ids.every((id) => sel.has(id));
           const some = !all && ids.some((id) => sel.has(id));
           const done = ids.filter((id) => st(byId.get(id)!) !== "new").length;
@@ -474,7 +497,7 @@ export function TaskTable({
   const highlights = useHighlightIndex();
   const highlightedBy = (q: Question) => highlights.get(markKey("q", subjectId, q.id)) ?? [];
   const lectureOf = new Map(lectures.map((l) => [l.id, l.title]));
-  const ids = [...new Set(rows.map((r) => r.q.id))];
+  const ids = idsOf(rows);
   const all = ids.length > 0 && ids.every((id) => sel.has(id));
   const some = !all && ids.some((id) => sel.has(id));
   return (
@@ -496,15 +519,18 @@ export function TaskTable({
       </thead>
       <tbody>
         {rows.map((r) => {
-          const s = items[itemKey(subjectId, r.q.id)];
-          const status = STATUS[itemStatus(s)];
-          const on = sel.has(r.q.id);
+          const qs = questionsOf(r);
+          const rowIds = qs.map((q) => q.id);
+          const states = rowIds.map((id) => items[itemKey(subjectId, id)]);
+          const seen = Math.min(...states.map((s) => s?.seen ?? 0));
+          const status = STATUS[statusOf(states.map(itemStatus))];
+          const on = rowIds.every((id) => sel.has(id));
           const lecture = lectureOf.get(r.q.lecture) ?? r.q.lecture;
-          const who = highlightedBy(r.q);
+          const who = r.all ? [] : highlightedBy(r.q);
           return (
             <tr
               key={r.key}
-              onClick={() => toggle([r.q.id], !on)}
+              onClick={() => toggle(rowIds, !on)}
               className={cn(
                 "cursor-pointer border-b border-line/70 align-top transition last:border-0 hover:bg-surface-2/60",
                 r.q.extra && (r.q.original ? "bg-amber-50/50 dark:bg-amber-400/5" : "bg-indigo-50/50 dark:bg-indigo-400/5"),
@@ -512,7 +538,7 @@ export function TaskTable({
               )}
             >
               <td className="w-11 py-3 pl-3 sm:pl-4">
-                <Box checked={on} onClick={() => toggle([r.q.id], !on)} label={`${r.slot} auswählen`} />
+                <Box checked={on} onClick={() => toggle(rowIds, !on)} label={`${r.slot} auswählen`} />
               </td>
               <td className="w-[11rem] py-3 pr-3 max-sm:hidden">
                 <span className="block font-medium text-ink-2">{r.slot}</span>
@@ -530,7 +556,7 @@ export function TaskTable({
                   {TYPE_LABEL(r.q)}
                   <span className="sm:hidden">
                     {" · "}
-                    <StatusLabel color={status.color} label={status.label} seen={s?.seen ?? 0} />
+                    <StatusLabel color={status.color} label={status.label} seen={seen} />
                   </span>
                 </span>
                 {who.length > 0 && (
@@ -558,13 +584,13 @@ export function TaskTable({
                 </td>
               )}
               <td className="w-[9.5rem] py-3 pr-2 max-sm:hidden">
-                <StatusLabel color={status.color} label={status.label} seen={s?.seen ?? 0} />
+                <StatusLabel color={status.color} label={status.label} seen={seen} />
               </td>
               <td className="w-12 py-2 pr-3 text-right sm:w-[5.5rem]">
                 <span className="inline-flex items-center justify-end gap-0.5 max-sm:flex-col-reverse">
-                  <MarkButton kind="q" subjectId={subjectId} id={r.q.id} label={false} className="size-9" />
+                  {!r.all && <MarkButton kind="q" subjectId={subjectId} id={r.q.id} label={false} className="size-9" />}
                   <Link
-                    href={practiceHref([r.q.id])}
+                    href={practiceHref(rowIds)}
                     onClick={(e) => e.stopPropagation()}
                     title="Nur diese Aufgabe üben"
                     aria-label={`${r.slot} üben`}

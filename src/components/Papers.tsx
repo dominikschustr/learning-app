@@ -11,7 +11,7 @@ import { itemStatus } from "@/lib/srs";
 import { examScore, useApp, type ExamRecord } from "@/lib/store";
 import { cn, itemKey, pct } from "@/lib/utils";
 import { OriginalDownloads } from "./Originals";
-import { PaperTasks, rowsOf, SelectionBar, STATUS, TaskTable } from "./PaperTasks";
+import { PaperTasks, idsOf, rowsOf, SelectionBar, STATUS, TaskTable } from "./PaperTasks";
 import { Bar, Button, Chip } from "./ui";
 
 /** Punkte mit höchstens zwei Nachkommastellen, deutsch formatiert. */
@@ -284,7 +284,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
           const parts = partPoints(p);
           const max = parts.reduce((s, x) => s + x.points, 0);
           const rows = rowsOf(p, byId);
-          const ids = [...new Set(rows.map((r) => r.q.id))];
+          const ids = idsOf(rows);
           const doneQs = ids.filter((id) => st(byId.get(id)!) !== "new").length;
           const wrongQs = ids.filter((id) => st(byId.get(id)!) === "wrong").length;
           const readiness = paperReadiness(p, (id) => items[itemKey(subject.id, id)], subjectExams, now);

@@ -17,13 +17,14 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { chapterFormat, createExam, gradeExam, isAnswered, tableRun } from "@/lib/exam";
+import { chapterFormat, createExam, gradeExam, isAnswered } from "@/lib/exam";
 import { XP } from "@/lib/gamification";
 import { gradeShortAnswer, selfGrade } from "@/lib/grade";
 import { GRADE_MAX, toGrade } from "@/lib/readiness";
-import type { Case, Lecture, MCQuestion, Question, QuestionType, SubjectContent } from "@/lib/schema";
+import type { Case, Lecture, Question, QuestionType, SubjectContent } from "@/lib/schema";
 import { gradeMC, shortPassed, toggleOption } from "@/lib/scoring";
 import { examScore, questionCredit, useApp, useHydrated, type ActiveExam, type AnswerEvent, type ExamAnswer, type ExamRecord, type ShortGrade } from "@/lib/store";
+import { isMC, tableRun } from "@/lib/tables";
 import { announceAll, celebrate } from "@/lib/toast";
 import { cn, formatClock, pct } from "@/lib/utils";
 import { MarkButton, MarkNote } from "./MarkButton";
@@ -356,12 +357,13 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
         >
           {run && q && (
             <ChoiceTable
-              questions={run.ids.map((id) => byId.get(id)).filter((x): x is MCQuestion => x?.type === "mc")}
+              questions={run.ids.map((id) => byId.get(id)).filter(isMC)}
               selected={(x) => selectedOf(exam.answers[x.id])}
               onToggle={(x, id) =>
                 setExamAnswer(x.id, { kind: "mc", selected: toggleOption(x, selectedOf(exam.answers[x.id]), id) })
               }
               context={caseOf(q)}
+              stickyClass="top-[calc(8.9rem+env(safe-area-inset-top))]"
             />
           )}
           {!run && q?.type === "mc" && (
@@ -714,7 +716,7 @@ function TableReview({
   onlyWrong: boolean;
   context?: Case;
 }) {
-  const qs = ids.map((id) => byId.get(id)).filter((q): q is MCQuestion => q?.type === "mc");
+  const qs = ids.map((id) => byId.get(id)).filter(isMC);
   const shown = onlyWrong ? qs.filter((q) => record.results[q.id] === false) : qs;
   if (!shown.length) return null;
   const slot = slots.get(ids[0]);

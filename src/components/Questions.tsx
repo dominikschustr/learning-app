@@ -201,6 +201,7 @@ export function ChoiceTable({
   revealed,
   context,
   rowExtra,
+  stickyClass = "top-[calc(3.5rem+env(safe-area-inset-top))]",
 }: {
   questions: MCQuestion[];
   selected: (q: MCQuestion) => string[];
@@ -208,6 +209,8 @@ export function ChoiceTable({
   revealed?: boolean;
   context?: Case;
   rowExtra?: (q: MCQuestion) => React.ReactNode;
+  /** Abstand, in dem die Spaltentitel beim Scrollen stehen bleiben (Standard: unter der Kopfzeile der App) */
+  stickyClass?: string;
 }) {
   const first = questions[0];
   if (!first) return null;
@@ -225,10 +228,7 @@ export function ChoiceTable({
           </colgroup>
           {/* Spaltentitel bleiben beim Scrollen unter der Kopfzeile (in der Klausur: unter der Uhr) stehen */}
           <thead
-            className={cn(
-              "sticky z-10 text-xs sm:text-sm",
-              revealed ? "top-[calc(3.5rem+env(safe-area-inset-top))]" : "top-[calc(8.9rem+env(safe-area-inset-top))]",
-            )}
+            className={cn("sticky z-10 text-xs sm:text-sm", stickyClass)}
           >
             <tr>
               <th scope="col" className="rounded-tl-2xl bg-surface-2 px-3 py-2.5 font-semibold sm:px-4">Item</th>

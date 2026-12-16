@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getAllContent, loadAllContent, paperQuestions, practiceContent } from "@/lib/content";
-import { tableRun } from "@/lib/exam";
+import { buildQueue } from "@/lib/queue";
+import { tableRun } from "@/lib/tables";
 
 describe("Content", () => {
   it("alle Fächer (auch Entwürfe) sind gültig", () => {
@@ -115,6 +116,16 @@ describe("Management Control – Objective oder CPV", () => {
       return run ? [run.start] : [];
     }));
     expect(starts.size).toBe(tables);
+  });
+
+  it("beim Üben kommt zu einer Aussage immer die ganze Tabelle", () => {
+    const papers = paperQuestions(mc);
+    const queue = (ids: string[], random = false) =>
+      buildQueue({ mode: "papers", subjectId: "management-control", questions: [], items: {}, now: 0, papers, ids, random }).map((q) => q.id);
+    const table = Array.from({ length: 12 }, (_, i) => `mc-p8-o${String(i + 1).padStart(2, "0")}`);
+    expect(queue(["mc-p8-o05"])).toEqual(table);
+    expect(queue(["mc-p8-o05", "mc-p8-o02", "sa-p7-01"])).toEqual([...table, "sa-p7-01"]);
+    expect(queue(table, true)).toEqual(table);
   });
 
   it("andere Fragen bleiben einzeln", () => {
