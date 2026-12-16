@@ -118,10 +118,22 @@ describe("Management Control – Objective oder CPV", () => {
     expect(starts.size).toBe(tables);
   });
 
-  it.each(["p8", "p9"])("%s greift alle Kapitel auf und hat 20 Punkte", (id) => {
-    const items = paperItems(mc.papers.find((p) => p.id === id)!);
-    expect(new Set(items.map((i) => byId.get(i.q)!.lecture))).toEqual(new Set(mc.subject.lectures.map((l) => l.id)));
-    expect(items.reduce((s, i) => s + i.points, 0)).toBeCloseTo(20, 6);
+  it.each(["p8", "p9"])("%s greift in den MCQs und in den Exercises alle Kapitel auf und hat 30 Punkte", (id) => {
+    const paper = mc.papers.find((p) => p.id === id)!;
+    const items = paperItems(paper);
+    const chapters = (from: typeof items) => new Set(from.map((i) => byId.get(i.q)!.lecture));
+    const all = new Set(mc.subject.lectures.map((l) => l.id));
+    expect(paper.parts[0].title).toBe("MCQs");
+    // S3&4 steckt in den Tabellen, nicht in den MCQs
+    expect(chapters(items.filter((i) => i.part === 0))).toEqual(new Set([...all].filter((l) => l !== "s34")));
+    expect(chapters(items.filter((i) => i.part > 0))).toEqual(all);
+    expect(items.reduce((s, i) => s + i.points, 0)).toBeCloseTo(30, 6);
+  });
+
+  it("das Training hat zu jedem Kapitel eine Fallaufgabe mit gegliederter Lösung oder Lösungsweg", () => {
+    const set = mc.questions.filter((q) => q.tutorial);
+    expect(set.map((q) => q.lecture)).toEqual(mc.subject.lectures.map((l) => l.id));
+    for (const q of set) expect(q.type === "short" && (!!q.outline || q.steps.length > 0), q.id).toBe(true);
   });
 
   it("beim Üben kommt zu einer Aussage immer die ganze Tabelle", () => {

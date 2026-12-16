@@ -1373,5 +1373,313 @@
       "Using 5.0 kg instead of the actual 5.2 kg for the purchase price variance.",
       "Giving a cost increase a positive sign: more kg and a higher price per kg both reduce the margin."
     ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-04",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Control cycle: regulation and learning",
+    "prompt": "The control cycle fulfils two functions at the level of an entity. Name both functions and show with one example each how they appear in the emergency department. (2 points)",
+    "modelAnswer": "Regulation: the results are used to update action plans or targets. Example: in March the waiting time is 3.5 instead of 3.0 hours, so the head of department adds an evening shift in April. The model itself does not change: more staff should mean shorter waiting times.\nLearning: the results are used to question the performance model itself. Example: the analysis of 500 files shows that patients mainly wait for laboratory results. This cause was not in the model before. It becomes a new line of action with its own target.",
+    "keyPoints": [
+      "Regulation: results lead to updated action plans or targets",
+      "Example of regulation: evening shift after the target was missed",
+      "Learning: the performance model itself (dimensions, causal links) is questioned and updated",
+      "Example of learning: “time until the laboratory result” becomes a new line of action with a target"
+    ],
+    "case": "saint-aubin-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "From the missed target to a better model",
+          "items": [
+            {
+              "label": "Regulation",
+              "points": [
+                "Waiting time 3.5 h instead of 3.0 h → **evening shift** added in April.",
+                "The action plan changes, the model does not: more staff should mean less waiting."
+              ],
+              "tag": "correct the action"
+            },
+            {
+              "label": "Learning",
+              "points": [
+                "The shift does not help. 500 files show: patients wait for **laboratory results**.",
+                "The model changes: a new line of action with its own target."
+              ],
+              "tag": "question the model",
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Regulation asks: are we doing enough? Learning asks: are we working on the right causes?",
+      "note": "Own practice task, so this is a suggested solution. Typical mistake: calling every corrective action “learning”. It is only learning if the performance model changes."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-05",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Stakeholders and conflicting expectations",
+    "prompt": "Identify three stakeholders of the hospital and one expectation of each. Then describe one conflict between these expectations and explain what the management should do about it. (3 points)",
+    "modelAnswer": "Stakeholders: patients (short waiting times, a safe stay, good information); the region as the financing body (balanced budget by 2027); employees, e.g. nurses (more staff, predictable working hours).\nConflict: more nurses would shorten waiting times and relieve the teams, but they increase costs and make it harder to balance the budget.\nWhat to do: clarify the goals and set priorities (arbitration), because not all expectations can be fully met at the same time. The management decides, for example, that waiting time and safety come first and the budget is a limit that must be respected. It then looks for lines of action that serve several stakeholders, e.g. faster laboratory results (less waiting without more nurses) or joint purchasing of medicines (lower cost without loss of quality).",
+    "keyPoints": [
+      "Three stakeholders, e.g. patients, region, nurses/employees",
+      "One fitting expectation for each",
+      "A conflict, e.g. more staff (nurses, patients) vs balanced budget (region)",
+      "Clarify goals and set priorities (arbitration), then choose lines of action that serve several stakeholders"
+    ],
+    "case": "saint-aubin-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "1 · Stakeholders and expectations",
+          "items": [
+            {
+              "label": "Patients",
+              "points": [
+                "Short waiting times, a safe stay, good information."
+              ]
+            },
+            {
+              "label": "Region",
+              "points": [
+                "Balanced budget by 2027, because it finances the hospital."
+              ]
+            },
+            {
+              "label": "Nurses",
+              "points": [
+                "More staff and predictable working hours."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "2 · Conflict and solution",
+          "items": [
+            {
+              "label": "Conflict",
+              "points": [
+                "More nurses → less waiting and less pressure, but **higher costs** → budget at risk."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Set priorities",
+              "points": [
+                "The management clarifies the goals and decides which come first. This is **arbitration**."
+              ]
+            },
+            {
+              "label": "Find lines of action that serve several goals",
+              "points": [
+                "Faster laboratory results: less waiting without more nurses.",
+                "Joint purchasing of medicines: lower cost without loss of quality."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Goals come from the expectations of stakeholders. Where these conflict, the management has to decide.",
+      "note": "Own practice task, so this is a suggested solution. Other stakeholders are possible, e.g. families, doctors, partner hospitals or suppliers."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-06",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Evaluating a hospital on financial figures only",
+    "prompt": "Assess the proposal of the region to evaluate the hospital only on its annual result and the cost per patient. Give one advantage and two limitations, and apply them to the case. (2 points)",
+    "modelAnswer": "Advantage: the two figures are concise, inexpensive, relatively reliable (based on accounting data) and easy to compare with other hospitals financed by the region.\nLimitation 1 – partial view: the main goals of the hospital (short waiting times, few infections, satisfied patients) do not appear. The cost per patient could fall because patients are sent home too early, and the hospital would look better.\nLimitation 2 – no causes: a deficit does not show why it occurred or what to do. The slow laboratory, for example, would never have been discovered with these two figures.\nConclusion: keep the two figures but add non-financial indicators, e.g. waiting time and infection rate.",
+    "keyPoints": [
+      "Advantage: concise, reliable, inexpensive or easy to compare between hospitals",
+      "Limitation: partial view – waiting time, infections and satisfaction are missing",
+      "Second limitation: no causes / no guidance for action, short-term focus or poor prediction",
+      "Applied to the case"
+    ],
+    "case": "saint-aubin-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "One advantage, two limitations",
+          "items": [
+            {
+              "label": "Easy to compare",
+              "points": [
+                "Concise, inexpensive and based on accounting data. The region can **compare** its hospitals."
+              ],
+              "tag": "for",
+              "tone": "good"
+            },
+            {
+              "label": "Partial view",
+              "points": [
+                "Waiting times, infections and satisfaction are missing – the **main goals** of a hospital.",
+                "Cost per patient also falls if patients are sent home too early."
+              ],
+              "tag": "against",
+              "tone": "bad"
+            },
+            {
+              "label": "No causes",
+              "points": [
+                "A deficit does not say why it occurred. The slow **laboratory** would not have been discovered."
+              ],
+              "tag": "against",
+              "tone": "bad"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Keep both figures, but add non-financial indicators such as waiting time and infection rate.",
+      "note": "Own practice task, so this is a suggested solution. Also correct: short-term focus (training is cut to reach this year's result) and poor prediction of future performance."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-07",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "ROCE and value creation: new analyser",
+    "prompt": "Calculate the ROCE (NOPAT / capital employed) and the value created (NOPAT − capital employed × cost of capital) of LabCentral, first for 2025 and then with the new analyser. Should LabCentral buy the analyser? (3 points)",
+    "modelAnswer": "2025: ROCE = 1.5 / 12.5 = 12%. Value created = 1.5 − 12.5 × 8% = 1.5 − 1.0 = €0.5m.\nWith the analyser: NOPAT = 1.75, capital employed = 15.0. ROCE = 1.75 / 15.0 = 11.7%. Value created = 1.75 − 15.0 × 8% = 1.75 − 1.2 = €0.55m.\nDecision: yes, buy it. The analyser earns 0.25 / 2.5 = 10%, which is more than the cost of capital of 8%, so value creation rises by €0.05m. The ROCE falls only because 10% is below the current average of 12%. A manager evaluated on ROCE alone would wrongly reject the project.",
+    "keyPoints": [
+      "2025: ROCE 12%, value created €0.5m",
+      "With analyser: ROCE 11.7%, value created €0.55m",
+      "Buy: the return of the project (10%) is above the cost of capital (8%)",
+      "ROCE as the only criterion would lead to the wrong decision"
+    ],
+    "case": "saint-aubin-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "ROCE 2025",
+        "value": 12,
+        "unit": "%"
+      },
+      {
+        "label": "Value created 2025",
+        "value": 0.5,
+        "unit": "€m"
+      },
+      {
+        "label": "ROCE with analyser",
+        "value": 11.67,
+        "unit": "%"
+      },
+      {
+        "label": "Value created with analyser",
+        "value": 0.55,
+        "unit": "€m"
+      }
+    ],
+    "steps": [
+      {
+        "title": "ROCE 2025",
+        "why": "How much profit after tax does each euro of capital generate?",
+        "lines": [
+          "1.5 / 12.5 = 12%"
+        ],
+        "result": "12%"
+      },
+      {
+        "title": "Value created in 2025",
+        "why": "Deduct what the capital costs. Only the rest is value created.",
+        "lines": [
+          "Cost of capital: 12.5 × 8% = €1.0m",
+          "1.5 − 1.0 = €0.5m"
+        ],
+        "result": "€0.5m"
+      },
+      {
+        "title": "Figures with the analyser",
+        "why": "Both NOPAT and capital employed increase.",
+        "lines": [
+          "NOPAT: 1.5 + 0.25 = €1.75m",
+          "Capital employed: 12.5 + 2.5 = €15.0m",
+          "ROCE: 1.75 / 15.0 = 11.7%",
+          "Value created: 1.75 − 15.0 × 8% = €0.55m"
+        ],
+        "result": "ROCE 11.7%, value created €0.55m"
+      },
+      {
+        "title": "Decision",
+        "why": "Compare the return of the project itself with the cost of capital.",
+        "lines": [
+          "0.25 / 2.5 = 10% > 8%"
+        ],
+        "result": "Buy the analyser: value creation rises by €0.05m, although the ROCE falls"
+      }
+    ],
+    "pitfalls": [
+      "Rejecting the project because the ROCE falls from 12% to 11.7%.",
+      "Comparing the project with the current ROCE of 12% instead of the cost of capital of 8%.",
+      "Calculating the cost of capital on the additional €2.5m only, but using the total NOPAT."
+    ]
   }
 ]

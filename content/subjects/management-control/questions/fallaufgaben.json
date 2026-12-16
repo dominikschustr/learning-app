@@ -1,0 +1,618 @@
+[
+  {
+    "type": "short",
+    "id": "sa-ks-s1a-01",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Control cycle in a small company",
+    "prompt": "A bakery chain has 12 shops. Every evening, about 15% of the bread is thrown away. The owner says: “Management control is something for large groups. Besides, I have an accountant.” Give two arguments against this statement. Then describe a control cycle for the goal “throw away less bread” in four steps.",
+    "modelAnswer": "Argument 1: management control is not just for large organisations. Small companies also need to set objectives and follow their results; the system can be simpler, e.g. one page per shop.\nArgument 2: management control is the responsibility of managers, not of the accountant. An accountant or controller can deliver figures, but the owner and the shop managers decide on targets and actions.\nControl cycle: 1. Plan: target of 8% unsold bread by December, action: bake smaller quantities after 4 p.m. 2. Act and measure: each shop records the unsold bread every evening. 3. Analyse: compare the shops with the target every month; two shops are still at 14%. 4. Feedback: these shops change their orders (regulation). If the analysis shows that the weather matters more than the time of day, the model is changed (learning).",
+    "keyPoints": [
+      "Management control is also for small companies, in a simpler form",
+      "Managers are responsible; the accountant/controller supports them",
+      "Planning phase: target and action plan",
+      "Monitoring phase: measure results and analyse gaps",
+      "Feedback: regulation (change actions/targets) or learning (change the model)"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
+        "ref": "Fallaufgabe 1"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two arguments",
+          "items": [
+            {
+              "label": "Size does not matter",
+              "points": [
+                "Small companies also set objectives. The system can be **simple**, e.g. one page per shop."
+              ]
+            },
+            {
+              "label": "It is a task for managers",
+              "points": [
+                "The accountant delivers figures. Targets and actions are decided by the **owner and the shop managers**."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Control cycle for less waste",
+          "items": [
+            {
+              "label": "Plan",
+              "points": [
+                "Target: from 15% to **8%** unsold bread by December. Action: smaller quantities after 4 p.m."
+              ]
+            },
+            {
+              "label": "Act and measure",
+              "points": [
+                "Each shop records the unsold bread every evening."
+              ]
+            },
+            {
+              "label": "Analyse",
+              "points": [
+                "Compare with the target every month. Two shops are still at 14%."
+              ]
+            },
+            {
+              "label": "Feedback",
+              "points": [
+                "These shops change their orders → **regulation**.",
+                "If the weather turns out to be the main cause, the model changes → **learning**."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Plan, measure, analyse, react: the cycle works in the same way for 12 shops and for 1,200.",
+      "note": "Own practice task, so this is a suggested solution."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-ks-s1b-01",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Classifying three responsibility centres",
+    "prompt": "A furniture group has three units:\nA – The warehouse organises its staff and forklift routes. Volumes and the building are decided by head office.\nB – The sales team for hotels decides on discounts and its advertising budget. It has no influence on production costs.\nC – The Spanish subsidiary decides on prices, purchasing, staff and new shops.\nName the type of responsibility centre and one suitable indicator for each unit, with a short reason.",
+    "modelAnswer": "A – cost centre. The warehouse acts on costs only. Indicator: handling cost per pallet (not the total cost, because the volume is decided by head office).\nB – revenue centre. The team acts on revenues and its own small advertising budget, but not on the cost of the products or on assets. Indicator: sales after discounts, minus its advertising costs. Sales before discounts would encourage very high discounts.\nC – investment centre. The subsidiary acts on revenues, costs and assets (new shops). Indicator: return on investment, e.g. ROCE, or value created.",
+    "keyPoints": [
+      "A: cost centre, e.g. cost per pallet",
+      "B: revenue centre, e.g. sales after discounts (minus advertising)",
+      "C: investment centre, e.g. ROCE or value created",
+      "Reason: what the manager can act on (costs, revenues, assets) – controllability"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
+        "ref": "Fallaufgabe 2"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "What can the unit act on?",
+          "items": [
+            {
+              "label": "A · Warehouse",
+              "points": [
+                "Acts on **costs** only: staff and routes.",
+                "Indicator: handling cost **per pallet**. Head office decides the volume, so the total cost would be unfair."
+              ],
+              "tag": "cost centre"
+            },
+            {
+              "label": "B · Sales team for hotels",
+              "points": [
+                "Acts on **revenues** and a small advertising budget, not on product costs.",
+                "Indicator: sales **after discounts**, minus advertising."
+              ],
+              "tag": "revenue centre"
+            },
+            {
+              "label": "C · Spanish subsidiary",
+              "points": [
+                "Acts on **revenues, costs and assets** (new shops).",
+                "Indicator: ROCE or value created."
+              ],
+              "tag": "investment centre"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Always ask three questions: can the manager act on costs? On revenues? On assets? The answers give you the type and the indicator.",
+      "note": "Own practice task, so this is a suggested solution. Typical mistake: deciding by the name of the unit (“subsidiary = investment centre”) instead of by its decision rights."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-ks-s1c-01",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "From EBITDA to net income and ROCE",
+    "prompt": "A logistics company reports (in € million): sales 80, EBITDA 12, depreciation 4, interest 1, capital employed 50. The tax rate is 25%. Calculate the EBITDA margin, EBIT, NOPAT (EBIT after tax), net income and ROCE (NOPAT / capital employed). Which of these figures is best suited to comparing the operations of two companies with different levels of debt?",
+    "modelAnswer": "EBITDA margin = 12 / 80 = 15%. EBIT = 12 − 4 = 8. NOPAT = 8 × (1 − 25%) = 6. Net income = (8 − 1) × (1 − 25%) = 5.25. ROCE = 6 / 50 = 12%.\nComparison: NOPAT (or EBIT) is better than net income, because interest is not deducted. Different levels of debt therefore do not distort the result. ROCE is even better if the companies differ in size or in the assets they need. EBITDA also ignores debt, but it hides how many assets the company uses up (depreciation).",
+    "keyPoints": [
+      "EBITDA margin 15%, EBIT €8m, NOPAT €6m, net income €5.25m, ROCE 12%",
+      "EBIT/NOPAT or ROCE for the comparison, because they are calculated before interest",
+      "Net income depends on the financing"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
+        "ref": "Fallaufgabe 3"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "EBITDA margin",
+        "value": 15,
+        "unit": "%"
+      },
+      {
+        "label": "EBIT",
+        "value": 8,
+        "unit": "€m"
+      },
+      {
+        "label": "NOPAT",
+        "value": 6,
+        "unit": "€m"
+      },
+      {
+        "label": "Net income",
+        "value": 5.25,
+        "unit": "€m"
+      },
+      {
+        "label": "ROCE",
+        "value": 12,
+        "unit": "%"
+      }
+    ],
+    "steps": [
+      {
+        "title": "EBITDA margin",
+        "why": "Profit before depreciation, interest and tax as a share of sales.",
+        "lines": [
+          "12 / 80 = 15%"
+        ],
+        "result": "15%"
+      },
+      {
+        "title": "EBIT",
+        "why": "Deduct depreciation: the use of vehicles and buildings is a real cost.",
+        "lines": [
+          "12 − 4 = €8m"
+        ],
+        "result": "€8m"
+      },
+      {
+        "title": "NOPAT",
+        "why": "Deduct tax from EBIT, but no interest. NOPAT shows the operations without the financing.",
+        "lines": [
+          "8 × (1 − 25%) = €6m"
+        ],
+        "result": "€6m"
+      },
+      {
+        "title": "Net income",
+        "why": "Deduct interest first, then tax.",
+        "lines": [
+          "(8 − 1) × (1 − 25%) = €5.25m"
+        ],
+        "result": "€5.25m"
+      },
+      {
+        "title": "ROCE",
+        "why": "Compare the profit of the operations with the capital they need.",
+        "lines": [
+          "6 / 50 = 12%"
+        ],
+        "result": "12%"
+      },
+      {
+        "title": "Which figure for the comparison?",
+        "why": "Look for a figure that does not contain interest.",
+        "result": "NOPAT or EBIT; ROCE if size and assets differ as well"
+      }
+    ],
+    "pitfalls": [
+      "Deducting interest before calculating NOPAT.",
+      "Calculating tax on EBIT for the net income (interest reduces the taxable profit).",
+      "Dividing net income by capital employed to get the ROCE: net income belongs to the shareholders, capital employed also includes debt."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-ks-s2a-01",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Fitness studios steered by monthly profit",
+    "prompt": "A chain of fitness studios evaluates its studio managers only on monthly profit. In one studio, profit rises by 8%. The manager has cancelled the maintenance of the machines and dismissed two trainers. In the same period, the number of cancelled memberships doubles. Explain three limitations of financial indicators using this case. Propose three non-financial indicators for the studio.",
+    "modelAnswer": "Limitation 1 – short-term focus: saving on maintenance and trainers increases profit now, but harms the studio later.\nLimitation 2 – partial view: profit shows nothing about the quality of the training, the condition of the machines or the satisfaction of members.\nLimitation 3 – poor prediction: profit is still rising although the cancelled memberships already announce falling revenues. It measures the consequences of past actions.\nNon-financial indicators: share of members who cancel per month; share of machines in working order; satisfaction of members with the trainers (survey).",
+    "keyPoints": [
+      "Short-term focus: savings on maintenance and trainers raise profit now and harm it later",
+      "Partial view: quality and satisfaction are not visible",
+      "Poor prediction (or no causes): profit rises although members leave",
+      "Three suitable non-financial indicators, e.g. cancellation rate, machines in working order, satisfaction"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
+        "ref": "Fallaufgabe 4"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Three limitations in the case",
+          "items": [
+            {
+              "label": "Short-term focus",
+              "points": [
+                "Less maintenance and fewer trainers: more profit **now**, damage **later**."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Partial view",
+              "points": [
+                "Profit says nothing about machines, training quality or satisfaction."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Poor prediction",
+              "points": [
+                "Profit still rises, but twice as many members leave. Revenues will **follow later**."
+              ],
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Three non-financial indicators",
+          "items": [
+            {
+              "label": "Members",
+              "points": [
+                "Share of members who cancel per month."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Machines",
+              "points": [
+                "Share of machines in working order."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Trainers",
+              "points": [
+                "Satisfaction of members with the trainers (survey)."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Profit shows the result of yesterday's decisions. Non-financial indicators show what is happening to tomorrow's result.",
+      "note": "Own practice task, so this is a suggested solution. A fourth limitation would also count: profit does not explain the causes of a change."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-ks-s2b-01",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Goal, line of action and objective",
+    "prompt": "The management of a municipal swimming pool wants to define what performance means for the pool. Name three stakeholders and one expectation of each. Then choose one expectation and derive from it a goal, a line of action and an objective for each of the two.",
+    "modelAnswer": "Stakeholders: families (clean water, safe pool, low prices); the town as owner (low subsidy, healthy citizens); swimming clubs (enough lanes in the evening).\nChosen expectation: families want a safe pool.\nGoal (where do we want to go?): make the pool safe for children. Objective for the goal: no more than two accidents per year.\nLine of action (how do we get there?): train the lifeguards. Objective for the line of action: every lifeguard completes a rescue course by May.\nLink: better trained lifeguards recognise dangers earlier, so there are fewer accidents.",
+    "keyPoints": [
+      "Three stakeholders with a fitting expectation",
+      "Goal in qualitative terms (where do we want to go?)",
+      "Line of action (how do we get there?) with a causal link to the goal",
+      "Objective = target with a figure and/or date, one for the goal and one for the line of action"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
+        "ref": "Fallaufgabe 5"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "1 · Stakeholders",
+          "items": [
+            {
+              "label": "Families",
+              "points": [
+                "Safe pool, clean water, low prices."
+              ]
+            },
+            {
+              "label": "Town (owner)",
+              "points": [
+                "Low subsidy, healthy citizens."
+              ]
+            },
+            {
+              "label": "Swimming clubs",
+              "points": [
+                "Enough lanes in the evening."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "2 · From the expectation to the objectives",
+          "items": [
+            {
+              "label": "Goal",
+              "points": [
+                "Make the pool **safe for children**.",
+                "Objective: no more than **two accidents per year**."
+              ],
+              "tag": "where to?"
+            },
+            {
+              "label": "Line of action",
+              "points": [
+                "**Train the lifeguards**.",
+                "Objective: every lifeguard completes a rescue course **by May**."
+              ],
+              "tag": "how?"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Goal and line of action are described in words. An objective turns each of them into a result with a target.",
+      "note": "Own practice task, so this is a suggested solution. Many other answers are possible. What matters is that the line of action really serves the goal."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-ks-s34-01",
+    "lecture": "s34",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Building an O/CPV grid",
+    "prompt": "From the newsletter of a city library: “We want more young people to use the library: 30% of our users should be under 25, compared with 18% today. We also want users to wait less at the desk. We are therefore installing self-service machines, opening until 10 p.m. during the exam period and creating quiet rooms for study groups.”\nBuild an O/CPV grid: list the objectives and the critical performance variables and mark which CPV serves which objective. Then propose one lead and one lag indicator for the CPV “Install self-service machines”.",
+    "modelAnswer": "Objectives: O1 increase the share of young users (18% → 30%); O2 reduce waiting times at the desk.\nCPVs: V1 install self-service machines; V2 open until 10 p.m. during the exam period; V3 create quiet rooms for study groups.\nLinks: V1 serves O2. V2 and V3 serve O1. Every objective has at least one CPV, and every CPV serves an objective.\nIndicators for V1 – lead: share of the planned machines installed on schedule (progress of the action). Lag: share of loans made at the machines (result of the action). Not suitable as a lag indicator: average waiting time, because it measures objective O2.",
+    "keyPoints": [
+      "Objectives: more young users (30%), shorter waiting times",
+      "CPVs: self-service machines, longer opening hours, quiet rooms",
+      "Links: machines → waiting time; opening hours and quiet rooms → young users",
+      "Lead indicator, e.g. % of planned machines installed on schedule",
+      "Lag indicator, e.g. % of loans made at the machines (not the waiting time itself)"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
+        "ref": "Fallaufgabe 6"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "1 · O/CPV grid",
+          "items": [
+            {
+              "label": "O1 · More young users (18% → 30%)",
+              "points": [
+                "V2 · Open until **10 p.m.** during the exam period",
+                "V3 · Create **quiet rooms** for study groups"
+              ],
+              "tag": "objective"
+            },
+            {
+              "label": "O2 · Shorter waiting times at the desk",
+              "points": [
+                "V1 · Install **self-service machines**"
+              ],
+              "tag": "objective"
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "2 · Indicators for V1",
+          "items": [
+            {
+              "label": "Lead indicator",
+              "points": [
+                "Share of the planned machines installed on schedule."
+              ],
+              "tag": "progress of the action"
+            },
+            {
+              "label": "Lag indicator",
+              "points": [
+                "Share of loans made at the machines."
+              ],
+              "tag": "result of the action",
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Check at the end: does every objective have at least one CPV, and does every CPV serve an objective?",
+      "note": "Own practice task, so this is a suggested solution. Typical mistake: waiting time as a lag indicator for V1. It measures objective O2, not the CPV."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-ks-s78-01",
+    "lecture": "s78",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Variance analysis with labour",
+    "prompt": "A bakery budgets 5 000 cakes at a selling price of €12. Each cake needs 0.25 hours of work at €20 per hour (other costs are ignored). Actual: 4 600 cakes at €12.50, 0.24 hours per cake, €21 per hour. Break down the variance on the margin into sales volume, yield (working time), selling price and hourly wage (+ = favourable). Which department would you talk to first?",
+    "modelAnswer": "Budgeted margin: 5 000 × (12 − 0.25 × 20) = 5 000 × 7 = €35 000. Actual margin: 4 600 × (12.50 − 0.24 × 21) = 4 600 × 7.46 = €34 316. Total variance: −€684 (unfavourable).\nVolume: (4 600 − 5 000) × 7 = −€2 800 (unfavourable).\nYield: 4 600 × (0.25 − 0.24) × 20 = +€920 (favourable).\nSelling price: 4 600 × (12.50 − 12) = +€2 300 (favourable).\nHourly wage: 4 600 × 0.24 × (20 − 21) = −€1 104 (unfavourable).\nCheck: −2 800 + 920 + 2 300 − 1 104 = −€684.\nFirst talk to the sales department: volume is the largest unfavourable variance, and it may be linked to the higher selling price.",
+    "keyPoints": [
+      "Volume −€2 800 (unfavourable)",
+      "Yield +€920 (favourable)",
+      "Selling price +€2 300 (favourable)",
+      "Hourly wage −€1 104 (unfavourable); sum = −€684",
+      "Sales department first: largest unfavourable variance, possible link with the higher price"
+    ],
+    "tutorial": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgaben · Eine Fallaufgabe je Kapitel",
+        "ref": "Fallaufgabe 7"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Sales volume (+ = favourable)",
+        "value": -2800,
+        "unit": "€"
+      },
+      {
+        "label": "Yield (+ = favourable)",
+        "value": 920,
+        "unit": "€"
+      },
+      {
+        "label": "Selling price (+ = favourable)",
+        "value": 2300,
+        "unit": "€"
+      },
+      {
+        "label": "Hourly wage (+ = favourable)",
+        "value": -1104,
+        "unit": "€"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Total variance",
+        "why": "First calculate both margins.",
+        "lines": [
+          "Budget: 5 000 × (12 − 0.25 × 20) = €35 000",
+          "Actual: 4 600 × (12.50 − 0.24 × 21) = €34 316",
+          "34 316 − 35 000 = −€684"
+        ],
+        "result": "−€684 (unfavourable)"
+      },
+      {
+        "title": "Sales volume",
+        "why": "400 fewer cakes, each at the budgeted unit margin of €7.",
+        "lines": [
+          "(4 600 − 5 000) × 7 = −€2 800"
+        ],
+        "result": "−€2 800 (unfavourable)"
+      },
+      {
+        "title": "Yield (working time)",
+        "why": "Less time per cake, for the actual volume and at the budgeted wage.",
+        "lines": [
+          "4 600 × (0.25 − 0.24) × 20 = +€920"
+        ],
+        "result": "+€920 (favourable)"
+      },
+      {
+        "title": "Selling price",
+        "why": "Each cake actually sold brings in €0.50 more.",
+        "lines": [
+          "4 600 × (12.50 − 12.00) = +€2 300"
+        ],
+        "result": "+€2 300 (favourable)"
+      },
+      {
+        "title": "Hourly wage",
+        "why": "Each hour actually worked costs €1 more. Actual hours: 4 600 × 0.24 = 1 104.",
+        "lines": [
+          "1 104 × (20 − 21) = −€1 104"
+        ],
+        "result": "−€1 104 (unfavourable)"
+      },
+      {
+        "title": "Check and interpretation",
+        "why": "The four effects must add up to the total variance. Then look at the largest unfavourable one.",
+        "lines": [
+          "−2 800 + 920 + 2 300 − 1 104 = −€684"
+        ],
+        "result": "Talk to the sales department first: the higher price may have reduced the volume"
+      }
+    ],
+    "pitfalls": [
+      "Valuing the volume variance with the selling price of €12 instead of the unit margin of €7.",
+      "Using 0.25 instead of the actual 0.24 hours for the wage variance.",
+      "Using the budgeted volume of 5 000 cakes for yield and prices.",
+      "Giving the higher wage a positive sign: a higher cost reduces the margin."
+    ]
+  }
+]

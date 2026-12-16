@@ -1421,5 +1421,341 @@
       "Valuing the mix with the actual margins (450 and 1 300) instead of the budgeted ones.",
       "Calculating the price variance with the budgeted quantities."
     ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-04",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Validity and reliability of a punctuality indicator",
+    "prompt": "Assess the punctuality indicator of NordLine with regard to validity and reliability. Propose one improvement. (2 points)",
+    "modelAnswer": "Reliability: high. The position system records every arrival automatically and to the second, so the margin of error is very small.\nValidity: low. The indicator does not reflect what passengers understand by punctuality. Cancelled trains do not count, delays at the stations in between are ignored, and a train that is nine minutes late counts as on time. The figure can even improve if a late train is cancelled.\nImprovement: measure the share of planned stops reached less than five minutes late and count cancelled trains as late.",
+    "keyPoints": [
+      "Reliability high: automatic recording, small margin of error",
+      "Validity low: cancelled trains and intermediate stations are missing, generous limit of ten minutes",
+      "Improvement, e.g. count cancelled trains as late, measure at every station, stricter limit"
+    ],
+    "case": "nordline-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "Two different questions",
+          "items": [
+            {
+              "label": "Reliability: is the figure accurate?",
+              "points": [
+                "Yes: every arrival is recorded **automatically** and to the second."
+              ],
+              "tag": "high",
+              "tone": "good"
+            },
+            {
+              "label": "Validity: does it measure the right thing?",
+              "points": [
+                "No: **cancelled trains** and delays at other stations are missing.",
+                "Nine minutes late still counts as on time.",
+                "Cancelling a late train even improves the figure."
+              ],
+              "tag": "low",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Improvement",
+          "items": [
+            {
+              "label": "New indicator",
+              "points": [
+                "Share of **all planned stops** reached less than five minutes late; cancelled trains count as late."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "An indicator can be very accurate and still measure the wrong thing.",
+      "note": "Own practice task, so this is a suggested solution. Other improvements are possible, e.g. weighting trains by the number of passengers."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-05",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "verb": "calculate",
+    "topic": "Controllable costs of a line manager",
+    "prompt": "Calculate the variance on the operating profit of the northern line and the variance on the costs that its manager controls (+ = favourable). What type of responsibility centre is the line, and is operating profit a suitable indicator for its manager? (3 points)",
+    "modelAnswer": "Variance on operating profit: 2.0 − 5.0 = −€3.0m (unfavourable).\nControllable costs: staff and cleaning/on-board service. Budget 14.5 + 4.5 = 19.0; actual 14.0 + 4.0 = 18.0. Variance: 19.0 − 18.0 = +€1.0m (favourable).\nType: cost centre. The manager acts on costs only. Ticket prices are set by the region, and head office decides on trains and signalling.\nOperating profit is not suitable: it contains revenues, track access fees, depreciation and head office costs, which the manager does not control. The controllability principle is not respected. The manager looks unsuccessful (−3.0) although the controllable costs were €1.0m below budget. Better: controllable costs compared with the budget, together with quality indicators such as cleanliness, so that savings do not harm the service.",
+    "keyPoints": [
+      "Variance on operating profit −€3.0m (unfavourable)",
+      "Variance on controllable costs +€1.0m (favourable): staff and cleaning/on-board service",
+      "Cost centre: no control over ticket prices, trains, signalling",
+      "Operating profit not suitable (controllability principle); better: controllable costs, plus quality indicators"
+    ],
+    "case": "nordline-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "results": [
+      {
+        "label": "Variance on operating profit (+ = favourable)",
+        "value": -3,
+        "unit": "€m"
+      },
+      {
+        "label": "Variance on controllable costs (+ = favourable)",
+        "value": 1,
+        "unit": "€m"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Variance on operating profit",
+        "why": "For a profit: actual − budget.",
+        "lines": [
+          "2.0 − 5.0 = −€3.0m"
+        ],
+        "result": "−€3.0m (unfavourable)"
+      },
+      {
+        "title": "Which lines does the manager control?",
+        "why": "Go through the table line by line and look in the text for who decides.",
+        "table": {
+          "head": [
+            "Line",
+            "Who decides?",
+            "Controllable?"
+          ],
+          "rows": [
+            [
+              "Ticket revenues",
+              "Region (prices)",
+              "No"
+            ],
+            [
+              "Staff",
+              "Line manager (rosters)",
+              "Yes"
+            ],
+            [
+              "Cleaning and on-board service",
+              "Line manager",
+              "Yes"
+            ],
+            [
+              "Track access fees",
+              "Owner of the network",
+              "No"
+            ],
+            [
+              "Depreciation of trains",
+              "Head office",
+              "No"
+            ],
+            [
+              "Allocated head office costs",
+              "Head office",
+              "No"
+            ]
+          ]
+        },
+        "result": "Controllable: staff, cleaning and on-board service"
+      },
+      {
+        "title": "Variance on controllable costs",
+        "why": "For costs, a lower actual figure is favourable: budget − actual.",
+        "lines": [
+          "Budget: 14.5 + 4.5 = €19.0m",
+          "Actual: 14.0 + 4.0 = €18.0m",
+          "19.0 − 18.0 = +€1.0m"
+        ],
+        "result": "+€1.0m (favourable)"
+      },
+      {
+        "title": "Type of centre and suitable indicator",
+        "why": "The manager acts on costs, but not on revenues or assets. So the line is a cost centre.",
+        "result": "Cost centre. Operating profit breaks the controllability principle. Better: controllable costs plus quality indicators, e.g. cleanliness"
+      }
+    ],
+    "pitfalls": [
+      "Choosing “profit centre” because the table contains revenues. What counts is who decides on them.",
+      "Treating depreciation as controllable, although head office chooses the trains.",
+      "Giving lower costs a negative sign: spending less than budgeted is favourable."
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-06",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Risks of a bonus on operating profit",
+    "prompt": "Explain two risks of the planned bonus system, using the limitations of financial indicators. Propose one non-financial indicator against each risk. (2 points)",
+    "modelAnswer": "Risk 1 – short-term focus: managers postpone maintenance and training because the costs reduce this year's profit, while the benefits only appear later. NordLine will pay with more faults, delays and unhappy passengers. Indicator: share of planned maintenance work completed on schedule (or share of conductors trained).\nRisk 2 – partial view and poor prediction: operating profit does not show that punctuality, security or satisfaction are getting worse. It only reacts when passengers have already left. Indicator: share of trains on time, or share of passengers who feel safe on board.",
+    "keyPoints": [
+      "Risk: short-term focus – maintenance and training are postponed",
+      "Matching indicator, e.g. % of planned maintenance completed or % of conductors trained",
+      "Second risk: partial view, late signal or no causes – quality problems remain invisible",
+      "Matching indicator, e.g. punctuality, passengers' sense of security, satisfaction"
+    ],
+    "case": "nordline-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Risk → non-financial indicator",
+          "items": [
+            {
+              "label": "Short-term focus",
+              "points": [
+                "Maintenance and training cost money **now**, their benefit comes **later**. So they are postponed.",
+                "Indicator: share of planned maintenance work completed on schedule."
+              ],
+              "tag": "risk 1",
+              "tone": "bad"
+            },
+            {
+              "label": "Partial view, late signal",
+              "points": [
+                "Profit does not show falling punctuality or security. It reacts only when passengers have **already left**.",
+                "Indicator: share of passengers who feel safe on board."
+              ],
+              "tag": "risk 2",
+              "tone": "bad"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Combine operating profit with a few non-financial indicators. Then postponing maintenance no longer pays off.",
+      "note": "Own practice task, so this is a suggested solution. Also correct: profit does not explain the causes of a variance; and it is not controllable for the line manager (Session 1b)."
+    }
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-07",
+    "lecture": "s2b",
+    "difficulty": 3,
+    "verb": "explain",
+    "topic": "Building a simple performance model",
+    "prompt": "Build a simple performance model for the goal “Win 2 million additional passengers”. Use three lines of action from the press release of NordLine Rail (Exercise 2) and explain the assumed cause-and-effect link for each. Then name one link that should be checked and say how. (3 points)",
+    "modelAnswer": "Line of action 1: introduce a single ticket for trains, buses and trams → travelling becomes easier → people who avoided the train because of complicated prices start to use it.\nLine of action 2: renew the signalling system on the northern line → fewer delays → commuters can rely on the train and leave their car at home.\nLine of action 3: train all 1,200 conductors in conflict management → passengers feel safer on evening trains → more journeys in the evening.\nLink to check: a performance model is a subjective representation, so its links are assumptions. It is not certain that people stay away because of the complicated prices; the reason could be too few trains. Check: survey people who do not use the train, or compare passenger numbers before and after the introduction of the ticket in July.",
+    "keyPoints": [
+      "Three lines of action from the text, e.g. single ticket, new signalling system, conflict management training",
+      "A plausible cause-and-effect link to more passengers for each",
+      "The links are assumptions (subjective representation)",
+      "One link to check, with a method, e.g. survey or comparison before/after"
+    ],
+    "case": "nordline-steering",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the final exams"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "1 · Line of action → effect → goal",
+          "items": [
+            {
+              "label": "Single ticket",
+              "points": [
+                "Travelling becomes **easier** → people who avoided four price systems take the train."
+              ]
+            },
+            {
+              "label": "New signalling system",
+              "points": [
+                "Fewer delays → commuters can **rely** on the train."
+              ]
+            },
+            {
+              "label": "Conflict management training",
+              "points": [
+                "Passengers feel **safer** → more journeys in the evening."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "2 · Check one link",
+          "items": [
+            {
+              "label": "Assumption",
+              "points": [
+                "People stay away because prices are complicated."
+              ],
+              "tag": "not certain",
+              "tone": "warn"
+            },
+            {
+              "label": "Check",
+              "points": [
+                "Survey people who do **not** use the train, or compare passenger numbers before and after July."
+              ]
+            },
+            {
+              "label": "Update the model",
+              "points": [
+                "If too few trains are the real reason, add a new line of action."
+              ],
+              "tag": "learning",
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "A performance model shows goals, lines of action and assumed links. It is subjective, so it has to be tested.",
+      "note": "Own practice task, so this is a suggested solution. Other lines of action are fine if the link to the number of passengers is explained, e.g. bridges instead of level crossings → fewer accidents and closures."
+    }
   }
 ]
