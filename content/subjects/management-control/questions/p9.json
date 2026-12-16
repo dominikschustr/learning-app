@@ -814,5 +814,78 @@
         "ref": "Final exam 2025, like Exercise 2 – Q1 (item 12)"
       }
     ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p9-01",
+    "lecture": "s34",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Lead and lag indicators for a CPV",
+    "prompt": "Propose one lead indicator and one lag indicator to monitor the critical performance variable “Renew the signalling system on the northern line”. Justify your answers (3 points)",
+    "modelAnswer": "Lead indicator: Percentage of planned line sections equipped with the new signalling system on schedule (sections completed / sections planned, monthly). Justification: This is an action indicator: it shows whether the renewal is progressing before any effect on the trains is visible. If a section is late, managers can react early, e.g. by adding night shifts or a second contractor. It is easy to implement, as it only requires the project plan.\nLag indicator: Delay minutes caused by signal failures on the northern line (in minutes, monthly). Justification: This is a result indicator: it shows whether the new system has really removed the cause of the delays. It is valid because it only counts the delays that this CPV is meant to eliminate, and reliable as long as the cause of every delay is recorded in the same way.",
+    "keyPoints": [
+      "Lead indicator = progress of the action itself, e.g. percentage of planned line sections equipped with the new signalling system on schedule",
+      "Justification of lead: early signal, managers can react before the result is visible",
+      "Lag indicator = result of this CPV, e.g. delay minutes caused by signal failures on the northern line. Not “% of trains arriving on time”: this measures objective 3 and also depends on other causes of delay",
+      "Justification of lag: directly captures the expected result of the CPV (validity; reliability or ease of implementation also possible)"
+    ],
+    "case": "nordline-rail",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 – Q4"
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "From the action to the result",
+          "items": [
+            {
+              "label": "Lead indicator (action)",
+              "tag": "before the result",
+              "points": [
+                "**Percentage of planned line sections equipped with the new signalling system on schedule** (sections completed / sections planned, monthly).",
+                "Why: a delay is visible **before** the trains are affected, so managers can still react (night shifts, second contractor)."
+              ]
+            },
+            {
+              "label": "Lag indicator (result)",
+              "tag": "after the result",
+              "tone": "good",
+              "points": [
+                "**Delay minutes caused by signal failures on the northern line** (in minutes, monthly).",
+                "Why: it only counts the delays that this CPV is meant to eliminate."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "How to justify and what to avoid",
+          "items": [
+            {
+              "label": "Four criteria from the slides",
+              "points": [
+                "**Validity, reliability, ease of implementation, relevance.** One or two that fit are enough for each indicator."
+              ]
+            },
+            {
+              "label": "Typical mistake",
+              "tone": "bad",
+              "points": [
+                "“% of trains arriving on time”: it measures the objective (item 3) for the whole network. The old signals cause only one delay in three, so you would not know whether the new system is the reason."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Lead = progress of the action, lag = result of the action. Both refer to the CPV, not to the objective behind it.",
+      "note": "Own practice task, so this is a suggested solution. Alternatives – lag: number of signal failures on the northern line per month; lead: share of the signalling budget spent compared with the plan."
+    }
   }
 ]

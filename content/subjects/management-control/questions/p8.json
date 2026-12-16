@@ -814,5 +814,79 @@
         "ref": "Final exam 2025, like Exercise 2 – Q1 (item 12)"
       }
     ]
+  },
+  {
+    "type": "short",
+    "id": "sa-p8-01",
+    "lecture": "s34",
+    "difficulty": 2,
+    "verb": "explain",
+    "topic": "Lead and lag indicators for a CPV",
+    "prompt": "Propose one lead indicator and one lag indicator to monitor the critical performance variable “Open city depots in Milan, Turin and Bologna”. Justify your answers (3 points)",
+    "modelAnswer": "Lead indicator: Percentage of planned depot milestones completed on schedule (milestones completed / milestones planned, monthly). Milestones are, for example: lease signed, cold room installed, team hired. Justification: This is an action indicator: it shows whether the opening of the depots is progressing before any effect on the tours is visible. If a cold room is late, managers can react early, e.g. by changing supplier or renting temporary equipment. It is easy to implement, as it only requires the project plan.\nLag indicator: Percentage of tours in the three cities that start from a city depot instead of the central warehouse (in %, monthly). Justification: This is a result indicator: it shows whether the depots are really used once they are open. It is valid because it directly measures what the CPV aims to achieve (drivers “no longer have to start every tour from the central warehouse”), and reliable because the starting point of every tour is recorded in the route planning program.",
+    "keyPoints": [
+      "Lead indicator = progress of the action itself, e.g. percentage of planned depot milestones completed on schedule",
+      "Justification of lead: early signal, managers can react before the result is visible",
+      "Lag indicator = result of this CPV, e.g. percentage of tours in the three cities that start from a city depot instead of the central warehouse. Not “% of deliveries within the chosen time slot”: this measures objective 1 and also depends on route planning",
+      "Justification of lag: directly captures the expected result of the CPV (validity; reliability or ease of implementation also possible)"
+    ],
+    "case": "freshcrate",
+    "paperOnly": true,
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 – Q4"
+      }
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "From the action to the result",
+          "items": [
+            {
+              "label": "Lead indicator (action)",
+              "tag": "before the result",
+              "points": [
+                "**Percentage of planned depot milestones completed on schedule** (milestones completed / milestones planned, monthly).",
+                "Milestones are, for example: lease signed, cold room installed, team hired.",
+                "Why: a delay is visible **before** the tours change, so managers can still react (other supplier, temporary equipment)."
+              ]
+            },
+            {
+              "label": "Lag indicator (result)",
+              "tag": "after the result",
+              "tone": "good",
+              "points": [
+                "**Percentage of tours in the three cities that start from a city depot instead of the central warehouse** (in %, monthly).",
+                "Why: it directly measures what the CPV should achieve: tours that no longer start from the central warehouse."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "How to justify and what to avoid",
+          "items": [
+            {
+              "label": "Four criteria from the slides",
+              "points": [
+                "**Validity, reliability, ease of implementation, relevance.** One or two that fit are enough for each indicator."
+              ]
+            },
+            {
+              "label": "Typical mistake",
+              "tone": "bad",
+              "points": [
+                "“% of deliveries within the chosen time slot”: it measures the objective (item 1) and also depends on the route planning program and the traffic. You would not know whether the depots are the reason."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Lead = progress of the action, lag = result of the action. Both refer to the CPV, not to the objective behind it.",
+      "note": "Own practice task, so this is a suggested solution. Alternatives – lag: average distance between the starting point of the tour and the first customer; lead: share of the depot budget spent compared with the plan."
+    }
   }
 ]
