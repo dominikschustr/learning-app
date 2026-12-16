@@ -100,6 +100,27 @@ export function createPaperExam(subjectId: string, paper: Paper, now: number, qu
   };
 }
 
+/** Schlüssel für Zuordnungsfragen: gleicher Fall, gleiche Aufgabenstellung, dieselben zwei Antworten – sonst "". */
+function tableKey(q: Question | undefined): string {
+  if (q?.type !== "mc" || !q.single || q.shuffle || q.options.length !== 2) return "";
+  return JSON.stringify([q.case, q.instruction, q.options.map((o) => [o.id, o.text])]);
+}
+
+/**
+ * Zuordnungsaufgabe wie im Klausurbogen („Objective oder CPV?“): mindestens drei aufeinanderfolgende Fragen mit denselben
+ * zwei Antworten zum selben Fall stehen zusammen in einer Ankreuztabelle. Liefert Anfang und ids der Tabelle, in der die
+ * Frage an Stelle `index` steht, oder null.
+ */
+export function tableRun(ids: string[], index: number, byId: Map<string, Question>): { start: number; ids: string[] } | null {
+  const key = tableKey(byId.get(ids[index]));
+  if (!key) return null;
+  let start = index;
+  let end = index;
+  while (start > 0 && tableKey(byId.get(ids[start - 1])) === key) start--;
+  while (end < ids.length - 1 && tableKey(byId.get(ids[end + 1])) === key) end++;
+  return end - start >= 2 ? { start, ids: ids.slice(start, end + 1) } : null;
+}
+
 export function isAnswered(a: ExamAnswer | undefined): boolean {
   if (!a) return false;
   if (a.kind === "mc") return a.selected.length > 0;

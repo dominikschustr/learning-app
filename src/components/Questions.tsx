@@ -3,7 +3,7 @@
 import { Check, CheckCircle2, ChevronDown, Circle, FileText, Loader2, ScrollText, Sparkles, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useParams } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { Fragment, useCallback, useMemo, useState } from "react";
 import { checkResult, decodeCalc, encodeCalc, fmtResult, isCalc } from "@/lib/calc";
 import type { Case, MCQuestion, Question, ShortQuestion, TFQuestion } from "@/lib/schema";
 import { shortPassed, type OptionVerdict } from "@/lib/scoring";
@@ -185,6 +185,117 @@ export function MCView({
             </button>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Ankreuztabelle wie im Klausurbogen: je Zeile eine Aussage, in den Spalten die zwei möglichen Antworten. Mit `revealed`
+ * zeigt sie die Auswertung: richtige Antwort grün, falsch gesetztes Kreuz rot, darunter die Begründung.
+ */
+export function ChoiceTable({
+  questions,
+  selected,
+  onToggle,
+  revealed,
+  context,
+  rowExtra,
+}: {
+  questions: MCQuestion[];
+  selected: (q: MCQuestion) => string[];
+  onToggle?: (q: MCQuestion, optionId: string) => void;
+  revealed?: boolean;
+  context?: Case;
+  rowExtra?: (q: MCQuestion) => React.ReactNode;
+}) {
+  const first = questions[0];
+  if (!first) return null;
+  return (
+    <div>
+      {context && <CaseContext c={context} />}
+      {first.instruction && <p className="whitespace-pre-line text-base font-bold leading-snug sm:text-lg">{first.instruction}</p>}
+      <div className="mt-4 rounded-2xl border border-line bg-surface">
+        <table className="w-full table-fixed text-left text-sm sm:text-[15px]">
+          <colgroup>
+            <col />
+            {first.options.map((o) => (
+              <col key={o.id} className="w-[5.5rem] sm:w-32" />
+            ))}
+          </colgroup>
+          {/* Spaltentitel bleiben beim Scrollen unter der Kopfzeile (in der Klausur: unter der Uhr) stehen */}
+          <thead
+            className={cn(
+              "sticky z-10 text-xs sm:text-sm",
+              revealed ? "top-[calc(3.5rem+env(safe-area-inset-top))]" : "top-[calc(8.9rem+env(safe-area-inset-top))]",
+            )}
+          >
+            <tr>
+              <th scope="col" className="rounded-tl-2xl bg-surface-2 px-3 py-2.5 font-semibold sm:px-4">Item</th>
+              {first.options.map((o) => (
+                <th key={o.id} scope="col" className="bg-surface-2 px-1 py-2.5 text-center font-semibold leading-tight last:rounded-tr-2xl">
+                  {o.text}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {questions.map((q) => {
+              const sel = selected(q);
+              return (
+                <Fragment key={q.id}>
+                <tr className="border-t border-line align-top">
+                  <th scope="row" className="px-3 py-3 font-medium leading-snug sm:px-4">
+                    <FormulaText text={q.prompt} />
+                  </th>
+                  {q.options.map((o) => {
+                    const on = sel.includes(o.id);
+                    const right = q.correct.includes(o.id);
+                    return (
+                      <td key={o.id} className="p-0 text-center">
+                        <button
+                          type="button"
+                          disabled={!onToggle || revealed}
+                          onClick={() => onToggle?.(q, o.id)}
+                          aria-pressed={on}
+                          aria-label={`${q.prompt}: ${o.text}${revealed ? (right ? " (richtig)" : on ? " (falsch gewählt)" : "") : ""}`}
+                          className="group grid min-h-12 w-full place-items-center px-1 py-2.5"
+                        >
+                          <span
+                            className={cn(
+                              "grid size-7 place-items-center rounded-md border-2 transition",
+                              !revealed && (on ? "border-transparent bg-accent text-white" : "border-line-strong group-hover:border-accent"),
+                              revealed && right && on && "border-transparent bg-good text-white",
+                              revealed && right && !on && "border-dashed border-good text-good",
+                              revealed && !right && on && "border-transparent bg-bad text-white",
+                              revealed && !right && !on && "border-line",
+                            )}
+                          >
+                            {revealed && !right && on ? (
+                              <X className="size-4" strokeWidth={3} />
+                            ) : (
+                              (on || (revealed && right)) && <Check className="size-4" strokeWidth={3} />
+                            )}
+                          </span>
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+                {revealed && (
+                  <tr>
+                    <td colSpan={q.options.length + 1} className="px-3 pb-3 text-[13px] leading-relaxed text-ink-2 sm:px-4 sm:text-sm">
+                      {!sel.length && <span className="mr-1 font-semibold text-bad">Nicht beantwortet.</span>}
+                      <FormulaText text={q.explanation} />
+                      {rowExtra?.(q)}
+                    </td>
+                  </tr>
+                )}
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );

@@ -17,18 +17,18 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { chapterFormat, createExam, gradeExam, isAnswered } from "@/lib/exam";
+import { chapterFormat, createExam, gradeExam, isAnswered, tableRun } from "@/lib/exam";
 import { XP } from "@/lib/gamification";
 import { gradeShortAnswer, selfGrade } from "@/lib/grade";
 import { GRADE_MAX, toGrade } from "@/lib/readiness";
-import type { Case, Lecture, Question, QuestionType, SubjectContent } from "@/lib/schema";
+import type { Case, Lecture, MCQuestion, Question, QuestionType, SubjectContent } from "@/lib/schema";
 import { gradeMC, shortPassed, toggleOption } from "@/lib/scoring";
-import { examScore, questionCredit, useApp, useHydrated, type ActiveExam, type AnswerEvent, type ExamRecord, type ShortGrade } from "@/lib/store";
+import { examScore, questionCredit, useApp, useHydrated, type ActiveExam, type AnswerEvent, type ExamAnswer, type ExamRecord, type ShortGrade } from "@/lib/store";
 import { announceAll, celebrate } from "@/lib/toast";
 import { cn, formatClock, pct } from "@/lib/utils";
 import { MarkButton, MarkNote } from "./MarkButton";
 import { PaperList, fmtPoints, paperSlots, slotLabel, type PaperSlot } from "./Papers";
-import { CaseContext, MCView, ShortInput, ShortResult, TFView, answerText, useCaseOf } from "./Questions";
+import { CaseContext, ChoiceTable, MCView, ShortInput, ShortResult, TFView, answerText, useCaseOf } from "./Questions";
 import { SolutionSteps } from "./Solution";
 import { Bar, Button, ButtonLink, Chip, ProgressRing, Skeleton } from "./ui";
 import { FormulaText } from "./FormulaText";
@@ -160,7 +160,11 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
   const elapsed = Math.max(0, ((exam.pausedAt ?? now) - exam.startedAt) / 1000);
   const remaining = limit - elapsed;
   const answered = exam.questionIds.filter((id) => isAnswered(exam.answers[id])).length;
-  const qid = exam.questionIds[exam.current];
+  // Zuordnungsaufgaben („Objective oder CPV?“) stehen als eine Ankreuztabelle auf einer Seite
+  const run = tableRun(exam.questionIds, exam.current, byId);
+  const first = run ? run.start : exam.current;
+  const last = run ? run.start + run.ids.length - 1 : exam.current;
+  const qid = exam.questionIds[first];
   const q = byId.get(qid);
 
   const submit = useCallback(() => {
@@ -192,7 +196,9 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
       const ans = exam.answers[cur];
       if (e.key === "Enter") {
         e.preventDefault();
-        updateExam({ current: Math.min(total - 1, exam.current + 1) });
+        updateExam({ current: Math.min(total - 1, last + 1) });
+      } else if (run) {
+        return; // in der Tabelle ist keine einzelne Zeile ausgewählt
       } else if (question?.type === "mc") {
         const n = Number(e.key);
         const order = exam.optionOrder[cur] ?? question.options.map((o) => o.id);
@@ -207,7 +213,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [exam, byId, confirm, paused, total, updateExam, setExamAnswer]);
+  }, [exam, byId, confirm, paused, total, run, last, updateExam, setExamAnswer]);
 
   const go = (i: number) => {
     updateExam({ current: Math.max(0, Math.min(total - 1, i)) });
@@ -250,7 +256,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
           </span>
           <div className="ml-auto flex gap-2">
             <Button variant="secondary" className="h-9 px-3" disabled={paused} onClick={() => setShowNav((s) => !s)} aria-label="Fragenübersicht">
-              <LayoutGrid className="size-4" /> <span className="tabular-nums">{exam.current + 1}/{total}</span>
+              <LayoutGrid className="size-4" /> <span className="whitespace-nowrap tabular-nums">{run ? `${first + 1}–${last + 1}` : exam.current + 1}<span className={cn(run && "max-sm:hidden")}>/{total}</span></span>
             </Button>
             <Button className="h-9 px-4" disabled={paused} onClick={() => setConfirm(true)}>
               <Send className="size-4" /> Abgeben
@@ -282,7 +288,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
                       onClick={() => go(i)}
                       className={cn(
                         "relative h-9 rounded-lg border text-sm font-semibold tabular-nums transition",
-                        i === exam.current ? "border-ink bg-ink text-bg" : done ? "border-transparent bg-accent/15 text-accent" : "border-line bg-surface",
+                        i >= first && i <= last ? "border-ink bg-ink text-bg" : done ? "border-transparent bg-accent/15 text-accent" : "border-line bg-surface",
                       )}
                     >
                       {i + 1}
@@ -320,7 +326,11 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
       {slots.get(qid) && <SlotHeader slot={slots.get(qid)!} />}
       <div className="mb-3 flex items-center justify-between">
         <span className="eyebrow">
-          {slots.get(qid) ? `${slotLabel(slots.get(qid)!)} · ${fmtPoints(slots.get(qid)!.points)} P.` : `Frage ${exam.current + 1}`}
+          {slots.get(qid)
+            ? run
+              ? `${slotLabel({ ...slots.get(qid)!, letter: "" })} · ${fmtPoints(run.ids.reduce((s, id) => s + (slots.get(id)?.points ?? 0), 0))} P.`
+              : `${slotLabel(slots.get(qid)!)} · ${fmtPoints(slots.get(qid)!.points)} P.`
+            : `Frage ${exam.current + 1}`}
         </span>
         <button
           type="button"
@@ -344,7 +354,17 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.16 }}
         >
-          {q?.type === "mc" && (
+          {run && q && (
+            <ChoiceTable
+              questions={run.ids.map((id) => byId.get(id)).filter((x): x is MCQuestion => x?.type === "mc")}
+              selected={(x) => selectedOf(exam.answers[x.id])}
+              onToggle={(x, id) =>
+                setExamAnswer(x.id, { kind: "mc", selected: toggleOption(x, selectedOf(exam.answers[x.id]), id) })
+              }
+              context={caseOf(q)}
+            />
+          )}
+          {!run && q?.type === "mc" && (
             <MCView
               q={q}
               order={exam.optionOrder[qid] ?? q.options.map((o) => o.id)}
@@ -376,11 +396,11 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
       </AnimatePresence>
 
       <div className="mt-8 flex items-center justify-between">
-        <Button variant="secondary" disabled={exam.current === 0} onClick={() => go(exam.current - 1)}>
+        <Button variant="secondary" disabled={first === 0} onClick={() => go(first - 1)}>
           <ArrowLeft className="size-4" /> Zurück
         </Button>
-        {exam.current < total - 1 ? (
-          <Button onClick={() => go(exam.current + 1)}>
+        {last < total - 1 ? (
+          <Button onClick={() => go(last + 1)}>
             Weiter <ArrowRight className="size-4" />
           </Button>
         ) : (
@@ -445,6 +465,8 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
     </div>
   );
 }
+
+const selectedOf = (a: ExamAnswer | undefined): string[] => (a?.kind === "mc" ? a.selected : []);
 
 /** Teil und Aufgabe der aktuellen Frage, wie im Klausurbogen. */
 function SlotHeader({ slot }: { slot: PaperSlot }) {
@@ -651,6 +673,11 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
             const q = byId.get(id);
             if (!q) return null;
             const r = record.results[id];
+            const run = tableRun(record.questionIds, i, byId);
+            if (run)
+              return run.start === i ? (
+                <TableReview key={id} ids={run.ids} byId={byId} record={record} slots={slots} onlyWrong={onlyWrong} context={caseOf(q)} />
+              ) : null;
             if (onlyWrong && r !== false) return null;
             return (
               <ReviewItem
@@ -667,6 +694,52 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
           })}
         </div>
       </section>
+    </div>
+  );
+}
+
+/** Auswertung einer Ankreuztabelle: alle Zeilen zusammen, mit Begründung je Zeile. */
+function TableReview({
+  ids,
+  byId,
+  record,
+  slots,
+  onlyWrong,
+  context,
+}: {
+  ids: string[];
+  byId: Map<string, Question>;
+  record: ExamRecord;
+  slots: Map<string, PaperSlot>;
+  onlyWrong: boolean;
+  context?: Case;
+}) {
+  const qs = ids.map((id) => byId.get(id)).filter((q): q is MCQuestion => q?.type === "mc");
+  const shown = onlyWrong ? qs.filter((q) => record.results[q.id] === false) : qs;
+  if (!shown.length) return null;
+  const slot = slots.get(ids[0]);
+  const max = ids.reduce((s, id) => s + (slots.get(id)?.points ?? 0), 0);
+  const got = ids.reduce((s, id) => s + (slots.get(id)?.points ?? 0) * questionCredit(record, id), 0);
+  return (
+    <div className="card p-4">
+      <p className="eyebrow">
+        {slot ? `${slotLabel({ ...slot, letter: "" })} · ${fmtPoints(got)} / ${fmtPoints(max)} P.` : "Zuordnung"}
+      </p>
+      <p className="mb-4 mt-0.5 font-medium">
+        {ids.filter((id) => record.results[id]).length} von {ids.length} richtig zugeordnet
+      </p>
+      <ChoiceTable
+        questions={shown}
+        selected={(q) => selectedOf(record.answers[q.id])}
+        revealed
+        context={context}
+        rowExtra={(q) => (
+          <span className="-ml-2 mt-1 flex flex-wrap items-center gap-2">
+            <MarkButton kind="q" subjectId={record.subjectId} id={q.id} label={false} />
+            <MarkNote subjectId={record.subjectId} id={q.id} />
+          </span>
+        )}
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAllContent, loadAllContent, paperQuestions, practiceContent } from "@/lib/content";
+import { tableRun } from "@/lib/exam";
 
 describe("Content", () => {
   it("alle Fächer (auch Entwürfe) sind gültig", () => {
@@ -98,6 +99,29 @@ describe("Management Control – MCQ im Klausurstil", () => {
       expect(q.correct, q.id).toHaveLength(1);
       expect(q.paperOnly, q.id).toBe(false);
       for (const o of q.options) expect(o.why, `${q.id}/${o.id}`).toMatch(o.id === q.correct[0] ? /^Right:/ : /^Wrong:/);
+    }
+  });
+});
+
+describe("Management Control – Objective oder CPV", () => {
+  const mc = loadAllContent().find((c) => c.subject.id === "management-control")!;
+  const byId = new Map(mc.questions.map((q) => [q.id, q]));
+
+  it.each([["p7", 1], ["p8", 2], ["p9", 2]] as const)("%s zeigt die 12 Aussagen je Text als eine Tabelle", (id, tables) => {
+    const ids = paperItems(mc.papers.find((p) => p.id === id)!).map((i) => i.q);
+    const starts = new Set(ids.flatMap((_, i) => {
+      const run = tableRun(ids, i, byId);
+      if (run) expect(run.ids).toHaveLength(12);
+      return run ? [run.start] : [];
+    }));
+    expect(starts.size).toBe(tables);
+  });
+
+  it("andere Fragen bleiben einzeln", () => {
+    const others = mc.papers.filter((p) => !["p7", "p8", "p9"].includes(p.id));
+    for (const p of others) {
+      const ids = paperItems(p).map((i) => i.q);
+      ids.forEach((q, i) => expect(tableRun(ids, i, byId), q).toBeNull());
     }
   });
 });
