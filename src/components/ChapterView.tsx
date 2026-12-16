@@ -171,8 +171,9 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           {
             href: `${base}/practice?mode=mc&lecture=${chapterId}`,
             icon: ListChecks,
-            title: "Multiple Choice",
+            title: subject.mcLabel,
             meta: `${mcStatus.first + mcStatus.recovered}/${mcSet.length} richtig`,
+            note: subject.mcNote,
           },
         ]
       : []),

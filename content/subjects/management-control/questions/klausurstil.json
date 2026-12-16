@@ -1,0 +1,2318 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-01",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Budget functions: stretch targets in a hotel group",
+    "prompt": "A hotel group sets its budgeted occupancy rate 15 points above the most realistic forecast in order to push its hotel managers. The same budget is used to plan staffing and cash needs. Which tension between budget functions does this illustrate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Motivation vs anticipation: a target meant to stretch people is not a realistic basis for planning resources.",
+        "why": "Right: the stretch target serves motivation. Staffing and cash planning need the most likely figure, so one number cannot serve both functions well."
+      },
+      {
+        "id": "b",
+        "text": "Regulation vs learning: the group corrects its action plans but never questions its performance model.",
+        "why": "Wrong: nothing is said about corrections or about the model. The problem arises when the budget is set, not when results are analysed."
+      },
+      {
+        "id": "c",
+        "text": "Horizontal coordination vs learning: the hotels do not exchange information with each other.",
+        "why": "Wrong: exchanges between hotels are not mentioned. The conflict lies in two uses of the same figure."
+      },
+      {
+        "id": "d",
+        "text": "Strategic alignment vs regulation: the occupancy target contradicts the positioning of the group.",
+        "why": "Wrong: the case says nothing about the positioning, and no revision of the budget is described."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Method: name what the budget is used for in the case. “Push the managers” = motivation, “plan staffing and cash needs” = anticipation. Then ask whether one figure can do both jobs.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 3 (functions of the budget)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-02",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Budget functions: revising targets during the year",
+    "prompt": "In June, energy prices rise by 40%. A manufacturer lowers the annual profit targets of all plants, and bonuses are calculated on the revised targets. Which statement best describes the tension created by this decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Regulation improves because targets fit current conditions, but managers may expect targets to be lowered again whenever results disappoint.",
+        "why": "Right: revising supports regulation, but a target that can be renegotiated loses part of its motivating force and weakens accountability."
+      },
+      {
+        "id": "b",
+        "text": "Motivation improves because targets are easier to reach, but regulation becomes impossible because the original budget no longer exists.",
+        "why": "Wrong: it is the other way round: updating targets is precisely an act of regulation."
+      },
+      {
+        "id": "c",
+        "text": "Learning is guaranteed, because any revision of a target also updates the performance model.",
+        "why": "Wrong: changing a target value is regulation. Learning means questioning the dimensions and causal links of the model."
+      },
+      {
+        "id": "d",
+        "text": "Coordination improves, but anticipation becomes useless because the future can no longer be planned.",
+        "why": "Wrong: the revision is itself a new anticipation, based on better information."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Typical exam pattern: one function wins, another one loses. Revising the budget → good for regulation, risky for motivation and accountability.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 3 (functions of the budget)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-03",
+    "lecture": "s1a",
+    "difficulty": 3,
+    "topic": "Budget functions: sales bonus and factory planning",
+    "prompt": "The sales managers of a furniture company receive a bonus if they exceed their budgeted sales volume. The factory uses this sales budget to plan its capacity. What is the most likely consequence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sales managers announce cautious volumes, so the factory plans too little capacity.",
+        "why": "Right: the bonus rewards a low budget (budget slack). The same figure is then misleading for the factory: motivation harms horizontal coordination."
+      },
+      {
+        "id": "b",
+        "text": "Sales managers announce very high volumes, because a high budget makes the bonus easier to obtain.",
+        "why": "Wrong: a high budget makes the bonus harder to obtain, since it is paid for exceeding the budget."
+      },
+      {
+        "id": "c",
+        "text": "The factory ignores the sales budget, because coordination between departments is not a function of the budget.",
+        "why": "Wrong: coordination is one of the functions of the budget in decentralised organisations, and here the factory does use it."
+      },
+      {
+        "id": "d",
+        "text": "The sales forecast becomes more accurate, because the bonus rewards reliable information.",
+        "why": "Wrong: the bonus rewards exceeding the budget, not forecasting correctly."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Ask what the bonus really rewards. “Exceeding” rewards a low starting point, so information is held back during the negotiation. Departments at the same level = horizontal coordination.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 3 (functions of the budget)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-04",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Qualities of a measurement: library",
+    "prompt": "A city library wants to “develop the reading culture of young people”. It measures this objective by the number of people passing the automatic counter at the entrance. Which quality is mainly missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validity with respect to the objective",
+        "why": "Right: entering the building is not reading: visitors may come for the Wi-Fi, and the counter does not tell young people from others. The measure does not reflect the intention behind the objective."
+      },
+      {
+        "id": "b",
+        "text": "Reliability",
+        "why": "Wrong: an automatic counter quantifies the number of visitors with a small margin of error. The figure is precise – it just measures the wrong thing."
+      },
+      {
+        "id": "c",
+        "text": "Ease of implementation",
+        "why": "Wrong: the data are cheap, available immediately and easy to read."
+      },
+      {
+        "id": "d",
+        "text": "Comparability with financial indicators",
+        "why": "Wrong: this is not one of the qualities of a measurement seen in the course (validity, reliability, ease of implementation, plus relevance for the use)."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Separate two questions. Is the figure precise? → reliability. Does the figure capture what we really want? → validity. A measure can be very reliable and still not valid.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 4 (qualities of an indicator)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-05",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Qualities of a measurement: bank branches",
+    "prompt": "A bank calculates a “cost per transaction” once a year to compare itself with competitors. The figure is precise and well accepted for this benchmark. Now head office sends the same annual figure to branch managers to steer their daily operations. Which principle is violated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Relevance: the indicator is not adapted to its new use.",
+        "why": "Right: an annual average suits a benchmark, but not daily steering. The same measurement can fit one use and not another."
+      },
+      {
+        "id": "b",
+        "text": "Reliability: the figure has a large margin of error.",
+        "why": "Wrong: the text says that the figure is precise. Changing the user does not change the margin of error."
+      },
+      {
+        "id": "c",
+        "text": "Controllability: branch managers cannot be informed about costs at all.",
+        "why": "Wrong: branch managers do influence costs. The principle concerns the basis for evaluation, not the right to receive information."
+      },
+      {
+        "id": "d",
+        "text": "Management by exception: only favourable gaps should be reported.",
+        "why": "Wrong: management by exception is about reacting to unfavourable gaps. No gap is analysed here."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Keyword “same figure, new use” → relevance. A measurement system must be aligned with its intended use, which is why organisations have several of them.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 4 (qualities of an indicator)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-06",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Functions of the control cycle: bike sharing",
+    "prompt": "A bike-sharing company misses its rental target. After analysing the results, managers realise that rentals depend mainly on bikes being available at rush hour, a factor they had never considered. They add “availability” to the dimensions they steer. What does this step illustrate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The learning function, because the representation of performance itself is updated.",
+        "why": "Right: a new dimension and a new causal link (availability → rentals) are added. This is the learning loop."
+      },
+      {
+        "id": "b",
+        "text": "The regulation function, because the action plan is corrected to reach the same target.",
+        "why": "Wrong: regulation would be, for example, an extra advertising campaign within the existing model. Here the model itself changes."
+      },
+      {
+        "id": "c",
+        "text": "Management by exception, because managers only react to an unfavourable gap.",
+        "why": "Wrong: the gap triggered the analysis, but the step described is the change of the model."
+      },
+      {
+        "id": "d",
+        "text": "The planning phase, because a new budget is negotiated with the group.",
+        "why": "Wrong: no negotiation is mentioned. The change comes from the analysis of results, i.e. the downstream phase."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Same model, corrected targets or actions → regulation. New dimensions or new cause-and-effect links → learning.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-07",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Management by exception",
+    "prompt": "Head office only looks at divisions whose profit is at least 5% below budget. Division A is 14% above budget, and nobody asks why. What is the main risk of this practice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The group misses information: the budget may have been too easy, or there may be a good practice to share.",
+        "why": "Right: only unfavourable gaps receive attention, so the causes of a favourable one stay unknown and no learning takes place."
+      },
+      {
+        "id": "b",
+        "text": "Head office will gradually take over the daily operational decisions of division A from its manager.",
+        "why": "Wrong: management by exception means the opposite: head office does not intervene as long as the objectives are not at risk."
+      },
+      {
+        "id": "c",
+        "text": "Division A loses its status as a responsibility centre because it is no longer controlled.",
+        "why": "Wrong: the status depends on delegated authority and targets. The division still exercises its autonomous control."
+      },
+      {
+        "id": "d",
+        "text": "The profit of division A becomes an unreliable measure.",
+        "why": "Wrong: reliability depends on how the figure is produced, not on whether head office looks at it."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Management by exception saves management time. The price: favourable gaps are not analysed, although they also contain information about the model and the targets.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-01",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Controllability: restaurant manager",
+    "prompt": "In a restaurant chain, head office decides on menus, prices and all investments. Outlet managers organise the staff schedule and order the ingredients. Which indicator fits the controllability principle best for evaluating an outlet manager?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Return on capital employed (ROCE) of the outlet",
+        "why": "Wrong: ROCE contains revenues and assets, which head office decides on. It would suit an investment centre."
+      },
+      {
+        "id": "b",
+        "text": "Operating profit of the outlet",
+        "why": "Wrong: profit also depends on menus and prices set by head office. It would suit a profit centre."
+      },
+      {
+        "id": "c",
+        "text": "Turnover of the outlet compared with last year and with similar outlets",
+        "why": "Wrong: the manager controls neither menus nor prices, so most of the revenue is outside the span of control."
+      },
+      {
+        "id": "d",
+        "text": "Staff and ingredient costs in relation to the number of meals served",
+        "why": "Right: these are the costs the manager acts on, and relating them to the number of meals removes the effect of activity."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Method: 1) list what the manager decides (schedule, orders → costs), 2) choose the indicator that contains only these elements. Earning revenue does not make an outlet a profit centre – being able to act on it does.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 4 (qualities of an indicator)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-02",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Controllable margin of a store",
+    "prompt": "A store manager decides on purchasing, prices, staff and local advertising. Figures in € thousand: sales 500, cost of goods sold 300, staff 80, local advertising 20, rent negotiated by head office 60, allocated head office costs 30. Which result should be used to evaluate the manager?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10",
+        "why": "Wrong: this is the result after rent and head office costs (100 − 60 − 30). It describes the economic result of the store, but includes costs the manager cannot act on."
+      },
+      {
+        "id": "b",
+        "text": "40",
+        "why": "Wrong: this deducts the rent (100 − 60), which head office negotiates."
+      },
+      {
+        "id": "c",
+        "text": "100",
+        "why": "Right: 500 − 300 − 80 − 20 = 100. Only items under the manager's control are included."
+      },
+      {
+        "id": "d",
+        "text": "200",
+        "why": "Wrong: this stops at the gross margin (500 − 300) and leaves out staff and local advertising, which the manager does control."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Controllability principle: the span of accountability is adjusted to the span of control.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sort the items",
+        "why": "Controlled by the manager or not?",
+        "lines": [
+          "Controlled: sales, cost of goods sold, staff, local advertising",
+          "Not controlled: rent (60), allocated head office costs (30)"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Calculate the controllable result",
+        "why": "Deduct only the controlled costs from sales.",
+        "lines": [
+          "500 − 300 − 80 − 20"
+        ],
+        "result": "Controllable result = €100 thousand"
+      },
+      {
+        "title": "Compare with the full result",
+        "why": "Useful for judging the store, not the manager.",
+        "lines": [
+          "100 − 60 − 30"
+        ],
+        "result": "Result after all costs = €10 thousand"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-03",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Indicator for a sales region",
+    "prompt": "The manager of a sales region decides on discounts, the sales team and the promotion budget. The manager has no influence on the cost of the products sold or on assets. Which indicator is the most appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turnover of the region only",
+        "why": "Wrong: the manager could buy turnover with discounts and promotion, without being accountable for their cost."
+      },
+      {
+        "id": "b",
+        "text": "Turnover after discounts, minus sales team and promotion costs",
+        "why": "Right: it covers revenue and exactly the costs the region decides on. The region is a hybrid between a revenue centre and a profit centre."
+      },
+      {
+        "id": "c",
+        "text": "Net income of the region after allocated head office costs",
+        "why": "Wrong: it contains product costs, head office costs, interest and taxes, which the region does not control."
+      },
+      {
+        "id": "d",
+        "text": "Return on capital employed of the region",
+        "why": "Wrong: the region does not control assets."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "The four basic types are often too coarse. When controllability is partial, the typical indicator has to be adjusted – a tailor-made approach.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 4 (qualities of an indicator)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-04",
+    "lecture": "s1b",
+    "difficulty": 3,
+    "topic": "Controllability and shared responsibility",
+    "prompt": "A production manager is evaluated on the total material cost of the factory. This year, the purchase price of steel rose sharply on the world market, while the quantity of steel consumed per unit fell. Which evaluation respects the controllability principle best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Evaluate the manager on the total material cost, because all material is consumed in the factory.",
+        "why": "Wrong: the total cost mixes quantity (controlled) and price (not controlled). The manager would be penalised despite better consumption."
+      },
+      {
+        "id": "b",
+        "text": "Evaluate the manager on the operating profit of the company, because material costs affect it.",
+        "why": "Wrong: this widens the span of accountability even further beyond the span of control."
+      },
+      {
+        "id": "c",
+        "text": "Evaluate the manager on the quantity consumed for the actual output, valued at the standard price.",
+        "why": "Right: this isolates the yield effect, which production controls, and neutralises the price effect."
+      },
+      {
+        "id": "d",
+        "text": "Stop monitoring steel prices, because nobody in the company controls the world market.",
+        "why": "Wrong: controllability concerns the evaluation of a manager. The company must still follow the price, e.g. to adapt its selling prices."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Cost = quantity × price. Give each manager the component they can act on. This is also why variance analysis separates yield and price.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-05",
+    "lecture": "s1b",
+    "difficulty": 3,
+    "topic": "Turning a cost centre into a profit centre",
+    "prompt": "A group turns its IT department from a cost centre into a profit centre. Divisions must buy all IT services from this department, at a price fixed by head office. What is the main criticism?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IT departments can only be cost centres, because they do not serve external customers.",
+        "why": "Wrong: a support department can be a profit centre if it can really act on its revenues, for example through prices or external sales."
+      },
+      {
+        "id": "b",
+        "text": "The label has changed, but the department still has almost no influence on its revenues.",
+        "why": "Right: price and customers are imposed. The typical condition of a profit centre – acting on costs and revenues – is not met."
+      },
+      {
+        "id": "c",
+        "text": "A profit centre must be evaluated on its return on investment, which is missing here.",
+        "why": "Wrong: return on investment is the typical indicator of an investment centre."
+      },
+      {
+        "id": "d",
+        "text": "The department will no longer pay attention to its costs, because only revenues count.",
+        "why": "Wrong: profit = revenues − costs, so costs still count."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "The type of centre follows from what the manager can act on, not from the name. Compare span of control and span of accountability.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-01",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "EBITDA margin vs net margin",
+    "prompt": "Over two years, a logistics company keeps an EBITDA margin of 20%, but its net profit margin falls from 9% to 4%. Which event can explain this development?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The company bought automated warehouses financed by loans.",
+        "why": "Right: higher depreciation and higher interest are both deducted after EBITDA. They lower net income but leave the EBITDA margin unchanged."
+      },
+      {
+        "id": "b",
+        "text": "Fuel prices increased strongly and could not be passed on to customers.",
+        "why": "Wrong: fuel is an operating cost deducted before EBITDA, so the EBITDA margin would have fallen."
+      },
+      {
+        "id": "c",
+        "text": "Wages of the drivers were raised.",
+        "why": "Wrong: wages are deducted before EBITDA as well."
+      },
+      {
+        "id": "d",
+        "text": "Customers obtained higher discounts.",
+        "why": "Wrong: lower selling prices reduce the EBITDA margin too."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Between EBITDA and net income you find only depreciation and amortization, interest and taxes (plus exceptional items). If EBITDA is stable and net income falls, look for the cause there.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-02",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "EBIT margin vs net margin",
+    "prompt": "Two airlines both have an EBIT margin of 10%. The net profit margin is 7% for airline A and 2% for airline B. What is the most plausible interpretation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Airline B has older aircraft that cost more to maintain.",
+        "why": "Wrong: maintenance is an operating cost. It would already reduce the EBIT margin."
+      },
+      {
+        "id": "b",
+        "text": "Airline B depreciates its aircraft faster.",
+        "why": "Wrong: depreciation is deducted before EBIT, and the EBIT margins are equal."
+      },
+      {
+        "id": "c",
+        "text": "Airline B carries more debt and pays more interest.",
+        "why": "Right: interest is deducted between EBIT and net income. Equal operations, different financing structure."
+      },
+      {
+        "id": "d",
+        "text": "Airline B is less efficient in its operations.",
+        "why": "Wrong: at the level of operations (EBIT margin) both airlines are equal."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Locate the gap in the income statement: EBIT → minus interest → minus taxes → net income. The difference therefore comes from financing or taxes, not from operations.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-03",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "DuPont: margin and turnover",
+    "prompt": "A discounter has an operating margin of 3% and an asset turnover of 5. A luxury brand has an operating margin of 20% and an asset turnover of 0.6. Which conclusion is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The luxury brand has the higher ROCE, because its margin is almost seven times higher.",
+        "why": "Wrong: margin is only one of the two levers. 20% × 0.6 = 12%, which is less than 15%."
+      },
+      {
+        "id": "b",
+        "text": "The two companies have the same ROCE, because low margin and high turnover offset each other exactly.",
+        "why": "Wrong: the levers do compensate partly, but 15% and 12% are not equal."
+      },
+      {
+        "id": "c",
+        "text": "The discounter is badly managed, because a margin of 3% is too low to create a return.",
+        "why": "Wrong: a low margin with a high turnover is a business model: it gives a ROCE of 15% here."
+      },
+      {
+        "id": "d",
+        "text": "The discounter has the higher ROCE, because it uses its assets much more intensively.",
+        "why": "Right: 3% × 5 = 15% against 20% × 0.6 = 12%."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "DuPont formula: ROCE = operating margin × asset turnover.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "Discounter",
+        "why": "Low margin, very fast turnover (volume strategy).",
+        "lines": [
+          "3% × 5"
+        ],
+        "result": "ROCE = 15%"
+      },
+      {
+        "title": "Luxury brand",
+        "why": "High margin, slow turnover (differentiation).",
+        "lines": [
+          "20% × 0.6"
+        ],
+        "result": "ROCE = 12%"
+      },
+      {
+        "title": "Compare",
+        "why": "A margin alone says nothing about the return on the capital used.",
+        "lines": [
+          "15% > 12%"
+        ],
+        "result": "The discounter has the higher ROCE"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-04",
+    "lecture": "s1c",
+    "difficulty": 3,
+    "topic": "ROCE vs EVA: investment decision",
+    "prompt": "A division earns a NOPAT of €12m on capital employed of €100m. The cost of capital is 9%. A project would add €1m of NOPAT for €10m of capital. The division manager is evaluated on ROCE (NOPAT / capital employed). What is likely to happen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manager accepts the project, because it increases both the ROCE and the EVA of the division.",
+        "why": "Wrong: the ROCE falls from 12% to 13/110 = 11.8%."
+      },
+      {
+        "id": "b",
+        "text": "The manager rejects the project, although it would create value.",
+        "why": "Right: the project earns 10%. This is below the current 12% (ROCE falls) but above the cost of capital of 9% (EVA rises by €0.1m)."
+      },
+      {
+        "id": "c",
+        "text": "The manager rejects the project, and this is right because it destroys value.",
+        "why": "Wrong: 10% is above the cost of capital of 9%, so value is created."
+      },
+      {
+        "id": "d",
+        "text": "The manager is indifferent, because ROCE and EVA always lead to the same decision.",
+        "why": "Wrong: this example shows that they can contradict each other."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A ratio can create decision biases: the manager protects the average return instead of creating additional value.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "ROCE before and after",
+        "why": "This is what the manager is evaluated on.",
+        "lines": [
+          "Before: 12 / 100 = 12.0%",
+          "After: 13 / 110 = 11.8%"
+        ],
+        "result": "ROCE falls → the manager rejects the project"
+      },
+      {
+        "title": "EVA before and after",
+        "why": "EVA = NOPAT − cost of capital × capital employed.",
+        "lines": [
+          "Before: 12 − 9% × 100 = 3.0",
+          "After: 13 − 9% × 110 = 3.1"
+        ],
+        "result": "EVA rises by €0.1m → the project creates value"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-05",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "EVA instead of EBITDA",
+    "prompt": "A group used EBITDA to assess the value created by its divisions. It now uses EVA, although EVA takes longer to compute and requires an estimate of the cost of capital. Which criterion best explains this choice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reliability",
+        "why": "Wrong: the estimated cost of capital increases the margin of error. EBITDA, based on accounting data, is more reliable."
+      },
+      {
+        "id": "b",
+        "text": "Ease of implementation",
+        "why": "Wrong: the text says that EVA takes longer to compute. It is also harder to explain."
+      },
+      {
+        "id": "c",
+        "text": "Validity",
+        "why": "Right: the aim is to measure value creation. EVA deducts the cost of the capital employed, EBITDA ignores capital altogether."
+      },
+      {
+        "id": "d",
+        "text": "Controllability",
+        "why": "Wrong: divisions do not control the cost of capital, so controllability does not speak for EVA."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "This is the mirror image of the 2025 exam question (EVA → ROCE). Towards EVA: more validity. Away from EVA: more reliability and ease of implementation. The course calls this a compromise.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 4 (qualities of an indicator)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-06",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "TSR for a plant manager",
+    "prompt": "A listed group considers evaluating its plant managers on total shareholder return (TSR). What is the strongest argument against this idea?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The share price depends mostly on factors a plant manager cannot influence.",
+        "why": "Right: TSR reflects the whole group and investors' macro-economic and sector expectations. For a plant manager, control is close to zero."
+      },
+      {
+        "id": "b",
+        "text": "TSR ignores the point of view of shareholders and only reflects that of managers.",
+        "why": "Wrong: TSR is a value creation indicator that takes exactly this point of view."
+      },
+      {
+        "id": "c",
+        "text": "TSR is not quantitative enough to set an objective.",
+        "why": "Wrong: TSR is a percentage, so it is quantitative."
+      },
+      {
+        "id": "d",
+        "text": "TSR relies only on accounting data, which are easy to manipulate.",
+        "why": "Wrong: TSR is based on the share price and dividends, i.e. mainly on market data."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "TSR can be meaningful for the top management of a listed group. The lower the level in the organisation, the weaker the link between decisions and share price.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 4 (qualities of an indicator)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-07",
+    "lecture": "s1c",
+    "difficulty": 3,
+    "topic": "Comparing the ROCE of two plants",
+    "prompt": "Plant Old and plant New both earn an EBIT of €2m. Capital employed at net book value is €5m for Old and €16m for New, because the machines of Old are almost fully depreciated. What follows for the comparison of their ROCE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Old is more than three times as efficient in its operations as New.",
+        "why": "Wrong: both earn the same EBIT. The gap in ROCE comes from the denominator."
+      },
+      {
+        "id": "b",
+        "text": "New should be closed, because a ROCE of 12.5% shows that the plant destroys value for the shareholders of the group.",
+        "why": "Wrong: nothing can be said about value without the cost of capital. 12.5% may well be above it."
+      },
+      {
+        "id": "c",
+        "text": "Old's higher ROCE is partly an effect of depreciation and may discourage its manager from replacing machines.",
+        "why": "Right: 40% against 12.5% reflects the low net book value. A new machine would increase capital employed and lower the ROCE."
+      },
+      {
+        "id": "d",
+        "text": "The comparison is fair, because both values come from audited accounts.",
+        "why": "Wrong: audited figures are reliable, but net book value is not comparable between assets of different ages."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "The course warns that the way capital is valued in the denominator can create decision biases.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "Calculate both ratios",
+        "why": "ROCE = EBIT / capital employed.",
+        "lines": [
+          "Old: 2 / 5 = 40%",
+          "New: 2 / 16 = 12.5%"
+        ],
+        "result": "Same EBIT, very different ROCE"
+      },
+      {
+        "title": "Find the cause",
+        "why": "Only the denominator differs.",
+        "lines": [
+          "Old machines are almost fully depreciated → low net book value"
+        ],
+        "result": "The gap is partly an accounting effect"
+      },
+      {
+        "title": "Think about behaviour",
+        "why": "What does the manager of Old do to keep 40%?",
+        "lines": [
+          "New machine → capital employed rises → ROCE falls"
+        ],
+        "result": "Replacement is postponed"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-08",
+    "lecture": "s1c",
+    "difficulty": 3,
+    "topic": "ROE and ROCE moving apart",
+    "prompt": "A company takes out a loan to buy back its own shares. Its ROE rises from 10% to 14%, while its ROCE stays at 9%. How should this be interpreted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Operations have become more profitable, because each euro of sales earns more.",
+        "why": "Wrong: this would show in the ROCE, which has not changed."
+      },
+      {
+        "id": "b",
+        "text": "The increase comes from the financing structure, not from better operations.",
+        "why": "Right: less equity in the denominator raises ROE. ROCE, which relates operating profit to all capital employed, is unchanged."
+      },
+      {
+        "id": "c",
+        "text": "The company has become less risky for its shareholders.",
+        "why": "Wrong: more debt increases the risk for shareholders – and ROE does not show this."
+      },
+      {
+        "id": "d",
+        "text": "The ROCE must have been calculated incorrectly, because both ratios always move together.",
+        "why": "Wrong: they answer different questions: ROE takes the shareholders' view, ROCE the managers' operating view."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "ROE = net income / equity, ROCE = operating profit / capital employed (equity + debt). If only ROE moves, look at the financing.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-09",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "Profit vs cash flow",
+    "prompt": "A fast-growing start-up reports a net income of +€0.5m and an operating cash flow of −€1.2m. Which explanation is the most plausible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "High depreciation reduced the cash flow.",
+        "why": "Wrong: depreciation is a non-cash expense. It reduces net income, not cash, so it works in the opposite direction."
+      },
+      {
+        "id": "b",
+        "text": "One of the two figures must be wrong, because a profitable company generates cash.",
+        "why": "Wrong: profit and cash can differ, because sales and expenses are recorded before or after the payments."
+      },
+      {
+        "id": "c",
+        "text": "The company paid a high dividend to its shareholders.",
+        "why": "Wrong: dividends are not part of operating cash flow."
+      },
+      {
+        "id": "d",
+        "text": "Growth ties up cash in inventories and unpaid customer invoices.",
+        "why": "Right: sales are recorded as income before customers pay, and inventories have to be financed first."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Profitability indicators show the capacity to earn more than the costs. Cash flow indicators show financing needs. A profitable company can still need external financing.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance and indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-01",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Steering with one financial indicator",
+    "prompt": "A call centre is steered only by “cost per call”. The cost falls by 20%. Six months later, customers call several times for the same problem and some cancel their contracts. Which limitation of financial indicators does this show best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are unreliable when they are based on accounting figures.",
+        "why": "Wrong: accounting-based indicators are relatively reliable. The cost per call was probably measured correctly."
+      },
+      {
+        "id": "b",
+        "text": "They capture only part of performance and can favour short-term results.",
+        "why": "Right: service quality is not measured. The saving appears first, the loss of customers later."
+      },
+      {
+        "id": "c",
+        "text": "They are too expensive to compute every month.",
+        "why": "Wrong: being inexpensive and simple to compute is one of their advantages."
+      },
+      {
+        "id": "d",
+        "text": "They cannot be compared between periods.",
+        "why": "Wrong: the 20% decrease is exactly such a comparison."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Compare what is measured (cost) with what matters (cost and solved problems). Then look at the time lag: saving today, loss of revenue tomorrow.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-02",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Financial indicators in a non-profit organisation",
+    "prompt": "An NGO runs vaccination campaigns. A board member proposes to stop using all financial indicators “because we do not seek profit”. Which answer is the most convincing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The board member is right, because financial indicators only make sense for companies with shareholders.",
+        "why": "Wrong: financial indicators are also used internally, and management control is not reserved for profit-seeking companies."
+      },
+      {
+        "id": "b",
+        "text": "The board member is wrong, because a growing surplus is the best sign that the mission is fulfilled.",
+        "why": "Wrong: a surplus says nothing about the number of people protected. It would be an inappropriate measure of the goal."
+      },
+      {
+        "id": "c",
+        "text": "The board member is wrong, because the resources consumed are part of performance, even if profit is not the goal.",
+        "why": "Right: defining performance includes the cost induced by the activity. Financial indicators stay useful next to indicators on the mission."
+      },
+      {
+        "id": "d",
+        "text": "The board member is right, because non-financial indicators also measure costs.",
+        "why": "Wrong: indicators such as vaccination rates do not show the resources consumed."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Two traps: “only financial” gives a partial view, “no financial” ignores resources. The balanced answer combines goal indicators and cost.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-03",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Profit growth and customer churn",
+    "prompt": "A software company reports profit growth of 15%. In the same year, customer churn rises from 5% to 12%, and the number of developers who resign doubles. Which conclusion is justified?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The profit reflects past actions, whereas churn and resignations are warning signals for future results.",
+        "why": "Right: financial indicators measure the consequences of what has been done. They are poor at predicting future performance."
+      },
+      {
+        "id": "b",
+        "text": "The churn can be ignored, because shareholders are only interested in profit.",
+        "why": "Wrong: future profit depends on customers, so churn matters to shareholders as well."
+      },
+      {
+        "id": "c",
+        "text": "The churn rate should be left out of the dashboard, because it is a qualitative indicator.",
+        "why": "Wrong: a churn rate is quantitative – it is just not financial."
+      },
+      {
+        "id": "d",
+        "text": "The profit figure must be wrong, because profit cannot grow when customers leave.",
+        "why": "Wrong: this is possible for a while, for instance thanks to existing contracts or cost cuts."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Do not confuse two pairs: financial / non-financial and quantitative / qualitative. Churn is quantitative and non-financial.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-04",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "What a financial indicator can and cannot do",
+    "prompt": "The ROCE of a group with 30 subsidiaries falls by 2 points. Only financial indicators are available. What can the controller do with this information?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Name the corrective actions needed in each workshop.",
+        "why": "Wrong: financial indicators give little guidance on corrective actions, because they do not show operational causes."
+      },
+      {
+        "id": "b",
+        "text": "Predict that the ROCE will fall by another 2 points next year if nothing is changed.",
+        "why": "Wrong: financial indicators are poor at predicting future performance."
+      },
+      {
+        "id": "c",
+        "text": "Conclude that customers are less satisfied than before and that prices should be lowered.",
+        "why": "Wrong: customer satisfaction is a non-financial dimension. Many other causes are possible."
+      },
+      {
+        "id": "d",
+        "text": "Locate the subsidiaries concerned and see whether margin or asset turnover has fallen.",
+        "why": "Right: financial indicators can be broken down and compared, and DuPont splits ROCE into its two levers."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Financial indicators answer “where?” and “how much?” very well. They do not answer “why?” in operational terms.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 2 (interpreting margins and ratios)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-01",
+    "lecture": "s2b",
+    "difficulty": 1,
+    "topic": "Environmental performance: packaging",
+    "prompt": "A supermarket chain removes the plastic film from its cucumbers. A year later, plastic waste has fallen by 10 tonnes, but three times as many cucumbers are thrown away because they spoil faster. What does this example show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Environmental and financial goals are incompatible.",
+        "why": "Wrong: the example compares two environmental effects. It says nothing about profit or cost."
+      },
+      {
+        "id": "b",
+        "text": "The amount of plastic was not measured reliably.",
+        "why": "Wrong: nothing indicates a measurement error. The figure is right but shows only one dimension."
+      },
+      {
+        "id": "c",
+        "text": "The link between packaging and shelf life was missing from the performance model.",
+        "why": "Right: the line of action reduced plastic but increased food waste. This side effect had not been modelled."
+      },
+      {
+        "id": "d",
+        "text": "Companies should act on only one environmental dimension at a time.",
+        "why": "Wrong: this is exactly what caused the problem: the other dimension was ignored."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Same logic as the “zero waste” question of 2025: one dimension improves, another one worsens, because the cause-and-effect chain was incomplete.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining and modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-02",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Environmental performance: carbon footprint",
+    "prompt": "To reduce its carbon footprint, a fashion brand moves production closer to its customers. Transport kilometres fall by 60%. However, the new factories run on coal power, and total emissions rise. Which conclusion is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The goal has been reached, because transport kilometres have fallen.",
+        "why": "Wrong: kilometres measure the line of action. The goal is the carbon footprint, and it has worsened."
+      },
+      {
+        "id": "b",
+        "text": "Local production is always harmful to the environment.",
+        "why": "Wrong: one case cannot support “always”. With low-carbon electricity the result could be different."
+      },
+      {
+        "id": "c",
+        "text": "The brand should stop measuring total emissions, because they contradict the kilometres.",
+        "why": "Wrong: total emissions are the more valid indicator for the goal. Their contradiction is valuable information."
+      },
+      {
+        "id": "d",
+        "text": "Success of the line of action was confused with success on the goal.",
+        "why": "Right: the action worked as planned (fewer kilometres), but its assumed effect on the goal did not occur, because energy in production was ignored."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Distinguish the levels: line of action (produce nearby) → indicator kilometres; goal (smaller footprint) → indicator total emissions. The link between them is an assumption that has to be checked.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining and modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-03",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Conflicting stakeholder expectations",
+    "prompt": "Health insurers ask a hospital to shorten patient stays. The average stay falls from 6 to 4 days, but more patients have to be readmitted. What should the management do first from a performance modelling point of view?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Clarify the goals for insurers and patients and decide how to balance them.",
+        "why": "Right: stakeholders have contradictory expectations. Clarifying goals leads to arbitration, which is a management decision."
+      },
+      {
+        "id": "b",
+        "text": "Follow only the stakeholder whose expectations are the clearest and easiest to measure.",
+        "why": "Wrong: ease of measurement is no criterion for the importance of a stakeholder."
+      },
+      {
+        "id": "c",
+        "text": "Drop the readmission rate, because the length of stay already measures quality of care.",
+        "why": "Wrong: the length of stay says nothing about quality. The readmissions reveal the side effect."
+      },
+      {
+        "id": "d",
+        "text": "Wait until the expectations of all stakeholders are identical.",
+        "why": "Wrong: expectations are often ambiguous or contradictory, and this does not disappear by waiting."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Order of the approach: stakeholders → expectations → goals (with arbitration) → lines of action → indicators.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining and modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-04",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Effects of an indicator on behaviour",
+    "prompt": "A city evaluates its police officers on the number of arrests. Officers start to concentrate on minor offences that are easy to prove. Residents do not feel any safer. What does this example illustrate best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lack of reliability: the number of arrests is not counted correctly.",
+        "why": "Wrong: counting more precisely would not change the behaviour."
+      },
+      {
+        "id": "b",
+        "text": "Performative bias: the indicator shapes behaviour, and not in the direction of the goal.",
+        "why": "Right: officers adapt to what is measured. The goal “public safety” is replaced by the number of arrests."
+      },
+      {
+        "id": "c",
+        "text": "Controllability problem: officers have no influence on the number of arrests.",
+        "why": "Wrong: they do influence it – this is exactly why their behaviour changes."
+      },
+      {
+        "id": "d",
+        "text": "Learning function: the officers have improved the performance model.",
+        "why": "Wrong: the model has not been questioned. People simply optimise the indicator."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A performance model does not only describe, it also acts on people. Always ask: “What will people do to improve this figure?”",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining and modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-05",
+    "lecture": "s2b",
+    "difficulty": 1,
+    "topic": "Lines of action consistent with strategy",
+    "prompt": "A low-cost airline wants to strengthen its cost leadership. Which line of action is NOT consistent with this positioning?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Operate a single type of aircraft",
+        "why": "Wrong: consistent, so not the answer: one type reduces maintenance and training costs."
+      },
+      {
+        "id": "b",
+        "text": "Shorten the time aircraft spend on the ground",
+        "why": "Wrong: consistent, so not the answer: more flights per aircraft spread the fixed costs."
+      },
+      {
+        "id": "c",
+        "text": "Increase the share of occupied seats",
+        "why": "Wrong: consistent, so not the answer: the cost per passenger falls."
+      },
+      {
+        "id": "d",
+        "text": "Offer all passengers free access to airport lounges",
+        "why": "Right: this raises the cost per passenger and belongs to a differentiation strategy."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Watch the word NOT. To be relevant, lines of action must fit the positioning, the key success factors of the sector and the current priorities.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 (O/CPV framework and indicators)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining and modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-06",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Different representations of performance",
+    "prompt": "In the same hotel, the sales manager is convinced that low prices bring guests back. The operations manager believes that it is service quality. What is the best way to deal with this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The management controller decides who is right, because a performance model is objective.",
+        "why": "Wrong: a model is a subjective representation. The controller supports managers but does not decide for them."
+      },
+      {
+        "id": "b",
+        "text": "Each manager builds a separate dashboard that reflects their own view, without consulting the other.",
+        "why": "Wrong: representations would drift further apart, whereas horizontal convergence is the aim."
+      },
+      {
+        "id": "c",
+        "text": "Make both cause-and-effect assumptions explicit, agree on a common model and test it with results.",
+        "why": "Right: modelling makes representations visible and promotes convergence. The results can confirm or correct the links (learning)."
+      },
+      {
+        "id": "d",
+        "text": "Leave out both assumptions, because only certain causal links belong in a model.",
+        "why": "Wrong: causal links are assumptions. A model without uncertain links would be empty."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Performance models are subjective and differ between managers. Their value lies in making the differences discussable.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Question 1 (cause-and-effect links)"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining and modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-01",
+    "lecture": "s34",
+    "difficulty": 1,
+    "topic": "Lead vs lag indicators",
+    "prompt": "A construction company has the objective “reduce accidents at work”. Which of the following is a lead indicator for it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Number of accidents with lost working days",
+        "why": "Wrong: this measures the expected result directly – a lag indicator."
+      },
+      {
+        "id": "b",
+        "text": "Share of workers who completed the safety training this quarter",
+        "why": "Right: it measures the means used to reach the objective and gives an early signal before accidents happen."
+      },
+      {
+        "id": "c",
+        "text": "Annual cost of accidents, including insurance premiums and repairs",
+        "why": "Wrong: a consequence of accidents that have already happened – a lag indicator."
+      },
+      {
+        "id": "d",
+        "text": "Change in the accident rate compared with last year",
+        "why": "Wrong: it is still a result, only expressed as a change."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Lag = has the result been achieved? Lead = are we doing what should produce the result? Quick test: can the indicator improve before the result does?",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 (O/CPV framework and indicators)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards and KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-02",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Boosting vs monitoring use",
+    "prompt": "Every month, a plant manager receives a dashboard with 60 indicators that covers all dimensions of the plant. The manager now wants the teams to concentrate on cutting scrap. What is the best advice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Select a few scrap indicators and follow them directly and frequently with the teams.",
+        "why": "Right: this is performance boosting use: few indicators, clear priorities, close and systematic follow-up by the manager."
+      },
+      {
+        "id": "b",
+        "text": "Keep the 60 indicators and ask the teams to improve all of them at once.",
+        "why": "Wrong: attention would be spread over too many topics, the opposite of boosting."
+      },
+      {
+        "id": "c",
+        "text": "Abolish the 60 indicators, because such a dashboard is never useful.",
+        "why": "Wrong: a broad set is suitable for monitoring use, to check that the plant is under control."
+      },
+      {
+        "id": "d",
+        "text": "Do not use the scrap rate for this purpose, because it already belongs to the monitoring dashboard.",
+        "why": "Wrong: any indicator can potentially be used for any type of use."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Boosting: few, selective, changing. Monitoring: many, balanced, recurrent, reaction only to abnormal deviations.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 (O/CPV framework and indicators)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards and KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-03",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Objective or critical performance variable",
+    "prompt": "A hospital builds an O/CPV grid. Which of these items is a critical performance variable rather than an objective?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reduce waiting times in the emergency unit",
+        "why": "Wrong: this describes an expected result – an objective. It does not say how to get there."
+      },
+      {
+        "id": "b",
+        "text": "Improve patient satisfaction",
+        "why": "Wrong: an expected result as well, so an objective."
+      },
+      {
+        "id": "c",
+        "text": "Introduce online appointment booking",
+        "why": "Right: this is a concrete line of action that should help to reach objectives such as shorter waiting times."
+      },
+      {
+        "id": "d",
+        "text": "Lower the number of infections during the stay",
+        "why": "Wrong: a result to be achieved, so an objective."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Objective = where do we want to go? CPV = how do we get there? Verbs such as introduce, build or install usually signal a CPV; reduce or improve usually signal an objective.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 (O/CPV framework and indicators)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards and KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-04",
+    "lecture": "s34",
+    "difficulty": 3,
+    "topic": "Reading an O/CPV grid",
+    "prompt": "The O/CPV grid of a delivery company contains three objectives: customer loyalty, lower delivery costs and driver safety. The critical performance variable “route planning software” is linked to lower costs, “loyalty programme” to customer loyalty, and “sponsoring a football club” has no cross at all. No variable is linked to driver safety. Which criticism is justified?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The grid is wrong, because each critical performance variable must be linked to at least two objectives.",
+        "why": "Wrong: there is no such rule. A variable may be linked to one or several objectives."
+      },
+      {
+        "id": "b",
+        "text": "The grid is incomplete, because the crosses must show the exact strength of each link in percent.",
+        "why": "Wrong: crosses only indicate that a causal link is assumed."
+      },
+      {
+        "id": "c",
+        "text": "The objective of driver safety has no lever, and the sponsoring does not serve any objective.",
+        "why": "Right: an empty column and an empty row are the two classic warnings: an objective without action, and an action without purpose."
+      },
+      {
+        "id": "d",
+        "text": "The grid should contain financial objectives only, because the loyalty programme cannot be measured.",
+        "why": "Wrong: a balanced model includes non-financial objectives, and loyalty can be measured, e.g. by the repurchase rate."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Check every grid in two directions: does each objective have at least one CPV? Does each CPV serve at least one objective?",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 (O/CPV framework and indicators)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards and KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-05",
+    "lecture": "s34",
+    "difficulty": 3,
+    "topic": "Lag indicator for a CPV",
+    "prompt": "A hospital has the critical performance variable “Introduce online appointment booking”. One of its objectives is “Reduce waiting times”. Which is the best lag indicator for the critical performance variable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Average waiting time of patients",
+        "why": "Wrong: this is a lag indicator for the objective. It also depends on other variables, such as staffing."
+      },
+      {
+        "id": "b",
+        "text": "Share of departments already connected to the booking tool",
+        "why": "Wrong: this measures the progress of the implementation – a lead indicator."
+      },
+      {
+        "id": "c",
+        "text": "Net income of the hospital after the introduction",
+        "why": "Wrong: far too distant from the variable and influenced by countless other causes."
+      },
+      {
+        "id": "d",
+        "text": "Share of appointments booked online",
+        "why": "Right: it directly measures the result expected from this variable: patients really use online booking."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "First identify what the indicator refers to: the objective or the CPV. Then ask: means (lead) or result (lag)? The typical mistake is to take the result of the objective.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 (O/CPV framework and indicators)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards and KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-06",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Relevance of an index for its users",
+    "prompt": "A delivery platform sends restaurants the average star rating of all couriers in the city. The index is based on 200,000 ratings. A restaurant cannot choose its courier. How should this index be assessed for the restaurants?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reliable but hardly relevant, because the restaurants cannot base any decision on it.",
+        "why": "Right: the large number of ratings limits the margin of error, but the index does not fit any use the restaurants could make of it."
+      },
+      {
+        "id": "b",
+        "text": "Highly relevant, because it is based on a very large number of ratings from real customers.",
+        "why": "Wrong: the number of ratings speaks for reliability. Relevance depends on the use."
+      },
+      {
+        "id": "c",
+        "text": "Not relevant, because it is a non-financial index.",
+        "why": "Wrong: non-financial indicators can be highly relevant."
+      },
+      {
+        "id": "d",
+        "text": "Relevant, because it is easy to understand.",
+        "why": "Wrong: easy interpretation is part of ease of implementation. It does not make the index useful for a decision."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Relevance question = “What can this user decide or change with this information?” If the answer is “nothing”, the index is not relevant for this user – however precise it may be.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 2 (O/CPV framework and indicators)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards and KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-01",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Interpreting sub-variances",
+    "prompt": "The margin of a company is €20,000 above budget: volume +45,000, selling price −30,000, yield +10,000, material price −5,000. Which interpretation is the most appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Everything went well, because the total variance is favourable and no further analysis is needed.",
+        "why": "Wrong: a favourable total can hide unfavourable sub-variances: selling price and material price."
+      },
+      {
+        "id": "b",
+        "text": "The price cut was a mistake and should be reversed, because it reduced the margin of the company by €30,000.",
+        "why": "Wrong: it may also have produced the additional volume (+45,000). The two effects must be read together."
+      },
+      {
+        "id": "c",
+        "text": "Production wasted material, as the material price variance is −5,000.",
+        "why": "Wrong: waste would appear in the yield variance, which is favourable. The price variance concerns the purchase price."
+      },
+      {
+        "id": "d",
+        "text": "The lower selling price may explain part of the higher volume, so the two variances should be analysed together.",
+        "why": "Right: this is a crossed effect. If all the additional volume came from the price cut, the net effect would be +15,000."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Three steps: 1) rank the variances by size, 2) look for crossed effects (price ↔ volume, material quality ↔ yield), 3) only then propose corrective actions.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7-8 – Analysing results",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-02",
+    "lecture": "s78",
+    "difficulty": 3,
+    "topic": "Calculating a yield variance",
+    "prompt": "Budget: 1,000 units, selling price €20, 2.0 kg of material per unit at €3.00/kg. Actual: 900 units, selling price €21, 1.9 kg per unit at €3.20/kg. What is the yield variance on material?",
+    "options": [
+      {
+        "id": "a",
+        "text": "€270 favourable",
+        "why": "Right: 900 × (2.0 − 1.9) × €3.00 = €270: less material per unit, valued at the budgeted price for the actual output."
+      },
+      {
+        "id": "b",
+        "text": "€300 favourable",
+        "why": "Wrong: this uses the budgeted volume of 1,000 units. The yield variance is based on the actual output of 900."
+      },
+      {
+        "id": "c",
+        "text": "€288 favourable",
+        "why": "Wrong: this values the saving at the actual price of €3.20. The price effect belongs to the price variance."
+      },
+      {
+        "id": "d",
+        "text": "€342 unfavourable",
+        "why": "Wrong: this is the material price variance: 900 × 1.9 × (3.00 − 3.20) = −€342."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Rule of order: volume → yield → price. What has already been treated is taken at its actual value, what comes later at its budgeted value.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7-8 – Analysing results",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set up the yield variance",
+        "why": "Only the consumption per unit changes. Volume is already actual, the price per kg is still budgeted.",
+        "lines": [
+          "Actual units × (budgeted kg − actual kg) × budgeted price"
+        ],
+        "result": ""
+      },
+      {
+        "title": "Insert the figures",
+        "why": "A lower consumption reduces costs → favourable.",
+        "lines": [
+          "900 × (2.0 − 1.9) × 3.00"
+        ],
+        "result": "+€270 favourable"
+      },
+      {
+        "title": "Check against the price variance",
+        "why": "The actual kg are then valued at the price difference.",
+        "lines": [
+          "900 × 1.9 × (3.00 − 3.20)"
+        ],
+        "result": "−€342 unfavourable"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-03",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Calculating the sales volume variance on margin",
+    "prompt": "Budget: 1,000 units at a selling price of €20 and a variable cost of €14 per unit, fixed costs €5,000. Actual: 900 units at €21. What is the sales volume variance on margin?",
+    "options": [
+      {
+        "id": "a",
+        "text": "€2,000 unfavourable",
+        "why": "Wrong: this is the effect on turnover only (−100 × 20). The variable costs that are saved are missing."
+      },
+      {
+        "id": "b",
+        "text": "€600 unfavourable",
+        "why": "Right: −100 units × (20 − 14) = −€600: the lost units would have brought a budgeted unit margin of €6."
+      },
+      {
+        "id": "c",
+        "text": "€900 favourable",
+        "why": "Wrong: this is the selling price variance: 900 × (21 − 20)."
+      },
+      {
+        "id": "d",
+        "text": "€1,100 unfavourable",
+        "why": "Wrong: this also spreads fixed costs over the units (−100 × 5 = −500). Fixed costs do not change with the volume here."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Volume variance on margin = (actual volume − budgeted volume) × budgeted unit margin.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7-8 – Analysing results",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "Budgeted unit margin",
+        "why": "Only variable costs change with the volume.",
+        "lines": [
+          "20 − 14"
+        ],
+        "result": "€6 per unit"
+      },
+      {
+        "title": "Volume effect",
+        "why": "Value the missing units at the budgeted margin.",
+        "lines": [
+          "(900 − 1,000) × 6"
+        ],
+        "result": "−€600, unfavourable"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-04",
+    "lecture": "s78",
+    "difficulty": 3,
+    "topic": "Flexible budget and cost control",
+    "prompt": "Budgeted material cost: 10,000 units × €8 = €80,000. Actual: 9,000 units and a material cost of €73,800. The production manager is proud to have saved €6,200. What is the correct assessment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manager is right, because the actual cost is below the budget.",
+        "why": "Wrong: the comparison mixes volume and efficiency. Fewer units automatically need less material."
+      },
+      {
+        "id": "b",
+        "text": "The manager saved even more, namely €8,000.",
+        "why": "Wrong: €8,000 is the pure volume effect (1,000 units × €8). It is not a merit of the production manager."
+      },
+      {
+        "id": "c",
+        "text": "For the actual output, material cost €1,800 too much.",
+        "why": "Right: the flexible budget is 9,000 × 8 = €72,000. The actual cost of €73,800 is €1,800 higher."
+      },
+      {
+        "id": "d",
+        "text": "No assessment is possible, because budgeted and actual volumes differ.",
+        "why": "Wrong: this is precisely what the flexible budget is for: it adapts the budget to the actual volume."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A favourable volume variance on a cost does not mean that the cost has been well managed.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7-8 – Analysing results",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "Flexible budget",
+        "why": "What should 9,000 units have cost?",
+        "lines": [
+          "9,000 × 8"
+        ],
+        "result": "€72,000"
+      },
+      {
+        "title": "Volume effect",
+        "why": "Caused by lower sales, not by good management.",
+        "lines": [
+          "80,000 − 72,000"
+        ],
+        "result": "€8,000 favourable"
+      },
+      {
+        "title": "Yield and price effect",
+        "why": "This is what has to be explained.",
+        "lines": [
+          "72,000 − 73,800"
+        ],
+        "result": "−€1,800 unfavourable"
+      },
+      {
+        "title": "Check",
+        "why": "The parts must add up to the total.",
+        "lines": [
+          "8,000 − 1,800"
+        ],
+        "result": "€6,200"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-05",
+    "lecture": "s78",
+    "difficulty": 3,
+    "topic": "Explaining a change in total margin",
+    "prompt": "A company sells product A (unit margin €10) and product B (unit margin €4). Budget: 500 units of each. Actual: 400 A and 600 B at the budgeted unit margins. How can the change in total margin be explained?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By an unfavourable volume variance, because fewer units of A were sold.",
+        "why": "Wrong: the total volume is unchanged (1,000 units), so the volume variance is zero."
+      },
+      {
+        "id": "b",
+        "text": "By a favourable mix variance, because more units of B were sold.",
+        "why": "Wrong: B has the lower margin. A shift from A to B reduces the total margin."
+      },
+      {
+        "id": "c",
+        "text": "By an unfavourable price variance, because B is cheaper.",
+        "why": "Wrong: the unit margins correspond to the budget, so there is no price variance."
+      },
+      {
+        "id": "d",
+        "text": "By an unfavourable mix variance of €600.",
+        "why": "Right: −100 × 10 + 100 × 4 = −€600. Only the proportions of the products have changed."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Same total volume + different proportions = mix variance.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7-8 – Analysing results",
+        "ref": ""
+      }
+    ],
+    "steps": [
+      {
+        "title": "Budgeted margin",
+        "why": "",
+        "lines": [
+          "500 × 10 + 500 × 4"
+        ],
+        "result": "€7,000"
+      },
+      {
+        "title": "Actual margin",
+        "why": "",
+        "lines": [
+          "400 × 10 + 600 × 4"
+        ],
+        "result": "€6,400"
+      },
+      {
+        "title": "Attribute the difference",
+        "why": "Total volume and unit margins are unchanged, so only the mix remains.",
+        "lines": [
+          "6,400 − 7,000"
+        ],
+        "result": "Mix variance = −€600, unfavourable"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-06",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Crossed effects and responsibility",
+    "prompt": "The purchasing department buys cheaper wood: material price variance +€6,000. In production, more wood has to be thrown away: yield variance −€9,000. Which conclusion is the most appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Purchasing did a good job and production a bad one.",
+        "why": "Wrong: this reads the variances in isolation. The waste may be caused by the poorer quality of the wood."
+      },
+      {
+        "id": "b",
+        "text": "The purchasing decision may have caused the waste; taken together, it would have cost €3,000.",
+        "why": "Right: price and yield are linked by material quality: +6,000 − 9,000 = −3,000. Responsibility is shared."
+      },
+      {
+        "id": "c",
+        "text": "The two variances are independent of each other, because the method calculates them separately.",
+        "why": "Wrong: the separate calculation is an assumption of the method. In reality, causes can be linked."
+      },
+      {
+        "id": "d",
+        "text": "Both variances should be ignored, because they partly cancel each other out.",
+        "why": "Wrong: cancelling out does not remove the causes. A net loss of €3,000 remains to be explained."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Variance analysis does not always match the controllability principle. Before evaluating a manager, check whether another department caused the variance.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7-8 – Analysing results",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-07",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Variance analysis vs dashboard monitoring",
+    "prompt": "A cleaning company wants to react quickly to falling punctuality, customer complaints and sick leave. Why is a dashboard better suited for this than a variance analysis based on cost accounting?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because the deviations of a dashboard can be added up to the total income variance.",
+        "why": "Wrong: this is an advantage of variance analysis. Dashboard deviations cannot be summed."
+      },
+      {
+        "id": "b",
+        "text": "Because a dashboard ranks the causes automatically by their effect in euros.",
+        "why": "Wrong: ranking in monetary terms is a strength of variance analysis. With a dashboard, ranking is more subjective."
+      },
+      {
+        "id": "c",
+        "text": "Because it covers non-financial causes and does not have to wait for the accounting figures.",
+        "why": "Right: dashboards are more responsive and more flexible in defining the performance model."
+      },
+      {
+        "id": "d",
+        "text": "Because it makes a performance model unnecessary.",
+        "why": "Wrong: a dashboard has to be based on a performance model, too."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Variance analysis: structured, in euros, can be summed, but slow. Dashboard: fast, flexible, also non-financial, but without a mathematical link between the deviations.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "Final exam 2025, like Exercise 1 (variance analysis)"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7-8 – Analysing results",
+        "ref": ""
+      }
+    ]
+  }
+]

@@ -40,6 +40,10 @@ export const SubjectSchema = z.object({
   quizScope: z.enum(["chapter", "subject"]).default("chapter"),
   /** true: die Quiz-Kachel öffnet eine Aufgaben-Tabelle (wie bei den Klausuraufgaben), aus der man einzelne Aufgaben wählt */
   quizTable: z.boolean().default(false),
+  /** Titel des Multiple-Choice-Sets (Fragen mit `mcSet: true`) auf Kacheln und in der Übung, z. B. „MCQ im Klausurstil“ */
+  mcLabel: z.string().min(1).default("Multiple Choice"),
+  /** Zusatzzeile auf der Kachel des Multiple-Choice-Sets, z. B. woran die Fragen orientiert sind */
+  mcNote: z.string().optional(),
   /** Titel des Bereichs mit Übungsblatt-Aufgaben (Fragen mit `tutorial: true`), z. B. „Übungsblätter“ */
   tutorialLabel: z.string().min(1).default("Übungsblätter"),
   /** Zusatzzeile auf der Kachel der Übungsblätter, z. B. woher die Aufgaben stammen */

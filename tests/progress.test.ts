@@ -15,6 +15,7 @@ const summary = (papers: SubjectSummary["papers"]): SubjectSummary => ({
     draft: false,
     look: "default",
     quizLabel: "Quiz",
+    mcLabel: "Multiple Choice",
     quizScope: "chapter",
     quizTable: false,
     tutorialLabel: "Übungsblätter",

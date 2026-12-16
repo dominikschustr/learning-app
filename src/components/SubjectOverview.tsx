@@ -623,7 +623,7 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
         ...(checkup.n
           ? [{ href: `${base}/practice?mode=checkup`, icon: ClipboardCheck, title: "Check-up-Fragen", meta: checkup.meta }]
           : []),
-        ...(mc.n ? [{ href: `${base}/practice?mode=mc`, icon: ListChecks, title: "Multiple Choice", meta: mc.meta }] : []),
+        ...(mc.n ? [{ href: `${base}/practice?mode=mc`, icon: ListChecks, title: subject.mcLabel, meta: mc.meta, note: subject.mcNote }] : []),
         ...(hasTf
           ? [
               {

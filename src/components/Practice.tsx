@@ -466,7 +466,9 @@ function Session({
               ? subject.quizLabel
               : mode === "tutorial" || fromSet === "tutorial"
                 ? subject.tutorialLabel
-                : MODE_TITLE[mode]} · {lectureTitle}
+                : mode === "mc"
+                  ? subject.mcLabel
+                  : MODE_TITLE[mode]} · {lectureTitle}
         </span>
         <span className="flex shrink-0 items-center gap-2 max-sm:-ml-3 max-sm:gap-0.5">
           <button

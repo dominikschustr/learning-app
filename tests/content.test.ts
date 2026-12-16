@@ -85,6 +85,23 @@ describe("HRM – Multiple-Choice-Set", () => {
   });
 });
 
+describe("Management Control – MCQ im Klausurstil", () => {
+  const mc = loadAllContent().find((c) => c.subject.id === "management-control")!;
+  const set = mc.questions.filter((q) => q.mcSet);
+
+  it("hat in jedem Kapitel Single-Choice-Fragen mit genau einer richtigen Antwort und einer Begründung je Option", () => {
+    for (const l of mc.subject.lectures) expect(set.filter((q) => q.lecture === l.id).length, l.id).toBeGreaterThanOrEqual(4);
+    for (const q of set) {
+      expect(q.type, q.id).toBe("mc");
+      if (q.type !== "mc") continue;
+      expect(q.single, q.id).toBe(true);
+      expect(q.correct, q.id).toHaveLength(1);
+      expect(q.paperOnly, q.id).toBe(false);
+      for (const o of q.options) expect(o.why, `${q.id}/${o.id}`).toMatch(o.id === q.correct[0] ? /^Right:/ : /^Wrong:/);
+    }
+  });
+});
+
 describe("Accounting", () => {
   const acc = loadAllContent().find((c) => c.subject.id === "accounting")!;
 
