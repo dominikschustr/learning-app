@@ -2986,5 +2986,1253 @@
         "ref": ""
       }
     ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-08",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Phases of the control cycle",
+    "prompt": "A hotel carries out the following four activities. Which one belongs to the planning phase of the control cycle?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The controller compares the number of overnight stays in May with the target.",
+        "why": "Wrong: comparing results with targets belongs to the monitoring phase."
+      },
+      {
+        "id": "b",
+        "text": "The manager sets a target of 85% satisfied guests.",
+        "why": "Right: setting a target and choosing an action plan happens before the action."
+      },
+      {
+        "id": "c",
+        "text": "The team looks for the reasons why guest satisfaction has fallen.",
+        "why": "Wrong: looking for causes is analysis of the results, i.e. after the action."
+      },
+      {
+        "id": "d",
+        "text": "The receptionist records the complaints of the guests every evening.",
+        "why": "Wrong: measuring results is part of monitoring."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Planning comes before the action: set targets and choose action plans. Monitoring and analysis come after it: measure, compare, explain.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-09",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Management control in a small company",
+    "prompt": "The owner of a bakery chain with 12 shops says: “Management control is only useful for large groups.” Which reply is the most convincing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The owner is right, because a small company has no responsibility centres.",
+        "why": "Wrong: each shop with a manager can be a responsibility centre."
+      },
+      {
+        "id": "b",
+        "text": "The owner is right as long as an accountant prepares the annual accounts.",
+        "why": "Wrong: annual accounts are made for external users. They do not replace steering the shops."
+      },
+      {
+        "id": "c",
+        "text": "Small companies need exactly the same system as large groups to be comparable.",
+        "why": "Wrong: measurement systems are tailor-made for each organisation."
+      },
+      {
+        "id": "d",
+        "text": "Small companies also set objectives; their system can be lighter.",
+        "why": "Right: management control is not just for large organisations. One page per shop may be enough."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "The control cycle works in every organisation: plan, measure, analyse, react. Only the size of the system changes.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1a-10",
+    "lecture": "s1a",
+    "difficulty": 2,
+    "topic": "Management reporting vs financial reporting",
+    "prompt": "A group sells e-bikes through four legal entities, which also sell other products. The management wants to know whether the e-bike business is profitable. Which information does it need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A management report by business segment",
+        "why": "Right: a business segment cuts across legal entities and shows one product line for internal decisions."
+      },
+      {
+        "id": "b",
+        "text": "The financial statements of each of the four legal entities",
+        "why": "Wrong: they mix e-bikes with all other products."
+      },
+      {
+        "id": "c",
+        "text": "The consolidated financial statements of the group",
+        "why": "Wrong: they add everything up and are mainly intended for external users."
+      },
+      {
+        "id": "d",
+        "text": "The tax returns of the four legal entities",
+        "why": "Wrong: they serve the tax authorities and do not separate products."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Legal entity = legal view for external reporting. Business segment = economic view for decisions, e.g. by product or market.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1a – Management control: an overview",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-06",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Revenue centre: choosing the indicator",
+    "prompt": "A sales team may grant discounts. It does not influence the cost of the products. It is evaluated on the number of units sold. What is the main risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The team reduces the quality of the products to save costs.",
+        "why": "Wrong: the team has no influence on the products or their cost."
+      },
+      {
+        "id": "b",
+        "text": "The team invests too much in new assets; ROCE would be a better indicator.",
+        "why": "Wrong: a sales team does not decide on assets, so ROCE does not fit."
+      },
+      {
+        "id": "c",
+        "text": "The team grants very high discounts to sell more units.",
+        "why": "Right: units sold ignore the price. Sales after discounts make the cost of each discount visible."
+      },
+      {
+        "id": "d",
+        "text": "There is no risk, because volume is the only goal of a revenue centre.",
+        "why": "Wrong: revenue depends on volume and price. Selling a lot at a very low price can harm the company."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A revenue centre should be evaluated on what it controls: volume and discounts. Sales after discounts contain both.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-07",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Identifying an investment centre",
+    "prompt": "The manager of a Spanish subsidiary decides on prices, purchasing, staff and the opening of new shops. Which type of responsibility centre and which indicator fit best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Profit centre, evaluated on operating profit",
+        "why": "Wrong: this would ignore the capital tied up in new shops, although the manager decides on it."
+      },
+      {
+        "id": "b",
+        "text": "Investment centre, evaluated on ROCE",
+        "why": "Right: the manager acts on revenues, costs and assets (new shops). ROCE links profit to the capital employed."
+      },
+      {
+        "id": "c",
+        "text": "Revenue centre, evaluated on sales growth",
+        "why": "Wrong: the manager also controls costs and assets."
+      },
+      {
+        "id": "d",
+        "text": "Cost centre, evaluated on total costs",
+        "why": "Wrong: prices and sales are also decided by the manager."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Ask three questions: costs? revenues? assets? Three times yes → investment centre.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-08",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Controllable costs of a line manager",
+    "prompt": "The manager of a railway line controls staff and cleaning only. In € million, budget → actual: ticket revenues 40.0 → 37.0, staff 14.5 → 14.0, cleaning 4.5 → 4.0, track access fees 5.0 → 5.5. How should the manager be evaluated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Negatively: the profit of the line has fallen by €2.5m.",
+        "why": "Wrong: the fall comes from revenues and track fees, which the manager does not control."
+      },
+      {
+        "id": "b",
+        "text": "Negatively: revenues are €3.0m below budget.",
+        "why": "Wrong: ticket revenues are not within the span of control."
+      },
+      {
+        "id": "c",
+        "text": "Positively: all costs together are €0.5m below budget.",
+        "why": "Wrong: the track access fees must be left out, because others decide on them."
+      },
+      {
+        "id": "d",
+        "text": "Positively: the controllable costs are €1.0m below budget.",
+        "why": "Right: 19.0 − 18.0 = 1.0. Revenues and track fees are not controlled by the manager."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Select the controllable lines first: staff and cleaning, budget 19.0, actual 18.0. Only then calculate the variance.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-09",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Hybrid responsibility centre",
+    "prompt": "The workshop of a bus company repairs the company's own buses. It may also offer repairs to external customers and sets the prices for them itself. How should its performance be measured?",
+    "options": [
+      {
+        "id": "a",
+        "text": "With costs for internal and a margin for external repairs",
+        "why": "Right: the workshop is a hybrid: cost centre for internal work, profit centre for external work."
+      },
+      {
+        "id": "b",
+        "text": "With total costs only, because a workshop is always a cost centre",
+        "why": "Wrong: external repairs increase costs but also bring revenues. Total costs would punish this business."
+      },
+      {
+        "id": "c",
+        "text": "With total sales only, because it has external customers",
+        "why": "Wrong: this would ignore the internal repairs and all costs."
+      },
+      {
+        "id": "d",
+        "text": "It cannot be measured, because it does not match one of the four types",
+        "why": "Wrong: the typology is coarse and must be adapted to the real decision rights."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "The four types are a starting point. In practice, centres are often hybrid, and the indicators have to be adjusted.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1b-10",
+    "lecture": "s1b",
+    "difficulty": 2,
+    "topic": "Non-controllable depreciation",
+    "prompt": "A store manager decides on prices, purchasing and staff. Head office renovates the store, and depreciation rises by €50,000 a year. The operating profit of the store falls below budget. What is the fairest evaluation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Evaluate the operating profit, because depreciation is a cost of the store.",
+        "why": "Wrong: it is a cost of the store, but not one the manager can influence."
+      },
+      {
+        "id": "b",
+        "text": "Evaluate the ROCE, because the store now has more assets.",
+        "why": "Wrong: this would hold the manager even more accountable for a decision made by head office."
+      },
+      {
+        "id": "c",
+        "text": "Evaluate the margin before depreciation of the store.",
+        "why": "Right: the manager does not control assets. Their cost must therefore be left out."
+      },
+      {
+        "id": "d",
+        "text": "Evaluate only the sales, because costs are no longer controllable.",
+        "why": "Wrong: purchasing and staff costs are still controlled by the manager."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "The store is a profit centre: the manager acts on costs and revenues, but not on assets. Depreciation follows from a decision on assets.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1b – Responsibility centres",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s1c-10",
+    "lecture": "s1c",
+    "difficulty": 2,
+    "topic": "From EBITDA to NOPAT",
+    "prompt": "A logistics company reports an EBITDA of €12m, depreciation of €4m and interest of €1m. The tax rate is 25%. How high is the NOPAT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "€5.25m",
+        "why": "Wrong: this is the net income: interest was deducted as well, (8 − 1) × 75%."
+      },
+      {
+        "id": "b",
+        "text": "€6.0m",
+        "why": "Right: (12 − 4) × 75% = 6.0."
+      },
+      {
+        "id": "c",
+        "text": "€9.0m",
+        "why": "Wrong: depreciation was forgotten: 12 × 75%."
+      },
+      {
+        "id": "d",
+        "text": "€8.0m",
+        "why": "Wrong: this is the EBIT, i.e. before tax."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "EBITDA 12 − depreciation 4 = EBIT 8. EBIT 8 × (1 − 25%) = NOPAT 6. Interest is not deducted, because NOPAT does not depend on the financing.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 1c – Financial performance & indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-05",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Protecting long-term performance in a bonus system",
+    "prompt": "The bonus of regional managers of a railway company depends only on this year's operating profit. Some of them postpone maintenance. Which change reduces this risk best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use net income instead of operating profit.",
+        "why": "Wrong: net income has the same short-term focus."
+      },
+      {
+        "id": "b",
+        "text": "Calculate the operating profit every month instead of every year.",
+        "why": "Wrong: this strengthens the short-term focus even more."
+      },
+      {
+        "id": "c",
+        "text": "Use the operating margin instead of the absolute profit.",
+        "why": "Wrong: a ratio also improves when maintenance is postponed."
+      },
+      {
+        "id": "d",
+        "text": "Add the share of planned maintenance work completed on schedule.",
+        "why": "Right: postponing maintenance now has a visible effect on the evaluation."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Short-term focus: the cost of maintenance appears now, its benefit later. A non-financial indicator on the action itself closes this gap.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-06",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Aggregating indicators",
+    "prompt": "A group wants to add up the results of its 30 subsidiaries to one group figure every month. Which indicator is best suited for this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Operating profit",
+        "why": "Right: all amounts are in euros and can be added up (after removing internal transactions)."
+      },
+      {
+        "id": "b",
+        "text": "Customer satisfaction on a scale from 1 to 10",
+        "why": "Wrong: scores cannot be added up, and an average hides differences between the subsidiaries."
+      },
+      {
+        "id": "c",
+        "text": "Number of days without an accident",
+        "why": "Wrong: days from different subsidiaries cannot be added up in a meaningful way."
+      },
+      {
+        "id": "d",
+        "text": "Share of deliveries on time",
+        "why": "Wrong: percentages with different bases cannot simply be added up."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Financial indicators have a common unit, money. This makes them easy to add up and compare.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-07",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Partial view: cost per patient",
+    "prompt": "A region evaluates its hospitals only on the cost per patient. One hospital lowers this cost by 10%. At the same time, more patients have to return because they were sent home too early. What does this show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The cost per patient was calculated incorrectly.",
+        "why": "Wrong: the calculation can be correct. The problem is what it does not include."
+      },
+      {
+        "id": "b",
+        "text": "Financial indicators must not be used in public hospitals.",
+        "why": "Wrong: hospitals also have to watch their resources. But they need other indicators as well."
+      },
+      {
+        "id": "c",
+        "text": "The indicator improves while quality gets worse.",
+        "why": "Right: the quality of treatment is not part of the cost per patient. The view is partial."
+      },
+      {
+        "id": "d",
+        "text": "The hospital has improved its performance, because costs are the decisive goal.",
+        "why": "Wrong: the main goal of a hospital is healthy patients."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Always ask what the indicator does not show. Here: quality of treatment.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-08",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "From the result to the corrective action",
+    "prompt": "A restaurant manager receives only a monthly income statement. Operating profit has fallen by 8%. What is missing most to decide on a corrective action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The operating profit of the previous ten years",
+        "why": "Wrong: a long series shows a trend, but not the cause."
+      },
+      {
+        "id": "b",
+        "text": "Number of guests, waiting time and kitchen waste",
+        "why": "Right: these figures show where the profit was lost and what can be changed."
+      },
+      {
+        "id": "c",
+        "text": "A more precise operating profit with two decimal places",
+        "why": "Wrong: more precision does not explain anything."
+      },
+      {
+        "id": "d",
+        "text": "The net income after interest and tax",
+        "why": "Wrong: this adds financing and tax but does not explain the operations."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Financial indicators show that something has happened, but not why. Indicators on the causes lead to the action.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-09",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Interpreting a lower profit",
+    "prompt": "A pharmaceutical company doubles its research budget. Its operating profit falls by 20% this year. Which conclusion is justified?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The management has performed poorly, because profit is the best measure of performance.",
+        "why": "Wrong: this judges a long-term decision on a short-term figure."
+      },
+      {
+        "id": "b",
+        "text": "The company will certainly be more profitable in five years.",
+        "why": "Wrong: research can also fail. Further indicators are needed, e.g. the progress of projects."
+      },
+      {
+        "id": "c",
+        "text": "Research should be cut until the profit is back at its old level.",
+        "why": "Wrong: this is the typical short-term reaction that can harm future performance."
+      },
+      {
+        "id": "d",
+        "text": "The lower profit alone does not prove poorer performance.",
+        "why": "Right: financial indicators capture the cost now and the benefit only in future years."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Profit measures the current year. Spending on research, training or brands reduces it now and pays off later, if at all.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2a-10",
+    "lecture": "s2a",
+    "difficulty": 2,
+    "topic": "Reliability of accounting figures",
+    "prompt": "Why are indicators such as operating profit considered relatively reliable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are based on data recorded according to fixed rules.",
+        "why": "Right: common rules and documents keep the margin of error small."
+      },
+      {
+        "id": "b",
+        "text": "They reflect all dimensions of performance of a company.",
+        "why": "Wrong: this would concern validity, and it is wrong: they only cover the financial dimension."
+      },
+      {
+        "id": "c",
+        "text": "They predict future results precisely.",
+        "why": "Wrong: they measure the past and are poor at predicting."
+      },
+      {
+        "id": "d",
+        "text": "They cannot be influenced by any decision of the managers.",
+        "why": "Wrong: there is some room, e.g. in depreciation. “Relatively reliable” does not mean perfect."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Reliability = small margin of error. It must not be confused with validity (does it measure the right thing?) or with prediction.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2a – Evaluating financial-type indicators",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-07",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Goal, line of action and objective",
+    "prompt": "A municipal swimming pool wants to become safer for children. Which statement is an objective for a line of action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The pool should be safe for children.",
+        "why": "Wrong: this is the goal in words, without a target."
+      },
+      {
+        "id": "b",
+        "text": "There are no more than two accidents per year.",
+        "why": "Wrong: this is an objective, but for the goal and not for a line of action."
+      },
+      {
+        "id": "c",
+        "text": "Every lifeguard completes a rescue course by May.",
+        "why": "Right: it describes how to get there (training) and contains a target and a date."
+      },
+      {
+        "id": "d",
+        "text": "We train our lifeguards.",
+        "why": "Wrong: this is a line of action, but without a target."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Goal = where do we want to go? Line of action = how do we get there? Objective = one of the two with a target (figure, date).",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-08",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Who is a stakeholder?",
+    "prompt": "The residents near an airport are neither customers nor employees nor owners. Are they stakeholders of the airport?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, because they have no contract with the airport.",
+        "why": "Wrong: the definition does not require a contract."
+      },
+      {
+        "id": "b",
+        "text": "Yes, because they are affected by its activity and can influence it, e.g. through protests.",
+        "why": "Right: both directions of the definition are fulfilled."
+      },
+      {
+        "id": "c",
+        "text": "No, because only groups with a financial interest count.",
+        "why": "Wrong: expectations can also be non-financial, e.g. less noise."
+      },
+      {
+        "id": "d",
+        "text": "Yes, but only if they own shares of the airport.",
+        "why": "Wrong: shareholders are only one group of stakeholders."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Freeman (1984): a stakeholder can affect the achievement of the objectives or is affected by it. A contract is not necessary.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-09",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Copying a performance model",
+    "prompt": "A low-cost fitness chain copies the performance model of a luxury chain, including the line of action “offer every member a personal trainer”. What is the main problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The model contains a non-financial line of action.",
+        "why": "Wrong: lines of action are usually non-financial. This is not a problem."
+      },
+      {
+        "id": "b",
+        "text": "Performance models must not be changed once they have been defined.",
+        "why": "Wrong: they should be adapted, and here a different one is needed from the start."
+      },
+      {
+        "id": "c",
+        "text": "The luxury chain has not proved its model mathematically.",
+        "why": "Wrong: a performance model is a representation by managers, not a mathematical proof."
+      },
+      {
+        "id": "d",
+        "text": "The line of action does not fit the low-cost positioning.",
+        "why": "Right: personal trainers are expensive. The model must follow the chain's own strategy."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A performance model is specific to the organisation. Its lines of action must fit its strategic positioning.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s2b-10",
+    "lecture": "s2b",
+    "difficulty": 2,
+    "topic": "Cause-and-effect chain",
+    "prompt": "A railway company wants to win more passengers. Which chain shows a logical performance model?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Train conductors in conflict management → passengers feel safer → more evening journeys",
+        "why": "Right: line of action → effect → goal. Each step plausibly leads to the next one."
+      },
+      {
+        "id": "b",
+        "text": "More evening journeys → passengers feel safer → train conductors in conflict management",
+        "why": "Wrong: the direction is reversed: the goal stands at the beginning."
+      },
+      {
+        "id": "c",
+        "text": "Passengers feel safer → train conductors in conflict management → more evening journeys",
+        "why": "Wrong: the feeling of safety is the effect of the training, not its cause."
+      },
+      {
+        "id": "d",
+        "text": "Train conductors in conflict management → lower ticket prices → more evening journeys",
+        "why": "Wrong: training does not lead to lower prices. The link is missing."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Read the chain from the line of action (what we do) through the effect to the goal (what we want).",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Session 2b – Defining & modelling performance",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-09",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Pair of lead and lag indicator",
+    "prompt": "A railway company has the critical performance variable “Train all conductors in conflict management”. Which pair of lead and lag indicator fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lead: % of conflicts resolved without the police. Lag: % of planned training courses held.",
+        "why": "Wrong: the two indicators are the wrong way round."
+      },
+      {
+        "id": "b",
+        "text": "Lead: % of planned training courses held. Lag: % of conflicts on board resolved without the police.",
+        "why": "Right: the first shows the progress of the action, the second its result."
+      },
+      {
+        "id": "c",
+        "text": "Lead: number of passengers per year. Lag: profit of the company.",
+        "why": "Wrong: both are far away from the training and depend on many other factors."
+      },
+      {
+        "id": "d",
+        "text": "Lead: % of trains on time. Lag: maintenance cost per train.",
+        "why": "Wrong: neither has anything to do with the training of conductors."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Lead = is the training progressing? Lag = does the training work? Both stay close to the CPV.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-10",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Dashboard: information in time",
+    "prompt": "The manager of a call centre wants to shorten waiting times. The dashboard appears every quarter, six weeks after the end of the quarter. Which improvement is the most important?",
+    "options": [
+      {
+        "id": "a",
+        "text": "More financial indicators, so that the dashboard is complete",
+        "why": "Wrong: more financial figures do not help to shorten waiting times."
+      },
+      {
+        "id": "b",
+        "text": "A longer period of analysis, so that the figures are audited",
+        "why": "Wrong: the information would arrive even later."
+      },
+      {
+        "id": "c",
+        "text": "One dashboard per year with all the details",
+        "why": "Wrong: once a year is far too rare to steer waiting times."
+      },
+      {
+        "id": "d",
+        "text": "Weekly figures on waiting times, even if less precise",
+        "why": "Right: the manager can react at once, e.g. by changing the rosters."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A dashboard should support decisions. For this, its information must arrive while there is still time to react.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-11",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "Objective or CPV: statements with a number",
+    "prompt": "A manufacturer plans to “sign partnership agreements with 200 repair shops” so that customers get their bikes back faster. Objective or critical performance variable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Objective, because it contains a precise number.",
+        "why": "Wrong: actions can also be quantified. The number does not decide."
+      },
+      {
+        "id": "b",
+        "text": "Objective, because the agreements are the result customers expect.",
+        "why": "Wrong: customers expect a fast repair. They do not care about agreements."
+      },
+      {
+        "id": "c",
+        "text": "Critical performance variable, because the agreements are a means.",
+        "why": "Right: the result behind it is faster repairs. The agreements are the way to get there."
+      },
+      {
+        "id": "d",
+        "text": "Neither, because repair shops are outside the company.",
+        "why": "Wrong: actions with partners can be critical performance variables, too."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A number alone does not make an objective. Ask: is it an expected result (where?) or an action (how?)?",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s34-12",
+    "lecture": "s34",
+    "difficulty": 2,
+    "topic": "What makes an indicator readable?",
+    "prompt": "A dashboard shows: “Calls answered within 30 seconds: 64%”. What does the manager need most to judge this figure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The target and the previous figures",
+        "why": "Right: with a target of 80% and 71% last month, it is clear that action is needed."
+      },
+      {
+        "id": "b",
+        "text": "The figure with three decimal places",
+        "why": "Wrong: 64.213% is no easier to judge than 64%."
+      },
+      {
+        "id": "c",
+        "text": "The telephone costs of the call centre",
+        "why": "Wrong: this is another topic and does not help to judge the 64%."
+      },
+      {
+        "id": "d",
+        "text": "The total number of indicators in the dashboard",
+        "why": "Wrong: this says nothing about the performance."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "A figure alone says little. Compare it: with the target (variance) and over time (trend).",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 3&4 – Dashboards & KPIs",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-08",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Calculating a wage variance",
+    "prompt": "A bakery budgets 5,000 cakes with 0.25 hours of work each at €20 per hour. Actual: 4,600 cakes, 0.24 hours each, €21 per hour. What is the price variance on labour (hourly wage)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−€1,150 (unfavourable)",
+        "why": "Wrong: this uses the budgeted 0.25 hours per cake instead of the actual 0.24."
+      },
+      {
+        "id": "b",
+        "text": "−€1,104 (unfavourable)",
+        "why": "Right: 1,104 actual hours × (20 − 21)."
+      },
+      {
+        "id": "c",
+        "text": "−€1,200 (unfavourable)",
+        "why": "Wrong: this uses the budgeted volume of 5,000 cakes."
+      },
+      {
+        "id": "d",
+        "text": "+€920 (favourable)",
+        "why": "Wrong: this is the yield variance: 4,600 × 0.01 × 20."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Price variance = actual quantity of the input × (budgeted price − actual price). Actual hours: 4,600 × 0.24 = 1,104.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-09",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Sales volume variance with two products",
+    "prompt": "Budget: 700 City bikes (unit margin €500) and 300 Cargo bikes (unit margin €1,200), total margin €710,000. Actual: 880 City and 220 Cargo at the same unit margins. What is the sales volume variance, separated from the mix variance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−€6,000 (unfavourable)",
+        "why": "Wrong: this is volume and mix together: 180 × 500 − 80 × 1,200."
+      },
+      {
+        "id": "b",
+        "text": "−€77,000 (unfavourable)",
+        "why": "Wrong: this is the mix variance."
+      },
+      {
+        "id": "c",
+        "text": "+€50,000 (favourable)",
+        "why": "Wrong: this values all additional bikes with the margin of City instead of the average margin."
+      },
+      {
+        "id": "d",
+        "text": "+€71,000 (favourable)",
+        "why": "Right: 100 more bikes × the budgeted average margin of €710."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "Volume: additional units × budgeted average margin. The shift from Cargo to City is shown separately as the mix variance: 110 × 500 − 110 × 1,200 = −77,000.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-ks-s78-10",
+    "lecture": "s78",
+    "difficulty": 2,
+    "topic": "Reading a flexible budget table",
+    "prompt": "Margins in € thousand: budget 250; flexible budget 1 (actual volume) 216; flexible budget 2 (actual volume and actual material yield) 248; actual 293. What does the difference of +32 between flexible budgets 1 and 2 show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A favourable volume variance: more units were sold than budgeted.",
+        "why": "Wrong: the volume effect is budget → flexible budget 1: 216 − 250 = −34."
+      },
+      {
+        "id": "b",
+        "text": "The total variance of the margin.",
+        "why": "Wrong: the total variance is actual − budget: 293 − 250 = +43."
+      },
+      {
+        "id": "c",
+        "text": "A favourable yield variance: less material per unit was used.",
+        "why": "Right: only the yield changes between the two columns, and the margin rises."
+      },
+      {
+        "id": "d",
+        "text": "A favourable price variance: material was cheaper than budgeted.",
+        "why": "Wrong: prices only change after flexible budget 2."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "mcSet": true,
+    "explanation": "From one column to the next, only one parameter changes. The difference between two neighbouring columns is the effect of this parameter.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Eigene Aufgabe",
+        "ref": "in the style of the MCQs in the Final exam 2025"
+      },
+      {
+        "kind": "slides",
+        "source": "Sessions 7&8 – Variance analysis (VMYP)",
+        "ref": ""
+      }
+    ]
   }
 ]

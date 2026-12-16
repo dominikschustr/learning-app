@@ -92,7 +92,7 @@ describe("Management Control – MCQ im Klausurstil", () => {
   const set = mc.questions.filter((q) => q.mcSet);
 
   it("hat in jedem Kapitel Single-Choice-Fragen mit genau einer richtigen Antwort und einer Begründung je Option", () => {
-    for (const l of mc.subject.lectures) expect(set.filter((q) => q.lecture === l.id).length, l.id).toBeGreaterThanOrEqual(4);
+    for (const l of mc.subject.lectures) expect(set.filter((q) => q.lecture === l.id).length, l.id).toBeGreaterThanOrEqual(12);
     for (const q of set) {
       expect(q.type, q.id).toBe("mc");
       if (q.type !== "mc") continue;
