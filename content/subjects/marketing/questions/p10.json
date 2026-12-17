@@ -15,7 +15,7 @@
   ],
   "statement": "FreshNest, an online grocery retailer, wants to know whether a redesigned one-page checkout increases completed orders. Because the new design is easier to deploy in its mobile app, it shows the new checkout to all app users and keeps the old checkout for all desktop users for four weeks, then compares the two conversion rates. This set-up is a valid A/B test that allows FreshNest to attribute any difference in conversion rates to the new checkout design.",
   "answer": false,
-  "explanation": "False. An A/B test needs **random assignment**: chance alone decides who sees which version, so the two groups are comparable and the version is the only difference. Here the device decides. App users differ from desktop users anyway (more loyal, other baskets, other shopping moments), so version and device are **confounded**: a difference in conversion could come from either. Correct set-up: randomly split app users (and, separately, desktop users) into old and new checkout."
+  "explanation": "False. An A/B test needs random assignment: chance alone decides who sees which version, so the two groups are comparable and the version is the only difference. Here the device decides. App users differ from desktop users anyway (more loyal, other baskets, other shopping moments), so version and device are confounded: a difference in conversion could come from either. Correct set-up: randomly split app users (and, separately, desktop users) into old and new checkout."
  },
  {
   "type": "tf",
@@ -33,7 +33,7 @@
   ],
   "statement": "StreamVia, a video-streaming service, calculates the customer lifetime value (CLV) of the subscribers acquired through a paid influencer campaign and finds that it is negative: the acquisition cost per subscriber exceeds the profit expected over the subscriber’s lifetime. Management decides to keep serving the subscribers already acquired, but to pause new acquisition through this campaign until the acquisition cost can be reduced or retention improved. This decision is consistent with the managerial use of CLV.",
   "answer": true,
-  "explanation": "True. For **existing** subscribers the acquisition cost is already spent (sunk); each further year still brings a profit, so dropping them would only lose money. For **new** subscribers the acquisition cost can still be avoided, and with a negative CLV every additional one destroys value. The two levers named – lower acquisition cost, higher retention – are exactly the ones that raise the CLV."
+  "explanation": "True. For existing subscribers the acquisition cost is already spent (sunk); each further year still brings a profit, so dropping them would only lose money. For new subscribers the acquisition cost can still be avoided, and with a negative CLV every additional one destroys value. The two levers named – lower acquisition cost, higher retention – are exactly the ones that raise the CLV."
  },
  {
   "type": "tf",
@@ -51,7 +51,7 @@
   ],
   "statement": "CasaLuce, a holiday-rental platform, regresses nightly prices on listing characteristics and finds a significant negative coefficient for the number of guest reviews. The revenue manager concludes that reviews push prices down and stops inviting guests to leave reviews. This decision is justified, because a statistically significant regression coefficient demonstrates a causal effect.",
   "answer": false,
-  "explanation": "False. Significance only says that the association is unlikely to be chance; it says nothing about **why** it exists. A plausible alternative: cheap listings are booked more often and therefore collect more reviews (reverse causality), or a third variable such as listing type drives both. To show a causal effect, CasaLuce would need an experiment, e.g. randomly inviting only some hosts’ guests to leave reviews."
+  "explanation": "False. Significance only says that the association is unlikely to be chance; it says nothing about why it exists. A plausible alternative: cheap listings are booked more often and therefore collect more reviews (reverse causality), or a third variable such as listing type drives both. To show a causal effect, CasaLuce would need an experiment, e.g. randomly inviting only some hosts’ guests to leave reviews."
  },
  {
   "type": "tf",
@@ -69,7 +69,7 @@
   ],
   "statement": "GreenThread, a mid-priced fashion retailer, observes that for more than a decade, consumers across food, cosmetics, travel and fashion have increasingly demanded transparent information about where and how products are made. Management classifies this development as a micro trend and decides that a one-off “transparent supply chain” capsule collection is a sufficient response. This classification and the resulting decision are consistent with the trend-forecasting classification.",
   "answer": false,
-  "explanation": "False. Two criteria speak against a micro trend: **duration** (more than a decade) and **breadth** (food, cosmetics, travel and fashion). A long-lasting, cross-industry shift in values is a macro/mega trend. The response must match: a one-off capsule collection suits a short-lived, narrow trend; a macro trend calls for a lasting change of strategy, e.g. traceability across the whole range."
+  "explanation": "False. Two criteria speak against a micro trend: duration (more than a decade) and breadth (food, cosmetics, travel and fashion). A long-lasting, cross-industry shift in values is a macro/mega trend. The response must match: a one-off capsule collection suits a short-lived, narrow trend; a macro trend calls for a lasting change of strategy, e.g. traceability across the whole range."
  },
  {
   "type": "tf",
@@ -87,7 +87,7 @@
   ],
   "statement": "PetVita, a premium pet-food brand, runs a cluster analysis on survey items measuring owners’ attitudes towards natural nutrition, their price sensitivity and their brand-switching behaviour. It then profiles the resulting clusters by owners’ age, income and region to plan its media buying. In this design, age, income and region are used as segment descriptors, not as segmentation bases.",
   "answer": true,
-  "explanation": "True. **Bases** are the variables that go into the cluster analysis and form the segments (attitudes, price sensitivity, switching). **Descriptors** are added afterwards to describe the finished segments and make them reachable, e.g. for media planning. Age, income and region did not influence who belongs to which cluster, so they are descriptors."
+  "explanation": "True. Bases are the variables that go into the cluster analysis and form the segments (attitudes, price sensitivity, switching). Descriptors are added afterwards to describe the finished segments and make them reachable, e.g. for media planning. Age, income and region did not influence who belongs to which cluster, so they are descriptors."
  },
  {
   "type": "tf",
@@ -105,7 +105,7 @@
   ],
   "statement": "Brezza, a coffee-machine brand, monitors social media after launching a new capsule machine. The volume of mentions is stable, but over two weeks the share of negative mentions has risen sharply and most complaints refer to the same defect (a leaking water tank). Because the overall number of mentions has not changed, the marketing team concludes that there is no reason for concern and decides to wait for the results of the quarterly customer satisfaction survey before reacting. This is an appropriate use of social listening data.",
   "answer": false,
-  "explanation": "False. Volume only shows **how much** people talk; sentiment and topics show **what** they say. A sharply rising negative share that concentrates on one defect is an early warning of a product problem. The advantage of social listening is precisely its speed: waiting for a quarterly survey gives that advantage away. Brezza should inform quality management and customer service now."
+  "explanation": "False. Volume only shows how much people talk; sentiment and topics show what they say. A sharply rising negative share that concentrates on one defect is an early warning of a product problem. The advantage of social listening is precisely its speed: waiting for a quarterly survey gives that advantage away. Brezza should inform quality management and customer service now."
  },
  {
   "type": "tf",
@@ -123,7 +123,7 @@
   ],
   "statement": "LamaTech, a supplier of industrial cutting blades, launches a blade that lasts twice as long as the blades its customers currently buy. Using the value-in-use (VIU) approach, it estimates that the new blade is worth about twice the price of the incumbent blade to customers. LamaTech decides to set a price clearly below this VIU, so that customers keep part of the value created. This pricing and sales approach is consistent with the VIU logic.",
   "answer": true,
-  "explanation": "True. The VIU is the price at which the customer is **indifferent** between the old and the new product – an upper limit, not the recommended price. At exactly the VIU nobody has a reason to switch. A price below it leaves the customer part of the value as an incentive, and gives the sales team a clear argument: “you save X compared with your current blade”."
+  "explanation": "True. The VIU is the price at which the customer is indifferent between the old and the new product – an upper limit, not the recommended price. At exactly the VIU nobody has a reason to switch. A price below it leaves the customer part of the value as an incentive, and gives the sales team a clear argument: “you save X compared with your current blade”."
  },
  {
   "type": "tf",
@@ -767,7 +767,7 @@
    {
     "id": "d",
     "text": "None of the other solutions.",
-    "why": "The first description fits every number."
+    "why": "The description “value for money most, packaging least” fits every number."
    }
   ],
   "correct": [
@@ -817,7 +817,7 @@
       ]
      ]
     },
-    "result": "Statement A"
+    "result": "Young, occasional, value for money most, packaging least"
    }
   ]
  },
@@ -954,7 +954,7 @@
   "correct": [
    "a"
   ],
-  "explanation": "GE/McKinsey combines **segment attractiveness** with **competitive strength**. Cluster 1 is high on both: largest segment, 3.4 boxes per month, NPS +34, and it values recipe variety and time saving – exactly the company’s strengths.",
+  "explanation": "GE/McKinsey combines segment attractiveness with competitive strength. Cluster 1 is high on both: largest segment, 3.4 boxes per month, NPS +34, and it values recipe variety and time saving – exactly the company’s strengths.",
   "steps": [
    {
     "title": "Axis 1: how attractive is the segment?",
@@ -1154,7 +1154,7 @@
   "correct": [
    "a"
   ],
-  "explanation": "A dummy coefficient is the average difference from the **baseline category** – here the city-centre shop – with all other variables held constant. With p = 0.035 it is significant at 5%.",
+  "explanation": "A dummy coefficient is the average difference from the baseline category – here the city-centre shop – with all other variables held constant. With p = 0.035 it is significant at 5%.",
   "pitfalls": [
    "Comparing two dummies with each other instead of with the baseline"
   ]

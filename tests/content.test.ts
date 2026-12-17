@@ -18,6 +18,12 @@ describe("Content", () => {
     }
   });
 
+  it("Sternchen für Fettung nur in gegliederten Lösungen (outline), sonst stünden sie sichtbar im Text", () => {
+    for (const { questions, cases } of loadAllContent())
+      for (const item of [...questions, ...cases])
+        expect(JSON.stringify({ ...item, outline: undefined }).includes("**"), item.id).toBe(false);
+  });
+
   it("alle Fächer (auch Entwürfe) sind gültig", () => {
     expect(loadAllContent().length).toBeGreaterThan(0);
   });

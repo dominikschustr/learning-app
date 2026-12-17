@@ -59,11 +59,13 @@ function readDir<T>(dir: string, schema: z.ZodType<T>): T[] {
  */
 export function comparePapers(a: Paper, b: Paper): number {
   const isPast = (p: Paper) => (p.origin.kind === "altklausur" ? 1 : 0);
+  /** ohne die schließende Klammer, damit „(midterm)“ vor „(midterm, group B)“ steht */
+  const name = (p: Paper) => p.title.replace(")", "");
   const year = (p: Paper) => Number(p.title.slice(0, 4)) + (p.title[4] === "/" ? 0.5 : 0);
   return (
     isPast(b) - isPast(a) ||
     (isPast(a) ? year(b) - year(a) : 0) ||
-    a.title.localeCompare(b.title, "en", { numeric: true })
+    name(a).localeCompare(name(b), "en", { numeric: true })
   );
 }
 

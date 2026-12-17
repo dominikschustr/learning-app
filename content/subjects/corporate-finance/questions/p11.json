@@ -16,11 +16,11 @@
   "paperOnly": true,
   "verb": "calculate",
   "prompt": "Assume that you purchased Banco Santander stock at the closing price on December 31, 2015 and sold it at the closing price on December 31, 2016. What is your realized annual return for the year 2016? (In the original you choose the closest value: 10%, 12.5%, 17.5% or 20%.)",
-  "modelAnswer": "Split the year at each dividend and compound: (11.80 + 0.10)/10.06 = 1.1829; (10.41 + 0.10)/11.80 = 0.8907; 11.86/10.41 = 1.1393. Product = 1.2004, so the return is 20.0% (answer D).",
+  "modelAnswer": "Split the year at each dividend and compound: (11.80 + 0.10)/10.06 = 1.1829; (10.41 + 0.10)/11.80 = 0.8907; 11.86/10.41 = 1.1393. Product = 1.2004, so the return is 20.0%.",
   "keyPoints": [
    "Three sub-periods, split at the dividend dates",
    "Dividends are reinvested",
-   "Realised return ≈ 20.0% (answer D)"
+   "Realised return ≈ 20.0%"
   ],
   "results": [
    {
@@ -65,11 +65,11 @@
      "1.1829 × 0.8907 × 1.1393 = 1.2004",
      "1.2004 − 1 = 20.0%"
     ],
-    "result": "20.0% → answer D"
+    "result": "20.0% (the last of the four values)"
    }
   ],
   "pitfalls": [
-   "Ignoring the dividends: 11.86 / 10.06 − 1 = 17.9% leads to the wrong answer C",
+   "Ignoring the dividends: 11.86 / 10.06 − 1 = 17.9% leads to the wrong value 17.5%",
    "Adding the three returns (18.3% − 10.9% + 13.9% = 21.3%) instead of multiplying the factors"
   ]
  },
@@ -431,7 +431,8 @@
   "correct": [
    "c"
   ],
-  "explanation": "The asset beta measures business risk without the effect of debt. A food retailer sells in a recession too (low beta), a car maker hardly does (high beta). Within an industry asset betas are similar – this is why we can use comparable firms."
+  "explanation": "The asset beta measures business risk without the effect of debt. A food retailer sells in a recession too (low beta), a car maker hardly does (high beta). Within an industry asset betas are similar – this is why we can use comparable firms.",
+  "shuffle": false
  },
  {
   "type": "mc",
@@ -468,7 +469,7 @@
    {
     "id": "d",
     "text": "The risk premium of a security is equal to the market risk premium (the amount by which the market’s expected return exceeds the risk-free rate), divided by the amount of market risk present in the security’s returns measured by its beta with the market.",
-    "why": "False, and therefore the answer: it is **multiplied** by beta, not divided."
+    "why": "False, and therefore the answer: it is multiplied by beta, not divided."
    },
    {
     "id": "e",
@@ -608,7 +609,7 @@
   "correct": [
    "b"
   ],
-  "explanation": "Net debt = debt − cash is negative here. The shareholders own a risky business **plus** safe cash, so the equity is less risky than the business itself.",
+  "explanation": "Net debt = debt − cash is negative here. The shareholders own a risky business plus safe cash, so the equity is less risky than the business itself.",
   "steps": [
    {
     "title": "Example",
