@@ -1,7 +1,6 @@
 "use client";
 
 import { Check, Gift } from "lucide-react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Icon } from "./Icon";
 import { Bar } from "./ui";
@@ -30,17 +29,17 @@ export function ChallengeRow({
   onClaim: () => void;
 }) {
   return (
-    <li className="flex items-center gap-3 py-3 first:pt-0 sm:gap-4">
+    <li className="flex items-center gap-3 py-3.5">
       <span
         className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-xl",
-          claimed ? "bg-good-soft text-good" : done ? "bg-warn-soft text-warn" : "bg-surface-2 text-muted",
+          "shrink-0",
+          claimed ? "text-good" : done ? "text-warn" : "text-muted",
         )}
       >
         {claimed ? <Check className="size-5" strokeWidth={2.5} /> : <Icon name={icon} className="size-5" />}
       </span>
       <div className="min-w-0 flex-1">
-        <p className={cn("text-sm font-semibold leading-snug sm:text-base", claimed && "text-muted line-through decoration-1")}>
+        <p className={cn("text-sm font-semibold leading-snug", claimed && "text-muted line-through decoration-1")}>
           {title}
         </p>
         {hint && !claimed && <p className="mt-0.5 text-xs leading-snug text-muted">{hint}</p>}
@@ -56,18 +55,15 @@ export function ChallengeRow({
       {claimed ? (
         <span className="shrink-0 text-xs font-semibold tabular-nums text-good">+{xp} XP</span>
       ) : done ? (
-        <motion.button
+        <button
           type="button"
           onClick={onClaim}
-          initial={{ scale: 0.9 }}
-          animate={{ scale: [1, 1.05, 1] }}
-          transition={{ repeat: Infinity, duration: 1.8 }}
-          className="h-9 shrink-0 rounded-full bg-ink px-3.5 text-sm font-semibold text-bg"
+          className="h-9 shrink-0 rounded-md bg-ink px-3.5 text-sm font-semibold text-bg"
         >
           +{xp} XP holen
-        </motion.button>
+        </button>
       ) : (
-        <span className="shrink-0 rounded-full border border-line px-2.5 py-1 text-xs font-semibold tabular-nums text-ink-2">
+        <span className="shrink-0 text-xs font-semibold tabular-nums text-ink-2">
           +{xp} XP
         </span>
       )}
@@ -90,10 +86,10 @@ export function ChallengeBonus({
   onClaim: () => void;
 }) {
   return (
-    <div className={cn("mt-1 flex items-center gap-3 rounded-2xl p-3 sm:gap-4", claimed ? "bg-good-soft" : ready ? "bg-warn-soft" : "bg-surface-2")}>
+    <div className={cn("flex items-center gap-3 border-t border-line pt-3 sm:gap-4")}>
       <span
         className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-xl bg-surface",
+          "shrink-0",
           claimed ? "text-good" : ready ? "text-warn" : "text-muted",
         )}
       >
@@ -104,7 +100,7 @@ export function ChallengeBonus({
         <span className="block text-muted">{text}</span>
       </p>
       {ready && (
-        <button type="button" onClick={onClaim} className="h-9 shrink-0 rounded-full bg-ink px-3.5 text-sm font-semibold text-bg">
+        <button type="button" onClick={onClaim} className="h-9 shrink-0 rounded-md bg-ink px-3.5 text-sm font-semibold text-bg">
           Abholen
         </button>
       )}

@@ -52,7 +52,7 @@ export function LeagueTabs({ tab, onChange }: { tab: LeagueTab; onChange: (t: Le
   const error = useLeagues((s) => s.error);
   const pill = (active: boolean) =>
     cn(
-      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition",
+      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border px-4 text-sm font-semibold transition",
       active ? "border-accent bg-accent/10 text-accent" : "border-line bg-surface text-ink-2 hover:bg-surface-2",
     );
   return (
@@ -366,7 +366,7 @@ function IconButton({ label, disabled, onClick }: { label: string; disabled: boo
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40"
+      className="grid size-10 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40"
     >
       <X className="size-4" />
     </button>

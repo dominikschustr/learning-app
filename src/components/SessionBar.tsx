@@ -26,7 +26,7 @@ export function SessionBar({
       <Link
         href={exitHref}
         aria-label="Beenden"
-        className="grid size-9 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+        className="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
       >
         <X className="size-5" />
       </Link>
@@ -38,7 +38,7 @@ export function SessionBar({
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.6, opacity: 0 }}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warn-soft px-2.5 py-1 text-sm font-bold text-flame"
+            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-warn-soft px-2.5 py-1 text-sm font-bold text-flame"
           >
             <Flame className="size-4" fill="currentColor" /> {combo}
           </motion.span>
@@ -63,7 +63,7 @@ export function XpFloat({ amount, trigger, boosted }: { amount: number; trigger:
           className="pointer-events-none absolute right-4 top-0 text-lg font-bold text-accent"
         >
           +{amount} XP
-          {boosted && <span className="focus-text ml-1 text-sm">2×</span>}
+          {boosted && <span className="ml-1 text-sm">2×</span>}
         </motion.span>
       )}
     </AnimatePresence>

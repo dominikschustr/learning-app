@@ -1,19 +1,21 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn, tint } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost" | "good" | "bad";
+type Variant = "primary" | "secondary" | "ghost" | "good" | "bad" | "mark";
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-bg hover:opacity-90",
   secondary: "border border-line-strong bg-surface text-ink hover:bg-surface-2",
+  /** Textmarker-Gelb, nur für die Fokus-Stunde */
+  mark: "bg-mark text-mark-ink hover:opacity-85",
   ghost: "text-ink-2 hover:bg-surface-2",
-  good: "bg-good text-white hover:opacity-90",
-  bad: "bg-bad text-white hover:opacity-90",
+  good: "bg-good text-white dark:text-bg hover:opacity-90",
+  bad: "bg-bad text-white dark:text-bg hover:opacity-90",
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-sm font-semibold transition [&_svg]:shrink-0 " +
-  "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center justify-center gap-2 rounded-md px-5 h-11 text-sm font-semibold transition [&_svg]:shrink-0 " +
+  "active:translate-y-px disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function Button({
   variant = "primary",
@@ -71,7 +73,7 @@ export function ProgressRing({
 
 export function Bar({ value, color = "var(--accent)", className }: { value: number; color?: string; className?: string }) {
   return (
-    <div className={cn("h-2 w-full overflow-hidden rounded-full bg-line/70", className)}>
+    <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-line", className)}>
       <div
         className="h-full rounded-full"
         style={{
@@ -92,7 +94,7 @@ export function Chip({ children, className }: { children: React.ReactNode; class
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-ink-2",
+        "inline-flex items-center gap-1.5 rounded border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-ink-2",
         className,
       )}
     >
@@ -116,9 +118,9 @@ export function LinkRow({ links, color, className }: { links: LinkItem[]; color:
         <Link
           key={href}
           href={href}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:bg-surface-2"
+          className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-sm font-semibold text-ink-2 transition hover:bg-surface-2"
         >
-          <I className="size-4" style={{ color }} /> {label}
+          <I className="size-4" style={{ color: tint(color) }} /> {label}
         </Link>
       ))}
     </div>

@@ -2,6 +2,7 @@
 
 import { Check, Clock, Download, KeyRound, Minus, Plus, Trash2, Upload } from "lucide-react";
 import { useRef, useState } from "react";
+import { APP_NAME } from "@/config";
 import { setGeminiKey, useGeminiKey } from "@/lib/grade";
 import { exportData, useApp, useHydrated } from "@/lib/store";
 import { resetProgress } from "@/lib/account";
@@ -10,6 +11,7 @@ import { useNow } from "@/lib/useNow";
 import { dayKey } from "@/lib/utils";
 import { AccountSettings } from "./AccountSettings";
 import { FunSettings } from "./FunSettings";
+import { ThemeChoice } from "./Header";
 import { OriginalsUpload } from "./Originals";
 import { ReminderSettings } from "./ReminderSettings";
 import { Button, Skeleton } from "./ui";
@@ -29,7 +31,7 @@ export function SettingsView() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `lernwerk-backup-${dayKey()}.json`;
+    a.download = `mockbird-backup-${dayKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setMsg("Backup heruntergeladen.");
@@ -39,14 +41,14 @@ export function SettingsView() {
     try {
       const data = JSON.parse(await file.text());
       if (!window.confirm("Aktuellen Fortschritt durch das Backup ersetzen?")) return;
-      setMsg(importData(data) ? "Backup importiert." : "Die Datei ist kein Lernwerk-Backup.");
+      setMsg(importData(data) ? "Backup importiert." : `Die Datei ist kein ${APP_NAME}-Backup.`);
     } catch {
       setMsg("Die Datei konnte nicht gelesen werden.");
     }
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="max-w-2xl space-y-6">
       <h1 className="display text-4xl sm:text-5xl">Einstellungen</h1>
 
       <AccountSettings />
@@ -65,6 +67,12 @@ export function SettingsView() {
             <Plus className="size-4" />
           </Button>
         </div>
+      </section>
+
+      <section className="card p-6">
+        <h2 className="text-lg font-semibold">Darstellung</h2>
+        <p className="mb-4 text-sm text-muted">Gilt nur auf diesem Gerät</p>
+        <ThemeChoice />
       </section>
 
       <ReminderSettings />
@@ -162,7 +170,7 @@ function AiSettings() {
             type="password"
             autoComplete="off"
             placeholder="API-Key einfügen"
-            className="h-11 min-w-0 flex-1 rounded-full border border-line-strong bg-surface px-4 text-sm outline-none focus:border-accent"
+            className="h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-4 text-sm outline-none focus:border-accent"
           />
           <Button type="submit" variant="secondary" disabled={!input.trim()}>
             <KeyRound className="size-4" /> Speichern

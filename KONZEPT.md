@@ -1,4 +1,4 @@
-# Lernwerk – Konzept
+# Mockbird – Konzept (früher „Lernwerk“)
 
 Eine Lern-App für meine Uni-Fächer. Aus den Key Messages der Vorlesungen entstehen
 Aufgaben im Format der echten Prüfung. Die App fragt mich ab, merkt sich, was ich noch

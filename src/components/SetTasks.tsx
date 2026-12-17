@@ -89,7 +89,7 @@ export function SetTasks({
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {available.length > 1 && (
-          <div role="tablist" className="flex min-w-0 flex-1 overflow-x-auto rounded-full border border-line bg-surface p-1 [scrollbar-width:none] sm:flex-none">
+          <div role="tablist" className="flex min-w-0 flex-1 overflow-x-auto rounded-lg border border-line bg-surface p-1 [scrollbar-width:none] sm:flex-none">
             {available.map((s) => {
               const Icon = ICON[s];
               return (
@@ -100,7 +100,7 @@ export function SetTasks({
                   aria-selected={set === s}
                   onClick={() => router.replace(`${pathname}?set=${s}`, { scroll: false })}
                   className={cn(
-                    "inline-flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition sm:flex-none sm:px-4",
+                    "inline-flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-semibold transition sm:flex-none sm:px-4",
                     set === s ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
                   )}
                 >

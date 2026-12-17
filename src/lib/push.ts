@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { PUSH } from "@/config";
+import { APP_NAME, PUSH } from "@/config";
 import { getIdToken, useAuth } from "./auth";
 import { cloudConfigured, pushDelete, pushPut } from "./cloud";
 
@@ -121,7 +121,7 @@ async function change(patch: Partial<Choice>): Promise<void> {
   if (permission !== "granted") {
     throw new Error(
       permission === "denied"
-        ? "Mitteilungen sind für Lernwerk blockiert – erlaube sie in den Einstellungen des Browsers bzw. des iPhones."
+        ? `Mitteilungen sind für ${APP_NAME} blockiert – erlaube sie in den Einstellungen des Browsers bzw. des iPhones.`
         : "Ohne Erlaubnis für Mitteilungen geht es nicht.",
     );
   }

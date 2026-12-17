@@ -1,4 +1,10 @@
 /**
+ * Name der App, überall wo er angezeigt wird. Speicherschlüssel im Browser („lernwerk-…“), das Firebase-Projekt und das
+ * Format der Backups heißen weiter wie früher: Würde man sie umbenennen, wären Lernstände und Anmeldungen weg.
+ */
+export const APP_NAME = "Mockbird";
+
+/**
  * Firebase-Projekt für Geräte-Synchronisation und Rangliste (Firestore, kostenloser Spark-Plan).
  * Die Werte sind öffentlich (stehen ohnehin im ausgelieferten JavaScript) – geschützt wird über firestore.rules.
  * Leer = Synchronisation und Rangliste sind ausgeblendet, der Rest der App funktioniert.

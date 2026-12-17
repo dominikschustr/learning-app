@@ -20,7 +20,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import type { Subject } from "@/lib/schema";
 import type { Summary, SummaryBlock } from "@/lib/summary";
-import { alpha, cn } from "@/lib/utils";
+import { alpha, cn, tint } from "@/lib/utils";
 import { Bars, Causal, Correlation, Funnel, LineChart, PositionMap, Rich, Scatter, Waterfall } from "./SummaryCharts";
 import { ButtonLink } from "./ui";
 
@@ -52,13 +52,13 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
       </header>
 
       <section className="mt-8 rounded-3xl p-5 sm:p-6" style={{ background: alpha(color, 0.07) }}>
-        <p className="flex items-center gap-2 text-sm font-semibold" style={{ color }}>
+        <p className="flex items-center gap-2 text-sm font-semibold" style={{ color: tint(color) }}>
           <Target className="size-4" /> Nach dieser Lecture kannst du …
         </p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {summary.goals.map((g, i) => (
             <li key={i} className="flex gap-2 text-[0.95rem] leading-snug text-ink">
-              <CircleCheck className="mt-0.5 size-4 shrink-0" style={{ color }} />
+              <CircleCheck className="mt-0.5 size-4 shrink-0" style={{ color: tint(color) }} />
               <span>
                 <Rich text={g} />
               </span>
@@ -67,9 +67,9 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
         </ul>
       </section>
 
-      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-1 overflow-x-auto border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-full sm:border sm:px-2 sm:py-1.5">
+      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-1 overflow-x-auto border-b border-line bg-bg px-4 py-3 sm:mx-0 sm:rounded-lg sm:border sm:px-2 sm:py-1.5">
         {nav.map((n) => (
-          <a key={n.id} href={`#${n.id}`} className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2">
+          <a key={n.id} href={`#${n.id}`} className="shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2">
             {n.label}
           </a>
         ))}
@@ -79,7 +79,7 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
         {summary.sections.map((s, i) => (
           <section key={s.id} id={s.id} className="scroll-mt-32">
             <div className="flex items-baseline gap-3">
-              <span className="text-sm font-bold tabular-nums" style={{ color }}>
+              <span className="text-sm font-bold tabular-nums" style={{ color: tint(color) }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
@@ -95,7 +95,7 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
 
         <section id="auf-einen-blick" className="scroll-mt-32">
           <div className="card p-5 sm:p-6">
-            <p className="flex items-center gap-2 text-sm font-semibold" style={{ color }}>
+            <p className="flex items-center gap-2 text-sm font-semibold" style={{ color: tint(color) }}>
               <ListChecks className="size-4" /> Auf einen Blick
             </p>
             <h2 className="display mt-1 text-2xl">Das musst du sicher können</h2>
@@ -121,7 +121,7 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
           <section id="klausur" className="scroll-mt-32 grid gap-4 sm:grid-cols-2">
             {summary.exam.length > 0 && (
               <div className="rounded-2xl border p-5" style={{ borderColor: alpha(color, 0.35), background: alpha(color, 0.05) }}>
-                <p className="flex items-center gap-2 font-semibold" style={{ color }}>
+                <p className="flex items-center gap-2 font-semibold" style={{ color: tint(color) }}>
                   <GraduationCap className="size-4" /> So kommt es in der Klausur
                 </p>
                 <ul className="mt-3 space-y-2.5 text-[0.95rem] leading-snug text-ink">
@@ -243,11 +243,11 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
             {b.items.map((it, i) => (
               <li key={i} className="flex gap-3 leading-relaxed text-ink-2">
                 {b.style === "number" ? (
-                  <span className="w-5 shrink-0 text-right font-bold tabular-nums" style={{ color }}>
+                  <span className="w-5 shrink-0 text-right font-bold tabular-nums" style={{ color: tint(color) }}>
                     {i + 1}.
                   </span>
                 ) : b.style === "check" ? (
-                  <CircleCheck className="mt-1 size-4 shrink-0" style={{ color }} />
+                  <CircleCheck className="mt-1 size-4 shrink-0" style={{ color: tint(color) }} />
                 ) : (
                   <span className="mt-2.5 size-1.5 shrink-0 rounded-full" style={{ background: color }} />
                 )}
@@ -292,7 +292,7 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
                   style={{ borderColor: alpha(color, 0.3), background: alpha(color, 0.05 + i * 0.03) }}
                 >
                   {s.tag && (
-                    <p className="text-[0.7rem] font-bold uppercase tracking-wider" style={{ color }}>
+                    <p className="text-[0.7rem] font-bold uppercase tracking-wider" style={{ color: tint(color) }}>
                       {s.tag}
                     </p>
                   )}
@@ -333,12 +333,12 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
             {b.items.map((t, i) => (
               <div key={i} className="rounded-2xl border border-line bg-surface p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-semibold leading-snug" style={{ color }}>
+                  <p className="font-semibold leading-snug" style={{ color: tint(color) }}>
                     {t.label}
                   </p>
                   {t.tag && (
                     <span
-                      className="shrink-0 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold"
+                      className="shrink-0 rounded px-2 py-0.5 text-[0.7rem] font-semibold"
                       style={{ background: alpha(color, 0.1), color }}
                     >
                       {t.tag}
@@ -457,7 +457,7 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
     case "formula":
       return (
         <div className="rounded-2xl border p-4 sm:p-5" style={{ borderColor: alpha(color, 0.3) }}>
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color }}>
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: tint(color) }}>
             <Calculator className="size-3.5" /> {b.name}
           </p>
           <p className="mt-2 overflow-x-auto text-lg font-semibold leading-relaxed tracking-tight text-ink sm:text-xl">
@@ -541,7 +541,7 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
                 className="rounded-2xl border p-4"
                 style={{ borderColor: alpha(color, 0.25), background: alpha(color, i % 2 ? 0.03 : 0.07) }}
               >
-                <p className="font-semibold" style={{ color }}>
+                <p className="font-semibold" style={{ color: tint(color) }}>
                   {s.label}
                 </p>
                 {s.sub && <p className="text-sm text-muted">{s.sub}</p>}

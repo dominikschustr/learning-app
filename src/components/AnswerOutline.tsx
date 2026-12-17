@@ -41,7 +41,7 @@ function Rich({ text, className }: { text: string; className?: string }) {
 function Tag({ item, className }: { item: Pick<OutlineItem, "tag" | "tone">; className?: string }) {
   if (!item.tag) return null;
   return (
-    <span className={cn("inline-block rounded-full px-2 py-0.5 text-xs font-semibold leading-snug", CHIP[item.tone], className)}>
+    <span className={cn("inline-block rounded px-2 py-0.5 text-xs font-semibold leading-snug", CHIP[item.tone], className)}>
       {item.tag}
     </span>
   );

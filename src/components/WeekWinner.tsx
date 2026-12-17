@@ -94,7 +94,7 @@ export function WeekWinner() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setShow(null)}
-          className="fixed inset-0 z-[60] grid place-items-center bg-ink/40 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] grid place-items-center bg-ink/40 px-4"
         >
           <motion.div
             initial={{ scale: 0.6, y: 40, opacity: 0 }}
@@ -103,22 +103,15 @@ export function WeekWinner() {
             transition={{ type: "spring", stiffness: 260, damping: 18 }}
             className="card relative w-full max-w-sm overflow-hidden px-6 pt-8 pb-6 text-center"
           >
-            {/* Lichtschein hinter dem Pokal */}
-            <motion.div
-              aria-hidden
-              className="absolute top-2 left-1/2 size-40 -translate-x-1/2 rounded-full bg-amber-300/40 blur-2xl dark:bg-amber-400/25"
-              animate={{ scale: [0.8, 1.15, 0.95, 1.1], opacity: [0.5, 1, 0.7, 0.9] }}
-              transition={{ duration: 2.4, repeat: Infinity, repeatType: "mirror" }}
-            />
             <motion.div
               initial={{ rotate: -25, scale: 0 }}
               animate={{ rotate: [-25, 12, -6, 0], scale: [0, 1.25, 0.95, 1] }}
               transition={{ duration: 0.9, delay: 0.15, ease: "easeOut" }}
-              className="relative mx-auto grid size-20 place-items-center rounded-full bg-gradient-to-b from-amber-300 to-amber-500 text-white shadow-lg shadow-amber-500/30"
+              className="relative mx-auto grid size-20 place-items-center rounded-full bg-mark text-mark-ink"
             >
               <Trophy className="size-10" fill="currentColor" />
               <motion.span
-                className="absolute -top-4 text-amber-400"
+                className="absolute -top-4 text-ink"
                 initial={{ y: -12, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.7, type: "spring", stiffness: 300 }}
@@ -136,7 +129,7 @@ export function WeekWinner() {
               <button
                 type="button"
                 onClick={() => setShow(null)}
-                className="relative mt-5 inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-bg transition hover:opacity-90"
+                className="relative mt-5 inline-flex h-10 items-center rounded-md bg-ink px-5 text-sm font-semibold text-bg transition hover:opacity-90"
               >
                 Weiter
               </button>

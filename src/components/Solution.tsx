@@ -98,38 +98,32 @@ const BASIS_KIND = {
   slides: {
     Icon: Presentation,
     label: "Folien",
-    cls: "border-sky-300 bg-sky-50 text-sky-900 dark:border-sky-400/40 dark:bg-sky-400/10 dark:text-sky-100",
-    tag: "bg-sky-600 text-white dark:bg-sky-400 dark:text-sky-950",
+    tag: "bg-sky-100 text-sky-900 dark:bg-sky-400/15 dark:text-sky-200",
   },
   exam: {
     Icon: ScrollText,
     label: "Altklausur",
-    cls: "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-100",
-    tag: "bg-amber-500 text-white dark:bg-amber-400 dark:text-amber-950",
+    tag: "bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200",
   },
   case: {
     Icon: BookOpenCheck,
     label: "Übung",
-    cls: "border-violet-300 bg-violet-50 text-violet-950 dark:border-violet-400/40 dark:bg-violet-400/10 dark:text-violet-100",
-    tag: "bg-violet-600 text-white dark:bg-violet-400 dark:text-violet-950",
+    tag: "bg-violet-100 text-violet-900 dark:bg-violet-400/15 dark:text-violet-200",
   },
   quiz: {
     Icon: ListChecks,
     label: "Quiz",
-    cls: "border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-100",
-    tag: "bg-emerald-600 text-white dark:bg-emerald-400 dark:text-emerald-950",
+    tag: "bg-emerald-100 text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200",
   },
   video: {
     Icon: MonitorPlay,
     label: "Theorievideo",
-    cls: "border-red-300 bg-red-50 text-red-950 dark:border-red-400/40 dark:bg-red-400/10 dark:text-red-100",
-    tag: "bg-red-600 text-white dark:bg-red-400 dark:text-red-950",
+    tag: "bg-red-100 text-red-900 dark:bg-red-400/15 dark:text-red-200",
   },
   own: {
     Icon: PenLine,
     label: "Eigene Aufgabe",
-    cls: "border-pink-300 bg-pink-50 text-pink-950 dark:border-pink-400/40 dark:bg-pink-400/10 dark:text-pink-100",
-    tag: "bg-pink-600 text-white dark:bg-pink-400 dark:text-pink-950",
+    tag: "bg-pink-100 text-pink-900 dark:bg-pink-400/15 dark:text-pink-200",
   },
 } as const;
 /** Niveau gemessen an den Unterlagen: Wissensfrage wie im Folien-Quiz, Einzelfrage wie in der Klausur, ganzer Klausurteil */
@@ -149,9 +143,9 @@ export function BasisLine({ basis, difficulty }: { basis: Basis[]; difficulty?: 
         return (
           <span
             key={i}
-            className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full border py-0.5 pr-2.5 pl-0.5", k.cls)}
+            className="inline-flex max-w-full items-center gap-1.5 rounded border border-line py-0.5 pr-2 pl-0.5 text-ink-2"
           >
-            <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-semibold", k.tag)}>
+            <span className={cn("inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 font-semibold", k.tag)}>
               <k.Icon className="size-3 shrink-0" />
               {k.label}
             </span>

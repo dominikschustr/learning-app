@@ -59,7 +59,7 @@ export function CasebookView({
           Jeder Fall aus dem Unterricht und aus den Altklausuren: worum es geht, die Fragen, eine Musterantwort aus den
           Kurskonzepten und die Frameworks, mit denen du argumentierst. Im Abfrage-Modus sind die Antworten verdeckt.
         </p>
-        <div className="mt-5 inline-flex rounded-full border border-line-strong bg-surface p-1">
+        <div className="mt-5 inline-flex rounded-lg border border-line-strong bg-surface p-1">
           {([
             [false, "Lesen", Eye],
             [true, "Abfragen", EyeOff],
@@ -72,7 +72,7 @@ export function CasebookView({
                 setShown(new Set());
               }}
               className={cn(
-                "inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition",
+                "inline-flex h-9 items-center gap-2 rounded-md px-4 text-sm font-semibold transition",
                 quiz === q ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
               )}
             >
@@ -82,9 +82,9 @@ export function CasebookView({
         </div>
       </header>
 
-      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-2 overflow-x-auto border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-full sm:border sm:px-2 sm:py-1.5">
+      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-2 overflow-x-auto border-b border-line bg-bg px-4 py-3 sm:mx-0 sm:rounded-lg sm:border sm:px-2 sm:py-1.5">
         {casebook.map((g) => (
-          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2">
+          <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2">
             {g.title.split(" · ")[0]}
           </a>
         ))}
@@ -160,7 +160,7 @@ function CaseSlide({
   return (
     <SlideFrame id={c.id} title={c.title}>
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        <span className={cn("rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide", kind.cls)}>
+        <span className={cn("rounded px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide", kind.cls)}>
           {kind.label}
         </span>
         {c.tag && <span className="text-xs font-semibold text-muted">{c.tag}</span>}

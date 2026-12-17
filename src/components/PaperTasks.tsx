@@ -562,7 +562,7 @@ export function TaskTable({
                 {who.length > 0 && (
                   <span
                     title={`Markiert von ${who.map((h) => (h.me ? "dir" : h.name)).join(", ")}`}
-                    className="mt-1.5 inline-flex max-w-full items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent"
+                    className="mt-1.5 inline-flex max-w-full items-center gap-1 rounded bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent"
                   >
                     <Bookmark className="size-3 shrink-0" fill="currentColor" />
                     <span className="truncate">{whoText(who)}</span>
@@ -594,7 +594,7 @@ export function TaskTable({
                     onClick={(e) => e.stopPropagation()}
                     title="Nur diese Aufgabe üben"
                     aria-label={`${r.slot} üben`}
-                    className="inline-grid size-9 place-items-center rounded-full text-ink-2 transition hover:bg-ink hover:text-bg"
+                    className="inline-grid size-9 place-items-center rounded-md text-ink-2 transition hover:bg-ink hover:text-bg"
                   >
                     <Play className="size-4" />
                   </Link>
@@ -623,12 +623,12 @@ export function SelectionBar({ count, onClear, href }: { count: number; onClear:
     });
   };
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
       <div className="mx-auto flex max-w-3xl items-center gap-3">
         <button
           type="button"
           onClick={onClear}
-          className="inline-grid size-10 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink"
+          className="inline-grid size-10 shrink-0 place-items-center rounded-md text-muted transition hover:bg-surface-2 hover:text-ink"
           aria-label="Auswahl leeren"
           title="Auswahl leeren"
         >
@@ -643,7 +643,7 @@ export function SelectionBar({ count, onClear, href }: { count: number; onClear:
           aria-pressed={mixed}
           title={mixed ? "Gemischt: Aufgaben in zufälliger Reihenfolge" : "Der Reihe nach: Kapitel für Kapitel"}
           className={cn(
-            "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition",
+            "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition",
             mixed ? "border-accent/40 bg-accent/15 text-accent" : "border-line bg-surface text-ink-2 hover:bg-surface-2",
           )}
         >
@@ -768,7 +768,7 @@ function FilterChip({
       title={title}
       aria-pressed={active}
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition",
+        "inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition",
         active ? "border-ink bg-ink text-bg" : "border-line bg-surface text-ink-2 hover:bg-surface-2",
       )}
     >

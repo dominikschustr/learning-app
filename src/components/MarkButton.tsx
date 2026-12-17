@@ -53,7 +53,7 @@ export function MarkButton({
       aria-label={label ? undefined : title}
       title={title}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full text-sm font-semibold transition",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-md text-sm font-semibold transition",
         label ? "px-3 py-1" : "size-8 justify-center",
         on ? "bg-accent/10 text-accent" : others ? "text-accent hover:bg-accent/10" : "text-muted hover:bg-surface-2 hover:text-ink",
         className,
@@ -85,7 +85,7 @@ export function MarkNote({
     <span
       title={names}
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent",
+        "inline-flex max-w-full items-center gap-1.5 rounded bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent",
         className,
       )}
     >

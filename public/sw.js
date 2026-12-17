@@ -1,4 +1,4 @@
-// Service Worker von Lernwerk: zeigt Mitteilungen (Web Push: Tagesziel, Rangliste) und öffnet beim Tippen die App.
+// Service Worker von Mockbird: zeigt Mitteilungen (Web Push: Tagesziel, Rangliste) und öffnet beim Tippen die App.
 // Er cacht nichts – die App lädt wie bisher direkt aus dem Netz.
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -13,7 +13,7 @@ self.addEventListener("push", (event) => {
   }
   const scope = self.registration.scope;
   event.waitUntil(
-    self.registration.showNotification(data.title || "Lernwerk", {
+    self.registration.showNotification(data.title || "Mockbird", {
       body: data.body || "Dein Tagesziel wartet noch.",
       icon: scope + "apple-icon.png",
       badge: scope + "apple-icon.png",

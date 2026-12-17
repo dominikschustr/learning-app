@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, X } from "lucide-react";
 import type { Framework } from "@/lib/schema";
-import { alpha, cn } from "@/lib/utils";
+import { alpha, cn, tint } from "@/lib/utils";
 
 type Part = Framework["parts"][number];
 type Visual = NonNullable<Framework["visual"]>;
@@ -65,7 +65,7 @@ function Box({
       }
     >
       {children}
-      <p className="text-sm font-semibold leading-snug" style={{ color }}>
+      <p className="text-sm font-semibold leading-snug" style={{ color: tint(color) }}>
         {q(hidden, part.label)}
       </p>
       <Points points={part.points} hidden={hidden} />
@@ -205,7 +205,7 @@ function Layers({ parts, color, hidden }: Props) {
           className="w-full rounded-2xl p-3 text-center"
           style={{ maxWidth: `${100 - i * 14}%`, background: alpha(color, 0.18 - i * 0.04) }}
         >
-          <p className="text-sm font-semibold" style={{ color }}>
+          <p className="text-sm font-semibold" style={{ color: tint(color) }}>
             {q(hidden, p.label)}
           </p>
           <Points points={p.points} hidden={hidden} />
@@ -221,7 +221,7 @@ function Letters({ parts, color, hidden }: Props) {
     <div className={cn("grid grid-cols-2 gap-2", parts.length === 6 ? "sm:grid-cols-3" : "sm:grid-cols-4")}>
       {parts.map((p, i) => (
         <div key={i} className="flex gap-3 rounded-2xl border p-3" style={{ borderColor: alpha(color, 0.25), background: alpha(color, 0.05) }}>
-          <span className="display text-4xl leading-none" style={{ color }}>
+          <span className="display text-4xl leading-none" style={{ color: tint(color) }}>
             {p.label.charAt(0)}
           </span>
           <div className="min-w-0">
@@ -249,7 +249,7 @@ function Curve({ parts, color, hidden }: Props) {
       <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
         {parts.map((p, i) => (
           <div key={i} className="min-w-0 text-center">
-            <p className="text-[0.78rem] font-semibold leading-tight sm:text-sm" style={{ color }}>
+            <p className="text-[0.78rem] font-semibold leading-tight sm:text-sm" style={{ color: tint(color) }}>
               {q(hidden, p.label)}
             </p>
             <Points points={p.points} hidden={hidden} className="text-[0.7rem] sm:text-[0.78rem]" />
@@ -398,7 +398,7 @@ function Hump({ visual, color, hidden }: Props) {
       </svg>
       <div className="grid grid-cols-3 gap-2 text-center text-[0.78rem] leading-snug sm:text-sm">
         <p className="text-ink-2">{q(hidden, left)}</p>
-        <p className="font-semibold" style={{ color }}>
+        <p className="font-semibold" style={{ color: tint(color) }}>
           {q(hidden, peak)}
         </p>
         <p className="text-ink-2">{q(hidden, right)}</p>
@@ -462,7 +462,7 @@ function Venn({ parts, color, hidden, accent }: Props) {
         <div className="mt-2 grid gap-2 sm:grid-cols-3">
           {parts.slice(0, 3).map((p, i) => (
             <div key={i} className="text-center">
-              <p className="text-sm font-semibold" style={{ color }}>
+              <p className="text-sm font-semibold" style={{ color: tint(color) }}>
                 {p.label}
               </p>
               <Points points={p.points} hidden={hidden} />
@@ -618,7 +618,7 @@ function Expectancy({ parts, color, hidden, accent }: Props) {
             </div>
             <div className="flex flex-col items-center px-1 text-center">
               {i < 2 ? <StepArrow /> : <span className="text-lg font-bold text-muted">✓</span>}
-              <span className="text-[0.72rem] font-bold uppercase tracking-wide" style={{ color }}>
+              <span className="text-[0.72rem] font-bold uppercase tracking-wide" style={{ color: tint(color) }}>
                 {q(hidden, parts[i]?.label ?? "")}
               </span>
             </div>
@@ -650,13 +650,13 @@ function Sliders({ parts, color, hidden, accent }: Props) {
         return (
           <div key={i}>
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(3rem,2fr)_minmax(0,1fr)] items-center gap-2 sm:gap-3">
-              <p className="text-right text-sm font-semibold leading-tight" style={{ color }}>
+              <p className="text-right text-sm font-semibold leading-tight" style={{ color: tint(color) }}>
                 {q(hidden, a)}
               </p>
               <div className="relative h-2 rounded-full" style={{ background: `linear-gradient(90deg, ${alpha(color, 0.7)}, ${alpha(accent ?? color, 0.7)})` }}>
                 <span className="absolute left-1/2 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-surface" style={{ borderColor: color }} />
               </div>
-              <p className="text-sm font-semibold leading-tight" style={{ color }}>
+              <p className="text-sm font-semibold leading-tight" style={{ color: tint(color) }}>
                 {q(hidden, b)}
               </p>
             </div>

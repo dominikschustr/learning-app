@@ -47,7 +47,7 @@ export function FunSettings() {
             </p>
             <ul className="mt-3 flex flex-wrap gap-2 text-sm">
               {DUCK_KINDS.map((k) => (
-                <li key={k} className="rounded-full bg-surface-2 px-3 py-1 tabular-nums">
+                <li key={k} className="rounded-md bg-surface-2 px-3 py-1 tabular-nums">
                   {kinds[k] ? `${DUCKS[k].name} × ${kinds[k]}` : "???"}
                 </li>
               ))}

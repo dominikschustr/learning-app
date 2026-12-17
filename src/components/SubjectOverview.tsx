@@ -1,12 +1,10 @@
 "use client";
 
 import {
-  ChartNoAxesColumn,
   ArrowLeft,
   ArrowRight,
   Bookmark,
   Briefcase,
-  Brain,
   CalendarClock,
   Check,
   CheckCircle2,
@@ -31,7 +29,6 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import { motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { READINESS_TARGET, countdown, daysUntil, examDateFor, examOver, fmtExamDate } from "@/lib/plan";
@@ -50,9 +47,9 @@ import { useMobile } from "@/lib/useMobile";
 import { useNow } from "@/lib/useNow";
 import { isDue, statusCounts } from "@/lib/srs";
 import { taskSetHref } from "@/lib/tasksets";
-import { alpha, cn, itemKey, pct, tint } from "@/lib/utils";
+import { cn, itemKey, pct, tint } from "@/lib/utils";
 import { Icon } from "./Icon";
-import { Bar, ButtonLink, Chip, ProgressRing, Skeleton } from "./ui";
+import { Bar, ButtonLink, Chip, Skeleton } from "./ui";
 
 export function SubjectOverview({ summary }: { summary: SubjectSummary }) {
   const hydrated = useHydrated();
@@ -96,7 +93,6 @@ function Inner({ summary }: { summary: SubjectSummary }) {
   const { subject } = summary;
   const s = useApp();
   const now = useNow();
-  const mobile = useMobile();
   const st = subjectStats(summary, s.items, s.cards, now, chapterBests(s.exams, subject.id));
   const [tab, setTab] = useTab();
   const base = `/s/${subject.id}`;
@@ -110,40 +106,30 @@ function Inner({ summary }: { summary: SubjectSummary }) {
         <ArrowLeft className="size-4" /> Übersicht
       </Link>
 
-      {/* Kopf des Fachs: Symbol, Thema, Klausurtermin und Stand – für jedes Fach gleich aufgebaut */}
-      <section className="card overflow-hidden">
-        <div
-          className="flex items-center gap-4 p-4 sm:gap-8 sm:p-8"
-          style={{ background: `linear-gradient(120deg, ${alpha(subject.color, 0.16)}, ${alpha(subject.color, 0.04)} 70%)` }}
-        >
-          <div className="min-w-0 flex-1">
-            <span
-              className="grid size-11 place-items-center rounded-2xl text-white sm:size-14"
-              style={{ background: subject.color }}
+      {/* Kopf des Fachs: Thema, Klausurtermin und Stand – für jedes Fach gleich aufgebaut */}
+      <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-14">
+        <div className="min-w-0">
+          <Icon name={subject.icon} className="size-8 sm:size-9" strokeWidth={1.75} style={{ color: tint(subject.color) }} />
+          <h1 className="display mt-3 text-3xl sm:text-5xl">{subject.name}</h1>
+          <p className="mt-3 max-w-xl text-ink-2 max-sm:text-sm">{subject.description}</p>
+          <ExamCountdown subjectId={subject.id} date={examDateFor(s.examDates[subject.id])} readiness={st.readiness} now={now} />
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ButtonLink href={`${base}/practice?mode=smart`}>Empfohlene Session</ButtonLink>
+            <Link
+              href={`${base}/insights`}
+              className="text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink"
             >
-              <Icon name={subject.icon} className="size-5 sm:size-7" />
-            </span>
-            <h1 className="display mt-3 text-2xl sm:mt-5 sm:text-4xl">{subject.name}</h1>
-            <p className="mt-2 max-w-xl text-sm text-ink-2 max-sm:hidden">{subject.description}</p>
-            <ExamCountdown subjectId={subject.id} date={examDateFor(s.examDates[subject.id])} readiness={st.readiness} now={now} />
+              Fehleranalyse
+            </Link>
           </div>
-          <ProgressRing value={st.readiness} size={mobile ? 84 : 148} stroke={mobile ? 8 : 12} color={subject.color}>
-            <span>
-              <span className="display block text-xl tabular-nums sm:text-4xl">{Math.round(st.readiness * 100)} %</span>
-              <span className="block text-xs font-medium text-muted max-sm:hidden">{readinessLabel(st.readiness)}</span>
-            </span>
-          </ProgressRing>
         </div>
-        <div className="flex flex-col gap-4 border-t border-line p-4 sm:p-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-          <StandBreakdown st={st} color={subject.color} />
-          <div className="flex gap-2 max-sm:flex-col sm:flex-wrap lg:shrink-0 lg:justify-end">
-            <ButtonLink href={`${base}/practice?mode=smart`}>
-              <Brain className="size-4" /> Empfohlene Session
-            </ButtonLink>
-            <ButtonLink variant="secondary" href={`${base}/insights`}>
-              <ChartNoAxesColumn className="size-4" /> Fehleranalyse
-            </ButtonLink>
-          </div>
+        <div className="border-t border-ink pt-3 lg:self-end">
+          <p className="flex items-baseline justify-between gap-3">
+            <span className="font-semibold">Dein Stand</span>
+            <span className="text-sm text-muted">{readinessLabel(st.readiness)}</span>
+          </p>
+          <p className="display mb-4 mt-2 text-5xl">{Math.round(st.readiness * 100)} %</p>
+          <StandBreakdown st={st} color={tint(subject.color)} />
         </div>
       </section>
 
@@ -182,7 +168,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
         <div
           role="tablist"
           aria-label="Bereiche"
-          className="flex rounded-full border border-line bg-surface p-1 sm:inline-flex"
+          className="flex gap-6 border-b border-line sm:gap-8"
         >
           {(
             [
@@ -198,18 +184,17 @@ function Inner({ summary }: { summary: SubjectSummary }) {
               aria-selected={tab === t}
               onClick={() => setTab(t)}
               className={cn(
-                "inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition sm:flex-none sm:px-5",
-                tab === t ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
+                "-mb-px inline-flex h-11 items-center gap-2 whitespace-nowrap border-b-2 font-semibold transition-colors",
+                tab === t ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink",
               )}
             >
               {label}
               {count && (
                 <span
                   className={cn(
-                    "rounded-full px-1.5 text-[11px] tabular-nums",
+                    "text-sm font-normal tabular-nums text-muted",
                     // Auf dem Handy ist nur Platz für die fälligen; die anderen Zahlen stehen schon oben bzw. in der Liste.
                     t !== "training" && "hidden sm:inline",
-                    tab === t ? "bg-bg/15" : "bg-surface-2 text-muted",
                   )}
                 >
                   {count}
@@ -277,8 +262,7 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
   const mobile = useMobile();
   const base = `/s/${subject.id}`;
   return (
-    <ol className="relative space-y-2 sm:space-y-3">
-      <span className="absolute bottom-6 left-[2.15rem] top-6 w-px bg-line-strong sm:left-[2.6rem]" aria-hidden />
+    <ol className="divide-y divide-line border-b border-line">
       {st.lectures.map((l, i) => {
         const [code, ...rest] = l.title.split(" · ");
         const paperQs = summary.paperItems.filter((p) => p.lecture === l.id);
@@ -290,20 +274,12 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
           l.testBest > 0 && `Test ${pct(l.testBest)}`,
         ].filter(Boolean);
         return (
-          <motion.li
-            key={l.id}
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.04 }}
-            className="relative"
-          >
+          <li key={l.id}>
             <Link
               href={`${base}/c/${l.id}`}
-              className="card group flex items-center gap-3 p-3 pr-4 transition hover:-translate-y-0.5 sm:gap-4 sm:p-4 sm:pr-5"
+              className="group -mx-3 flex items-center gap-3 rounded-md px-3 py-3.5 transition-colors hover:bg-surface-2 sm:gap-5"
             >
-              <span className="rounded-full bg-surface">
-                <LevelBadge ch={l} color={subject.color} size={mobile ? 44 : 56} />
-              </span>
+              <LevelBadge ch={l} color={tint(subject.color)} size={mobile ? 40 : 46} />
               <span className="min-w-0 flex-1">
                 <span className="eyebrow block">
                   Kapitel {i + 1} · {code}
@@ -316,7 +292,7 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
                   <span>Sicherheit</span>
                   <span className="tabular-nums">{Math.round(l.combined * 100)} %</span>
                 </span>
-                <Bar value={l.combined} color={subject.color} className="mt-1" />
+                <Bar value={l.combined} color={tint(subject.color)} className="mt-1" />
               </span>
               {locked && i > 0 ? (
                 <LockKeyhole className="size-4 shrink-0 text-muted" aria-label="Nur mit vollem Zugang" />
@@ -324,7 +300,7 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
                 <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
               )}
             </Link>
-          </motion.li>
+          </li>
         );
       })}
     </ol>
@@ -378,14 +354,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
                   href={`${base}/exam#paper-${p.id}`}
                   className="group flex items-center gap-3 p-3 hover:bg-surface-2/60 sm:gap-4 sm:p-4"
                 >
-                  <span
-                    className="grid size-10 shrink-0 place-items-center rounded-xl max-sm:hidden"
-                    style={
-                      prog >= 1
-                        ? { background: "var(--good-soft)", color: "var(--good)" }
-                        : { background: alpha(subject.color, 0.14), color: tint(subject.color) }
-                    }
-                  >
+                  <span className="shrink-0 max-sm:hidden" style={{ color: prog >= 1 ? "var(--good)" : tint(subject.color) }}>
                     {prog >= 1 ? <CheckCircle2 className="size-5" /> : alt ? <History className="size-5" /> : <FileText className="size-5" />}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -422,7 +391,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
       ) : (
         <Link
           href={`${base}/exam`}
-          className="group flex items-center gap-4 rounded-[1.25rem] bg-ink p-4 pr-5 text-bg transition hover:-translate-y-0.5"
+          className="group flex items-center gap-4 rounded-lg bg-ink p-4 pr-5 text-bg"
         >
           <span className="grid size-14 shrink-0 place-items-center rounded-full bg-bg/10">
             <Trophy className="size-6" />
@@ -456,7 +425,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
                 onClick={() =>
                   setPaperChoice({ id: c.id, label: `Kapitel ${c.n} · ${c.code}`, title: c.name, total: c.total, open: c.open })
                 }
-                className="card group flex flex-col p-3 text-left transition hover:-translate-y-0.5 sm:p-4"
+                className="card group flex flex-col p-3 text-left sm:p-4"
               >
                 <span className="eyebrow">Kapitel {c.n} · {c.code}</span>
                 <span className="mt-1 line-clamp-2 text-sm font-semibold leading-snug">{c.name}</span>
@@ -666,16 +635,11 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
         <h2 className="display mb-3 text-xl">Heute dran</h2>
         <div className={cn("grid gap-2 sm:gap-3", today.length > 1 && "sm:grid-cols-2")}>
           {today.map((m) => (
-            <Link key={m.href} href={m.href} className="card group flex items-center gap-4 p-4 transition hover:-translate-y-0.5 sm:p-5">
-              <span
-                className="grid size-11 shrink-0 place-items-center rounded-2xl sm:size-12"
-                style={m.count ? { background: subject.color, color: "#fff" } : { background: alpha(subject.color, 0.14), color: tint(subject.color) }}
-              >
-                <m.icon className="size-5" />
-              </span>
+            <Link key={m.href} href={m.href} className="card group flex items-center gap-4 p-4 sm:p-5">
+              <m.icon className="size-6 shrink-0" strokeWidth={1.75} style={{ color: tint(subject.color) }} />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold sm:text-lg">{m.title}</span>
-                <span className="block text-sm text-muted">{m.count ? `${m.count} fällig` : m.empty}</span>
+                <span className={cn("block text-sm", m.count ? "font-semibold text-ink" : "text-muted")}>{m.count ? `${m.count} fällig` : m.empty}</span>
               </span>
               <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
             </Link>
@@ -797,10 +761,10 @@ function ExamCountdown({
             className="h-9 rounded-lg border border-line bg-surface px-2 font-normal tabular-nums text-ink"
           />
         </label>
-        <button type="submit" className="h-9 rounded-full bg-ink px-4 font-semibold text-bg">
+        <button type="submit" className="h-9 rounded-md bg-ink px-4 font-semibold text-bg">
           Speichern
         </button>
-        <button type="button" onClick={() => setEditing(false)} className="h-9 rounded-full px-3 font-semibold text-muted hover:text-ink">
+        <button type="button" onClick={() => setEditing(false)} className="h-9 rounded-md px-3 font-semibold text-muted hover:text-ink">
           Abbrechen
         </button>
         {date && (
@@ -810,7 +774,7 @@ function ExamCountdown({
               setExamDate(subjectId, "");
               setEditing(false);
             }}
-            className="h-9 rounded-full px-3 text-muted underline-offset-2 hover:text-ink hover:underline"
+            className="h-9 rounded-md px-3 text-muted underline-offset-2 hover:text-ink hover:underline"
           >
             Termin entfernen
           </button>
@@ -826,7 +790,7 @@ function ExamCountdown({
         setDraft(date ?? "");
         setEditing(true);
       }}
-      className="-mx-1 inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
+      className="-mx-1 inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
       aria-label={date ? "Klausurtermin ändern" : "Klausurtermin eintragen"}
     >
       <Pencil className="size-3.5" />
@@ -839,7 +803,7 @@ function ExamCountdown({
   if (examOver(date, now)) {
     return (
       <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        <span className="inline-flex items-center gap-1 rounded-full bg-good-soft px-2.5 py-1 text-xs font-semibold text-good">
+        <span className="inline-flex items-center gap-1 rounded bg-good-soft px-2.5 py-1 text-xs font-semibold text-good">
           <Check className="size-3.5" strokeWidth={3} /> Abgeschlossen
         </span>
         <span className="text-muted">Klausur geschrieben · {fmtExamDate(date, true)}</span>

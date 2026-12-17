@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ClipboardCheck, FileText, Layers, LayoutGrid, ListChecks, MessageCircleQuestion, NotebookPen, ScrollText, Sigma, Table2, Trophy, Users } from "lucide-react";
-import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { chapterFormat } from "@/lib/exam";
@@ -13,7 +12,7 @@ import { useMobile } from "@/lib/useMobile";
 import { useNow } from "@/lib/useNow";
 import { statusCounts, type ItemState, type ItemStatus } from "@/lib/srs";
 import { taskSetHref } from "@/lib/tasksets";
-import { alpha, cn, itemKey, pct } from "@/lib/utils";
+import { cn, itemKey, pct, tint } from "@/lib/utils";
 import { PaperChoice, type PaperChoiceTarget } from "./PaperChoice";
 import { Bar, ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
 
@@ -236,8 +235,8 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
 
       <section>
         <div className={cn("grid grid-cols-2 gap-2 sm:gap-3", actions.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3")}>
-          {actions.map((a, i) => (
-            <motion.div key={a.title} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+          {actions.map((a) => (
+            <div key={a.title}>
               <Link
                 href={a.href}
                 onClick={
@@ -247,14 +246,9 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
                     a.onClick?.();
                   })
                 }
-                className="card group flex h-full flex-col p-3 transition hover:-translate-y-0.5 sm:p-5"
+                className="card group flex h-full flex-col p-3 sm:p-5"
               >
-                <span
-                  className="grid size-9 place-items-center rounded-xl sm:size-11"
-                  style={{ background: alpha(subject.color, 0.1), color: subject.color }}
-                >
-                  <a.icon className="size-5" />
-                </span>
+                <a.icon className="size-6" strokeWidth={1.75} style={{ color: tint(subject.color) }} />
                 <span className="mt-2 font-semibold sm:mt-4 sm:text-lg">{a.title}</span>
                 {a.note && <span className="mt-0.5 text-xs leading-snug text-muted">{a.note}</span>}
                 <span className="mt-auto flex items-center justify-between pt-1 text-xs text-muted sm:pt-3">
@@ -262,16 +256,16 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
                   <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
                 </span>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
-        <LinkRow links={links} color={subject.color} className="mt-3" />
+        <LinkRow links={links} color={tint(subject.color)} className="mt-3" />
         <PaperChoice subjectId={subject.id} target={paperChoice} color={subject.color} onClose={() => setPaperChoice(null)} />
       </section>
 
       <section className="card grid grid-cols-[auto_1fr] items-center gap-4 p-4 sm:gap-6 sm:p-8">
         <div className="flex justify-center">
-          <LevelBadge ch={ch} color={subject.color} size={mobile ? 72 : 150} />
+          <LevelBadge ch={ch} color={tint(subject.color)} size={mobile ? 72 : 120} />
         </div>
         <div className="flex flex-col justify-center">
           <p className="eyebrow">Kapitel-Level {ch.level.level} / 5</p>
@@ -299,12 +293,12 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           <div className="mt-3 grid max-w-md gap-2 text-sm sm:mt-5">
             <div className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 sm:grid-cols-[6.5rem_1fr_2.5rem] sm:gap-3">
               <span className="text-ink-2">Fragen</span>
-              <Bar value={ch.mastery} color={subject.color} />
+              <Bar value={ch.mastery} color={tint(subject.color)} />
               <span className="text-right tabular-nums text-muted">{Math.round(ch.mastery * 100)}</span>
             </div>
             <div className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 sm:grid-cols-[6.5rem_1fr_2.5rem] sm:gap-3">
               <span className="text-ink-2">Karteikarten</span>
-              <Bar value={ch.cardMastery} color={subject.color} />
+              <Bar value={ch.cardMastery} color={tint(subject.color)} />
               <span className="text-right tabular-nums text-muted">{Math.round(ch.cardMastery * 100)}</span>
             </div>
           </div>
@@ -318,7 +312,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
             title="Übungsfragen"
             states={summary.items.filter((i) => i.lecture === chapterId).map((i) => s.items[itemKey(subject.id, i.id)])}
             labels={QUESTION_LABELS}
-            color={subject.color}
+            color={tint(subject.color)}
             newHref={`${base}/practice?mode=new&lecture=${chapterId}`}
             wrongHref={`${base}/practice?mode=wrong&lecture=${chapterId}`}
             noun={["Frage", "Fragen"]}
@@ -327,7 +321,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
             title="Karteikarten"
             states={summary.cards.filter((c) => c.lecture === chapterId).map((c) => s.cards[itemKey(subject.id, c.id)])}
             labels={CARD_LABELS}
-            color={subject.color}
+            color={tint(subject.color)}
             newHref={`${base}/cards?filter=new&lecture=${chapterId}`}
             wrongHref={`${base}/cards?filter=wrong&lecture=${chapterId}`}
             noun={["Karte", "Karten"]}

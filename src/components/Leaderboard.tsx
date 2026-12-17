@@ -30,7 +30,7 @@ import {
 import { useApp, useHydrated } from "@/lib/store";
 import { announce, celebrate, useToasts } from "@/lib/toast";
 import { useNow } from "@/lib/useNow";
-import { alpha, cn, dayKey, nextWeekStart, weekKey } from "@/lib/utils";
+import { alpha, cn, dayKey, nextWeekStart, tint, weekKey } from "@/lib/utils";
 import { loadLeagues, useLeagues } from "@/lib/leagues";
 import { useFocus } from "./FocusHour";
 import { InviteCards, LeagueManager, LeagueTabs, UNI, type LeagueTab } from "./Leagues";
@@ -68,7 +68,7 @@ export function Leaderboard() {
   const hydrated = useHydrated();
   if (!hydrated) {
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
+      <div className="space-y-6">
         <Skeleton className="h-12 w-56" />
         <Skeleton className="h-96" />
       </div>
@@ -183,7 +183,7 @@ function LeaderboardInner() {
   const showPodium = rows.length >= 3 && rows.slice(0, 3).some((r) => sortValue(r, by) > 0);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="space-y-6">
       <section className="flex items-start justify-between gap-4">
         <div>
           <h1 className="display text-4xl sm:text-5xl">Rangliste</h1>
@@ -217,7 +217,7 @@ function LeaderboardInner() {
       {tab !== "neu" && (
         <>
 
-      <div role="tablist" aria-label="Sortierung" className="inline-flex rounded-full border border-line bg-surface p-1">
+      <div role="tablist" aria-label="Sortierung" className="inline-flex rounded-lg border border-line bg-surface p-1">
         {SORTS.map((o) => (
           <button
             key={o.id}
@@ -226,7 +226,7 @@ function LeaderboardInner() {
             aria-selected={by === o.id}
             onClick={() => setBy(o.id)}
             className={cn(
-              "h-9 rounded-full px-4 text-sm font-semibold transition",
+              "h-9 rounded-md px-4 text-sm font-semibold transition",
               by === o.id ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
             )}
           >
@@ -237,10 +237,14 @@ function LeaderboardInner() {
 
       {board.error && <p className="text-sm text-bad">{board.error}</p>}
 
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-12">
+      <aside className="space-y-6 empty:hidden lg:order-2">
       {uni && myId && board.loadedAt && <PrizeCard rows={allRows} myId={myId} now={now} />}
       {by === "week" && <WeekCard rows={rows} now={now} myId={myId} prizes={uni} />}
       {by === "today" && <TeamCard rows={rows} />}
       {myId && rows.length > 1 && <DuelCard rows={rows} myId={myId} by={by} />}
+      </aside>
+      <div className="min-w-0 space-y-6">
       {showPodium && <Podium rows={rows} by={by} myId={myId} />}
 
       {board.status === "loading" && !board.loadedAt ? (
@@ -297,6 +301,8 @@ function LeaderboardInner() {
           <li>Uni-Liga: alle Konten, automatisch dabei. Prämien, Pokale und Pfeile gibt es nur dort.</li>
         </ul>
       </details>
+      </div>
+      </div>
         </>
       )}
     </div>
@@ -378,7 +384,7 @@ function Avatar({ row, state, size = "md" }: { row: Row; state?: Presence; size?
             size === "md" ? "size-3" : "size-2.5",
           )}
         >
-          {state === "online" && <span className="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-50" />}
+          {state === "online" && <span className="absolute inline-flex size-full rounded-full bg-good" />}
           <span className={cn("relative inline-flex size-full rounded-full", state === "online" ? "bg-good" : "bg-bad")} />
         </span>
       )}
@@ -428,7 +434,7 @@ function RowView({ row, by, me, now, moved, prize }: { row: Row; by: SortBy; me:
 
   // Kleine Abzeichen in fester Höhe, damit umbrechende Zeilen gleichmäßig aussehen
   // (ohne display- und font-Klasse: `cn` führt Tailwind-Klassen nicht zusammen, „hidden“ muss sich durchsetzen können)
-  const pill = "h-[18px] shrink-0 items-center gap-0.5 rounded-full px-1.5 text-[11px] leading-none";
+  const pill = "h-[18px] shrink-0 items-center gap-0.5 rounded px-1.5 text-[11px] leading-none";
 
   return (
     <div className={cn("flex items-center gap-2.5 px-3.5 py-3 sm:gap-3 sm:px-5", me && "bg-accent/5")}>
@@ -463,7 +469,7 @@ function RowView({ row, by, me, now, moved, prize }: { row: Row; by: SortBy; me:
             </span>
           )}
           {focus && (
-            <span title="In der Fokus-Stunde: doppelte XP" className={cn(pill, "inline-flex font-bold focus-gradient text-white")}>
+            <span title="In der Fokus-Stunde: doppelte XP" className={cn(pill, "inline-flex font-bold bg-mark text-mark-ink")}>
               <Zap className="size-3" fill="currentColor" />2×
             </span>
           )}
@@ -748,7 +754,7 @@ function WeekCard({ rows, now, myId, prizes }: { rows: Row[]; now: number; myId:
         {PODIUM_PRIZES.map((xp, i) => (
           <span
             key={xp}
-            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold tabular-nums"
+            className="inline-flex items-center gap-1 rounded px-2 py-0.5 font-semibold tabular-nums"
             style={{ background: alpha(MEDALS[i], 0.16), color: MEDALS[i] }}
           >
             {i + 1}. +{xp} XP
@@ -785,20 +791,15 @@ function PrizeCard({ rows, myId, now }: { rows: Row[]; myId: string; now: number
     <motion.section
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="card relative flex items-center gap-4 overflow-clip px-5 py-4"
+      className="card flex flex-wrap items-center gap-4 px-5 py-4"
       style={{ borderColor: alpha(color, 0.45) }}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{ background: `linear-gradient(100deg, ${alpha(color, 0.2)}, ${alpha(color, 0.06)} 45%, transparent 75%)` }}
-      />
       <motion.span
         initial={{ rotate: -20, scale: 0.6 }}
         animate={{ rotate: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 14 }}
-        className="relative grid size-12 shrink-0 place-items-center rounded-2xl text-white"
-        style={{ background: color, boxShadow: `0 8px 22px -8px ${alpha(color, 0.8)}` }}
+        className="shrink-0"
+        style={{ color: tint(color) }}
       >
         <Trophy className="size-6" fill="currentColor" />
       </motion.span>
@@ -809,15 +810,13 @@ function PrizeCard({ rows, myId, now }: { rows: Row[]; myId: string; now: number
           <span className="font-normal text-muted">· {r.xp.toLocaleString("de-DE")} XP</span>
         </p>
       </div>
-      <motion.button
+      <button
         type="button"
         onClick={claim}
-        animate={{ scale: [1, 1.05, 1] }}
-        transition={{ repeat: Infinity, duration: 1.8 }}
-        className="relative h-10 shrink-0 rounded-full bg-ink px-4 text-sm font-semibold text-bg"
+        className="h-10 shrink-0 rounded-md bg-ink px-4 lg:w-full text-sm font-semibold text-bg"
       >
         +{r.prize} XP holen
-      </motion.button>
+      </button>
     </motion.section>
   );
 }

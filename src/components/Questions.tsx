@@ -57,7 +57,7 @@ export function ExtraBadge({ q, className }: { q: Pick<Question, "original" | "b
     <span
       title={`Originalaufgabe${source ? ` aus „${source}“` : " aus einer Klausur"} – steht nur in keiner Probeklausur der App`}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white dark:bg-amber-400 dark:text-amber-950",
+        "inline-flex shrink-0 items-center gap-1 rounded bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white dark:bg-amber-400 dark:text-amber-950",
         className,
       )}
     >
@@ -68,7 +68,7 @@ export function ExtraBadge({ q, className }: { q: Pick<Question, "original" | "b
     <span
       title="Selbst erstellte Aufgabe im Klausurstil – steht in keiner Probeklausur"
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-indigo-950",
+        "inline-flex shrink-0 items-center gap-1 rounded bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-indigo-950",
         className,
       )}
     >
@@ -311,7 +311,7 @@ function VerdictTag({ v, single }: { v: Exclude<OptionVerdict, "neutral">; singl
   const t = VERDICT_TAG[v];
   const label = single && v === "missed" ? "richtige Antwort" : t.label;
   return (
-    <span className={cn("mt-0.5 shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold", t.cls)}>
+    <span className={cn("mt-0.5 shrink-0 whitespace-nowrap rounded px-2 py-0.5 text-xs font-semibold", t.cls)}>
       {label}
     </span>
   );

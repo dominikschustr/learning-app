@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/config";
 import { cn } from "@/lib/utils";
 
 /** Folienblatt im Look der Vorlesungsfolien: lila Rahmen, gelbe Titelbox, Fußzeile mit Quelle und Nummer. */
@@ -57,7 +58,7 @@ export function TitleSlide({
       {children}
       <div className="mt-6 flex items-center justify-between border-t border-white/40 pt-2 text-[0.65rem] uppercase tracking-[0.14em] text-white/70">
         <span>{footer}</span>
-        <span>Lernwerk</span>
+        <span>{APP_NAME}</span>
       </div>
     </div>
   );

@@ -216,7 +216,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
           : `${papers.length} vollständige Klausuren mit Punkten. Feedback und Lösungen gibt es nach der Abgabe.`}
       </p>
 
-      <div role="tablist" className="mt-6 flex rounded-full border border-line bg-surface p-1 sm:inline-flex">
+      <div role="tablist" className="mt-6 flex rounded-lg border border-line bg-surface p-1 sm:inline-flex">
         {(
           [
             ["papers", LayoutList, "Ganze Klausuren"],
@@ -230,7 +230,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
             aria-selected={view === v}
             onClick={() => setView(v)}
             className={cn(
-              "inline-flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition sm:flex-none sm:px-4",
+              "inline-flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-semibold transition sm:flex-none sm:px-4",
               view === v ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
             )}
           >

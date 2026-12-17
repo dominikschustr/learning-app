@@ -32,15 +32,15 @@ export function WeeklyChallenge() {
   const claimedCount = w.items.filter((i) => i.claimed).length;
 
   return (
-    <section className="card p-5 sm:p-6">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="display whitespace-nowrap text-xl sm:text-2xl">Wochen-Challenge</h2>
-        <span className="shrink-0 text-xs text-muted sm:text-sm">
+    <section>
+      <div className="flex items-baseline justify-between gap-3 border-b border-ink pb-2">
+        <h2 className="font-semibold">Wochen-Challenge</h2>
+        <span className="shrink-0 text-xs tabular-nums text-muted">
           {claimedCount}/3 · noch {days} {days === 1 ? "Tag" : "Tage"}
         </span>
       </div>
 
-      <ul className="mt-4 divide-y divide-line">
+      <ul className="divide-y divide-line">
         {w.items.map(({ challenge: ch, value, done, claimed }) => (
           <ChallengeRow
             key={ch.id}

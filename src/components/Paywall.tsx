@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, LockKeyhole, RefreshCw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useSyncExternalStore } from "react";
@@ -92,10 +92,7 @@ export function PaywallScreen({ subject }: { subject?: { name: string; href: str
         <ArrowLeft className="size-4" /> {subject?.name ?? "Übersicht"}
       </Link>
       <section className="card mt-5 p-6 sm:p-8">
-        <span className="grid size-12 place-items-center rounded-2xl bg-accent/10 text-accent">
-          <LockKeyhole className="size-6" />
-        </span>
-        <h1 className="display mt-5 text-3xl sm:text-4xl">Voller Zugang</h1>
+        <h1 className="display text-3xl sm:text-4xl">Voller Zugang</h1>
         <p className="mt-2 text-ink-2">Das erste Kapitel jedes Fachs ist kostenlos. Für alles andere brauchst du den vollen Zugang.</p>
         <ul className="mt-6 grid gap-3">
           {INCLUDED.map((t) => (

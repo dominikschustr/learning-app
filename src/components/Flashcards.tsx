@@ -11,7 +11,7 @@ import { markKey, markedIds, useApp, useHydrated } from "@/lib/store";
 import { announce, celebrate } from "@/lib/toast";
 import { refreshNow, useNow } from "@/lib/useNow";
 import type { RenderedFormula } from "@/lib/tex";
-import { cn, itemKey, shuffle } from "@/lib/utils";
+import { cn, itemKey, shuffle, tint } from "@/lib/utils";
 import { FormulaDetails, FormulaHeading, SheetBadge } from "./FormulaOverview";
 import { FormulaText } from "./FormulaText";
 import { MarkButton } from "./MarkButton";
@@ -552,7 +552,7 @@ function CardFlip({
             className="flip-face flip-back card absolute inset-0 flex flex-col overflow-y-auto p-8"
             style={{ borderColor: color }}
           >
-            <span className="eyebrow" style={{ color }}>
+            <span className="eyebrow" style={{ color: tint(color) }}>
               {card.front}
             </span>
             <p className="my-auto whitespace-pre-line text-lg leading-relaxed sm:text-xl">

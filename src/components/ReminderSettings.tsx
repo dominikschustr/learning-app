@@ -13,6 +13,7 @@ import {
   useReminder,
   type ReminderSupport,
 } from "@/lib/push";
+import { APP_NAME } from "@/config";
 import { cn } from "@/lib/utils";
 import { Button, Switch } from "./ui";
 
@@ -30,7 +31,7 @@ function IosHint() {
       <Share className="mt-0.5 size-4 shrink-0" />
       <span>
         Auf dem iPhone kommen Mitteilungen nur an die Home-Bildschirm-App: in Safari auf <b>Teilen</b> →{" "}
-        <b>Zum Home-Bildschirm</b>, Lernwerk von dort öffnen und die Erinnerung hier einschalten.
+        <b>Zum Home-Bildschirm</b>, {APP_NAME} von dort öffnen und die Erinnerung hier einschalten.
       </span>
     </p>
   );
@@ -113,7 +114,7 @@ export function ReminderSettings() {
               disabled={busy}
               onClick={() => void run(() => setReminderHour(h))}
               className={cn(
-                "h-9 rounded-full px-3 text-sm font-semibold tabular-nums transition",
+                "h-9 rounded-md px-3 text-sm font-semibold tabular-nums transition",
                 hour === h ? "bg-ink text-bg" : "border border-line-strong text-ink-2 hover:bg-surface-2",
               )}
             >
@@ -133,7 +134,7 @@ export function ReminderSettings() {
 
       {blocked && !on && !social && support === "ok" && (
         <p className="mt-3 text-sm text-bad">
-          Mitteilungen sind für Lernwerk blockiert – erlaube sie in den Einstellungen des Browsers bzw. des iPhones.
+          Mitteilungen sind für {APP_NAME} blockiert – erlaube sie in den Einstellungen des Browsers bzw. des iPhones.
         </p>
       )}
       {msg && <p className="mt-3 text-sm text-ink-2">{msg}</p>}
@@ -153,9 +154,7 @@ export function ReminderPrompt() {
 
   return (
     <section className="card relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
-        <Bell className="size-5" />
-      </span>
+      <Bell className="size-5 shrink-0 text-ink-2" />
       <div className="min-w-0 flex-1 pr-6 sm:pr-0">
         <p className="font-semibold">Mitteilungen einschalten?</p>
         <p className="text-sm text-muted">
@@ -183,7 +182,7 @@ export function ReminderPrompt() {
         type="button"
         aria-label="Hinweis schließen"
         onClick={() => useReminder.setState({ dismissed: true })}
-        className="absolute right-3 top-3 rounded-full p-1 text-muted hover:bg-surface-2 hover:text-ink"
+        className="absolute right-3 top-3 rounded-lg p-1 text-muted hover:bg-surface-2 hover:text-ink"
       >
         <X className="size-4" />
       </button>

@@ -4,7 +4,7 @@ import { AlertTriangle, ArrowLeft, ArrowRight, Eye, EyeOff, ListChecks, Presenta
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Framework, Subject } from "@/lib/schema";
-import { alpha, cn } from "@/lib/utils";
+import { alpha, cn, tint } from "@/lib/utils";
 import { FrameworkVisual, visualCount } from "./FrameworkVisual";
 import { SlideFrame, TitleSlide } from "./Slide";
 import { Button } from "./ui";
@@ -45,7 +45,7 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
         <p className="eyebrow">Framework-Übersicht · {frameworks.length} Frameworks</p>
         <h1 className="display mt-2 text-4xl sm:text-5xl">Alle Frameworks auf einen Blick</h1>
         <p className="mt-3 max-w-2xl text-muted">Im Abfrage-Modus sind die Bausteine verdeckt: erst aufsagen, dann aufdecken.</p>
-        <div className="mt-5 inline-flex rounded-full border border-line-strong bg-surface p-1">
+        <div className="mt-5 inline-flex rounded-lg border border-line-strong bg-surface p-1">
           {([
             [false, "Lernen", Eye],
             [true, "Abfragen", EyeOff],
@@ -55,7 +55,7 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
               type="button"
               onClick={() => setMode(q)}
               className={cn(
-                "inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition",
+                "inline-flex h-9 items-center gap-2 rounded-md px-4 text-sm font-semibold transition",
                 quiz === q ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
               )}
             >
@@ -65,12 +65,12 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
         </div>
       </header>
 
-      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-2 overflow-x-auto border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-full sm:border sm:px-2 sm:py-1.5">
+      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-2 overflow-x-auto border-b border-line bg-bg px-4 py-3 sm:mx-0 sm:rounded-lg sm:border sm:px-2 sm:py-1.5">
         {chapters.map((l) => (
           <a
             key={l.id}
             href={`#${l.id}`}
-            className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2"
+            className="shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2"
           >
             {l.title.split(" · ")[0]}
           </a>
@@ -116,13 +116,13 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Link
                       href={`${base}/c/${l.id}/text`}
-                      className="inline-flex h-9 items-center rounded-full bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25"
+                      className="inline-flex h-9 items-center rounded-md bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25"
                     >
                       Zusammenfassung
                     </Link>
                     <Link
                       href={`${base}/c/${l.id}`}
-                      className="inline-flex h-9 items-center gap-1 rounded-full px-4 text-sm font-semibold text-[#3a2082] hover:opacity-90"
+                      className="inline-flex h-9 items-center gap-1 rounded-md px-4 text-sm font-semibold text-[#3a2082] hover:opacity-90"
                       style={{ background: subject.accent ?? "#ffffff" }}
                     >
                       Im Case anwenden <ArrowRight className="size-4" />
@@ -217,7 +217,7 @@ function FrameworkCard({
                   className={cn("p-4", slide ? "rounded-md border-l-4" : "rounded-2xl")}
                   style={slide ? { background: alpha(slide.accent, 0.16), borderColor: slide.accent } : { background: alpha(color, 0.06) }}
                 >
-                  <p className="font-semibold" style={{ color }}>
+                  <p className="font-semibold" style={{ color: tint(color) }}>
                     {p.label}
                   </p>
                   {p.points.length > 0 && (
@@ -243,7 +243,7 @@ function FrameworkCard({
               <ol className="mt-2 space-y-1.5 text-sm leading-relaxed">
                 {f.apply.map((a, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="font-semibold tabular-nums" style={{ color }}>
+                    <span className="font-semibold tabular-nums" style={{ color: tint(color) }}>
                       {i + 1}.
                     </span>
                     {a}

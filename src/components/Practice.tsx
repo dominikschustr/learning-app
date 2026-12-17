@@ -541,7 +541,7 @@ function Session({
             }}
             title="Was in diesem Durchgang noch ansteht"
             aria-label={`Aufgabe ${index + 1} von ${queue.length} – Übersicht über den Durchgang öffnen`}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold tabular-nums text-muted transition hover:bg-surface-2 hover:text-ink"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm font-semibold tabular-nums text-muted transition hover:bg-surface-2 hover:text-ink"
           >
             <ListChecks className="size-4" /> {last > index ? `${index + 1}–${last + 1}` : index + 1} / {queue.length}
           </button>
@@ -550,7 +550,7 @@ function Session({
               type="button"
               onClick={() => setFormulasOpen(true)}
               title="Formelsammlung einblenden"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1 text-sm font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
             >
               <Sigma className="size-4" /> Formeln
             </button>
@@ -575,7 +575,7 @@ function Session({
           className="relative"
         >
           {entry.retry && (
-            <span className="mb-3 inline-flex items-center gap-1 rounded-full bg-warn-soft px-2.5 py-1 text-xs font-semibold text-warn">
+            <span className="mb-3 inline-flex items-center gap-1 rounded bg-warn-soft px-2.5 py-1 text-xs font-semibold text-warn">
               <RotateCcw className="size-3" /> Zweiter Versuch
             </span>
           )}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Subject } from "@/lib/schema";
 import type { RenderedFormula } from "@/lib/tex";
-import { alpha, cn } from "@/lib/utils";
+import { alpha, cn, tint } from "@/lib/utils";
 import { FormulaText } from "./FormulaText";
 import { Button } from "./ui";
 
@@ -70,12 +70,12 @@ export function FormulaOverview({ subject, formulas }: { subject: Subject; formu
         </div>
       </header>
 
-      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-2 overflow-x-auto border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-full sm:border sm:px-2 sm:py-1.5">
+      <nav className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-4 mt-8 flex gap-2 overflow-x-auto border-b border-line bg-bg px-4 py-3 sm:mx-0 sm:rounded-lg sm:border sm:px-2 sm:py-1.5">
         {chapters.map((l) => (
           <a
             key={l.id}
             href={`#${l.id}`}
-            className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2"
+            className="shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2"
           >
             {l.title.split(" · ")[0]}
           </a>
@@ -130,14 +130,14 @@ function Segmented<T extends string | boolean>({
   options: [T, string, typeof Eye | null][];
 }) {
   return (
-    <div className="inline-flex rounded-full border border-line-strong bg-surface p-1">
+    <div className="inline-flex rounded-lg border border-line-strong bg-surface p-1">
       {options.map(([v, label, Icon]) => (
         <button
           key={label}
           type="button"
           onClick={() => onChange(v)}
           className={cn(
-            "inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition",
+            "inline-flex h-9 items-center gap-2 rounded-md px-4 text-sm font-semibold transition",
             value === v ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
           )}
         >
@@ -203,11 +203,11 @@ export function FormulaHeading({ f, color }: { f: RenderedFormula; color: string
 
 export function SheetBadge({ sheet, color }: { sheet: boolean; color: string }) {
   return sheet ? (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-muted">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-muted">
       <FileCheck2 className="size-3.5" /> Formelblatt
     </span>
   ) : (
-    <span className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: alpha(color, 0.1), color }}>
+    <span className="shrink-0 rounded px-2.5 py-0.5 text-xs font-semibold" style={{ background: alpha(color, 0.1), color }}>
       auswendig
     </span>
   );
@@ -236,7 +236,7 @@ export function FormulaDetails({ f, color }: { f: RenderedFormula; color: string
       )}
       {f.example && (
         <div className="mt-3 rounded-2xl p-3.5 text-sm leading-relaxed" style={{ background: alpha(color, 0.06) }}>
-          <p className="mb-1 flex items-center gap-1.5 font-semibold" style={{ color }}>
+          <p className="mb-1 flex items-center gap-1.5 font-semibold" style={{ color: tint(color) }}>
             <Lightbulb className="size-4 shrink-0" /> Beispiel
           </p>
           <div className="space-y-1.5">

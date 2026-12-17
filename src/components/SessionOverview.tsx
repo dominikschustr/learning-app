@@ -43,7 +43,7 @@ export function SessionOverview<E extends SessionEntry>({ open, ...props }: Prop
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-ink/30 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-ink/30"
           onClick={onClose}
         >
           <motion.aside
@@ -94,7 +94,7 @@ function Panel<E extends SessionEntry>({ onClose, subject, queue, index, results
           autoFocus
           onClick={onClose}
           aria-label="Übersicht schließen"
-          className="grid size-9 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+          className="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
         >
           <X className="size-5" />
         </button>

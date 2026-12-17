@@ -1,7 +1,11 @@
-# Lernwerk
+# Mockbird
 
 Lern-App für Uni-Fächer: Kapitel mit Level, Karteikarten, Übungsfragen mit Spaced Repetition,
 Kapiteltests, ein Abschlusstest im Prüfungsformat und eine Rangliste. Konzept: [KONZEPT.md](KONZEPT.md).
+
+Früher hieß die App „Lernwerk“. Der angezeigte Name steht an einer Stelle (`APP_NAME` in [`src/config.ts`](src/config.ts),
+dazu `public/sw.js`). Speicherschlüssel im Browser (`lernwerk-…`), Firebase-Projekt und Backup-Format behalten den alten
+Namen, sonst wären Lernstände und Anmeldungen weg.
 
 **Live:** https://dominikschustr.github.io/learning-app/ – jede Person hat ihren eigenen Lernstand im eigenen Browser.
 
@@ -29,6 +33,14 @@ npm run dev
 | `npm run originals` | Liste der Original-Klausuren aus dem Ordner `Originale/` neu erzeugen (siehe unten) |
 | `npm run new-subject -- <id> "<Name>" <Kürzel>` | Neues Fach anlegen (siehe [content/README.md](content/README.md)) |
 | `npm run test:rules` | Konten und Firestore-Regeln in den lokalen Firebase-Emulatoren testen (braucht Java und `firebase-tools`; läuft auch automatisch in GitHub Actions) |
+
+## Gestaltung
+
+Weißes Papier, Tinte, Kugelschreiber-Blau (`--accent`) und ein Textmarker (`--mark`); alles in
+[`src/app/globals.css`](src/app/globals.css). Regeln: eine Schrift (Hanken Grotesk, weil dort Dezimalzahlen in Tabellen
+sauber stehen), Trennlinien statt Schatten, Rundung 6–8 px, Symbole ohne farbige Kästchen, keine Verläufe. Der Textmarker
+hebt je Seite höchstens eine Stelle hervor und gehört sonst nur der Fokus-Stunde. Fachfarben für Symbole und Balken immer
+über `tint()`, damit sie im Dunkelmodus lesbar bleiben.
 
 ## Inhalte und neue Fächer
 

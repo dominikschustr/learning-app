@@ -34,7 +34,7 @@ export function SyncStatusLine() {
 }
 
 const input =
-  "h-11 min-w-0 flex-1 rounded-full border border-line-strong bg-surface px-4 text-sm outline-none focus:border-accent";
+  "h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-4 text-sm outline-none focus:border-accent";
 
 export function AccountSettings() {
   const session = useAuth((s) => s.session);

@@ -42,7 +42,7 @@ export function PaperChoice({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 grid place-items-end bg-ink/30 backdrop-blur-sm sm:place-items-center sm:p-4"
+          className="fixed inset-0 z-50 grid place-items-end bg-ink/30 sm:place-items-center sm:p-4"
           onClick={onClose}
         >
           <motion.div
@@ -67,7 +67,7 @@ export function PaperChoice({
                 type="button"
                 onClick={onClose}
                 aria-label="Schließen"
-                className="-mr-2 -mt-1 inline-grid size-9 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink"
+                className="-mr-2 -mt-1 inline-grid size-9 shrink-0 place-items-center rounded-md text-muted transition hover:bg-surface-2 hover:text-ink"
               >
                 <X className="size-5" />
               </button>

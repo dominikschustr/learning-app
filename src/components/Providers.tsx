@@ -91,9 +91,9 @@ function Toaster() {
               className={
                 "grid size-10 shrink-0 place-items-center rounded-xl " +
                 (t.kind === "level"
-                  ? "bg-accent text-white"
+                  ? "bg-accent text-white dark:text-bg"
                   : t.kind === "focus"
-                    ? "focus-gradient text-white"
+                    ? "bg-mark text-mark-ink"
                   : t.kind === "goal"
                     ? "bg-good-soft text-good"
                     : "bg-warn-soft text-warn")

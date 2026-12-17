@@ -231,11 +231,11 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-30 -mx-4 mb-6 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-30 -mx-4 mb-6 border-b border-line bg-bg px-4 py-3 sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
         <div className="flex items-center gap-3">
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold tabular-nums",
+              "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-bold tabular-nums",
               paused ? "bg-surface-2 text-muted" : remaining < 60 ? "bg-bad text-white" : low ? "bg-warn-soft text-warn" : "bg-surface-2",
             )}
           >
@@ -339,7 +339,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
             updateExam({ flagged: flagged ? exam.flagged.filter((f) => f !== qid) : [...exam.flagged, qid] })
           }
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold transition",
+            "inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-semibold transition",
             flagged ? "bg-warn-soft text-warn" : "text-muted hover:bg-surface-2",
           )}
         >
@@ -432,7 +432,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center bg-ink/30 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 grid place-items-center bg-ink/30 p-4"
             onClick={() => setConfirm(false)}
           >
             <motion.div

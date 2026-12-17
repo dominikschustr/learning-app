@@ -53,7 +53,7 @@ export function FormulaDrawer({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-ink/30 backdrop-blur-sm lg:pointer-events-none lg:bg-transparent lg:backdrop-blur-none"
+          className="fixed inset-0 z-50 bg-ink/30 lg:pointer-events-none lg:bg-transparent"
           onClick={onClose}
         >
           <motion.aside
@@ -123,7 +123,7 @@ function Panel({
             type="button"
             onClick={onClose}
             aria-label="Formelsammlung schließen"
-            className="grid size-9 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+            className="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
           >
             <X className="size-5" />
           </button>
@@ -187,7 +187,7 @@ function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       onClick={onClick}
       aria-pressed={on}
       className={cn(
-        "h-8 shrink-0 rounded-full px-3 text-sm font-semibold transition",
+        "h-8 shrink-0 rounded-md px-3 text-sm font-semibold transition",
         on ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
       )}
     >

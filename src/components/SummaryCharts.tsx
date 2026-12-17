@@ -1,7 +1,7 @@
 import { ArrowDownLeft, ArrowDownRight, ArrowLeftRight, ArrowRight } from "lucide-react";
 import type { SummaryBlock } from "@/lib/summary";
 import { Fragment } from "react";
-import { alpha, cn } from "@/lib/utils";
+import { alpha, cn, tint } from "@/lib/utils";
 
 /** **fett** im Fließtext */
 export function Rich({ text }: { text: string }) {
@@ -273,7 +273,7 @@ export function Funnel({ b, color }: { b: Of<"funnel">; color: string }) {
               className="mx-auto rounded-xl px-3 py-2.5 text-center"
               style={{ width: `${100 - (i * 55) / Math.max(n - 1, 1)}%`, background: alpha(color, 0.1 + (i / n) * 0.3) }}
             >
-              <p className="text-sm font-semibold" style={{ color }}>
+              <p className="text-sm font-semibold" style={{ color: tint(color) }}>
                 {s.label}
               </p>
               {s.tag && <p className="text-xs font-semibold tabular-nums text-ink">{s.tag}</p>}
@@ -490,7 +490,7 @@ export function Causal({ b, color }: { b: Of<"causal">; color: string }) {
                 {it.variant === "reverse" ? (
                   <ArrowLeftRight className="size-5 text-bad" />
                 ) : (
-                  <ArrowRight className="size-5" style={{ color }} />
+                  <ArrowRight className="size-5" style={{ color: tint(color) }} />
                 )}
                 <Node color={color}>{it.y}</Node>
               </div>

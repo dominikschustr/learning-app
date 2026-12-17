@@ -79,7 +79,7 @@ export function FocusTimer() {
           aria-expanded={open}
           title={paused ? "Fokus-Timer pausiert" : `Fokus-Timer läuft bis ${time(run.endsAt!)} Uhr`}
           className={cn(
-            "inline-flex h-9 items-center gap-1 rounded-full border px-2 text-sm font-bold tabular-nums transition sm:h-8 min-[400px]:px-2.5",
+            "inline-flex h-9 items-center gap-1 rounded-md border px-2 text-sm font-bold tabular-nums transition sm:h-8 min-[400px]:px-2.5",
             paused ? "border-line bg-surface-2 text-muted" : "border-accent/40 bg-accent/10 text-accent",
           )}
         >
@@ -94,7 +94,7 @@ export function FocusTimer() {
           aria-label="Fokus-Timer"
           title="Fokus-Timer (60 Minuten)"
           className={cn(
-            "grid size-9 place-items-center rounded-full text-ink-2 hover:bg-surface-2 sm:size-8",
+            "grid size-9 place-items-center rounded-md text-ink-2 hover:bg-surface-2 sm:size-8",
             weeklyFocus && "max-[399px]:hidden",
           )}
         >

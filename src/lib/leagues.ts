@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { APP_NAME } from "@/config";
 import { getIdToken, useAuth } from "./auth";
 import {
   cloudConfigured,
@@ -70,8 +71,8 @@ export function cleanLeagueName(name: string): string {
 
 /** Vorbereitete E-Mail mit dem Link zur App – verschickt wird sie aus dem eigenen Mailprogramm. */
 export function inviteMailto(emails: string[], league: string, appUrl: string): string {
-  const subject = `Einladung in die Liga „${league}“ bei Lernwerk`;
-  const body = `Hi,\n\nich habe dich in meine private Liga „${league}“ bei Lernwerk eingeladen.\n\nMelde dich mit genau dieser E-Mail-Adresse an, dann findest du die Einladung unter „Rangliste“:\n${appUrl}\n`;
+  const subject = `Einladung in die Liga „${league}“ bei ${APP_NAME}`;
+  const body = `Hi,\n\nich habe dich in meine private Liga „${league}“ bei ${APP_NAME} eingeladen.\n\nMelde dich mit genau dieser E-Mail-Adresse an, dann findest du die Einladung unter „Rangliste“:\n${appUrl}\n`;
   return `mailto:${emails.map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

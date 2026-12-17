@@ -44,7 +44,7 @@ export function OriginalDownloads({ subject, paper }: { subject: SubjectContent[
             disabled={busy !== null}
             onClick={() => void download(o)}
             aria-label={`Original herunterladen: ${paper.title}, ${o.label} (PDF, ${formatSize(o.size)})`}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-ink-2 transition hover:bg-surface-2 disabled:opacity-60"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-line px-3 text-sm font-medium text-ink-2 transition hover:bg-surface-2 disabled:opacity-60"
           >
             {busy === o.label ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
             {o.label} <span className="text-xs text-muted">PDF · {formatSize(o.size)}</span>

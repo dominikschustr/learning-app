@@ -242,7 +242,7 @@ export function MarkableText({
             onMouseDown={(e) => e.preventDefault()}
             style={{ left: pos.x, top: pos.y }}
             className={cn(
-              "fixed z-[70] flex -translate-x-1/2 select-none items-center gap-0.5 rounded-full bg-ink p-1 text-[13px] font-semibold text-bg shadow-soft",
+              "fixed z-[70] flex -translate-x-1/2 select-none items-center gap-0.5 rounded-lg bg-ink p-1 text-[13px] font-semibold text-bg shadow-soft",
               !pos.below && "-translate-y-full",
             )}
           >
@@ -250,7 +250,7 @@ export function MarkableText({
               <button
                 type="button"
                 onClick={() => pop.kind === "select" && save(addSpans(spans, pop.ranges, plains))}
-                className="flex items-center gap-1.5 rounded-full px-3 py-1.5 hover:bg-bg/15"
+                className="flex items-center gap-1.5 rounded-md px-3 py-1.5 hover:bg-bg/15"
               >
                 <Highlighter className="size-4 text-flame" />
                 Markieren
@@ -262,7 +262,7 @@ export function MarkableText({
                 onClick={() =>
                   save(pop.kind === "mark" ? spans.filter((_, i) => i !== pop.span) : removeSpans(spans, pop.ranges, plains))
                 }
-                className="flex items-center gap-1.5 rounded-full px-3 py-1.5 hover:bg-bg/15"
+                className="flex items-center gap-1.5 rounded-md px-3 py-1.5 hover:bg-bg/15"
               >
                 <Eraser className="size-4" />
                 Entfernen
