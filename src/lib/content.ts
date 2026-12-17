@@ -21,6 +21,7 @@ import {
   type Formula,
   type Framework,
   type LectureText,
+  type Paper,
   type Question,
   type SubjectContent,
   type SubjectSummary,
@@ -52,6 +53,20 @@ function readDir<T>(dir: string, schema: z.ZodType<T>): T[] {
     });
 }
 
+/**
+ * Reihenfolge der Probeklausuren, überall gleich: erst die echten, die jüngsten oben („2023/24“ zwischen „2023“ und
+ * „2024“), im selben Jahr die Hauptklausur vor Varianten in Klammern; danach „Concept mock exam 1, 2, 3 …“.
+ */
+export function comparePapers(a: Paper, b: Paper): number {
+  const isPast = (p: Paper) => (p.origin.kind === "altklausur" ? 1 : 0);
+  const year = (p: Paper) => Number(p.title.slice(0, 4)) + (p.title[4] === "/" ? 0.5 : 0);
+  return (
+    isPast(b) - isPast(a) ||
+    (isPast(a) ? year(b) - year(a) : 0) ||
+    a.title.localeCompare(b.title, "en", { numeric: true })
+  );
+}
+
 function loadSubject(dir: string): SubjectContent {
   const subjectFile = path.join(ROOT, dir, "subject.json");
   const parsed = SubjectSchema.safeParse(readJson(subjectFile));
@@ -62,7 +77,7 @@ function loadSubject(dir: string): SubjectContent {
     questions: readDir(path.join(ROOT, dir, "questions"), QuestionSchema),
     cards: readDir(path.join(ROOT, dir, "cards"), CardSchema),
     cases: readDir(path.join(ROOT, dir, "cases"), CaseSchema),
-    papers: readDir(path.join(ROOT, dir, "exams"), PaperSchema),
+    papers: readDir(path.join(ROOT, dir, "exams"), PaperSchema).sort(comparePapers),
   };
   const errors = checkContent(content);
   if (errors.length) throw new Error(`Content "${dir}":\n- ${errors.join("\n- ")}`);

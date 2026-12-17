@@ -119,7 +119,7 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
         ? [{ id: "original", eyebrow: "From other exams", title: "More exam questions", extra: true, rows: originalRows }]
         : []),
       ...(extraRows.length ? [{ id: "extra", eyebrow: "Written for this app", title: "Extra questions", extra: true, rows: extraRows }] : []),
-      ...papers.map((p, i) => ({ id: p.id, eyebrow: `Exam ${i + 1}`, title: p.title, extra: false, rows: rowsOf(p, byId) })),
+      ...papers.map((p) => ({ id: p.id, eyebrow: p.origin.kind === "altklausur" ? "Past exam" : "Written for this app", title: p.title, extra: false, rows: rowsOf(p, byId) })),
     ];
   }, [papers, byId, content.questions, content.cases]);
   const { id: subjectId, lectures } = content.subject;

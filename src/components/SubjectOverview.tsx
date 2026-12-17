@@ -317,12 +317,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
   const progress = new Map(st.papers.map((p) => [p.id, p.progress]));
   const bestOf = (id: string) =>
     exams.filter((e) => e.paper === id).reduce((b, e) => Math.max(b, examScore(e).score), -1);
-  // Altklausuren zuerst, die jüngsten oben; danach die neuen Klausuren
-  const year = (title: string) => Number(title.match(/\b(19|20)\d{2}\b/)?.[0] ?? 0);
-  const shown = [
-    ...summary.papers.filter((p) => p.kind === "altklausur").toSorted((a, b) => year(b.title) - year(a.title)),
-    ...summary.papers.filter((p) => p.kind !== "altklausur"),
-  ];
+  const shown = summary.papers;
   const paperChapters = subject.lectures
     .map((l, i) => {
       const qs = summary.paperItems.filter((p) => p.lecture === l.id);
@@ -358,7 +353,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold leading-snug sm:truncate">{p.title}</span>
                     <span className="block text-xs text-muted">
-                      {alt ? "Past exam" : "New exam"} · {p.minutes} min · {fmtPoints(p.points)} pts
+                      {alt ? "Past exam" : "Written for this app"} · {p.minutes} min · {fmtPoints(p.points)} pts
                     </span>
                   </span>
                   <span className="w-20 shrink-0 text-right text-xs sm:w-32">

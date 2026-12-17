@@ -4,6 +4,20 @@ import { buildQueue } from "@/lib/queue";
 import { tableRun } from "@/lib/tables";
 
 describe("Content", () => {
+  it("Probeklausuren heißen überall gleich: „<Jahr> mock exam“ oder „Concept mock exam <Nr.>“", () => {
+    for (const { subject, papers } of loadAllContent()) {
+      const past = papers.filter((p) => p.origin.kind === "altklausur").map((p) => p.title);
+      const own = papers.filter((p) => p.origin.kind === "neu").map((p) => p.title);
+      for (const t of past) expect(t, subject.id).toMatch(/^20\d{2}(\/\d{2})? mock exam( \([^)]+\))?$/);
+      expect(own, subject.id).toEqual(own.map((_, i) => `Concept mock exam ${i + 1}`));
+      expect(new Set(past).size, subject.id).toBe(past.length);
+      // erst die echten, die jüngsten oben, danach die selbst erstellten
+      expect(papers.map((p) => p.title), subject.id).toEqual([...past, ...own]);
+      const years = past.map((t) => Number(t.slice(0, 4)));
+      expect(years, subject.id).toEqual(years.toSorted((a, b) => b - a));
+    }
+  });
+
   it("alle Fächer (auch Entwürfe) sind gültig", () => {
     expect(loadAllContent().length).toBeGreaterThan(0);
   });

@@ -124,7 +124,7 @@ True/False und Multiple Choice ganz oder gar nicht, Kurzantworten anteilig nach 
 
 ```json
 [{
-  "id": "mock-2526", "title": "Mock exam 2025/26", "subtitle": "…", "minutes": 90,
+  "id": "mock-2526", "title": "2025/26 mock exam", "subtitle": "…", "minutes": 90,
   "parts": [
     { "title": "Part A – True/false questions", "instructions": "[2 points in total]",
       "sections": [{ "items": [{ "q": "tf-s01-03", "points": 0.25 }] }] },

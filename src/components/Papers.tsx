@@ -166,8 +166,6 @@ export function PaperList({ content }: { content: SubjectContent }) {
   const startExam = useApp((s) => s.startExam);
   const allExams = useApp((s) => s.exams);
   const hasCalc = content.questions.some((q) => q.type === "short" && q.results.length > 0);
-  // Reihenfolge wie angezeigt: erst Nachbauten von Altklausuren, dann neue Klausuren
-  const shown = [...papers.filter((p) => p.origin.kind === "altklausur"), ...papers.filter((p) => p.origin.kind !== "altklausur")];
   // Ansicht: ganze Klausuren oder alle Aufgaben einzeln als Tabelle (?view=tasks, damit „Zurück“ aus dem Üben hierher führt)
   const params = useSearchParams();
   const router = useRouter();
@@ -189,8 +187,8 @@ export function PaperList({ content }: { content: SubjectContent }) {
   // „Zurück“ aus dem Üben führt zur Karte der Klausur (#paper-<id>)
   const practiceHref = (paperId: string) => (ids: string[]) =>
     `/s/${subject.id}/practice?mode=papers&q=${ids.join(",")}&paper=${paperId}`;
-  const selOrder = shown.flatMap((p) => paperItems(p).map((i) => i.q)).filter((id, i, a) => a.indexOf(id) === i && sel.has(id));
-  const selPaper = shown.find((p) => paperItems(p).some((i) => i.q === selOrder[0]))?.id ?? "";
+  const selOrder = papers.flatMap((p) => paperItems(p).map((i) => i.q)).filter((id, i, a) => a.indexOf(id) === i && sel.has(id));
+  const selPaper = papers.find((p) => paperItems(p).some((i) => i.q === selOrder[0]))?.id ?? "";
   // aus der Fach-Übersicht oder aus dem Üben verlinkt (#paper-<id>): direkt zur Klausur scrollen
   useEffect(() => {
     const hash = window.location.hash.slice(1);
@@ -236,7 +234,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
 
       {view === "tasks" ? (
         <div className="mt-6">
-          <PaperTasks content={content} papers={shown} />
+          <PaperTasks content={content} papers={papers} />
         </div>
       ) : (
       <>
@@ -263,15 +261,14 @@ export function PaperList({ content }: { content: SubjectContent }) {
         if (!group.length) return null;
         return (
           <section key={kind} className="mt-10">
-            <h2 className="display text-2xl">{kind === "altklausur" ? "Past exams" : "New exams"}</h2>
+            <h2 className="display text-2xl">{kind === "altklausur" ? "Past exams" : "Concept mock exams"}</h2>
             <p className="mt-1 text-sm text-muted">
               {kind === "altklausur"
                 ? "Same structure, same questions and points as the original, in our own words."
-                : "Same format, new cases from the lecture material."}
+                : "Written for this app: same format, new cases from the lecture material."}
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4">
         {group.map((p) => {
-          const i = shown.indexOf(p);
           const done = allExams.filter((e) => e.subjectId === subject.id && e.paper === p.id);
           const best = done.reduce((b, e) => Math.max(b, examScore(e).score), 0);
           const parts = partPoints(p);
@@ -293,8 +290,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
             <div key={p.id} id={`paper-${p.id}`} className="card min-w-0 scroll-mt-24 p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="eyebrow">Exam {i + 1}</p>
-                  <h2 className="mt-1 text-lg font-semibold leading-snug">{p.title}</h2>
+                  <h2 className="text-lg font-semibold leading-snug">{p.title}</h2>
                   {p.origin.exam && (
                     <p className="mt-1 text-sm font-medium text-ink-2">Based on: {p.origin.exam}</p>
                   )}
