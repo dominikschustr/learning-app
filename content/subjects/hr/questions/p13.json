@@ -1,0 +1,292 @@
+[
+ {
+  "type": "short",
+  "id": "sa-p13-01",
+  "lecture": "h7",
+  "difficulty": 3,
+  "verb": "explain",
+  "topic": "Badly designed rewards, low morale and turnover",
+  "case": "maternity-clinic",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Exam Human Resource Management 2022/23 (handed out as a mock exam in 2025/26)",
+    "ref": "Question 1"
+   }
+  ],
+  "prompt": "Discuss the link between a badly designed reward system, staff morale and high turnover. Building on at least three theories (such as, but not exclusively, expectancy theory, agency theory, equity theory, organizational justice theory, signalling theory), provide five reasons that explain why an inadequate reward system may lead to low morale and high turnover. (10 points)",
+  "modelAnswer": "Chain: a bad reward system breaks the link between contribution and recognition → frustration, less effort, conflicts (low morale) → search for alternatives; the best leave first because they find something more easily → the remaining staff carry more work → morale falls further.\nFive reasons: 1) Expectancy theory (Vroom): if nurses do not see that effort leads to better performance and performance to a reward, or the reward has no value for them, motivation disappears. In the clinic the link was missing until the new system. 2) Equity theory (Adams): people compare their input and outcome with others – inside the clinic and in other hospitals. If the ratio is worse, they reduce effort, complain or leave. 3) Organizational justice: not only the amount counts (distributive justice) but also whether the procedure is consistent, transparent and open to participation (procedural justice) and whether people are treated with respect (interactional justice). 4) Agency theory: wrong incentives reward individual figures, e.g. number of patients, instead of care and cooperation; those who do good, invisible work feel punished. 5) Signalling theory: pay signals what the employer values. Low or arbitrary pay says “you are not important”, harms the employer brand and makes recruitment harder.\nLink to the case: the new system addressed all five – clear benchmarks, same bonus within a team, participation in meetings, team goals, a signal of appreciation. Caution: the case shows a correlation in one clinic; better communication may have contributed as well.",
+  "keyPoints": [
+   "Expectancy: no visible link between effort and reward",
+   "Equity: unfair comparison with others",
+   "Organizational justice: opaque or biased procedure",
+   "Agency: wrong behaviour rewarded",
+   "Signalling: pay signals lack of appreciation",
+   "Chain reward → morale → turnover",
+   "Reference to the clinic"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "flow",
+     "title": "The chain",
+     "items": [
+      {
+       "label": "Bad reward system",
+       "tone": "bad",
+       "points": [
+        "Contribution and recognition no longer fit together."
+       ]
+      },
+      {
+       "label": "Low morale",
+       "tone": "bad",
+       "points": [
+        "Frustration, less effort, conflicts."
+       ]
+      },
+      {
+       "label": "Turnover",
+       "tone": "bad",
+       "points": [
+        "The best leave first because they find alternatives more easily."
+       ]
+      },
+      {
+       "label": "Vicious circle",
+       "tone": "bad",
+       "points": [
+        "Those who stay carry more work: morale falls further."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "Five reasons, five theories",
+     "items": [
+      {
+       "label": "1 · Expectancy theory",
+       "tag": "no link",
+       "points": [
+        "Effort → performance → reward: if one link is missing or the reward has no value, motivation disappears. In the clinic the link between performance and pay was not visible."
+       ]
+      },
+      {
+       "label": "2 · Equity theory",
+       "tag": "unfair comparison",
+       "points": [
+        "People compare input and outcome with colleagues and other hospitals. If the ratio is worse, they reduce effort, complain or leave."
+       ]
+      },
+      {
+       "label": "3 · Organizational justice",
+       "tag": "unfair procedure",
+       "points": [
+        "Besides the amount, the procedure counts: consistent, transparent, with a say. An opaque system is felt to be unfair even if the pay is right."
+       ]
+      },
+      {
+       "label": "4 · Agency theory",
+       "tag": "wrong behaviour",
+       "points": [
+        "Wrong incentives reward what is easy to count, e.g. the number of patients, not care and cooperation. Who does good, invisible work feels punished."
+       ]
+      },
+      {
+       "label": "5 · Signalling theory",
+       "tag": "wrong signal",
+       "points": [
+        "Pay signals what the employer values. Low or arbitrary pay says “you are not important” and harms the employer brand."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "Check against the case",
+     "items": [
+      {
+       "label": "What the clinic changed",
+       "tone": "good",
+       "points": [
+        "Clear benchmarks (1), same bonus within the team (2), meetings and participation (3), team goals (4), visible appreciation (5)."
+       ]
+      },
+      {
+       "label": "Caution",
+       "tone": "warn",
+       "points": [
+        "One clinic, no comparison group: participation and communication may explain part of the success."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "A bad reward system hurts twice: it fails to motivate, and it tells people that their contribution does not count.",
+   "note": "Two points per reason: name the theory, explain the mechanism, link it to morale **and** turnover."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p13-02",
+  "lecture": "h7",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Team vs individual performance: pros and cons",
+  "case": "maternity-clinic",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Exam Human Resource Management 2022/23 (handed out as a mock exam in 2025/26)",
+    "ref": "Question 2"
+   }
+  ],
+  "prompt": "Given the case of Singapore’s Maternity Clinic and the successful implementation of a team system, outline three advantages of team performance in this hospital compared to individual performance and three disadvantages. (6 points)",
+  "modelAnswer": "Advantages: 1) It fits the work: a birth involves midwives, nurses, doctors and anaesthetists; the result can hardly be attributed to one person. 2) Cooperation and knowledge sharing: a common goal encourages handovers, help and learning, which matters for patient safety; individual bonuses would reward keeping information to oneself. 3) Morale and self-management: weekly reports and shared goals give responsibility and belonging; peer support replaces part of the control.\nDisadvantages: 1) Free riding: the bonus is the same for everyone, whoever contributes little benefits from the others; strong performers feel treated unfairly (equity theory). 2) Weaker line of sight: the further the reward is from one’s own effort, the weaker the incentive (expectancy theory); good individuals are not recognised. 3) Pressure and rivalry: group pressure on weaker or absent colleagues, competition between teams, and the temptation to optimise the benchmark at the expense of other wards or the patients.\nEvidence: a meta-analysis finds a positive but small relationship between collective pay and performance (Nyberg et al., 2020). Remedy: small teams, peer feedback, individual recognition in addition.",
+  "keyPoints": [
+   "Advantages: fits interdependent work, knowledge sharing, mutual support and fairness",
+   "Disadvantages: free riding, weaker line of sight, conflicts between or within teams",
+   "Each point linked to the hospital",
+   "Evidence: Nyberg et al. (2020)"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "Team performance in the clinic",
+     "items": [
+      {
+       "label": "Three advantages",
+       "tone": "good",
+       "pros": [
+        "**Fits the work:** a birth needs midwives, nurses, doctors and anaesthetists. The result cannot be attributed to one person.",
+        "**Cooperation:** a common goal encourages handovers, help and shared knowledge, which protects patients.",
+        "**Morale:** weekly reports and shared goals give responsibility and belonging."
+       ]
+      },
+      {
+       "label": "Three disadvantages",
+       "tone": "bad",
+       "cons": [
+        "**Free riding:** same bonus for all, so some rest on the work of others and strong performers feel treated unfairly (equity theory).",
+        "**Weak line of sight:** the further the reward from one’s own effort, the weaker the incentive (expectancy theory).",
+        "**Pressure and rivalry:** on weaker colleagues, between teams, and the temptation to polish the benchmark."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "How to soften the disadvantages",
+     "items": [
+      {
+       "label": "Small teams",
+       "points": [
+        "Contributions stay visible, free riding is noticed."
+       ]
+      },
+      {
+       "label": "Peer feedback",
+       "points": [
+        "Development talks and individual recognition besides the team bonus."
+       ]
+      },
+      {
+       "label": "Several benchmarks",
+       "points": [
+        "Quality and patient safety, not only quantity; one goal for the whole clinic."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "In a hospital the advantages prevail because the work is interdependent. Nyberg et al. (2020) also find a positive, though small, effect of collective pay.",
+   "note": "One point each: name it **and** relate it to the hospital."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p13-03",
+  "lecture": "h3",
+  "difficulty": 2,
+  "verb": "explain",
+  "topic": "Recruitment and selection after a change to team rewards",
+  "case": "maternity-clinic",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Exam Human Resource Management 2022/23 (handed out as a mock exam in 2025/26)",
+    "ref": "Question 3"
+   }
+  ],
+  "prompt": "After this evolution towards a team-based reward system, would you recommend any changes for the hospital’s recruitment and selection processes? (4 points)",
+  "modelAnswer": "Yes. HR practices must fit together: whoever pays for team performance must hire people who can and want to work in teams.\n1) Job analysis: keep the medical qualification as a precondition; add cooperation, communication, handling conflicts and reliability. 2) Recruitment: describe the team system and the bonus openly in ads and on the website. This attracts people who like it and lets others opt out (self-selection); use the low turnover and high morale as arguments. 3) Selection: structured behavioural questions (“Tell me about a conflict during a shift”), a simulation with a real team, e.g. a handover or an emergency; future colleagues give feedback with a common scoring sheet. A trial shift where the law allows it. 4) Guard against bias: “fits into our team” must mean shared values and cooperation, not similarity; otherwise teams become homogeneous. HR makes the final decision together with the team.\nAfterwards: induction with a mentor from the team and evaluation after six months.",
+  "keyPoints": [
+   "Yes: rewards and selection must fit together",
+   "Job analysis: add team competencies",
+   "Recruitment: communicate the team system (self-selection)",
+   "Selection: group exercise, structured behavioural questions, team involved",
+   "Beware of “cultural fit” as similarity"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "flow",
+     "title": "Yes: pay and selection must fit together",
+     "items": [
+      {
+       "label": "Job analysis",
+       "points": [
+        "Medical qualification stays the precondition. **New:** cooperation, communication, dealing with conflicts."
+       ]
+      },
+      {
+       "label": "Recruitment",
+       "points": [
+        "Describe the team system and bonus openly. Those who like it apply, others opt out. Good morale is an argument for the employer brand."
+       ]
+      },
+      {
+       "label": "Selection",
+       "points": [
+        "Structured questions on past behaviour, simulation of a handover or emergency with a real team, feedback from future colleagues on a common scoring sheet."
+       ]
+      },
+      {
+       "label": "Induction",
+       "points": [
+        "Mentor from the team; review after six months."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "Watch out",
+     "items": [
+      {
+       "label": "“Fits into our team”",
+       "tone": "warn",
+       "points": [
+        "Must mean shared values and cooperation, **not** similarity. Otherwise teams become homogeneous and bias returns."
+       ]
+      },
+      {
+       "label": "Who decides?",
+       "tone": "warn",
+       "points": [
+        "The team advises, HR and management decide: one standard for all teams."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Whoever pays for teamwork must also recruit and select for teamwork.",
+   "note": "Two well-justified changes in recruitment and two in selection are enough for 4 points."
+  }
+ }
+]

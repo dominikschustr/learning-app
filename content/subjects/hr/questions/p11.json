@@ -1,0 +1,360 @@
+[
+ {
+  "type": "short",
+  "id": "sa-p11-01",
+  "lecture": "h5",
+  "difficulty": 3,
+  "verb": "explain",
+  "topic": "Performance management against turnover",
+  "case": "tastee-max",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Exam Human Resource Management 2013/14",
+    "ref": "Part 1 – Question 1"
+   }
+  ],
+  "prompt": "Ronda thinks that introducing performance management may help reduce turnover at her restaurant. Develop a proposal for Ronda to present to her company on how to use this practice in this case. Make sure to provide enough support for her to convince Tastee Max’s board. (8 points)",
+  "modelAnswer": "Diagnosis: Tastee Max only has a punishment system. Warnings tell people what is wrong, but nobody sets goals, gives feedback or recognises good work, and rules are applied unevenly.\nBusiness case: the chain shows that 66.3% is possible under the same pay and brand, so the 122.7% is not “normal for the industry” but specific to this unit. With about 28 employees, 122.7% means roughly 34 leavers a year instead of about 19 at the chain average: some 15 avoidable replacements. Each one costs advertising, interviews, the four-hour orientation, two to three weeks of training and lower service quality in one of the most profitable restaurants.\nProposal: 1) Goals: development and communication first, accountability second. 2) Criteria: four or five observable behaviours (punctuality, service, hygiene, teamwork), explained at the start. 3) Rhythm: short talks after two weeks, 30, 60 and 90 days, because 25% leave during probation; afterwards ten minutes a month. 4) Consequences: recognition, preferred shifts, pay step after probation linked to the talks, path to crew trainer and shift supervisor; talk about causes before a warning. 5) Managers: assessed on turnover, completed talks and fairness (anonymous crew feedback); training against favouritism. 6) Pilot of six months at Jubilee Mall; measure turnover in the first 90 days, absences, warnings, customer satisfaction.\nLimits: performance management does not change the bus timetable or the pay; it needs supervisors’ time. Hence the pilot and a second measure.",
+  "keyPoints": [
+   "Diagnosis: today only discipline, no performance management",
+   "Business case with numbers: 122.7% vs 66.3% vs 120%",
+   "Cost of turnover: recruitment, training, quality, morale",
+   "Purposes: accountability, development, communication",
+   "Design: few observable criteria, short frequent feedback, recognition",
+   "Managers evaluated too (fairness, turnover)",
+   "Training against bias, pilot, indicators"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "1 · Business case for the board",
+     "intro": "Average of 25–30 employees assumed; costs per replacement to be added by the company.",
+     "items": [
+      {
+       "label": "It is not “normal”",
+       "tone": "warn",
+       "points": [
+        "Same pay, same brand: the chain has **66.3%**, this unit **122.7%**. The difference is home-made."
+       ]
+      },
+      {
+       "label": "It costs money",
+       "tone": "bad",
+       "points": [
+        "About 28 employees: 34 leavers a year instead of 19 at the chain average, i.e. some **15 avoidable replacements**.",
+        "Each costs advertising, interviews, orientation and 2–3 weeks of training."
+       ]
+      },
+      {
+       "label": "It hits a top unit",
+       "tone": "bad",
+       "points": [
+        "Constantly new crews mean slower service and lower quality in one of the most profitable restaurants."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "2 · What is missing today",
+     "items": [
+      {
+       "label": "Only punishment",
+       "tone": "bad",
+       "points": [
+        "Warnings tell people what is wrong. Nobody sets goals, gives feedback or recognises good work."
+       ]
+      },
+      {
+       "label": "Uneven rules",
+       "tone": "bad",
+       "points": [
+        "Favourites are spared, others written up: perceived injustice, a classic reason to leave (equity theory)."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "flow",
+     "title": "3 · Proposal",
+     "items": [
+      {
+       "label": "Purpose",
+       "points": [
+        "Development and communication first, accountability second."
+       ]
+      },
+      {
+       "label": "Clear criteria",
+       "points": [
+        "Four or five observable behaviours: punctuality, service, hygiene, teamwork. Explained on day one."
+       ]
+      },
+      {
+       "label": "Early, short talks",
+       "points": [
+        "After 2 weeks, 30, 60 and 90 days, because **25% leave during probation**. Then ten minutes a month."
+       ]
+      },
+      {
+       "label": "Positive consequences",
+       "points": [
+        "Recognition, choice of shifts, pay step after probation, path to crew trainer and shift supervisor. Before any warning: ask for the cause."
+       ]
+      },
+      {
+       "label": "Managers too",
+       "points": [
+        "Measured on turnover, talks held and fairness (anonymous crew feedback). Training against favouritism and bias."
+       ]
+      },
+      {
+       "label": "Pilot and measure",
+       "points": [
+        "Six months at Jubilee Mall: turnover in the first 90 days, absences, warnings, customer satisfaction. Then decide on the roll-out."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Performance management replaces pure punishment by clear expectations, feedback and prospects. The pilot keeps the risk for the board small.",
+   "note": "State the limits too: it does not change the bus timetable or the pay. That leads to question 2."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p11-02",
+  "lecture": "h1",
+  "difficulty": 3,
+  "verb": "explain",
+  "topic": "Alternative HR measure against turnover and “bad attitude”",
+  "case": "tastee-max",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Exam Human Resource Management 2013/14",
+    "ref": "Part 1 – Question 2"
+   }
+  ],
+  "prompt": "In addition, could you propose an alternative HR measure to solve the turnover and “bad attitude” problems? Provide support for your proposal as well. (6 points)",
+  "modelAnswer": "Recommended measure: scheduling that fits the employees’ lives, combined with a proper induction. Reason: the biggest named cause is the commute. 80% use the bus; on Sundays the last one leaves at 6:25 pm, so the shift plan itself produces “walking off the job” and warnings.\nConcretely: shift ends matched to the bus timetable (Sunday at 6:15 pm, closing by employees with a car), wishes and swaps via a simple app, plan two weeks ahead, car sharing or a shuttle shared with other shops in the mall, staff meetings not on Sunday at 9 am but before a shift and paid. Orientation several times a week, paid, with a buddy for the first two weeks.\n“Bad attitude” is mostly a symptom: people who are punished for a bus timetable and see favourites spared feel treated unfairly and talk back. Work conditions, rules and supervision are hygiene factors (Herzberg): if they are poor, dissatisfaction follows, whatever the pay.\nSupport: hardly any cost, immediate effect, fits the golden rule of the company. Success: share of late arrivals, warnings, turnover in the first 90 days.\nAlternatives: leadership training and replacement of abusive supervisors; better selection with a realistic job preview and candidates who live near the mall; higher pay (expensive, pay is already in line with the market and not named as a cause).",
+  "keyPoints": [
+   "One measure chosen and justified by causes in the case",
+   "Link to commuting, scheduling, induction or leadership",
+   "“Bad attitude” read as a symptom of rules and leadership",
+   "Theory: psychological contract, Herzberg, commitment instead of control",
+   "Cost and feasibility",
+   "Indicator of success"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "flow",
+     "title": "Recommendation: shifts that fit the bus, plus a real induction",
+     "items": [
+      {
+       "label": "The cause",
+       "tone": "bad",
+       "points": [
+        "80% depend on the bus. On Sundays the last one leaves at **6:25 pm**. The shift plan itself produces early leaving, warnings and dismissals."
+       ]
+      },
+      {
+       "label": "The measure",
+       "points": [
+        "Shift ends matched to the timetable, plan two weeks ahead, easy swaps, closing by employees with a car, shuttle shared with other shops.",
+        "Paid orientation several times a week and a buddy for two weeks instead of “sink or swim”."
+       ]
+      },
+      {
+       "label": "The effect",
+       "tone": "good",
+       "points": [
+        "Fewer absences and warnings, less conflict, fewer people leaving in the first 90 days."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "Why this also helps against the “bad attitude”",
+     "items": [
+      {
+       "label": "It is a symptom",
+       "points": [
+        "Who is punished for a bus timetable and sees favourites spared feels treated unfairly and talks back."
+       ]
+      },
+      {
+       "label": "Herzberg",
+       "points": [
+        "Work conditions, rules and supervision are hygiene factors. If they are poor, people are dissatisfied, whatever else is offered."
+       ]
+      },
+      {
+       "label": "Control → commitment",
+       "points": [
+        "Four warnings and out is pure control. Respect and reliability fit the company’s golden rule better."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "Alternatives compared",
+     "items": [
+      {
+       "label": "Leadership training",
+       "tag": "good addition",
+       "tone": "good",
+       "points": [
+        "Tackles favouritism and threats. Useful addition, works more slowly."
+       ]
+      },
+      {
+       "label": "Better selection",
+       "tag": "partly",
+       "tone": "warn",
+       "points": [
+        "Realistic job preview, candidates living nearby. Helps with new hires, not with the current crew."
+       ]
+      },
+      {
+       "label": "Higher pay",
+       "tag": "not first choice",
+       "tone": "bad",
+       "points": [
+        "Expensive; pay matches the market and is not named as a cause."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Change the schedule before you change the people: it removes the most frequent cause at almost no cost.",
+   "note": "Other measures are equally valid if they start from a cause named in the case and include a business case."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p11-03",
+  "lecture": "h2",
+  "difficulty": 3,
+  "verb": "explain",
+  "topic": "Essay: HR and employee well-being",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Exam Human Resource Management 2013/14",
+    "ref": "Part 2 – Essay"
+   }
+  ],
+  "prompt": "Discuss the following statements in a critical manner, drawing upon relevant theories and studies discussed in class: “There is nothing HR can do to influence employee well-being. Furthermore, health is an individual issue that the firm should not try to manage.” (6 points)",
+  "modelAnswer": "Statement 1 is wrong. HR decides on workload, working time, job security, pay systems, leadership and recognition – all of them influence well-being. Example: performance-related pay can create uncertainty, overwork and stress up to burnout (Sayre et al., 2026; Dahl & Pierce, 2020: more use of medication after its introduction); clear rules, smoother income and more security reduce this. Ranking systems create competition and pressure (Cappelli & Tavis, 2016).\nStatement 2 is half true. Lifestyle and medical data are private; a firm that monitors sleep or weight oversteps a limit. But much illness arises at work. Sustainable HRM (Ehnert et al., 2016) demands attention to side effects on people; whoever ignores them commits a “sin of omission”, whoever causes them through overload a “sin of commission” (Brewster & Brookes, 2024). There is also a legal duty of care and a business case: absence, turnover, productivity, employer brand.\nConclusion: HR cannot guarantee well-being, but it shapes the conditions. The firm should manage work, not people’s private lives: prevention in job design first, voluntary offers second. A yoga class does not repair a 60-hour week.",
+  "keyPoints": [
+   "Both statements separated and rejected with nuance",
+   "HR practices influence well-being: workload, pay, leadership, job security",
+   "Evidence: performance pay and stress/burnout",
+   "Sustainable HRM: social dimension, side effects",
+   "Business reasons: absence, turnover, reputation",
+   "True core: privacy, individual responsibility",
+   "Conclusion: shape work conditions, do not control private life"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "Two statements, two verdicts",
+     "items": [
+      {
+       "label": "“HR can do nothing”",
+       "tag": "wrong",
+       "tone": "bad",
+       "points": [
+        "HR decides on workload, working time, job security, pay, leadership and recognition. All of them affect well-being."
+       ]
+      },
+      {
+       "label": "“Health is private”",
+       "tag": "half true",
+       "tone": "warn",
+       "points": [
+        "Lifestyle and medical data **are** private.",
+        "But much illness arises at work, and there the firm is responsible."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "Evidence and theory",
+     "items": [
+      {
+       "label": "Performance pay",
+       "points": [
+        "Uncertain income → insecurity → overwork → stress and burnout (Sayre et al., 2026). Clear rules and smoother pay reduce the effect: HR can influence it in both directions."
+       ]
+      },
+      {
+       "label": "Ranking systems",
+       "points": [
+        "Competition and pressure; one reason why firms drop them (Cappelli & Tavis, 2016)."
+       ]
+      },
+      {
+       "label": "Sustainable HRM",
+       "points": [
+        "Looks at side effects on people, not only at profit (Ehnert et al., 2016)."
+       ]
+      },
+      {
+       "label": "Commission and omission",
+       "points": [
+        "Causing harm through overload, or failing to prevent it: both are failures of HR (Brewster & Brookes, 2024)."
+       ]
+      },
+      {
+       "label": "Business case",
+       "points": [
+        "Absence, turnover, productivity and employer brand."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "Where is the line?",
+     "items": [
+      {
+       "label": "The firm’s task",
+       "tone": "good",
+       "points": [
+        "Realistic workload, rest periods, fair pay, trained managers, safe workplace."
+       ]
+      },
+      {
+       "label": "Voluntary offer",
+       "tone": "warn",
+       "points": [
+        "Counselling, sport, check-ups: without pressure and without data going to the manager."
+       ]
+      },
+      {
+       "label": "Off limits",
+       "tone": "bad",
+       "points": [
+        "Monitoring sleep, weight or private life."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "HR cannot guarantee well-being, but it shapes the conditions. Manage the work, not the private life: a yoga class does not repair a 60-hour week.",
+   "note": "Take the statements apart one by one and concede the true core of the second; a flat “wrong” is not a critical discussion."
+  }
+ }
+]
