@@ -41,7 +41,8 @@ function readDir<T>(dir: string, schema: z.ZodType<T>): T[] {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
+    // „p11 2.json“ sind Kopien, die iCloud anlegt – sonst stünde jede Klausur doppelt in der App
+    .filter((f) => f.endsWith(".json") && !/ \d+\.json$/.test(f))
     .sort()
     .flatMap((f) => {
       const file = path.join(dir, f);

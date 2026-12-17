@@ -24,6 +24,17 @@ describe("Content", () => {
         expect(JSON.stringify({ ...item, outline: undefined }).includes("**"), item.id).toBe(false);
   });
 
+  it("keine Klausur steht doppelt in der App: zwei Klausuren teilen höchstens ein Drittel ihrer Fragen", () => {
+    for (const { subject, papers } of loadAllContent()) {
+      const sets = papers.map((p) => ({ title: p.title, ids: new Set(paperItems(p).map((i) => i.q)) }));
+      for (const [i, a] of sets.entries())
+        for (const b of sets.slice(i + 1)) {
+          const shared = [...a.ids].filter((id) => b.ids.has(id)).length;
+          expect(shared / Math.min(a.ids.size, b.ids.size), `${subject.id}: ${a.title} / ${b.title}`).toBeLessThan(1 / 3);
+        }
+    }
+  });
+
   it("alle Fächer (auch Entwürfe) sind gültig", () => {
     expect(loadAllContent().length).toBeGreaterThan(0);
   });

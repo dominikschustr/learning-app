@@ -121,7 +121,8 @@
   "correct": [
    "d"
   ],
-  "explanation": "In plain words: the capital market line (CML) shows the best possible mixes of the safe asset and the market portfolio, plotted as return against VOLATILITY. Its slope = extra return per unit of volatility = (market return − risk-free rate) / market volatility = (10% − 2%) / 16% = 0.5. This is the market's Sharpe ratio. Don't mix it up with the SML, which plots return against BETA and has slope 8% (the market risk premium). Remember: CML slope = Sharpe ratio of the market."
+  "explanation": "In plain words: the capital market line (CML) shows the best possible mixes of the safe asset and the market portfolio, plotted as return against VOLATILITY. Its slope = extra return per unit of volatility = (market return − risk-free rate) / market volatility = (10% − 2%) / 16% = 0.5. This is the market's Sharpe ratio. Don't mix it up with the SML, which plots return against BETA and has slope 8% (the market risk premium). Remember: CML slope = Sharpe ratio of the market.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1583,7 +1584,8 @@
   "correct": [
    "b"
   ],
-  "explanation": "In plain words: systematic risk is the risk that is still there when you hold the whole market; idiosyncratic risk is the part that disappears through diversification. Here the market consists of just these two stocks, 50/50, and they always move exactly together (ρ = +1). So the market moves exactly like each stock – it also has 25% volatility. Diversifying removes nothing: all of the stocks' risk is systematic, and each stock has a beta of 1. Compare the mirror case ρ = −1: then the stocks cancel out, the market has no risk at all, and all risk is idiosyncratic. Remember: systematic risk = the risk the market portfolio still has."
+  "explanation": "In plain words: systematic risk is the risk that is still there when you hold the whole market; idiosyncratic risk is the part that disappears through diversification. Here the market consists of just these two stocks, 50/50, and they always move exactly together (ρ = +1). So the market moves exactly like each stock – it also has 25% volatility. Diversifying removes nothing: all of the stocks' risk is systematic, and each stock has a beta of 1. Compare the mirror case ρ = −1: then the stocks cancel out, the market has no risk at all, and all risk is idiosyncratic. Remember: systematic risk = the risk the market portfolio still has.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1630,7 +1632,8 @@
   "correct": [
    "d"
   ],
-  "explanation": "In plain words: diversification works because stocks do not always move together – one stock's bad day is partly offset by another's good day. That only lowers RISK, never the expected return, which is always the weighted average of the stocks' expected returns. And it only works if the correlation is below +1: if two stocks always move exactly together, combining them changes nothing, and the portfolio's volatility is just the weighted average. An efficient portfolio is one that cannot be beaten – no other portfolio gives more return for the same risk. Remember: correlation below +1 → diversification; correlation +1 → no benefit."
+  "explanation": "In plain words: diversification works because stocks do not always move together – one stock's bad day is partly offset by another's good day. That only lowers RISK, never the expected return, which is always the weighted average of the stocks' expected returns. And it only works if the correlation is below +1: if two stocks always move exactly together, combining them changes nothing, and the portfolio's volatility is just the weighted average. An efficient portfolio is one that cannot be beaten – no other portfolio gives more return for the same risk. Remember: correlation below +1 → diversification; correlation +1 → no benefit.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1682,7 +1685,8 @@
   "correct": [
    "a"
   ],
-  "explanation": "In plain words: when you combine the best risky portfolio with the safe asset, return and risk grow in a straight line with the share x you put into the risky part. Expected return = r_f + x × (E[R_T] − r_f); volatility = x × σ_T. Investing 125% means borrowing 25% at the risk-free rate – that is the same as holding −25% of the risk-free asset (short selling it). Here: 3% + 1.25 × 8% = 13.0% and 1.25 × 18% = 22.5%. Remember: leverage raises return and risk by the same factor."
+  "explanation": "In plain words: when you combine the best risky portfolio with the safe asset, return and risk grow in a straight line with the share x you put into the risky part. Expected return = r_f + x × (E[R_T] − r_f); volatility = x × σ_T. Investing 125% means borrowing 25% at the risk-free rate – that is the same as holding −25% of the risk-free asset (short selling it). Here: 3% + 1.25 × 8% = 13.0% and 1.25 × 18% = 22.5%. Remember: leverage raises return and risk by the same factor.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1744,7 +1748,8 @@
   "correct": [
    "c"
   ],
-  "explanation": "In plain words: the CAPM says required return = risk-free rate + beta × market risk premium. Careful – this time you are given the market RETURN (8.5%), not the premium. So first compute the premium: 8.5% − 2.5% = 6%. Then: 2.5% + 0.8 × 6% = 2.5% + 4.8% = 7.3%. A beta below 1 means the stock moves less than the market, so it needs to earn less than the market's 8.5%. Remember: if you are given the market return, subtract r_f first; if you are given the premium, use it directly."
+  "explanation": "In plain words: the CAPM says required return = risk-free rate + beta × market risk premium. Careful – this time you are given the market RETURN (8.5%), not the premium. So first compute the premium: 8.5% − 2.5% = 6%. Then: 2.5% + 0.8 × 6% = 2.5% + 4.8% = 7.3%. A beta below 1 means the stock moves less than the market, so it needs to earn less than the market's 8.5%. Remember: if you are given the market return, subtract r_f first; if you are given the premium, use it directly.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1791,7 +1796,8 @@
   "correct": [
    "d"
   ],
-  "explanation": "In plain words: the CAPM rests on three assumptions. (1) Trading is frictionless: competitive prices, no taxes or transaction costs, borrowing and lending at the risk-free rate. (2) Investors care only about expected return and volatility and hold efficient portfolios. (3) Everyone agrees on expected returns, volatilities and correlations. Then all investors hold the same best portfolio – the market. Any preference that has nothing to do with return and risk (home bias, ethical exclusions …) breaks the second assumption. Remember: CAPM investors choose ONLY by return and risk."
+  "explanation": "In plain words: the CAPM rests on three assumptions. (1) Trading is frictionless: competitive prices, no taxes or transaction costs, borrowing and lending at the risk-free rate. (2) Investors care only about expected return and volatility and hold efficient portfolios. (3) Everyone agrees on expected returns, volatilities and correlations. Then all investors hold the same best portfolio – the market. Any preference that has nothing to do with return and risk (home bias, ethical exclusions …) breaks the second assumption. Remember: CAPM investors choose ONLY by return and risk.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1843,7 +1849,8 @@
   "correct": [
    "b"
   ],
-  "explanation": "In plain words: the CAPM needs the EXPECTED market risk premium – what investors expect to earn on average for bearing market risk. A few years of actual returns can be far from that, because stock returns swing a lot. The precision of an average is roughly volatility / √(number of years): 20% / √5 ≈ 9%. So '14%' could just as well be 5% or 23%. Use a long history (decades) or a forward-looking (fundamental) approach. Remember: don't confuse what happened in a few years with what investors expect."
+  "explanation": "In plain words: the CAPM needs the EXPECTED market risk premium – what investors expect to earn on average for bearing market risk. A few years of actual returns can be far from that, because stock returns swing a lot. The precision of an average is roughly volatility / √(number of years): 20% / √5 ≈ 9%. So '14%' could just as well be 5% or 23%. Use a long history (decades) or a forward-looking (fundamental) approach. Remember: don't confuse what happened in a few years with what investors expect.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1890,7 +1897,8 @@
   "correct": [
    "b"
   ],
-  "explanation": "In plain words: only market risk (beta) is rewarded. Beta = correlation with the market × (stock volatility / market volatility) = ρ × 12% / 15% = 0.8ρ. A correlation can never be larger than 1, so this beta is at most 0.8 – whatever the correlation. With beta ≤ 0.8, the CAPM cost of equity is at most 2% + 0.8 × (8% − 2%) = 6.8%, clearly below 8%. Careful: the trick only works in this direction. A stock MORE volatile than the market can have a beta above or below 1, depending on the correlation. Remember: beta ≤ σ_stock / σ_market."
+  "explanation": "In plain words: only market risk (beta) is rewarded. Beta = correlation with the market × (stock volatility / market volatility) = ρ × 12% / 15% = 0.8ρ. A correlation can never be larger than 1, so this beta is at most 0.8 – whatever the correlation. With beta ≤ 0.8, the CAPM cost of equity is at most 2% + 0.8 × (8% − 2%) = 6.8%, clearly below 8%. Careful: the trick only works in this direction. A stock MORE volatile than the market can have a beta above or below 1, depending on the correlation. Remember: beta ≤ σ_stock / σ_market.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1947,7 +1955,8 @@
   "correct": [
    "b"
   ],
-  "explanation": "In plain words: the WACC is the average cost of all the firm's money, weighted by market values. Total value = 450 + 150 = 600, so 75% equity and 25% debt. Interest is tax-deductible, so debt really costs 6% × (1 − 0.25) = 4.5%. WACC = 0.75 × 11% + 0.25 × 4.5% = 8.25% + 1.125% = 9.375%. Remember: WACC = E/V × r_E + D/V × r_D × (1 − tax rate)."
+  "explanation": "In plain words: the WACC is the average cost of all the firm's money, weighted by market values. Total value = 450 + 150 = 600, so 75% equity and 25% debt. Interest is tax-deductible, so debt really costs 6% × (1 − 0.25) = 4.5%. WACC = 0.75 × 11% + 0.25 × 4.5% = 8.25% + 1.125% = 9.375%. Remember: WACC = E/V × r_E + D/V × r_D × (1 − tax rate).",
+  "extra": true
  },
  {
   "type": "mc",
@@ -1999,7 +2008,8 @@
   "correct": [
    "a"
   ],
-  "explanation": "In plain words: borrowing makes shareholders' position riskier – the same business risk now sits on a smaller equity cushion – so they demand more. MM Proposition II: r_E = r_U + D/E × (r_U − r_D) = 9% + 0.6 × (9% − 5%) = 9% + 2.4% = 11.4%. In a perfect market (no taxes), the overall WACC does not change: with D/V = 0.375 and E/V = 0.625, WACC = 0.625 × 11.4% + 0.375 × 5% = 9%. Remember: the premium is D/E times the GAP between r_U and r_D, and the WACC stays at r_U."
+  "explanation": "In plain words: borrowing makes shareholders' position riskier – the same business risk now sits on a smaller equity cushion – so they demand more. MM Proposition II: r_E = r_U + D/E × (r_U − r_D) = 9% + 0.6 × (9% − 5%) = 9% + 2.4% = 11.4%. In a perfect market (no taxes), the overall WACC does not change: with D/V = 0.375 and E/V = 0.625, WACC = 0.625 × 11.4% + 0.375 × 5% = 9%. Remember: the premium is D/E times the GAP between r_U and r_D, and the WACC stays at r_U.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -2056,7 +2066,8 @@
   "correct": [
    "a"
   ],
-  "explanation": "In plain words: interest is deducted before taxes are calculated, so a firm with debt pays less tax. Each year Rheinwerk saves 30% × (5% × 200) = EUR 3 million – the interest tax shield. With permanent debt this saving goes on forever, and it is about as safe as the interest payments, so we discount it at the debt rate: PV = 3 / 0.05 = EUR 60 million. Shortcut for permanent debt: PV(tax shield) = τ × D = 0.3 × 200 = 60. So V_L = V_U + 60. Remember: debt adds value only through the taxes it saves."
+  "explanation": "In plain words: interest is deducted before taxes are calculated, so a firm with debt pays less tax. Each year Rheinwerk saves 30% × (5% × 200) = EUR 3 million – the interest tax shield. With permanent debt this saving goes on forever, and it is about as safe as the interest payments, so we discount it at the debt rate: PV = 3 / 0.05 = EUR 60 million. Shortcut for permanent debt: PV(tax shield) = τ × D = 0.3 × 200 = 60. So V_L = V_U + 60. Remember: debt adds value only through the taxes it saves.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -2108,7 +2119,8 @@
   "correct": [
    "a"
   ],
-  "explanation": "In plain words: before the buyback the firm is worth 10m × EUR 50 = EUR 500 million, including EUR 50 million of cash. It spends the cash to buy 50 / 50 = 1 million shares at the fair price. Afterwards: EUR 450 million of equity for 9 million shares = EUR 50 per share – unchanged. Compare the dividend: every shareholder gets EUR 5 in cash and the share falls to EUR 45, so wealth is also unchanged. In a perfect market, a buyback and a dividend leave shareholders equally well off. Remember: buyback at a fair price → share price unchanged; dividend → price falls by the dividend."
+  "explanation": "In plain words: before the buyback the firm is worth 10m × EUR 50 = EUR 500 million, including EUR 50 million of cash. It spends the cash to buy 50 / 50 = 1 million shares at the fair price. Afterwards: EUR 450 million of equity for 9 million shares = EUR 50 per share – unchanged. Compare the dividend: every shareholder gets EUR 5 in cash and the share falls to EUR 45, so wealth is also unchanged. In a perfect market, a buyback and a dividend leave shareholders equally well off. Remember: buyback at a fair price → share price unchanged; dividend → price falls by the dividend.",
+  "extra": true
  },
  {
   "type": "mc",
@@ -2165,6 +2177,7 @@
   "correct": [
    "b"
   ],
-  "explanation": "In plain words: when you sell a put, you promise to BUY the share at the strike price (EUR 40) if the buyer wants to sell. The worst case is that the share becomes worthless: you pay EUR 40 for something worth nothing. Payoff = −max(40 − S; 0) = −40. But you received a EUR 3 premium at the start, so the total loss is 40 − 3 = EUR 37. Compare: a short CALL has an unlimited loss, because a share price has no upper limit. Remember: short put → loss at most strike − premium; short call → unlimited loss."
+  "explanation": "In plain words: when you sell a put, you promise to BUY the share at the strike price (EUR 40) if the buyer wants to sell. The worst case is that the share becomes worthless: you pay EUR 40 for something worth nothing. Payoff = −max(40 − S; 0) = −40. But you received a EUR 3 premium at the start, so the total loss is 40 − 3 = EUR 37. Compare: a short CALL has an unlimited loss, because a share price has no upper limit. Remember: short put → loss at most strike − premium; short call → unlimited loss.",
+  "extra": true
  }
 ]
