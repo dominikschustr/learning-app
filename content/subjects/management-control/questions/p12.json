@@ -1,0 +1,901 @@
+[
+ {
+  "type": "short",
+  "id": "sa-p12-01",
+  "lecture": "s1a",
+  "difficulty": 3,
+  "topic": "Analysing a management control system",
+  "case": "oppenburg",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 1 – Question 1"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Analyze the current management control system implemented at Oppenburg & Cie. How do the current controls address the control problems? How do the current controls help translate the novel strategy into practice, and where do they fall short? (5 points)",
+  "modelAnswer": "Control problems: do people know what to do (direction), do they want to (motivation), can they (personal limitations)?\nCurrent controls: 1) Results controls: commissions motivate people to sell, but give the wrong direction – product sales instead of long-term relationships. They explain the mis-selling and become more expensive every year. 2) Action controls: restricted data access and separation of duties protect against fraud by tellers and lower-level managers, but not by branch managers; hence the data theft. 3) Centralisation: prevents wrong decisions but leaves branch managers without room to adapt to new local customers. 4) Personnel and cultural controls (selection, training, shared values) are practically missing.\nFit with the strategy: growth in loans and advice is supported in the short term because commissions reward sales. Trust, individual advice, new customer groups and long-term relationships are not measured, not rewarded and partly punished. So the system addresses motivation, but in the wrong direction.",
+  "keyPoints": [
+   "Control problems: lack of direction, lack of motivation, personal limitations",
+   "Results controls: commissions",
+   "Action controls: restricted data access, separation of duties, centralisation",
+   "Personnel/cultural controls almost missing",
+   "Contradiction: commission rewards volume, strategy needs trust",
+   "Centralisation slows the change"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "rows",
+     "title": "The three control problems",
+     "items": [
+      {
+       "label": "Lack of direction",
+       "tone": "bad",
+       "points": [
+        "Do employees know what is expected? Only “sell products”; the new strategy has not been translated."
+       ]
+      },
+      {
+       "label": "Lack of motivation",
+       "tone": "warn",
+       "points": [
+        "Do they want to? Yes, but for the commission, not for the customer."
+       ]
+      },
+      {
+       "label": "Personal limitations",
+       "tone": "bad",
+       "points": [
+        "Can they? No training for new customer groups; mistakes in advice."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "What the current controls achieve",
+     "items": [
+      {
+       "label": "Results controls: commissions",
+       "pros": [
+        "Strong incentive to sell"
+       ],
+       "cons": [
+        "Reward volume, not suitable advice → **mis-selling**",
+        "More expensive every year"
+       ]
+      },
+      {
+       "label": "Action controls: data access, separation of duties",
+       "pros": [
+        "Protect against fraud in loan payouts"
+       ],
+       "cons": [
+        "Do not cover branch managers → **data theft**"
+       ]
+      },
+      {
+       "label": "Centralisation",
+       "pros": [
+        "Uniform decisions, low risk of going it alone"
+       ],
+       "cons": [
+        "No room to respond to local clients; slow; managers leave"
+       ]
+      },
+      {
+       "label": "Personnel and culture",
+       "cons": [
+        "Practically missing: selection, training, values"
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "Does this fit the new strategy?",
+     "items": [
+      {
+       "label": "More loans and advice",
+       "tag": "partly",
+       "tone": "warn",
+       "points": [
+        "Supported in the short term: commissions push sales."
+       ]
+      },
+      {
+       "label": "Trust, long-term relationships",
+       "tag": "no",
+       "tone": "bad",
+       "points": [
+        "Not measured, not rewarded."
+       ]
+      },
+      {
+       "label": "New customer groups",
+       "tag": "no",
+       "tone": "bad",
+       "points": [
+        "Less wealthy clients bring less commission, so they are neglected."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "The system motivates, but in the wrong direction: it pays for sales, while the strategy needs trust."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-02",
+  "lecture": "s1a",
+  "difficulty": 3,
+  "topic": "Improving results, action and personnel controls",
+  "case": "oppenburg",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 1 – Question 2"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Help Maximilian Oppenburg in improving the management control system. Focus on (i) how the results controls should be adapted to reflect the strategy better, (ii) how and which types of action controls could reduce some of the control problems, and (iii) how personnel or cultural controls could reduce some of the control problems and how they could be implemented or strengthened. (5 points)",
+  "modelAnswer": "(i) Results controls: replace pure sales commissions by a balanced set: new SME and private clients, customer satisfaction, share of clients after three years, complaints, quality of advice (sample checks). Lower variable share, paid partly later and reclaimable in the case of mis-selling; part of it at branch level.\n(ii) Action controls: behavioural constraints – access to client data by role, exports only with a second approval, logging also for managers. Preaction review – approval of complex products and large loans. Action accountability – documented suitability check for each sale, random checks, clear sanctions.\n(iii) Personnel and cultural controls: selection for integrity and customer orientation; training in advice for SMEs and in ethics; code of conduct with examples; team bonuses; a whistle-blowing channel; tone at the top – the owner family lives the values and does not celebrate sales records achieved through bad advice.",
+  "keyPoints": [
+   "Results: non-financial indicators, long-term and team-based, clawback",
+   "Action: behavioural constraints, preaction review, action accountability",
+   "Personnel/culture: selection, training, code of conduct, tone at the top",
+   "Each measure linked to a problem in the case"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "(i) Results controls: pay for what the strategy wants",
+     "items": [
+      {
+       "label": "New indicators",
+       "points": [
+        "New SME and private clients, satisfaction, clients still with us after three years, complaints, quality of advice."
+       ]
+      },
+      {
+       "label": "New bonus rules",
+       "points": [
+        "Lower variable share, partly deferred, reclaimed in case of mis-selling, partly per branch."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "(ii) Action controls: make wrong actions harder",
+     "items": [
+      {
+       "label": "Behavioural constraints",
+       "tag": "against data theft",
+       "points": [
+        "Data access by role, export only with a second approval, logging **for managers too**."
+       ]
+      },
+      {
+       "label": "Preaction review",
+       "tag": "against risk",
+       "points": [
+        "Approval before complex products or large loans."
+       ]
+      },
+      {
+       "label": "Action accountability",
+       "tag": "against mis-selling",
+       "points": [
+        "Documented suitability check, random checks, known sanctions."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "(iii) Personnel and cultural controls: make right actions natural",
+     "items": [
+      {
+       "label": "Selection",
+       "points": [
+        "Integrity and customer orientation as criteria, not only sales success."
+       ]
+      },
+      {
+       "label": "Training",
+       "points": [
+        "Advice for new customer groups, ethics with real cases."
+       ]
+      },
+      {
+       "label": "Culture",
+       "points": [
+        "Code of conduct, team bonuses, whistle-blowing channel."
+       ]
+      },
+      {
+       "label": "Tone at the top",
+       "points": [
+        "The owner family lives the values and does not celebrate records achieved through bad advice."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "The three types complement each other: results set the direction, action controls set limits, culture works where nobody is watching.",
+   "note": "Every proposal should name the problem in the case that it solves."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-03",
+  "lecture": "s1b",
+  "difficulty": 2,
+  "topic": "Changing the organisational architecture",
+  "case": "oppenburg",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 1 – Question 3"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Do you see any way for Maximilian Oppenburg to alter the organizational architecture to address the control problems and better implement the new strategy into practice? (2 points)",
+  "modelAnswer": "Yes: decentralise. Branch managers know the local clients and firms; they should decide on hiring, local offers, smaller loans and marketing. Branches become profit centres with clear targets. Decision rights, performance measurement and rewards must change together: whoever decides more must be accountable for more (controllability principle). Risk, compliance, data protection and product approval stay central because of the fraud cases. Start with pilot branches and an SME team.",
+  "keyPoints": [
+   "Decentralise decision rights to branches",
+   "Branches as profit centres within limits",
+   "Evaluation and incentives adapted at the same time (controllability)",
+   "Keep risk and compliance central"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "Who decides what in future?",
+     "items": [
+      {
+       "label": "Branches",
+       "tone": "good",
+       "points": [
+        "Hiring, local offers, smaller loans, marketing.",
+        "Managed as **profit centres** with their own targets."
+       ]
+      },
+      {
+       "label": "Headquarters",
+       "tone": "warn",
+       "points": [
+        "Risk, compliance, data protection, product approval: after the fraud cases these stay central."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "flow",
+     "title": "Three things must change together",
+     "items": [
+      {
+       "label": "Decision rights",
+       "points": [
+        "More power for branch managers."
+       ]
+      },
+      {
+       "label": "Performance measurement",
+       "points": [
+        "Measure exactly what they can now influence (controllability)."
+       ]
+      },
+      {
+       "label": "Rewards",
+       "points": [
+        "Bonus linked to these measures, including quality."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Decentralise sales, centralise risk. Giving freedom without new measurement would only increase the problems."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-04",
+  "lecture": "s78",
+  "difficulty": 2,
+  "topic": "When is budgetary slack unethical?",
+  "case": "feelgood",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 2 – Question 1"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Which factors need to be considered when analyzing whether slack creation is unethical in general? (3 points)",
+  "modelAnswer": "Slack means deliberately understating revenues or overstating costs to make a budget easier to reach. Whether this is unethical depends on: 1) Intention: own bonus, or protection against real uncertainty? 2) Transparency: is the buffer disclosed, or is the superior deceived? 3) Consequences: who gains, who loses (shareholders, other branches, employees)? 4) Rules and customs: is a buffer expected and negotiated in this company, or forbidden by a code? 5) Fairness of the system: are targets unrealistic or factors uncontrollable? 6) Size: a small safety margin differs from a massive distortion.",
+  "keyPoints": [
+   "Intention / motive",
+   "Transparency: does the superior know?",
+   "Consequences for others",
+   "Norms and process: participation, how targets are used",
+   "Size of the slack"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "rows",
+     "title": "Checklist",
+     "intro": "Slack = deliberately understating revenues or overstating costs so that the budget is easier to reach.",
+     "items": [
+      {
+       "label": "Intention",
+       "points": [
+        "Own bonus, or protection against real uncertainty?"
+       ]
+      },
+      {
+       "label": "Transparency",
+       "tag": "most important",
+       "tone": "warn",
+       "points": [
+        "Is the buffer disclosed, or is the superior deceived?"
+       ]
+      },
+      {
+       "label": "Consequences",
+       "points": [
+        "Who gains, who loses? Shareholders, other branches, staff."
+       ]
+      },
+      {
+       "label": "Rules and customs",
+       "points": [
+        "Is a buffer expected and negotiated, or forbidden by a code?"
+       ]
+      },
+      {
+       "label": "Fairness of the system",
+       "points": [
+        "Unrealistic targets, uncontrollable factors?"
+       ]
+      },
+      {
+       "label": "Size",
+       "points": [
+        "Safety margin or massive distortion?"
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "No single factor decides. Hidden slack for personal gain is clearly unethical; an open buffer for real uncertainty is not."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-05",
+  "lecture": "s78",
+  "difficulty": 3,
+  "topic": "Feelgood Fashion: ethical assessment of slack",
+  "case": "feelgood",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 2 – Question 2"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Analyze the employees’ behavior of understating revenues and overstating costs from an ethical point of view for the fast-fashion case. Can the slack creation by Mr. Braun be considered unethical? How would you evaluate the slack creation by Mr. Braun from a utilitarian point of view; is it justified? (5 points)",
+  "modelAnswer": "Size: own estimate 2.8 − 2.2 = €0.6 million gross profit; reported 2.5 − 2.4 = €0.1 million. Braun hides €0.5 million.\nDuty-based view: he knowingly gives false information to headquarters. That violates honesty and contradicts his own wish for an open relationship. Mitigating: he does not act for himself alone but for his staff, after years of unfair-seeming evaluations.\nUtilitarian view: an action is right if it produces the greatest total benefit. Benefits: higher morale, less bullying and theft, perhaps more effort in Austria. Harms: Madrid plans with wrong figures (too little stock, too little investment in Austria), bonuses without extra performance, unfair to branches that report honestly, ratchet effect and loss of trust when it is discovered; other country managers copy it. Since the company has many branches and the harm is lasting, the total is probably negative. A utilitarian also compares alternatives: talking openly about targets and evaluation would bring the same benefit without the harm.\nConclusion: the motive is understandable, but the slack is unethical because it is concealed, and also not justified from a utilitarian point of view. (A different result is acceptable if the weighing is reasoned.)",
+  "keyPoints": [
+   "Size: hidden profit of €500,000",
+   "Deontological: deception of headquarters",
+   "Mitigating: motive, fear of unfair evaluation",
+   "Utilitarian: weigh all benefits and harms",
+   "Benefits: morale in Austria; harms: wrong resource allocation, other branches, trust",
+   "Conclusion: understandable, but not justified; better alternative: openness"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "rows",
+     "title": "How big is the slack?",
+     "items": [
+      {
+       "label": "Own estimate",
+       "points": [
+        "2.8 − 2.2 = **€0.6 million** gross profit"
+       ]
+      },
+      {
+       "label": "Reported",
+       "points": [
+        "2.5 − 2.4 = **€0.1 million**"
+       ]
+      },
+      {
+       "label": "Hidden",
+       "tone": "bad",
+       "points": [
+        "**€0.5 million**: 0.3 from sales, 0.2 from costs"
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "Duty-based view: is the act itself right?",
+     "items": [
+      {
+       "label": "Against Braun",
+       "tone": "bad",
+       "points": [
+        "He knowingly gives false information to headquarters.",
+        "He wants an open relationship but does the opposite."
+       ]
+      },
+      {
+       "label": "In his favour",
+       "tone": "good",
+       "points": [
+        "He acts for his staff, not only for himself.",
+        "Earlier evaluations felt unfair."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "Utilitarian view: what is the total effect?",
+     "items": [
+      {
+       "label": "Benefits",
+       "pros": [
+        "Better morale in Austria",
+        "Less bullying and theft",
+        "Perhaps more effort"
+       ]
+      },
+      {
+       "label": "Harms",
+       "cons": [
+        "Madrid plans stock and investment with wrong figures",
+        "Bonuses without extra performance",
+        "Unfair to honest branches; others copy it",
+        "Loss of trust when it comes to light"
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Understandable, but not justified: the benefit is local, the harm affects the whole group, and openness would achieve the same without deception.",
+   "note": "A different conclusion is accepted if benefits and harms are weighed properly. “He means well” alone is not a utilitarian argument."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-06",
+  "lecture": "s78",
+  "difficulty": 3,
+  "topic": "Beyond Budgeting: two alternatives",
+  "case": "feelgood",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 2 – Question 3"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Which adaptations to the planning and budgeting process could reduce budgetary slack and help release Feelgood Fashion employees’ full potential? Name and shortly describe two alternatives to the system currently implemented as discussed under the idea of “Beyond Budgeting”. (5 points)",
+  "modelAnswer": "Root of the problem: one figure serves three purposes – forecast, target and basis for the bonus. Whoever is paid for beating the figure keeps it low.\nAlternative 1 – relative targets: performance is compared with other country branches, the market or last year, not with a negotiated budget. Example: sales growth compared with the Austrian fashion market. Slack becomes pointless because the standard is known only afterwards and cannot be negotiated; market downturns are taken into account.\nAlternative 2 – rolling forecasts: every quarter a forecast for the next four to six quarters, without any link to the bonus. Honest figures no longer have a price, and the company reacts faster to fashion trends.\nIn addition: allocate resources when needed instead of annually, more autonomy within clear values, non-financial indicators such as customer satisfaction and stock loss, team bonuses for the branch.\nLimits: comparable branches are needed; the change takes time; cost control must be secured in another way.",
+  "keyPoints": [
+   "Separate forecast, target and reward",
+   "Alternative 1: relative targets",
+   "Alternative 2: rolling forecasts",
+   "Further: resources on demand, more autonomy, non-financial indicators",
+   "Why each reduces slack"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "Root of the problem",
+     "items": [
+      {
+       "label": "One figure, three purposes",
+       "tone": "bad",
+       "points": [
+        "The budget is **forecast**, **target** and **basis for the bonus** at the same time. Whoever is paid for beating the figure keeps it low."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "Two alternatives",
+     "items": [
+      {
+       "label": "1 · Relative targets",
+       "tag": "no negotiation, no slack",
+       "tone": "good",
+       "points": [
+        "Compare with other branches, the market or last year instead of a negotiated budget.",
+        "Example: sales growth against the Austrian fashion market."
+       ]
+      },
+      {
+       "label": "2 · Rolling forecasts",
+       "tag": "forecast ≠ target",
+       "tone": "good",
+       "points": [
+        "Every quarter, look four to six quarters ahead, **without any link to the bonus**.",
+        "Honest figures no longer cost anything; faster reaction to trends."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "What releases potential as well",
+     "items": [
+      {
+       "label": "Autonomy",
+       "points": [
+        "Decisions on range and staff locally, within clear values."
+       ]
+      },
+      {
+       "label": "Resources on demand",
+       "points": [
+        "No “use it or lose it” at the end of the year."
+       ]
+      },
+      {
+       "label": "Broader measures",
+       "points": [
+        "Customer satisfaction, stock loss, team bonus for the branch."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Separate forecast, target and reward. Then there is no reason left to hide figures.",
+   "note": "Limits: comparable branches are needed, and cost control must be secured in another way."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-07",
+  "lecture": "s1c",
+  "difficulty": 2,
+  "topic": "ROCE, ROE and EVA",
+  "case": "mesla",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 3 – Question 1 (calculation)"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Calculate the ROCE, ROE and EVA for Mesla cars for the year 2020. Assume a WACC of 7.5% and modified invested capital of $26,320 million. (4 points)\nSo that your result can be checked, use: ROCE = EBIT / (total assets − current liabilities); ROE = net income attributable to common stockholders / stockholders’ equity; NOPAT = EBIT − provision for income taxes.",
+  "modelAnswer": "ROCE = 1,994 / (52,148 − 14,248) = 1,994 / 37,900 = 5.26%.\nROE = 721 / 22,225 = 3.24%.\nNOPAT = 1,994 − 292 = 1,702; capital charge = 26,320 × 7.5% = 1,974; EVA = 1,702 − 1,974 = −$272 million.\nMesla cars makes a profit, but earns less than its capital costs: it destroys value in 2020.",
+  "keyPoints": [
+   "ROCE = 1,994 / 37,900 = 5.3%",
+   "ROE = 721 / 22,225 = 3.2%",
+   "NOPAT = 1,994 − 292 = 1,702",
+   "EVA = 1,702 − 1,974 = −$272 million",
+   "Value is destroyed despite a profit"
+  ],
+  "steps": [
+   {
+    "title": "ROCE",
+    "why": "What do the operations earn on the long-term capital? Capital employed = total assets minus the part financed by current liabilities.",
+    "lines": [
+     "Capital employed: 52,148 − 14,248 = 37,900",
+     "1,994 / 37,900 = 5.26%"
+    ],
+    "result": "ROCE = 5.26%"
+   },
+   {
+    "title": "ROE",
+    "why": "What do the owners earn on their equity? Both figures must belong to the same owners, so use the net income attributable to common stockholders.",
+    "lines": [
+     "721 / 22,225 = 3.24%",
+     "With total net income (862) it would be 3.88% – also accepted if stated."
+    ],
+    "result": "ROE = 3.24%"
+   },
+   {
+    "title": "NOPAT",
+    "why": "Operating profit after taxes, before interest. Simplified with the tax shown in the accounts.",
+    "lines": [
+     "1,994 − 292 = 1,702"
+    ]
+   },
+   {
+    "title": "EVA",
+    "why": "What is left after all capital providers have been paid?",
+    "lines": [
+     "Capital charge: 26,320 × 7.5% = 1,974",
+     "1,702 − 1,974 = −272"
+    ],
+    "result": "EVA = −$272 million"
+   },
+   {
+    "title": "Interpretation",
+    "why": "Profit is positive, but the return is below the 7.5% cost of capital.",
+    "result": "Growth so far destroys value"
+   }
+  ],
+  "results": [
+   {
+    "label": "ROCE",
+    "value": 5.26,
+    "unit": "%"
+   },
+   {
+    "label": "ROE",
+    "value": 3.24,
+    "unit": "%"
+   },
+   {
+    "label": "EVA ($ million)",
+    "value": -272
+   }
+  ],
+  "pitfalls": [
+   "Dividing by total assets instead of capital employed",
+   "Forgetting taxes in the EVA (1,994 − 1,974 = +20 would look like value creation)",
+   "Defining ROCE after tax: 1,702 / 37,900 = 4.49% – correct in other definitions, so always state the formula"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-08",
+  "lecture": "s2a",
+  "difficulty": 3,
+  "topic": "Return measures, EVA and sales growth compared",
+  "case": "mesla",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 3 – Question 1 (discussion)"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "What are the advantages and disadvantages of relying on ratio (accounting return) measures and residual income measures of performance compared to the traditional measures that Mesla currently uses in controlling managers’ behavior? (4 points)",
+  "modelAnswer": "Current measures. Sales and revenue growth are simple and fit the strategy, but ignore costs and capital: one can buy growth with discounts and new factories. The share price covers the future, but middle managers hardly influence it (controllability).\nRatios (ROI, ROE, ROCE). Advantages: combine profit and capital, based on audited figures, comparable between brands of different size, familiar. Disadvantages: short-term; suboptimal decisions – a division with 12% ROCE rejects a project with 9% although the capital costs only 7.5%; dependent on depreciation (old assets look better).\nEVA. Advantages: takes the cost of capital into account; every project above 7.5% raises the bonus, so manager and shareholders want the same. Disadvantages: absolute figure, so large divisions look better; adjustments and WACC are complex; also backward-looking.\nFor Mesla: EVA would reveal what growth figures hide (−$272 million). But strict use would slow down building factories, which initially depresses both measures. So combine growth, EVA over several years and non-financial indicators.",
+  "keyPoints": [
+   "Current measures: growth, ignore cost and capital; share price not controllable",
+   "Ratios: include profit and capital, comparable; underinvestment, short-term",
+   "EVA: includes cost of capital, no underinvestment; absolute, complex adjustments",
+   "All are financial and backward-looking",
+   "Reference to Mesla"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "Three types of measures",
+     "items": [
+      {
+       "label": "Today: sales, share price",
+       "pros": [
+        "Simple, fits the growth strategy",
+        "Share price looks ahead"
+       ],
+       "cons": [
+        "Ignore cost and capital: growth can be bought",
+        "Share price not controllable by middle managers"
+       ]
+      },
+      {
+       "label": "Ratios: ROI, ROE, ROCE",
+       "pros": [
+        "Profit **and** capital in one figure",
+        "Comparable between brands of different size"
+       ],
+       "cons": [
+        "Underinvestment: a division at 12% rejects a 9% project although capital costs 7.5%",
+        "Old, depreciated assets look better"
+       ]
+      },
+      {
+       "label": "Residual income: EVA",
+       "pros": [
+        "Includes the cost of capital",
+        "Every project above 7.5% counts: same interest as shareholders"
+       ],
+       "cons": [
+        "Absolute figure: large divisions look better",
+        "Adjustments and WACC are hard to explain"
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "What this means for Mesla",
+     "items": [
+      {
+       "label": "EVA reveals",
+       "tone": "bad",
+       "points": [
+        "Record growth, but −$272 million of value in 2020."
+       ]
+      },
+      {
+       "label": "Danger",
+       "tone": "warn",
+       "points": [
+        "New factories depress ROCE and EVA at first. Judged on one year, managers would stop investing."
+       ]
+      },
+      {
+       "label": "Solution",
+       "tone": "good",
+       "points": [
+        "Growth plus EVA over several years plus non-financial indicators."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Ratios and EVA correct the blind spot of the current system (capital), but they remain financial and backward-looking."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p12-09",
+  "lecture": "s34",
+  "difficulty": 3,
+  "topic": "A broader evaluation and incentive scheme",
+  "case": "mesla",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam Management Control, 15 December 2021",
+    "ref": "Case 3 – Question 2"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "How can the performance evaluation scheme be adapted to cater to different stakeholder needs? Sketch and discuss your suggestions. Also, focus on how Mesla could adapt the performance evaluation and incentive scheme for its managers to allow seniors to better identify managers who are talented and work in the best interest of Mesla’s objectives. (7 points)",
+  "modelAnswer": "1) Broader measurement. Derive indicators from the expectations of the stakeholders: shareholders – EVA over three years, growth; customers – satisfaction, quality, delivery time; employees – satisfaction, turnover of engineers, training; suppliers and local community – fair payment, accidents, emissions; future – new models, software releases, patents. About 8–12 indicators per manager, each with a target and a mix of leading and lagging ones.\n2) Recognise talent. Today nearly everyone has the maximum: the targets are too easy and measure the tailwind of the market. Therefore: targets relative to the market or to comparable units; only what the manager can influence; levels above 100% so that outstanding results remain visible; assessment also of the “how” – 360° feedback from team, colleagues and customers; calibration meetings in which seniors compare ratings with evidence. Keep promotion separate from the bonus: past results justify a bonus, potential justifies promotion.\n3) Incentives. Cash bonus partly from the own unit, partly from the group; a deferred part over three years, shares for middle managers too; a minimum level for quality and safety.\n4) Discussion. Too many indicators blur priorities; weights are subjective; soft measures can be manipulated; a forced ranking would harm cooperation. Introduce it in one brand first and review it.",
+  "keyPoints": [
+   "Indicators per stakeholder group (Balanced Scorecard logic)",
+   "Lead and lag indicators",
+   "Differentiation: relative, controllable targets",
+   "Several sources: 360°, calibration",
+   "Bonus: longer term, no cap at easily reached targets",
+   "Trade-offs: number of indicators, weighting, gaming"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "rows",
+     "title": "1 · Measure what stakeholders expect",
+     "intro": "8–12 indicators per manager, leading and lagging, each with a target.",
+     "items": [
+      {
+       "label": "Shareholders",
+       "points": [
+        "EVA over three years, growth"
+       ]
+      },
+      {
+       "label": "Customers",
+       "points": [
+        "Satisfaction, quality defects, delivery time"
+       ]
+      },
+      {
+       "label": "Employees",
+       "points": [
+        "Satisfaction, turnover of engineers, training"
+       ]
+      },
+      {
+       "label": "Suppliers, community",
+       "points": [
+        "Payment on time, accidents, emissions"
+       ]
+      },
+      {
+       "label": "Future",
+       "points": [
+        "New models, software releases, patents"
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "flow",
+     "title": "2 · Make talent visible",
+     "items": [
+      {
+       "label": "The problem",
+       "tone": "bad",
+       "points": [
+        "Nearly everyone gets the maximum: targets measure the market’s tailwind, not the manager."
+       ]
+      },
+      {
+       "label": "Relative targets",
+       "points": [
+        "Compared with the market or similar units, and only what the manager controls."
+       ]
+      },
+      {
+       "label": "Open scale",
+       "points": [
+        "No cap at 100%, so outstanding results stay visible."
+       ]
+      },
+      {
+       "label": "Also the “how”",
+       "points": [
+        "360° feedback from team, colleagues and customers."
+       ]
+      },
+      {
+       "label": "Calibration",
+       "points": [
+        "Seniors compare ratings with evidence."
+       ]
+      },
+      {
+       "label": "Separate promotion and bonus",
+       "points": [
+        "Results justify a bonus, **potential** justifies a promotion."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "cards",
+     "title": "3 · Incentives and limits",
+     "items": [
+      {
+       "label": "Incentives",
+       "tone": "good",
+       "points": [
+        "Own unit plus group result, part deferred over three years, shares for middle managers too, minimum level for quality and safety."
+       ]
+      },
+      {
+       "label": "Limits",
+       "tone": "warn",
+       "points": [
+        "Too many indicators blur priorities; weights are subjective; a forced ranking would harm cooperation. Pilot in one brand first."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Broader measures serve the stakeholders; relative targets, several sources and calibration show who is really good."
+  }
+ }
+]

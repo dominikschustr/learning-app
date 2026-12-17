@@ -1,0 +1,648 @@
+[
+ {
+  "type": "tf",
+  "id": "tf-p10-01",
+  "lecture": "s1a",
+  "difficulty": 1,
+  "topic": "Purpose of management control",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 1"
+   }
+  ],
+  "statement": "The main function of management control consists in maximizing a company’s profit.",
+  "answer": false,
+  "explanation": "False. Management control helps managers **manage performance**, i.e. reach the goals of an entity. Profit is only one possible goal among several: quality, customer satisfaction, sustainability and others count as well, and they differ from company to company."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-01",
+  "lecture": "s1a",
+  "difficulty": 1,
+  "topic": "Regulation loop",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 2"
+   }
+  ],
+  "prompt": "The regulation loop aims to (more than one correct answer)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Make corrective decisions on action plans based on actual results.",
+    "why": "Right: the model stays, the actions are corrected."
+   },
+   {
+    "id": "b",
+    "text": "Adjust the performance model based on actual results.",
+    "why": "Wrong: that is the learning loop."
+   },
+   {
+    "id": "c",
+    "text": "Update the company’s current implementation of accounting standards to reflect the evolution of external regulations.",
+    "why": "Wrong: “regulation” here means steering, not legal rules."
+   },
+   {
+    "id": "d",
+    "text": "Adjust planned targets based on actual results.",
+    "why": "Right: besides the actions, the targets can be corrected."
+   }
+  ],
+  "correct": [
+   "a",
+   "d"
+  ],
+  "explanation": "Regulation = same performance model, but corrected **actions** or **targets**. As soon as the model itself is questioned, it is learning."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-02",
+  "lecture": "s1a",
+  "difficulty": 2,
+  "topic": "Learning loop",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 3"
+   }
+  ],
+  "prompt": "The learning loop means that the performance model of company A may be reviewed when (more than one correct answer)",
+  "options": [
+   {
+    "id": "a",
+    "text": "In July n, company A has adjusted the profit targets for n+1.",
+    "why": "Wrong: adjusting targets is regulation."
+   },
+   {
+    "id": "b",
+    "text": "The assumptions underlying the performance model of company A are not correct.",
+    "why": "Right: if the assumed cause-and-effect links do not hold, the model must change."
+   },
+   {
+    "id": "c",
+    "text": "Entity managers of A focus too much on a single indicator.",
+    "why": "Wrong: this is a problem of behaviour or of how the indicators are used; it does not show that the model is wrong."
+   },
+   {
+    "id": "d",
+    "text": "Company A’s main competitor has announced that it relocates 60% of its business in two areas not covered by A.",
+    "why": "Right: the environment changes, so the goals and lines of action may have to be rethought."
+   }
+  ],
+  "correct": [
+   "b",
+   "d"
+  ],
+  "explanation": "The learning loop questions the **model** itself: are the dimensions of performance and the cause-and-effect links still right? Triggers are wrong assumptions (internal) or a changed environment (external)."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-03",
+  "lecture": "s1a",
+  "difficulty": 1,
+  "topic": "Autonomous control",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 4"
+   }
+  ],
+  "single": true,
+  "prompt": "Autonomous control is necessary",
+  "options": [
+   {
+    "id": "a",
+    "text": "For the management of performance at local entity level",
+    "why": "Correct: local managers steer their own entity with their own information."
+   },
+   {
+    "id": "b",
+    "text": "To help top managers manage the performance of the business",
+    "why": "That is control by the hierarchy, via reporting."
+   },
+   {
+    "id": "c",
+    "text": "To avoid managerial abuses",
+    "why": "That is supervision, not autonomous control."
+   },
+   {
+    "id": "d",
+    "text": "To support reporting",
+    "why": "Reporting informs the hierarchy; autonomous control serves the local manager."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Whoever decides locally must also be able to see locally whether the decisions work. Autonomous control provides this and at the same time relieves top management."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-04",
+  "lecture": "s1b",
+  "difficulty": 2,
+  "topic": "Type of responsibility centre: car dealership",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 5"
+   }
+  ],
+  "single": true,
+  "prompt": "In a large automotive group, a car dealership is",
+  "options": [
+   {
+    "id": "a",
+    "text": "An investment center",
+    "why": "Location and capital are largely decided by the group."
+   },
+   {
+    "id": "b",
+    "text": "A profit center",
+    "why": "Arguable, because it controls some selling costs, but not the biggest cost item, the purchase price of the cars."
+   },
+   {
+    "id": "c",
+    "text": "A revenue center",
+    "why": "Correct: its main lever is sales; production cost and list prices are set elsewhere."
+   },
+   {
+    "id": "d",
+    "text": "A cost center",
+    "why": "Its main task is to generate sales."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "If only one answer is possible, revenue centre is the closest type: a commercial entity without production. In practice it is a hybrid, because a dealership also influences some selling costs and assets. Say so in an open question."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-05",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "topic": "Controllability principle",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 6"
+   }
+  ],
+  "single": true,
+  "prompt": "In terms of responsibility accounting, a good management control system is one where",
+  "options": [
+   {
+    "id": "a",
+    "text": "The span of control of entity managers is beyond their span of accountability",
+    "why": "They would decide on things they are not held accountable for: no incentive to take care."
+   },
+   {
+    "id": "b",
+    "text": "The span of accountability of entity managers is beyond their span of control",
+    "why": "They would be judged on things they cannot influence: unfair and demotivating."
+   },
+   {
+    "id": "c",
+    "text": "The span of accountability of entity managers matches their span of control",
+    "why": "Correct: controllability principle."
+   },
+   {
+    "id": "d",
+    "text": "Management by exception is put in place for all entity managers",
+    "why": "A way of using reports, not a criterion for a good system."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Controllability principle: managers answer for exactly what they can influence. This is fair and motivating."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-06",
+  "lecture": "s1b",
+  "difficulty": 3,
+  "topic": "Ecomove: bonus without production cost",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 7"
+   }
+  ],
+  "prompt": "After decentralization, why did we not include the cost of production in the calculation of the agency managers’ bonus in Ecomove? (more than one correct answer)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because of risks of further minimizing the company’s gross margin.",
+    "why": "Wrong: including the cost would rather protect the margin; this is not the reason."
+   },
+   {
+    "id": "b",
+    "text": "Because this cost was already taken into account in the direct costs of the agency.",
+    "why": "Wrong: direct costs are staff, rent and maintenance. The production cost is not even known to the agencies."
+   },
+   {
+    "id": "c",
+    "text": "Because contribution, on which their bonus is indexed, should not incorporate indirect costs.",
+    "why": "Right: contribution = sales − direct costs of the agency − promotion. Production is not a direct cost of the agency."
+   },
+   {
+    "id": "d",
+    "text": "Because managing the cost of production is not in the span of control of agency managers.",
+    "why": "Right: controllability principle. Purchasing, logistics and commissioning are decided at headquarters."
+   },
+   {
+    "id": "e",
+    "text": "Because even after decentralization, agency managers are accountable on revenues only.",
+    "why": "Wrong: they now also answer for direct costs and promotion – they are profit centres."
+   }
+  ],
+  "correct": [
+   "c",
+   "d"
+  ],
+  "explanation": "The bonus follows the contribution, and the contribution only contains what the agency controls. Production cost is outside. There is no official solution; the notes on the copy we have are contradictory for this question, so option C is our own judgement from the case."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-07",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "topic": "Ecomove: bonus on the share price",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 8"
+   }
+  ],
+  "single": true,
+  "prompt": "If Ecomove’s top management decided that agency managers were now to be incentivised on the evolution of the company’s stock market price, what principle of responsibility accounting would then be ignored?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Putting in place a precise span of accountability for agency managers",
+    "why": "The share price is precise – but not controllable."
+   },
+   {
+    "id": "b",
+    "text": "The importance of managing by exception at agency level",
+    "why": "Not a principle of responsibility accounting."
+   },
+   {
+    "id": "c",
+    "text": "The expected learning effect of the learning loop",
+    "why": "Has nothing to do with the basis of the bonus."
+   },
+   {
+    "id": "d",
+    "text": "Making sure that the evaluated items of performance are controllable by agency managers",
+    "why": "Correct: one agency has practically no influence on the share price."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "The share price depends on the whole group, the market and interest rates. A manager who is rewarded for it is rewarded for luck: the controllability principle is violated."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-02",
+  "lecture": "s1c",
+  "difficulty": 2,
+  "topic": "Poor ROI and value creation",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 9"
+   }
+  ],
+  "statement": "This company provides a poor ROI. This means that it destroys value for its shareholders.",
+  "answer": false,
+  "explanation": "False. Value is only destroyed if the return is **below the cost of capital**. A low ROI of 5% still creates value if capital costs 4%; a good-looking 10% destroys value if capital costs 12%. So the ROI alone does not answer the question. (There is no official solution; with “poor” understood as “below the cost of capital”, the statement would be true.)"
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-08",
+  "lecture": "s2a",
+  "difficulty": 2,
+  "topic": "ROCE and short-termism",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 10"
+   }
+  ],
+  "prompt": "The ROCE, as a financial indicator, encourages a short-term view of the entity’s financial performance because … (more than one correct answer)",
+  "options": [
+   {
+    "id": "a",
+    "text": "It was designed to do this, contrary to ROE",
+    "why": "Wrong: no indicator is designed for this, and ROE has the same weakness."
+   },
+   {
+    "id": "b",
+    "text": "Long-term investments (e.g. purchase of industrial equipment) have a negative impact on ROCE in the year they are made",
+    "why": "Right: capital employed rises at once, profit only later."
+   },
+   {
+    "id": "c",
+    "text": "ROCE measures current financial performance without providing information on future financial performance",
+    "why": "Right: it looks at the past year."
+   },
+   {
+    "id": "d",
+    "text": "ROCE is an indicator that is not easily understood by the entity’s managers",
+    "why": "Wrong, and it would not explain short-termism."
+   }
+  ],
+  "correct": [
+   "b",
+   "c"
+  ],
+  "explanation": "ROCE = operating profit / capital employed. An investment increases the denominator immediately, while the profit in the numerator comes later. A manager judged on this year’s ROCE is therefore tempted to postpone sensible investments."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-09",
+  "lecture": "s34",
+  "difficulty": 2,
+  "topic": "What is an O/CPV framework?",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 11"
+   }
+  ],
+  "prompt": "An O/CPV framework is … (more than one correct answer)",
+  "options": [
+   {
+    "id": "a",
+    "text": "A prerequisite to choose indicators aligned with strategy",
+    "why": "Right: first the model, then the indicators."
+   },
+   {
+    "id": "b",
+    "text": "A performance model",
+    "why": "Right: it links objectives to the critical performance variables."
+   },
+   {
+    "id": "c",
+    "text": "A French dashboard",
+    "why": "Wrong: the method comes from France (OVAR), but the framework is not yet a dashboard."
+   },
+   {
+    "id": "d",
+    "text": "An American dashboard",
+    "why": "Wrong."
+   },
+   {
+    "id": "e",
+    "text": "An equivalent of what the strategic map is for the Balanced Scorecard",
+    "why": "Right: both show the cause-and-effect logic before indicators are chosen."
+   }
+  ],
+  "correct": [
+   "a",
+   "b",
+   "e"
+  ],
+  "explanation": "The framework answers “where do we want to go?” (objectives) and “how?” (CPVs). Only the next step, the choice of indicators and targets, turns it into a dashboard."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-10",
+  "lecture": "s34",
+  "difficulty": 2,
+  "topic": "Requirements for CPVs",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Question 12"
+   }
+  ],
+  "prompt": "In the aim of building performance boosting dashboards, the critical performance variables in the O/CPV framework must … (more than one correct answer)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Be sufficiently precise",
+    "why": "Right: everyone must understand them in the same way."
+   },
+   {
+    "id": "b",
+    "text": "Cover all the lines of actions of the organization",
+    "why": "Wrong: only the priorities. A complete list would no longer set a focus."
+   },
+   {
+    "id": "c",
+    "text": "Be easy to measure",
+    "why": "Wrong: ease of measurement is a requirement for indicators, which are chosen afterwards."
+   },
+   {
+    "id": "d",
+    "text": "Be different from the objectives",
+    "why": "Right: objectives say where to go, CPVs how to get there."
+   },
+   {
+    "id": "e",
+    "text": "Correspond to the priorities of the operational level for which the dashboard is designed",
+    "why": "Right: a dashboard is made for one specific manager."
+   }
+  ],
+  "correct": [
+   "a",
+   "d",
+   "e"
+  ],
+  "explanation": "CPVs are the **selected** levers of the manager for whom the dashboard is built: precise, distinct from the objectives and within their responsibility."
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-01",
+  "lecture": "s2a",
+  "difficulty": 2,
+  "topic": "Limits of financial indicators",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Essay 1"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "Why are financial indicators insufficient to monitor the performance of a company? Give two different reasons. (2 points)",
+  "modelAnswer": "1) They give only a partial picture. Performance has several dimensions and several stakeholders. Financial indicators mainly reflect the shareholders’ point of view; customer satisfaction, quality, employees or the environment remain invisible, although they determine tomorrow’s results.\n2) They are short-term and look back. They show the result of past decisions; by the time the profit falls, customers may have been leaving for a year. Managers judged only on them are tempted to cut training, maintenance or investment.\n(Also accepted: they show results but not causes, so they do not tell managers what to do.)",
+  "keyPoints": [
+   "Partial view: only shareholders and money, not customers, employees, environment",
+   "Short-term and backward-looking",
+   "Also possible: show results, not causes"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "cards",
+     "title": "Two reasons (one point each)",
+     "items": [
+      {
+       "label": "1 · Only part of the picture",
+       "tag": "partial view",
+       "tone": "warn",
+       "points": [
+        "Mainly the shareholders’ point of view: profit, return.",
+        "Customer satisfaction, quality, employees and environment stay invisible."
+       ]
+      },
+      {
+       "label": "2 · Short-term and backward-looking",
+       "tag": "short-term bias",
+       "tone": "warn",
+       "points": [
+        "They show the result of past decisions.",
+        "Risk: cutting training, maintenance or investment to look good this year."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "rows",
+     "title": "Example and alternative reason",
+     "items": [
+      {
+       "label": "Example",
+       "points": [
+        "A restaurant saves on ingredients: this quarter’s margin rises, guests stay away next year. The profit only shows it when it is too late."
+       ]
+      },
+      {
+       "label": "Also accepted",
+       "points": [
+        "Financial indicators show **results, not causes**. They do not tell the manager which lever to use."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "Financial indicators remain necessary (reliable, comparable) but must be complemented by non-financial ones."
+  }
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-02",
+  "lecture": "s34",
+  "difficulty": 3,
+  "topic": "Air Utopia: CPV “frequent traveller programme”",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control, 20 October 2025",
+    "ref": "Essay 2"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "In Air Utopia, one critical performance variable of the O/CPV grid of the CEO could be “develop a frequent traveller program”. a) To which objective(s) could this CPV be connected in the context of Air Utopia? b) Propose a leading indicator (action indicator) and a lagging indicator (result indicator) to monitor performance on this CPV. (3 points)",
+  "modelAnswer": "a) Main link: profitability (objective: 4% at the end of n+1). Loyal customers fly more often and fill seats, which improves the load factor and revenue. Secondary link: presence on social networks and reputation, since satisfied members recommend the airline. No link to decarbonisation – more flights even work against it – and hardly any to the hub’s connection times.\nb) Leading indicator: number of new members per month, or the share of passengers who are offered membership at booking. It shows early whether the action is being carried out. Lagging indicator: share of revenue (or of bookings) from programme members, or the repeat purchase rate of members within twelve months. It shows whether the action works.\nThe indicator must be attributable to the programme: “share of new passengers” can rise for many other reasons.",
+  "keyPoints": [
+   "Connected to profitability (revenue, load factor)",
+   "Optionally: online reputation / customer loyalty",
+   "Leading indicator: action, e.g. new enrolments",
+   "Lagging indicator: result, e.g. share of revenue from members",
+   "Indicators must be attributable to the programme"
+  ],
+  "outline": {
+   "blocks": [
+    {
+     "layout": "rows",
+     "title": "a) Which objectives?",
+     "items": [
+      {
+       "label": "Profitability",
+       "tag": "main link",
+       "tone": "good",
+       "points": [
+        "Loyal customers fly more often, fill seats and raise revenue."
+       ]
+      },
+      {
+       "label": "Presence on social networks",
+       "tag": "possible",
+       "tone": "warn",
+       "points": [
+        "Satisfied members recommend the airline."
+       ]
+      },
+      {
+       "label": "Decarbonisation",
+       "tag": "no link",
+       "tone": "bad",
+       "points": [
+        "No positive link: more flights even work against it."
+       ]
+      },
+      {
+       "label": "Shorter connection times",
+       "tag": "no link",
+       "tone": "bad",
+       "points": [
+        "Hardly influenced by the programme."
+       ]
+      }
+     ]
+    },
+    {
+     "layout": "flow",
+     "title": "b) From action to result",
+     "items": [
+      {
+       "label": "Action: leading indicator",
+       "points": [
+        "New members per month, or share of bookings with a membership offer. **Reacts early**, shows whether we act."
+       ]
+      },
+      {
+       "label": "Effect",
+       "points": [
+        "Members choose Air Utopia again."
+       ]
+      },
+      {
+       "label": "Result: lagging indicator",
+       "points": [
+        "Share of revenue from members, or repeat purchases within 12 months. **Reacts late**, shows whether it works."
+       ]
+      }
+     ]
+    }
+   ],
+   "conclusion": "One CPV that serves two objectives is a good sign: it is used across the grid.",
+   "note": "Check every indicator: would it also move without the programme? “Share of new passengers” would, so it is weak."
+  }
+ }
+]

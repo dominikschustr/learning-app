@@ -1,0 +1,766 @@
+[
+ {
+  "type": "mc",
+  "id": "mc-p11-01",
+  "lecture": "s1a",
+  "difficulty": 1,
+  "topic": "What management control is about",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 1"
+   }
+  ],
+  "single": true,
+  "prompt": "Among the following propositions, which one is the closest to what management control is about?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To measure an entity’s net margin on a regular basis",
+    "why": "Only one measure, and measuring is not steering."
+   },
+   {
+    "id": "b",
+    "text": "To measure results in a company on a regular basis",
+    "why": "Only one step of the process."
+   },
+   {
+    "id": "c",
+    "text": "To manage performance",
+    "why": "Correct."
+   },
+   {
+    "id": "d",
+    "text": "To check the compliance with the company’s internal rules",
+    "why": "That is internal audit or internal control."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Management control covers the whole cycle: plan, act, monitor and analyse results. Measuring is only part of it; the purpose is to manage performance."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p11-01",
+  "lecture": "s1c",
+  "difficulty": 1,
+  "topic": "EBIT",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 2"
+   }
+  ],
+  "statement": "EBIT is a profitability indicator.",
+  "answer": true,
+  "explanation": "True. EBIT = earnings before interest and taxes. It deducts the operating costs from sales and shows what the operations earn, independent of financing and taxes."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p11-02",
+  "lecture": "s1c",
+  "difficulty": 1,
+  "topic": "Quantitative vs financial",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 3"
+   }
+  ],
+  "statement": "A quantitative indicator is necessarily financial.",
+  "answer": false,
+  "explanation": "False. Quantitative only means “expressed as a number”. Customer returns, machine breakdowns or absence rates are numbers, but not financial. The reverse is true: every financial indicator is quantitative."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-02",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "topic": "Responsibility centre – definition",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 4"
+   }
+  ],
+  "single": true,
+  "prompt": "A responsibility center is",
+  "options": [
+   {
+    "id": "a",
+    "text": "An entity under the responsibility of a manager",
+    "why": "Correct."
+   },
+   {
+    "id": "b",
+    "text": "An entity corresponding to a business organised on product/market criteria",
+    "why": "This describes a business unit; a responsibility centre can also be a workshop or a support department."
+   },
+   {
+    "id": "c",
+    "text": "An entity with legal accounting obligations",
+    "why": "This is a legal entity."
+   },
+   {
+    "id": "d",
+    "text": "An entity which can generate profit in a company",
+    "why": "Only true of some; a cost centre is a responsibility centre too."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "A responsibility centre is an organisational unit under a manager who has been given decision-making power (span of control) and targets (span of accountability)."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-03",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "topic": "Revenue centre",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 5"
+   }
+  ],
+  "single": true,
+  "prompt": "A revenue center controls mostly",
+  "options": [
+   {
+    "id": "a",
+    "text": "Costs",
+    "why": "Cost centre."
+   },
+   {
+    "id": "b",
+    "text": "Sales",
+    "why": "Correct."
+   },
+   {
+    "id": "c",
+    "text": "Costs and sales",
+    "why": "Profit centre."
+   },
+   {
+    "id": "d",
+    "text": "Assets",
+    "why": "Together with costs and sales: investment centre."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "The four types differ in what they control: costs → cost centre, sales → revenue centre, both → profit centre, both plus assets → investment centre."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-04",
+  "lecture": "s1b",
+  "difficulty": 2,
+  "topic": "Profit centre – definition",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 6"
+   }
+  ],
+  "single": true,
+  "prompt": "A profit center can be defined as",
+  "options": [
+   {
+    "id": "a",
+    "text": "An entity which publishes a profit and loss statement",
+    "why": "A statement can be produced for any entity."
+   },
+   {
+    "id": "b",
+    "text": "An entity generating a positive margin",
+    "why": "A profit centre can also make a loss."
+   },
+   {
+    "id": "c",
+    "text": "An entity where a margin can be measured",
+    "why": "Measuring is not controlling."
+   },
+   {
+    "id": "d",
+    "text": "An entity which can control the main items of profit",
+    "why": "Correct: controllability is what counts."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "What matters is not whether a profit exists or can be calculated, but whether the manager **controls** the main revenues and costs."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-05",
+  "lecture": "s1b",
+  "difficulty": 2,
+  "topic": "Type of responsibility centre: car dealership",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 7"
+   }
+  ],
+  "single": true,
+  "prompt": "In a large automotive group, a car dealership is",
+  "options": [
+   {
+    "id": "a",
+    "text": "A cost center",
+    "why": "It also generates sales, its main task."
+   },
+   {
+    "id": "b",
+    "text": "A revenue center",
+    "why": "Correct: a dealership sells cars; it does not control the production cost or the brand’s list prices."
+   },
+   {
+    "id": "c",
+    "text": "A profit center",
+    "why": "Arguable, because it controls some selling costs, but not the biggest cost item, the purchase price of the cars."
+   },
+   {
+    "id": "d",
+    "text": "An investment center",
+    "why": "Location and capital are largely decided by the group."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "If only one answer is possible, revenue centre is the closest type. A dealership also influences some selling costs and assets, so it is really a hybrid."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-06",
+  "lecture": "s1b",
+  "difficulty": 1,
+  "topic": "Type of responsibility centre: marketing department",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 8"
+   }
+  ],
+  "single": true,
+  "prompt": "The Marketing department of a product division is",
+  "options": [
+   {
+    "id": "a",
+    "text": "A cost center",
+    "why": "Correct: it manages a budget."
+   },
+   {
+    "id": "b",
+    "text": "A revenue center",
+    "why": "It supports sales but is not directly responsible for them."
+   },
+   {
+    "id": "c",
+    "text": "A profit center",
+    "why": "It controls neither sales nor the main costs of the product."
+   },
+   {
+    "id": "d",
+    "text": "An investment center",
+    "why": "It does not decide on assets."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Marketing influences sales, but many others do too (sales force, price, product). It is directly responsible for its cost budget."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-07",
+  "lecture": "s2a",
+  "difficulty": 2,
+  "topic": "Advantages of accounting-based measures",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 9"
+   }
+  ],
+  "prompt": "Financial performance measures, when they are based on accounting data, have the advantage of (several answers possible)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Being well representative of the performance of the entity",
+    "why": "Wrong: they only show the financial side and leave out quality, customers or employees."
+   },
+   {
+    "id": "b",
+    "text": "Presenting good guarantees of reliability",
+    "why": "Right: rules and auditors stand behind the accounts."
+   },
+   {
+    "id": "c",
+    "text": "Being easily comparable",
+    "why": "Right: the same monetary unit and the same rules."
+   }
+  ],
+  "correct": [
+   "b",
+   "c"
+  ],
+  "explanation": "Accounting data are standardised, audited and expressed in one unit: reliable, comparable, easy to aggregate and cheap to obtain. Their weakness is the partial view of performance."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p11-03",
+  "lecture": "s2b",
+  "difficulty": 2,
+  "topic": "Subjectivity of performance models",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 10"
+   }
+  ],
+  "statement": "Relevant performance models contain some subjectivity coming from their managers.",
+  "answer": true,
+  "explanation": "True. Goals and levers are chosen, and the cause-and-effect links are assumptions based on the managers’ experience. Two good managers can model the same entity differently. That is no defect, as long as the model is made explicit and tested against results (learning loop)."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p11-04",
+  "lecture": "s34",
+  "difficulty": 1,
+  "topic": "Dashboards are specific",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 11"
+   }
+  ],
+  "statement": "The dashboards of two companies are necessarily different.",
+  "answer": true,
+  "explanation": "True. Indicators follow from the objectives and critical performance variables, and these from the strategy, which is specific to each company. Copying another firm’s dashboard means steering by its goals."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-08",
+  "lecture": "s34",
+  "difficulty": 1,
+  "topic": "OVAR: form of the model",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 12"
+   }
+  ],
+  "single": true,
+  "prompt": "In the OVAR method, the performance model is presented in the form of",
+  "options": [
+   {
+    "id": "a",
+    "text": "A strategy map",
+    "why": "That belongs to the Balanced Scorecard."
+   },
+   {
+    "id": "b",
+    "text": "A grid",
+    "why": "Correct: objectives in columns, CPVs in rows, crosses for the links."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "OVAR links objectives and critical performance variables in a grid; a cross means “this lever serves this objective”. The Balanced Scorecard shows the same logic as a strategy map."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-09",
+  "lecture": "s34",
+  "difficulty": 2,
+  "topic": "How many CPVs per objective?",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 13"
+   }
+  ],
+  "single": true,
+  "prompt": "In general, in an O/CPV framework for a performance boosting dashboard, the number of CPVs must be X times higher than the number of objectives, where X is of the order of",
+  "options": [
+   {
+    "id": "a",
+    "text": "1",
+    "why": "One lever per objective: objective and CPV are probably the same thing."
+   },
+   {
+    "id": "b",
+    "text": "3",
+    "why": "Correct: the textbook recommends about two to three times as many."
+   },
+   {
+    "id": "c",
+    "text": "5",
+    "why": "Too many: no priorities any more."
+   },
+   {
+    "id": "d",
+    "text": "7",
+    "why": "Far too many."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "Rule of thumb: two to three times as many CPVs as objectives. Example: 4 objectives, 8–12 CPVs."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-10",
+  "lecture": "s34",
+  "difficulty": 2,
+  "topic": "Balanced O/CPV grid",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 14"
+   }
+  ],
+  "prompt": "What are the recommendations for finding a good balance between objectives and action variables in an O/VA grid used for dynamization? (several answers possible)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Identify about 8 to 10 times more action variables than objectives",
+    "why": "Wrong: two to three times."
+   },
+   {
+    "id": "b",
+    "text": "Each objective is linked to more than one action variable",
+    "why": "Right: a single cross suggests that objective and lever are the same."
+   },
+   {
+    "id": "c",
+    "text": "Each action variable is linked to at least one objective",
+    "why": "Right: otherwise the action serves no priority."
+   },
+   {
+    "id": "d",
+    "text": "The grid shows crosses in a diagonal pattern (objective 1 linked to variable 1; objective 2 linked to variable 2; etc.)",
+    "why": "Wrong: a sign that levers serving several objectives have been forgotten."
+   }
+  ],
+  "correct": [
+   "b",
+   "c"
+  ],
+  "explanation": "Read the grid by columns and rows: no empty column (objective without lever), no empty row (lever without objective), no pure diagonal."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-11",
+  "lecture": "s34",
+  "difficulty": 2,
+  "topic": "Objective or CPV?",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 15"
+   }
+  ],
+  "single": true,
+  "prompt": "In an OVAR grid, “Reduce customer complaints by 10%” is rather",
+  "options": [
+   {
+    "id": "a",
+    "text": "An objective",
+    "why": "Possible, e.g. for a customer service manager."
+   },
+   {
+    "id": "b",
+    "text": "A critical performance variable",
+    "why": "Possible, e.g. as a lever for “increase loyalty” at company level."
+   },
+   {
+    "id": "c",
+    "text": "It depends",
+    "why": "Correct."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "It depends on the level and on the strategy: for the head of customer service it is the goal, for the CEO one of several levers to keep customers. Always ask: for whom is the dashboard?"
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-12",
+  "lecture": "s34",
+  "difficulty": 1,
+  "topic": "Air Utopia: whose dashboard?",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus)",
+    "ref": "Question 16"
+   }
+  ],
+  "prompt": "In the Air Utopia case, we focus on the construction of the dashboard (several answers possible)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Of an airline",
+    "why": "Right: Air Utopia is an airline."
+   },
+   {
+    "id": "b",
+    "text": "Of an airport",
+    "why": "Wrong: the hub is only one topic of the case."
+   },
+   {
+    "id": "c",
+    "text": "Of the city Utopia City",
+    "why": "Wrong."
+   },
+   {
+    "id": "d",
+    "text": "Of the company’s CEO",
+    "why": "Right: the dashboard follows the priorities of the CEO, Mr Hope."
+   },
+   {
+    "id": "e",
+    "text": "Of the company’s shareholders",
+    "why": "Wrong: they are stakeholders, not the users."
+   }
+  ],
+  "correct": [
+   "a",
+   "d"
+  ],
+  "explanation": "Air Utopia is an airline, and the dashboard is built for its CEO. Older quizzes only offered “of an airline”; with the CEO as an additional option, both fit the case. There is no official solution for this paper."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-13",
+  "lecture": "s34",
+  "difficulty": 2,
+  "topic": "Requirements for CPVs",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus) – part B",
+    "ref": "Question 1"
+   }
+  ],
+  "prompt": "To build dashboards that truly enhance performance, the critical performance variables in the O/CPV framework should (several answers possible)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Be clearly defined and precise",
+    "why": "Right: everyone must understand the same thing."
+   },
+   {
+    "id": "b",
+    "text": "Be identical to the organization’s overall strategic objectives",
+    "why": "Wrong: they are the means, not the goals."
+   },
+   {
+    "id": "c",
+    "text": "Focus only on key actions rather than all organizational activities",
+    "why": "Right: a dashboard sets priorities."
+   },
+   {
+    "id": "d",
+    "text": "Be simple to measure and track",
+    "why": "Wrong: a requirement for the indicators chosen afterwards."
+   }
+  ],
+  "correct": [
+   "a",
+   "c"
+  ],
+  "explanation": "CPVs are precise and limited to the priorities. Measurability only matters when indicators are chosen."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p11-05",
+  "lecture": "s1a",
+  "difficulty": 1,
+  "topic": "Learning loop vs regulation loop",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus) – part B",
+    "ref": "Question 2"
+   }
+  ],
+  "statement": "The learning loop and the regulation loop are the same concept.",
+  "answer": false,
+  "explanation": "False. **Regulation**: the performance model stays, actions or targets are corrected. **Learning**: the performance model itself is questioned and updated."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-14",
+  "lecture": "s2b",
+  "difficulty": 2,
+  "topic": "Elements for defining performance",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus) – part B",
+    "ref": "Question 3"
+   }
+  ],
+  "prompt": "To define a company’s performance, it is necessary to analyze the following elements (several answers possible)",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stakeholders and their expectations",
+    "why": "Right: they determine the goals."
+   },
+   {
+    "id": "b",
+    "text": "The company’s generic strategy",
+    "why": "Right: it determines the lines of action (volume or differentiation)."
+   },
+   {
+    "id": "c",
+    "text": "Net operating profit",
+    "why": "Wrong: an indicator, i.e. a possible result of the analysis, not its starting point."
+   },
+   {
+    "id": "d",
+    "text": "Key success factors",
+    "why": "Right: what one must master in this industry."
+   }
+  ],
+  "correct": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "First understand who expects what (stakeholders), how the company competes (generic strategy) and what counts in the industry (key success factors). Goals, levers and finally indicators follow from this."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-15",
+  "lecture": "s2b",
+  "difficulty": 1,
+  "topic": "Stakeholders – definition",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus) – part B",
+    "ref": "Question 5"
+   }
+  ],
+  "single": true,
+  "prompt": "Stakeholders of a company are",
+  "options": [
+   {
+    "id": "a",
+    "text": "Persons or groups that own the company",
+    "why": "These are only the shareholders."
+   },
+   {
+    "id": "b",
+    "text": "Usually the company’s suppliers",
+    "why": "Only one group of several."
+   },
+   {
+    "id": "c",
+    "text": "Individuals or groups affected by the achievement of the organization’s objectives",
+    "why": "Correct."
+   },
+   {
+    "id": "d",
+    "text": "The responsibility centers within the company",
+    "why": "These are organisational units."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Stakeholders affect the organisation’s objectives or are affected by them: shareholders, customers, employees, suppliers, the state, society."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p11-16",
+  "lecture": "s1a",
+  "difficulty": 2,
+  "topic": "What the learning loop checks",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mid-term Management Control 2025, group B (Paris campus) – part B",
+    "ref": "Question 6"
+   }
+  ],
+  "single": true,
+  "prompt": "The learning loop checks whether",
+  "options": [
+   {
+    "id": "a",
+    "text": "Targets are achieved",
+    "why": "That is monitoring and regulation."
+   },
+   {
+    "id": "b",
+    "text": "Managers request a new budgeting process",
+    "why": "A question of procedure."
+   },
+   {
+    "id": "c",
+    "text": "The assumptions underlying the strategy are valid",
+    "why": "Correct."
+   },
+   {
+    "id": "d",
+    "text": "Financial reporting standards are met",
+    "why": "Task of accounting and auditing."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Example: “faster service → more loyal customers”. If service gets faster but customers still leave, the assumption is wrong, and the model must be updated."
+ }
+]
