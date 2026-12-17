@@ -1,0 +1,347 @@
+[
+ {
+  "id": "vertica",
+  "title": "Vertica – climbing gyms: acquisition, retention and CLV (final exam 2026)",
+  "text": [
+   "Vertica runs indoor climbing gyms and sells annual memberships. For next season it plans one acquisition campaign per customer segment and wants to know which segments are worth the investment. The figures refer to a typical membership.",
+   "Assume stable retention rates, estimate lifetime and CLV as in class and ignore discounting. A membership acquired at t = 0 is active for all of Year 1; the expected profit of each following year is the annual profit times the share of memberships still active."
+  ],
+  "tables": [
+   {
+    "head": [
+     "",
+     "Students",
+     "Young Professionals",
+     "Families"
+    ],
+    "rows": [
+     [
+      "Acquisition campaign",
+      "Campus flyers and student-app ads",
+      "Sponsored social media posts",
+      "Open-day event with free trial"
+     ],
+     [
+      "Cost per prospect contacted",
+      "€0.40",
+      "€2.40",
+      "€60"
+     ],
+     [
+      "Response rate (contacted prospects who buy)",
+      "1%",
+      "2%",
+      "15%"
+     ],
+     [
+      "Annual profit per active membership",
+      "€80",
+      "€210",
+      "€200"
+     ],
+     [
+      "Annual retention rate",
+      "50%",
+      "75%",
+      "80%"
+     ],
+     [
+      "New memberships expected this year (t = 0)",
+      "3,500",
+      "500",
+      "550"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fresco-box",
+  "title": "Fresco Box – meal-kit clusters (final exam 2026)",
+  "text": [
+   "Fresco Box delivers meal kits with pre-portioned ingredients and recipe cards by subscription. To prepare its 2027 marketing plan it surveyed 1,050 subscribers and ran a cluster analysis on how important four aspects of the service are to them (1 = not important at all, 7 = very important).",
+   "Table 1 shows the average importance per cluster. Table 2 profiles the clusters and shows the answers to “How likely are you to recommend Fresco Box to a friend or colleague?” (0–10)."
+  ],
+  "tables": [
+   {
+    "caption": "Table 1: Segmentation results (average importance, 1–7)",
+    "head": [
+     "",
+     "Cluster 1 (n = 380)",
+     "Cluster 2 (n = 270)",
+     "Cluster 3 (n = 240)",
+     "Cluster 4 (n = 160)"
+    ],
+    "rows": [
+     [
+      "Recipe variety",
+      "5.2",
+      "3.1",
+      "4.5",
+      "5.0"
+     ],
+     [
+      "Value for money",
+      "3.0",
+      "6.5",
+      "4.2",
+      "5.8"
+     ],
+     [
+      "Sustainable packaging",
+      "4.1",
+      "2.8",
+      "6.6",
+      "3.5"
+     ],
+     [
+      "Time saving (ready in under 30 minutes)",
+      "6.4",
+      "4.0",
+      "3.9",
+      "6.3"
+     ]
+    ]
+   },
+   {
+    "caption": "Table 2: Cluster profiles",
+    "head": [
+     "",
+     "Cluster 1",
+     "Cluster 2",
+     "Cluster 3",
+     "Cluster 4"
+    ],
+    "rows": [
+     [
+      "Average age (years)",
+      "34",
+      "27",
+      "41",
+      "38"
+     ],
+     [
+      "Households with children",
+      "62%",
+      "18%",
+      "35%",
+      "70%"
+     ],
+     [
+      "Boxes ordered per month (average)",
+      "3.4",
+      "1.6",
+      "2.8",
+      "2.1"
+     ],
+     [
+      "Promoters (score 9–10)",
+      "52%",
+      "20%",
+      "46%",
+      "22%"
+     ],
+     [
+      "Passives (score 7–8)",
+      "30%",
+      "38%",
+      "34%",
+      "28%"
+     ],
+     [
+      "Detractors (score 0–6)",
+      "18%",
+      "42%",
+      "20%",
+      "50%"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nuvola",
+  "title": "Nuvola – gelato revenue regression (final exam 2026)",
+  "text": [
+   "Nuvola sells gelato in three shops: in the city centre, at the main train station and on the seafront. To plan its marketing budget, the team collected data for 120 days per shop (360 shop-days) and estimated:",
+   "Revenue = b0 + b1 × Temperature + b2 × SocialAds + b3 × Weekend + b4 × Station + b5 × Seaside",
+   "Revenue is the daily revenue of the shop (€), Temperature the maximum daily temperature (°C), SocialAds the daily spending on geo-targeted social media ads for the shop (€). Weekend (1 = Saturday or Sunday), Station and Seaside are dummy variables; the city-centre shop is the baseline. The model is significant overall (R² = 0.74; adjusted R² = 0.73). Use a 5% significance level."
+  ],
+  "tables": [
+   {
+    "head": [
+     "",
+     "b coefficient",
+     "p value"
+    ],
+    "rows": [
+     [
+      "b0 (Intercept)",
+      "420",
+      "0.012"
+     ],
+     [
+      "b1 (Temperature)",
+      "35",
+      "0.001"
+     ],
+     [
+      "b2 (SocialAds)",
+      "1.8",
+      "0.040"
+     ],
+     [
+      "b3 (Weekend)",
+      "380",
+      "0.002"
+     ],
+     [
+      "b4 (Station)",
+      "−150",
+      "0.035"
+     ],
+     [
+      "b5 (Seaside)",
+      "90",
+      "0.382"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nordlys",
+  "title": "Nordlys Outdoor – backpack launch in Italy (final exam 2026)",
+  "text": [
+   "Nordlys Outdoor, a Norwegian outdoor brand, is about to launch a range of 30-litre backpacks in Italy. The target market has three segments: Day Hikers (45% of target customers), Trekking Enthusiasts (35%) and Urban Commuters (20%).",
+   "A rating-based conjoint analysis (purchase intention, 1–7) covered four attributes: material, rain protection, smart feature and price. The first table shows the partial benefits per segment.",
+   "Before the launch, Nordlys also tests two versions of the landing page for the model Heritage (waxed canvas, integrated rain cover, no GPS tracker, €160). Visitors from the online ad campaign are randomly assigned to Version A, which stresses craftsmanship and the durability of the canvas, or Version B, which stresses all-weather protection thanks to the rain cover. A “Shop now” button leads from both to the same product page. The second table shows the results after four weeks."
+  ],
+  "tables": [
+   {
+    "caption": "Partial benefits per segment",
+    "head": [
+     "Attribute",
+     "Level",
+     "Day Hikers",
+     "Trekking Enthusiasts",
+     "Urban Commuters"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "",
+      "2.8",
+      "2.0",
+      "2.6"
+     ],
+     [
+      "Material",
+      "Recycled polyester",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "",
+      "Waxed canvas",
+      "0.5",
+      "−0.2",
+      "0.7"
+     ],
+     [
+      "",
+      "Ultralight Dyneema",
+      "0.2",
+      "1.2",
+      "−0.2"
+     ],
+     [
+      "Rain protection",
+      "No rain cover",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "",
+      "Integrated rain cover",
+      "0.8",
+      "0.9",
+      "0.2"
+     ],
+     [
+      "Smart feature",
+      "None",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "",
+      "GPS tracker",
+      "0.1",
+      "0.7",
+      "0.8"
+     ],
+     [
+      "Price",
+      "€120",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "",
+      "€160",
+      "−0.7",
+      "−0.4",
+      "−0.6"
+     ],
+     [
+      "",
+      "€200",
+      "−1.5",
+      "−0.8",
+      "−1.3"
+     ]
+    ]
+   },
+   {
+    "caption": "Landing-page test for Heritage",
+    "head": [
+     "Metric",
+     "Version A (craftsmanship)",
+     "Version B (all-weather)"
+    ],
+    "rows": [
+     [
+      "Visitors",
+      "30,000",
+      "30,000"
+     ],
+     [
+      "Clicks on “Shop now”",
+      "1,800",
+      "1,500"
+     ],
+     [
+      "Purchases",
+      "135",
+      "180"
+     ],
+     [
+      "Advertising spend",
+      "€5,400",
+      "€5,400"
+     ],
+     [
+      "Average order value",
+      "€160",
+      "€160"
+     ]
+    ]
+   }
+  ]
+ }
+]

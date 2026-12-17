@@ -1,0 +1,1840 @@
+[
+ {
+  "type": "tf",
+  "id": "tf-p10-01",
+  "lecture": "s06",
+  "difficulty": 1,
+  "topic": "A/B testing – random assignment",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 1"
+   }
+  ],
+  "statement": "FreshNest, an online grocery retailer, wants to know whether a redesigned one-page checkout increases completed orders. Because the new design is easier to deploy in its mobile app, it shows the new checkout to all app users and keeps the old checkout for all desktop users for four weeks, then compares the two conversion rates. This set-up is a valid A/B test that allows FreshNest to attribute any difference in conversion rates to the new checkout design.",
+  "answer": false,
+  "explanation": "False. An A/B test needs **random assignment**: chance alone decides who sees which version, so the two groups are comparable and the version is the only difference. Here the device decides. App users differ from desktop users anyway (more loyal, other baskets, other shopping moments), so version and device are **confounded**: a difference in conversion could come from either. Correct set-up: randomly split app users (and, separately, desktop users) into old and new checkout."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-02",
+  "lecture": "s08",
+  "difficulty": 2,
+  "topic": "Managerial use of CLV",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 2"
+   }
+  ],
+  "statement": "StreamVia, a video-streaming service, calculates the customer lifetime value (CLV) of the subscribers acquired through a paid influencer campaign and finds that it is negative: the acquisition cost per subscriber exceeds the profit expected over the subscriber’s lifetime. Management decides to keep serving the subscribers already acquired, but to pause new acquisition through this campaign until the acquisition cost can be reduced or retention improved. This decision is consistent with the managerial use of CLV.",
+  "answer": true,
+  "explanation": "True. For **existing** subscribers the acquisition cost is already spent (sunk); each further year still brings a profit, so dropping them would only lose money. For **new** subscribers the acquisition cost can still be avoided, and with a negative CLV every additional one destroys value. The two levers named – lower acquisition cost, higher retention – are exactly the ones that raise the CLV."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-03",
+  "lecture": "s10",
+  "difficulty": 1,
+  "topic": "Regression – correlation vs causality",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 3"
+   }
+  ],
+  "statement": "CasaLuce, a holiday-rental platform, regresses nightly prices on listing characteristics and finds a significant negative coefficient for the number of guest reviews. The revenue manager concludes that reviews push prices down and stops inviting guests to leave reviews. This decision is justified, because a statistically significant regression coefficient demonstrates a causal effect.",
+  "answer": false,
+  "explanation": "False. Significance only says that the association is unlikely to be chance; it says nothing about **why** it exists. A plausible alternative: cheap listings are booked more often and therefore collect more reviews (reverse causality), or a third variable such as listing type drives both. To show a causal effect, CasaLuce would need an experiment, e.g. randomly inviting only some hosts’ guests to leave reviews."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-04",
+  "lecture": "s03",
+  "difficulty": 1,
+  "topic": "Trend classification – micro vs macro trend",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 4"
+   }
+  ],
+  "statement": "GreenThread, a mid-priced fashion retailer, observes that for more than a decade, consumers across food, cosmetics, travel and fashion have increasingly demanded transparent information about where and how products are made. Management classifies this development as a micro trend and decides that a one-off “transparent supply chain” capsule collection is a sufficient response. This classification and the resulting decision are consistent with the trend-forecasting classification.",
+  "answer": false,
+  "explanation": "False. Two criteria speak against a micro trend: **duration** (more than a decade) and **breadth** (food, cosmetics, travel and fashion). A long-lasting, cross-industry shift in values is a macro/mega trend. The response must match: a one-off capsule collection suits a short-lived, narrow trend; a macro trend calls for a lasting change of strategy, e.g. traceability across the whole range."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-05",
+  "lecture": "s05",
+  "difficulty": 1,
+  "topic": "Segmentation bases vs descriptors",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 5"
+   }
+  ],
+  "statement": "PetVita, a premium pet-food brand, runs a cluster analysis on survey items measuring owners’ attitudes towards natural nutrition, their price sensitivity and their brand-switching behaviour. It then profiles the resulting clusters by owners’ age, income and region to plan its media buying. In this design, age, income and region are used as segment descriptors, not as segmentation bases.",
+  "answer": true,
+  "explanation": "True. **Bases** are the variables that go into the cluster analysis and form the segments (attitudes, price sensitivity, switching). **Descriptors** are added afterwards to describe the finished segments and make them reachable, e.g. for media planning. Age, income and region did not influence who belongs to which cluster, so they are descriptors."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-06",
+  "lecture": "s04",
+  "difficulty": 1,
+  "topic": "Social listening – volume vs sentiment",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 6"
+   }
+  ],
+  "statement": "Brezza, a coffee-machine brand, monitors social media after launching a new capsule machine. The volume of mentions is stable, but over two weeks the share of negative mentions has risen sharply and most complaints refer to the same defect (a leaking water tank). Because the overall number of mentions has not changed, the marketing team concludes that there is no reason for concern and decides to wait for the results of the quarterly customer satisfaction survey before reacting. This is an appropriate use of social listening data.",
+  "answer": false,
+  "explanation": "False. Volume only shows **how much** people talk; sentiment and topics show **what** they say. A sharply rising negative share that concentrates on one defect is an early warning of a product problem. The advantage of social listening is precisely its speed: waiting for a quarterly survey gives that advantage away. Brezza should inform quality management and customer service now."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-07",
+  "lecture": "s06",
+  "difficulty": 1,
+  "topic": "Value-in-use pricing",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 7"
+   }
+  ],
+  "statement": "LamaTech, a supplier of industrial cutting blades, launches a blade that lasts twice as long as the blades its customers currently buy. Using the value-in-use (VIU) approach, it estimates that the new blade is worth about twice the price of the incumbent blade to customers. LamaTech decides to set a price clearly below this VIU, so that customers keep part of the value created. This pricing and sales approach is consistent with the VIU logic.",
+  "answer": true,
+  "explanation": "True. The VIU is the price at which the customer is **indifferent** between the old and the new product – an upper limit, not the recommended price. At exactly the VIU nobody has a reason to switch. A price below it leaves the customer part of the value as an incentive, and gives the sales team a clear argument: “you save X compared with your current blade”."
+ },
+ {
+  "type": "tf",
+  "id": "tf-p10-08",
+  "lecture": "s07",
+  "difficulty": 1,
+  "topic": "When to use conjoint analysis",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part A, Question 8"
+   }
+  ],
+  "statement": "VoltaBike, an e-bike manufacturer, wants to know whether urban customers would accept paying €200 more for 30 km of additional battery range, and how this trade-off differs between commuters and leisure riders. Rather than asking respondents to rate the importance of price and range on separate scales, the company runs a conjoint analysis in which respondents evaluate complete product profiles. Conjoint analysis is an appropriate method here, because it forces respondents to trade off attributes against each other and yields partial benefits that can be compared across segments.",
+  "answer": true,
+  "explanation": "True. Asked separately, people rate both a low price and a long range as “very important” – useless for the decision. Evaluating complete profiles makes them give up one thing for another, as in a real purchase. The result is one partial benefit per level: if the gain from +30 km is larger than the loss from +€200, the segment accepts the trade-off. Estimated per segment, commuters and leisure riders can be compared directly."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-01",
+  "lecture": "s08",
+  "difficulty": 1,
+  "topic": "Customer acquisition cost",
+  "case": "vertica",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 1 – Question 1"
+   }
+  ],
+  "single": true,
+  "prompt": "What is the acquisition cost per new Families membership?",
+  "options": [
+   {
+    "id": "a",
+    "text": "€9",
+    "why": "60 × 0.15: multiplied by the response rate instead of divided. The cost per customer can never be lower than the cost per contact."
+   },
+   {
+    "id": "b",
+    "text": "€69",
+    "why": "60 × 1.15: adds 15% to the contact cost, which has no meaning here."
+   },
+   {
+    "id": "c",
+    "text": "€400",
+    "why": "Correct: 60 / 0.15."
+   },
+   {
+    "id": "d",
+    "text": "€600",
+    "why": "60 / 0.10: would be the cost at a response rate of 10%."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Only 15 of 100 contacted families buy, so each buyer must carry the cost of 100/15 = 6.67 contacts: €60 / 0.15 = €400.",
+  "steps": [
+   {
+    "title": "From contact to customer",
+    "why": "You pay for every family contacted, but only 15% buy. Example with 100 families:",
+    "lines": [
+     "Cost: 100 × €60 = €6,000",
+     "New members: 100 × 15% = 15"
+    ]
+   },
+   {
+    "title": "Cost per new member",
+    "why": "Divide the total cost by the number of buyers.",
+    "lines": [
+     "6,000 / 15 = €400",
+     "Short form: 60 / 0.15 = €400"
+    ],
+    "result": "€400 per new Families membership"
+   }
+  ],
+  "pitfalls": [
+   "Multiplying by the response rate (→ €9)"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-02",
+  "lecture": "s08",
+  "difficulty": 2,
+  "topic": "Comparing CLV across segments",
+  "case": "vertica",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 1 – Question 2"
+   }
+  ],
+  "single": true,
+  "prompt": "Which segment has the highest average customer lifetime value (CLV)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Students",
+    "why": "CLV = 2 × 80 − 40 = €120: cheap to acquire, but half of them leave every year."
+   },
+   {
+    "id": "b",
+    "text": "Young Professionals",
+    "why": "Correct: CLV = 4 × 210 − 120 = €720."
+   },
+   {
+    "id": "c",
+    "text": "Families",
+    "why": "CLV = 5 × 200 − 400 = €600: the longest lifetime, but the high acquisition cost costs them first place."
+   },
+   {
+    "id": "d",
+    "text": "Students and Families have the same CLV",
+    "why": "€120 vs €600."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "Young Professionals: lifetime 4 years × €210 − €120 = €720, ahead of Families (€600) and Students (€120).",
+  "steps": [
+   {
+    "title": "Acquisition cost per segment",
+    "why": "Cost per prospect divided by response rate.",
+    "lines": [
+     "Students: 0.40 / 0.01 = €40",
+     "Young Professionals: 2.40 / 0.02 = €120",
+     "Families: 60 / 0.15 = €400"
+    ]
+   },
+   {
+    "title": "CLV per segment",
+    "why": "Lifetime (years) = 1 / (1 − retention rate). CLV = lifetime × annual profit − acquisition cost. No discounting.",
+    "table": {
+     "head": [
+      "Segment",
+      "Acquisition cost",
+      "Lifetime",
+      "Profit over lifetime",
+      "CLV"
+     ],
+     "rows": [
+      [
+       "Students",
+       "0.40 / 0.01 = €40",
+       "1 / 0.50 = 2",
+       "2 × 80 = €160",
+       "€120"
+      ],
+      [
+       "Young Professionals",
+       "2.40 / 0.02 = €120",
+       "1 / 0.25 = 4",
+       "4 × 210 = €840",
+       "€720"
+      ],
+      [
+       "Families",
+       "60 / 0.15 = €400",
+       "1 / 0.20 = 5",
+       "5 × 200 = €1,000",
+       "€600"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Compare",
+    "why": "Families stay longest and bring the highest lifetime profit, but €400 of it is used up by acquisition.",
+    "result": "Young Professionals: €720"
+   }
+  ],
+  "pitfalls": [
+   "Comparing only lifetime profit (Families would win with €1,000) and forgetting the acquisition cost",
+   "Using the retention rate instead of 1 / (1 − retention) as lifetime"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-03",
+  "lecture": "s08",
+  "difficulty": 2,
+  "topic": "Break-even of a membership",
+  "case": "vertica",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 1 – Question 3"
+   }
+  ],
+  "single": true,
+  "prompt": "In which year does Vertica first break even on a Families membership?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Year 1",
+    "why": "Cumulative profit €200 < €400."
+   },
+   {
+    "id": "b",
+    "text": "Year 2",
+    "why": "Cumulative profit €360 – this would only be €400 if every family renewed."
+   },
+   {
+    "id": "c",
+    "text": "Year 3",
+    "why": "Correct: cumulative profit €488 exceeds €400 for the first time."
+   },
+   {
+    "id": "d",
+    "text": "Year 4",
+    "why": "Break-even has already been reached one year earlier."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Expected profit: €200 + €160 + €128 = €488 > €400 acquisition cost after Year 3 (after Year 2 it is only €360).",
+  "steps": [
+   {
+    "title": "Expected profit per year",
+    "why": "Everyone is active in Year 1. From Year 2 on, only 80% of the previous year’s members are left, so the expected profit shrinks by 20% each year.",
+    "table": {
+     "head": [
+      "Year",
+      "Still active",
+      "Expected profit",
+      "Cumulative",
+      "Minus €400"
+     ],
+     "rows": [
+      [
+       "1",
+       "100%",
+       "€200",
+       "€200",
+       "−€200"
+      ],
+      [
+       "2",
+       "80%",
+       "€160",
+       "€360",
+       "−€40"
+      ],
+      [
+       "3",
+       "64%",
+       "€128",
+       "€488",
+       "+€88"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Find the change of sign",
+    "why": "Break-even is the first year in which the cumulative profit covers the acquisition cost.",
+    "result": "Year 3"
+   }
+  ],
+  "pitfalls": [
+   "Ignoring retention: 400 / 200 = 2 years is wrong, because 20% leave after Year 1"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-04",
+  "lecture": "s08",
+  "difficulty": 1,
+  "topic": "Retention over several years",
+  "case": "vertica",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 1 – Question 4"
+   }
+  ],
+  "single": true,
+  "prompt": "Of the 550 Families memberships acquired at t = 0, how many are expected to remain after the renewal decision at the end of Year 3, i.e. to renew for Year 4 (rounded to the nearest integer)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "440",
+    "why": "Only one renewal decision applied (end of Year 1)."
+   },
+   {
+    "id": "b",
+    "text": "352",
+    "why": "Two renewal decisions (end of Year 2)."
+   },
+   {
+    "id": "c",
+    "text": "282",
+    "why": "Correct: 550 × 0.8³ = 281.6."
+   },
+   {
+    "id": "d",
+    "text": "225",
+    "why": "Four renewal decisions (end of Year 4)."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "Up to the end of Year 3 there are three renewal decisions: 550 × 0.80³ = 281.6 ≈ 282.",
+  "steps": [
+   {
+    "title": "Count the renewal decisions",
+    "why": "Members are active for all of Year 1. The first decision is at the end of Year 1, the third at the end of Year 3 – so three times 80%.",
+    "lines": [
+     "End of Year 1: 550 × 0.80 = 440",
+     "End of Year 2: 440 × 0.80 = 352",
+     "End of Year 3: 352 × 0.80 = 281.6"
+    ],
+    "result": "≈ 282 memberships"
+   }
+  ],
+  "pitfalls": [
+   "Counting the start year as a renewal (→ 225) or stopping one year early (→ 352)"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-05",
+  "lecture": "s08",
+  "difficulty": 2,
+  "topic": "Customer equity",
+  "case": "vertica",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 1 – Question 5"
+   }
+  ],
+  "single": true,
+  "prompt": "Considering the new memberships expected this year, which segment contributes the most to Vertica’s customer equity over time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Students",
+    "why": "Correct: 3,500 × €120 = €420,000."
+   },
+   {
+    "id": "b",
+    "text": "Young Professionals",
+    "why": "500 × €720 = €360,000: highest CLV, but few members."
+   },
+   {
+    "id": "c",
+    "text": "Families",
+    "why": "550 × €600 = €330,000."
+   },
+   {
+    "id": "d",
+    "text": "It cannot be determined without segment growth rates",
+    "why": "The question is limited to this year’s new memberships; their number and CLV are known."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Customer equity = number of customers × CLV. Students: 3,500 × €120 = €420,000, more than Young Professionals (€360,000) and Families (€330,000).",
+  "steps": [
+   {
+    "title": "CLV per segment",
+    "why": "Lifetime (years) = 1 / (1 − retention rate). CLV = lifetime × annual profit − acquisition cost. No discounting.",
+    "table": {
+     "head": [
+      "Segment",
+      "Acquisition cost",
+      "Lifetime",
+      "Profit over lifetime",
+      "CLV"
+     ],
+     "rows": [
+      [
+       "Students",
+       "0.40 / 0.01 = €40",
+       "1 / 0.50 = 2",
+       "2 × 80 = €160",
+       "€120"
+      ],
+      [
+       "Young Professionals",
+       "2.40 / 0.02 = €120",
+       "1 / 0.25 = 4",
+       "4 × 210 = €840",
+       "€720"
+      ],
+      [
+       "Families",
+       "60 / 0.15 = €400",
+       "1 / 0.20 = 5",
+       "5 × 200 = €1,000",
+       "€600"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Multiply by the number of new memberships",
+    "why": "Customer equity adds up the value of all customers, so size counts as well as value per customer.",
+    "lines": [
+     "Students: 3,500 × 120 = €420,000",
+     "Young Professionals: 500 × 720 = €360,000",
+     "Families: 550 × 600 = €330,000"
+    ],
+    "result": "Students contribute the most"
+   }
+  ],
+  "pitfalls": [
+   "Assuming the segment with the highest CLV automatically has the highest customer equity"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-06",
+  "lecture": "s08",
+  "difficulty": 2,
+  "topic": "Effect of a welcome gift on CLV",
+  "case": "vertica",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 1 – Question 6"
+   }
+  ],
+  "single": true,
+  "prompt": "Vertica is considering offering a Starter Kit costing the company €25 to every new Families member. This initiative is expected to increase the response rate from 15% to 25%, while the cost per prospect contacted, annual profit and retention rate remain unchanged. How would this initiative affect the CLV of a newly acquired Families member?",
+  "options": [
+   {
+    "id": "a",
+    "text": "CLV would increase by €135",
+    "why": "Correct: acquisition cost falls by €160, the kit costs €25."
+   },
+   {
+    "id": "b",
+    "text": "CLV would increase by €160",
+    "why": "Only the cheaper acquisition is counted; the €25 for the kit is forgotten."
+   },
+   {
+    "id": "c",
+    "text": "CLV would decrease by €25",
+    "why": "Only the cost of the kit is counted; the better response rate is forgotten."
+   },
+   {
+    "id": "d",
+    "text": "CLV would remain unchanged",
+    "why": "Lifetime profit is unchanged, but the acquisition cost is not."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "New acquisition cost: €60 / 0.25 + €25 = €265 instead of €400. Lifetime profit stays €1,000, so the CLV rises from €600 to €735: +€135.",
+  "steps": [
+   {
+    "title": "Acquisition cost with the kit",
+    "why": "A higher response rate spreads the contact cost over more buyers; the kit is then added once per buyer.",
+    "lines": [
+     "Contact cost: 60 / 0.25 = €240",
+     "Starter Kit: + €25",
+     "Total: €265 (before: €400)"
+    ]
+   },
+   {
+    "title": "New CLV",
+    "why": "Profit and retention stay the same, so the lifetime profit is still 5 × €200 = €1,000.",
+    "lines": [
+     "Before: 1,000 − 400 = €600",
+     "After: 1,000 − 265 = €735"
+    ],
+    "result": "+€135"
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the kit in the new acquisition cost (→ +€160)"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-07",
+  "lecture": "s02",
+  "difficulty": 1,
+  "topic": "Net Promoter Score",
+  "case": "fresco-box",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 2 – Question 1"
+   }
+  ],
+  "single": true,
+  "prompt": "What is the Net Promoter Score (NPS) of Cluster 1?",
+  "options": [
+   {
+    "id": "a",
+    "text": "+34",
+    "why": "Correct: 52 − 18."
+   },
+   {
+    "id": "b",
+    "text": "+52",
+    "why": "Only the promoters; the detractors must be subtracted."
+   },
+   {
+    "id": "c",
+    "text": "+82",
+    "why": "Promoters plus passives (52 + 30)."
+   },
+   {
+    "id": "d",
+    "text": "−34",
+    "why": "Detractors minus promoters: wrong way round."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "NPS = promoters − detractors = 52% − 18% = +34. The 30% passives do not count.",
+  "pitfalls": [
+   "Adding the passives to the promoters"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-08",
+  "lecture": "s02",
+  "difficulty": 1,
+  "topic": "Comparing loyalty by NPS",
+  "case": "fresco-box",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 2 – Question 2"
+   }
+  ],
+  "single": true,
+  "prompt": "Which cluster shows the lowest customer loyalty, as measured by the NPS?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cluster 1",
+    "why": "+34: the highest of all."
+   },
+   {
+    "id": "b",
+    "text": "Cluster 2",
+    "why": "−22: fewest promoters (20%), but fewer detractors than Cluster 4."
+   },
+   {
+    "id": "c",
+    "text": "Cluster 3",
+    "why": "+26."
+   },
+   {
+    "id": "d",
+    "text": "Cluster 4",
+    "why": "Correct: 22 − 50 = −28."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "Cluster 4 has an NPS of 22 − 50 = −28, below Cluster 2 (−22).",
+  "steps": [
+   {
+    "title": "NPS per cluster",
+    "why": "NPS = share of promoters − share of detractors. Passives are ignored.",
+    "lines": [
+     "Cluster 1: 52 − 18 = +34",
+     "Cluster 2: 20 − 42 = −22",
+     "Cluster 3: 46 − 20 = +26",
+     "Cluster 4: 22 − 50 = −28"
+    ]
+   },
+   {
+    "title": "Lowest value",
+    "why": "Cluster 2 has the fewest promoters, but Cluster 4 has far more detractors – the difference decides.",
+    "result": "Cluster 4 (−28)"
+   }
+  ],
+  "pitfalls": [
+   "Looking only at the lowest share of promoters (Cluster 2)"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-09",
+  "lecture": "s05",
+  "difficulty": 1,
+  "topic": "Describing a cluster",
+  "case": "fresco-box",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 2 – Question 3"
+   }
+  ],
+  "single": true,
+  "prompt": "Which of the following statements best describes Cluster 2?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Young, budget-conscious occasional customers for whom value for money matters most and sustainable packaging matters least.",
+    "why": "Correct: youngest (27), fewest boxes (1.6), value for money 6.5 highest, packaging 2.8 lowest."
+   },
+   {
+    "id": "b",
+    "text": "Young, budget-conscious customers for whom value for money matters most and who order more than three boxes per month.",
+    "why": "They order only 1.6 boxes per month; more than three applies to Cluster 1 (3.4)."
+   },
+   {
+    "id": "c",
+    "text": "Young, budget-conscious occasional customers for whom value for money matters most and who also look for quick recipes.",
+    "why": "Time saving scores only 4.0 in Cluster 2; quick recipes matter to Clusters 1 (6.4) and 4 (6.3)."
+   },
+   {
+    "id": "d",
+    "text": "None of the other solutions.",
+    "why": "The first description fits every number."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Cluster 2 is the youngest group (27), orders the fewest boxes (1.6 per month), rates value for money highest (6.5) and sustainable packaging lowest (2.8).",
+  "steps": [
+   {
+    "title": "Check each part of the description against the tables",
+    "why": "A description is only right if every element fits.",
+    "table": {
+     "head": [
+      "Element",
+      "Cluster 2",
+      "Fits?"
+     ],
+     "rows": [
+      [
+       "Young",
+       "27 years, youngest cluster",
+       "Yes"
+      ],
+      [
+       "Occasional",
+       "1.6 boxes per month, lowest",
+       "Yes"
+      ],
+      [
+       "Value for money matters most",
+       "6.5, its highest score",
+       "Yes"
+      ],
+      [
+       "Packaging matters least",
+       "2.8, its lowest score",
+       "Yes"
+      ],
+      [
+       "More than three boxes",
+       "1.6",
+       "No"
+      ],
+      [
+       "Looks for quick recipes",
+       "4.0, only average",
+       "No"
+      ]
+     ]
+    },
+    "result": "Statement A"
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-10",
+  "lecture": "s05",
+  "difficulty": 1,
+  "topic": "Targeting a segment",
+  "case": "fresco-box",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 2 – Question 4"
+   }
+  ],
+  "single": true,
+  "prompt": "Which action is the most appropriate to target Cluster 3?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Launch a low-cost “Essentials” box with fewer recipes and a lower price per serving.",
+    "why": "Suits Cluster 2 (value for money 6.5)."
+   },
+   {
+    "id": "b",
+    "text": "Introduce a line of 15-minute express recipes.",
+    "why": "Suits Clusters 1 and 4 (time saving 6.4 and 6.3)."
+   },
+   {
+    "id": "c",
+    "text": "Switch to fully compostable packaging and make the brand’s sustainability credentials visible on the box and in communications.",
+    "why": "Correct: sustainable packaging is by far the most important aspect for Cluster 3 (6.6)."
+   },
+   {
+    "id": "d",
+    "text": "Expand the weekly menu from 20 to 40 recipes.",
+    "why": "Recipe variety scores only 4.5 in Cluster 3; it matters more to Clusters 1 and 4."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "The action must address what the segment values most. For Cluster 3 that is sustainable packaging (6.6, next best 4.5)."
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-11",
+  "lecture": "s05",
+  "difficulty": 1,
+  "topic": "Segmentation bases",
+  "case": "fresco-box",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 2 – Question 5"
+   }
+  ],
+  "single": true,
+  "prompt": "In this study, which variables were used as segmentation bases?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The importance ratings of recipe variety, value for money, sustainable packaging and time saving.",
+    "why": "Correct: these ratings went into the cluster analysis."
+   },
+   {
+    "id": "b",
+    "text": "Average age, households with children and boxes ordered per month.",
+    "why": "Descriptors: they describe the finished clusters."
+   },
+   {
+    "id": "c",
+    "text": "The shares of promoters, passives and detractors.",
+    "why": "An outcome measured per cluster (loyalty), not a basis."
+   },
+   {
+    "id": "d",
+    "text": "All the variables reported in Tables 1 and 2.",
+    "why": "Only Table 1 was used to form the clusters; Table 2 profiles them."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Bases are the variables on which the clusters were formed: the four importance ratings in Table 1. Everything in Table 2 was added afterwards to describe the clusters.",
+  "pitfalls": [
+   "Mistaking descriptors (age, children) for bases because they sound like classic segmentation"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-12",
+  "lecture": "s07",
+  "difficulty": 2,
+  "topic": "GE/McKinsey logic – attractiveness and strengths",
+  "case": "fresco-box",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 2 – Question 6"
+   }
+  ],
+  "single": true,
+  "prompt": "Fresco Box’s management explains that the company’s main strengths are a large in-house team of chefs that develops 30 new recipes every week and a logistics platform specialised in quick-to-cook kits. Its cost structure, however, does not allow it to compete on price with discount meal-kit providers. Applying the logic of the GE/McKinsey portfolio matrix, which cluster should Fresco Box prioritise?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cluster 1",
+    "why": "Correct: attractive (largest, most boxes, NPS +34) and its needs match both strengths."
+   },
+   {
+    "id": "b",
+    "text": "Cluster 3",
+    "why": "Wants sustainable packaging (6.6), where Fresco Box reports no particular strength."
+   },
+   {
+    "id": "c",
+    "text": "Cluster 4",
+    "why": "Wants speed (6.3), but also value for money (5.8), where the company cannot compete; smallest cluster, NPS −28."
+   },
+   {
+    "id": "d",
+    "text": "Not enough information is provided to make this decision",
+    "why": "Size, order frequency, loyalty, needs and company strengths are all given."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "GE/McKinsey combines **segment attractiveness** with **competitive strength**. Cluster 1 is high on both: largest segment, 3.4 boxes per month, NPS +34, and it values recipe variety and time saving – exactly the company’s strengths.",
+  "steps": [
+   {
+    "title": "Axis 1: how attractive is the segment?",
+    "why": "Size, buying frequency and loyalty.",
+    "table": {
+     "head": [
+      "Cluster",
+      "Size",
+      "Boxes per month",
+      "NPS"
+     ],
+     "rows": [
+      [
+       "1",
+       "380",
+       "3.4",
+       "+34"
+      ],
+      [
+       "2",
+       "270",
+       "1.6",
+       "−22"
+      ],
+      [
+       "3",
+       "240",
+       "2.8",
+       "+26"
+      ],
+      [
+       "4",
+       "160",
+       "2.1",
+       "−28"
+      ]
+     ]
+    },
+    "result": "Cluster 1 leads on all three"
+   },
+   {
+    "title": "Axis 2: how strong is Fresco Box in what the segment wants?",
+    "why": "Strengths: variety (30 new recipes a week) and speed (quick-to-cook kits). Weakness: price.",
+    "table": {
+     "head": [
+      "Cluster",
+      "Main needs",
+      "Match with strengths"
+     ],
+     "rows": [
+      [
+       "1",
+       "Time saving 6.4, variety 5.2",
+       "Strong: both strengths"
+      ],
+      [
+       "2",
+       "Value for money 6.5",
+       "Weak: cannot compete on price"
+      ],
+      [
+       "3",
+       "Sustainable packaging 6.6",
+       "No particular strength"
+      ],
+      [
+       "4",
+       "Time saving 6.3, value for money 5.8",
+       "Mixed: speed yes, price no"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Combine",
+    "why": "High attractiveness and high strength: invest first.",
+    "result": "Prioritise Cluster 1"
+   }
+  ],
+  "pitfalls": [
+   "Choosing a segment on attractiveness alone or on fit alone – the matrix needs both"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-13",
+  "lecture": "s09",
+  "difficulty": 2,
+  "topic": "Forecast with a regression equation",
+  "case": "nuvola",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 3 – Question 1"
+   }
+  ],
+  "single": true,
+  "prompt": "Nuvola wants to forecast the revenue of the seaside shop for a weekday with a maximum temperature of 28 °C and €150 spent on social media ads. What is the expected daily revenue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "€1,460",
+    "why": "Too low: temperature (980) and ads (270) on top of the intercept (420) already give 1,670."
+   },
+   {
+    "id": "b",
+    "text": "€1,550",
+    "why": "420 + 980 + 150: adds the ad budget itself instead of its effect (1.8 × 150 = 270)."
+   },
+   {
+    "id": "c",
+    "text": "€1,670",
+    "why": "Correct: 420 + 35 × 28 + 1.8 × 150."
+   },
+   {
+    "id": "d",
+    "text": "€1,760",
+    "why": "Adds the seaside coefficient of 90, although it is not significant (p = 0.382)."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "420 + 35 × 28 + 1.8 × 150 = 420 + 980 + 270 = €1,670. Weekend = 0 (weekday), Station = 0. The seaside coefficient (p = 0.382) is not significant at 5% and is left out.",
+  "steps": [
+   {
+    "title": "Which coefficients may be used?",
+    "why": "Compare each p value with 5%. A coefficient above it cannot be distinguished from zero.",
+    "lines": [
+     "Intercept 0.012, Temperature 0.001, SocialAds 0.040, Weekend 0.002, Station 0.035: significant",
+     "Seaside 0.382: not significant → treated as 0"
+    ]
+   },
+   {
+    "title": "Set the variables",
+    "why": "Dummies switch an effect on (1) or off (0).",
+    "lines": [
+     "Temperature = 28, SocialAds = 150",
+     "Weekend = 0 (weekday), Station = 0 (seaside shop)"
+    ]
+   },
+   {
+    "title": "Insert",
+    "lines": [
+     "420 + 35 × 28 + 1.8 × 150",
+     "= 420 + 980 + 270"
+    ],
+    "result": "€1,670"
+   }
+  ],
+  "pitfalls": [
+   "Adding the non-significant seaside effect (→ €1,760)",
+   "Adding the weekend effect although it is a weekday"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-14",
+  "lecture": "s09",
+  "difficulty": 1,
+  "topic": "Interpreting a dummy variable",
+  "case": "nuvola",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 3 – Question 2"
+   }
+  ],
+  "single": true,
+  "prompt": "Which is the correct interpretation of b4?",
+  "options": [
+   {
+    "id": "a",
+    "text": "On average, the train-station shop generates €150 less daily revenue than the city-centre shop, holding all other variables constant.",
+    "why": "Correct: the city-centre shop is the baseline."
+   },
+   {
+    "id": "b",
+    "text": "On average, the train-station shop generates €150 less daily revenue than the seaside shop, holding all other variables constant.",
+    "why": "Wrong comparison: dummies are always read against the baseline, not against the other dummy."
+   },
+   {
+    "id": "c",
+    "text": "Each additional train passenger reduces daily revenue by €150.",
+    "why": "Station is a 0/1 variable, not a number of passengers."
+   },
+   {
+    "id": "d",
+    "text": "Station has no significant association with daily revenue.",
+    "why": "p = 0.035 < 0.05, so it is significant."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "A dummy coefficient is the average difference from the **baseline category** – here the city-centre shop – with all other variables held constant. With p = 0.035 it is significant at 5%.",
+  "pitfalls": [
+   "Comparing two dummies with each other instead of with the baseline"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-15",
+  "lecture": "s10",
+  "difficulty": 2,
+  "topic": "From coefficient to investment decision",
+  "case": "nuvola",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 3 – Question 3"
+   }
+  ],
+  "single": true,
+  "prompt": "Nuvola earns a contribution margin of 70% on revenue. The marketing manager proposes to spend an additional €100 per day on social media ads for one shop, keeping everything else unchanged. Assuming that b2 reflects the effect of advertising on revenue, what do you recommend?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Do not invest: the coefficient of SocialAds (1.8) is too small compared with that of Temperature (35) to matter.",
+    "why": "The coefficients have different units (per euro vs per °C) and cannot be compared by size."
+   },
+   {
+    "id": "b",
+    "text": "Invest: €100 more ad spending is associated with €180 more revenue, i.e. €126 of contribution, which exceeds the €100 cost by €26 per day.",
+    "why": "Correct."
+   },
+   {
+    "id": "c",
+    "text": "Invest: the additional €100 generates €180 of net profit per day.",
+    "why": "€180 is revenue, not profit: the variable costs (30%) and the ads themselves must be deducted."
+   },
+   {
+    "id": "d",
+    "text": "It cannot be determined, because SocialAds is not statistically significant.",
+    "why": "p = 0.040 < 0.05: it is significant."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "Additional revenue €180, of which 70% = €126 is contribution. Minus €100 for the ads leaves +€26 per day.",
+  "steps": [
+   {
+    "title": "Is the effect reliable?",
+    "why": "p = 0.040 < 0.05, so the coefficient can be used."
+   },
+   {
+    "title": "Additional revenue",
+    "why": "b2 = 1.8: every euro of ads brings €1.80 of revenue.",
+    "lines": [
+     "100 × 1.8 = €180"
+    ]
+   },
+   {
+    "title": "Additional contribution",
+    "why": "Only 70% of revenue is left after variable costs.",
+    "lines": [
+     "180 × 0.70 = €126"
+    ]
+   },
+   {
+    "title": "Compare with the cost",
+    "lines": [
+     "126 − 100 = +€26 per day"
+    ],
+    "result": "Invest"
+   }
+  ],
+  "pitfalls": [
+   "Comparing €180 of revenue with €100 of cost and forgetting the margin"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "mc-p10-16",
+  "lecture": "s09",
+  "difficulty": 2,
+  "topic": "Combining two dummies",
+  "case": "nuvola",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part B, Exercise 3 – Question 4"
+   }
+  ],
+  "single": true,
+  "prompt": "Holding temperature and daily spending on social media ads constant, what is the expected difference in daily revenue between a Saturday at the city-centre shop and a Tuesday at the train-station shop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "€150",
+    "why": "Only the location effect."
+   },
+   {
+    "id": "b",
+    "text": "€230",
+    "why": "380 − 150: the signs were netted although both effects increase the gap."
+   },
+   {
+    "id": "c",
+    "text": "€380",
+    "why": "Only the weekend effect."
+   },
+   {
+    "id": "d",
+    "text": "€530",
+    "why": "Correct: 380 − (−150)."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "Saturday, city centre: +380 and no location effect. Tuesday, station: no weekend effect and −150. Difference: 380 − (−150) = €530.",
+  "steps": [
+   {
+    "title": "Write down both situations",
+    "why": "Everything that is the same (intercept, temperature, ads) cancels out; only the dummies differ.",
+    "table": {
+     "head": [
+      "Situation",
+      "Weekend (380)",
+      "Station (−150)",
+      "Sum"
+     ],
+     "rows": [
+      [
+       "Saturday, city centre",
+       "1 → +380",
+       "0 → 0",
+       "+380"
+      ],
+      [
+       "Tuesday, station",
+       "0 → 0",
+       "1 → −150",
+       "−150"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Difference",
+    "lines": [
+     "380 − (−150) = 530"
+    ],
+    "result": "€530"
+   }
+  ],
+  "pitfalls": [
+   "Calculating 380 − 150 = 230: subtracting a negative number means adding it"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-01",
+  "lecture": "s07",
+  "difficulty": 1,
+  "topic": "Conjoint – attribute importance",
+  "case": "nordlys",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part C, Mini case Nordlys Outdoor – Question 1"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Which attribute matters most to the Day Hikers? Justify your answer by referring to the importance ratings. Show your calculations.",
+  "modelAnswer": "Importance = range of the partial benefits of an attribute (highest − lowest level).\nMaterial 0.5 − 0 = 0.5; rain protection 0.8 − 0 = 0.8; smart feature 0.1 − 0 = 0.1; price 0 − (−1.5) = 1.5. Sum = 2.9.\nRelative importance: material 17.2%, rain protection 27.6%, smart feature 3.4%, price 51.7%.\nPrice matters most to the Day Hikers: it explains more than half of the differences in their evaluation.",
+  "keyPoints": [
+   "Method: range of partial benefits per attribute",
+   "Ranges 0.5 / 0.8 / 0.1 / 1.5 (sum 2.9)",
+   "Price is most important (51.7%)"
+  ],
+  "steps": [
+   {
+    "title": "Range per attribute",
+    "why": "The further the best and the worst level of an attribute are apart, the more the attribute can change the evaluation.",
+    "lines": [
+     "Material: 0.5 − 0 = 0.5",
+     "Rain protection: 0.8 − 0 = 0.8",
+     "Smart feature: 0.1 − 0 = 0.1",
+     "Price: 0 − (−1.5) = 1.5"
+    ]
+   },
+   {
+    "title": "Relative importance",
+    "why": "Divide each range by the sum of all ranges to make them comparable.",
+    "lines": [
+     "Sum: 0.5 + 0.8 + 0.1 + 1.5 = 2.9",
+     "Price 1.5 / 2.9 = 51.7%",
+     "Rain protection 0.8 / 2.9 = 27.6% · material 17.2% · smart feature 3.4%"
+    ],
+    "result": "Price is the most important attribute (51.7%)"
+   }
+  ],
+  "results": [
+   {
+    "label": "Range of price",
+    "value": 1.5
+   },
+   {
+    "label": "Relative importance of price",
+    "value": 51.7,
+    "unit": "%"
+   }
+  ],
+  "pitfalls": [
+   "Choosing the highest single partial benefit (rain cover 0.8) instead of the largest range",
+   "Including the intercept – it is not an attribute"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-02",
+  "lecture": "s07",
+  "difficulty": 2,
+  "topic": "Conjoint – total perceived value and product line",
+  "case": "nordlys",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part C, Mini case Nordlys Outdoor – Question 2"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Nordlys plans to launch three models:\n• Summit: ultralight Dyneema, integrated rain cover, GPS tracker, €200\n• Heritage: waxed canvas, integrated rain cover, no GPS tracker, €160\n• Metro: recycled polyester, no rain cover, GPS tracker, €120\nThe analytics team has already calculated the total perceived value of each model for two segments. Trekking Enthusiasts: Summit 4.0, Heritage 2.3, Metro 2.7. Urban Commuters: Summit 2.1, Heritage 2.9, Metro 3.4.\nCalculate the total perceived value of each model for Day Hikers. Then identify which model would be preferred by each of the three segments, assuming that consumers select the model with the highest total perceived value, provided that it is at least 3.0. Based on these findings, would you recommend offering all three models? Briefly justify your answer.",
+  "modelAnswer": "Day Hikers: Summit = 2.8 + 0.2 + 0.8 + 0.1 − 1.5 = 2.4; Heritage = 2.8 + 0.5 + 0.8 + 0 − 0.7 = 3.4; Metro = 2.8 + 0 + 0 + 0.1 + 0 = 2.9.\nChoice (highest value, at least 3.0): Day Hikers → Heritage (3.4), Trekking Enthusiasts → Summit (4.0), Urban Commuters → Metro (3.4).\nRecommendation: yes, offer all three. Each model is the first choice of exactly one segment and no segment would accept a second model (all other values are below 3.0). Dropping a model would therefore lose its whole segment (45%, 35% or 20% of target customers) instead of shifting it to another model; there is no cannibalisation. Caveat: costs and margins are not known and should be checked before launch.",
+  "keyPoints": [
+   "Day Hikers: Summit 2.4, Heritage 3.4, Metro 2.9",
+   "Day Hikers → Heritage, Trekking Enthusiasts → Summit, Urban Commuters → Metro",
+   "Yes, offer all three: each model wins one segment",
+   "No second model reaches 3.0, so dropping one loses the segment"
+  ],
+  "steps": [
+   {
+    "title": "Total perceived value for Day Hikers",
+    "why": "Intercept plus the partial benefit of every level the model has.",
+    "table": {
+     "head": [
+      "Model",
+      "Intercept",
+      "Material",
+      "Rain cover",
+      "GPS",
+      "Price",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Summit",
+       "2.8",
+       "+0.2",
+       "+0.8",
+       "+0.1",
+       "−1.5",
+       "2.4"
+      ],
+      [
+       "Heritage",
+       "2.8",
+       "+0.5",
+       "+0.8",
+       "0",
+       "−0.7",
+       "3.4"
+      ],
+      [
+       "Metro",
+       "2.8",
+       "0",
+       "0",
+       "+0.1",
+       "0",
+       "2.9"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Choice per segment",
+    "why": "Take the highest value in each row and check that it is at least 3.0.",
+    "table": {
+     "head": [
+      "Segment (share)",
+      "Summit",
+      "Heritage",
+      "Metro",
+      "Choice"
+     ],
+     "rows": [
+      [
+       "Day Hikers (45%)",
+       "2.4",
+       "3.4",
+       "2.9",
+       "Heritage"
+      ],
+      [
+       "Trekking Enthusiasts (35%)",
+       "4.0",
+       "2.3",
+       "2.7",
+       "Summit"
+      ],
+      [
+       "Urban Commuters (20%)",
+       "2.1",
+       "2.9",
+       "3.4",
+       "Metro"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Recommendation",
+    "why": "Every model wins exactly one segment. No segment has a second model above 3.0: if “its” model disappears, it buys nothing. So the models complement each other instead of competing.",
+    "lines": [
+     "Without Heritage: −45% of target customers",
+     "Without Summit: −35%",
+     "Without Metro: −20%"
+    ],
+    "result": "Yes, offer all three (after checking the margins)"
+   }
+  ],
+  "results": [
+   {
+    "label": "Day Hikers – Summit",
+    "value": 2.4
+   },
+   {
+    "label": "Day Hikers – Heritage",
+    "value": 3.4
+   },
+   {
+    "label": "Day Hikers – Metro",
+    "value": 2.9
+   }
+  ],
+  "pitfalls": [
+   "Forgetting the intercept (all totals would be 2.8 too low)",
+   "Ignoring the 3.0 threshold when discussing whether a segment would switch"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-03",
+  "lecture": "s07",
+  "difficulty": 3,
+  "topic": "Conjoint – interpolation and maximum price",
+  "case": "nordlys",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part C, Mini case Nordlys Outdoor – Question 3"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "Nordlys is considering raising the price of Heritage from €160 to €175. Assuming that the relationship between price and partial benefit is linear between the tested price levels, calculate the Day Hikers’ total perceived value of Heritage at €175. Does Heritage remain their preferred choice? Applying the same purchase rule as in Question 2, what is the maximum price Nordlys can charge for Heritage without losing the Day Hikers?",
+  "modelAnswer": "Between €160 and €200 the partial benefit falls from −0.7 to −1.5, i.e. by 0.8 over €40 = −0.02 per euro.\nAt €175: −0.7 − 15 × 0.02 = −1.0. Total = 2.8 + 0.5 + 0.8 + 0 − 1.0 = 3.1.\nHeritage remains the preferred choice: 3.1 is above Metro (2.9) and Summit (2.4) and above the threshold of 3.0.\nMaximum price: the value may fall from 3.4 to 3.0, i.e. by 0.4. 0.4 / 0.02 = €20, so €160 + €20 = €180. At €180 Heritage is worth exactly 3.0, still above Metro (2.9), so the threshold is the binding limit.",
+  "keyPoints": [
+   "Slope −0.02 per euro between €160 and €200",
+   "Partial benefit at €175 = −1.0, total value 3.1",
+   "Still preferred (3.1 > 2.9 and ≥ 3.0)",
+   "Maximum price €180 (value exactly 3.0)"
+  ],
+  "steps": [
+   {
+    "title": "Slope between the two tested prices",
+    "why": "Linear means: every additional euro costs the same amount of benefit.",
+    "lines": [
+     "€160 → −0.7, €200 → −1.5",
+     "(−1.5 − (−0.7)) / (200 − 160) = −0.8 / 40",
+     "= −0.02 per euro"
+    ]
+   },
+   {
+    "title": "Value at €175",
+    "why": "€15 more than €160.",
+    "lines": [
+     "Partial benefit: −0.7 − 15 × 0.02 = −1.0",
+     "Total: 2.8 + 0.5 + 0.8 + 0 − 1.0 = 3.1"
+    ],
+    "result": "3.1"
+   },
+   {
+    "title": "Still the first choice?",
+    "why": "Two conditions: higher than the alternatives and at least 3.0.",
+    "lines": [
+     "3.1 > 2.9 (Metro) > 2.4 (Summit)",
+     "3.1 ≥ 3.0"
+    ],
+    "result": "Yes"
+   },
+   {
+    "title": "Maximum price",
+    "why": "How far may the value fall before a condition breaks? The 3.0 threshold is hit before Metro’s 2.9.",
+    "lines": [
+     "Room: 3.4 − 3.0 = 0.4",
+     "0.4 / 0.02 = €20",
+     "160 + 20 = €180"
+    ],
+    "result": "€180 (value exactly 3.0; still above Metro)"
+   }
+  ],
+  "results": [
+   {
+    "label": "Total perceived value at €175",
+    "value": 3.1
+   },
+   {
+    "label": "Maximum price",
+    "value": 180,
+    "unit": "€"
+   }
+  ],
+  "pitfalls": [
+   "Using the slope between €120 and €160 (−0.0175) instead of the relevant interval",
+   "Solving against Metro’s 2.9 (→ €185) and overlooking the 3.0 threshold"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-04",
+  "lecture": "s06",
+  "difficulty": 2,
+  "topic": "A/B test – CTR, conversion rate, ROAS",
+  "case": "nordlys",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part C, Mini case Nordlys Outdoor – Question 4"
+   }
+  ],
+  "verb": "calculate",
+  "prompt": "For both versions of the landing page, calculate the click-through rate, the conversion rate and the return on advertising spend. Which version performs better, and why?",
+  "modelAnswer": "Click-through rate = clicks / visitors: A 1,800 / 30,000 = 6.0%; B 1,500 / 30,000 = 5.0%.\nConversion rate = purchases / visitors: A 135 / 30,000 = 0.45%; B 180 / 30,000 = 0.60%. (Related to clicks: A 7.5%, B 12.0%.)\nROAS = revenue / ad spend: A 135 × 160 / 5,400 = 21,600 / 5,400 = 4.0; B 180 × 160 / 5,400 = 28,800 / 5,400 = 5.33.\nVersion B performs better. A attracts more clicks, but B turns more visitors into buyers (+45 purchases, +33%) and returns €5.33 instead of €4.00 per euro of advertising at the same cost. The goal of the page is sales, not clicks.",
+  "keyPoints": [
+   "CTR: A 6.0%, B 5.0%",
+   "Conversion rate: A 0.45%, B 0.60% of visitors (7.5% / 12% of clicks)",
+   "ROAS: A 4.0, B 5.33",
+   "B is better: purchases and revenue count, not clicks"
+  ],
+  "steps": [
+   {
+    "title": "Click-through rate",
+    "why": "Share of visitors who click “Shop now”.",
+    "lines": [
+     "A: 1,800 / 30,000 = 6.0%",
+     "B: 1,500 / 30,000 = 5.0%"
+    ],
+    "result": "A ahead"
+   },
+   {
+    "title": "Conversion rate",
+    "why": "Share of visitors who buy. If your course formula relates purchases to clicks, state it – the ranking is the same.",
+    "lines": [
+     "A: 135 / 30,000 = 0.45% (of clicks: 7.5%)",
+     "B: 180 / 30,000 = 0.60% (of clicks: 12.0%)"
+    ],
+    "result": "B ahead"
+   },
+   {
+    "title": "Return on advertising spend",
+    "why": "Revenue per euro of advertising. Revenue = purchases × average order value.",
+    "lines": [
+     "A: 135 × 160 = €21,600; 21,600 / 5,400 = 4.0",
+     "B: 180 × 160 = €28,800; 28,800 / 5,400 = 5.33"
+    ],
+    "result": "B ahead"
+   },
+   {
+    "title": "Decide",
+    "why": "Clicks are only a step on the way. The page is meant to sell: at the same cost B brings 45 more purchases and €7,200 more revenue.",
+    "result": "Version B performs better"
+   }
+  ],
+  "results": [
+   {
+    "label": "CTR Version A",
+    "value": 6,
+    "unit": "%"
+   },
+   {
+    "label": "CTR Version B",
+    "value": 5,
+    "unit": "%"
+   },
+   {
+    "label": "ROAS Version A",
+    "value": 4
+   },
+   {
+    "label": "ROAS Version B",
+    "value": 5.33
+   }
+  ],
+  "pitfalls": [
+   "Declaring A the winner because of the higher CTR",
+   "Forgetting the average order value in the ROAS"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-05",
+  "lecture": "s06",
+  "difficulty": 3,
+  "topic": "t-test and chi-square test side by side",
+  "case": "nordlys",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part C, Mini case Nordlys Outdoor – Question 5a"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "The analytics team also ran two statistical tests:\n• Purchase intention (1–7 scale), measured for 250 randomly selected visitors per version (mean A = 4.5; mean B = 4.8). Two-sided t-test, difference calculated as (Version A − Version B): t(498) = −1.30, p = 0.194.\n• Purchase completed (0 = no; 1 = yes) for all visitors of each version: chi-square = 6.46, p = 0.011.\na) Interpret both results and explain why they can lead to different conclusions. Which version should Nordlys use for the Heritage launch, and how is this choice consistent with the conjoint results?",
+  "modelAnswer": "Purchase intention: B is 0.3 points higher, but p = 0.194 > 0.05, so the difference is not significant; it could be chance.\nPurchases: p = 0.011 < 0.05, so the difference (0.45% vs 0.60%) is significant; B leads to more purchases.\nWhy different: (1) sample size – 250 vs 30,000 visitors per version; a small sample has little power to detect a small difference; not significant does not mean “no effect”. (2) Different variables – a stated intention is not actual behaviour. Both results point in the same direction (B higher), so they do not contradict each other.\nDecision: use Version B. It rests on real behaviour of all visitors and a significant test.\nConsistency with the conjoint: Version B stresses the integrated rain cover, Version A the waxed canvas. For Day Hikers, the target segment of Heritage, the rain cover has the higher partial benefit (0.8 vs 0.5) and rain protection is more important than material (27.6% vs 17.2%).",
+  "keyPoints": [
+   "Intention: p = 0.194 > 0.05, not significant",
+   "Purchases: p = 0.011 < 0.05, significant, B better",
+   "Reasons: sample size (250 vs 30,000) and stated intention vs actual behaviour",
+   "Use Version B",
+   "Conjoint: rain cover 0.8 > waxed canvas 0.5 for Day Hikers"
+  ],
+  "steps": [
+   {
+    "title": "Read each test",
+    "why": "Compare the p value with 5%, then look at the direction.",
+    "table": {
+     "head": [
+      "Test",
+      "Difference",
+      "p value",
+      "Conclusion"
+     ],
+     "rows": [
+      [
+       "t-test: purchase intention",
+       "A 4.5, B 4.8",
+       "0.194 > 0.05",
+       "Not significant: may be chance"
+      ],
+      [
+       "Chi-square: purchase completed",
+       "A 0.45%, B 0.60%",
+       "0.011 < 0.05",
+       "Significant: B sells more"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Why can they differ?",
+    "why": "Two reasons; neither is a contradiction.",
+    "lines": [
+     "Sample size: 250 vs 30,000 visitors per version. Small samples miss small differences – “not significant” does not mean “no effect”.",
+     "Variable: the t-test measures what people say, the chi-square test what they do.",
+     "Both point in the same direction: B is higher."
+    ]
+   },
+   {
+    "title": "Decision",
+    "why": "Actual purchases are the goal of the page and were measured for all visitors.",
+    "result": "Use Version B"
+   },
+   {
+    "title": "Link to the conjoint",
+    "why": "Heritage is the choice of the Day Hikers. B talks about what they value more.",
+    "lines": [
+     "Rain cover (B): partial benefit 0.8, attribute importance 27.6%",
+     "Waxed canvas (A): partial benefit 0.5, attribute importance 17.2%"
+    ],
+    "result": "The test confirms the conjoint"
+   }
+  ],
+  "pitfalls": [
+   "Writing “p = 0.194 proves that both versions are equal”",
+   "Reading the negative t value as “B is worse”: it only reflects A − B"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "sa-p10-06",
+  "lecture": "s06",
+  "difficulty": 2,
+  "topic": "Which metric decides an A/B test?",
+  "case": "nordlys",
+  "paperOnly": true,
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Final exam 2026",
+    "ref": "Part C, Mini case Nordlys Outdoor – Question 5b"
+   }
+  ],
+  "verb": "explain",
+  "prompt": "b) The marketing manager objects that Version A achieved a significantly higher click-through rate (chi-square = 28.9, p < 0.001) and that the test is therefore inconclusive. How do you respond?",
+  "modelAnswer": "The observation is correct, the conclusion is not. A really does attract more clicks, but the click is only an intermediate step. The decisive metric must fit the goal of the launch: purchases and revenue. There B is significantly better (0.60% vs 0.45%, p = 0.011) with a higher ROAS (5.33 vs 4.0) at the same spend.\nThe two results fit together: A arouses curiosity but attracts clicks that do not buy (7.5% of clicks convert), B attracts fewer but better-qualified clicks (12%).\nA very small p value does not make a metric more important; it only says that the difference is not chance. The test is therefore conclusive: choose B. For the future: fix the primary metric before the test starts. The click strength of A can be used as an idea for a follow-up test, e.g. combining its opening with B’s message.",
+  "keyPoints": [
+   "CTR is only an intermediate metric",
+   "Goal is purchases/ROAS: B is significantly better",
+   "A attracts clicks that do not convert (7.5% vs 12%)",
+   "A small p value says nothing about relevance",
+   "Test is conclusive → B; define the primary metric in advance"
+  ],
+  "steps": [
+   {
+    "title": "What is right about the objection",
+    "why": "A’s higher click-through rate (6.0% vs 5.0%) is significant. It is a real effect, not chance."
+   },
+   {
+    "title": "Why it does not decide",
+    "why": "The click is a step on the way; Nordlys earns money with purchases.",
+    "table": {
+     "head": [
+      "Metric",
+      "Version A",
+      "Version B",
+      "Role"
+     ],
+     "rows": [
+      [
+       "Click-through rate",
+       "6.0%",
+       "5.0%",
+       "Intermediate step"
+      ],
+      [
+       "Purchases per click",
+       "7.5%",
+       "12.0%",
+       "Quality of the clicks"
+      ],
+      [
+       "Conversion rate (visitors)",
+       "0.45%",
+       "0.60%",
+       "Goal"
+      ],
+      [
+       "ROAS",
+       "4.0",
+       "5.33",
+       "Goal"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Significance is not importance",
+    "why": "p < 0.001 for clicks does not outweigh p = 0.011 for purchases. The p value only says how unlikely chance is, not how much the metric matters."
+   },
+   {
+    "title": "Answer to the manager",
+    "why": "Both results are compatible: A creates curiosity, B creates buyers. In future, fix the primary metric before the test.",
+    "result": "The test is conclusive: use Version B"
+   }
+  ],
+  "pitfalls": [
+   "Comparing p values to decide which metric “wins”",
+   "Dismissing the CTR result as wrong instead of explaining its role"
+  ]
+ }
+]
