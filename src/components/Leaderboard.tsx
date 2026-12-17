@@ -31,7 +31,9 @@ import { useApp, useHydrated } from "@/lib/store";
 import { announce, celebrate, useToasts } from "@/lib/toast";
 import { useNow } from "@/lib/useNow";
 import { alpha, cn, dayKey, nextWeekStart, weekKey } from "@/lib/utils";
+import { loadLeagues, useLeagues } from "@/lib/leagues";
 import { useFocus } from "./FocusHour";
+import { InviteCards, LeagueManager, LeagueTabs, UNI, type LeagueTab } from "./Leagues";
 import { Bar, Button, Skeleton } from "./ui";
 
 const SORTS: { id: SortBy; label: string }[] = [
@@ -81,14 +83,21 @@ function LeaderboardInner() {
   const now = useNow();
   const [by, setBy] = useState<SortBy>("week");
   const session = useAuth((a) => a.session);
+  const leagues = useLeagues((l) => l.leagues);
+  const [tab, setTab] = useState<LeagueTab>(UNI);
+  // gerade aufgelöste oder verlassene Liga → zurück zur Uni-Liga
+  const league = leagues.find((l) => l.id === tab);
+  const uni = !league && tab !== "neu";
 
   // Laden beim Öffnen und beim Zurückkehren in die App (höchstens alle 30 s)
   useEffect(() => {
     void loadBoard();
+    void loadLeagues();
     const onVisible = () => {
       const { loadedAt, status } = useBoard.getState();
       if (document.visibilityState === "visible" && status !== "loading" && (!loadedAt || Date.now() - loadedAt > 30_000)) {
         void loadBoard();
+        void loadLeagues();
       }
     };
     document.addEventListener("visibilitychange", onVisible);
@@ -104,7 +113,7 @@ function LeaderboardInner() {
 
   // Eigene Zeile immer mit dem aktuellen lokalen Stand, auch bevor die nächste Meldung raus ist
   const myId = session?.uid ?? null;
-  const rows = useMemo(() => {
+  const allRows = useMemo(() => {
     let entries: Entry[] = board.entries;
     if (session) {
       const own: Entry = { ...statsFrom(s, session.name, now), id: session.uid, at: now };
@@ -112,6 +121,11 @@ function LeaderboardInner() {
     }
     return rankEntries(entries, by, now);
   }, [board.entries, session, s, by, now]);
+  // Private Liga: dieselben Stände, nur unter den Mitgliedern neu nummeriert
+  const rows = useMemo(
+    () => (league ? rankEntries(allRows.filter((r) => league.members.includes(r.id)), by, now) : allRows),
+    [allRows, league, by, now],
+  );
   const mine = rows.find((r) => r.id === myId);
 
   // Stand beim letzten Besuch: einmal pro geladener Liste lesen, dann den neuen Stand merken
@@ -188,11 +202,20 @@ function LeaderboardInner() {
           aria-label="Aktualisieren"
           title="Aktualisieren"
           disabled={board.status === "loading"}
-          onClick={() => void loadBoard()}
+          onClick={() => {
+            void loadBoard();
+            void loadLeagues();
+          }}
         >
           <RefreshCw className={cn("size-4 shrink-0", board.status === "loading" && "animate-spin")} />
         </Button>
       </section>
+
+      <InviteCards onJoined={setTab} />
+      <LeagueTabs tab={league || tab === "neu" ? tab : UNI} onChange={setTab} />
+      {(league || tab === "neu") && <LeagueManager key={league?.id ?? "neu"} league={league} people={allRows} onChange={setTab} />}
+      {tab !== "neu" && (
+        <>
 
       <div role="tablist" aria-label="Sortierung" className="inline-flex rounded-full border border-line bg-surface p-1">
         {SORTS.map((o) => (
@@ -214,8 +237,8 @@ function LeaderboardInner() {
 
       {board.error && <p className="text-sm text-bad">{board.error}</p>}
 
-      {myId && board.loadedAt && <PrizeCard rows={rows} myId={myId} now={now} />}
-      {by === "week" && <WeekCard rows={rows} now={now} myId={myId} />}
+      {uni && myId && board.loadedAt && <PrizeCard rows={allRows} myId={myId} now={now} />}
+      {by === "week" && <WeekCard rows={rows} now={now} myId={myId} prizes={uni} />}
       {by === "today" && <TeamCard rows={rows} />}
       {myId && rows.length > 1 && <DuelCard rows={rows} myId={myId} by={by} />}
       {showPodium && <Podium rows={rows} by={by} myId={myId} />}
@@ -245,8 +268,8 @@ function LeaderboardInner() {
                 by={by}
                 me={r.id === myId}
                 now={now}
-                moved={movement(prevSeen?.ranks[by] ?? null, r)}
-                prize={by === "week" && r.weekNow > 0 ? podiumPrize(r.rank, weekActive) : 0}
+                moved={uni ? movement(prevSeen?.ranks[by] ?? null, r) : undefined}
+                prize={uni && by === "week" && r.weekNow > 0 ? podiumPrize(r.rank, weekActive) : 0}
               />
             </motion.li>
           ))}
@@ -271,8 +294,11 @@ function LeaderboardInner() {
           </li>
           <li>Liga nach Level: Bronze 1, Silber 3, Gold 5, Platin 8, Diamant 12, Legende 17</li>
           <li>Pfeile: Auf- und Abstiege seit deinem letzten Besuch</li>
+          <li>Uni-Liga: alle Konten, automatisch dabei. Prämien, Pokale und Pfeile gibt es nur dort.</li>
         </ul>
       </details>
+        </>
+      )}
     </div>
   );
 }
@@ -683,7 +709,7 @@ function countdown(ms: number): string {
 }
 
 /** Wochenliga: Restzeit bis Montag, Zahl der Aktiven, dein Platz in der Woche. */
-function WeekCard({ rows, now, myId }: { rows: Row[]; now: number; myId: string | null }) {
+function WeekCard({ rows, now, myId, prizes }: { rows: Row[]; now: number; myId: string | null; prizes: boolean }) {
   const active = rows.filter((r) => r.weekNow > 0);
   const me = rows.find((r) => r.id === myId);
   const leader = active[0];
@@ -717,7 +743,7 @@ function WeekCard({ rows, now, myId }: { rows: Row[]; now: number; myId: string 
             : "Du hast diese Woche noch keine XP."}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+      {prizes && <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
         <span className="text-muted">Prämie am Sonntag:</span>
         {PODIUM_PRIZES.map((xp, i) => (
           <span
@@ -728,7 +754,7 @@ function WeekCard({ rows, now, myId }: { rows: Row[]; now: number; myId: string 
             {i + 1}. +{xp} XP
           </span>
         ))}
-      </div>
+      </div>}
     </section>
   );
 }

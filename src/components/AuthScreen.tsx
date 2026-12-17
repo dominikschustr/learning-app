@@ -60,7 +60,7 @@ export function AuthScreen() {
         <h1 className="display mt-8 text-4xl">{title}</h1>
         <p className="mt-2 text-sm text-muted">
           {mode === "register"
-            ? "Mit deinem Konto ist dein Lernstand auf allen Geräten gleich, und du erscheinst in der Rangliste."
+            ? "Mit deinem Konto ist dein Lernstand auf allen Geräten gleich, und du bist automatisch in der Uni-Liga dabei."
             : mode === "login"
               ? "Melde dich an, um weiterzulernen."
               : "Gib deine E-Mail-Adresse ein, dann schicken wir dir einen Link für ein neues Passwort."}
@@ -95,13 +95,13 @@ export function AuthScreen() {
         >
           {mode === "register" && (
             <label className="block">
-              <span className="mb-1 block text-sm font-medium text-ink-2">Name (sichtbar in der Rangliste)</span>
+              <span className="mb-1 block text-sm font-medium text-ink-2">Name (für alle in der Uni-Liga sichtbar)</span>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={NAME_MAX}
                 autoComplete="nickname"
-                placeholder="z. B. Dominik"
+                placeholder="z. B. Alex"
                 required
                 className={field}
               />

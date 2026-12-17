@@ -6,7 +6,9 @@ import { useAuth, useAuthHydrated } from "@/lib/auth";
 import { startFunAudio, useFun } from "@/lib/fun";
 import { startHighlights, useHighlights } from "@/lib/highlights";
 import { startAutoPublish } from "@/lib/leaderboard";
+import { loadLeagues } from "@/lib/leagues";
 import { refreshReminder } from "@/lib/push";
+import { useAccess } from "@/lib/access";
 import { useApp, useHydrated } from "@/lib/store";
 import { startAutoSync } from "@/lib/sync";
 import { useTimer } from "@/lib/timer";
@@ -15,6 +17,7 @@ import { startUsageTracking } from "@/lib/usage";
 import { AuthScreen } from "./AuthScreen";
 import { FunLayer } from "./FunLayer";
 import { Icon } from "./Icon";
+import { useAccessSync } from "./Paywall";
 import { WeekWinner } from "./WeekWinner";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -27,6 +30,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     void useHighlights.persist.rehydrate();
     void useTimer.persist.rehydrate();
     void useFun.persist.rehydrate();
+    void useAccess.persist.rehydrate();
   }, []);
   // Automatische Synchronisation erst, wenn der lokale Stand geladen ist
   useEffect(() => (hydrated ? startAutoSync() : undefined), [hydrated]);
@@ -35,10 +39,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => (hydrated ? startUsageTracking() : undefined), [hydrated]);
   // Markierte Fragen der Lerngruppe laden und aktuell halten
   useEffect(() => (hydrated ? startHighlights() : undefined), [hydrated]);
+  useAccessSync(hydrated);
   // Töne des Spaßmodus bei der ersten Eingabe freischalten
   useEffect(() => startFunAudio(), []);
   // Erinnerung ans Tagesziel: Abo dieses Geräts beim Start (und nach Kontowechsel) prüfen und melden
   const uid = useAuth((s) => s.session?.uid);
+  // Einladungen in private Ligen beim Start holen (Punkt am Pokal in der Kopfleiste)
+  useEffect(() => {
+    if (uid) void loadLeagues();
+  }, [uid]);
   useEffect(() => {
     if (hydrated && uid) refreshReminder().catch(() => undefined);
   }, [hydrated, uid]);

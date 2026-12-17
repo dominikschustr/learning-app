@@ -235,6 +235,82 @@ describe.skipIf(!EMULATOR || !AUTH)("Konten und Firestore-Regeln", () => {
     expect(await raw("GET", `originals/${foreign.id}`, anna.token)).toBe(403);
   });
 
+  it("Private Ligen: beitreten geht nur mit Einladung an die eigene Adresse", async () => {
+    const dora = await register("Dora", "Dora@Example.com");
+    const league = { league: "liga1", leagueName: "Lerngruppe", owner: anna.uid, from: "Anna" };
+    const forBen = { ...league, email: "ben@example.com" };
+    await cloud.leagueCreate(anna.token, "liga1", "Lerngruppe", anna.uid);
+    expect(await cloud.leagueList(anna.token, anna.uid)).toEqual([{ id: "liga1", name: "Lerngruppe", owner: anna.uid, members: [anna.uid] }]);
+
+    // Außenstehende sehen die Liga nicht, kommen nicht hinein und können niemanden einladen
+    expect(await raw("GET", "leagues/liga1", ben.token)).toBe(403);
+    expect(await raw("GET", "leagues", ben.token)).toBe(403);
+    await expect(cloud.leagueList(ben.token, anna.uid)).rejects.toThrow();
+    await expect(cloud.inviteAccept(ben.token, forBen, ben.uid)).rejects.toThrow();
+    await expect(cloud.invitePut(ben.token, { ...forBen, owner: ben.uid })).rejects.toThrow();
+    await expect(cloud.invitePut(ben.token, forBen)).rejects.toThrow();
+    // niemand legt eine Liga für andere an oder nimmt jemanden ohne Einladung auf
+    await expect(cloud.leagueCreate(ben.token, "liga2", "Fremd", anna.uid)).rejects.toThrow();
+    const members = (...uids: string[]) => ({ fields: { members: { arrayValue: { values: uids.map((stringValue) => ({ stringValue })) } } } });
+    expect(await raw("PATCH", "leagues/liga1?updateMask.fieldPaths=members", anna.token, members(anna.uid, ben.uid))).toBe(403);
+
+    await cloud.invitePut(anna.token, forBen);
+    await cloud.invitePut(anna.token, { ...league, email: "dora@example.com" });
+    await expect(cloud.invitePut(anna.token, { ...league, email: "keine-adresse" })).rejects.toThrow();
+    // jede eingeladene Person sieht nur die eigene Einladung
+    expect(await cloud.inviteList(ben.token, "email", "ben@example.com")).toEqual([forBen]);
+    await expect(cloud.inviteList(ben.token, "email", "dora@example.com")).rejects.toThrow();
+    await expect(cloud.inviteList(ben.token, "owner", anna.uid)).rejects.toThrow();
+    expect((await cloud.inviteList(anna.token, "owner", anna.uid)).map((i) => i.email).sort()).toEqual(["ben@example.com", "dora@example.com"]);
+    // mit Einladung nur sich selbst eintragen
+    expect(await raw("PATCH", "leagues/liga1?updateMask.fieldPaths=members", ben.token, members(anna.uid, dora.uid))).toBe(403);
+
+    await cloud.inviteAccept(ben.token, forBen, ben.uid);
+    expect((await cloud.leagueList(ben.token, ben.uid))[0].members).toEqual([anna.uid, ben.uid]);
+    expect(await cloud.inviteList(ben.token, "email", "ben@example.com")).toEqual([]);
+    // die Adresse wird unabhängig von Groß- und Kleinschreibung erkannt
+    await cloud.inviteAccept(dora.token, { ...league, email: "dora@example.com" }, dora.uid);
+
+    // Mitglieder: weder umbenennen, andere entfernen noch auflösen – nur selbst austreten
+    await expect(cloud.leagueRename(ben.token, "liga1", "Gekapert")).rejects.toThrow();
+    await expect(cloud.leagueRemoveMember(ben.token, "liga1", dora.uid)).rejects.toThrow();
+    await expect(cloud.leagueDelete(ben.token, "liga1")).rejects.toThrow();
+    await cloud.leagueRemoveMember(ben.token, "liga1", ben.uid);
+    expect(await cloud.leagueList(ben.token, ben.uid)).toEqual([]);
+    await expect(cloud.inviteAccept(ben.token, forBen, ben.uid)).rejects.toThrow();
+
+    // Gründer:in: umbenennen, entfernen, auflösen – aber nicht selbst austreten
+    await cloud.leagueRename(anna.token, "liga1", "Neu");
+    await cloud.leagueRemoveMember(anna.token, "liga1", dora.uid);
+    expect(await cloud.leagueList(anna.token, anna.uid)).toEqual([{ id: "liga1", name: "Neu", owner: anna.uid, members: [anna.uid] }]);
+    await expect(cloud.leagueRemoveMember(anna.token, "liga1", anna.uid)).rejects.toThrow();
+    await cloud.leagueDelete(anna.token, "liga1");
+    expect(await cloud.leagueList(anna.token, anna.uid)).toEqual([]);
+  });
+
+  it("Private Ligen: Einladung ablehnen und zurückziehen", async () => {
+    const i = { league: "liga3", leagueName: "Zwei", owner: anna.uid, from: "Anna", email: "ben@example.com" };
+    await cloud.leagueCreate(anna.token, "liga3", "Zwei", anna.uid);
+    await cloud.invitePut(anna.token, i);
+    await cloud.inviteDelete(ben.token, "liga3", i.email);
+    expect(await cloud.inviteList(anna.token, "owner", anna.uid)).toEqual([]);
+    await cloud.invitePut(anna.token, i);
+    await cloud.inviteDelete(anna.token, "liga3", i.email);
+    expect(await cloud.inviteList(ben.token, "email", i.email)).toEqual([]);
+    await cloud.leagueDelete(anna.token, "liga3");
+  });
+
+  it("Zugang: jedes Konto liest nur den eigenen, schreiben kann ihn keines", async () => {
+    expect(await cloud.accessGet(anna.uid, anna.token)).toBeNull();
+    expect(await raw("PATCH", `access/${anna.uid}`, anna.token, { fields: {} })).toBe(403);
+    // „owner“ umgeht im Emulator die Regeln wie später das Dienstkonto des Bezahlsystems
+    const until = "2027-06-30T00:00:00Z";
+    expect(await raw("PATCH", `access/${anna.uid}`, "owner", { fields: { until: { timestampValue: until } } })).toBe(200);
+    expect(await cloud.accessGet(anna.uid, anna.token)).toEqual({ until: Date.parse(until) });
+    expect(await raw("GET", `access/${anna.uid}`, ben.token)).toBe(403);
+    expect(await raw("DELETE", `access/${anna.uid}`, anna.token)).toBe(403);
+  });
+
   it("Konto löschen: Lernstand, Eintrag und Konto sind weg", async () => {
     const c = await register("Clara", "clara@example.com");
     await cloud.progressPut(c.uid, c.token, { xp: 5 }, null);

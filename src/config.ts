@@ -17,3 +17,11 @@ export const FIREBASE = {
 export const PUSH = {
   vapidPublicKey: "BAkK5B9g5X_F9B-tpYWx_HJ90wWKvqn2MjR_jXFw_GTXemPlhhb-4l4lfAoAbcTHdk_giy5b98gs1ckZW-1FZMY",
 };
+
+/**
+ * Paywall: Ohne Zugang (access/{uid} in Firestore) ist je Fach nur das erste Kapitel offen, siehe src/lib/access.ts.
+ * Erst einschalten, wenn ein Bezahlsystem access/{uid} schreibt UND die Inhalte nicht mehr öffentlich liegen: Solange
+ * Repo und statische Seite öffentlich sind, ist das nur eine Sperre der Oberfläche.
+ * Vorschau auf einem Gerät: /settings/?paywall=an (bzw. aus).
+ */
+export const PAYWALL: { enabled: boolean } = { enabled: false };

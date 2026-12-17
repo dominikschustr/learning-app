@@ -1,6 +1,6 @@
 # Lernwerk
 
-Lern-App für meine Uni-Fächer: Kapitel mit Level, Karteikarten, Übungsfragen mit Spaced Repetition,
+Lern-App für Uni-Fächer: Kapitel mit Level, Karteikarten, Übungsfragen mit Spaced Repetition,
 Kapiteltests, ein Abschlusstest im Prüfungsformat und eine Rangliste. Konzept: [KONZEPT.md](KONZEPT.md).
 
 **Live:** https://dominikschustr.github.io/learning-app/ – jede Person hat ihren eigenen Lernstand im eigenen Browser.
@@ -61,7 +61,10 @@ Die App läuft nur mit Konto. Konten, Lernstände und Rangliste liegen in einem 
 Was die Regeln sicherstellen: Den Lernstand (`progress/{uid}`) kann nur das eigene Konto lesen und schreiben;
 die Rangliste (`users/{uid}`: Name, XP, Tagesstand, Tagesziel, Streak) und die markierten Fragen
 (`highlights/{uid}`: Name und markierte Fragen) sehen alle Angemeldeten, ändern kann jedes Konto nur den
-eigenen Eintrag. Die Original-Klausuren (`originals/{hash}`) können alle Angemeldeten laden; hochladen lassen sich
+eigenen Eintrag. Private Ligen (`leagues/{id}`) lesen nur ihre Mitglieder; beitreten kann nur, wer eine Einladung
+(`invites/{liga}_{adresse}`) an die eigene E-Mail-Adresse hat. Einladungen sehen nur die einladende und die eingeladene
+Person, andere Mitglieder also keine Adressen. Den Zugang (`access/{uid}`) liest nur das eigene Konto, schreiben kann
+ihn kein Konto. Die Original-Klausuren (`originals/{hash}`) können alle Angemeldeten laden; hochladen lassen sich
 nur genau die Dateien aus der Liste in den Regeln.
 
 ### 3. Mitteilungen (Tagesziel und Rangliste)
@@ -122,7 +125,15 @@ vergessen?“ schickt einen Link per E-Mail). Der Lernstand gehört zum Konto: A
 er sich automatisch ab (nach Änderungen, beim Wechsel zurück in die App, wenn das Gerät wieder online ist).
 Beim Abmelden wird der Stand zuerst hochgeladen und dann vom Gerät entfernt.
 
-Unter *Rangliste* (Pokal-Symbol oben) stehen alle Konten mit Level/XP, Antworten heute (mit Tagesziel) und
+Unter *Rangliste* (Pokal-Symbol oben) gibt es zwei Arten von Ligen:
+
+- **Uni-Liga**: alle, die sich angemeldet haben. Nur hier gibt es Wochenprämie, Pokale und Auf-/Abstiegspfeile.
+- **Private Ligen**: selbst anlegen (höchstens 50 Mitglieder) und Freunde über ihre E-Mail-Adresse einladen. Die App
+  verschickt selbst keine E-Mails: Die Einladung erscheint in der App, sobald sich die Person mit genau dieser Adresse
+  anmeldet (Punkt am Pokal-Symbol). „E-Mail schreiben“ öffnet das eigene Mailprogramm mit fertigem Text. Wer die Liga
+  angelegt hat, kann sie umbenennen, Mitglieder entfernen und sie auflösen; alle anderen können austreten.
+
+In der Uni-Liga stehen alle Konten mit Level/XP, Antworten heute (mit Tagesziel) und
 Streak sowie die **Wochenliga** (XP von Montag bis Sonntag, Neustart jeden Montag um 0 Uhr) – dazu Siegertreppchen, Ligen nach Level (Bronze bis Legende), Streak-Abzeichen, „Dein Duell“ mit den Plätzen
 vor und hinter dir, ein gemeinsames Tagesziel aller, Auf-/Abstiegspfeile und Überhol-Meldungen seit dem letzten Besuch
 (gemerkt auf dem Gerät) sowie vier Ranglisten-Achievements. Für die Wochenliga meldet jedes Konto zusätzlich `weekXp` und `week` (Montag der
@@ -138,6 +149,10 @@ synchronisiert; die Zahl gewonnener Wochenligen meldet jedes Konto als `wins` (P
 es `focusUntil` (Ende der laufenden Fokus-Stunde) für das 2×-Abzeichen; jede Zeile hat ein Profilbild mit Statuspunkt
 (grün = in den letzten 10 Minuten aktiv, rot = heute noch nichts gelernt) und den Status als Text („online“, „vor 2 Std.
 aktiv“, „zuletzt gestern“). Über der Liste steht, wer gerade lernt; die Seite lädt dafür jede Minute nach. Überhol-Meldungen kommen zuerst aus der Wochenliga, sonst aus der Level-Rangliste.
+
+**Klausurtermine** trägt jede Person auf der Fachseite selbst ein; vorgegebene Termine gibt es nicht. Ohne Termin
+entfallen Countdown und Prüfungsplan. Konten, die vor dem 17.12.2026 schon gelernt haben, behalten die früher fest
+eingetragenen Termine als eigene ([`src/lib/legacy.ts`](src/lib/legacy.ts)).
 
 **Aufgaben je Klausur:** Unter *Ganze Klausuren* zeigt jede Karte je Teil einen Punkt pro Aufgabe in der Farbe ihres
 Stands und eine aufklappbare Aufgabenliste wie in der Aufgaben-Tabelle – auswählen, einzeln oder als Auswahl üben.
@@ -159,6 +174,20 @@ gemeinsame Liste. Karteikarten-Markierungen bleiben privat.
 zu den *Klausuraufgaben* ihres Kapitels. In der Aufgaben-Tabelle bilden sie die hervorgehobene Gruppe
 *Zusatzaufgaben* (ohne Punkte), beim Üben trägt die Frage das Etikett „Zusatzaufgabe“. Beispiel:
 `content/subjects/accounting/questions/extra-t1.json` (Single vs. two statements, nature vs. function).
+
+## Zugang (Paywall)
+
+Vorbereitet, aber **ausgeschaltet** (`PAYWALL.enabled` in [`src/config.ts`](src/config.ts)). Eingeschaltet ist je Fach
+nur das erste Kapitel offen, alles andere zeigt den Sperrbildschirm (`/zugang`). Vollen Zugang hat ein Konto, für das es
+`access/{uid}` gibt (optional mit Ablauf `until`); schreiben darf das nur ein Dienstkonto, später also der
+Zahlungsanbieter über einen Server. Vorschau nur auf dem eigenen Gerät: `/settings/?paywall=an`, zurück mit `?paywall=aus`.
+
+Vor dem Einschalten nötig, denn bisher ist das nur eine Sperre in der Oberfläche:
+
+1. Weg von GitHub Pages auf ein Hosting mit Server, Repo auf privat stellen (die Inhalte stehen auch im Git-Verlauf).
+2. Fragen, Karten und Klausuren erst nach Prüfung des Zugangs ausliefern statt als Teil der statischen Seite.
+3. Rechte an fremdem Material klären (Verlagsaufgaben, Vorlesungsfolien, Altklausuren).
+4. Zahlungsanbieter anbinden, der nach dem Kauf `access/{uid}` anlegt.
 
 ## Spaßmodus
 

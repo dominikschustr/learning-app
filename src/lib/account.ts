@@ -3,6 +3,8 @@
 import { clearSession, deleteAuthAccount, getIdToken, reauthenticate, useAuth } from "./auth";
 import { highlightDelete, progressDelete, userDelete } from "./cloud";
 import { clearHighlights } from "./highlights";
+import { clearLeagues, leaveAllLeagues } from "./leagues";
+import { clearAccess } from "./access";
 import { publishNow, useBoard, writePublished } from "./leaderboard";
 import { disableReminder } from "./push";
 import { useApp } from "./store";
@@ -16,6 +18,8 @@ function clearLocal() {
   useBoard.setState({ entries: [], status: "idle", error: null, loadedAt: null });
   useSync.setState({ lastSync: null, status: "idle", error: null });
   clearHighlights();
+  clearLeagues();
+  clearAccess();
 }
 
 /**
@@ -35,10 +39,11 @@ export async function signOut(force = false): Promise<boolean> {
   return true;
 }
 
-/** Konto samt Lernstand, Ranglisten-Eintrag und markierten Fragen endgültig löschen. */
+/** Konto samt Lernstand, Ranglisten-Eintrag, Ligen und markierten Fragen endgültig löschen. */
 export async function deleteAccount(password: string): Promise<void> {
   const token = await reauthenticate(password);
-  const uid = useAuth.getState().session!.uid;
+  const { uid, email } = useAuth.getState().session!;
+  await leaveAllLeagues(token, uid, email);
   await progressDelete(uid, token);
   await userDelete(uid, token);
   await highlightDelete(uid, token);

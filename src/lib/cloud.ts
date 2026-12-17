@@ -7,6 +7,9 @@ import type { Entry, Stats } from "./ranking";
  * - progress/{uid}: Lernstand als JSON mit Versionsnummer – nur das eigene Konto darf lesen und schreiben.
  * - users/{uid}: Name und Stand für die Rangliste – alle Angemeldeten dürfen lesen, nur das eigene Konto schreiben.
  * - highlights/{uid}: Fragen, die ein Konto für seine Lerngruppe markiert hat – alle Angemeldeten lesen, nur das eigene Konto schreibt.
+ * - leagues/{id}: private Ligen (Name, Gründer:in, Mitglieder) – nur Mitglieder lesen.
+ * - invites/{liga}_{adresse}: Einladung in eine private Liga – lesen nur Gründer:in und eingeladenes Konto.
+ * - access/{uid}: freigeschalteter Zugang (Paywall) – nur das eigene Konto liest, schreiben kann kein Konto.
  * - originals/{sha256}: Stücke der Original-Klausuren (PDF) – alle Angemeldeten lesen, hochladen lassen sich nur die bekannten Dateien.
  */
 
@@ -304,6 +307,125 @@ export async function highlightRename(uid: string, token: string, name: string):
 export async function highlightDelete(uid: string, token: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`highlights/${uid}`));
   if (!res.ok && res.status !== 404) await fail(res, "Löschen");
+}
+
+// ---------- Private Ligen ----------
+
+export type LeagueDoc = { id: string; name: string; owner: string; members: string[] };
+/** Einladung an eine E-Mail-Adresse; from = Name der Person, die eingeladen hat */
+export type InviteDoc = { league: string; leagueName: string; owner: string; from: string; email: string };
+
+type Fields = Record<string, Value & { arrayValue?: { values?: Value[] } }>;
+
+/** Alle Dokumente einer Sammlung, deren Feld einen Wert hat (op EQUAL) bzw. enthält (op ARRAY_CONTAINS). */
+async function queryBy(token: string, collection: string, field: string, op: "EQUAL" | "ARRAY_CONTAINS", value: string) {
+  const res = await call(token, "POST", `${firebaseSettings().root}:runQuery`, {}, {
+    structuredQuery: {
+      from: [{ collectionId: collection }],
+      where: { fieldFilter: { field: { fieldPath: field }, op, value: { stringValue: value } } },
+      limit: 200,
+    },
+  });
+  if (!res.ok) return fail(res, "Laden");
+  const rows = (await res.json()) as { document?: { name: string; fields?: Fields } }[];
+  return rows.flatMap((r) => (r.document ? [{ id: r.document.name.split("/").pop()!, f: r.document.fields ?? {} }] : []));
+}
+
+async function commit(token: string, what: string, writes: unknown[]): Promise<void> {
+  const res = await call(token, "POST", `${firebaseSettings().root}:commit`, {}, { writes });
+  if (!res.ok) await fail(res, what);
+}
+
+const strings = (xs: string[]) => ({ values: xs.map((stringValue) => ({ stringValue })) });
+const inviteId = (league: string, email: string) => `${league}_${email}`;
+
+/** Private Ligen, in denen das Konto Mitglied ist. */
+export async function leagueList(token: string, uid: string): Promise<LeagueDoc[]> {
+  return (await queryBy(token, "leagues", "members", "ARRAY_CONTAINS", uid)).map(({ id, f }) => ({
+    id,
+    name: f.name?.stringValue ?? "",
+    owner: f.owner?.stringValue ?? "",
+    members: (f.members?.arrayValue?.values ?? []).flatMap((v) => (v.stringValue ? [v.stringValue] : [])),
+  }));
+}
+
+export function leagueCreate(token: string, id: string, name: string, uid: string): Promise<void> {
+  return commit(token, "Liga erstellen", [
+    {
+      update: {
+        name: doc(`leagues/${id}`),
+        fields: { name: { stringValue: name }, owner: { stringValue: uid }, members: { arrayValue: strings([uid]) } },
+      },
+      currentDocument: { exists: false },
+    },
+  ]);
+}
+
+export function leagueRename(token: string, id: string, name: string): Promise<void> {
+  return commit(token, "Umbenennen", [
+    {
+      update: { name: doc(`leagues/${id}`), fields: { name: { stringValue: name } } },
+      updateMask: { fieldPaths: ["name"] },
+      currentDocument: { exists: true },
+    },
+  ]);
+}
+
+export function leagueRemoveMember(token: string, id: string, uid: string): Promise<void> {
+  return commit(token, "Entfernen", [
+    {
+      transform: { document: doc(`leagues/${id}`), fieldTransforms: [{ fieldPath: "members", removeAllFromArray: strings([uid]) }] },
+      currentDocument: { exists: true },
+    },
+  ]);
+}
+
+export async function leagueDelete(token: string, id: string): Promise<void> {
+  const res = await call(token, "DELETE", doc(`leagues/${id}`));
+  if (!res.ok && res.status !== 404) await fail(res, "Löschen");
+}
+
+/** Einladungen an eine Adresse (by "email") oder die von einem Konto verschickten (by "owner"). */
+export async function inviteList(token: string, by: "email" | "owner", value: string): Promise<InviteDoc[]> {
+  return (await queryBy(token, "invites", by, "EQUAL", value)).map(({ f }) => ({
+    league: f.league?.stringValue ?? "",
+    leagueName: f.leagueName?.stringValue ?? "",
+    owner: f.owner?.stringValue ?? "",
+    from: f.from?.stringValue ?? "",
+    email: f.email?.stringValue ?? "",
+  }));
+}
+
+export function invitePut(token: string, i: InviteDoc): Promise<void> {
+  const fields = Object.fromEntries(Object.entries(i).map(([k, v]) => [k, { stringValue: v }]));
+  return commit(token, "Einladen", [{ update: { name: doc(`invites/${inviteId(i.league, i.email)}`), fields } }]);
+}
+
+export async function inviteDelete(token: string, league: string, email: string): Promise<void> {
+  const res = await call(token, "DELETE", doc(`invites/${encodeURIComponent(inviteId(league, email))}`));
+  if (!res.ok && res.status !== 404) await fail(res, "Einladung entfernen");
+}
+
+/** Einladung annehmen: beitreten und die Einladung in einem Schritt verbrauchen. */
+export function inviteAccept(token: string, i: InviteDoc, uid: string): Promise<void> {
+  return commit(token, "Beitreten", [
+    {
+      transform: { document: doc(`leagues/${i.league}`), fieldTransforms: [{ fieldPath: "members", appendMissingElements: strings([uid]) }] },
+      currentDocument: { exists: true },
+    },
+    { delete: doc(`invites/${inviteId(i.league, i.email)}`) },
+  ]);
+}
+
+// ---------- Zugang (Paywall) ----------
+
+/** Zugang des Kontos: until = Ablauf in ms, null = unbefristet. Gibt null zurück, wenn nichts freigeschaltet ist. */
+export async function accessGet(uid: string, token: string): Promise<{ until: number | null } | null> {
+  const res = await call(token, "GET", doc(`access/${uid}`));
+  if (res.status === 404) return null;
+  if (!res.ok) return fail(res, "Laden");
+  const f = ((await res.json()) as { fields?: Fields }).fields ?? {};
+  return { until: f.until?.timestampValue ? Date.parse(f.until.timestampValue) : null };
 }
 
 // ---------- Original-Klausuren ----------

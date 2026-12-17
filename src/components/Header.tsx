@@ -4,6 +4,7 @@ import { Cloud, CloudOff, Flame, Loader2, Monitor, Moon, Settings, Sun, Trophy }
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { levelInfo } from "@/lib/gamification";
+import { useLeagues } from "@/lib/leagues";
 import { useApp, useHydrated, visibleStreak } from "@/lib/store";
 import { useSync } from "@/lib/sync";
 import { useNow } from "@/lib/useNow";
@@ -18,6 +19,7 @@ export function Header() {
   const streak = useApp((s) => s.streak);
   const lvl = levelInfo(xp);
   const now = useNow();
+  const invites = useLeagues((s) => s.invites.length);
   const days = hydrated ? visibleStreak(streak, now) : 0;
 
   return (
@@ -56,11 +58,12 @@ export function Header() {
           <ThemeToggle />
           <Link
             href="/leaderboard"
-            aria-label="Rangliste"
-            title="Rangliste"
-            className="grid size-9 place-items-center rounded-full sm:size-8 text-ink-2 hover:bg-surface-2"
+            aria-label={invites ? "Rangliste, neue Einladung" : "Rangliste"}
+            title={invites ? "Rangliste: neue Einladung" : "Rangliste"}
+            className="relative grid size-9 place-items-center rounded-full sm:size-8 text-ink-2 hover:bg-surface-2"
           >
             <Trophy className="size-4" />
+            {invites > 0 && <span className="absolute right-1 top-1 size-2 rounded-full bg-accent ring-2 ring-bg" aria-hidden />}
           </Link>
           <Link
             href="/settings"

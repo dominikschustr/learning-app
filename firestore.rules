@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Regeln für Lernwerk (Konten, Synchronisation, Rangliste, markierte Fragen, Mitteilungen, Original-Klausuren). Werden bei jedem Push auf main
+// Regeln für Lernwerk (Konten, Synchronisation, Rangliste, markierte Fragen, private Ligen, Zugang, Mitteilungen, Original-Klausuren). Werden bei jedem Push auf main
 // automatisch veröffentlicht (.github/workflows/deploy.yml → scripts/deploy-rules.mjs). Siehe README.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -49,6 +49,79 @@ service cloud.firestore {
         && h.name is string && h.name.size() >= 1 && h.name.size() <= 24
         && h.items is list && h.items.size() <= 2000
         && h.at == request.time;
+    }
+
+    // Private Ligen: Name, Gründer:in und Mitglieder. Nur Mitglieder sehen die Liga; hinein kommt man nur mit einer
+    // Einladung an die eigene E-Mail-Adresse, und die verschickt nur die Person, die die Liga gegründet hat.
+    match /leagues/{id} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn() && validLeague(request.resource.data)
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid];
+      allow update: if signedIn() && validLeague(request.resource.data)
+        && request.resource.data.owner == resource.data.owner
+        && (managesLeague() || leavesLeague() || joinsLeague(id));
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      // Gründer:in: umbenennen und Mitglieder entfernen, aber niemanden ohne Einladung aufnehmen
+      function managesLeague() {
+        return request.auth.uid == resource.data.owner
+          && request.auth.uid in request.resource.data.members
+          && resource.data.members.hasAll(request.resource.data.members);
+      }
+
+      // Mitglied: nur sich selbst austragen
+      function leavesLeague() {
+        return request.auth.uid != resource.data.owner
+          && request.auth.uid in resource.data.members
+          && onlyMembersChanged()
+          && request.resource.data.members == resource.data.members.removeAll([request.auth.uid]);
+      }
+
+      // Eingeladene Person: nur sich selbst eintragen
+      function joinsLeague(league) {
+        return !(request.auth.uid in resource.data.members)
+          && onlyMembersChanged()
+          && request.resource.data.members == resource.data.members.concat([request.auth.uid])
+          && exists(/databases/$(database)/documents/invites/$(league + '_' + request.auth.token.email.lower()));
+      }
+
+      function onlyMembersChanged() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']);
+      }
+    }
+
+    function validLeague(l) {
+      return l.keys().hasOnly(['name', 'owner', 'members'])
+        && l.name is string && l.name.size() >= 1 && l.name.size() <= 30
+        && l.owner is string
+        && l.members is list && l.members.size() >= 1 && l.members.size() <= 50;
+    }
+
+    // Einladungen in private Ligen, id = <liga>_<adresse>. Eigene Sammlung, damit die Mitglieder einer Liga die
+    // Adressen nicht sehen: lesen und löschen können nur die einladende und die eingeladene Person.
+    match /invites/{id} {
+      allow read, delete: if signedIn()
+        && (resource.data.owner == request.auth.uid || resource.data.email == request.auth.token.email.lower());
+      allow create, update: if signedIn() && validInvite(request.resource.data)
+        && id == request.resource.data.league + '_' + request.resource.data.email
+        && get(/databases/$(database)/documents/leagues/$(request.resource.data.league)).data.owner == request.auth.uid;
+    }
+
+    function validInvite(i) {
+      return i.keys().hasOnly(['league', 'leagueName', 'owner', 'from', 'email'])
+        && i.owner == request.auth.uid
+        && i.league is string && i.league.size() <= 40
+        && i.leagueName is string && i.leagueName.size() >= 1 && i.leagueName.size() <= 30
+        && i.from is string && i.from.size() >= 1 && i.from.size() <= 24
+        && i.email is string && i.email.size() <= 120
+        && i.email == i.email.lower() && i.email.matches('^[^@/ ]+@[^@/ ]+[.][^@/ ]+$');
+    }
+
+    // Zugang hinter der Paywall: until = Ablauf (fehlt = unbefristet). Jedes Konto sieht nur den eigenen Eintrag;
+    // schreiben kann ihn kein Konto, nur später das Bezahlsystem mit Dienstkonto (umgeht die Regeln).
+    match /access/{uid} {
+      allow get: if isOwner(uid);
     }
 
     // Mitteilungen (Web Push): Push-Abo eines Geräts (id = Hash des Endpoints). Lesen kann es kein Konto –
