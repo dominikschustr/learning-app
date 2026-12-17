@@ -8,6 +8,7 @@ import { useApp } from "@/lib/store";
 import { announce, celebrate, useToasts } from "@/lib/toast";
 import { refreshNow, useNow } from "@/lib/useNow";
 import { cn } from "@/lib/utils";
+import { Icon } from "./Icon";
 import { ProgressRing } from "./ui";
 
 function claim(id: string, title: string, content: DailyContent) {
@@ -28,7 +29,7 @@ function claim(id: string, title: string, content: DailyContent) {
 
 /**
  * Drei Aufgaben des Tages, die gezielt wirksames Lernen belohnen, dazu ein Tagesbonus für alle drei.
- * Bewusst anders als die Wochen-Challenge (Liste mit Balken): Fortschrittsringe statt Balken, mit Begründung.
+ * Bewusst anders als die Wochen-Challenge (Liste mit Balken): drei Kacheln mit Fortschrittsringen und Begründung.
  */
 export function DailyChallenge({ summaries }: { summaries: SubjectSummary[] }) {
   const now = useNow();
@@ -40,43 +41,53 @@ export function DailyChallenge({ summaries }: { summaries: SubjectSummary[] }) {
   const claimedCount = d.items.filter((i) => i.claimed).length;
 
   return (
-    <section>
-      <div className="flex items-baseline justify-between gap-3 border-b border-ink pb-2">
-        <h2 className="font-semibold">Daily challenge</h2>
-        <span className="text-xs text-muted">{hours} h left</span>
+    <section className="card p-5 sm:p-6">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="display whitespace-nowrap text-xl sm:text-2xl">Daily challenge</h2>
+        <span className="shrink-0 text-xs text-muted sm:text-sm">{hours} h left</span>
       </div>
 
-      <ul className="divide-y divide-line">
+      <ul className="mt-4 grid gap-2.5 sm:grid-cols-3 sm:gap-3">
         {d.items.map(({ challenge: ch, value, done, claimed }) => (
-          <li key={ch.id} className="flex items-start gap-3 py-3.5">
-            <ProgressRing value={claimed ? 1 : value / ch.target} size={36} stroke={4} color={claimed ? "var(--good)" : "var(--flame)"}>
+          <li
+            key={ch.id}
+            className={cn(
+              "flex items-center gap-3 rounded-md border p-3 sm:flex-col sm:items-start sm:p-4",
+              claimed ? "border-transparent bg-good-soft" : done ? "border-ink" : "border-line",
+            )}
+          >
+            <ProgressRing value={claimed ? 1 : value / ch.target} size={48} stroke={5} color={claimed ? "var(--good)" : "var(--flame)"}>
               {claimed ? (
-                <Check className="size-4 text-good" strokeWidth={3} />
+                <Check className="size-5 text-good" strokeWidth={2.5} />
               ) : (
-                <span className="text-xs font-semibold tabular-nums">{Math.min(value, ch.target)}</span>
+                <Icon name={ch.icon} className={cn("size-5", done ? "text-flame" : "text-ink-2")} />
               )}
             </ProgressRing>
             <div className="min-w-0 flex-1">
               <p className={cn("text-sm font-semibold leading-snug", claimed && "text-muted line-through decoration-1")}>{ch.title}</p>
               {!claimed && <p className="mt-0.5 text-xs leading-snug text-muted">{ch.why}</p>}
-              {done && !claimed && (
-                <button
-                  type="button"
-                  onClick={() => claim(ch.id, ch.title, content)}
-                  className="mt-2 h-9 rounded-md bg-ink px-3.5 text-sm font-semibold text-bg"
-                >
-                  Claim +{ch.xp} XP
-                </button>
+              {!claimed && (
+                <p className="mt-1 text-xs font-semibold tabular-nums text-ink-2">
+                  {Math.min(value, ch.target).toLocaleString("en-GB")} of {ch.target.toLocaleString("en-GB")}
+                </p>
               )}
             </div>
-            {(claimed || !done) && (
+            {done && !claimed ? (
+              <button
+                type="button"
+                onClick={() => claim(ch.id, ch.title, content)}
+                className="h-9 shrink-0 rounded-md bg-ink px-3.5 text-sm font-semibold text-bg"
+              >
+                Claim +{ch.xp} XP
+              </button>
+            ) : (
               <span className={cn("shrink-0 text-xs font-semibold tabular-nums", claimed ? "text-good" : "text-ink-2")}>+{ch.xp} XP</span>
             )}
           </li>
         ))}
       </ul>
 
-      <div className="flex items-center gap-3 border-t border-line pt-3">
+      <div className="mt-4 flex items-center gap-3 border-t border-line pt-3">
         <Gift className={cn("size-4 shrink-0", d.allClaimed ? "text-good" : d.allReady ? "text-flame" : "text-muted")} />
         <p className="min-w-0 flex-1 text-sm">
           <span className="font-semibold">Daily bonus +{DAILY_ALL_BONUS} XP</span>

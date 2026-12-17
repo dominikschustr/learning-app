@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, Info, Lock } from "lucide-react";
+import { ArrowRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, Flame, Info, Lock } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -19,7 +19,7 @@ import { DailyChallenge } from "./DailyChallenge";
 import { WeeklyChallenge } from "./WeeklyChallenge";
 import { Icon } from "./Icon";
 import { ReminderPrompt } from "./ReminderSettings";
-import { Bar, ButtonLink, Skeleton } from "./ui";
+import { Bar, Chip, ProgressRing, Skeleton } from "./ui";
 
 function greeting(hour: number) {
   if (hour < 5) return "Late shift";
@@ -91,229 +91,204 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
   // Aktivität und Achievements sind auf dem Handy eingeklappt
   const [showMore, setShowMore] = useState(false);
 
-  // Fach für den großen Knopf: das dringendste, sonst das zuletzt angefangene bzw. das erste
-  const first =
-    sorted.find((x) => x.summary.subject.id === focusKey) ??
-    sorted.filter((x) => !doneOf.has(x.summary.subject.id)).toSorted((a, b) => b.st.seen - a.st.seen)[0];
-
   return (
-    <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-y-14">
-      <div className="min-w-0 space-y-10 sm:space-y-12">
-        <Hero
-          hour={new Date(now).getHours()}
-          first={first}
-          entry={first && planOf.get(first.summary.subject.id)}
-        />
+    <div className="space-y-6 sm:space-y-10">
+      <section>
+        <p className="text-sm text-muted sm:text-base">{greeting(new Date(now).getHours())}</p>
+        <h1 className="display mt-1 text-3xl sm:mt-2 sm:text-5xl">
+          What are we studying <span className="marker">today</span>?
+        </h1>
+      </section>
 
-        {/* Handy: nur das Tagesziel – Streak und Level stehen schon in der Kopfleiste */}
-        <section className="lg:hidden">
-          <GoalLine today={today} goal={s.dailyGoal} />
-        </section>
+      <ReminderPrompt />
 
-        <ReminderPrompt />
+      {/* Handy: nur das Tagesziel – Streak und Level stehen schon in der Kopfleiste */}
+      <section className="card p-4 sm:hidden">
+        <p className="flex items-baseline justify-between text-sm">
+          <span className="font-semibold">Daily goal</span>
+          <span className="tabular-nums text-muted">
+            {today >= s.dailyGoal ? "done · " : ""}
+            {today} / {s.dailyGoal}
+          </span>
+        </p>
+        <Bar value={today / s.dailyGoal} color="var(--good)" className="mt-2" />
+      </section>
 
-        <section>
-          <div className="flex items-baseline justify-between gap-3 border-b border-ink pb-2">
-            <h2 className="display text-xl">Your subjects</h2>
-            {plan.upcoming.length > 0 && <span className="text-xs text-muted">by exam date</span>}
+      <section className="card hidden divide-x divide-line sm:grid sm:grid-cols-[1fr_1fr_1.25fr]">
+        <div className="flex items-center gap-4 p-5 lg:gap-5 lg:p-6">
+          <ProgressRing value={today / s.dailyGoal} size={72} stroke={7} color="var(--good)">
+            <span className="display text-lg tabular-nums">{today}</span>
+          </ProgressRing>
+          <div className="min-w-0">
+            <p className="eyebrow">Daily goal</p>
+            <p className="display mt-0.5 text-2xl tabular-nums">
+              {today} <span className="text-muted">/ {s.dailyGoal}</span>
+            </p>
+            <p className="text-sm text-muted">
+              {today >= s.dailyGoal ? "Done. The rest is a bonus." : `${count(s.dailyGoal - today, "answer")} to go`}
+            </p>
           </div>
-          <ul className="divide-y divide-line border-b border-line">
+        </div>
+
+        <div className="flex items-center gap-4 p-5 lg:gap-5 lg:p-6">
+          <Flame className={cn("size-10 shrink-0", streak ? "text-flame" : "text-muted")} strokeWidth={1.75} fill={streak ? "currentColor" : "none"} />
+          <div className="min-w-0">
+            <p className="eyebrow">Streak</p>
+            <p className="display mt-0.5 text-2xl">{count(streak, "day")}</p>
+            <p className="text-sm text-muted">Record: {s.streak.best}</p>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-center gap-2.5 p-5 lg:p-6">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="eyebrow">Level {lvl.level}</p>
+            <p className="text-sm tabular-nums text-muted">{s.xp.toLocaleString("en-GB")} XP</p>
+          </div>
+          <p className="display text-2xl">{titleFor(lvl.level)}</p>
+          <Bar value={lvl.progress} />
+          <p className="text-xs text-muted">
+            {(lvl.needed - lvl.into).toLocaleString("en-GB")} XP to level {lvl.level + 1}
+          </p>
+        </div>
+      </section>
+
+      <FocusCard href={focusKey ? planOf.get(focusKey)?.href : undefined} />
+
+      <DailyChallenge summaries={summaries} />
+
+      <WeeklyChallenge />
+
+      <section>
+        <div className="mb-3 flex items-baseline justify-between gap-3 sm:mb-4">
+          <h2 className="display text-2xl">Your subjects</h2>
+          {plan.upcoming.length > 0 && <span className="text-xs text-muted">by exam date</span>}
+        </div>
+        {external.length > 0 && (
+          <ul className="mb-3 space-y-2 sm:mb-4">
             {external.map((e) => (
               <ExternalExam key={e.key} e={e} />
             ))}
-            {sorted.map(({ summary, st }) => (
-              <SubjectRow
-                key={summary.subject.id}
-                summary={summary}
-                st={st}
-                entry={planOf.get(summary.subject.id)}
-                done={doneOf.has(summary.subject.id)}
-              />
-            ))}
           </ul>
-          {focusKey && (
-            <details className="mt-3 text-xs leading-relaxed text-muted">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-ink-2">
-                <Info className="size-3.5" /> How is this prioritised?
-              </summary>
-              <p className="mt-2 max-w-prose">
-                Exams that are close and still far from {Math.round(READINESS_TARGET * 100)}% readiness get the largest share of your study time.
-                {external.length > 0 && ` Also plan time for ${external.map((e) => e.name).join(" and ")}, which is not in the app.`}
-              </p>
-            </details>
-          )}
-        </section>
-      </div>
-
-      <aside className="min-w-0 space-y-8 lg:row-span-2">
-        <section className="hidden lg:block">
-          <GoalLine today={today} goal={s.dailyGoal} />
-          <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
-            <div className="flex items-baseline justify-between gap-3 py-2.5">
-              <dt className="text-muted">Streak</dt>
-              <dd>
-                <span className="font-semibold">
-                  {streak} {streak === 1 ? "day" : "days"}
-                </span>
-                <span className="text-muted"> · Record {s.streak.best}</span>
-              </dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-3 py-2.5">
-              <dt className="text-muted">Level {lvl.level}</dt>
-              <dd>
-                <span className="font-semibold">{titleFor(lvl.level)}</span>
-                <span className="tabular-nums text-muted"> · {lvl.needed - lvl.into} XP to go</span>
-              </dd>
-            </div>
-          </dl>
-        </section>
-        <DailyChallenge summaries={summaries} />
-        <WeeklyChallenge />
-        <FocusCard href={focusKey ? planOf.get(focusKey)?.href : undefined} />
-      </aside>
-
-      <div className="min-w-0">
-        <button
-          type="button"
-          onClick={() => setShowMore((v) => !v)}
-          aria-expanded={showMore}
-          className="flex w-full items-center justify-center gap-1.5 rounded-md border border-line py-2.5 text-sm font-semibold text-ink-2 sm:hidden"
-        >
-          Activity & achievements
-          <ChevronDown className={cn("size-4 transition", showMore && "rotate-180")} />
-        </button>
-
-        <div className={cn("gap-12 sm:grid", showMore ? "mt-8 grid" : "hidden")}>
-          <section>
-            <h2 className="display text-xl">Activity</h2>
-            <p className="mb-4 mt-1 text-sm text-muted">Questions and cards answered per day</p>
-            <Heatmap activity={s.activity} goal={s.dailyGoal} />
-          </section>
-          <section>
-            <div className="flex items-baseline justify-between">
-              <h2 className="display text-xl">Achievements</h2>
-              <span className="text-sm text-muted tabular-nums">
-                {unlockedCount} / {ACHIEVEMENTS.length}
-              </span>
-            </div>
-            <Achievements
-              unlocked={s.achievements}
-              progress={{ ...achievementProgress(s, now), "daily-goal": today, ...duckProgress(fun) }}
-              targets={{ "daily-goal": s.dailyGoal }}
+        )}
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {sorted.map(({ summary, st }) => (
+            <SubjectTile
+              key={summary.subject.id}
+              summary={summary}
+              st={st}
+              entry={planOf.get(summary.subject.id)}
+              done={doneOf.has(summary.subject.id)}
+              focus={summary.subject.id === focusKey}
             />
-          </section>
+          ))}
         </div>
-      </div>
+        {focusKey && (
+          <details className="mt-3 text-xs leading-relaxed text-muted">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-ink-2">
+              <Info className="size-3.5" /> How is this prioritised?
+            </summary>
+            <p className="mt-2 max-w-prose">
+              Exams that are close and still far from {Math.round(READINESS_TARGET * 100)}% readiness get the largest share of your study time.
+              {external.length > 0 && ` Also plan time for ${external.map((e) => e.name).join(" and ")}, which is not in the app.`}
+            </p>
+          </details>
+        )}
+      </section>
+
+      <button
+        type="button"
+        onClick={() => setShowMore((v) => !v)}
+        aria-expanded={showMore}
+        className="flex w-full items-center justify-center gap-1.5 rounded-md border border-line py-2.5 text-sm font-semibold text-ink-2 sm:hidden"
+      >
+        Activity & achievements
+        <ChevronDown className={cn("size-4 transition", showMore && "rotate-180")} />
+      </button>
+
+      <section className={cn("gap-4 sm:grid lg:grid-cols-[1fr_1.1fr]", showMore ? "grid" : "hidden")}>
+        <div className="card min-w-0 p-5 sm:p-6">
+          <h2 className="display text-2xl">Activity</h2>
+          <p className="mb-4 mt-1 text-sm text-muted">Questions and cards answered per day</p>
+          <Heatmap activity={s.activity} goal={s.dailyGoal} />
+        </div>
+        <div className="card min-w-0 p-5 sm:p-6">
+          <div className="flex items-baseline justify-between">
+            <h2 className="display text-2xl">Achievements</h2>
+            <span className="text-sm text-muted tabular-nums">
+              {unlockedCount} / {ACHIEVEMENTS.length}
+            </span>
+          </div>
+          <Achievements
+            unlocked={s.achievements}
+            progress={{ ...achievementProgress(s, now), "daily-goal": today, ...duckProgress(fun) }}
+            targets={{ "daily-goal": s.dailyGoal }}
+          />
+        </div>
+      </section>
     </div>
   );
 }
 
 type Stats = ReturnType<typeof subjectStats>;
 
-/** Begrüßung: was als Nächstes ansteht und der direkte Weg dorthin. */
-function Hero({ hour, first, entry }: { hour: number; first?: { summary: SubjectSummary; st: Stats }; entry?: PlanEntry }) {
-  const subject = first?.summary.subject;
-  const due = first ? first.st.due + first.st.cardsDue : 0;
-  const facts = first
-    ? [
-        due > 0 && `${due} reviews due`,
-        `${Math.round(first.st.readiness * 100)}% ready, goal ${Math.round(READINESS_TARGET * 100)}%`,
-      ].filter(Boolean)
-    : [];
-  return (
-    <section>
-      <p className="text-sm text-muted">{greeting(hour)}</p>
-      <h1 className="display mt-2 max-w-2xl text-3xl sm:text-5xl">
-        {subject && entry ? (
-          entry.days <= 0 ? (
-            <>
-              <span className="marker">Today</span> is your {subject.name} exam
-            </>
-          ) : (
-            <>
-              <span className="marker">
-                {entry.days} {entry.days === 1 ? "day" : "days"}
-              </span>{" "}
-              until {subject.name}
-            </>
-          )
-        ) : subject ? (
-          <>Continue with {subject.name}</>
-        ) : (
-          <>All exams done</>
-        )}
-      </h1>
-      {subject && (
-        <>
-          <p className="mt-3 text-ink-2">
-            {entry ? facts.join(" · ") : "Add your exam date on the subject page and you’ll see here what comes first."}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <ButtonLink href={`/s/${subject.id}/practice?mode=smart`}>Practise now</ButtonLink>
-            <Link href={`/s/${subject.id}`} className="text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">
-              Chapters and exams
-            </Link>
-          </div>
-        </>
-      )}
-    </section>
-  );
-}
-
-function GoalLine({ today, goal }: { today: number; goal: number }) {
-  return (
-    <>
-      <p className="flex items-baseline justify-between gap-3">
-        <span className="font-semibold">Daily goal</span>
-        <span className="text-sm tabular-nums text-muted">
-          <span className="font-semibold text-ink">{today}</span> of {goal}
-        </span>
-      </p>
-      <Bar value={today / goal} color="var(--good)" className="mt-2.5" />
-      <p className="mt-2 text-sm text-muted">{today >= goal ? "Done. The rest is a bonus." : `${count(goal - today, "answer")} to go`}</p>
-    </>
-  );
-}
-
 /**
- * Eine Zeile je Fach, überall gleich aufgebaut: Symbol, Name mit Umfang, Klausur und Stand. Den Termin trägt jede Person
- * selbst ein; ohne Termin bleibt die Spalte leer, nach der Klausur steht dort ein Haken.
+ * Fachkachel, für jedes Fach gleich aufgebaut: Symbol, Name, Umfang und Stand. Mit eigenem Klausurtermin kommen
+ * Countdown und Anteil der Lernzeit dazu; nach der Klausur bekommt die Kachel einen Haken.
  */
-function SubjectRow({ summary, st, entry, done }: { summary: SubjectSummary; st: Stats; /** gesetzt = Klausur steht an */ entry?: PlanEntry; done: boolean }) {
+function SubjectTile({
+  summary,
+  st,
+  entry,
+  done,
+  focus,
+}: {
+  summary: SubjectSummary;
+  st: Stats;
+  /** gesetzt = Klausur steht an */
+  entry?: PlanEntry;
+  done: boolean;
+  focus: boolean;
+}) {
   const { subject } = summary;
+  const share = entry && entry.share > 0 ? Math.round(entry.share * 100) : null;
   const due = st.due + st.cardsDue;
-  const exam = done ? (
-    <span className="inline-flex items-center gap-1 text-good">
-      <Check className="size-3.5" strokeWidth={3} /> taken
-    </span>
-  ) : entry ? (
-    <span className={cn("tabular-nums", entry.days <= 7 && "font-semibold text-bad")}>{countdown(entry.days)}</span>
-  ) : null;
 
   return (
-    <li>
-      <Link
-        href={`/s/${subject.id}`}
-        className="group -mx-3 grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-4 rounded-md px-3 py-4 transition-colors hover:bg-surface-2 sm:grid-cols-[1.5rem_minmax(0,1fr)_6.5rem_8rem_1rem]"
-      >
-        <Icon name={subject.icon} className="size-6" strokeWidth={1.75} style={{ color: tint(subject.color) }} />
-        <span className="min-w-0">
-          <span className="block truncate font-semibold sm:text-[17px]">{subject.name}</span>
-          <span className="block truncate text-sm text-muted">
-            {subject.lectures.length} chapters · {summary.items.length} questions
-            {!done && due > 0 && ` · ${due} due`}
-            {subject.demo && "· Demo content"}
+    <Link href={`/s/${subject.id}`} className="card group flex min-w-0 flex-col p-4 sm:p-5">
+      <span className="flex min-h-7 items-start justify-between gap-3">
+        <Icon name={subject.icon} className="size-7 shrink-0" strokeWidth={1.75} style={{ color: tint(subject.color) }} />
+        {done ? (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-good">
+            <Check className="size-3.5" strokeWidth={3} /> Exam taken
           </span>
-          {exam && <span className="mt-0.5 block text-sm text-muted sm:hidden">Exam {exam}</span>}
+        ) : entry ? (
+          <Chip className={cn(entry.days <= 7 && "border-bad/40 text-bad")}>
+            <CalendarClock className="size-3" /> Exam {countdown(entry.days)}
+          </Chip>
+        ) : (
+          subject.demo && <Chip>Demo content</Chip>
+        )}
+      </span>
+
+      <h3 className="mt-4 text-lg font-semibold leading-tight sm:text-xl">{subject.name}</h3>
+      <p className="mt-1 text-sm text-muted">
+        {subject.lectures.length} chapters · {summary.items.length} questions
+      </p>
+
+      <span className="mt-auto block pt-5">
+        <Bar value={st.readiness} color={tint(subject.color)} />
+        <span className="mt-2 flex items-center justify-between gap-3 text-xs text-muted">
+          <span className="tabular-nums">
+            <span className="font-semibold text-ink-2">{Math.round(st.readiness * 100)}%</span> ready
+            {!done && due > 0 && ` · ${due} due`}
+          </span>
+          <span className={cn("inline-flex items-center gap-1 tabular-nums", focus && "font-semibold text-ink")}>
+            {focus ? "First today" : !done && share !== null ? `${share}% of study time` : null}
+            <ArrowRight className="size-3.5 shrink-0 transition group-hover:translate-x-0.5" />
+          </span>
         </span>
-        <span className="hidden text-sm text-muted sm:block">{exam}</span>
-        <span className="w-16 sm:w-auto">
-          <span className="block text-right text-sm font-semibold tabular-nums sm:text-left">{Math.round(st.readiness * 100)}%</span>
-          <Bar value={st.readiness} color={tint(subject.color)} className="mt-1.5" />
-        </span>
-        <ArrowRight className="hidden size-4 text-muted transition group-hover:translate-x-0.5 sm:block" />
-      </Link>
-    </li>
+      </span>
+    </Link>
   );
 }
 
@@ -321,8 +296,8 @@ function SubjectRow({ summary, st, entry, done }: { summary: SubjectSummary; st:
 function ExternalExam({ e }: { e: PlanEntry }) {
   const soon = e.days <= 7;
   return (
-    <li className="flex items-center gap-4 py-3 text-sm">
-      <CalendarClock className="mx-1 size-4 shrink-0 text-muted" />
+    <li className="flex items-center gap-3 rounded-md border border-dashed border-line px-4 py-2.5 text-sm">
+      <CalendarClock className="size-4 shrink-0 text-muted" />
       <span className="min-w-0 flex-1 truncate">
         <span className="font-semibold text-ink-2">{e.name}</span>
         <span className="text-muted max-sm:hidden"> · not in the app</span>

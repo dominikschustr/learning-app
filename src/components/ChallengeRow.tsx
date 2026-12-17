@@ -29,7 +29,7 @@ export function ChallengeRow({
   onClaim: () => void;
 }) {
   return (
-    <li className="flex items-center gap-3 py-3.5">
+    <li className="flex items-center gap-3 py-3.5 sm:gap-4">
       <span
         className={cn(
           "shrink-0",
@@ -39,7 +39,7 @@ export function ChallengeRow({
         {claimed ? <Check className="size-5" strokeWidth={2.5} /> : <Icon name={icon} className="size-5" />}
       </span>
       <div className="min-w-0 flex-1">
-        <p className={cn("text-sm font-semibold leading-snug", claimed && "text-muted line-through decoration-1")}>
+        <p className={cn("text-sm font-semibold leading-snug sm:text-base", claimed && "text-muted line-through decoration-1")}>
           {title}
         </p>
         {hint && !claimed && <p className="mt-0.5 text-xs leading-snug text-muted">{hint}</p>}
@@ -86,7 +86,7 @@ export function ChallengeBonus({
   onClaim: () => void;
 }) {
   return (
-    <div className={cn("flex items-center gap-3 border-t border-line pt-3 sm:gap-4")}>
+    <div className="flex items-center gap-3 border-t border-line pt-4 sm:gap-4">
       <span
         className={cn(
           "shrink-0",

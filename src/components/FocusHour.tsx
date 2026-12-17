@@ -124,16 +124,22 @@ export function FocusCard({ href }: { href?: string }) {
   }
 
   return (
-    <section className="card p-5">
-      <h2 className="font-semibold">Focus Hour</h2>
-      <p className="mt-1 text-sm text-muted">
-        Once a week, everything you study within 60 minutes counts double, in the weekly league too.
-      </p>
-      {!confirm && (
-        <Button onClick={() => setConfirm(true)} variant="mark" className="mt-4 w-full">
-          <Zap className="size-4" fill="currentColor" /> Start Focus Hour
-        </Button>
-      )}
+    <section className="card p-5 sm:p-6">
+      <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+        <Zap className="size-7 shrink-0 max-sm:hidden" strokeWidth={1.75} />
+        <div className="min-w-[12rem] flex-1">
+          <p className="eyebrow">Focus Hour · once a week</p>
+          <h2 className="display mt-0.5 text-xl sm:text-2xl">60 minutes of double XP</h2>
+          <p className="mt-1 text-sm text-muted max-sm:hidden">
+            Questions, cards, blitz rounds and tests count double, in the weekly league too.
+          </p>
+        </div>
+        {!confirm && (
+          <Button onClick={() => setConfirm(true)} variant="mark" className="w-full sm:w-auto">
+            <Zap className="size-4" fill="currentColor" /> Start Focus Hour
+          </Button>
+        )}
+      </div>
       <AnimatePresence>
         {confirm && (
           <motion.div
@@ -142,8 +148,8 @@ export function FocusCard({ href }: { href?: string }) {
             exit={{ opacity: 0, height: 0 }}
             className="relative overflow-hidden"
           >
-            <div className="mt-4 space-y-3 border-t border-line pt-4">
-              <p className="text-sm text-ink-2">
+            <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
+              <p className="min-w-[14rem] flex-1 text-sm text-ink-2">
                 The hour runs in one go and can’t be paused. Phone on silent, tab open. Ready?
               </p>
               <div className="flex gap-2">

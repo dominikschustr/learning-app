@@ -42,6 +42,9 @@ sauber stehen), Trennlinien statt Schatten, Rundung 6–8 px, Symbole ohne farbi
 hebt je Seite höchstens eine Stelle hervor und gehört sonst nur der Fokus-Stunde. Fachfarben für Symbole und Balken immer
 über `tint()`, damit sie im Dunkelmodus lesbar bleiben.
 
+Aufbau der Startseite (so gewollt, nicht umbauen): Tagesziel, Streak und Level nebeneinander, dann Fokus-Stunde,
+Tages-Challenge (drei Kacheln), Wochen-Challenge, Fächer als Kacheln, zuletzt Aktivität und Achievements nebeneinander.
+
 ## Sprache
 
 Alles, was Nutzer sehen, ist seit Dezember 2026 **Englisch** (britische Schreibweise, Zahlen und Daten über `en-GB`,
