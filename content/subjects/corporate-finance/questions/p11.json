@@ -1,0 +1,741 @@
+[
+ {
+  "type": "short",
+  "id": "cf-p11-01",
+  "lecture": "l1",
+  "difficulty": 2,
+  "topic": "Realised annual return with dividends",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part I, Exercise 1 – Banco Santander"
+   }
+  ],
+  "case": "p11-santander",
+  "paperOnly": true,
+  "verb": "calculate",
+  "prompt": "Assume that you purchased Banco Santander stock at the closing price on December 31, 2015 and sold it at the closing price on December 31, 2016. What is your realized annual return for the year 2016? (In the original you choose the closest value: 10%, 12.5%, 17.5% or 20%.)",
+  "modelAnswer": "Split the year at each dividend and compound: (11.80 + 0.10)/10.06 = 1.1829; (10.41 + 0.10)/11.80 = 0.8907; 11.86/10.41 = 1.1393. Product = 1.2004, so the return is 20.0% (answer D).",
+  "keyPoints": [
+   "Three sub-periods, split at the dividend dates",
+   "Dividends are reinvested",
+   "Realised return ≈ 20.0% (answer D)"
+  ],
+  "results": [
+   {
+    "label": "Realised annual return",
+    "value": 20.0,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Split the year at the dividend dates",
+    "why": "The formula assumes that each dividend is reinvested in the stock at once. So a new period starts at every payment.",
+    "table": {
+     "head": [
+      "Period",
+      "(Price + dividend) / starting price",
+      "Growth factor"
+     ],
+     "rows": [
+      [
+       "31 Dec 2015 – 10 May 2016",
+       "(11.80 + 0.10) / 10.06",
+       "1.1829"
+      ],
+      [
+       "10 May – 8 Nov 2016",
+       "(10.41 + 0.10) / 11.80",
+       "0.8907"
+      ],
+      [
+       "8 Nov – 31 Dec 2016",
+       "11.86 / 10.41",
+       "1.1393"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Compound",
+    "why": "Returns multiply, they do not add up.",
+    "lines": [
+     "1.1829 × 0.8907 × 1.1393 = 1.2004",
+     "1.2004 − 1 = 20.0%"
+    ],
+    "result": "20.0% → answer D"
+   }
+  ],
+  "pitfalls": [
+   "Ignoring the dividends: 11.86 / 10.06 − 1 = 17.9% leads to the wrong answer C",
+   "Adding the three returns (18.3% − 10.9% + 13.9% = 21.3%) instead of multiplying the factors"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p11-02",
+  "lecture": "l3",
+  "difficulty": 2,
+  "topic": "Risk-free portfolio with perfect negative correlation",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part I, Exercise 2 – Intel and Coca-Cola"
+   }
+  ],
+  "paperOnly": true,
+  "verb": "calculate",
+  "prompt": "Suppose Intel’s stock has an expected return of 20% and a volatility of 30%, while Coca-Cola’s has an expected return of 7% and a volatility of 30%. These two stocks are perfectly negatively correlated.\na) Calculate the portfolio weights that remove all risk.\nb) For that portfolio, get the expected return.",
+  "modelAnswer": "a) With correlation −1 the portfolio volatility is |x·30% − (1 − x)·30%|. It is zero if x = 1 − x, so x = 50% in each stock.\nb) E[R] = 0.5 × 20% + 0.5 × 7% = 13.5%, without any risk.",
+  "keyPoints": [
+   "With ρ = −1: volatility = |x₁σ₁ − x₂σ₂|",
+   "Weights 50% / 50%",
+   "Expected return 13.5%"
+  ],
+  "results": [
+   {
+    "label": "Weight of Intel",
+    "value": 50,
+    "unit": "%"
+   },
+   {
+    "label": "Expected return",
+    "value": 13.5,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Volatility with correlation −1",
+    "why": "The general variance formula becomes a square, because 2·x₁·x₂·(−1)·σ₁·σ₂ is the middle term of (a − b)².",
+    "lines": [
+     "Var = (x₁ × 0.30 − x₂ × 0.30)²",
+     "SD = |x₁ × 0.30 − x₂ × 0.30|"
+    ]
+   },
+   {
+    "title": "Set the risk to zero",
+    "why": "The weights must add up to 1: x₂ = 1 − x₁.",
+    "lines": [
+     "x₁ × 0.30 = (1 − x₁) × 0.30",
+     "x₁ = 0.5"
+    ],
+    "result": "50% Intel, 50% Coca-Cola"
+   },
+   {
+    "title": "Expected return",
+    "why": "The return is always the weighted average, whatever the correlation.",
+    "lines": [
+     "0.5 × 20% + 0.5 × 7% = 13.5%"
+    ],
+    "result": "13.5% without risk"
+   },
+   {
+    "title": "What does this mean?",
+    "why": "Such a portfolio would have to earn the risk-free rate, otherwise there would be an arbitrage opportunity. In reality perfectly negatively correlated stocks do not exist."
+   }
+  ],
+  "pitfalls": [
+   "Thinking that 50/50 always works: it only does because both volatilities are equal. In general x₁ = σ₂ / (σ₁ + σ₂)."
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p11-03",
+  "lecture": "l4",
+  "difficulty": 2,
+  "topic": "Beta from market scenarios",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part I, Exercise 3 – beta from two scenarios"
+   }
+  ],
+  "paperOnly": true,
+  "verb": "calculate",
+  "prompt": "Suppose the market portfolio is equally likely to increase by 30% or decrease by 10%.\na) Calculate the beta of a firm that goes up on average by 43% when the market goes up and goes down by 17% when the market goes down.\nb) Calculate the beta of a firm that goes up on average by 18% when the market goes down and goes down by 22% when the market goes up.\nc) Calculate the beta of a firm that is expected to go up by 4% independently of the market.",
+  "modelAnswer": "Beta = change of the stock / change of the market. The market difference is 30 − (−10) = 40 points.\na) (43 − (−17)) / 40 = 60/40 = 1.5.\nb) (−22 − 18) / 40 = −40/40 = −1.\nc) (4 − 4) / 40 = 0.",
+  "keyPoints": [
+   "Beta = Δ stock / Δ market",
+   "a) 1.5",
+   "b) −1",
+   "c) 0"
+  ],
+  "results": [
+   {
+    "label": "Beta of firm a",
+    "value": 1.5
+   },
+   {
+    "label": "Beta of firm b",
+    "value": -1
+   },
+   {
+    "label": "Beta of firm c",
+    "value": 0
+   }
+  ],
+  "steps": [
+   {
+    "title": "The idea",
+    "why": "Beta says by how many percent a stock changes on average when the market changes by 1%. With two scenarios, it is the slope between two points.",
+    "lines": [
+     "Market difference: 30% − (−10%) = 40 points",
+     "Always subtract in the same order: up minus down"
+    ]
+   },
+   {
+    "title": "Firm a",
+    "lines": [
+     "(43 − (−17)) / 40 = 60 / 40"
+    ],
+    "result": "β = 1.5 – reacts more strongly than the market"
+   },
+   {
+    "title": "Firm b",
+    "why": "When the market rises, the firm falls by 22%.",
+    "lines": [
+     "(−22 − 18) / 40 = −40 / 40"
+    ],
+    "result": "β = −1 – moves against the market"
+   },
+   {
+    "title": "Firm c",
+    "why": "The same 4% in both cases: no reaction at all.",
+    "lines": [
+     "(4 − 4) / 40 = 0"
+    ],
+    "result": "β = 0 – no market risk"
+   }
+  ],
+  "pitfalls": [
+   "Mixing up the order in b): the first number in the text belongs to the falling market",
+   "Dividing 43 by 30 – beta relates changes, not levels"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p11-04",
+  "lecture": "l3",
+  "difficulty": 3,
+  "topic": "Portfolio with a short sale",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part I, Exercise 4 – hedge fund with a short position"
+   }
+  ],
+  "case": "p11-hedge",
+  "paperOnly": true,
+  "verb": "calculate",
+  "prompt": "a) What is the expected return of the hedge fund’s portfolio?\nb) What is the standard deviation of the hedge fund’s portfolio?",
+  "modelAnswer": "Own capital: 85 − 35 = $50 million. Weights: Oracle −35/50 = −0.7, Intel 85/50 = 1.7.\na) E[R] = −0.7 × 12% + 1.7 × 14.5% = 16.25%.\nb) Var = 0.7² × 0.45² + 1.7² × 0.40² + 2 × (−0.7) × 1.7 × 0.65 × 0.45 × 0.40 = 0.2832; SD = 53.2%.",
+  "keyPoints": [
+   "Weights −0.7 and 1.7 (sum 1)",
+   "Expected return 16.25%",
+   "Standard deviation 53.2%"
+  ],
+  "results": [
+   {
+    "label": "Expected return",
+    "value": 16.25,
+    "unit": "%"
+   },
+   {
+    "label": "Standard deviation",
+    "value": 53.2,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Weights",
+    "why": "A short sale brings in money ($35m), which is invested in Intel as well. The fund’s own capital is only the difference.",
+    "lines": [
+     "Own capital: 85 − 35 = $50m",
+     "Oracle: −35 / 50 = −0.7",
+     "Intel: 85 / 50 = 1.7",
+     "Check: −0.7 + 1.7 = 1"
+    ]
+   },
+   {
+    "title": "Expected return",
+    "lines": [
+     "−0.7 × 12% + 1.7 × 14.5%",
+     "= −8.40% + 24.65%"
+    ],
+    "result": "16.25%"
+   },
+   {
+    "title": "Variance",
+    "why": "The negative weight makes the covariance term negative: the short position offsets part of Intel’s risk.",
+    "lines": [
+     "Oracle: (−0.7)² × 0.45² = 0.0992",
+     "Intel: 1.7² × 0.40² = 0.4624",
+     "Covariance: 2 × (−0.7) × 1.7 × 0.65 × 0.45 × 0.40 = −0.2785",
+     "Sum: 0.2832"
+    ]
+   },
+   {
+    "title": "Standard deviation",
+    "lines": [
+     "√0.2832 = 0.532"
+    ],
+    "result": "53.2%"
+   },
+   {
+    "title": "Interpretation",
+    "why": "The fund earns more than Intel alone (16.25% vs 14.5%), but with more risk (53.2% vs 40%): the short sale works like borrowed money."
+   }
+  ],
+  "pitfalls": [
+   "Dividing by 85 + 35 = 120 instead of 50",
+   "Forgetting the minus sign in the covariance term"
+  ]
+ },
+ {
+  "type": "short",
+  "id": "cf-p11-05",
+  "lecture": "l8",
+  "difficulty": 2,
+  "topic": "Unlevered cost of capital and WACC",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part I, Exercise 5 – Unida Systems"
+   }
+  ],
+  "paperOnly": true,
+  "verb": "calculate",
+  "prompt": "Unida Systems has 32 million shares outstanding trading for $9 per share. In addition, Unida has $85 million in outstanding debt. Suppose Unida’s equity cost of capital is 13%, its debt cost of capital is 9%, and the corporate tax rate is 32%.\na) What is Unida’s unlevered cost of capital?\nb) What is Unida’s after-tax debt cost of capital?\nc) What is Unida’s weighted average cost of capital?",
+  "modelAnswer": "E = 32 × 9 = $288m, D = $85m, total $373m; weights 77.2% and 22.8%.\na) rU = 0.772 × 13% + 0.228 × 9% = 12.09%.\nb) 9% × (1 − 0.32) = 6.12%.\nc) WACC = 0.772 × 13% + 0.228 × 6.12% = 11.43%.",
+  "keyPoints": [
+   "E = $288m, weights 77.2% / 22.8%",
+   "Unlevered cost of capital 12.09%",
+   "After-tax debt cost 6.12%",
+   "WACC 11.43%"
+  ],
+  "results": [
+   {
+    "label": "Unlevered cost of capital",
+    "value": 12.09,
+    "unit": "%"
+   },
+   {
+    "label": "After-tax debt cost of capital",
+    "value": 6.12,
+    "unit": "%"
+   },
+   {
+    "label": "WACC",
+    "value": 11.43,
+    "unit": "%"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Market values and weights",
+    "why": "Use market values: number of shares × price.",
+    "lines": [
+     "E = 32m × $9 = $288m; D = $85m; total $373m",
+     "E share: 288 / 373 = 77.2%",
+     "D share: 85 / 373 = 22.8%"
+    ]
+   },
+   {
+    "title": "a) Unlevered cost of capital",
+    "why": "What investors expect from the firm’s assets, without the tax advantage of debt (pre-tax WACC).",
+    "lines": [
+     "0.772 × 13% + 0.228 × 9% = 10.04% + 2.05%"
+    ],
+    "result": "12.09%"
+   },
+   {
+    "title": "b) After-tax debt cost",
+    "why": "Interest is tax-deductible; the state bears 32% of it.",
+    "lines": [
+     "9% × (1 − 0.32)"
+    ],
+    "result": "6.12%"
+   },
+   {
+    "title": "c) WACC",
+    "why": "Same weights, but with the after-tax cost of debt.",
+    "lines": [
+     "0.772 × 13% + 0.228 × 6.12% = 10.04% + 1.39%"
+    ],
+    "result": "11.43%"
+   },
+   {
+    "title": "Check",
+    "why": "The WACC must be below the unlevered cost of capital; the difference is the tax saving.",
+    "lines": [
+     "12.09% − 11.43% = 0.66% = 22.8% × 9% × 32%"
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Using the after-tax cost of debt for the unlevered cost of capital",
+   "Using the number of shares instead of their market value"
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p11-mc01",
+  "lecture": "l8",
+  "difficulty": 2,
+  "topic": "Asset betas across industries",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part II, Question 1"
+   }
+  ],
+  "paperOnly": true,
+  "single": true,
+  "prompt": "Which of the following is TRUE of asset betas?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Asset betas are expected to vary greatly within firms in the same industry.",
+    "why": "False: firms in the same industry have similar business risk and therefore similar asset betas."
+   },
+   {
+    "id": "b",
+    "text": "Businesses that are less sensitive to market and economic conditions tend to have higher asset betas than more cyclical industries.",
+    "why": "False: exactly the other way round."
+   },
+   {
+    "id": "c",
+    "text": "Businesses that are less sensitive to market and economic conditions tend to have lower asset betas than more cyclical industries.",
+    "why": "True: less market risk, lower beta."
+   },
+   {
+    "id": "d",
+    "text": "A and C are correct.",
+    "why": "False, because A is false."
+   },
+   {
+    "id": "e",
+    "text": "None of the previous answers is true for asset betas.",
+    "why": "False, because C is true."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "The asset beta measures business risk without the effect of debt. A food retailer sells in a recession too (low beta), a car maker hardly does (high beta). Within an industry asset betas are similar – this is why we can use comparable firms."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p11-mc02",
+  "lecture": "l4",
+  "difficulty": 2,
+  "topic": "Beta and risk premium",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part II, Question 2 (identical to Question 5)"
+   }
+  ],
+  "paperOnly": true,
+  "single": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "We refer to the beta of a security with the market portfolio simply as the security’s beta.",
+    "why": "True: common usage."
+   },
+   {
+    "id": "b",
+    "text": "There is a linear relationship between a stock’s beta and its expected return.",
+    "why": "True: security market line."
+   },
+   {
+    "id": "c",
+    "text": "A security with a negative beta has a negative correlation with the market, which means that this security tends to perform well when the rest of the market is doing poorly.",
+    "why": "True."
+   },
+   {
+    "id": "d",
+    "text": "The risk premium of a security is equal to the market risk premium (the amount by which the market’s expected return exceeds the risk-free rate), divided by the amount of market risk present in the security’s returns measured by its beta with the market.",
+    "why": "False, and therefore the answer: it is **multiplied** by beta, not divided."
+   },
+   {
+    "id": "e",
+    "text": "Beta represents a measure of the systematic risk of a security.",
+    "why": "True."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "CAPM: risk premium of a stock = β × (E[R market] − risk-free rate). Test with numbers: market premium 5%, β = 2 → 10%. Dividing would give 2.5%: more risk, less return – that cannot be right."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p11-mc03",
+  "lecture": "l1",
+  "difficulty": 2,
+  "topic": "Volatility as a measure of risk",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part II, Question 3 (identical to Question 8)"
+   }
+  ],
+  "paperOnly": true,
+  "single": true,
+  "prompt": "Which of the following statements is TRUE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Portfolios with lower volatility have historically rewarded investors with higher average returns.",
+    "why": "False: for large portfolios, higher volatility went with higher returns."
+   },
+   {
+    "id": "b",
+    "text": "Individual stocks with higher volatility have consistently rewarded investors with higher average returns.",
+    "why": "False: there is no clear relationship for individual stocks."
+   },
+   {
+    "id": "c",
+    "text": "Volatility seems to be a reasonable measure of risk when evaluating returns on large portfolios.",
+    "why": "True: their firm-specific risk is diversified away, only market risk is left."
+   },
+   {
+    "id": "d",
+    "text": "Volatility seems to be a reasonable measure of risk when evaluating returns on individual stocks.",
+    "why": "False: it also contains firm-specific risk, for which there is no premium. Beta is the right measure."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "A large portfolio contains practically only market risk, which investors are paid for. An individual stock also contains firm-specific risk, which can be diversified away and is not rewarded – so its volatility says little about its expected return."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p11-mc04",
+  "lecture": "l2",
+  "difficulty": 2,
+  "topic": "No premium for diversifiable risk",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part II, Question 4 (identical to Question 9)"
+   }
+  ],
+  "paperOnly": true,
+  "single": true,
+  "prompt": "Which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because investors are risk averse, they will demand a risk premium to hold unsystematic risk.",
+    "why": "False, and therefore the answer: unsystematic risk can be removed by diversification at no cost."
+   },
+   {
+    "id": "b",
+    "text": "Over any given period, the risk of holding a stock is that the dividends plus the final stock price will be higher or lower than expected, which makes the realized return risky.",
+    "why": "True: definition of risk."
+   },
+   {
+    "id": "c",
+    "text": "The risk premium for diversifiable risk is zero, so investors are not compensated for holding firm-specific risk.",
+    "why": "True."
+   },
+   {
+    "id": "d",
+    "text": "Because investors can eliminate firm-specific risk “for free” by diversifying their portfolios, they will not require a reward or risk premium for holding it.",
+    "why": "True: this is the reason."
+   }
+  ],
+  "correct": [
+   "a"
+  ],
+  "explanation": "Risk aversion alone does not create a premium. If a stock offered extra return for firm-specific risk, diversified investors would buy it until the premium was gone. Only systematic risk, which cannot be avoided, is rewarded."
+ },
+ {
+  "type": "mc",
+  "id": "cf-p11-mc05",
+  "lecture": "l8",
+  "difficulty": 2,
+  "topic": "Excess cash and net debt",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part II, Question 6"
+   }
+  ],
+  "paperOnly": true,
+  "single": true,
+  "prompt": "If a firm’s excess cash holdings are greater than its debt, using net debt as the measure of leverage will result in:",
+  "options": [
+   {
+    "id": "a",
+    "text": "its unlevered beta and cost of capital equaling zero.",
+    "why": "Wrong: the business keeps its risk."
+   },
+   {
+    "id": "b",
+    "text": "its unlevered beta and cost of capital being higher than its equity beta and equity cost of capital, respectively.",
+    "why": "Correct."
+   },
+   {
+    "id": "c",
+    "text": "the risk of the firm’s equity being increased by its cash holdings in excess of its operating needs.",
+    "why": "Wrong: cash is safe and reduces the risk of the equity."
+   },
+   {
+    "id": "d",
+    "text": "the risk of the firm’s debt being increased by its cash holdings in excess of its operating needs.",
+    "why": "Wrong: cash makes the debt safer."
+   }
+  ],
+  "correct": [
+   "b"
+  ],
+  "explanation": "Net debt = debt − cash is negative here. The shareholders own a risky business **plus** safe cash, so the equity is less risky than the business itself.",
+  "steps": [
+   {
+    "title": "Example",
+    "why": "Business worth 100 with β = 1.2, cash 30 (β = 0), debt 10.",
+    "lines": [
+     "Net debt: 10 − 30 = −20",
+     "Equity: 100 + 20 = 120"
+    ]
+   },
+   {
+    "title": "Compare the betas",
+    "why": "The cash dilutes the risk of the business.",
+    "lines": [
+     "Equity beta: 1.2 × 100 / 120 = 1.0",
+     "Unlevered beta: 1.2"
+    ],
+    "result": "Unlevered beta (1.2) > equity beta (1.0)"
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p11-mc06",
+  "lecture": "l8",
+  "difficulty": 2,
+  "topic": "Unlevered cost of capital",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part II, Question 7"
+   }
+  ],
+  "paperOnly": true,
+  "single": true,
+  "prompt": "Electronic Industries has 15 million shares outstanding trading at $10 per share. In addition, Electronic has $100 million in outstanding debt. Suppose Electronic’s equity cost of capital is 12%, its debt cost of capital is 4%, and the corporate tax rate is 35%. Electronic’s unlevered cost of capital is closest to:",
+  "options": [
+   {
+    "id": "a",
+    "text": "6.5%",
+    "why": "Too low."
+   },
+   {
+    "id": "b",
+    "text": "7.0%",
+    "why": "Too low."
+   },
+   {
+    "id": "c",
+    "text": "8.8%",
+    "why": "Correct: 0.6 × 12% + 0.4 × 4%."
+   },
+   {
+    "id": "d",
+    "text": "10.3%",
+    "why": "Too high."
+   }
+  ],
+  "correct": [
+   "c"
+  ],
+  "explanation": "E = 15 × 10 = $150m, D = $100m. rU = 0.6 × 12% + 0.4 × 4% = 8.8%. The tax rate is not needed.",
+  "steps": [
+   {
+    "title": "Weights at market values",
+    "lines": [
+     "E = 15m × $10 = $150m; D = $100m",
+     "Equity 60%, debt 40%"
+    ]
+   },
+   {
+    "title": "Unlevered cost of capital",
+    "why": "Pre-tax WACC: the tax rate is a distractor here.",
+    "lines": [
+     "0.60 × 12% + 0.40 × 4% = 7.2% + 1.6%"
+    ],
+    "result": "8.8%"
+   },
+   {
+    "title": "For comparison: WACC",
+    "lines": [
+     "7.2% + 0.40 × 4% × (1 − 0.35) = 8.24%"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "id": "cf-p11-mc07",
+  "lecture": "l6",
+  "difficulty": 2,
+  "topic": "WACC vs unlevered cost of capital",
+  "basis": [
+   {
+    "kind": "exam",
+    "source": "Mock mid-term exam, October 2023",
+    "ref": "Part II, Question 10"
+   }
+  ],
+  "paperOnly": true,
+  "single": true,
+  "prompt": "Related to the asset or unlevered cost of capital (rU) and the WACC (the weighted average cost of capital), which of the following statements is FALSE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The unlevered cost of capital (or pretax WACC) is the expected return investors will earn holding the firm’s assets.",
+    "why": "True."
+   },
+   {
+    "id": "b",
+    "text": "The WACC is equal to the unlevered cost of capital less the tax savings associated with debt.",
+    "why": "True."
+   },
+   {
+    "id": "c",
+    "text": "The WACC is based on the effective after-tax cost of debt.",
+    "why": "True."
+   },
+   {
+    "id": "d",
+    "text": "The WACC is higher than the unlevered cost of capital (rU).",
+    "why": "False, and therefore the answer: it is lower (or equal without debt or taxes)."
+   }
+  ],
+  "correct": [
+   "d"
+  ],
+  "explanation": "Both use the same weights. The only difference is the cost of debt: after tax in the WACC, before tax in rU. Because interest saves taxes, WACC = rU − (D/(E+D)) × rD × tax rate, i.e. always ≤ rU."
+ }
+]
