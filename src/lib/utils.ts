@@ -11,6 +11,11 @@ export function shuffle<T>(items: readonly T[]): T[] {
   return a;
 }
 
+/** „1 answer“, „3 answers“ */
+export function count(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
 /** Lokales Datum als YYYY-MM-DD. */
 export function dayKey(date: Date | number = Date.now()): string {
   const d = new Date(date);
@@ -44,7 +49,7 @@ export function formatClock(totalSeconds: number): string {
 }
 
 export function pct(x: number): string {
-  return `${Math.round(x * 100)} %`;
+  return `${Math.round(x * 100)}%`;
 }
 
 export function itemKey(subjectId: string, itemId: string): string {

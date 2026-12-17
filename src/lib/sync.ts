@@ -86,7 +86,7 @@ async function syncOnce(): Promise<boolean> {
       useSync.setState({ status: "idle", lastSync: Date.now() });
       return true;
     }
-    throw new Error("Zu viele gleichzeitige Änderungen – bitte gleich nochmal versuchen.");
+    throw new Error("Too many changes at the same time. Please try again in a moment.");
   } catch (e) {
     // fetch wirft TypeError, wenn das Netz fehlt
     const offline = !navigator.onLine || e instanceof TypeError;

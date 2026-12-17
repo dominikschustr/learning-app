@@ -30,8 +30,8 @@ function IosHint() {
     <p className="mt-4 flex gap-2 rounded-2xl bg-surface-2 p-3 text-sm leading-relaxed text-ink-2">
       <Share className="mt-0.5 size-4 shrink-0" />
       <span>
-        Auf dem iPhone kommen Mitteilungen nur an die Home-Bildschirm-App: in Safari auf <b>Teilen</b> →{" "}
-        <b>Zum Home-Bildschirm</b>, {APP_NAME} von dort öffnen und die Erinnerung hier einschalten.
+        On iPhone, notifications only reach the Home Screen app: in Safari tap <b>Share</b> →{" "}
+        <b>Add to Home Screen</b>, open {APP_NAME} from there and turn on the reminder here.
       </span>
     </p>
   );
@@ -60,8 +60,8 @@ export function ReminderSettings() {
     if (support === null) return null;
     return (
       <section className="card p-6">
-        <h2 className="text-lg font-semibold">Mitteilungen</h2>
-        <p className="text-sm text-muted">Dieser Browser unterstützt keine Mitteilungen.</p>
+        <h2 className="text-lg font-semibold">Notifications</h2>
+        <p className="text-sm text-muted">This browser doesn’t support notifications.</p>
       </section>
     );
   }
@@ -73,7 +73,7 @@ export function ReminderSettings() {
       await fn();
       if (done) setMsg(done);
     } catch (e) {
-      setMsg((e as Error).message || "Das hat nicht geklappt.");
+      setMsg((e as Error).message || "That didn’t work.");
     } finally {
       setBusy(false);
     }
@@ -88,25 +88,25 @@ export function ReminderSettings() {
         checked={checked}
         disabled={support !== "ok"}
         label={label}
-        onChange={(v) => void run(() => set(v), `${what} ist ${v ? "an" : "aus"}.`)}
+        onChange={(v) => void run(() => set(v), `${what} is ${v ? "on" : "off"}.`)}
       />
     );
 
   return (
     <section className="card p-6">
-      <h2 className="text-lg font-semibold">Mitteilungen</h2>
-      <p className="mb-4 text-sm text-muted">Gilt für dieses Gerät.</p>
+      <h2 className="text-lg font-semibold">Notifications</h2>
+      <p className="mb-4 text-sm text-muted">Applies to this device.</p>
 
       <Row
-        title="Erinnerung ans Tagesziel"
-        text="Abends, falls das Tagesziel noch offen ist"
+        title="Daily goal reminder"
+        text="In the evening, if your daily goal is still open"
       >
-        {toggle("Erinnerung ans Tagesziel", on, setDailyReminder, "Die Erinnerung")}
+        {toggle("Daily goal reminder", on, setDailyReminder, "The reminder")}
       </Row>
 
       {support === "ok" && on && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-sm text-ink-2">Uhrzeit</span>
+          <span className="text-sm text-ink-2">Time</span>
           {REMINDER_HOURS.map((h) => (
             <button
               key={h}
@@ -126,15 +126,15 @@ export function ReminderSettings() {
 
       <div className="my-4 border-t border-line" />
 
-      <Row title="Rangliste" text="Wenn jemand gerade lernt, höchstens alle 3 Std. pro Person">
-        {toggle("Mitteilung, wenn jemand aus der Rangliste lernt", social, setSocialPush, "Die Ranglisten-Mitteilung")}
+      <Row title="Leaderboard" text="When someone is studying, at most every 3 h per person">
+        {toggle("Notify me when someone on the leaderboard is studying", social, setSocialPush, "The leaderboard notification")}
       </Row>
 
       {support === "ios-install" && <IosHint />}
 
       {blocked && !on && !social && support === "ok" && (
         <p className="mt-3 text-sm text-bad">
-          Mitteilungen sind für {APP_NAME} blockiert – erlaube sie in den Einstellungen des Browsers bzw. des iPhones.
+          Notifications are blocked for {APP_NAME}. Allow them in your browser or iPhone settings.
         </p>
       )}
       {msg && <p className="mt-3 text-sm text-ink-2">{msg}</p>}
@@ -156,11 +156,11 @@ export function ReminderPrompt() {
     <section className="card relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5">
       <Bell className="size-5 shrink-0 text-ink-2" />
       <div className="min-w-0 flex-1 pr-6 sm:pr-0">
-        <p className="font-semibold">Mitteilungen einschalten?</p>
+        <p className="font-semibold">Turn on notifications?</p>
         <p className="text-sm text-muted">
           {support === "ios-install"
-            ? "Erst zum Home-Bildschirm hinzufügen (Teilen → Zum Home-Bildschirm), dann klappt die Erinnerung ans Tagesziel."
-            : `Um ${hour}:00 Uhr, falls dein Tagesziel offen ist – und wenn jemand aus der Rangliste lernt.`}
+            ? "First add the app to your Home Screen (Share → Add to Home Screen), then the daily goal reminder will work."
+            : `At ${hour}:00 if your daily goal is still open, and when someone on the leaderboard is studying.`}
         </p>
         {msg && <p className="mt-1 text-sm text-bad">{msg}</p>}
       </div>
@@ -175,12 +175,12 @@ export function ReminderPrompt() {
               .finally(() => setBusy(false));
           }}
         >
-          {busy ? <Loader2 className="size-4 animate-spin" /> : <Bell className="size-4" />} Einschalten
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <Bell className="size-4" />} Turn on
         </Button>
       )}
       <button
         type="button"
-        aria-label="Hinweis schließen"
+        aria-label="Dismiss"
         onClick={() => useReminder.setState({ dismissed: true })}
         className="absolute right-3 top-3 rounded-lg p-1 text-muted hover:bg-surface-2 hover:text-ink"
       >

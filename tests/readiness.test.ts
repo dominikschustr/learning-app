@@ -86,7 +86,7 @@ describe("Einschätzung einer Probeklausur", () => {
     const r = paperReadiness(paper, () => review(undefined, false, NOW - 1000), [e], NOW);
     expect(r.expected).toBeCloseTo(1 + 0 + 4 + 2);
     expect(r.share).toBeCloseTo(0.7);
-    expect(r.level?.label).toBe("Gut vorbereitet");
+    expect(r.level?.label).toBe("Well prepared");
     expect(r.gap).toEqual({ part: 1, lost: 2 });
     expect(r.exam).toEqual({ id: e.id, at: NOW - 9000 });
   });
@@ -116,8 +116,8 @@ describe("Einschätzung einer Probeklausur", () => {
   });
 
   it("ordnet Stufen nach dem erwarteten Anteil", () => {
-    expect(readinessLevel(0.9).label).toBe("Sitzt sicher");
-    expect(readinessLevel(0.75).label).toBe("Gut vorbereitet");
+    expect(readinessLevel(0.9).label).toBe("Very secure");
+    expect(readinessLevel(0.75).label).toBe("Well prepared");
     expect(readinessLevel(0.55).tone).toBe("warn");
     expect(readinessLevel(0.3).tone).toBe("bad");
   });

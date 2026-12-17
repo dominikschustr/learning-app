@@ -42,10 +42,10 @@ export function FormulaOverview({ subject, formulas }: { subject: Subject; formu
       </Link>
 
       <header className="mt-8">
-        <p className="eyebrow">Formelübersicht · {formulas.length} Formeln</p>
-        <h1 className="display mt-2 text-4xl sm:text-5xl">Die wichtigsten Formeln je Kapitel</h1>
+        <p className="eyebrow">Formula overview · {formulas.length} formulas</p>
+        <h1 className="display mt-2 text-4xl sm:text-5xl">The key formulas for each chapter</h1>
         <p className="mt-3 max-w-2xl text-muted">
-          {onSheet} von {formulas.length} stehen auf dem Formelblatt, den Rest musst du selbst können.
+          {onSheet} of {formulas.length} are on the formula sheet. The rest you need to know yourself.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Segmented
@@ -55,16 +55,16 @@ export function FormulaOverview({ subject, formulas }: { subject: Subject; formu
               setShown(new Set());
             }}
             options={[
-              [false, "Lernen", Eye],
-              [true, "Abfragen", EyeOff],
+              [false, "Learn", Eye],
+              [true, "Quiz me", EyeOff],
             ]}
           />
           <Segmented
             value={filter}
             onChange={setFilter}
             options={[
-              ["all", "Alle", null],
-              ["memorize", "Nur auswendig", null],
+              ["all", "All", null],
+              ["memorize", "By heart only", null],
             ]}
           />
         </div>
@@ -97,7 +97,7 @@ export function FormulaOverview({ subject, formulas }: { subject: Subject; formu
                   href={`${base}/practice?mode=lecture&lecture=${l.id}`}
                   className="inline-flex items-center gap-1 text-sm font-semibold text-ink-2 hover:text-ink"
                 >
-                  Aufgaben rechnen <ArrowRight className="size-4" />
+                  Solve questions <ArrowRight className="size-4" />
                 </Link>
               </div>
               <div className="mt-6 space-y-4">
@@ -167,9 +167,9 @@ function FormulaCard({
 
       {hidden ? (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-line-strong p-4">
-          <span className="flex-1 text-sm text-ink-2">Schreib die Formel auf, dann aufdecken.</span>
+          <span className="flex-1 text-sm text-ink-2">Write the formula down, then reveal.</span>
           <Button variant="secondary" onClick={onToggle}>
-            <Eye className="size-4" /> Aufdecken
+            <Eye className="size-4" /> Reveal
           </Button>
         </div>
       ) : (
@@ -178,7 +178,7 @@ function FormulaCard({
           {quiz && (
             <div className="mt-3 flex justify-end">
               <Button variant="ghost" onClick={onToggle}>
-                <EyeOff className="size-4" /> Wieder verdecken
+                <EyeOff className="size-4" /> Hide again
               </Button>
             </div>
           )}
@@ -204,11 +204,11 @@ export function FormulaHeading({ f, color }: { f: RenderedFormula; color: string
 export function SheetBadge({ sheet, color }: { sheet: boolean; color: string }) {
   return sheet ? (
     <span className="inline-flex shrink-0 items-center gap-1 rounded bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-muted">
-      <FileCheck2 className="size-3.5" /> Formelblatt
+      <FileCheck2 className="size-3.5" /> Formula sheet
     </span>
   ) : (
     <span className="shrink-0 rounded px-2.5 py-0.5 text-xs font-semibold" style={{ background: alpha(color, 0.1), color }}>
-      auswendig
+      by heart
     </span>
   );
 }
@@ -237,7 +237,7 @@ export function FormulaDetails({ f, color }: { f: RenderedFormula; color: string
       {f.example && (
         <div className="mt-3 rounded-2xl p-3.5 text-sm leading-relaxed" style={{ background: alpha(color, 0.06) }}>
           <p className="mb-1 flex items-center gap-1.5 font-semibold" style={{ color: tint(color) }}>
-            <Lightbulb className="size-4 shrink-0" /> Beispiel
+            <Lightbulb className="size-4 shrink-0" /> Example
           </p>
           <div className="space-y-1.5">
             {f.example.split("\n").map((line, i) => (

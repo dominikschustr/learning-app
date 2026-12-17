@@ -41,17 +41,17 @@ export function AuthScreen() {
       else {
         await sendPasswordReset(email);
         setInfo(
-          "Wenn es ein Konto mit dieser Adresse gibt, ist eine E-Mail zum Zurücksetzen unterwegs. Schau auch im Spam-Ordner nach.",
+          "If there is an account with this address, a reset email is on its way. Check your spam folder too.",
         );
       }
     } catch (e) {
-      setError(e instanceof TypeError ? "Keine Verbindung – bist du online?" : (e as Error).message);
+      setError(e instanceof TypeError ? "No connection. Are you online?" : (e as Error).message);
     } finally {
       setBusy(false);
     }
   };
 
-  const title = { login: "Willkommen zurück", register: "Konto erstellen", reset: "Passwort vergessen" }[mode];
+  const title = { login: "Welcome back", register: "Create account", reset: "Forgot password" }[mode];
 
   return (
     <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
@@ -62,10 +62,10 @@ export function AuthScreen() {
           <h1 className="display mt-10 text-3xl lg:mt-0">{title}</h1>
           <p className="mt-2 text-sm text-muted">
             {mode === "register"
-              ? "Mit deinem Konto ist dein Lernstand auf allen Geräten gleich, und du bist automatisch in der Uni-Liga dabei."
+              ? "With an account, your progress is the same on every device and you join the Uni League automatically."
               : mode === "login"
-                ? "Melde dich an, um weiterzulernen."
-                : "Gib deine E-Mail-Adresse ein, dann schicken wir dir einen Link für ein neues Passwort."}
+                ? "Sign in to keep studying."
+                : "Enter your email address and we’ll send you a link to set a new password."}
           </p>
 
           {mode !== "reset" && (
@@ -82,7 +82,7 @@ export function AuthScreen() {
                     mode === m ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink",
                   )}
                 >
-                  {m === "login" ? "Anmelden" : "Registrieren"}
+                  {m === "login" ? "Sign in" : "Sign up"}
                 </button>
               ))}
             </div>
@@ -97,20 +97,20 @@ export function AuthScreen() {
           >
             {mode === "register" && (
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-ink-2">Name (für alle in der Uni-Liga sichtbar)</span>
+                <span className="mb-1 block text-sm font-medium text-ink-2">Name (visible to everyone in the Uni League)</span>
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   maxLength={NAME_MAX}
                   autoComplete="nickname"
-                  placeholder="z. B. Alex"
+                  placeholder="e.g. Alex"
                   required
                   className={field}
                 />
               </label>
             )}
             <label className="block">
-              <span className="mb-1 block text-sm font-medium text-ink-2">E-Mail-Adresse</span>
+              <span className="mb-1 block text-sm font-medium text-ink-2">Email address</span>
               <input
                 type="email"
                 value={email}
@@ -124,7 +124,7 @@ export function AuthScreen() {
             {mode !== "reset" && (
               <div>
                 <label htmlFor="password" className="mb-1 block text-sm font-medium text-ink-2">
-                  Passwort
+                  Password
                 </label>
                 <div className="relative">
                   <input
@@ -141,7 +141,7 @@ export function AuthScreen() {
                   <button
                     type="button"
                     onClick={() => setShow(!show)}
-                    aria-label={show ? "Passwort verbergen" : "Passwort anzeigen"}
+                    aria-label={show ? "Hide password" : "Show password"}
                     className="absolute inset-y-0 right-1 grid w-10 place-items-center text-muted hover:text-ink"
                   >
                     {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -149,7 +149,7 @@ export function AuthScreen() {
                 </div>
                 {mode === "register" && (
                   <p id="password-hint" className="mt-1 text-xs text-muted">
-                    Mindestens 6 Zeichen.
+                    At least 6 characters.
                   </p>
                 )}
               </div>
@@ -160,18 +160,18 @@ export function AuthScreen() {
 
             <Button type="submit" className="h-12 w-full" disabled={busy}>
               {busy && <Loader2 className="size-4 animate-spin" />}
-              {mode === "register" ? "Konto erstellen" : mode === "login" ? "Anmelden" : "Link senden"}
+              {mode === "register" ? "Create account" : mode === "login" ? "Sign in" : "Send link"}
             </Button>
           </form>
 
           <p className="mt-4 text-center text-sm">
             {mode === "login" ? (
               <button type="button" onClick={() => switchTo("reset")} className="font-medium text-accent hover:underline">
-                Passwort vergessen?
+                Forgot password?
               </button>
             ) : mode === "reset" ? (
               <button type="button" onClick={() => switchTo("login")} className="font-medium text-accent hover:underline">
-                Zurück zur Anmeldung
+                Back to sign in
               </button>
             ) : null}
           </p>
@@ -191,9 +191,9 @@ function Wordmark({ className }: { className?: string }) {
 }
 
 const SAMPLE = [
-  { id: "A", text: "150,00 €", why: "Das ist der Gewinn ohne Abzinsung. Die 1.150 € kommen erst in einem Jahr." },
-  { id: "B", text: "45,45 €", why: "1.150 € ÷ 1,10 = 1.045,45 €. Davon gehen die 1.000 € Anschaffung ab." },
-  { id: "C", text: "–45,45 €", why: "Vorzeichen vertauscht: Der Barwert der Einzahlung ist höher als die Anschaffung." },
+  { id: "A", text: "€150.00", why: "That is the profit without discounting. The €1,150 only arrive in a year." },
+  { id: "B", text: "€45.45", why: "€1,150 ÷ 1.10 = €1,045.45. Subtract the €1,000 upfront cost." },
+  { id: "C", text: "−€45.45", why: "Sign flipped: the present value of the cash inflow is higher than the upfront cost." },
 ];
 
 /** Linke Hälfte der Anmeldung: wofür die App da ist, gezeigt an einer echten Aufgabe zum Ausprobieren. */
@@ -205,20 +205,19 @@ function Pitch() {
       <Wordmark />
       <div className="max-w-xl">
         <h2 className="display text-5xl xl:text-6xl">
-          Schreib die Klausur, <span className="marker">bevor</span> sie zählt.
+          Take the exam <span className="marker">before</span> it counts.
         </h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-2">
-          Probeklausuren im Format deiner Prüfung, mit Lösungsweg zu jeder Aufgabe. Was du falsch hast, kommt wieder dran.
+          Mock exams in the format of your real one, with a worked solution for every question. Whatever you get wrong comes back.
         </p>
       </div>
       <div className="max-w-xl rounded-lg border border-line-strong bg-surface p-6">
         <p className="flex justify-between gap-4 border-b border-line pb-3 text-sm text-muted">
-          <span>Corporate Finance, Aufgabe 4</span>
-          <span>2 Punkte</span>
+          <span>Corporate Finance, question 4</span>
+          <span>2 points</span>
         </p>
         <p className="mt-4 font-medium leading-relaxed">
-          Ein Projekt kostet heute 1.000 € und zahlt in einem Jahr 1.150 €. Die Kapitalkosten betragen 10 %. Wie hoch ist der
-          Kapitalwert?
+          A project costs €1,000 today and pays €1,150 in one year. The cost of capital is 10%. What is its net present value?
         </p>
         <ul className="mt-4 grid grid-cols-3 gap-2">
           {SAMPLE.map((o) => {
@@ -248,7 +247,7 @@ function Pitch() {
           })}
         </ul>
         <p aria-live="polite" className="mt-4 min-h-12 text-sm leading-relaxed text-muted">
-          {chosen ? chosen.why : "Probier es aus: Tippe eine Antwort an."}
+          {chosen ? chosen.why : "Try it: tap an answer."}
         </p>
       </div>
     </section>

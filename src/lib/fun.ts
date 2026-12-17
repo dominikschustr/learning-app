@@ -69,78 +69,78 @@ export type Quip = { emoji: string; text: string };
 const q = (emoji: string, text: string): Quip => ({ emoji, text });
 
 export const GOOD_QUIPS: readonly Quip[] = [
-  q("🧠", "Dein Gehirn hat gerade kurz geleuchtet."),
-  q("👑", "Verneigt euch."),
-  q("🕵️", "Verdächtig gut. Hast du gespickt?"),
-  q("📞", "Harvard hat angerufen. Wollten nur gratulieren."),
-  q("🔥", "Jemand soll die Feuerwehr rufen."),
-  q("🤌", "Küchenchef-Kuss."),
-  q("🦅", "Scharf wie ein Adler. Ein sehr belesener Adler."),
-  q("💼", "McKinsey hat soeben nervös gezuckt."),
-  q("🎻", "Das war keine Antwort, das war Kunst."),
-  q("🥇", "Mama hängt es an den Kühlschrank."),
-  q("🍀", "Gewusst oder geraten? Wir fragen nicht."),
-  q("🚀", "Houston, wir haben kein Problem."),
-  q("😎", "Und das ganz ohne ChatGPT."),
-  q("🧃", "Saftig. Einfach saftig."),
-  q("🧀", "Das war Käse. Aber der gute, gereifte."),
-  q("🦖", "Damit wären die Dinos nicht ausgestorben."),
-  q("🛋️", "Darauf erst mal hinlegen."),
-  q("🐙", "Acht Arme hoch für diese Antwort."),
-  q("📈", "Analysten heben dein Kursziel an."),
-  q("🥨", "Verdreht gefragt, gerade geantwortet."),
-  q("🧙", "Du bist ein Zauberer. Oder hast gelernt."),
-  q("🪩", "Dein Gehirn tanzt."),
-  q("🚨", "Achtung, hier lernt jemand wirklich."),
-  q("🎤", "Mikro fallen lassen. Bitte vorsichtig."),
+  q("🧠", "Your brain just lit up for a second."),
+  q("👑", "Take a bow, everyone."),
+  q("🕵️", "Suspiciously good. Did you peek?"),
+  q("📞", "Harvard called. Just to congratulate you."),
+  q("🔥", "Someone call the fire brigade."),
+  q("🤌", "Chef’s kiss."),
+  q("🦅", "Sharp as an eagle. A very well-read eagle."),
+  q("💼", "McKinsey just twitched nervously."),
+  q("🎻", "That wasn’t an answer, that was art."),
+  q("🥇", "Mum is putting this on the fridge."),
+  q("🍀", "Knew it or guessed it? We won’t ask."),
+  q("🚀", "Houston, we have no problem."),
+  q("😎", "And all that without ChatGPT."),
+  q("🧃", "Juicy. Just juicy."),
+  q("🧀", "That was cheesy. But the good, aged kind."),
+  q("🦖", "With that, the dinosaurs would still be here."),
+  q("🛋️", "Time for a lie-down after that one."),
+  q("🐙", "Eight arms up for this answer."),
+  q("📈", "Analysts are raising your price target."),
+  q("🥨", "Twisted question, straight answer."),
+  q("🧙", "You’re a wizard. Or you studied."),
+  q("🪩", "Your brain is dancing."),
+  q("🚨", "Careful, someone is actually learning here."),
+  q("🎤", "Drop the mic. Gently, please."),
 ];
 
 export const BAD_QUIPS: readonly Quip[] = [
-  q("🫠", "Die Frage war einfach unverschämt formuliert."),
-  q("🌦️", "Das lag am Wetter. Ganz klar."),
-  q("🥔", "Hier, eine Trostkartoffel."),
-  q("🤝", "Mutige Antwort. Falsch, aber mutig."),
-  q("📉", "Das war eine Marktkorrektur."),
-  q("🐟", "Ein Goldfisch hätte auch gezögert."),
-  q("🎨", "Kreativ! Leider ist das keine Kunstklausur."),
-  q("🪦", "Ruhe in Frieden, schöne Combo."),
-  q("☕", "Dein Gehirn verlangt nach Kaffee."),
-  q("🙈", "Das hat niemand gesehen. Außer uns."),
-  q("🧯", "Alles unter Kontrolle. Mehr oder weniger."),
+  q("🫠", "That question was just rudely worded."),
+  q("🌦️", "Blame the weather. Obviously."),
+  q("🥔", "Here, a consolation potato."),
+  q("🤝", "Bold answer. Wrong, but bold."),
+  q("📉", "That was a market correction."),
+  q("🐟", "A goldfish would have hesitated too."),
+  q("🎨", "Creative! Sadly this isn’t an art exam."),
+  q("🪦", "Rest in peace, lovely combo."),
+  q("☕", "Your brain is asking for coffee."),
+  q("🙈", "Nobody saw that. Except us."),
+  q("🧯", "Everything under control. More or less."),
   q("🗿", "…"),
-  q("🛰️", "Knapp daneben. Astronomisch gesehen."),
-  q("🧦", "Falsch, aber deine Socken sitzen super."),
-  q("🦆", "Das war die Ente. Sie hat dich abgelenkt."),
-  q("🧊", "Eiskalt danebengegriffen."),
-  q("🥲", "Für die Klausur wäre das jetzt geklärt."),
-  q("🪤", "Reingetappt. Genau dafür war die Antwort da."),
-  q("🐌", "Dein Wissen ist unterwegs. Es nimmt den Bus."),
-  q("🧻", "Schwamm drüber. Oder Küchenrolle."),
-  q("🍝", "Gedankengang: Spaghetti."),
-  q("📠", "Das Wissen kommt per Fax. Bitte warten."),
-  q("🎢", "Es ging bergab, aber mit Schwung."),
-  q("🦥", "Das Faultier in dir hat geantwortet."),
+  q("🛰️", "Close. Astronomically speaking."),
+  q("🧦", "Wrong, but your socks look great."),
+  q("🦆", "It was the duck. It distracted you."),
+  q("🧊", "Missed it ice-cold."),
+  q("🥲", "At least that’s settled before the exam."),
+  q("🪤", "Walked right into it. That’s what that option was for."),
+  q("🐌", "Your knowledge is on its way. It took the bus."),
+  q("🧻", "Wipe the slate clean. Or use kitchen roll."),
+  q("🍝", "Train of thought: spaghetti."),
+  q("📠", "The knowledge is coming by fax. Please hold."),
+  q("🎢", "It went downhill, but with momentum."),
+  q("🦥", "The sloth in you answered that one."),
 ];
 
 /** Meldungen zwischendurch, ohne dass etwas passiert ist. */
 export const INTERJECTIONS: readonly Quip[] = [
-  q("🧑‍🏫", "Das kommt dran. Vielleicht. Wer weiß das schon."),
-  q("💧", "Trink was. Kaffee zählt nur halb."),
-  q("🪑", "Sitz gerade. Ja, du."),
-  q("📱", "Dein Handy hat nichts Neues. Ich habe nachgesehen."),
-  q("🦆", "Du wirst beobachtet."),
-  q("🐈", "Irgendwo schläft gerade eine Katze. Du lernst. Respekt."),
-  q("🧮", "87 % aller Statistiken sind ausgedacht. Diese auch."),
-  q("🪟", "Draußen ist auch nur Wetter."),
-  q("🥕", "Ein Snack würde die Lernkurve retten."),
-  q("🤫", "Psst. Die Enten schmieden einen Plan."),
+  q("🧑‍🏫", "This will be on the exam. Maybe. Who knows."),
+  q("💧", "Drink something. Coffee only counts half."),
+  q("🪑", "Sit up straight. Yes, you."),
+  q("📱", "There’s nothing new on your phone. I checked."),
+  q("🦆", "You are being watched."),
+  q("🐈", "Somewhere a cat is asleep. You’re studying. Respect."),
+  q("🧮", "87% of all statistics are made up. This one too."),
+  q("🪟", "It’s only weather out there anyway."),
+  q("🥕", "A snack would save the learning curve."),
+  q("🤫", "Psst. The ducks are plotting something."),
 ];
 
 export const NIGHT_INTERJECTIONS: readonly Quip[] = [
-  q("🌙", "Dein Bett fragt, ob alles okay ist."),
-  q("🦉", "Nur noch du und die Eulen."),
-  q("🧛", "Um diese Zeit lernen sonst nur Vampire."),
-  q("😴", "Schlaf ist auch Wiederholung. Wissenschaftlich fast belegt."),
+  q("🌙", "Your bed is asking if everything’s okay."),
+  q("🦉", "Just you and the owls now."),
+  q("🧛", "Only vampires study at this hour."),
+  q("😴", "Sleep is revision too. Almost scientifically proven."),
 ];
 
 /** Nachts (23 bis 5 Uhr) geht es ums Schlafen. */
@@ -149,36 +149,36 @@ export function interjection(hour: number): Quip {
 }
 
 const ESCAPE_QUIPS: readonly Quip[] = [
-  q("🦆", "Entkommen. Sie erzählt es jetzt allen."),
-  q("🪽", "Weg ist sie. Sie hat gelacht."),
-  q("🦆", "Die Ente dankt für das freie Geleit."),
+  q("🦆", "Escaped. Now it’s telling everyone."),
+  q("🪽", "Gone. It laughed."),
+  q("🦆", "The duck thanks you for safe passage."),
 ];
 
 const COMBO: Record<number, Quip & { rain: string[] }> = {
-  3: { ...q("🌶️", "3er-Combo! Wird langsam scharf."), rain: ["🌶️"] },
-  5: { ...q("🍕", "5er-Combo! Es regnet Pizza."), rain: ["🍕", "🧀"] },
-  7: { ...q("🎰", "7er-Combo! Jackpot."), rain: ["🎰", "🍒", "💰"] },
-  10: { ...q("🛩️", "10er-Combo! Machen Sie eine Fassrolle."), rain: ["🚀", "⭐"] },
-  15: { ...q("🦄", "15er-Combo! Wissenschaftlich nicht erklärbar. Disco!"), rain: ["🦄", "🌈"] },
-  20: { ...q("🐐", "20er-Combo. Du bist die Ziege. Die Enten flippen aus."), rain: ["🐐", "👑"] },
+  3: { ...q("🌶️", "3 combo! Getting spicy."), rain: ["🌶️"] },
+  5: { ...q("🍕", "5 combo! It’s raining pizza."), rain: ["🍕", "🧀"] },
+  7: { ...q("🎰", "7 combo! Jackpot."), rain: ["🎰", "🍒", "💰"] },
+  10: { ...q("🛩️", "10 combo! Do a barrel roll."), rain: ["🚀", "⭐"] },
+  15: { ...q("🦄", "15 combo! Science can’t explain it. Disco!"), rain: ["🦄", "🌈"] },
+  20: { ...q("🐐", "20 combo. You’re the GOAT. The ducks are losing it."), rain: ["🐐", "👑"] },
 };
 
 /** Besondere Belohnung bei runden Combos; ab 25 bei jeder fünften. */
 export function comboPrize(combo: number): (Quip & { rain: string[] }) | null {
   if (COMBO[combo]) return COMBO[combo];
   return combo >= 25 && combo % 5 === 0
-    ? { ...q("🛸", `${combo}er-Combo! Bist du überhaupt ein Mensch?`), rain: ["🛸", "👽"] }
+    ? { ...q("🛸", `${combo} combo! Are you even human?`), rain: ["🛸", "👽"] }
     : null;
 }
 
 /** Nicht ganz ernst gemeintes Urteil am Ende einer Übungs-Session. */
 export function funVerdict(accuracy: number): string {
-  if (accuracy === 1) return "Das Nobelpreis-Komitee wurde informiert. 🏅";
-  if (accuracy >= 0.8) return "Du darfst ab sofort beim Reden mit dem Zeigefinger wedeln. ☝️";
-  if (accuracy >= 0.6) return "Solide. Wie ein IKEA-Regal, bei dem nur eine Schraube übrig ist. 🪛";
-  if (accuracy >= 0.4) return "Das Glas ist halb voll. Der Kopf auch. 🥛";
-  if (accuracy > 0) return "Statistisch hättest du auch würfeln können. Aber du warst da! 🎲";
-  return "Null Punkte. Auch das muss man erst mal schaffen. 🫡";
+  if (accuracy === 1) return "The Nobel committee has been informed. 🏅";
+  if (accuracy >= 0.8) return "You may now wag your finger while talking. ☝️";
+  if (accuracy >= 0.6) return "Solid. Like an IKEA shelf with only one screw left over. 🪛";
+  if (accuracy >= 0.4) return "The glass is half full. So is the head. 🥛";
+  if (accuracy > 0) return "Statistically you could have rolled dice. But you showed up! 🎲";
+  return "Zero points. That takes some doing too. 🫡";
 }
 
 // ---------- Effekte ----------
@@ -334,10 +334,10 @@ export function hitDuck(id: number, origin: { x: number; y: number }, now = Date
   void emojiRain(duck.kind === "gold" ? ["🪙", "✨"] : ["🪶", "💛"], origin, duck.kind === "goose" ? 40 : 18);
 
   if (Math.floor(ducks / REVENGE) > Math.floor(before.ducks / REVENGE)) {
-    say(q("⚔️", `${ducks} Enten erlegt. Jetzt schlagen sie zurück!`));
+    say(q("⚔️", `${ducks} ducks bagged. Now they’re striking back!`));
     stampede();
   } else {
-    say(q(spec.emoji, spec.quip ?? (ducks === 1 ? "Quak! Deine erste Ente." : `Quak! Schon ${ducks} Enten erlegt.`)));
+    say(q(spec.emoji, spec.quip ?? (ducks === 1 ? "Quack! Your first duck." : `Quack! ${ducks} ducks bagged already.`)));
   }
   awardDucks();
 }
@@ -355,19 +355,19 @@ export function escapeDuck(id: number) {
 
 /** Wer eines dieser Wörter irgendwo auf der Seite tippt (nicht in ein Textfeld), löst etwas aus. */
 export const SECRETS: Record<string, () => void> = {
-  quak: () => {
-    if (!callDuck()) say(q("🥪", "Die Enten haben gerade Mittagspause."));
+  quack: () => {
+    if (!callDuck()) say(q("🥪", "The ducks are on their lunch break."));
   },
   disco: () => {
-    say(q("🪩", "Disco! Niemand sieht zu. Tanz ruhig."));
+    say(q("🪩", "Disco! Nobody’s watching. Go ahead and dance."));
     disco();
   },
   pizza: () => void emojiRain(["🍕", "🧀", "🍅"], undefined, 60),
-  kaffee: () => {
-    say(q("☕", "Ein virtueller Kaffee. Wirkt leider auch nur virtuell."));
+  coffee: () => {
+    say(q("☕", "A virtual coffee. Sadly the effect is virtual too."));
     void emojiRain(["☕"]);
   },
-  hilfe: () => say(q("🛟", "Einatmen. Ausatmen. Nächste Frage.")),
+  help: () => say(q("🛟", "Breathe in. Breathe out. Next question.")),
   adrian: () => {
     if (useFun.getState().sound) playSound("groan");
   },

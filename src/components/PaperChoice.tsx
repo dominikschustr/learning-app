@@ -4,6 +4,7 @@ import { ArrowRight, Shuffle, Table2, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect } from "react";
+import { count } from "@/lib/utils";
 
 export type PaperChoiceTarget = {
   /** Kapitel-id */
@@ -48,7 +49,7 @@ export function PaperChoice({
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={`Klausuraufgaben ${target.label}`}
+            aria-label={`Exam questions ${target.label}`}
             initial={{ scale: 0.97, y: 16 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.97, y: 16 }}
@@ -57,16 +58,16 @@ export function PaperChoice({
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="eyebrow">Klausuraufgaben · {target.label}</p>
+                <p className="eyebrow">Exam questions · {target.label}</p>
                 <h2 className="display mt-1 text-2xl leading-tight">{target.title}</h2>
                 <p className="mt-1 text-sm text-muted">
-                  {target.total} Aufgaben · {target.open} noch offen
+                  {count(target.total, "question")} · {target.open} still open
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Schließen"
+                aria-label="Close"
                 className="-mr-2 -mt-1 inline-grid size-9 shrink-0 place-items-center rounded-md text-muted transition hover:bg-surface-2 hover:text-ink"
               >
                 <X className="size-5" />
@@ -78,15 +79,15 @@ export function PaperChoice({
                 href={`${base}/practice?mode=papers&lecture=${target.id}&order=random`}
                 icon={Shuffle}
                 color={color}
-                title="Zufällig üben"
-                text={`Alle ${target.total} Aufgaben des Kapitels in zufälliger Reihenfolge – Teilaufgaben a), b) bleiben zusammen.`}
+                title="Practise at random"
+                text={`All ${target.total} questions of this chapter in random order. Parts a), b) stay together.`}
               />
               <Option
                 href={`${base}/exam?view=tasks&lecture=${target.id}`}
                 icon={Table2}
                 color={color}
-                title="Aus der Tabelle auswählen"
-                text="Gezielt einzelne Klausuraufgaben wählen – mit Thema, Klausur und ob du sie schon bearbeitet hast."
+                title="Pick from the table"
+                text="Choose individual exam questions by topic, exam and whether you’ve already worked on them."
               />
             </div>
           </motion.div>

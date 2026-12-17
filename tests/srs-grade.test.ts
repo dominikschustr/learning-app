@@ -30,6 +30,6 @@ describe("Anki-Bewertung", () => {
   });
 
   it("beschriftet die Abstände", () => {
-    expect([1, 2, 3].map(intervalLabel)).toEqual(["10 Min", "1 Tag", "3 Tage"]);
+    expect([1, 2, 3].map(intervalLabel)).toEqual(["10 min", "1 day", "3 days"]);
   });
 });

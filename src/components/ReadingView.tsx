@@ -15,7 +15,7 @@ function kindOf(heading: string): "key" | "def" | "further" | "other" {
   return "other";
 }
 
-const LABEL = { key: "Key Messages", def: "Definitionen", further: "Zum Weiterdenken", other: "" };
+const LABEL = { key: "Key Messages", def: "Definitions", further: "Food for thought", other: "" };
 
 function slug(heading: string, i: number) {
   return `${kindOf(heading)}-${i}`;
@@ -48,7 +48,7 @@ export function ReadingView({
       {slides ? (
         <header className="mt-8">
           <TitleSlide
-            eyebrow={`Kapitel ${chapterIndex + 1} · ${isSummary ? "Zusammenfassung" : "Nachlesen"}`}
+            eyebrow={`Chapter ${chapterIndex + 1} · ${isSummary ? "Summary" : "Reading"}`}
             title={title.replace(/^H\d+\s*[–-]\s*/, "")}
             subtitle={text.source}
             footer={subject.name}
@@ -57,10 +57,10 @@ export function ReadingView({
       ) : (
       <header className="mt-8">
         <p className="eyebrow flex items-center gap-2">
-          <ScrollText className="size-3.5" /> Kapitel {chapterIndex + 1} · Nachlesen
+          <ScrollText className="size-3.5" /> Chapter {chapterIndex + 1} · Reading
         </p>
         <h1 className="display text-4xl sm:text-5xl mt-2">{title}</h1>
-        <p className="mt-3 text-sm text-muted">Quelle: „{text.source}“</p>
+        <p className="mt-3 text-sm text-muted">Source: “{text.source}“</p>
       </header>
       )}
 
@@ -83,21 +83,21 @@ export function ReadingView({
       </div>
 
       <section className="card mt-16 p-6">
-        <p className="eyebrow">Gelesen? Jetzt festigen</p>
+        <p className="eyebrow">Done reading? Make it stick</p>
         <div className="mt-4 grid gap-2 sm:grid-cols-3">
           {slides && (
             <ButtonLink variant="secondary" href={`${base}/frameworks#${lecture.id}`} className="sm:col-span-3">
-              <ScrollText className="size-4" /> Framework-Folien dieses Kapitels
+              <ScrollText className="size-4" /> Framework slides for this chapter
             </ButtonLink>
           )}
           <ButtonLink variant="secondary" href={`${base}/cards?lecture=${lecture.id}`}>
-            <Layers className="size-4" /> Karteikarten
+            <Layers className="size-4" /> Flashcards
           </ButtonLink>
           <ButtonLink variant="secondary" href={`${base}/practice?mode=lecture&lecture=${lecture.id}`}>
-            <BookOpen className="size-4" /> Üben
+            <BookOpen className="size-4" /> Practise
           </ButtonLink>
           <ButtonLink href={`${base}/exam?chapter=${lecture.id}`}>
-            <FileText className="size-4" /> Kapiteltest
+            <FileText className="size-4" /> Chapter test
           </ButtonLink>
         </div>
       </section>
@@ -108,7 +108,7 @@ export function ReadingView({
             href={`${base}/c/${subject.lectures[chapterIndex + 1].id}/text`}
             className="inline-flex items-center gap-1 text-sm font-semibold text-ink-2 hover:text-ink"
           >
-            Weiterlesen: {subject.lectures[chapterIndex + 1].title} <ArrowRight className="size-4" />
+            Read next: {subject.lectures[chapterIndex + 1].title} <ArrowRight className="size-4" />
           </Link>
         </div>
       )}

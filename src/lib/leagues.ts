@@ -71,14 +71,14 @@ export function cleanLeagueName(name: string): string {
 
 /** Vorbereitete E-Mail mit dem Link zur App – verschickt wird sie aus dem eigenen Mailprogramm. */
 export function inviteMailto(emails: string[], league: string, appUrl: string): string {
-  const subject = `Einladung in die Liga „${league}“ bei ${APP_NAME}`;
-  const body = `Hi,\n\nich habe dich in meine private Liga „${league}“ bei ${APP_NAME} eingeladen.\n\nMelde dich mit genau dieser E-Mail-Adresse an, dann findest du die Einladung unter „Rangliste“:\n${appUrl}\n`;
+  const subject = `Invitation to the league “${league}” on ${APP_NAME}`;
+  const body = `Hi,\n\nI’ve invited you to my private league “${league}” on ${APP_NAME}.\n\nSign in with exactly this email address and you’ll find the invitation under “Leaderboard”:\n${appUrl}\n`;
   return `mailto:${emails.map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function me() {
   const session = useAuth.getState().session;
-  if (!session) throw new Error("Bitte melde dich an.");
+  if (!session) throw new Error("Please sign in.");
   return { uid: session.uid, name: session.name, email: normalizeEmail(session.email) ?? session.email };
 }
 
@@ -96,7 +96,7 @@ export async function loadLeagues(): Promise<void> {
     ]);
     if (useAuth.getState().session?.uid !== uid) return; // inzwischen abgemeldet
     useLeagues.setState({
-      leagues: leagues.sort((a, b) => a.name.localeCompare(b.name, "de")),
+      leagues: leagues.sort((a, b) => a.name.localeCompare(b.name, "en")),
       invites,
       sent,
       status: "idle",
@@ -111,7 +111,7 @@ export async function loadLeagues(): Promise<void> {
 /** Neue private Liga; gibt ihre id zurück. */
 export async function createLeague(name: string): Promise<string> {
   const n = cleanLeagueName(name);
-  if (!n) throw new Error("Gib der Liga einen Namen.");
+  if (!n) throw new Error("Give the league a name.");
   const id = randomId(16);
   await leagueCreate(await getIdToken(), id, n, me().uid);
   await loadLeagues();
@@ -124,7 +124,7 @@ export async function inviteToLeague(league: LeagueDoc, emails: string[]): Promi
   const open = new Set(useLeagues.getState().sent.filter((i) => i.league === league.id).map((i) => i.email));
   const fresh = emails.filter((e) => e !== own && !open.has(e));
   if (league.members.length + open.size + fresh.length > LEAGUE_MEMBERS_MAX) {
-    throw new Error(`Eine Liga hat höchstens ${LEAGUE_MEMBERS_MAX} Mitglieder.`);
+    throw new Error(`A league can have at most ${LEAGUE_MEMBERS_MAX} members.`);
   }
   const token = await getIdToken();
   try {
@@ -150,7 +150,7 @@ export async function dropInvite(invite: InviteDoc): Promise<void> {
 
 export async function renameLeague(id: string, name: string): Promise<void> {
   const n = cleanLeagueName(name);
-  if (!n) throw new Error("Gib der Liga einen Namen.");
+  if (!n) throw new Error("Give the league a name.");
   await leagueRename(await getIdToken(), id, n);
   await loadLeagues();
 }

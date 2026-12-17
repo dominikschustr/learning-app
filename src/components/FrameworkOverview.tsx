@@ -42,13 +42,13 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
       </Link>
 
       <header className="mt-8">
-        <p className="eyebrow">Framework-Übersicht · {frameworks.length} Frameworks</p>
-        <h1 className="display mt-2 text-4xl sm:text-5xl">Alle Frameworks auf einen Blick</h1>
-        <p className="mt-3 max-w-2xl text-muted">Im Abfrage-Modus sind die Bausteine verdeckt: erst aufsagen, dann aufdecken.</p>
+        <p className="eyebrow">Framework overview · {frameworks.length} Frameworks</p>
+        <h1 className="display mt-2 text-4xl sm:text-5xl">All frameworks at a glance</h1>
+        <p className="mt-3 max-w-2xl text-muted">In quiz mode the building blocks are hidden: say them out loud first, then reveal.</p>
         <div className="mt-5 inline-flex rounded-lg border border-line-strong bg-surface p-1">
           {([
-            [false, "Lernen", Eye],
-            [true, "Abfragen", EyeOff],
+            [false, "Learn", Eye],
+            [true, "Quiz me", EyeOff],
           ] as const).map(([q, label, Icon]) => (
             <button
               key={label}
@@ -78,7 +78,7 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
       </nav>
 
       <section className="card mt-8 p-5 sm:p-6">
-        <p className="eyebrow">Auf einen Blick</p>
+        <p className="eyebrow">At a glance</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {chapters.map((l) => (
             <div key={l.id} className="min-w-0">
@@ -118,14 +118,14 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
                       href={`${base}/c/${l.id}/text`}
                       className="inline-flex h-9 items-center rounded-md bg-white/15 px-4 text-sm font-semibold text-white hover:bg-white/25"
                     >
-                      Zusammenfassung
+                      Summary
                     </Link>
                     <Link
                       href={`${base}/c/${l.id}`}
                       className="inline-flex h-9 items-center gap-1 rounded-md px-4 text-sm font-semibold text-[#3a2082] hover:opacity-90"
                       style={{ background: subject.accent ?? "#ffffff" }}
                     >
-                      Im Case anwenden <ArrowRight className="size-4" />
+                      Use it in a case <ArrowRight className="size-4" />
                     </Link>
                   </div>
                 </TitleSlide>
@@ -139,7 +139,7 @@ export function FrameworkOverview({ subject, frameworks }: { subject: Subject; f
                   href={`${base}/c/${l.id}`}
                   className="inline-flex items-center gap-1 text-sm font-semibold text-ink-2 hover:text-ink"
                 >
-                  Im Case anwenden <ArrowRight className="size-4" />
+                  Use it in a case <ArrowRight className="size-4" />
                 </Link>
               </div>
               )}
@@ -200,11 +200,11 @@ function FrameworkCard({
         <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-line-strong p-4">
           <span className="flex-1 text-sm text-ink-2">
             {f.visual
-              ? "Füll das Diagramm im Kopf aus (mit Unterpunkten), dann aufdecken."
-              : `${f.parts.length} Bausteine – sag sie auf (mit Unterpunkten), dann aufdecken.`}
+              ? "Fill in the diagram in your head (with sub-points), then reveal."
+              : `${f.parts.length} building blocks. Say them out loud (with sub-points), then reveal.`}
           </span>
           <Button variant="secondary" onClick={onReveal}>
-            <Eye className="size-4" /> Aufdecken
+            <Eye className="size-4" /> Reveal
           </Button>
         </div>
       ) : (
@@ -238,7 +238,7 @@ function FrameworkCard({
           {f.apply.length > 0 && (
             <div className="mt-5">
               <p className="eyebrow flex items-center gap-2">
-                <ListChecks className="size-3.5" /> Im Case anwenden
+                <ListChecks className="size-3.5" /> Use it in a case
               </p>
               <ol className="mt-2 space-y-1.5 text-sm leading-relaxed">
                 {f.apply.map((a, i) => (
@@ -256,7 +256,7 @@ function FrameworkCard({
           {f.pitfalls.length > 0 && (
             <div className="mt-5">
               <p className="eyebrow flex items-center gap-2">
-                <AlertTriangle className="size-3.5" /> Fallen
+                <AlertTriangle className="size-3.5" /> Traps
               </p>
               <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
                 {f.pitfalls.map((p, i) => (
@@ -270,7 +270,7 @@ function FrameworkCard({
             <div className="mt-5 flex gap-3 rounded-2xl bg-surface-2 p-4 text-sm leading-relaxed">
               <Presentation className="mt-0.5 size-4 shrink-0 text-muted" />
               <p>
-                <span className="font-semibold">Beispiel aus den Slides: </span>
+                <span className="font-semibold">Example from the slides: </span>
                 {f.example}
               </p>
             </div>
@@ -279,7 +279,7 @@ function FrameworkCard({
           {quiz && (
             <div className="mt-4 flex justify-end">
               <Button variant="ghost" onClick={onReveal}>
-                <EyeOff className="size-4" /> Wieder verdecken
+                <EyeOff className="size-4" /> Hide again
               </Button>
             </div>
           )}

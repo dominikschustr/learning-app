@@ -54,14 +54,14 @@ export function Blitz({ content }: { content: SubjectContent }) {
     const wrong = log.filter((a) => !a.correct);
     return (
       <div className="mx-auto max-w-xl py-6 text-center">
-        <p className="eyebrow">Zeit ist um</p>
+        <p className="eyebrow">Time’s up</p>
         <h1 className="display mt-2 text-7xl tabular-nums">{score}</h1>
         <p className="mt-1 text-muted">
-          richtige Antworten · {log.length} gesamt · Rekord {Math.max(best, score)}
+          correct answers · {log.length} in total · Record {Math.max(best, score)}
         </p>
         {wrong.length > 0 && (
           <div className="card mt-8 p-5 text-left">
-            <p className="font-semibold">Daneben gelegen</p>
+            <p className="font-semibold">What you missed</p>
             <ul className="mt-3 space-y-3 text-sm">
               {[...new Map(wrong.map((w) => [w.q.id, w.q])).values()].map((q) => (
                 <li key={q.id}>
@@ -77,10 +77,10 @@ export function Blitz({ content }: { content: SubjectContent }) {
         )}
         <div className="mt-8 flex justify-center gap-2">
           <Button onClick={start}>
-            <Zap className="size-4" /> Nochmal
+            <Zap className="size-4" /> Again
           </Button>
           <ButtonLink variant="secondary" href={`/s/${subject.id}`}>
-            Zur Übersicht
+            Back to overview
           </ButtonLink>
         </div>
       </div>
@@ -96,17 +96,17 @@ export function Blitz({ content }: { content: SubjectContent }) {
         <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-warn-soft text-flame">
           <Zap className="size-8" fill="currentColor" />
         </span>
-        <h1 className="display text-4xl sm:text-5xl mt-5">Blitzrunde</h1>
+        <h1 className="display text-4xl sm:text-5xl mt-5">Blitz round</h1>
         <p className="mx-auto mt-3 max-w-sm text-muted">
-          {SECONDS} Sekunden, so viele True/False-Aussagen wie möglich. Ab 5 richtigen in Folge gibt es doppelte XP.
+          {SECONDS} seconds, as many true/false statements as you can. From 5 correct in a row you earn double XP.
         </p>
         <p className="mt-4 hidden text-sm text-muted sm:block">
           <span className="kbd">←</span> True · <span className="kbd">→</span> False
         </p>
         <Button className="mt-8 h-12 px-8 text-base" onClick={start} disabled={!tf.length}>
-          Los geht’s
+          Let’s go
         </Button>
-        {best > 0 && <p className="mt-4 text-sm text-muted">Dein Rekord: {best}</p>}
+        {best > 0 && <p className="mt-4 text-sm text-muted">Your record: {best}</p>}
       </div>
     </div>
   );
@@ -236,7 +236,7 @@ function Run({
           <div>
             <p className="text-xl font-semibold leading-snug sm:text-2xl">{q.statement}</p>
             {flash === "bad" && (
-              <p className="mt-4 text-sm font-semibold text-bad">Richtig wäre: {q.answer ? "True" : "False"}</p>
+              <p className="mt-4 text-sm font-semibold text-bad">Correct answer: {q.answer ? "True" : "False"}</p>
             )}
           </div>
         </motion.div>

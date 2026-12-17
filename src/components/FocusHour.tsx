@@ -23,7 +23,7 @@ export function useFocus(): FocusState | null {
 }
 
 const clock = (ms: number) => formatClock(Math.ceil(ms / 1000));
-const time = (ms: number) => new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+const time = (ms: number) => new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 function startFocus() {
   if (!useApp.getState().startFocus()) return;
@@ -31,8 +31,8 @@ function startFocus() {
   useToasts.getState().push({
     kind: "focus",
     icon: "zap",
-    title: "60 Minuten doppelte XP",
-    body: "Jede Antwort zählt jetzt doppelt. Los geht's!",
+    title: "60 minutes of double XP",
+    body: "Every answer counts double now. Let’s go!",
   });
   celebrate();
 }
@@ -86,19 +86,19 @@ export function FocusCard({ href }: { href?: string }) {
           <div className="min-w-0 flex-1">
             <p className="eyebrow flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-flame" aria-hidden />
-              Fokus-Stunde läuft
+              Focus Hour running
             </p>
             <p className="display mt-1 text-5xl tabular-nums sm:text-6xl">{clock(f.remaining)}</p>
-            <p className="mt-1 text-sm text-muted">Doppelte XP bis {time(f.endsAt)} Uhr – dranbleiben!</p>
+            <p className="mt-1 text-sm text-muted">Double XP until {time(f.endsAt)} – keep going!</p>
           </div>
           <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:flex-col sm:items-end">
             <div className="sm:text-right">
               <p className="display text-3xl tabular-nums">+{f.run.xp} XP</p>
-              <p className="text-xs text-muted">in dieser Stunde</p>
+              <p className="text-xs text-muted">this hour</p>
             </div>
             {href && (
               <ButtonLink href={href} variant="mark">
-                Weiterlernen <ArrowRight className="size-4" />
+                Keep studying <ArrowRight className="size-4" />
               </ButtonLink>
             )}
           </div>
@@ -113,10 +113,10 @@ export function FocusCard({ href }: { href?: string }) {
       <section className="card flex items-center gap-4 p-4 sm:p-5">
         <Zap className="size-5 shrink-0 text-muted" />
         <div className="min-w-0 flex-1">
-          <p className="font-semibold">Fokus-Stunde dieser Woche genutzt</p>
+          <p className="font-semibold">This week’s Focus Hour is used</p>
           <p className="text-sm text-muted">
-            <span className="font-semibold text-ink-2">+{f.run.xp} XP</span> mit doppelten XP · nächste{" "}
-            {days <= 1 ? "ab morgen" : `in ${days} Tagen (Montag)`}
+            <span className="font-semibold text-ink-2">+{f.run.xp} XP</span> with double XP · next one{" "}
+            {days <= 1 ? "from tomorrow" : `in ${days} days (Monday)`}
           </p>
         </div>
       </section>
@@ -125,13 +125,13 @@ export function FocusCard({ href }: { href?: string }) {
 
   return (
     <section className="card p-5">
-      <h2 className="font-semibold">Fokus-Stunde</h2>
+      <h2 className="font-semibold">Focus Hour</h2>
       <p className="mt-1 text-sm text-muted">
-        Einmal pro Woche zählt alles, was du in 60 Minuten lernst, doppelt – auch in der Wochenliga.
+        Once a week, everything you study within 60 minutes counts double, in the weekly league too.
       </p>
       {!confirm && (
         <Button onClick={() => setConfirm(true)} variant="mark" className="mt-4 w-full">
-          <Zap className="size-4" fill="currentColor" /> Fokus starten
+          <Zap className="size-4" fill="currentColor" /> Start Focus Hour
         </Button>
       )}
       <AnimatePresence>
@@ -144,14 +144,14 @@ export function FocusCard({ href }: { href?: string }) {
           >
             <div className="mt-4 space-y-3 border-t border-line pt-4">
               <p className="text-sm text-ink-2">
-                Die Stunde läuft am Stück und lässt sich nicht pausieren. Handy auf lautlos, Tab offen lassen – bereit?
+                The hour runs in one go and can’t be paused. Phone on silent, tab open. Ready?
               </p>
               <div className="flex gap-2">
                 <Button variant="ghost" onClick={() => setConfirm(false)}>
-                  Später
+                  Later
                 </Button>
                 <Button onClick={startFocus} variant="mark">
-                  Jetzt starten
+                  Start now
                 </Button>
               </div>
             </div>
@@ -176,8 +176,8 @@ export function FocusPill() {
       useToasts.getState().push({
         kind: "focus",
         icon: "zap",
-        title: "Fokus-Stunde geschafft",
-        body: `+${f.run.xp} XP verdient. Nächste Woche wieder!`,
+        title: "Focus Hour complete",
+        body: `+${f.run.xp} XP earned. See you next week!`,
       });
       celebrate(true);
     }
@@ -187,7 +187,7 @@ export function FocusPill() {
   return (
     <Link
       href="/"
-      title={`Fokus-Stunde: doppelte XP bis ${time(f.endsAt)} Uhr`}
+      title={`Focus Hour: double XP until ${time(f.endsAt)}`}
       className={cn(
         "inline-flex h-9 items-center gap-1 rounded-md bg-mark px-2.5 text-sm font-bold text-mark-ink",
         timerOn && "max-[399px]:hidden",
@@ -206,7 +206,7 @@ export function FocusBadge({ className }: { className?: string }) {
   if (f?.status !== "active") return null;
   return (
     <span
-      title="Fokus-Stunde: doppelte XP"
+      title="Focus Hour: double XP"
       className={cn("inline-flex shrink-0 items-center gap-0.5 rounded bg-mark px-2 py-0.5 text-xs font-bold text-mark-ink", className)}
     >
       <Zap className="size-3" fill="currentColor" />

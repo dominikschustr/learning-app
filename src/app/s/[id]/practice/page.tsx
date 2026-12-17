@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui";
 import { getAllContent, getFormulas, getSubjectContent, paperQuestions, practiceContent } from "@/lib/content";
 import { renderFormula } from "@/lib/tex";
 
-export const metadata = { title: "Üben" };
+export const metadata = { title: "Practice" };
 
 export function generateStaticParams() {
   return getAllContent().map((c) => ({ id: c.subject.id }));

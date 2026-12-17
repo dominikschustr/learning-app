@@ -58,7 +58,7 @@ export function FormulaDrawer({
         >
           <motion.aside
             role="dialog"
-            aria-label="Formelsammlung"
+            aria-label="Formula sheet"
             data-formula-drawer
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -117,19 +117,19 @@ function Panel({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="eyebrow">{subject.name}</p>
-            <h2 className="display text-2xl">Formelsammlung</h2>
+            <h2 className="display text-2xl">Formula sheet</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Formelsammlung schließen"
+            aria-label="Close formula sheet"
             className="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
           >
             <X className="size-5" />
           </button>
         </div>
         <div className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
-          {[{ id: "all", label: "Alle" }, ...chapters.map((l) => ({ id: l.id, label: l.title.split(" · ")[0] }))].map(
+          {[{ id: "all", label: "All" }, ...chapters.map((l) => ({ id: l.id, label: l.title.split(" · ")[0] }))].map(
             (c) => (
               <Pill key={c.id} on={chapter === c.id} onClick={() => setChapter(c.id)}>
                 {c.label}
@@ -144,7 +144,7 @@ function Panel({
             onChange={(e) => onSheetOnly(e.target.checked)}
             className="size-4 accent-[var(--accent)]"
           />
-          Nur was auf dem Formelblatt der Klausur steht
+          Only what is on the exam’s formula sheet
         </label>
       </header>
 
@@ -167,7 +167,7 @@ function Panel({
           </div>
         ) : (
           <p className="py-12 text-center text-sm text-muted">
-            In diesem Kapitel steht keine Formel auf dem Formelblatt – alles hier musst du auswendig können.
+            None of this chapter’s formulas are on the exam’s formula sheet. You need to know everything here by heart.
           </p>
         )}
       </div>

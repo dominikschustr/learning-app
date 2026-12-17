@@ -16,9 +16,9 @@ function claim(id: string, title: string, content: DailyContent) {
   refreshNow();
   useToasts.getState().push({
     kind: "goal",
-    eyebrow: "Tageschallenge",
+    eyebrow: "Daily challenge",
     icon: "gift",
-    title: `+${event.xp} Bonus-XP`,
+    title: `+${event.xp} bonus XP`,
     body: title,
   });
   if (id === DAILY_ALL_ID) celebrate(true);
@@ -42,8 +42,8 @@ export function DailyChallenge({ summaries }: { summaries: SubjectSummary[] }) {
   return (
     <section>
       <div className="flex items-baseline justify-between gap-3 border-b border-ink pb-2">
-        <h2 className="font-semibold">Tageschallenge</h2>
-        <span className="text-xs text-muted">noch {hours} Std.</span>
+        <h2 className="font-semibold">Daily challenge</h2>
+        <span className="text-xs text-muted">{hours} h left</span>
       </div>
 
       <ul className="divide-y divide-line">
@@ -65,7 +65,7 @@ export function DailyChallenge({ summaries }: { summaries: SubjectSummary[] }) {
                   onClick={() => claim(ch.id, ch.title, content)}
                   className="mt-2 h-9 rounded-md bg-ink px-3.5 text-sm font-semibold text-bg"
                 >
-                  +{ch.xp} XP holen
+                  Claim +{ch.xp} XP
                 </button>
               )}
             </div>
@@ -79,22 +79,22 @@ export function DailyChallenge({ summaries }: { summaries: SubjectSummary[] }) {
       <div className="flex items-center gap-3 border-t border-line pt-3">
         <Gift className={cn("size-4 shrink-0", d.allClaimed ? "text-good" : d.allReady ? "text-flame" : "text-muted")} />
         <p className="min-w-0 flex-1 text-sm">
-          <span className="font-semibold">Tagesbonus +{DAILY_ALL_BONUS} XP</span>
+          <span className="font-semibold">Daily bonus +{DAILY_ALL_BONUS} XP</span>
           <span className="text-muted">
             {" · "}
-            {d.allClaimed ? "abgeholt – morgen gibt's neue Aufgaben" : d.allReady ? "alle drei geschafft" : "für alle drei Aufgaben"}
+            {d.allClaimed ? "claimed, new tasks tomorrow" : d.allReady ? "all three done" : "for all three tasks"}
           </span>
         </p>
         {d.allReady ? (
           <button
             type="button"
-            onClick={() => claim(DAILY_ALL_ID, "Alle Aufgaben des Tages geschafft", content)}
+            onClick={() => claim(DAILY_ALL_ID, "All tasks of the day done", content)}
             className="h-8 shrink-0 rounded-md bg-ink px-3 text-sm font-semibold text-bg"
           >
-            Abholen
+            Claim
           </button>
         ) : (
-          <span className="flex shrink-0 gap-1" aria-label={`${claimedCount} von 3 abgeholt`}>
+          <span className="flex shrink-0 gap-1" aria-label={`${claimedCount} of 3 claimed`}>
             {[0, 1, 2].map((i) => (
               <span key={i} className={cn("size-2 rounded-full", i < claimedCount ? (d.allClaimed ? "bg-good" : "bg-flame") : "bg-line-strong")} />
             ))}

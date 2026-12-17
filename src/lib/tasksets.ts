@@ -55,7 +55,7 @@ export type TaskSetGroup = {
 };
 
 /** Herkunft einer Übungsaufgabe, z. B. „MyLab Test 3 · Question 1b“. */
-export function exerciseSlot(q: Question, fallback = "Vorlesungsfrage"): string {
+export function exerciseSlot(q: Question, fallback = "Lecture question"): string {
   return [q.basis[0]?.source, q.basis[0]?.ref].filter(Boolean).join(" · ") || fallback;
 }
 
@@ -77,7 +77,7 @@ export function taskSetGroups(
       const own = qs.filter((q) => q.lecture === l.id).sort((a, b) => rank(a) - rank(b));
       if (!own.length) return [];
       const [code, ...rest] = l.title.split(" · ");
-      return [{ id: l.id, eyebrow: `Kapitel ${i + 1} · ${code}`, title: rest.join(" · ") || code, rows: own.map((q) => ({ q, slot: exerciseSlot(q, isPastExam(q, pastExam) ? "Altklausuraufgabe" : undefined) })) }];
+      return [{ id: l.id, eyebrow: `Chapter ${i + 1} · ${code}`, title: rest.join(" · ") || code, rows: own.map((q) => ({ q, slot: exerciseSlot(q, isPastExam(q, pastExam) ? "Past exam question" : undefined) })) }];
     });
   }
   const groups = new Map<string, TaskSetGroup>();
@@ -85,7 +85,7 @@ export function taskSetGroups(
     const key = q.basis[0]?.source ?? "";
     if (!groups.has(key)) {
       const [first, ...rest] = key.split(" · ");
-      groups.set(key, { id: key, eyebrow: rest.length ? first : "Übungsblatt", title: rest.join(" · ") || first, rows: [] });
+      groups.set(key, { id: key, eyebrow: rest.length ? first : "Problem set", title: rest.join(" · ") || first, rows: [] });
     }
     groups.get(key)!.rows.push({ q, slot: q.basis[0]?.ref || exerciseSlot(q) });
   }

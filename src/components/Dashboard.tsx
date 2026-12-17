@@ -12,7 +12,7 @@ import { subjectStats } from "@/lib/progress";
 import type { CalendarEntry, SubjectSummary } from "@/lib/schema";
 import { achievementProgress, useApp, useHydrated, visibleStreak } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
-import { cn, dayKey, tint } from "@/lib/utils";
+import { cn, count, dayKey, tint } from "@/lib/utils";
 import { FocusCard } from "./FocusHour";
 import { Heatmap } from "./Heatmap";
 import { DailyChallenge } from "./DailyChallenge";
@@ -22,11 +22,11 @@ import { ReminderPrompt } from "./ReminderSettings";
 import { Bar, ButtonLink, Skeleton } from "./ui";
 
 function greeting(hour: number) {
-  if (hour < 5) return "Späte Schicht";
-  if (hour < 11) return "Guten Morgen";
-  if (hour < 17) return "Hallo";
-  if (hour < 22) return "Guten Abend";
-  return "Späte Schicht";
+  if (hour < 5) return "Late shift";
+  if (hour < 11) return "Good morning";
+  if (hour < 17) return "Hello";
+  if (hour < 22) return "Good evening";
+  return "Late shift";
 }
 
 export function Dashboard({ summaries, calendar }: { summaries: SubjectSummary[]; calendar: CalendarEntry[] }) {
@@ -114,8 +114,8 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
 
         <section>
           <div className="flex items-baseline justify-between gap-3 border-b border-ink pb-2">
-            <h2 className="display text-xl">Deine Fächer</h2>
-            {plan.upcoming.length > 0 && <span className="text-xs text-muted">nach Klausurtermin</span>}
+            <h2 className="display text-xl">Your subjects</h2>
+            {plan.upcoming.length > 0 && <span className="text-xs text-muted">by exam date</span>}
           </div>
           <ul className="divide-y divide-line border-b border-line">
             {external.map((e) => (
@@ -134,12 +134,11 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
           {focusKey && (
             <details className="mt-3 text-xs leading-relaxed text-muted">
               <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-ink-2">
-                <Info className="size-3.5" /> Wie wird priorisiert?
+                <Info className="size-3.5" /> How is this prioritised?
               </summary>
               <p className="mt-2 max-w-prose">
-                Nahe Klausuren mit viel Rückstand bis {Math.round(READINESS_TARGET * 100)} % Readiness bekommen den größten
-                Anteil der Lernzeit.
-                {external.length > 0 && ` ${external.map((e) => e.name).join(" und ")} zusätzlich einplanen – nicht in der App.`}
+                Exams that are close and still far from {Math.round(READINESS_TARGET * 100)}% readiness get the largest share of your study time.
+                {external.length > 0 && ` Also plan time for ${external.map((e) => e.name).join(" and ")}, which is not in the app.`}
               </p>
             </details>
           )}
@@ -154,16 +153,16 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
               <dt className="text-muted">Streak</dt>
               <dd>
                 <span className="font-semibold">
-                  {streak} {streak === 1 ? "Tag" : "Tage"}
+                  {streak} {streak === 1 ? "day" : "days"}
                 </span>
-                <span className="text-muted"> · Rekord {s.streak.best}</span>
+                <span className="text-muted"> · Record {s.streak.best}</span>
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-3 py-2.5">
               <dt className="text-muted">Level {lvl.level}</dt>
               <dd>
                 <span className="font-semibold">{titleFor(lvl.level)}</span>
-                <span className="tabular-nums text-muted"> · noch {lvl.needed - lvl.into} XP</span>
+                <span className="tabular-nums text-muted"> · {lvl.needed - lvl.into} XP to go</span>
               </dd>
             </div>
           </dl>
@@ -180,14 +179,14 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
           aria-expanded={showMore}
           className="flex w-full items-center justify-center gap-1.5 rounded-md border border-line py-2.5 text-sm font-semibold text-ink-2 sm:hidden"
         >
-          Aktivität & Achievements
+          Activity & achievements
           <ChevronDown className={cn("size-4 transition", showMore && "rotate-180")} />
         </button>
 
         <div className={cn("gap-12 sm:grid", showMore ? "mt-8 grid" : "hidden")}>
           <section>
-            <h2 className="display text-xl">Aktivität</h2>
-            <p className="mb-4 mt-1 text-sm text-muted">Beantwortete Fragen und Karten pro Tag</p>
+            <h2 className="display text-xl">Activity</h2>
+            <p className="mb-4 mt-1 text-sm text-muted">Questions and cards answered per day</p>
             <Heatmap activity={s.activity} goal={s.dailyGoal} />
           </section>
           <section>
@@ -217,8 +216,8 @@ function Hero({ hour, first, entry }: { hour: number; first?: { summary: Subject
   const due = first ? first.st.due + first.st.cardsDue : 0;
   const facts = first
     ? [
-        due > 0 && `${due} Wiederholungen fällig`,
-        `${Math.round(first.st.readiness * 100)} % bereit, Ziel ${Math.round(READINESS_TARGET * 100)} %`,
+        due > 0 && `${due} reviews due`,
+        `${Math.round(first.st.readiness * 100)}% ready, goal ${Math.round(READINESS_TARGET * 100)}%`,
       ].filter(Boolean)
     : [];
   return (
@@ -228,32 +227,31 @@ function Hero({ hour, first, entry }: { hour: number; first?: { summary: Subject
         {subject && entry ? (
           entry.days <= 0 ? (
             <>
-              <span className="marker">Heute</span> ist {subject.name} dran
+              <span className="marker">Today</span> is your {subject.name} exam
             </>
           ) : (
             <>
-              Noch{" "}
               <span className="marker">
-                {entry.days} {entry.days === 1 ? "Tag" : "Tage"}
+                {entry.days} {entry.days === 1 ? "day" : "days"}
               </span>{" "}
-              bis {subject.name}
+              until {subject.name}
             </>
           )
         ) : subject ? (
-          <>Weiter mit {subject.name}</>
+          <>Continue with {subject.name}</>
         ) : (
-          <>Alle Klausuren geschrieben</>
+          <>All exams done</>
         )}
       </h1>
       {subject && (
         <>
           <p className="mt-3 text-ink-2">
-            {entry ? facts.join(" · ") : "Trag auf der Fachseite deinen Klausurtermin ein, dann siehst du hier, was zuerst dran ist."}
+            {entry ? facts.join(" · ") : "Add your exam date on the subject page and you’ll see here what comes first."}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <ButtonLink href={`/s/${subject.id}/practice?mode=smart`}>Jetzt üben</ButtonLink>
+            <ButtonLink href={`/s/${subject.id}/practice?mode=smart`}>Practise now</ButtonLink>
             <Link href={`/s/${subject.id}`} className="text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">
-              Kapitel und Klausuren
+              Chapters and exams
             </Link>
           </div>
         </>
@@ -266,13 +264,13 @@ function GoalLine({ today, goal }: { today: number; goal: number }) {
   return (
     <>
       <p className="flex items-baseline justify-between gap-3">
-        <span className="font-semibold">Tagesziel</span>
+        <span className="font-semibold">Daily goal</span>
         <span className="text-sm tabular-nums text-muted">
-          <span className="font-semibold text-ink">{today}</span> von {goal}
+          <span className="font-semibold text-ink">{today}</span> of {goal}
         </span>
       </p>
       <Bar value={today / goal} color="var(--good)" className="mt-2.5" />
-      <p className="mt-2 text-sm text-muted">{today >= goal ? "Geschafft, der Rest ist Bonus." : `Noch ${goal - today} Antworten`}</p>
+      <p className="mt-2 text-sm text-muted">{today >= goal ? "Done. The rest is a bonus." : `${count(goal - today, "answer")} to go`}</p>
     </>
   );
 }
@@ -286,7 +284,7 @@ function SubjectRow({ summary, st, entry, done }: { summary: SubjectSummary; st:
   const due = st.due + st.cardsDue;
   const exam = done ? (
     <span className="inline-flex items-center gap-1 text-good">
-      <Check className="size-3.5" strokeWidth={3} /> geschrieben
+      <Check className="size-3.5" strokeWidth={3} /> taken
     </span>
   ) : entry ? (
     <span className={cn("tabular-nums", entry.days <= 7 && "font-semibold text-bad")}>{countdown(entry.days)}</span>
@@ -302,15 +300,15 @@ function SubjectRow({ summary, st, entry, done }: { summary: SubjectSummary; st:
         <span className="min-w-0">
           <span className="block truncate font-semibold sm:text-[17px]">{subject.name}</span>
           <span className="block truncate text-sm text-muted">
-            {subject.lectures.length} Kapitel · {summary.items.length} Fragen
-            {!done && due > 0 && ` · ${due} fällig`}
-            {subject.demo && " · Demo-Inhalte"}
+            {subject.lectures.length} chapters · {summary.items.length} questions
+            {!done && due > 0 && ` · ${due} due`}
+            {subject.demo && "· Demo content"}
           </span>
-          {exam && <span className="mt-0.5 block text-sm text-muted sm:hidden">Klausur {exam}</span>}
+          {exam && <span className="mt-0.5 block text-sm text-muted sm:hidden">Exam {exam}</span>}
         </span>
         <span className="hidden text-sm text-muted sm:block">{exam}</span>
         <span className="w-16 sm:w-auto">
-          <span className="block text-right text-sm font-semibold tabular-nums sm:text-left">{Math.round(st.readiness * 100)} %</span>
+          <span className="block text-right text-sm font-semibold tabular-nums sm:text-left">{Math.round(st.readiness * 100)}%</span>
           <Bar value={st.readiness} color={tint(subject.color)} className="mt-1.5" />
         </span>
         <ArrowRight className="hidden size-4 text-muted transition group-hover:translate-x-0.5 sm:block" />
@@ -327,7 +325,7 @@ function ExternalExam({ e }: { e: PlanEntry }) {
       <CalendarClock className="mx-1 size-4 shrink-0 text-muted" />
       <span className="min-w-0 flex-1 truncate">
         <span className="font-semibold text-ink-2">{e.name}</span>
-        <span className="text-muted max-sm:hidden"> · nicht in der App</span>
+        <span className="text-muted max-sm:hidden"> · not in the app</span>
       </span>
       <span className={cn("shrink-0 text-xs tabular-nums", soon ? "font-semibold text-bad" : "text-muted")}>
         <span className="max-sm:hidden">{fmtExamDate(e.date)} · </span>
@@ -426,7 +424,7 @@ function Achievements({
             type="button"
             onClick={() => go(page - 1)}
             disabled={page === 0}
-            aria-label="Vorherige Seite"
+            aria-label="Previous page"
             className="grid size-9 place-items-center rounded-md text-ink-2 transition hover:bg-surface-2 disabled:opacity-30"
           >
             <ChevronLeft className="size-5" />
@@ -437,7 +435,7 @@ function Achievements({
                 key={i}
                 type="button"
                 onClick={() => go(i)}
-                aria-label={`Seite ${i + 1}`}
+                aria-label={`Page ${i + 1}`}
                 aria-current={i === page}
                 className={cn("h-2 rounded-full transition-all", i === page ? "w-5 bg-ink" : "w-2 bg-line-strong hover:bg-muted")}
               />
@@ -447,7 +445,7 @@ function Achievements({
             type="button"
             onClick={() => go(page + 1)}
             disabled={page === pages - 1}
-            aria-label="Nächste Seite"
+            aria-label="Next page"
             className="grid size-9 place-items-center rounded-md text-ink-2 transition hover:bg-surface-2 disabled:opacity-30"
           >
             <ChevronRight className="size-5" />
@@ -505,7 +503,7 @@ function AchievementDetail({
           {at ? (
             <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-warn">
               <Check className="size-3.5" />
-              {new Date(at).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" })}
+              {new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
             </span>
           ) : (
             <span className="shrink-0 text-xs font-semibold tabular-nums text-muted">

@@ -43,10 +43,10 @@ export function SetTasks({
   const set: TaskSet = isTaskSet(raw) && available.includes(raw) ? raw : (available[0] ?? "own");
   const lecture = params.get("lecture") ?? "";
   const labels: Record<TaskSet, string> = {
-    all: "Alle Übungen",
+    all: "All exercises",
     quiz: subject.quizLabel,
     tutorial: subject.tutorialLabel,
-    own: "Vorlesungsfragen",
+    own: "Lecture questions",
   };
   const note = set === "quiz" ? subject.quizNote : set === "tutorial" ? subject.tutorialNote : undefined;
 
@@ -80,11 +80,10 @@ export function SetTasks({
       <Link href={base} className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
         <ArrowLeft className="size-4" /> {subject.name}
       </Link>
-      <p className="eyebrow mt-8">{set === "quiz" || set === "tutorial" ? "Aus der Vorlesung" : "Aufgaben-Tabelle"}{note ? ` · ${note}` : ""}</p>
+      <p className="eyebrow mt-8">{set === "quiz" || set === "tutorial" ? "From the lecture" : "Question table"}{note ? ` · ${note}` : ""}</p>
       <h1 className="display mt-2 text-4xl sm:text-5xl">{labels[set]}</h1>
       <p className="mt-3 text-muted">
-        Alle Aufgaben einzeln: Thema, Kapitel und ob du sie schon bearbeitet hast – gezielt auswählen und üben, wie bei den
-        Klausuraufgaben.
+        Every question on its own: topic, chapter and whether you’ve already worked on it. Pick and practise, just like the exam questions.
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -104,7 +103,7 @@ export function SetTasks({
                     set === s ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2",
                   )}
                 >
-                  <Icon className="size-4 max-sm:hidden" /> {s === "all" ? "Alle" : labels[s]}
+                  <Icon className="size-4 max-sm:hidden" /> {s === "all" ? "All" : labels[s]}
                 </button>
               );
             })}
@@ -112,7 +111,7 @@ export function SetTasks({
         )}
         {allHref && (
           <ButtonLink href={allHref} variant="secondary" className="max-sm:w-full">
-            <Play className="size-4" /> {inChapter ? "Kapitel der Reihe nach üben" : "Alle der Reihe nach üben"}
+            <Play className="size-4" /> {inChapter ? "Practise the chapter in order" : "Practise everything in order"}
           </ButtonLink>
         )}
       </div>

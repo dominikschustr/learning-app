@@ -34,21 +34,21 @@ const c = (kind: ChallengeKind, target: number, xp: number, title: string, icon:
 
 const POOLS: Challenge[][] = [
   [
-    c("answers", 150, 75, "Beantworte 150 Fragen oder Karten", "layers"),
-    c("answers", 250, 120, "Beantworte 250 Fragen oder Karten", "layers"),
-    c("xp", 600, 80, "Sammle 600 XP", "trending-up"),
-    c("xp", 1000, 120, "Sammle 1.000 XP", "trending-up"),
+    c("answers", 150, 75, "Answer 150 questions or cards", "layers"),
+    c("answers", 250, 120, "Answer 250 questions or cards", "layers"),
+    c("xp", 600, 80, "Earn 600 XP", "trending-up"),
+    c("xp", 1000, 120, "Earn 1,000 XP", "trending-up"),
   ],
   [
-    c("days", 4, 75, "Lerne an 4 verschiedenen Tagen", "calendar-check"),
-    c("days", 6, 120, "Lerne an 6 verschiedenen Tagen", "calendar-check"),
-    c("goals", 3, 90, "Schaffe 3× dein Tagesziel", "target"),
-    c("goals", 5, 140, "Schaffe 5× dein Tagesziel", "target"),
+    c("days", 4, 75, "Study on 4 different days", "calendar-check"),
+    c("days", 6, 120, "Study on 6 different days", "calendar-check"),
+    c("goals", 3, 90, "Reach your daily goal 3 times", "target"),
+    c("goals", 5, 140, "Reach your daily goal 5 times", "target"),
   ],
   [
-    c("chapterTest", 2, 80, "Schließe 2 Kapiteltests ab", "file-check"),
-    c("exam", 1, 100, "Schreibe einen Abschlusstest oder eine Probeklausur", "trophy"),
-    c("focus", 1, 60, "Nutze deine Fokus-Stunde", "zap"),
+    c("chapterTest", 2, 80, "Complete 2 chapter tests", "file-check"),
+    c("exam", 1, 100, "Take a final test or a mock exam", "trophy"),
+    c("focus", 1, 60, "Use your Focus Hour", "zap"),
   ],
 ];
 

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CasebookView } from "@/components/CasebookView";
 import { getAllContent, getCasebook, getFrameworks, getSubjectContent } from "@/lib/content";
 
-export const metadata = { title: "Case Studies" };
+export const metadata = { title: "Case studies" };
 
 export function generateStaticParams() {
   return getAllContent()

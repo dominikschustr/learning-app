@@ -31,7 +31,7 @@ export function originalsFor(subject: string, paper: string): Original[] {
 export function formatSize(bytes: number): string {
   return bytes < 1e6
     ? `${Math.max(1, Math.round(bytes / 1000))} KB`
-    : `${(bytes / 1e6).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB`;
+    : `${(bytes / 1e6).toLocaleString("en-GB", { maximumFractionDigits: 1 })} MB`;
 }
 
 /** Dateiname beim Speichern, ohne Zeichen, die Windows oder macOS nicht erlauben. */
@@ -44,8 +44,8 @@ export async function loadOriginal(o: Original): Promise<Blob> {
   const token = await getIdToken();
   const parts = await Promise.all(o.chunks.map((id) => originalGet(token, id)));
   const found = parts.filter((p) => p !== null);
-  if (found.length < parts.length) throw new Error("Das Original ist noch nicht hochgeladen.");
-  if (found.reduce((s, p) => s + p.length, 0) !== o.size) throw new Error("Das Original ist unvollständig angekommen. Bitte versuch es noch einmal.");
+  if (found.length < parts.length) throw new Error("The original hasn’t been uploaded yet.");
+  if (found.reduce((s, p) => s + p.length, 0) !== o.size) throw new Error("The original arrived incomplete. Please try again.");
   return new Blob(found, { type: "application/pdf" });
 }
 

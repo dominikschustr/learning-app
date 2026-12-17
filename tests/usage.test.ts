@@ -51,11 +51,11 @@ describe("Lernzeit", () => {
   });
 
   it("formatiert Dauern", () => {
-    expect(formatDuration(0)).toBe("0 Min");
-    expect(formatDuration(30)).toBe("< 1 Min");
-    expect(formatDuration(12 * 60 + 5)).toBe("12 Min");
-    expect(formatDuration(3 * 3600)).toBe("3 Std");
-    expect(formatDuration(3 * 3600 + 12 * 60)).toBe("3 Std 12 Min");
+    expect(formatDuration(0)).toBe("0 min");
+    expect(formatDuration(30)).toBe("< 1 min");
+    expect(formatDuration(12 * 60 + 5)).toBe("12 min");
+    expect(formatDuration(3 * 3600)).toBe("3 h");
+    expect(formatDuration(3 * 3600 + 12 * 60)).toBe("3 h 12 min");
   });
 
   it("geht beim Synchronisieren nicht verloren und zählt nicht doppelt", () => {

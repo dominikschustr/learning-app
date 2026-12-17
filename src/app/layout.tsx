@@ -9,7 +9,7 @@ const text = Hanken_Grotesk({ variable: "--font-text", subsets: ["latin", "latin
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
-  description: "Prüfungsnah lernen: Karteikarten, Übungsfragen und Prüfungssimulationen fürs Studium.",
+  description: "Study the way you’ll be tested: flashcards, practice questions and mock exams for university.",
   // Vom iPhone-Homescreen aus ohne Safari-Leisten starten
   appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
 };
@@ -28,7 +28,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("lernwerk-theme"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" suppressHydrationWarning className={`${text.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${text.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

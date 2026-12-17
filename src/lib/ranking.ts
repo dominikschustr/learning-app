@@ -100,7 +100,7 @@ function lastWeekXp(now: number) {
 export function lastWeekWinners(entries: Entry[], now: number): { week: string; xp: number; winners: Entry[] } {
   const { week, xpOf } = lastWeekXp(now);
   const xp = Math.max(0, ...entries.map(xpOf));
-  return { week, xp, winners: xp > 0 ? entries.filter((e) => xpOf(e) === xp).sort((a, b) => a.name.localeCompare(b.name, "de")) : [] };
+  return { week, xp, winners: xp > 0 ? entries.filter((e) => xpOf(e) === xp).sort((a, b) => a.name.localeCompare(b.name, "en")) : [] };
 }
 
 /** Prämien der Wochenliga für Platz 1, 2, 3 (Bonus-XP, abholbar in der Woche danach). */
@@ -159,7 +159,7 @@ export function rankEntries(entries: Entry[], by: SortBy, now: number): Row[] {
     weekNow: e.week === week ? e.weekXp : 0,
   }));
   const key = (r: Row) => sortValue(r, by);
-  rows.sort((a, b) => key(b) - key(a) || b.xp - a.xp || a.name.localeCompare(b.name, "de"));
+  rows.sort((a, b) => key(b) - key(a) || b.xp - a.xp || a.name.localeCompare(b.name, "en"));
   rows.forEach((r, i) => {
     r.rank = i > 0 && key(rows[i - 1]) === key(r) ? rows[i - 1].rank : i + 1;
   });
@@ -176,11 +176,11 @@ export type League = { id: string; name: string; minLevel: number; color: string
 /** Ligen nach Level – farbige Stufen über den Titeln. */
 export const LEAGUES: League[] = [
   { id: "bronze", name: "Bronze", minLevel: 1, color: "#b8733a" },
-  { id: "silver", name: "Silber", minLevel: 3, color: "#8a94a3" },
+  { id: "silver", name: "Silver", minLevel: 3, color: "#8a94a3" },
   { id: "gold", name: "Gold", minLevel: 5, color: "#d4a017" },
-  { id: "platinum", name: "Platin", minLevel: 8, color: "#3fa7b5" },
-  { id: "diamond", name: "Diamant", minLevel: 12, color: "#6c63ff" },
-  { id: "legend", name: "Legende", minLevel: 17, color: "#e0457b" },
+  { id: "platinum", name: "Platinum", minLevel: 8, color: "#3fa7b5" },
+  { id: "diamond", name: "Diamond", minLevel: 12, color: "#6c63ff" },
+  { id: "legend", name: "Legend", minLevel: 17, color: "#e0457b" },
 ];
 
 export function leagueFor(level: number): League {

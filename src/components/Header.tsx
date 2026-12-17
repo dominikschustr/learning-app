@@ -35,13 +35,13 @@ export function Header() {
           <span className="display hidden text-xl min-[400px]:inline">{APP_NAME}</span>
         </Link>
 
-        <nav aria-label="Hauptmenü" className="ml-6 hidden h-full gap-6 text-sm font-medium sm:flex">
+        <nav aria-label="Main menu" className="ml-6 hidden h-full gap-6 text-sm font-medium sm:flex">
           <NavLink href="/" active={path === "/" || path.startsWith("/s/")}>
-            Fächer
+            Subjects
           </NavLink>
           <NavLink href="/leaderboard" active={path.startsWith("/leaderboard")}>
-            Rangliste
-            {invites > 0 && <span className="size-2 rounded-full bg-accent" title="Neue Einladung" />}
+            Leaderboard
+            {invites > 0 && <span className="size-2 rounded-full bg-accent" title="New invitation" />}
           </NavLink>
         </nav>
 
@@ -49,7 +49,7 @@ export function Header() {
           <FocusPill />
           <FocusTimer />
           <span
-            title={`${days} Tage Streak`}
+            title={`${days}-day streak`}
             className={cn(
               "inline-flex h-9 items-center gap-1 rounded-md px-2.5 text-sm font-semibold sm:h-8",
               days > 0 ? "text-flame" : "text-muted",
@@ -59,17 +59,17 @@ export function Header() {
             {days}
           </span>
           <span
-            title={`${lvl.into} / ${lvl.needed} XP bis Level ${lvl.level + 1}`}
+            title={`${lvl.into} / ${lvl.needed} XP to level ${lvl.level + 1}`}
             className="inline-flex h-9 items-center gap-2 px-1.5 text-sm font-semibold sm:h-8"
           >
             <span className="whitespace-nowrap">Level {lvl.level}</span>
-            <span className="hidden font-normal text-muted md:inline">{xp.toLocaleString("de-DE")} XP</span>
+            <span className="hidden font-normal text-muted md:inline">{xp.toLocaleString("en-GB")} XP</span>
           </span>
           <SyncBadge />
           <Link
             href="/leaderboard"
-            aria-label={invites ? "Rangliste, neue Einladung" : "Rangliste"}
-            title={invites ? "Rangliste: neue Einladung" : "Rangliste"}
+            aria-label={invites ? "Leaderboard, new invitation" : "Leaderboard"}
+            title={invites ? "Leaderboard: new invitation" : "Leaderboard"}
             className="relative grid size-9 place-items-center rounded-md text-ink-2 hover:bg-surface-2 sm:hidden"
           >
             <Trophy className="size-4" />
@@ -77,7 +77,7 @@ export function Header() {
           </Link>
           <Link
             href="/settings"
-            aria-label="Einstellungen"
+            aria-label="Settings"
             className="grid size-9 place-items-center rounded-md sm:size-8 text-ink-2 hover:bg-surface-2"
           >
             <Settings className="size-4" />
@@ -108,14 +108,14 @@ function SyncBadge() {
   const status = useSync((s) => s.status);
   const Icon = status === "syncing" ? Loader2 : status === "idle" ? Cloud : CloudOff;
   const label = {
-    idle: "Synchronisiert",
-    syncing: "Synchronisiere …",
+    idle: "Synced",
+    syncing: "Syncing …",
     offline: "Offline",
-    error: "Sync-Fehler",
+    error: "Sync error",
   }[status];
   return (
     <Link
-      href="/settings/#konto"
+      href="/settings/#account"
       title={label}
       aria-label={label}
       className={cn(
@@ -159,12 +159,12 @@ export function applyTheme(theme: Theme) {
 export function ThemeChoice() {
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "system" as Theme);
   return (
-    <div role="radiogroup" aria-label="Farbschema" className="inline-flex rounded-lg border border-line p-1">
+    <div role="radiogroup" aria-label="Colour scheme" className="inline-flex rounded-lg border border-line p-1">
       {(
         [
-          ["system", "Wie das Gerät"],
-          ["light", "Hell"],
-          ["dark", "Dunkel"],
+          ["system", "Match device"],
+          ["light", "Light"],
+          ["dark", "Dark"],
         ] as const
       ).map(([t, label]) => (
         <button

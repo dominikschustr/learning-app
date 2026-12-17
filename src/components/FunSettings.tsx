@@ -15,21 +15,21 @@ export function FunSettings() {
     <section className="card p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold">Spaßmodus</h2>
+          <h2 className="text-lg font-semibold">Fun mode</h2>
           <p className="text-sm text-muted">
-            Alberne Töne, Sprüche, Emoji-Regen bei Combos und Enten zum Jagen. Gilt für dieses Gerät, in Klausuren bleibt es ruhig.
+            Silly sounds, one-liners, emoji rain on combos and ducks to hunt. Applies to this device. Exams stay quiet.
           </p>
         </div>
-        <Switch checked={on} label="Spaßmodus" onChange={(v) => useFun.setState({ on: v })} />
+        <Switch checked={on} label="Fun mode" onChange={(v) => useFun.setState({ on: v })} />
       </div>
 
       {(on || adrian) && (
         <div className="mt-4 flex items-start justify-between gap-4 border-t border-line pt-4">
           <div className="min-w-0">
-            <p className="font-medium">Töne</p>
-            <p className="text-sm text-muted">Ausschalten, bevor du in die Bibliothek gehst</p>
+            <p className="font-medium">Sounds</p>
+            <p className="text-sm text-muted">Turn off before you walk into the library</p>
           </div>
-          <Switch checked={sound} label="Töne" onChange={(v) => useFun.setState({ sound: v })} />
+          <Switch checked={sound} label="Sounds" onChange={(v) => useFun.setState({ sound: v })} />
         </div>
       )}
 
@@ -37,13 +37,13 @@ export function FunSettings() {
         <>
           <div className="mt-4">
             <Button variant="secondary" onClick={funDemo}>
-              <PartyPopper className="size-4" /> Ausprobieren
+              <PartyPopper className="size-4" /> Try it
             </Button>
           </div>
           <div className="mt-4 border-t border-line pt-4">
-            <p className="font-medium">Jagdtagebuch</p>
+            <p className="font-medium">Hunting log</p>
             <p className="text-sm text-muted">
-              {ducks} {ducks === 1 ? "Ente" : "Enten"} erlegt, {escaped} entkommen
+              {ducks} {ducks === 1 ? "duck" : "ducks"} bagged, {escaped} escaped
             </p>
             <ul className="mt-3 flex flex-wrap gap-2 text-sm">
               {DUCK_KINDS.map((k) => (
@@ -53,7 +53,7 @@ export function FunSettings() {
               ))}
             </ul>
             <p className="mt-3 hidden text-sm text-muted sm:block">
-              Tipp: Tippe auf der Startseite das Wort „quak“, ganz ohne Textfeld. Es gibt noch mehr Geheimwörter.
+              Tip: type the word “quack” on the home page, without any text field. There are more secret words.
             </p>
           </div>
         </>

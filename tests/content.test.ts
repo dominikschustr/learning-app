@@ -178,7 +178,7 @@ describe("Accounting", () => {
       expect(q.checkup || q.mcSet || q.paperOnly, q.id).toBe(false);
     }
     for (const l of ["t1", "t2", "t3", "t4", "t5"]) {
-      const nums = quiz.filter((q) => q.lecture === l).map((q) => Number(q.basis[0].ref.split("Frage ")[1]));
+      const nums = quiz.filter((q) => q.lecture === l).map((q) => Number(q.basis[0].ref.split("Question ")[1]));
       expect(nums, l).toEqual(nums.map((_, i) => i + 1));
     }
   });
@@ -219,15 +219,15 @@ describe("Marketing", () => {
     for (const q of mk.questions) expect(q.basis.length, q.id).toBeGreaterThan(0);
   });
 
-  it("hat beide DDM-Quizzes (Session 1–5 ohne Dopplungen, Session 6–10) als eigenen Quiz-Modus", () => {
+  it("hat beide DDM quizzes (Session 1–5 ohne Dopplungen, Session 6–10) als eigenen Quiz-Modus", () => {
     const quiz = mk.questions.filter((q) => q.quiz);
     const per = Object.fromEntries(mk.subject.lectures.map((l) => [l.id, quiz.filter((q) => q.lecture === l.id).length]));
     expect(per).toEqual({ s01: 10, s02: 13, s03: 8, s04: 10, s05: 10, s06: 7, s07: 7, s08: 7, s09: 6, s10: 3 });
     const statements = quiz.map((q) => (q.type === "tf" ? q.statement : ""));
     expect(new Set(statements).size).toBe(81);
     // Session 6–10: alle 30 Fragen des Quiz, jede genau einmal
-    const refs = quiz.filter((q) => q.basis[0]?.source === "DDM-Quiz Session 6–10").map((q) => q.basis[0]?.ref);
-    expect(new Set(refs)).toEqual(new Set(Array.from({ length: 30 }, (_, i) => `Nr. ${i + 1}`)));
+    const refs = quiz.filter((q) => q.basis[0]?.source === "DDM quiz Session 6–10").map((q) => q.basis[0]?.ref);
+    expect(new Set(refs)).toEqual(new Set(Array.from({ length: 30 }, (_, i) => `No. ${i + 1}`)));
     for (const q of quiz) {
       expect(q.type, q.id).toBe("tf");
       expect(q.basis[0]?.kind, q.id).toBe("quiz");
@@ -321,7 +321,7 @@ describe("Gegliederte Musterlösungen", () => {
       for (const q of c.questions) {
         if (q.type !== "short" || !q.outline) continue;
         const html = renderToStaticMarkup(createElement(ShortResult, { q, grade: null }));
-        expect(html, q.id).toContain("Als Fließtext");
+        expect(html, q.id).toContain("As continuous text");
         expect(html, q.id).not.toContain("**");
       }
   });

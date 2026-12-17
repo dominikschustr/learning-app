@@ -7,13 +7,13 @@
     "difficulty": 2,
     "statement": "In a simple regression analysis, the intercept indicates the observed value of the dependent variable when the independent variable is equal to zero.",
     "answer": false,
-    "explanation": "Falsch – Achtung, Fangwort „observed“. Der Achsenabschnitt b0 ist der geschätzte (estimated) Wert der abhängigen Variable, wenn die unabhängige Variable null ist, nicht der beobachtete.",
+    "explanation": "False. Watch out for the trap word “observed”. The intercept b0 is the estimated value of the dependent variable when the independent variable is zero, not the observed one.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "DDM-Quiz Session 6–10",
-        "ref": "Nr. 25"
+        "source": "DDM quiz Session 6–10",
+        "ref": "No. 25"
       }
     ]
   },
@@ -25,13 +25,13 @@
     "difficulty": 2,
     "statement": "Based on the table (Advertising b = 0.03, p = 0.04): If advertising increases by $1, sales increase by 0.03 units.",
     "answer": true,
-    "explanation": "Laut Quiz richtig. p = 0,04 < 0,05 → signifikant, also steigt der Absatz pro zusätzlichem $ Werbung um 0,03 Einheiten. Leicht unsicher, weil der Satz „im Durchschnitt / ceteris paribus“ weglässt – genau formuliert: Sales steigen erwartet um 0,03 Einheiten, wenn alle anderen Variablen gleich bleiben.",
+    "explanation": "True according to the quiz. p = 0.04 < 0.05 → significant, so sales rise by 0.03 units per additional $ of advertising. Slightly uncertain, because the sentence leaves out “on average / ceteris paribus”. Put precisely: sales are expected to rise by 0.03 units if all other variables stay the same.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "DDM-Quiz Session 6–10",
-        "ref": "Nr. 26"
+        "source": "DDM quiz Session 6–10",
+        "ref": "No. 26"
       }
     ]
   },
@@ -43,13 +43,13 @@
     "difficulty": 2,
     "statement": "Based on the table (Advertising p = 0.04, Price p = 0.09, Sponsoring p = 0.16): Advertising is the only variable significantly related to sales using a 95% confidence interval.",
     "answer": true,
-    "explanation": "Richtig. Bei 95 % Konfidenz gilt p < 0,05 als signifikant. Nur Advertising (0,04) liegt darunter; Price (0,09) und Sponsoring (0,16) sind nicht signifikant – deren Koeffizienten interpretiert man nicht, egal wie groß sie aussehen.",
+    "explanation": "True. At 95% confidence, p < 0.05 counts as significant. Only advertising (0.04) is below that; price (0.09) and sponsoring (0.16) are not significant, so you do not interpret their coefficients, however large they look.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "DDM-Quiz Session 6–10",
-        "ref": "Nr. 27"
+        "source": "DDM quiz Session 6–10",
+        "ref": "No. 27"
       }
     ]
   }

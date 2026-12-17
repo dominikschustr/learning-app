@@ -16,7 +16,7 @@ import { Bar, Button, Chip } from "./ui";
 
 /** Punkte mit höchstens zwei Nachkommastellen, deutsch formatiert. */
 export function fmtPoints(n: number): string {
-  return (Math.round(n * 100) / 100).toLocaleString("de-DE");
+  return (Math.round(n * 100) / 100).toLocaleString("en-GB");
 }
 
 export type PaperSlot = {
@@ -70,8 +70,8 @@ export function paperCountLabel(papers: { kind: Paper["origin"]["kind"] }[]): st
   const alt = papers.filter((p) => p.kind === "altklausur").length;
   const neu = papers.length - alt;
   return [
-    alt && `${alt} ${alt === 1 ? "Altklausur" : "Altklausuren"}`,
-    neu && `${neu} ${neu === 1 ? "neue Klausur" : "neue Klausuren"}`,
+    alt && `${alt} ${alt === 1 ? "past exam" : "past exams"}`,
+    neu && `${neu} ${neu === 1 ? "new exam" : "new exams"}`,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -80,10 +80,10 @@ export function paperCountLabel(papers: { kind: Paper["origin"]["kind"] }[]): st
 /** Label, ob eine Klausur einer echten Altklausur nachgebaut oder neu ist. */
 export function OriginChip({ paper }: { paper: Paper }) {
   const { kind, faithful } = paper.origin;
-  if (kind === "neu") return <Chip>Neu · eigene Klausur</Chip>;
+  if (kind === "neu") return <Chip>New · written for this app</Chip>;
   return (
     <Chip className={faithful ? "border-good/30 bg-good-soft text-good" : "border-warn/30 bg-warn-soft text-warn"}>
-      <History className="size-3.5" /> Nachbau · {faithful ? "nah am Original" : "angepasst"}
+      <History className="size-3.5" /> Rebuilt · {faithful ? "close to the original" : "adapted"}
     </Chip>
   );
 }
@@ -99,9 +99,9 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
   const reviewHref = (id: string) => `/s/${subjectId}/exam?review=${id}`;
   const pending = r.pending && (
     <p className="mt-1.5 text-xs text-warn">
-      Deine letzte Klausur zählt, sobald alles bewertet ist ({r.pending.count} {r.pending.count === 1 ? "Antwort" : "Antworten"} offen) ·{" "}
+      Your latest exam counts once everything is graded ({r.pending.count} {r.pending.count === 1 ? "answer" : "answers"} open) ·{" "}
       <Link href={reviewHref(r.pending.id)} className="font-semibold underline underline-offset-2">
-        Jetzt bewerten
+        Grade now
       </Link>
     </p>
   );
@@ -110,7 +110,7 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
       <div className="mt-4 flex items-start gap-2 text-sm text-muted">
         <Gauge className="mt-0.5 size-4 shrink-0" />
         <div>
-          Einschätzung: noch keine – bearbeite ein paar Aufgaben oder schreib die Klausur.
+          Estimate: none yet. Work on a few questions or take the exam.
           {pending}
         </div>
       </div>
@@ -119,20 +119,20 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
   const tone = TONE[r.level.tone];
   const gapTitle = r.gap ? paper.parts[r.gap.part].title.split(/\s[–:-]\s/)[0] : "";
   const notes = [
-    r.exam && `Ergebnis deiner Klausur vom ${new Date(r.exam.at).toLocaleDateString("de-DE")}`,
-    r.open > 0 && `${r.open} ${r.open === 1 ? "Aufgabe" : "Aufgaben"} noch offen`,
-    r.coverage < 0.5 && "noch grobe Schätzung",
-    r.gap && r.gap.lost >= 0.05 * r.max && `größte Lücke: ${gapTitle} (−${fmtPoints(Math.round(toGrade(r.gap.lost / r.max) * 10) / 10)} P.)`,
+    r.exam && `Result of your exam on ${new Date(r.exam.at).toLocaleDateString("en-GB")}`,
+    r.open > 0 && `${r.open} ${r.open === 1 ? "question" : "questions"} still open`,
+    r.coverage < 0.5 && "still a rough estimate",
+    r.gap && r.gap.lost >= 0.05 * r.max && `biggest gap: ${gapTitle} (−${fmtPoints(Math.round(toGrade(r.gap.lost / r.max) * 10) / 10)} pts)`,
   ].filter(Boolean);
   return (
     <div className="mt-4 rounded-xl px-3 py-2.5 sm:px-4" style={{ background: `color-mix(in srgb, ${tone.color} 7%, transparent)` }}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
         <span className="inline-flex items-center gap-1.5 font-semibold">
-          <Gauge className="size-4" style={{ color: tone.color }} /> Einschätzung
+          <Gauge className="size-4" style={{ color: tone.color }} /> Estimate
         </span>
         <span className="tabular-nums text-ink-2">
           {!r.exam && "≈ "}
-          <span className="font-semibold">{fmtPoints(r.exam ? toGrade(r.share) : Math.round(toGrade(r.share) * 2) / 2)}</span> / {GRADE_MAX} P. · {pct(r.share)}
+          <span className="font-semibold">{fmtPoints(r.exam ? toGrade(r.share) : Math.round(toGrade(r.share) * 2) / 2)}</span> / {GRADE_MAX} pts · {pct(r.share)}
         </span>
         <Chip className={tone.chip}>{r.level.label}</Chip>
       </div>
@@ -142,22 +142,17 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
         <p className="mt-1.5 text-xs text-muted">
           {notes.join(" · ")} ·{" "}
           <Link href={reviewHref(r.exam.id)} className="underline underline-offset-2">
-            Auswertung ansehen
+            View results
           </Link>
         </p>
       ) : (
       <details className="mt-1.5 text-xs text-muted">
         <summary className="cursor-pointer list-none">
-          {notes.length ? notes.join(" · ") : "Alle Aufgaben bearbeitet"} · <span className="underline underline-offset-2">Wie berechnet?</span>
+          {notes.length ? notes.join(" · ") : "All questions worked on"} · <span className="underline underline-offset-2">How is this calculated?</span>
         </summary>
         <p className="mt-1.5 leading-relaxed">
-          Für jede Aufgabe zählt dein jüngster Versuch – in der Übung oder in einer geschriebenen Klausur. Daraus wird geschätzt, wie
-          wahrscheinlich du sie heute richtig hättest, und mit ihren Punkten gewichtet: beim ersten Mal richtig{" "}
-          {pct(CHANCE.first)} (mehrfach bestätigt {pct(CHANCE.firstSure)}), nach einem Fehler wieder richtig {pct(CHANCE.recovered)}, zuletzt
-          falsch {pct(CHANCE.wrong)}, noch nie bearbeitet {pct(CHANCE.open)}. Fällige Wiederholungen zählen etwas weniger. Das Ergebnis ist
-          auf {GRADE_MAX} Punkte umgerechnet, egal wie viele Punkte die Klausur hat. Ab 85 % „sitzt
-          sicher“, ab 70 % „gut vorbereitet“, ab 50 % „wackelig“. Sobald du die Klausur im Klausurmodus
-          geschrieben hast, steht hier stattdessen dein echtes Ergebnis.
+          Each question counts with your most recent attempt, in practice or in an exam you took. From that we estimate how likely you are to get it right today, weighted by its points: correct the first time{" "}
+          {pct(CHANCE.first)} (confirmed repeatedly {pct(CHANCE.firstSure)}), correct after a mistake {pct(CHANCE.recovered)}, wrong last time {pct(CHANCE.wrong)}, never attempted {pct(CHANCE.open)}. Due reviews count slightly less. The result is converted to {GRADE_MAX} points, however many points the exam has. From 85% it says “very secure”, from 70% “well prepared”, from 50% “shaky”. Once you have taken the exam in exam mode, your real result is shown here instead.
         </p>
       </details>
       )}
@@ -208,19 +203,19 @@ export function PaperList({ content }: { content: SubjectContent }) {
       <Link href={`/s/${subject.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
         <ArrowLeft className="size-4" /> {subject.name}
       </Link>
-      <p className="eyebrow mt-8">Probeklausuren · {subject.examFormat.name}</p>
-      <h1 className="display text-4xl sm:text-5xl mt-2">Klausur schreiben</h1>
+      <p className="eyebrow mt-8">Mock exams · {subject.examFormat.name}</p>
+      <h1 className="display text-4xl sm:text-5xl mt-2">Take an exam</h1>
       <p className="mt-3 text-muted">
         {view === "tasks"
-          ? "Alle Aufgaben der Probeklausuren einzeln: welches Thema sie behandeln, ob du sie schon bearbeitet hast – und gezielt üben."
-          : `${papers.length} vollständige Klausuren mit Punkten. Feedback und Lösungen gibt es nach der Abgabe.`}
+          ? "Every question from the mock exams on its own: which topic it covers, whether you’ve already worked on it, and targeted practice."
+          : `${papers.length} complete exams with points. Feedback and solutions come after you submit.`}
       </p>
 
       <div role="tablist" className="mt-6 flex rounded-lg border border-line bg-surface p-1 sm:inline-flex">
         {(
           [
-            ["papers", LayoutList, "Ganze Klausuren"],
-            ["tasks", Table2, "Aufgaben-Tabelle"],
+            ["papers", LayoutList, "Full exams"],
+            ["tasks", Table2, "Question table"],
           ] as const
         ).map(([v, I, label]) => (
           <button
@@ -247,20 +242,18 @@ export function PaperList({ content }: { content: SubjectContent }) {
       <>
       <details className="mt-5 text-sm text-ink-2">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold">
-          <Info className="size-4 text-muted" /> Hinweise zur Bewertung
+          <Info className="size-4 text-muted" /> Notes on grading
         </summary>
         <ul className="mt-3 space-y-2">
         <li className="flex gap-2">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-muted" /> Achte auf „select all that apply“ (mehrere richtig) vs.
-          „genau eine Antwort“. Multiple Choice gibt Punkte nur bei exakt richtiger Auswahl.
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-muted" /> Watch out for “select all that apply” (several correct) vs. “one answer only”. Multiple choice only scores if your selection is exactly right.
         </li>
         <li className="flex gap-2">
-          <FileText className="mt-0.5 size-4 shrink-0 text-muted" /> Offene Aufgaben: Rechenweg zeigen. Sie werden anteilig bewertet
-          (KI oder Selbstbewertung anhand der Kernpunkte)
-          {hasCalc && ", Rechenaufgaben automatisch nach dem Anteil richtiger Ergebnisse"}.
+          <FileText className="mt-0.5 size-4 shrink-0 text-muted" /> Open questions: show your working. They earn partial credit (AI or self-assessment based on the key points)
+          {hasCalc && ", calculations automatically by the share of correct results"}.
         </li>
         <li className="flex gap-2">
-          <Flag className="mt-0.5 size-4 shrink-0 text-muted" /> Unsichere Fragen markieren und vor der Abgabe zurückspringen.
+          <Flag className="mt-0.5 size-4 shrink-0 text-muted" /> Flag questions you’re unsure about and jump back before you submit.
         </li>
         </ul>
       </details>
@@ -270,11 +263,11 @@ export function PaperList({ content }: { content: SubjectContent }) {
         if (!group.length) return null;
         return (
           <section key={kind} className="mt-10">
-            <h2 className="display text-2xl">{kind === "altklausur" ? "Altklausuren" : "Neue Klausuren"}</h2>
+            <h2 className="display text-2xl">{kind === "altklausur" ? "Past exams" : "New exams"}</h2>
             <p className="mt-1 text-sm text-muted">
               {kind === "altklausur"
-                ? "Gleicher Aufbau, gleiche Aufgaben und Punkte wie die Vorlage – in eigenen Worten."
-                : "Selbes Format, neue Fälle aus dem Vorlesungsstoff."}
+                ? "Same structure, same questions and points as the original, in our own words."
+                : "Same format, new cases from the lecture material."}
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4">
         {group.map((p) => {
@@ -300,16 +293,16 @@ export function PaperList({ content }: { content: SubjectContent }) {
             <div key={p.id} id={`paper-${p.id}`} className="card min-w-0 scroll-mt-24 p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="eyebrow">Klausur {i + 1}</p>
+                  <p className="eyebrow">Exam {i + 1}</p>
                   <h2 className="mt-1 text-lg font-semibold leading-snug">{p.title}</h2>
                   {p.origin.exam && (
-                    <p className="mt-1 text-sm font-medium text-ink-2">Vorlage: {p.origin.exam}</p>
+                    <p className="mt-1 text-sm font-medium text-ink-2">Based on: {p.origin.exam}</p>
                   )}
                   {p.subtitle && <p className="mt-1 text-sm text-muted">{p.subtitle}</p>}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <OriginChip paper={p} />
-                  {done.length > 0 && <Chip>Bestwert {fmtPoints(toGrade(best))} / {GRADE_MAX} P. · {pct(best)}</Chip>}
+                  {done.length > 0 && <Chip>Best score {fmtPoints(toGrade(best))} / {GRADE_MAX} pts · {pct(best)}</Chip>}
                 </div>
               </div>
               <div className="mt-4 grid gap-1.5 text-sm">
@@ -328,7 +321,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
                       ))}
                     </span>
                     <span className="ml-auto shrink-0 tabular-nums text-muted sm:ml-0">
-                      {x.count} {x.count === 1 ? "Frage" : "Fragen"} · {fmtPoints(x.points)} P.
+                      {x.count} {x.count === 1 ? "question" : "questions"} · {fmtPoints(x.points)} pts
                     </span>
                   </div>
                 ))}
@@ -344,16 +337,16 @@ export function PaperList({ content }: { content: SubjectContent }) {
                 >
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline gap-x-2 text-sm">
-                      <span className="font-semibold">Aufgaben</span>
+                      <span className="font-semibold">Questions</span>
                       <span className="text-muted">
                         <span className={cn(doneQs > 0 && "font-semibold text-ink-2")}>
-                          {doneQs}/{ids.length} bearbeitet
+                          {doneQs}/{ids.length} done
                         </span>
                         {wrongQs > 0 && (
                           <>
                             {" · "}
                             <span className="font-semibold" style={{ color: "var(--bad)" }}>
-                              {wrongQs} zuletzt falsch
+                              {wrongQs} wrong last time
                             </span>
                           </>
                         )}
@@ -361,19 +354,19 @@ export function PaperList({ content }: { content: SubjectContent }) {
                     </span>
                     <Bar value={ids.length ? doneQs / ids.length : 0} color={subject.color} className="mt-1.5 h-1.5" />
                   </span>
-                  <span className="shrink-0 text-xs font-semibold text-ink-2">{open ? "Ausblenden" : "Anzeigen"}</span>
+                  <span className="shrink-0 text-xs font-semibold text-ink-2">{open ? "Hide" : "Show"}</span>
                   <ChevronDown className={cn("size-4 shrink-0 text-muted transition", open && "rotate-180")} />
                 </button>
                 {open && (
                   <div className="border-t border-line">
                     <div className="flex items-center justify-between gap-3 px-3 py-2 text-xs text-muted sm:px-4">
-                      <span>Tippe Aufgaben an, um sie auszuwählen, oder starte eine direkt mit ▶.</span>
+                      <span>Tap questions to select them, or start one directly with ▶.</span>
                       <button
                         type="button"
                         onClick={() => toggle(ids, !all)}
                         className="shrink-0 font-semibold text-ink-2 underline-offset-2 hover:underline"
                       >
-                        {all ? "Auswahl aufheben" : `Alle auswählen · ${ids.length}`}
+                        {all ? "Clear selection" : `Select all · ${ids.length}`}
                       </button>
                     </div>
                     <div className="border-t border-line">
@@ -393,11 +386,11 @@ export function PaperList({ content }: { content: SubjectContent }) {
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Button onClick={() => startExam(createPaperExam(subject.id, p, Date.now(), content.questions))}>
-                  <Play className="size-4" /> {done.length ? "Nochmal schreiben" : "Klausur starten"}
+                  <Play className="size-4" /> {done.length ? "Take it again" : "Start exam"}
                 </Button>
                 <span className="inline-flex items-center gap-1.5 text-sm text-muted">
-                  <Clock className="size-4" /> {p.minutes} Min · {fmtPoints(max)} Punkte
-                  {done.length > 0 && ` · ${done.length}× geschrieben`}
+                  <Clock className="size-4" /> {p.minutes} min · {fmtPoints(max)} points
+                  {done.length > 0 && ` · taken ${done.length}×`}
                 </span>
               </div>
               <OriginalDownloads subject={subject} paper={p} />

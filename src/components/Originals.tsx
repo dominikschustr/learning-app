@@ -25,7 +25,7 @@ export function OriginalDownloads({ subject, paper }: { subject: SubjectContent[
       // Safari liest die Datei erst nach dem Klick
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (e) {
-      setError(e instanceof TypeError ? "Keine Verbindung. Bitte versuch es noch einmal." : (e as Error).message);
+      setError(e instanceof TypeError ? "No connection. Please try again." : (e as Error).message);
     } finally {
       setBusy(null);
     }
@@ -43,7 +43,7 @@ export function OriginalDownloads({ subject, paper }: { subject: SubjectContent[
             type="button"
             disabled={busy !== null}
             onClick={() => void download(o)}
-            aria-label={`Original herunterladen: ${paper.title}, ${o.label} (PDF, ${formatSize(o.size)})`}
+            aria-label={`Download the original: ${paper.title}, ${o.label} (PDF, ${formatSize(o.size)})`}
             className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-line px-3 text-sm font-medium text-ink-2 transition hover:bg-surface-2 disabled:opacity-60"
           >
             {busy === o.label ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
@@ -82,14 +82,14 @@ function UploadCard() {
 
   const upload = async (files: File[]) => {
     setMsg(null);
-    setProgress(`0 von ${files.length}`);
+    setProgress(`0 of ${files.length}`);
     try {
-      const r = await uploadOriginals(files, (n) => setProgress(`${n} von ${files.length}`));
+      const r = await uploadOriginals(files, (n) => setProgress(`${n} of ${files.length}`));
       setMsg(
-        `${r.uploaded} ${r.uploaded === 1 ? "Datei" : "Dateien"} hochgeladen.${r.unknown.length ? ` Nicht in der Liste, übersprungen: ${r.unknown.join(", ")}` : ""}`,
+        `${r.uploaded} ${r.uploaded === 1 ? "file" : "files"} uploaded.${r.unknown.length ? ` Not in the list, skipped: ${r.unknown.join(", ")}` : ""}`,
       );
     } catch (e) {
-      setMsg(`Hochladen abgebrochen: ${(e as Error).message}`);
+      setMsg(`Upload stopped: ${(e as Error).message}`);
     } finally {
       setProgress(null);
       await missingOriginals().then(setMissing).catch(() => undefined);
@@ -98,20 +98,20 @@ function UploadCard() {
 
   return (
     <section className="card p-6">
-      <h2 className="text-lg font-semibold">Original-Klausuren hochladen</h2>
+      <h2 className="text-lg font-semibold">Upload original exams</h2>
       <p className="text-sm text-muted">
-        Wähle alle PDFs aus dem Ordner „Originale“ aus. Herunterladen können sie danach alle, die angemeldet sind.
+        Select all PDFs from the “Originale” folder. Everyone who is signed in can download them afterwards.
       </p>
       <p className="mt-3 text-sm text-ink-2">
         {missing === null
-          ? "Stand wird geprüft …"
+          ? "Checking status …"
           : missing.length === 0
-            ? `Alle ${ORIGINALS.length} Dateien sind hochgeladen.`
-            : `${ORIGINALS.length - missing.length} von ${ORIGINALS.length} Dateien sind hochgeladen.`}
+            ? `All ${ORIGINALS.length} files are uploaded.`
+            : `${ORIGINALS.length - missing.length} of ${ORIGINALS.length} files are uploaded.`}
       </p>
       <Button className="mt-4" disabled={progress !== null} onClick={() => fileRef.current?.click()}>
         {progress ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
-        {progress ? `Lädt hoch: ${progress}` : "PDFs auswählen"}
+        {progress ? `Uploading: ${progress}` : "Choose PDFs"}
       </Button>
       <input
         ref={fileRef}

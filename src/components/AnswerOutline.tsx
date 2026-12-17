@@ -83,7 +83,7 @@ function Signed({ list, good }: { list: string[]; good?: boolean }) {
   if (!list.length) return null;
   const Icon = good ? Plus : Minus;
   return (
-    <ul aria-label={good ? "Vorteile" : "Nachteile"} className={cn("space-y-1 rounded-lg px-3 py-2", good ? "bg-good-soft" : "bg-bad-soft")}>
+    <ul aria-label={good ? "Advantages" : "Disadvantages"} className={cn("space-y-1 rounded-lg px-3 py-2", good ? "bg-good-soft" : "bg-bad-soft")}>
       {list.map((p, i) => (
         <li key={i} className="flex gap-2">
           <Icon className={cn("mt-1 size-3.5 shrink-0", good ? "text-good" : "text-bad")} strokeWidth={3} aria-hidden />
@@ -254,9 +254,9 @@ function Forces({ items }: { items: OutlineItem[] }) {
 
 const VRIO = ["Valuable", "Rare", "Inimitable", "Organized"];
 const VRIO_MARK = {
-  y: { Icon: Check, cls: "bg-good-soft text-good", label: "ja" },
-  p: { Icon: Minus, cls: "bg-warn-soft text-warn", label: "teilweise" },
-  n: { Icon: X, cls: "bg-bad-soft text-bad", label: "nein" },
+  y: { Icon: Check, cls: "bg-good-soft text-good", label: "yes" },
+  p: { Icon: Minus, cls: "bg-warn-soft text-warn", label: "partly" },
+  n: { Icon: X, cls: "bg-bad-soft text-bad", label: "no" },
 } as const;
 
 function Vrio({ items }: { items: OutlineItem[] }) {
@@ -295,7 +295,7 @@ function Vrio({ items }: { items: OutlineItem[] }) {
                           <span className="sr-only">{m.label}</span>
                         </span>
                       ) : (
-                        <span className="text-muted" title="nicht geprüft">·</span>
+                        <span className="text-muted" title="not assessed">·</span>
                       )}
                     </td>
                   );
@@ -330,7 +330,7 @@ function Lifecycle({ items }: { items: OutlineItem[] }) {
   return (
     <div className="space-y-2.5">
       <div className="rounded-xl border border-line bg-surface-2/50 px-2 pb-2 pt-3">
-        <svg viewBox="0 0 500 130" className="block w-full" role="img" aria-label={`Lebenszyklus: ${marked.map((i) => `${i.label} – ${STAGES[i.level! - 1]}`).join(", ")}`}>
+        <svg viewBox="0 0 500 130" className="block w-full" role="img" aria-label={`Life cycle: ${marked.map((i) => `${i.label} – ${STAGES[i.level! - 1]}`).join(", ")}`}>
           {[100, 200, 300, 400].map((x) => (
             <line key={x} x1={x} x2={x} y1={4} y2={126} className="stroke-line-strong" strokeDasharray="3 4" />
           ))}
@@ -470,7 +470,7 @@ export function AnswerOutline({ outline, prose }: { outline: Outline; prose: str
       <details className="group/prose border-t border-line pt-3">
         <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold text-ink-2">
           <ChevronDown className="size-4 transition group-open/prose:rotate-180" aria-hidden />
-          Als Fließtext, wie in der Klausur
+          As continuous text, like in the exam
         </summary>
         <p className="mt-2 whitespace-pre-line leading-relaxed text-ink-2">
           <FormulaText text={prose} />

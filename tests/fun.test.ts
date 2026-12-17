@@ -48,7 +48,7 @@ describe("Auswahl und Belohnungen", () => {
   });
   it("belohnt runde Combos", () => {
     expect([1, 2, 4, 26].map(comboPrize)).toEqual([null, null, null, null]);
-    for (const n of [3, 5, 7, 10, 15, 20, 25, 30]) expect(comboPrize(n)?.text).toContain(`${n}er-Combo`);
+    for (const n of [3, 5, 7, 10, 15, 20, 25, 30]) expect(comboPrize(n)?.text).toContain(`${n} combo`);
   });
   it("hat für jede Trefferquote ein Urteil", () => {
     expect(new Set([0, 0.2, 0.5, 0.7, 0.9, 1].map(funVerdict)).size).toBe(6);
@@ -94,7 +94,7 @@ describe("Entenjagd", () => {
     kill("normal");
     vi.advanceTimersByTime(2000);
     expect(useFun.getState().ducks).toBe(2);
-    expect(useToasts.getState().toasts.map((t) => t.title)).toEqual(["Ente gut, alles gut"]);
+    expect(useToasts.getState().toasts.map((t) => t.title)).toEqual(["Duck, done"]);
   });
 
   it("die Boss-Gans hält fünf Treffer aus", () => {
@@ -164,7 +164,7 @@ describe("Geheimwörter und Zwischenrufe", () => {
       return found;
     };
     for (const w of Object.keys(SECRETS)) expect(type(`xy${w.toUpperCase()}`)).toEqual([w]);
-    expect(type("quakquak")).toEqual(["quak", "quak"]);
+    expect(type("quackquack")).toEqual(["quack", "quack"]);
     expect(type("qua k")).toEqual([]);
     expect(typeSecret("qua", "Shift")).toEqual({ typed: "qua", word: null });
   });

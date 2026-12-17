@@ -121,8 +121,8 @@ async function change(patch: Partial<Choice>): Promise<void> {
   if (permission !== "granted") {
     throw new Error(
       permission === "denied"
-        ? `Mitteilungen sind für ${APP_NAME} blockiert – erlaube sie in den Einstellungen des Browsers bzw. des iPhones.`
-        : "Ohne Erlaubnis für Mitteilungen geht es nicht.",
+        ? `Notifications are blocked for ${APP_NAME}. Allow them in your browser or iPhone settings.`
+        : "This doesn’t work without permission for notifications.",
     );
   }
   await save(await subscription(await registration()), next, true);

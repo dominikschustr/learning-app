@@ -16,9 +16,9 @@ describe("Erinnerung ans Tagesziel", () => {
   it("erinnert ab der gewählten Uhrzeit, wenn das Ziel offen ist", () => {
     expect(reminderFor({ ...push, hour: 21 }, user, now)).toBeNull();
     const msg = reminderFor(push, user, now);
-    expect(msg).toMatchObject({ day: "2026-11-04", title: "Tagesziel noch offen" });
-    expect(msg?.body).toContain("12 von 30");
-    expect(msg?.body).toContain("noch 18");
+    expect(msg).toMatchObject({ day: "2026-11-04", title: "Daily goal still open" });
+    expect(msg?.body).toContain("12 of 30");
+    expect(msg?.body).toContain("18 to go");
   });
 
   it("schweigt bei erreichtem Ziel und schickt höchstens eine pro Tag", () => {
@@ -29,11 +29,11 @@ describe("Erinnerung ans Tagesziel", () => {
 
   it("zählt einen alten Stand als 0 und warnt, wenn die Serie abläuft", () => {
     const msg = reminderFor(push, { ...user, day: "2026-11-03", streakDay: "2026-11-03" }, now);
-    expect(msg?.title).toBe("Zeit fürs Tagesziel");
-    expect(msg?.body).toContain("Heute noch nichts gelernt");
-    expect(msg?.body).toContain("Serie von 4 Tagen");
+    expect(msg?.title).toBe("Time for your daily goal");
+    expect(msg?.body).toContain("Nothing studied yet today");
+    expect(msg?.body).toContain("4-day streak");
     // noch nie gemeldet → Standardziel
-    expect(reminderFor(push, null, now)?.body).toContain("30 Fragen oder Karten");
+    expect(reminderFor(push, null, now)?.body).toContain("30 questions or cards");
   });
 });
 
@@ -83,10 +83,10 @@ describe("Rangliste: jemand lernt gerade", () => {
   const a = { uid: "anna", name: "Anna", today: 12, goal: 30 };
 
   it("schickt die Mitteilung an die anderen, nicht an sich selbst", () => {
-    expect(activityFor(sub, [a], now)).toMatchObject({ title: "Anna lernt gerade", url: "leaderboard/", tag: "activity" });
-    expect(activityFor(sub, [a], now)?.body).toContain("12 Antworten heute");
+    expect(activityFor(sub, [a], now)).toMatchObject({ title: "Anna is studying now", url: "leaderboard/", tag: "activity" });
+    expect(activityFor(sub, [a], now)?.body).toContain("12 answers today");
     expect(activityFor({ ...sub, uid: "anna" }, [a], now)).toBeNull();
-    expect(activityFor(sub, [{ ...a, today: 30 }], now)?.body).toContain("Tagesziel schon geschafft");
+    expect(activityFor(sub, [{ ...a, today: 30 }], now)?.body).toContain("Daily goal already reached");
   });
 
   it("nur mit eingeschaltetem Schalter und nicht nachts", () => {
@@ -100,8 +100,8 @@ describe("Rangliste: jemand lernt gerade", () => {
   it("fasst mehrere Lernende zusammen", () => {
     const c = { uid: "clara", name: "Clara", today: 3, goal: 30 };
     const d = { uid: "dana", name: "Dana", today: 8, goal: 30 };
-    expect(activityFor(sub, [a, c], now)?.title).toBe("Anna und Clara lernen gerade");
-    expect(activityFor(sub, [a, c, d], now)?.title).toBe("Anna, Clara und 1 weitere lernen gerade");
-    expect(activityFor({ ...sub, uid: "clara" }, [a, c], now)?.title).toBe("Anna lernt gerade");
+    expect(activityFor(sub, [a, c], now)?.title).toBe("Anna and Clara are studying now");
+    expect(activityFor(sub, [a, c, d], now)?.title).toBe("Anna, Clara and 1 more are studying now");
+    expect(activityFor({ ...sub, uid: "clara" }, [a, c], now)?.title).toBe("Anna is studying now");
   });
 });

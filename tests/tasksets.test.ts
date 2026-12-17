@@ -50,10 +50,10 @@ describe("Aufgaben-Tabelle der Übungen", () => {
   it("„all“ zeigt je Kapitel MyLab, Übungsblätter und Vorlesungsfragen, aber keine reinen Klausuraufgaben", () => {
     const groups = taskSetGroups("all", questions, lectures, none);
     expect(groups.map((g) => [g.eyebrow, g.title, g.rows.map((r) => r.q.id)])).toEqual([
-      ["Kapitel 1 · L1", "Eins", ["mylab", "blatt", "eigen"]],
-      ["Kapitel 2 · L2", "Zwei", ["mylab-2"]],
+      ["Chapter 1 · L1", "Eins", ["mylab", "blatt", "eigen"]],
+      ["Chapter 2 · L2", "Zwei", ["mylab-2"]],
     ]);
-    expect(groups[0].rows.map((r) => r.slot)).toEqual(["MyLab Test 2 · Question 1", "Document 1 · Part 1 · Exercise 1", "Vorlesungsfrage"]);
+    expect(groups[0].rows.map((r) => r.slot)).toEqual(["MyLab Test 2 · Question 1", "Document 1 · Part 1 · Exercise 1", "Lecture question"]);
   });
 
   it("jede Übungsaufgabe steht in genau einem Einzelsatz; „all“ nur bei mehreren Sätzen", () => {
@@ -79,8 +79,8 @@ describe("Aufgaben-Tabelle der Übungen", () => {
     expect(availableSets(mixed, past)).toEqual(["all", "own"]);
     expect(taskSetGroups("all", mixed, lectures, past)[0].rows.map((r) => [r.q.id, r.slot])).toEqual([
       ["folie", "Folien L1"],
-      ["in-neuer-klausur", "Vorlesungsfrage"],
-      ["in-altklausur", "Altklausuraufgabe"],
+      ["in-neuer-klausur", "Lecture question"],
+      ["in-altklausur", "Past exam question"],
       ["nach-klausur", "Altklausur 2023/24"],
     ]);
   });

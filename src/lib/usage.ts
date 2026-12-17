@@ -102,9 +102,9 @@ export function usageStats(counters: Record<string, Counter>, now: number = Date
 /** „3 Std 12 Min“, „12 Min“, „< 1 Min“ */
 export function formatDuration(sec: number): string {
   const min = Math.floor(sec / 60);
-  if (min < 1) return sec > 0 ? "< 1 Min" : "0 Min";
+  if (min < 1) return sec > 0 ? "< 1 min" : "0 min";
   const h = Math.floor(min / 60);
   const m = min % 60;
-  if (!h) return `${m} Min`;
-  return m ? `${h} Std ${m} Min` : `${h} Std`;
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${m} min` : `${h} h`;
 }

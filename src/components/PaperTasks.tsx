@@ -44,21 +44,21 @@ export type Group = { id: string; eyebrow: string; title: string; extra: boolean
 type StatusFilter = "all" | "open" | "done" | "wrong" | "marked" | "others";
 
 export const STATUS: Record<ItemStatus, { label: string; color: string }> = {
-  new: { label: "Offen", color: "var(--line-strong)" },
-  first: { label: "Richtig", color: "var(--good)" },
-  recovered: { label: "Richtig nach Fehler", color: "var(--warn)" },
-  wrong: { label: "Zuletzt falsch", color: "var(--bad)" },
+  new: { label: "Open", color: "var(--line-strong)" },
+  first: { label: "Correct", color: "var(--good)" },
+  recovered: { label: "Correct after a mistake", color: "var(--warn)" },
+  wrong: { label: "Last wrong", color: "var(--bad)" },
 };
 
 const TYPE_LABEL = (q: Question) =>
-  q.type === "mc" ? "MC" : q.type === "tf" ? "T/F" : q.results.length ? "Rechnen" : "Text";
+  q.type === "mc" ? "MC" : q.type === "tf" ? "T/F" : q.results.length ? "Calculation" : "Written";
 
 /** Fragetyp-Filter (steht als ?type=… in der URL) */
 const TYPES = [
   ["mc", "MC"],
   ["tf", "T/F"],
-  ["calc", "Rechnen"],
-  ["text", "Text"],
+  ["calc", "Calculation"],
+  ["text", "Written"],
 ] as const;
 type TypeFilter = (typeof TYPES)[number][0];
 const typeOf = (q: Question): TypeFilter =>
@@ -85,7 +85,7 @@ export function rowsOf(paper: Paper, byId: Map<string, Question>): Row[] {
       const rows = items.slice(table.start, table.end + 1);
       const all = qs.slice(table.start, table.end + 1).flatMap((x) => x ?? []);
       const points = rows.reduce((s, r) => s + r.points, 0);
-      return [{ key: `${paper.id}:${q.id}`, q, slot, section: "", topic: `${topic} – ${all.length} Aussagen in einer Tabelle`, points, all }];
+      return [{ key: `${paper.id}:${q.id}`, q, slot, section: "", topic: `${topic}: ${all.length} statements in one table`, points, all }];
     }
     return [{ key: `${paper.id}:${q.id}`, q, slot, section, topic, points: i.points }];
   });
@@ -113,13 +113,13 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
     const originalRows = extras
       .filter((q) => q.original)
       .map((q) => row(q, [q.basis[0].source, q.basis[0].ref.split(" – ")[0]].filter(Boolean).join(" · ")));
-    const extraRows = extras.filter((q) => !q.original).map((q, i) => row(q, `Zusatzaufgabe ${i + 1}`));
+    const extraRows = extras.filter((q) => !q.original).map((q, i) => row(q, `Extra question ${i + 1}`));
     return [
       ...(originalRows.length
-        ? [{ id: "original", eyebrow: "Aus weiteren Klausuren", title: "Weitere Klausuraufgaben", extra: true, rows: originalRows }]
+        ? [{ id: "original", eyebrow: "From other exams", title: "More exam questions", extra: true, rows: originalRows }]
         : []),
-      ...(extraRows.length ? [{ id: "extra", eyebrow: "Selbst erstellt", title: "Zusatzaufgaben", extra: true, rows: extraRows }] : []),
-      ...papers.map((p, i) => ({ id: p.id, eyebrow: `Klausur ${i + 1}`, title: p.title, extra: false, rows: rowsOf(p, byId) })),
+      ...(extraRows.length ? [{ id: "extra", eyebrow: "Written for this app", title: "Extra questions", extra: true, rows: extraRows }] : []),
+      ...papers.map((p, i) => ({ id: p.id, eyebrow: `Exam ${i + 1}`, title: p.title, extra: false, rows: rowsOf(p, byId) })),
     ];
   }, [papers, byId, content.questions, content.cases]);
   const { id: subjectId, lectures } = content.subject;
@@ -129,8 +129,8 @@ export function PaperTasks({ content, papers }: { content: SubjectContent; paper
     const marked = markedExercises(content.questions, papers, lectures, highlightedIn(highlights, subjectId));
     return {
       id: "exercises",
-      eyebrow: "Aus den Übungen",
-      title: "Markierte Übungsaufgaben",
+      eyebrow: "From the exercises",
+      title: "Marked exercises",
       extra: false,
       rows: marked.map((q) => ({
         key: `exercise:${q.id}`,
@@ -282,13 +282,13 @@ export function TaskBrowser({
     <div className={cn(pickedInOrder.length > 0 && "pb-24")}>
       <p className="text-sm text-muted">
         {current ? `${current.code}: ` : ""}
-        {current?.n ?? unique.length} {type === "all" ? "Aufgaben" : `${TYPES.find(([k]) => k === type)![1]}-Aufgaben`} ·{" "}
-        <span className="font-semibold text-ink-2">{current?.done ?? doneCount} bearbeitet</span> ·{" "}
-        {current?.open ?? unique.length - doneCount} offen ·{" "}
+        {current?.n ?? unique.length} {type === "all" ? "questions" : `${TYPES.find(([k]) => k === type)![1]} questions`} ·{" "}
+        <span className="font-semibold text-ink-2">{current?.done ?? doneCount} done</span> ·{" "}
+        {current?.open ?? unique.length - doneCount} open ·{" "}
         <span className={cn(wrongNow > 0 && "font-semibold")} style={wrongNow > 0 ? { color: "var(--bad)" } : undefined}>
-          {wrongNow} falsch
+          {wrongNow} wrong
         </span>
-        . Tippe eine Zeile an, um sie auszuwählen, oder starte sie direkt mit ▶.
+        . Tap a row to select it, or start it directly with ▶.
       </p>
 
       {/* Stand je Kapitel – zugleich Kapitelfilter */}
@@ -296,7 +296,7 @@ export function TaskBrowser({
         <ChapterTile
           active={chapter === "all"}
           onClick={() => setChapter("all")}
-          code="Alle Kapitel"
+          code="All chapters"
           done={doneCount}
           wrong={wrongCount}
           total={unique.length}
@@ -319,13 +319,13 @@ export function TaskBrowser({
 
       {/* Filter nach Fragetyp – z. B. nur die MC-Fragen eines Kapitels üben */}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted">Fragetyp</span>
+        <span className="mr-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted">Question type</span>
         <FilterChip active={type === "all"} onClick={() => setType("all")}>
-          Alle · {chapterTotal}
+          All · {chapterTotal}
         </FilterChip>
         {TYPES.filter(([k]) => typeCounts.get(k) || type === k).map(([k, label]) => (
-          <FilterChip key={k} active={type === k} onClick={() => setType(k)} title={`Nur ${label}-Aufgaben zeigen`}>
-            {k === "mc" ? "Nur MC" : label} · {typeCounts.get(k) ?? 0}
+          <FilterChip key={k} active={type === k} onClick={() => setType(k)} title={`Show ${label} questions only`}>
+            {k === "mc" ? "MC only" : label} · {typeCounts.get(k) ?? 0}
           </FilterChip>
         ))}
       </div>
@@ -335,10 +335,10 @@ export function TaskBrowser({
         <div className="flex flex-wrap gap-1.5">
           {(
             [
-              ["all", "Alle"],
-              ["open", "Nur offene"],
-              ["done", "Schon bearbeitet"],
-              ["wrong", "Zuletzt falsch"],
+              ["all", "All"],
+              ["open", "Open only"],
+              ["done", "Already done"],
+              ["wrong", "Last wrong"],
             ] as const
           ).map(([k, label]) => (
             <FilterChip key={k} active={status === k} onClick={() => setStatus(k)}>
@@ -347,17 +347,17 @@ export function TaskBrowser({
             </FilterChip>
           ))}
           {(myCount > 0 || status === "marked") && (
-            <FilterChip active={status === "marked"} onClick={() => setStatus("marked")} title="Aufgaben, die du markiert hast">
-              <Bookmark className="size-3.5" /> Von mir markiert · {myCount}
+            <FilterChip active={status === "marked"} onClick={() => setStatus("marked")} title="Questions you marked">
+              <Bookmark className="size-3.5" /> Marked by me · {myCount}
             </FilterChip>
           )}
           {(othersCount > 0 || status === "others") && (
             <FilterChip
               active={status === "others"}
               onClick={() => setStatus("others")}
-              title="Aufgaben, die jemand aus deiner Lerngruppe markiert hat"
+              title="Questions someone in your study group marked"
             >
-              <Users className="size-3.5" /> Von anderen markiert · {othersCount}
+              <Users className="size-3.5" /> Marked by others · {othersCount}
             </FilterChip>
           )}
         </div>
@@ -366,17 +366,17 @@ export function TaskBrowser({
       {/* Markierte Aufgaben aus den Übungen dazunehmen – ergänzt die Tabelle, die Filter oben gelten auch für sie */}
       {addable && (addable.group.rows.length > 0 || addable.on) && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted">Ergänzen</span>
+          <span className="mr-1 text-xs font-semibold uppercase tracking-[0.08em] text-muted">Add</span>
           <FilterChip
             active={addable.on}
             onClick={addable.toggle}
             title={
               addable.on
-                ? "Markierte Aufgaben aus den Übungen wieder ausblenden"
-                : "Aufgaben aus den Übungen, die du oder deine Lerngruppe markiert habt, mit in die Tabelle nehmen"
+                ? "Hide the marked exercise questions again"
+                : "Include exercise questions that you or your study group marked"
             }
           >
-            {addable.on ? <Check className="size-3.5" /> : <Plus className="size-3.5" />} Markierte aus den Übungen · {addCount}
+            {addable.on ? <Check className="size-3.5" /> : <Plus className="size-3.5" />} Marked exercises · {addCount}
           </FilterChip>
         </div>
       )}
@@ -401,11 +401,11 @@ export function TaskBrowser({
               <Minus className="size-3.5" strokeWidth={3} />
             ) : null}
           </span>
-          {allVisible ? "Auswahl aufheben" : `Alle auswählen · ${visibleIds.length}`}
+          {allVisible ? "Clear selection" : `Select all · ${visibleIds.length}`}
         </button>
       )}
 
-      {!visible.length &&<p className="card mt-6 p-6 text-center text-sm text-muted">Keine Aufgaben für diesen Filter.</p>}
+      {!visible.length &&<p className="card mt-6 p-6 text-center text-sm text-muted">No questions match this filter.</p>}
 
       <div className="mt-6 space-y-6">
         {visible.map(({ id, eyebrow, title, extra, rows }) => {
@@ -430,7 +430,7 @@ export function TaskBrowser({
                   extra ? (id === "original" ? "bg-amber-50 dark:bg-amber-400/10" : "bg-indigo-50 dark:bg-indigo-400/10") : "bg-surface-2/60",
                 )}
               >
-                <Box checked={all} mixed={some} onClick={() => toggle(ids, !all)} label={`Alle Aufgaben von ${title} auswählen`} />
+                <Box checked={all} mixed={some} onClick={() => toggle(ids, !all)} label={`Select all questions from ${title}`} />
                 <div className="min-w-0 flex-1">
                   <p
                     className={cn(
@@ -443,7 +443,7 @@ export function TaskBrowser({
                   <h3 className="truncate text-sm font-semibold sm:text-base">{title}</h3>
                 </div>
                 <span className="shrink-0 text-xs tabular-nums text-muted">
-                  {done}/{ids.length} bearbeitet
+                  {done}/{ids.length} done
                 </span>
               </header>
               <TaskTable
@@ -506,14 +506,14 @@ export function TaskTable({
         <tr className="border-b border-line text-left text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-muted">
           <th className="w-11 py-2 pl-3 align-middle sm:pl-4">
             {selectAll && (
-              <Box checked={all} mixed={some} onClick={() => toggle(ids, !all)} label={all ? "Auswahl aufheben" : "Alle Aufgaben auswählen"} />
+              <Box checked={all} mixed={some} onClick={() => toggle(ids, !all)} label={all ? "Clear selection" : "Select all questions"} />
             )}
           </th>
-          <th className="w-[11rem] py-2 pr-3 font-semibold">Aufgabe</th>
-          <th className="py-2 pr-3 font-semibold">Thema</th>
-          <th className="w-16 py-2 pr-3 font-semibold">Kapitel</th>
-          {showPoints && <th className="w-14 py-2 pr-3 text-right font-semibold">Punkte</th>}
-          <th className="w-[9.5rem] py-2 pr-2 font-semibold">Stand</th>
+          <th className="w-[11rem] py-2 pr-3 font-semibold">Question</th>
+          <th className="py-2 pr-3 font-semibold">Topic</th>
+          <th className="w-16 py-2 pr-3 font-semibold">Chapter</th>
+          {showPoints && <th className="w-14 py-2 pr-3 text-right font-semibold">Points</th>}
+          <th className="w-[9.5rem] py-2 pr-2 font-semibold">Status</th>
           <th className="w-[5.5rem] py-2 pr-3" />
         </tr>
       </thead>
@@ -538,7 +538,7 @@ export function TaskTable({
               )}
             >
               <td className="w-11 py-3 pl-3 sm:pl-4">
-                <Box checked={on} onClick={() => toggle(rowIds, !on)} label={`${r.slot} auswählen`} />
+                <Box checked={on} onClick={() => toggle(rowIds, !on)} label={`Select ${r.slot}`} />
               </td>
               <td className="w-[11rem] py-3 pr-3 max-sm:hidden">
                 <span className="block font-medium text-ink-2">{r.slot}</span>
@@ -548,7 +548,7 @@ export function TaskTable({
                 {/* Mobil: Position und Kapitel über dem Thema */}
                 <span className="mb-0.5 block truncate text-xs text-muted sm:hidden">
                   {r.slot} · {code(lecture)}
-                  {r.points > 0 && ` · ${fmtPoints(r.points)} P.`}
+                  {r.points > 0 && ` · ${fmtPoints(r.points)} pts`}
                 </span>
                 <span className="block font-semibold leading-snug">{r.topic}</span>
                 {r.q.extra && <ExtraBadge q={r.q} className="mt-1" />}
@@ -561,7 +561,7 @@ export function TaskTable({
                 </span>
                 {who.length > 0 && (
                   <span
-                    title={`Markiert von ${who.map((h) => (h.me ? "dir" : h.name)).join(", ")}`}
+                    title={`Marked by ${who.map((h) => (h.me ? "you" : h.name)).join(", ")}`}
                     className="mt-1.5 inline-flex max-w-full items-center gap-1 rounded bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent"
                   >
                     <Bookmark className="size-3 shrink-0" fill="currentColor" />
@@ -592,8 +592,8 @@ export function TaskTable({
                   <Link
                     href={practiceHref(rowIds)}
                     onClick={(e) => e.stopPropagation()}
-                    title="Nur diese Aufgabe üben"
-                    aria-label={`${r.slot} üben`}
+                    title="Practise only this question"
+                    aria-label={`Practise ${r.slot}`}
                     className="inline-grid size-9 place-items-center rounded-md text-ink-2 transition hover:bg-ink hover:text-bg"
                   >
                     <Play className="size-4" />
@@ -629,28 +629,28 @@ export function SelectionBar({ count, onClear, href }: { count: number; onClear:
           type="button"
           onClick={onClear}
           className="inline-grid size-10 shrink-0 place-items-center rounded-md text-muted transition hover:bg-surface-2 hover:text-ink"
-          aria-label="Auswahl leeren"
-          title="Auswahl leeren"
+          aria-label="Clear selection"
+          title="Clear selection"
         >
           <X className="size-5" />
         </button>
         <span className="min-w-0 flex-1 text-sm font-semibold">
-          {count} {count === 1 ? "Aufgabe" : "Aufgaben"} ausgewählt
+          {count} {count === 1 ? "question" : "questions"} selected
         </span>
         <button
           type="button"
           onClick={toggleMixed}
           aria-pressed={mixed}
-          title={mixed ? "Gemischt: Aufgaben in zufälliger Reihenfolge" : "Der Reihe nach: Kapitel für Kapitel"}
+          title={mixed ? "Shuffled: questions in random order" : "In order: chapter by chapter"}
           className={cn(
             "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border px-3 text-sm font-semibold transition",
             mixed ? "border-accent/40 bg-accent/15 text-accent" : "border-line bg-surface text-ink-2 hover:bg-surface-2",
           )}
         >
-          <Shuffle className="size-4" /> <span className="max-sm:sr-only">Gemischt</span>
+          <Shuffle className="size-4" /> <span className="max-sm:sr-only">Shuffle</span>
         </button>
         <ButtonLink href={mixed ? `${href}&order=random` : href}>
-          <Play className="size-4" /> Auswahl üben
+          <Play className="size-4" /> Practise selection
         </ButtonLink>
       </div>
     </div>
@@ -730,20 +730,20 @@ function ChapterTile({
       {title && <span className="mt-0.5 truncate text-xs text-muted">{title}</span>}
       <Bar value={total ? done / total : 0} color={color} className="mt-2" />
       <span className="mt-1.5 text-xs text-muted">
-        <span className={cn(done ? "font-semibold text-ink-2" : "")}>{done} bearbeitet</span> ·{" "}
+        <span className={cn(done ? "font-semibold text-ink-2" : "")}>{done} done</span> ·{" "}
         <span className={cn(open ? "" : "font-semibold")} style={open ? undefined : { color: "var(--good)" }}>
-          {open} offen
+          {open} open
         </span>
       </span>
       {/* Wie viele davon zuletzt falsch beantwortet – eigene Zeile, damit nichts mitten im Satz umbricht */}
       {done > 0 && (
         <span
-          title="Aufgaben, die du zuletzt falsch beantwortet hast"
+          title="Questions you last answered wrong"
           className={cn("mt-0.5 inline-flex items-center gap-1 text-xs", wrong > 0 ? "font-semibold" : "text-muted")}
           style={wrong > 0 ? { color: "var(--bad)" } : undefined}
         >
           <X className="size-3 shrink-0" strokeWidth={3} />
-          {wrong} zuletzt falsch
+          {wrong} wrong last time
         </span>
       )}
     </button>

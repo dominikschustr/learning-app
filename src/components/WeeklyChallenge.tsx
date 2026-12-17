@@ -12,9 +12,9 @@ function claim(id: string, title: string) {
   refreshNow();
   useToasts.getState().push({
     kind: "goal",
-    eyebrow: "Wochen-Challenge",
+    eyebrow: "Weekly challenge",
     icon: "gift",
-    title: `+${event.xp} Bonus-XP`,
+    title: `+${event.xp} bonus XP`,
     body: title,
   });
   if (id === WEEKLY_ALL_ID) celebrate(true);
@@ -34,9 +34,9 @@ export function WeeklyChallenge() {
   return (
     <section>
       <div className="flex items-baseline justify-between gap-3 border-b border-ink pb-2">
-        <h2 className="font-semibold">Wochen-Challenge</h2>
+        <h2 className="font-semibold">Weekly challenge</h2>
         <span className="shrink-0 text-xs tabular-nums text-muted">
-          {claimedCount}/3 · noch {days} {days === 1 ? "Tag" : "Tage"}
+          {claimedCount}/3 · {days} {days === 1 ? "day left" : "days left"}
         </span>
       </div>
 
@@ -57,17 +57,17 @@ export function WeeklyChallenge() {
       </ul>
 
       <ChallengeBonus
-        label={`Wochenbonus +${WEEKLY_ALL_BONUS} XP`}
+        label={`Weekly bonus +${WEEKLY_ALL_BONUS} XP`}
         text={
           w.allClaimed
-            ? "Abgeholt – nächste Woche gibt's neue Aufgaben."
+            ? "Claimed. New tasks next week."
             : w.allReady
-              ? "Alle drei geschafft."
-              : "Für alle drei Aufgaben dieser Woche."
+              ? "All three done."
+              : "For all three tasks this week."
         }
         ready={w.allReady}
         claimed={w.allClaimed}
-        onClaim={() => claim(WEEKLY_ALL_ID, "Alle Aufgaben der Woche geschafft")}
+        onClaim={() => claim(WEEKLY_ALL_ID, "All tasks of the week done")}
       />
     </section>
   );

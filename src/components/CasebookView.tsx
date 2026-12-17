@@ -11,9 +11,9 @@ import { Button } from "./ui";
 type Case = Casebook[number]["cases"][number];
 
 const KIND = {
-  class: { label: "Fall im Unterricht", cls: "bg-[#3b2182] text-white" },
-  prep: { label: "Vorbereitungslektüre", cls: "bg-[#2f4b76] text-white" },
-  exam: { label: "Altklausur", cls: "bg-[#b0124f] text-white" },
+  class: { label: "Case from class", cls: "bg-[#3b2182] text-white" },
+  prep: { label: "Preparation reading", cls: "bg-[#2f4b76] text-white" },
+  exam: { label: "Past exam", cls: "bg-[#b0124f] text-white" },
 };
 
 /** Alle Case Studies eines Fachs, nach Vorlesung – mit Abfrage-Modus, der die Musterantworten verdeckt. */
@@ -53,16 +53,15 @@ export function CasebookView({
       </Link>
 
       <header className="mt-8">
-        <p className="eyebrow">Case Studies · {total} Fälle</p>
-        <h1 className="display mt-2 text-4xl sm:text-5xl">Alle Cases der Vorlesung</h1>
+        <p className="eyebrow">Case studies · {total} cases</p>
+        <h1 className="display mt-2 text-4xl sm:text-5xl">All cases from the lecture</h1>
         <p className="mt-3 max-w-2xl text-muted">
-          Jeder Fall aus dem Unterricht und aus den Altklausuren: worum es geht, die Fragen, eine Musterantwort aus den
-          Kurskonzepten und die Frameworks, mit denen du argumentierst. Im Abfrage-Modus sind die Antworten verdeckt.
+          Every case from class and from past exams: what it is about, the questions, a model answer built on the course concepts and the frameworks to argue with. In quiz mode the answers are hidden.
         </p>
         <div className="mt-5 inline-flex rounded-lg border border-line-strong bg-surface p-1">
           {([
-            [false, "Lesen", Eye],
-            [true, "Abfragen", EyeOff],
+            [false, "Read", Eye],
+            [true, "Quiz me", EyeOff],
           ] as const).map(([q, label, Icon]) => (
             <button
               key={label}
@@ -91,7 +90,7 @@ export function CasebookView({
       </nav>
 
       <section className="card mt-8 p-5 sm:p-6">
-        <p className="eyebrow">Auf einen Blick</p>
+        <p className="eyebrow">At a glance</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {casebook.map((g) => (
             <div key={g.id} className="min-w-0">
@@ -116,7 +115,7 @@ export function CasebookView({
         {casebook.map((g) => (
           <section key={g.id} id={g.id} className="scroll-mt-32">
             <TitleSlide
-              eyebrow={`${g.title.split(" · ")[0]} · ${g.cases.length} ${g.cases.length === 1 ? "Fall" : "Fälle"}`}
+              eyebrow={`${g.title.split(" · ")[0]} · ${g.cases.length} ${g.cases.length === 1 ? "case" : "cases"}`}
               title={g.title.split(" · ").slice(1).join(" · ") || g.title}
               subtitle={g.subtitle || undefined}
               footer={subject.name}
@@ -192,9 +191,9 @@ function CaseSlide({
               </p>
               {hidden ? (
                 <div className="mt-2 flex flex-wrap items-center gap-3 rounded-md border border-dashed border-line-strong p-3">
-                  <span className="flex-1 text-sm text-ink-2">Erst selbst gliedern: Problem, Theorie, Fakten aus dem Fall, Empfehlung.</span>
+                  <span className="flex-1 text-sm text-ink-2">Outline it yourself first: problem, theory, facts from the case, recommendation.</span>
                   <Button variant="secondary" onClick={() => onToggle(key)}>
-                    <Eye className="size-4" /> Aufdecken
+                    <Eye className="size-4" /> Reveal
                   </Button>
                 </div>
               ) : (

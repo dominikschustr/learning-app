@@ -31,7 +31,7 @@ describe("Original-Klausuren", () => {
   });
 
   it("Klausur steht vor den Lösungen", () => {
-    expect(originalsFor("accounting", "exam-2024").map((o) => o.label)).toEqual(["Klausur", "Lösungen"]);
+    expect(originalsFor("accounting", "exam-2024").map((o) => o.label)).toEqual(["Exam", "Solutions"]);
     expect(originalsFor("accounting", "concept-a")).toEqual([]);
   });
 
@@ -42,8 +42,8 @@ describe("Original-Klausuren", () => {
   });
 
   it("Dateiname und Größe", () => {
-    expect(originalFilename("Accounting", "Final exam 2023/24 · Group A", "Klausur")).toBe("Accounting - Final exam 2023-24 · Group A - Klausur.pdf");
+    expect(originalFilename("Accounting", "Final exam 2023/24 · Group A", "Exam")).toBe("Accounting - Final exam 2023-24 · Group A - Exam.pdf");
     expect(formatSize(142_300)).toBe("142 KB");
-    expect(formatSize(5_153_481)).toBe("5,2 MB");
+    expect(formatSize(5_153_481)).toBe("5.2 MB");
   });
 });

@@ -18,12 +18,12 @@ export function SyncStatusLine() {
   const map = {
     idle: {
       icon: Cloud,
-      text: ago === null ? "Mit deinem Konto verbunden" : ago < 1 ? "Gerade synchronisiert" : `Synchronisiert vor ${ago} Min`,
+      text: ago === null ? "Connected to your account" : ago < 1 ? "Just synced" : `Synced ${ago} min ago`,
       cls: "text-good",
     },
-    syncing: { icon: Loader2, text: "Synchronisiere …", cls: "text-accent" },
-    offline: { icon: CloudOff, text: "Offline – wird nachgeholt", cls: "text-warn" },
-    error: { icon: CloudOff, text: error ?? "Fehler", cls: "text-bad" },
+    syncing: { icon: Loader2, text: "Syncing …", cls: "text-accent" },
+    offline: { icon: CloudOff, text: "Offline, will catch up", cls: "text-warn" },
+    error: { icon: CloudOff, text: error ?? "Error", cls: "text-bad" },
   }[status];
 
   return (
@@ -61,13 +61,13 @@ export function AccountSettings() {
     run(async () => {
       if (await signOut()) return;
       const force = window.confirm(
-        "Der Lernstand konnte gerade nicht hochgeladen werden (offline?). Trotzdem abmelden? Was seit der letzten Synchronisation auf diesem Gerät gelernt wurde, geht dann verloren.",
+        "Your progress couldn’t be uploaded just now (offline?). Sign out anyway? Anything you studied on this device since the last sync will be lost.",
       );
       if (force) await signOut(true);
     });
 
   return (
-    <section id="konto" className="card scroll-mt-20 p-6">
+    <section id="account" className="card scroll-mt-20 p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
@@ -83,12 +83,11 @@ export function AccountSettings() {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-surface-2 px-4 py-3">
         <SyncStatusLine />
         <Button variant="ghost" className="h-9 px-3" disabled={syncing} onClick={() => void syncNow()}>
-          <RefreshCw className={cn("size-4", syncing && "animate-spin")} /> Jetzt synchronisieren
+          <RefreshCw className={cn("size-4", syncing && "animate-spin")} /> Sync now
         </Button>
       </div>
       <p className="mt-2 text-xs text-muted">
-        Auf allen Geräten anmelden, dann ist dein Lernstand überall gleich. Die Rangliste zeigt Name, XP, Tagesstand
-        und Streak.
+        Sign in on all your devices and your progress is the same everywhere. The leaderboard shows your name, XP, today’s count and streak.
       </p>
 
       {mode === "rename" && (
@@ -104,10 +103,10 @@ export function AccountSettings() {
         >
           <input value={value} onChange={(e) => setValue(e.target.value)} maxLength={NAME_MAX} autoComplete="nickname" className={input} />
           <Button type="submit" disabled={busy || !value.trim()}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : <Pencil className="size-4" />} Speichern
+            {busy ? <Loader2 className="size-4 animate-spin" /> : <Pencil className="size-4" />} Save
           </Button>
           <Button variant="ghost" onClick={() => setMode("view")}>
-            Abbrechen
+            Cancel
           </Button>
         </form>
       )}
@@ -120,10 +119,9 @@ export function AccountSettings() {
             void run(() => deleteAccount(value));
           }}
         >
-          <p className="text-sm font-semibold text-bad">Konto endgültig löschen</p>
+          <p className="text-sm font-semibold text-bad">Delete account permanently</p>
           <p className="mt-1 text-sm text-ink-2">
-            Löscht dein Konto, deinen Lernstand auf allen Geräten und deinen Eintrag in der Rangliste. Zur Bestätigung
-            dein Passwort:
+            Deletes your account, your progress on all devices and your leaderboard entry. Enter your password to confirm:
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <input
@@ -131,14 +129,14 @@ export function AccountSettings() {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               autoComplete="current-password"
-              placeholder="Passwort"
+              placeholder="Password"
               className={input}
             />
             <Button type="submit" variant="bad" disabled={busy || !value}>
-              {busy ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />} Löschen
+              {busy ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />} Delete
             </Button>
             <Button variant="ghost" onClick={() => setMode("view")}>
-              Abbrechen
+              Cancel
             </Button>
           </div>
         </form>
@@ -153,10 +151,10 @@ export function AccountSettings() {
               setMode("rename");
             }}
           >
-            <Pencil className="size-4" /> Namen ändern
+            <Pencil className="size-4" /> Change name
           </Button>
           <Button variant="secondary" disabled={busy} onClick={() => void logout()}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : <LogOut className="size-4" />} Abmelden
+            {busy ? <Loader2 className="size-4 animate-spin" /> : <LogOut className="size-4" />} Sign out
           </Button>
           <Button
             variant="ghost"
@@ -166,7 +164,7 @@ export function AccountSettings() {
               setMode("delete");
             }}
           >
-            <Trash2 className="size-4" /> Konto löschen
+            <Trash2 className="size-4" /> Delete account
           </Button>
         </div>
       )}

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Insights } from "@/components/Insights";
 import { getAllContent, getSubjectContent } from "@/lib/content";
 
-export const metadata = { title: "Fehleranalyse" };
+export const metadata = { title: "Mistake analysis" };
 
 export function generateStaticParams() {
   return getAllContent().map((c) => ({ id: c.subject.id }));

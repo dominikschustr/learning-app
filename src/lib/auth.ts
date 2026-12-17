@@ -48,30 +48,30 @@ export class AuthError extends Error {
 }
 
 const MESSAGES: Record<string, string> = {
-  EMAIL_EXISTS: "Für diese E-Mail-Adresse gibt es schon ein Konto. Melde dich an.",
-  EMAIL_NOT_FOUND: "E-Mail-Adresse oder Passwort stimmen nicht.",
-  INVALID_PASSWORD: "E-Mail-Adresse oder Passwort stimmen nicht.",
-  INVALID_LOGIN_CREDENTIALS: "E-Mail-Adresse oder Passwort stimmen nicht.",
-  INVALID_EMAIL: "Das ist keine gültige E-Mail-Adresse.",
-  MISSING_EMAIL: "Bitte gib deine E-Mail-Adresse ein.",
-  MISSING_PASSWORD: "Bitte gib ein Passwort ein.",
-  WEAK_PASSWORD: "Das Passwort muss mindestens 6 Zeichen haben.",
-  TOO_MANY_ATTEMPTS_TRY_LATER: "Zu viele Versuche. Bitte warte ein paar Minuten.",
-  USER_DISABLED: "Dieses Konto ist gesperrt.",
-  USER_NOT_FOUND: "Dieses Konto gibt es nicht mehr.",
-  TOKEN_EXPIRED: "Bitte melde dich erneut an.",
-  INVALID_REFRESH_TOKEN: "Bitte melde dich erneut an.",
-  INVALID_ID_TOKEN: "Bitte melde dich erneut an.",
-  CREDENTIAL_TOO_OLD_LOGIN_AGAIN: "Bitte melde dich erneut an.",
-  OPERATION_NOT_ALLOWED: "Die Anmeldung mit E-Mail und Passwort ist in Firebase noch nicht eingeschaltet.",
-  PASSWORD_LOGIN_DISABLED: "Die Anmeldung mit E-Mail und Passwort ist in Firebase noch nicht eingeschaltet.",
-  CONFIGURATION_NOT_FOUND: "Die Anmeldung ist in Firebase noch nicht eingerichtet (Authentication → Jetzt starten).",
+  EMAIL_EXISTS: "There is already an account for this email address. Please sign in.",
+  EMAIL_NOT_FOUND: "Email address or password is incorrect.",
+  INVALID_PASSWORD: "Email address or password is incorrect.",
+  INVALID_LOGIN_CREDENTIALS: "Email address or password is incorrect.",
+  INVALID_EMAIL: "This is not a valid email address.",
+  MISSING_EMAIL: "Please enter your email address.",
+  MISSING_PASSWORD: "Please enter a password.",
+  WEAK_PASSWORD: "The password must have at least 6 characters.",
+  TOO_MANY_ATTEMPTS_TRY_LATER: "Too many attempts. Please wait a few minutes.",
+  USER_DISABLED: "This account is disabled.",
+  USER_NOT_FOUND: "This account no longer exists.",
+  TOKEN_EXPIRED: "Please sign in again.",
+  INVALID_REFRESH_TOKEN: "Please sign in again.",
+  INVALID_ID_TOKEN: "Please sign in again.",
+  CREDENTIAL_TOO_OLD_LOGIN_AGAIN: "Please sign in again.",
+  OPERATION_NOT_ALLOWED: "Sign-in with email and password isn’t enabled in Firebase yet.",
+  PASSWORD_LOGIN_DISABLED: "Sign-in with email and password isn’t enabled in Firebase yet.",
+  CONFIGURATION_NOT_FOUND: "Sign-in isn’t set up in Firebase yet (Authentication → Get started).",
 };
 
 /** Fehlercode der REST-API in eine deutsche Meldung übersetzen, z. B. "WEAK_PASSWORD : Password should …". */
 export function authMessage(code: string): string {
   const key = code.split(/[\s:]/)[0];
-  return MESSAGES[key] ?? `Anmeldung fehlgeschlagen (${key}).`;
+  return MESSAGES[key] ?? `Sign-in failed (${key}).`;
 }
 
 function endpoints() {
@@ -90,7 +90,7 @@ async function identity<T>(method: string, body: object): Promise<T> {
   const e = endpoints();
   const res = await fetch(`${e.identity}/accounts:${method}?key=${e.key}`, {
     method: "POST",
-    headers: { "content-type": "application/json", "x-firebase-locale": "de" },
+    headers: { "content-type": "application/json", "x-firebase-locale": "en" },
     body: JSON.stringify(body),
   });
   const json = await res.json().catch(() => ({}));
@@ -119,7 +119,7 @@ export function cleanName(name: string): string {
 /** Neues Konto anlegen; der Name erscheint in der Rangliste. */
 export async function signUp(name: string, email: string, password: string): Promise<Session> {
   const n = cleanName(name);
-  if (!n) throw new AuthError("Bitte gib einen Namen ein.", "MISSING_NAME");
+  if (!n) throw new AuthError("Please enter a name.", "MISSING_NAME");
   const r = await identity<TokenResponse>("signUp", { email: email.trim(), password, returnSecureToken: true });
   const u = await identity<Partial<TokenResponse>>("update", { idToken: r.idToken, displayName: n, returnSecureToken: true });
   const session = toSession({ ...r, ...u, localId: r.localId, email: r.email } as TokenResponse, n);
@@ -149,7 +149,7 @@ let refreshing: Promise<string> | null = null;
 /** Gültiges ID-Token der aktuellen Sitzung (erneuert es bei Bedarf). */
 export function getIdToken(): Promise<string> {
   const s = useAuth.getState().session;
-  if (!s) return Promise.reject(new AuthError("Nicht angemeldet.", "NO_SESSION"));
+  if (!s) return Promise.reject(new AuthError("Not signed in.", "NO_SESSION"));
   if (s.expiresAt - 60_000 > Date.now()) return Promise.resolve(s.idToken);
   refreshing ??= (async () => {
     try {
@@ -187,7 +187,7 @@ export function getIdToken(): Promise<string> {
 
 export async function renameAccount(name: string): Promise<void> {
   const n = cleanName(name);
-  if (!n) throw new AuthError("Bitte gib einen Namen ein.", "MISSING_NAME");
+  if (!n) throw new AuthError("Please enter a name.", "MISSING_NAME");
   await identity("update", { idToken: await getIdToken(), displayName: n });
   const s = useAuth.getState().session;
   if (s) useAuth.setState({ session: { ...s, name: n } });
@@ -196,7 +196,7 @@ export async function renameAccount(name: string): Promise<void> {
 /** Prüft das Passwort erneut (für Konto löschen) und liefert ein frisches ID-Token. */
 export async function reauthenticate(password: string): Promise<string> {
   const s = useAuth.getState().session;
-  if (!s) throw new AuthError("Nicht angemeldet.", "NO_SESSION");
+  if (!s) throw new AuthError("Not signed in.", "NO_SESSION");
   const r = await identity<TokenResponse>("signInWithPassword", { email: s.email, password, returnSecureToken: true });
   useAuth.setState({ session: { ...s, ...toSession(r, s.name) } });
   return r.idToken;

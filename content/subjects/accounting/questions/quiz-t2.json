@@ -28,13 +28,13 @@
     "correct": [
       "c"
     ],
-    "explanation": "Konsolidiert wird ab dem Zeitpunkt, an dem Control erlangt wird. Ins Konzernergebnis fließt deshalb nur das Ergebnis nach dem Erwerb (Erwerbszeitpunkt bis Jahresende). Gewinne vor dem Erwerb stecken im erworbenen Eigenkapital und werden bei der Kapitalkonsolidierung eliminiert.",
+    "explanation": "Consolidation starts when control is obtained. Consolidated profit therefore only includes the result after the acquisition (acquisition date to year-end). Profits before the acquisition are part of the acquired equity and are eliminated on consolidation.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 1"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 1"
       }
     ]
   },
@@ -46,13 +46,13 @@
     "difficulty": 1,
     "statement": "When considering the scope of consolidation, control can also be achieved even if the ownership is below 50% if, e.g., the organization has substantial operational influence over another entity.",
     "answer": true,
-    "explanation": "Richtig. Entscheidend ist Control nach IFRS 10, nicht der Prozentsatz. Control ist auch unter 50 % möglich – z. B. durch Verträge, Stimmrechtsvereinbarungen oder breit gestreuten Restbesitz.",
+    "explanation": "Correct. What matters is control under IFRS 10, not the percentage. Control is also possible below 50%, e.g. through contracts, voting agreements or a widely dispersed remaining shareholding.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 2"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 2"
       }
     ]
   },
@@ -81,13 +81,13 @@
     "correct": [
       "c"
     ],
-    "explanation": "Goodwill = Kaufpreis − Anteil × Fair Value des Nettovermögens zum Erwerbszeitpunkt. Die Variante „share held in the subsidiary's equity“ nimmt den Buchwert statt des Fair Value; die Variante „date of consolidation“ nimmt den falschen Zeitpunkt.",
+    "explanation": "Goodwill = purchase price − share × fair value of net assets at the acquisition date. The option “share held in the subsidiary's equity” uses the carrying amount instead of fair value; the option “date of consolidation” uses the wrong date.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 3"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 3"
       }
     ]
   },
@@ -120,13 +120,13 @@
     "correct": [
       "a"
     ],
-    "explanation": "Mit 60 % behält die Mutter Control → weiter Vollkonsolidierung, aber der Minderheitenanteil steigt von 20 % auf 40 %. 20 % mit maßgeblichem Einfluss = Equity-Methode (kein NCI); eine Kapitalerhöhung der Mutter erhöht den Group Share; bei 100 % entsteht kein NCI.",
+    "explanation": "With 60% the parent keeps control → still full consolidation, but the non-controlling interest rises from 20% to 40%. 20% with significant influence = equity method (no NCI); a capital increase by the parent raises the group share; at 100% there is no NCI.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 4"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 4"
       }
     ]
   },
@@ -138,13 +138,13 @@
     "difficulty": 1,
     "statement": "Company A holds 35% of B with significant influence. B is considered a financial investment under IFRS 9 by A.",
     "answer": false,
-    "explanation": "Falsch. Maßgeblicher Einfluss → B ist ein Associate und wird nach IAS 28 at equity bilanziert, nicht als Finanzinvestition nach IFRS 9.",
+    "explanation": "False. Significant influence → B is an associate and is accounted for using the equity method under IAS 28, not as a financial investment under IFRS 9.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 5"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 5"
       }
     ]
   },
@@ -177,13 +177,13 @@
     "correct": [
       "d"
     ],
-    "explanation": "Eine vertragliche Zusammenarbeit ohne eigene Gesellschaft ist eine Joint Operation: Jeder Partner erfasst seinen Anteil an Vermögenswerten, Schulden, Erträgen und Aufwendungen (IFRS 11).",
+    "explanation": "A contractual arrangement without a separate entity is a joint operation: each partner recognises its share of assets, liabilities, income and expenses (IFRS 11).",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 6"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 6"
       }
     ]
   },
@@ -212,13 +212,13 @@
     "correct": [
       "b"
     ],
-    "explanation": "Fair Value des Nettovermögens = 800 + (280 − 100) = 980. Goodwill = 1.000 − 980 = 20. (200 wäre Kaufpreis − Buchwert, 180 nur die Bewertungsdifferenz.)",
+    "explanation": "Fair value of net assets = 800 + (280 − 100) = 980. Goodwill = 1,000 − 980 = 20. (200 would be purchase price − carrying amount, 180 only the valuation difference.)",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 7"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 7"
       }
     ]
   },
@@ -247,13 +247,13 @@
     "correct": [
       "c"
     ],
-    "explanation": "Share Capital = nur das der Mutter (800). Reserves = 1.500 + 80 % × (800 − 750) = 1.540 – nur die Rücklagen der Tochter nach dem Erwerb. Net Income = 400 + 80 % × 100 = 480.",
+    "explanation": "Share capital = the parent's only (800). Reserves = 1,500 + 80% × (800 − 750) = 1,540, so only the subsidiary's reserves earned after the acquisition. Net income = 400 + 80% × 100 = 480.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 8"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 8"
       }
     ]
   },
@@ -265,13 +265,13 @@
     "difficulty": 1,
     "statement": "P owns 60% of S. P needs to consolidate only 60% of the financial results of S.",
     "answer": false,
-    "explanation": "Falsch. Vollkonsolidierung: 100 % aller Posten der Tochter werden übernommen; die 40 % der Minderheiten werden separat als NCI gezeigt.",
+    "explanation": "False. Full consolidation: 100% of all the subsidiary's items are included; the 40% held by minority shareholders is shown separately as NCI.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 9"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 9"
       }
     ]
   },
@@ -304,13 +304,13 @@
     "correct": [
       "b"
     ],
-    "explanation": "Negativer Goodwill (Badwill, bargain purchase) ist sofort Ertrag in der GuV. Positiver Goodwill wird nicht planmäßig abgeschrieben, sondern jährlich auf Impairment getestet, und ist ein langfristiger immaterieller Vermögenswert.",
+    "explanation": "Negative goodwill (badwill, bargain purchase) is recognised immediately as income in the income statement. Positive goodwill is not amortised but tested for impairment every year, and it is a non-current intangible asset.",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 10"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 10"
       }
     ]
   },
@@ -322,13 +322,13 @@
     "difficulty": 1,
     "statement": "NCI is essentially the portion of equity (net assets) in a subsidiary not attributable to the parent.",
     "answer": true,
-    "explanation": "Richtig – das ist die Definition der Non-controlling Interests (Folie 27).",
+    "explanation": "Correct. This is the definition of non-controlling interests (slide 27).",
     "quiz": true,
     "basis": [
       {
         "kind": "quiz",
-        "source": "IFRS-Quiz",
-        "ref": "Topic 2 · Frage 11"
+        "source": "IFRS quiz",
+        "ref": "Topic 2 · Question 11"
       }
     ]
   }

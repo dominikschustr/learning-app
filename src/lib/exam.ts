@@ -35,7 +35,7 @@ export function chapterFormat(
   const tf = Math.min(4, of("tf"));
   const perQuestion = full.minutes / (full.short + full.mc + full.tf);
   return {
-    name: "Kapiteltest",
+    name: "Chapter test",
     short,
     mc,
     tf,

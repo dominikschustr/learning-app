@@ -10,7 +10,7 @@ type Props = { parts: Part[]; visual: Visual; color: string; hidden: boolean; ac
 export function FrameworkVisual(props: Props) {
   const View = VIEWS[props.visual.type];
   return (
-    <div className="mt-5" aria-label="Diagramm">
+    <div className="mt-5" aria-label="Diagram">
       <View {...props} />
     </div>
   );
@@ -239,7 +239,7 @@ function Curve({ parts, color, hidden }: Props) {
   const n = parts.length;
   return (
     <div>
-      <svg viewBox="0 0 500 130" className="h-auto w-full" role="img" aria-label="Lebenszykluskurve">
+      <svg viewBox="0 0 500 130" className="h-auto w-full" role="img" aria-label="Life cycle curve">
         {parts.slice(1).map((_, i) => (
           <line key={i} x1={((i + 1) * 500) / n} x2={((i + 1) * 500) / n} y1="8" y2="122" stroke="var(--line-strong)" strokeDasharray="3 4" />
         ))}
@@ -324,7 +324,7 @@ function Vrio({ parts, color, hidden }: Props) {
             {outcomes[i] && (
               <div className="flex items-center gap-1.5 rounded-xl bg-bad/10 px-2.5 py-1.5 text-[0.78rem] font-medium text-bad">
                 <X className="size-3.5 shrink-0" />
-                <span>Nein → {q(hidden, outcomes[i])}</span>
+                <span>No → {q(hidden, outcomes[i])}</span>
               </div>
             )}
           </div>
@@ -332,7 +332,7 @@ function Vrio({ parts, color, hidden }: Props) {
       </div>
       {outcomes[4] && (
         <div className="flex items-center gap-2 rounded-2xl bg-good/10 px-4 py-3 text-sm font-semibold text-good">
-          <Check className="size-4 shrink-0" /> Alle vier ja → {q(hidden, outcomes[4])}
+          <Check className="size-4 shrink-0" /> All four yes → {q(hidden, outcomes[4])}
         </div>
       )}
     </div>
@@ -384,7 +384,7 @@ function Hump({ visual, color, hidden }: Props) {
   const [yl = ""] = visual.y ?? [];
   return (
     <figure>
-      <svg viewBox="0 0 500 190" className="h-auto w-full" role="img" aria-label={`${yl} über ${xl}`}>
+      <svg viewBox="0 0 500 190" className="h-auto w-full" role="img" aria-label={`${yl} by ${xl}`}>
         <line x1="40" x2="490" y1="160" y2="160" stroke="var(--line-strong)" />
         <line x1="40" x2="40" y1="10" y2="160" stroke="var(--line-strong)" />
         <path d="M50,150 C150,145 180,30 265,30 S380,145 480,150" fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
@@ -448,7 +448,7 @@ function Venn({ parts, color, hidden, accent }: Props) {
   ];
   return (
     <div>
-      <svg viewBox="0 0 500 290" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="Venn-Diagramm">
+      <svg viewBox="0 0 500 290" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="Venn diagram">
         {circles.map((c, i) => (
           <circle key={i} cx={c.cx} cy={c.cy} r="88" fill={alpha(stroke, 0.1)} stroke={stroke} strokeWidth="2.5" />
         ))}
@@ -480,7 +480,7 @@ function Triangle({ parts, color, hidden, accent }: Props) {
   const label = accent ? "#b0124f" : color;
   return (
     <div>
-      <svg viewBox="0 0 500 250" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="Dreieck">
+      <svg viewBox="0 0 500 250" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="Triangle">
         <polygon points="250,40 70,215 430,215" fill={alpha(accent ?? color, 0.12)} stroke={color} strokeWidth="2" strokeLinejoin="round" />
         <polyline points="250,40 250,150 70,215" fill="none" stroke={color} strokeWidth="1.5" opacity="0.6" />
         <line x1="250" y1="150" x2="430" y2="215" stroke={color} strokeWidth="1.5" opacity="0.6" />

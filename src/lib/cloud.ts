@@ -40,7 +40,7 @@ export class CloudError extends Error {
 }
 
 async function call(token: string, method: string, path: string, query: Record<string, string> = {}, body?: unknown) {
-  if (!cloudConfigured()) throw new CloudError("Die App ist noch nicht mit Firebase verbunden.", 503);
+  if (!cloudConfigured()) throw new CloudError("The app isn’t connected to Firebase yet.", 503);
   const s = firebaseSettings();
   const params = new URLSearchParams(query);
   if (s.apiKey && !s.emulator) params.set("key", s.apiKey);
@@ -57,10 +57,10 @@ async function call(token: string, method: string, path: string, query: Record<s
 async function fail(res: Response, what: string): Promise<never> {
   const msg =
     res.status === 401
-      ? "Sitzung abgelaufen – bitte melde dich neu an."
+      ? "Your session has expired. Please sign in again."
       : res.status === 403
-        ? "Zugriff verweigert – sind die Firestore-Regeln veröffentlicht?"
-        : `${what} fehlgeschlagen (${res.status})`;
+        ? "Access denied. Have the Firestore rules been published?"
+        : `${what} failed (${res.status})`;
   throw new CloudError(msg, res.status);
 }
 
@@ -75,7 +75,7 @@ type ProgressFields = { d?: { stringValue?: string }; v?: { integerValue?: strin
 export async function progressGet<T>(uid: string, token: string): Promise<Remote<T>> {
   const res = await call(token, "GET", doc(`progress/${uid}`));
   if (res.status === 404) return { data: null, etag: null };
-  if (!res.ok) return fail(res, "Laden");
+  if (!res.ok) return fail(res, "Loading");
   const json = (await res.json()) as { fields?: ProgressFields };
   const d = json.fields?.d?.stringValue;
   return { data: d ? (JSON.parse(d) as T) : null, etag: json.fields?.v?.integerValue ?? null };
@@ -88,7 +88,7 @@ export async function progressGet<T>(uid: string, token: string): Promise<Remote
  */
 export async function progressPut(uid: string, token: string, data: unknown, etag: string | null): Promise<string | null> {
   const json = JSON.stringify(data);
-  if (json.length > 900_000) throw new CloudError("Der Lernstand ist zu groß für die Synchronisation.", 413);
+  if (json.length > 900_000) throw new CloudError("Your progress is too large to sync.", 413);
   const v = (etag ? Number(etag) : 0) + 1;
   const res = await call(token, "PATCH", doc(`progress/${uid}`), {}, {
     fields: { d: { stringValue: json }, v: { integerValue: String(v) } },
@@ -99,12 +99,12 @@ export async function progressPut(uid: string, token: string, data: unknown, eta
     const now = await progressGet(uid, token).catch(() => null);
     if (now && now.etag !== etag) return null;
   }
-  return fail(res, "Speichern");
+  return fail(res, "Saving");
 }
 
 export async function progressDelete(uid: string, token: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`progress/${uid}`));
-  if (!res.ok && res.status !== 404) await fail(res, "Löschen");
+  if (!res.ok && res.status !== 404) await fail(res, "Deleting");
 }
 
 // ---------- Rangliste ----------
@@ -139,7 +139,7 @@ export async function userList(token: string): Promise<Entry[]> {
   let pageToken = "";
   do {
     const res = await call(token, "GET", doc("users"), { pageSize: "300", ...(pageToken ? { pageToken } : {}) });
-    if (!res.ok) return fail(res, "Laden");
+    if (!res.ok) return fail(res, "Loading");
     const json = (await res.json()) as { documents?: { name: string; fields: Record<string, Value> }[]; nextPageToken?: string };
     for (const d of json.documents ?? []) {
       const e = fromFields(d.name.split("/").pop()!, d.fields ?? {});
@@ -185,12 +185,12 @@ export async function userPut(uid: string, token: string, stats: Stats, legacy: 
       },
     ],
   });
-  if (!res.ok) await fail(res, "Melden");
+  if (!res.ok) await fail(res, "Reporting");
 }
 
 export async function userDelete(uid: string, token: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`users/${uid}`));
-  if (!res.ok && res.status !== 404) await fail(res, "Löschen");
+  if (!res.ok && res.status !== 404) await fail(res, "Deleting");
 }
 
 // ---------- Erinnerungen (Web Push) ----------
@@ -224,13 +224,13 @@ export async function pushPut(
       },
     ],
   });
-  if (!res.ok) await fail(res, "Erinnerung speichern");
+  if (!res.ok) await fail(res, "Saving the reminder");
 }
 
 /** Push-Abo entfernen; fehlt es schon (oder gehört einem anderen Konto), ist das kein Fehler. */
 export async function pushDelete(id: string, token: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`push/${id}`));
-  if (!res.ok && res.status !== 404 && res.status !== 403) await fail(res, "Erinnerung entfernen");
+  if (!res.ok && res.status !== 404 && res.status !== 403) await fail(res, "Removing the reminder");
 }
 
 // ---------- Markierte Fragen der Lerngruppe ----------
@@ -244,7 +244,7 @@ export async function highlightList(token: string): Promise<HighlightDoc[]> {
   let pageToken = "";
   do {
     const res = await call(token, "GET", doc("highlights"), { pageSize: "300", ...(pageToken ? { pageToken } : {}) });
-    if (!res.ok) return fail(res, "Laden");
+    if (!res.ok) return fail(res, "Loading");
     const json = (await res.json()) as {
       documents?: {
         name: string;
@@ -286,7 +286,7 @@ export async function highlightSet(uid: string, token: string, name: string, key
       },
     ],
   });
-  if (!res.ok) await fail(res, "Markieren");
+  if (!res.ok) await fail(res, "Marking");
 }
 
 /** Namen in den eigenen Markierungen nachziehen (nach dem Umbenennen). Gibt es noch keine, passiert nichts. */
@@ -301,12 +301,12 @@ export async function highlightRename(uid: string, token: string, name: string):
       },
     ],
   });
-  if (!res.ok && res.status !== 404 && res.status !== 400) await fail(res, "Umbenennen");
+  if (!res.ok && res.status !== 404 && res.status !== 400) await fail(res, "Renaming");
 }
 
 export async function highlightDelete(uid: string, token: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`highlights/${uid}`));
-  if (!res.ok && res.status !== 404) await fail(res, "Löschen");
+  if (!res.ok && res.status !== 404) await fail(res, "Deleting");
 }
 
 // ---------- Private Ligen ----------
@@ -326,7 +326,7 @@ async function queryBy(token: string, collection: string, field: string, op: "EQ
       limit: 200,
     },
   });
-  if (!res.ok) return fail(res, "Laden");
+  if (!res.ok) return fail(res, "Loading");
   const rows = (await res.json()) as { document?: { name: string; fields?: Fields } }[];
   return rows.flatMap((r) => (r.document ? [{ id: r.document.name.split("/").pop()!, f: r.document.fields ?? {} }] : []));
 }
@@ -350,7 +350,7 @@ export async function leagueList(token: string, uid: string): Promise<LeagueDoc[
 }
 
 export function leagueCreate(token: string, id: string, name: string, uid: string): Promise<void> {
-  return commit(token, "Liga erstellen", [
+  return commit(token, "Creating the league", [
     {
       update: {
         name: doc(`leagues/${id}`),
@@ -362,7 +362,7 @@ export function leagueCreate(token: string, id: string, name: string, uid: strin
 }
 
 export function leagueRename(token: string, id: string, name: string): Promise<void> {
-  return commit(token, "Umbenennen", [
+  return commit(token, "Renaming", [
     {
       update: { name: doc(`leagues/${id}`), fields: { name: { stringValue: name } } },
       updateMask: { fieldPaths: ["name"] },
@@ -372,7 +372,7 @@ export function leagueRename(token: string, id: string, name: string): Promise<v
 }
 
 export function leagueRemoveMember(token: string, id: string, uid: string): Promise<void> {
-  return commit(token, "Entfernen", [
+  return commit(token, "Removing", [
     {
       transform: { document: doc(`leagues/${id}`), fieldTransforms: [{ fieldPath: "members", removeAllFromArray: strings([uid]) }] },
       currentDocument: { exists: true },
@@ -382,7 +382,7 @@ export function leagueRemoveMember(token: string, id: string, uid: string): Prom
 
 export async function leagueDelete(token: string, id: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`leagues/${id}`));
-  if (!res.ok && res.status !== 404) await fail(res, "Löschen");
+  if (!res.ok && res.status !== 404) await fail(res, "Deleting");
 }
 
 /** Einladungen an eine Adresse (by "email") oder die von einem Konto verschickten (by "owner"). */
@@ -398,17 +398,17 @@ export async function inviteList(token: string, by: "email" | "owner", value: st
 
 export function invitePut(token: string, i: InviteDoc): Promise<void> {
   const fields = Object.fromEntries(Object.entries(i).map(([k, v]) => [k, { stringValue: v }]));
-  return commit(token, "Einladen", [{ update: { name: doc(`invites/${inviteId(i.league, i.email)}`), fields } }]);
+  return commit(token, "Inviting", [{ update: { name: doc(`invites/${inviteId(i.league, i.email)}`), fields } }]);
 }
 
 export async function inviteDelete(token: string, league: string, email: string): Promise<void> {
   const res = await call(token, "DELETE", doc(`invites/${encodeURIComponent(inviteId(league, email))}`));
-  if (!res.ok && res.status !== 404) await fail(res, "Einladung entfernen");
+  if (!res.ok && res.status !== 404) await fail(res, "Removing the invitation");
 }
 
 /** Einladung annehmen: beitreten und die Einladung in einem Schritt verbrauchen. */
 export function inviteAccept(token: string, i: InviteDoc, uid: string): Promise<void> {
-  return commit(token, "Beitreten", [
+  return commit(token, "Joining", [
     {
       transform: { document: doc(`leagues/${i.league}`), fieldTransforms: [{ fieldPath: "members", appendMissingElements: strings([uid]) }] },
       currentDocument: { exists: true },
@@ -423,7 +423,7 @@ export function inviteAccept(token: string, i: InviteDoc, uid: string): Promise<
 export async function accessGet(uid: string, token: string): Promise<{ until: number | null } | null> {
   const res = await call(token, "GET", doc(`access/${uid}`));
   if (res.status === 404) return null;
-  if (!res.ok) return fail(res, "Laden");
+  if (!res.ok) return fail(res, "Loading");
   const f = ((await res.json()) as { fields?: Fields }).fields ?? {};
   return { until: f.until?.timestampValue ? Date.parse(f.until.timestampValue) : null };
 }
@@ -434,7 +434,7 @@ export async function accessGet(uid: string, token: string): Promise<{ until: nu
 export async function originalGet(token: string, id: string): Promise<Uint8Array<ArrayBuffer> | null> {
   const res = await call(token, "GET", doc(`originals/${id}`));
   if (res.status === 404) return null;
-  if (!res.ok) return fail(res, "Herunterladen");
+  if (!res.ok) return fail(res, "Downloading");
   const json = (await res.json()) as { fields?: { b?: { bytesValue?: string } } };
   const bin = atob(json.fields?.b?.bytesValue ?? "");
   const out = new Uint8Array(bin.length);
@@ -446,7 +446,7 @@ export async function originalGet(token: string, id: string): Promise<Uint8Array
 export async function originalExists(token: string, id: string): Promise<boolean> {
   const res = await call(token, "GET", doc(`originals/${id}`), { "mask.fieldPaths": "x" });
   if (res.status === 404) return false;
-  if (!res.ok) return fail(res, "Prüfen");
+  if (!res.ok) return fail(res, "Checking");
   return true;
 }
 
@@ -457,5 +457,5 @@ export async function originalPut(token: string, id: string, data: Uint8Array): 
   const res = await call(token, "PATCH", doc(`originals/${id}`), { "currentDocument.exists": "false" }, {
     fields: { b: { bytesValue: btoa(bin) } },
   });
-  if (!res.ok && res.status !== 409) await fail(res, "Hochladen");
+  if (!res.ok && res.status !== 409) await fail(res, "Uploading");
 }

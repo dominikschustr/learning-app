@@ -55,23 +55,23 @@ const c = (kind: DailyKind, target: number, xp: number, title: string, why: stri
 const POOLS: DailyChallenge[][] = [
   // Wiederholen: Fehler ausbügeln und Gelerntes festigen
   [
-    c("recover", 3, 30, "Hol dir 3 falsch beantwortete Fragen zurück", "An Fehlern lernst du am meisten – beantworte sie jetzt richtig.", "rotate-ccw"),
-    c("recover", 5, 45, "Hol dir 5 falsch beantwortete Fragen zurück", "An Fehlern lernst du am meisten – beantworte sie jetzt richtig.", "rotate-ccw"),
-    c("again", 10, 35, "Beantworte 10 Fragen erneut richtig", "Wiederholen mit Abstand verankert Wissen langfristig.", "brain"),
-    c("cards", 20, 30, "Lerne 20 Karteikarten", "Aktives Abrufen trainiert das Gedächtnis besser als Nachlesen.", "layers"),
+    c("recover", 3, 30, "Win back 3 questions you got wrong", "You learn most from mistakes. Get them right now.", "rotate-ccw"),
+    c("recover", 5, 45, "Win back 5 questions you got wrong", "You learn most from mistakes. Get them right now.", "rotate-ccw"),
+    c("again", 10, 35, "Answer 10 questions correctly again", "Spaced repetition anchors knowledge for the long term.", "brain"),
+    c("cards", 20, 30, "Study 20 flashcards", "Active recall trains your memory better than rereading.", "layers"),
   ],
   // Breite: Neues, Kapitel mischen, Rechnen, Klausurniveau
   [
-    c("new", 10, 30, "Bearbeite 10 Fragen, die du noch nie gesehen hast", "Neuer Stoff vergrößert, was du in der Klausur abdecken kannst.", "sparkles"),
-    c("chapters", 3, 35, "Lerne in 3 verschiedenen Kapiteln", "Themen zu mischen hilft, sie in der Klausur auseinanderzuhalten.", "shuffle"),
-    c("calc", 3, 40, "Löse 3 Rechenaufgaben richtig", "Rechnen lernt man nur durch Rechnen – Formeln lesen reicht nicht.", "calculator"),
-    c("paper", 3, 40, "Bearbeite 3 Klausuraufgaben", "Echte Klausuraufgaben zeigen, wie wirklich gefragt wird.", "file-text"),
+    c("new", 10, 30, "Work on 10 questions you have never seen", "New material widens what you can cover in the exam.", "sparkles"),
+    c("chapters", 3, 35, "Study in 3 different chapters", "Mixing topics helps you tell them apart in the exam.", "shuffle"),
+    c("calc", 3, 40, "Solve 3 calculation questions correctly", "You only learn to calculate by calculating. Reading formulas isn’t enough.", "calculator"),
+    c("paper", 3, 40, "Work on 3 exam questions", "Real exam questions show how things are actually asked.", "file-text"),
   ],
   // Dranbleiben
   [
-    c("goal", 1, 35, "Schaffe dein Tagesziel", "Jeden Tag ein Stück bringt mehr als einmal sehr viel.", "target"),
-    c("chapterTest", 1, 45, "Schließe einen Kapiteltest ab", "Ein Test unter Prüfungsbedingungen zeigt, was wirklich sitzt.", "file-check"),
-    c("xp", 150, 30, "Sammle heute 150 XP", "Konzentrierte Übung zahlt sich aus – jede Antwort zählt.", "trending-up"),
+    c("goal", 1, 35, "Reach your daily goal", "A little every day beats a lot once.", "target"),
+    c("chapterTest", 1, 45, "Complete a chapter test", "A test under exam conditions shows what you really know.", "file-check"),
+    c("xp", 150, 30, "Earn 150 XP today", "Focused practice pays off. Every answer counts.", "trending-up"),
   ],
 ];
 

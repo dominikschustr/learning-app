@@ -1,6 +1,6 @@
 /**
  * Textmarker in Fallbeschreibungen: markierte Stellen je Fall, gespeichert als Zeichenbereiche im angezeigten Text
- * eines Absatzes (nach der Formel-Darstellung, also ohne „_“ und „{…}“). Der markierte Wortlaut wird mitgespeichert,
+ * eines Absatzes (nach der Formel-Darstellung, also ohne „_“ und “{…}”). Der markierte Wortlaut wird mitgespeichert,
  * damit eine Markierung ihre Stelle wiederfindet, wenn sich der Falltext später ändert (sonst verschwindet sie).
  */
 

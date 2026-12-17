@@ -50,7 +50,7 @@ export function Exam({ content }: { content: SubjectContent }) {
   return <Intro key={lecture?.id ?? "all"} content={content} lecture={lecture} />;
 }
 
-const PART_LABEL = { short: "Kurzantwort", mc: "Multiple Choice", tf: "True / False" } as const;
+const PART_LABEL = { short: "Short answer", mc: "Multiple Choice", tf: "True / False" } as const;
 
 /** Hinweis unter der Anzahl je Fragetyp, abgeleitet aus dem Fragenpool. */
 function partHint(t: QuestionType, questions: Question[]): string {
@@ -60,8 +60,8 @@ function partHint(t: QuestionType, questions: Question[]): string {
   }
   if (t === "mc") {
     const mc = questions.filter((q) => q.type === "mc");
-    if (mc.length && mc.every((q) => q.single)) return "genau eine richtig";
-    return mc.some((q) => q.single) ? "eine oder mehrere richtig" : "mehrere richtig möglich";
+    if (mc.length && mc.every((q) => q.single)) return "exactly one correct";
+    return mc.some((q) => q.single) ? "one or more correct" : "several may be correct";
   }
   return "";
 }
@@ -85,12 +85,12 @@ function Intro({ content, lecture }: { content: SubjectContent; lecture?: Lectur
       >
         <ArrowLeft className="size-4" /> {lecture ? lecture.title : subject.name}
       </Link>
-      <p className="eyebrow mt-8">{lecture ? `Kapiteltest · ${lecture.title}` : `Abschlusstest · ${f.name}`}</p>
-      <h1 className="display text-4xl sm:text-5xl mt-2">{lecture ? "Kapiteltest" : `${f.name}-Probelauf`}</h1>
+      <p className="eyebrow mt-8">{lecture ? `Chapter test · ${lecture.title}` : `Final test · ${f.name}`}</p>
+      <h1 className="display text-4xl sm:text-5xl mt-2">{lecture ? "Chapter test" : `${f.name} trial run`}</h1>
       <p className="mt-3 text-muted">
         {lecture
-          ? `${f.minutes} Minuten, kein Feedback bis zur Abgabe. Ab 80 % ist das Kapitel „Gemeistert“.`
-          : `Wie in der Prüfung: ${f.minutes} Minuten, kein Feedback bis zur Abgabe, Fragen aus allen ${subject.lectures.length} Kapiteln.`}
+          ? `${f.minutes} minutes, no feedback until you submit. From 80% the chapter is “Mastered”.`
+          : `Just like the real exam: ${f.minutes} minutes, no feedback until you submit, questions from all ${subject.lectures.length} chapters.`}
       </p>
 
       <div className="mt-8 grid grid-cols-3 gap-3">
@@ -105,14 +105,13 @@ function Intro({ content, lecture }: { content: SubjectContent; lecture?: Lectur
 
       <ul className="mt-6 space-y-2 text-sm text-ink-2">
         <li className="flex gap-2">
-          <Clock className="mt-0.5 size-4 shrink-0 text-muted" /> ca. {Math.round((f.minutes / total) * 10) / 10} Min pro Frage,
-          bei Zeitablauf automatische Abgabe; die Uhr lässt sich jederzeit anhalten
+          <Clock className="mt-0.5 size-4 shrink-0 text-muted" /> about {Math.round((f.minutes / total) * 10) / 10} min per question, submitted automatically when time runs out. You can pause the clock at any time
         </li>
         <li className="flex gap-2">
-          <Flag className="mt-0.5 size-4 shrink-0 text-muted" /> Unsichere Fragen mit der Fahne markieren
+          <Flag className="mt-0.5 size-4 shrink-0 text-muted" /> Flag questions you’re unsure about
         </li>
         <li className="flex gap-2">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-muted" /> Multiple Choice zählt nur bei exakt richtiger Auswahl
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-muted" /> Multiple choice only counts if your selection is exactly right
         </li>
       </ul>
 
@@ -121,9 +120,9 @@ function Intro({ content, lecture }: { content: SubjectContent; lecture?: Lectur
           className="h-12 px-7 text-base"
           onClick={() => startExam(createExam(subject.id, f, questions, Date.now(), lecture?.id))}
         >
-          <Play className="size-4" /> {lecture ? "Kapiteltest starten" : "Abschlusstest starten"}
+          <Play className="size-4" /> {lecture ? "Start chapter test" : "Start final test"}
         </Button>
-        {best > 0 && <Chip>Bestwert {pct(best)}</Chip>}
+        {best > 0 && <Chip>Best score {pct(best)}</Chip>}
       </div>
     </div>
   );
@@ -245,22 +244,22 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
             variant="secondary"
             className="h-9 px-3"
             onClick={() => (paused ? resumeExam() : pauseExam())}
-            aria-label={paused ? "Uhr weiterlaufen lassen" : "Uhr anhalten"}
-            title={paused ? "Weiter" : "Pause"}
+            aria-label={paused ? "Resume the clock" : "Pause the clock"}
+            title={paused ? "Resume" : "Pause"}
           >
             {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-            <span className="max-sm:hidden">{paused ? "Weiter" : "Pause"}</span>
+            <span className="max-sm:hidden">{paused ? "Resume" : "Pause"}</span>
           </Button>
           <span className="hidden text-sm text-muted sm:inline">
-            {answered}/{total} beantwortet
-            {behind > 1.5 && <span className="ml-2 font-semibold text-warn">· {Math.round(behind)} hinter dem Richtwert</span>}
+            {answered}/{total} answered
+            {behind > 1.5 && <span className="ml-2 font-semibold text-warn">· {Math.round(behind)} questions behind schedule</span>}
           </span>
           <div className="ml-auto flex gap-2">
-            <Button variant="secondary" className="h-9 px-3" disabled={paused} onClick={() => setShowNav((s) => !s)} aria-label="Fragenübersicht">
+            <Button variant="secondary" className="h-9 px-3" disabled={paused} onClick={() => setShowNav((s) => !s)} aria-label="Question overview">
               <LayoutGrid className="size-4" /> <span className="whitespace-nowrap tabular-nums">{run ? `${first + 1}–${last + 1}` : exam.current + 1}<span className={cn(run && "max-sm:hidden")}>/{total}</span></span>
             </Button>
             <Button className="h-9 px-4" disabled={paused} onClick={() => setConfirm(true)}>
-              <Send className="size-4" /> Abgeben
+              <Send className="size-4" /> Submit
             </Button>
           </div>
         </div>
@@ -301,8 +300,8 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
               </div>
               ))}
               <p className="mt-2 flex gap-4 text-xs text-muted">
-                <span>■ beantwortet</span>
-                <span className="text-warn">● markiert</span>
+                <span>■ answered</span>
+                <span className="text-warn">● flagged</span>
               </p>
             </motion.div>
           )}
@@ -314,12 +313,12 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
           <span className="grid size-14 place-items-center rounded-full bg-surface-2">
             <Pause className="size-6" />
           </span>
-          <h2 className="display mt-5 text-3xl">Pausiert</h2>
+          <h2 className="display mt-5 text-3xl">Paused</h2>
           <p className="mt-2 text-sm text-muted">
-            Die Uhr steht bei {formatClock(remaining)} Restzeit. Die Fragen sind ausgeblendet, bis es weitergeht.
+            The clock is stopped at {formatClock(remaining)} remaining. Questions are hidden until you continue.
           </p>
           <Button className="mt-6 h-12 px-7 text-base" onClick={resumeExam}>
-            <Play className="size-4" /> Weiter
+            <Play className="size-4" /> Resume
           </Button>
         </div>
       ) : (
@@ -329,9 +328,9 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
         <span className="eyebrow">
           {slots.get(qid)
             ? run
-              ? `${slotLabel({ ...slots.get(qid)!, letter: "" })} · ${fmtPoints(run.ids.reduce((s, id) => s + (slots.get(id)?.points ?? 0), 0))} P.`
-              : `${slotLabel(slots.get(qid)!)} · ${fmtPoints(slots.get(qid)!.points)} P.`
-            : `Frage ${exam.current + 1}`}
+              ? `${slotLabel({ ...slots.get(qid)!, letter: "" })} · ${fmtPoints(run.ids.reduce((s, id) => s + (slots.get(id)?.points ?? 0), 0))} pts`
+              : `${slotLabel(slots.get(qid)!)} · ${fmtPoints(slots.get(qid)!.points)} pts`
+            : `Question ${exam.current + 1}`}
         </span>
         <button
           type="button"
@@ -343,7 +342,7 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
             flagged ? "bg-warn-soft text-warn" : "text-muted hover:bg-surface-2",
           )}
         >
-          <Flag className="size-4" fill={flagged ? "currentColor" : "none"} /> {flagged ? "Markiert" : "Markieren"}
+          <Flag className="size-4" fill={flagged ? "currentColor" : "none"} /> {flagged ? "Flagged" : "Flag"}
         </button>
       </div>
 
@@ -399,15 +398,15 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
 
       <div className="mt-8 flex items-center justify-between">
         <Button variant="secondary" disabled={first === 0} onClick={() => go(first - 1)}>
-          <ArrowLeft className="size-4" /> Zurück
+          <ArrowLeft className="size-4" /> Back
         </Button>
         {last < total - 1 ? (
           <Button onClick={() => go(last + 1)}>
-            Weiter <ArrowRight className="size-4" />
+            Next <ArrowRight className="size-4" />
           </Button>
         ) : (
           <Button onClick={() => setConfirm(true)}>
-            <Send className="size-4" /> Abgeben
+            <Send className="size-4" /> Submit
           </Button>
         )}
       </div>
@@ -419,10 +418,10 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
           type="button"
           className="text-xs text-muted underline-offset-2 hover:underline"
           onClick={() => {
-            if (window.confirm("Simulation abbrechen? Die Antworten gehen verloren.")) discardExam();
+            if (window.confirm("Cancel the exam? Your answers will be lost.")) discardExam();
           }}
         >
-          Simulation abbrechen
+          Cancel exam
         </button>
       </div>
 
@@ -442,23 +441,23 @@ function Running({ content, exam }: { content: SubjectContent; exam: ActiveExam 
               className="card w-full max-w-sm p-6"
               onClick={(e) => e.stopPropagation()}
             >
-              <h2 className="display text-2xl">Abgeben?</h2>
+              <h2 className="display text-2xl">Submit?</h2>
               {answered < total ? (
                 <p className="mt-2 flex gap-2 text-sm text-ink-2">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" />
-                  {total - answered} {total - answered === 1 ? "Frage ist" : "Fragen sind"} noch unbeantwortet.
+                  {total - answered} {total - answered === 1 ? "question is" : "questions are"} still unanswered.
                 </p>
               ) : (
-                <p className="mt-2 text-sm text-ink-2">Alle Fragen beantwortet. Restzeit: {formatClock(remaining)}.</p>
+                <p className="mt-2 text-sm text-ink-2">All questions answered. Time left: {formatClock(remaining)}.</p>
               )}
               {exam.flagged.length > 0 && (
-                <p className="mt-1 text-sm text-muted">{exam.flagged.length} markiert.</p>
+                <p className="mt-1 text-sm text-muted">{exam.flagged.length} flagged.</p>
               )}
               <div className="mt-6 flex justify-end gap-2">
                 <Button variant="ghost" onClick={() => setConfirm(false)}>
-                  Weiter bearbeiten
+                  Keep working
                 </Button>
-                <Button onClick={submit}>Abgeben</Button>
+                <Button onClick={submit}>Submit</Button>
               </div>
             </motion.div>
           </motion.div>
@@ -537,7 +536,7 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
   const groups = [
     { key: "mc", label: "Multiple Choice" },
     { key: "tf", label: "True / False" },
-    { key: "short", label: "Kurzantwort" },
+    { key: "short", label: "Short answer" },
   ] as const;
   const stat = (ids: string[]) => ({
     correct: ids.filter((id) => record.results[id]).length,
@@ -560,34 +559,34 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
           >
             <span>
               <span className="display block text-5xl tabular-nums">{Math.round(sc.score * 100)}</span>
-              <span className="eyebrow">Prozent</span>
+              <span className="eyebrow">percent</span>
             </span>
           </ProgressRing>
         </div>
         <div className="flex flex-col justify-center">
           <p className="eyebrow">
             {lecture
-              ? `Auswertung Kapiteltest · ${lecture.title}`
+              ? `Results: chapter test · ${lecture.title}`
               : paper
-                ? `Auswertung · ${paper.title}`
-                : `Auswertung Abschlusstest · ${subject.examFormat.name}`}
+                ? `Results · ${paper.title}`
+                : `Results: final test · ${subject.examFormat.name}`}
           </p>
           <h1 className="display text-4xl sm:text-5xl mt-1">
-            {paper ? `${fmtPoints(toGrade(sc.score))} von ${GRADE_MAX} Punkten` : `${sc.correct} von ${sc.total} richtig`}
+            {paper ? `${fmtPoints(toGrade(sc.score))} of ${GRADE_MAX} points` : `${sc.correct} of ${sc.total} correct`}
           </h1>
           <div className="mt-2 flex flex-wrap gap-2">
             {/* Punkte des Klausurbogens, zu denen sich die Teile unten addieren – nur wenn sie nicht ohnehin 20 ergeben */}
             {paper && Math.abs(sc.max - GRADE_MAX) > 0.005 && (
-              <Chip>{fmtPoints(sc.earned)} von {fmtPoints(sc.max)} Klausurpunkten</Chip>
+              <Chip>{fmtPoints(sc.earned)} of {fmtPoints(sc.max)} exam points</Chip>
             )}
-            {paper ? <Chip>{sc.correct} von {sc.total} Fragen ganz richtig</Chip> : <Chip>mit Teilpunkten {pct(sc.partialScore)}</Chip>}
-            <Chip>{formatClock(record.durationSec)} Min</Chip>
-            {isBest && exams.length > 1 && <Chip className="border-good/40 text-good">Neuer Bestwert</Chip>}
+            {paper ? <Chip>{sc.correct} of {sc.total} questions fully correct</Chip> : <Chip>with partial credit {pct(sc.partialScore)}</Chip>}
+            <Chip>{formatClock(record.durationSec)} min</Chip>
+            {isBest && exams.length > 1 && <Chip className="border-good/40 text-good">New best score</Chip>}
             {pendingShort.length > 0 &&
               (pendingShort.every((id) => aiUnavailable.includes(id)) ? (
-                <Chip className="border-warn/40 text-warn">Kurzantwort: Selbstbewertung offen ↓</Chip>
+                <Chip className="border-warn/40 text-warn">Short answer: self-assessment open ↓</Chip>
               ) : (
-                <Chip>Kurzantwort wird bewertet …</Chip>
+                <Chip>Grading short answer …</Chip>
               ))}
           </div>
           <div className="mt-5 grid gap-2.5">
@@ -625,18 +624,18 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
       {lecture ? (
         <section className="flex flex-wrap gap-2">
           {sc.score >= 0.8 ? (
-            <Chip className="h-11 border-good/40 px-4 text-sm text-good">Bestanden – Kapitel-Level „Gemeistert“ möglich</Chip>
+            <Chip className="h-11 border-good/40 px-4 text-sm text-good">Passed. Chapter level “Mastered” is within reach</Chip>
           ) : (
-            <Chip className="h-11 px-4 text-sm">Für „Gemeistert“ brauchst du mindestens 80 %</Chip>
+            <Chip className="h-11 px-4 text-sm">You need at least 80% for “Mastered”</Chip>
           )}
-          <ButtonLink href={`${base}/practice?mode=lecture&lecture=${lecture.id}`}>Kapitel weiter üben</ButtonLink>
+          <ButtonLink href={`${base}/practice?mode=lecture&lecture=${lecture.id}`}>Keep practising this chapter</ButtonLink>
           <ButtonLink variant="secondary" href={`${base}/exam?chapter=${lecture.id}`}>
-            Neuer Kapiteltest
+            New chapter test
           </ButtonLink>
         </section>
       ) : (
       <section className="card p-6">
-        <h2 className="display text-2xl">Nach Kapitel</h2>
+        <h2 className="display text-2xl">By chapter</h2>
         <div className="mt-4 grid gap-3">
           {subject.lectures.map((l) => {
             const s = stat(record.questionIds.filter((id) => byId.get(id)?.lecture === l.id));
@@ -654,9 +653,9 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
           })}
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          <ButtonLink href={`${base}/practice?mode=weak`}>Schwächen trainieren</ButtonLink>
+          <ButtonLink href={`${base}/practice?mode=weak`}>Train weak spots</ButtonLink>
           <ButtonLink variant="secondary" href={`${base}/exam`}>
-            {paper ? "Andere Probeklausur" : "Neuer Abschlusstest"}
+            {paper ? "Another mock exam" : "New final test"}
           </ButtonLink>
         </div>
       </section>
@@ -664,10 +663,10 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
 
       <section>
         <div className="mb-3 flex items-end justify-between">
-          <h2 className="display text-2xl">Alle Fragen</h2>
+          <h2 className="display text-2xl">All questions</h2>
           <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-2">
             <input type="checkbox" checked={onlyWrong} onChange={(e) => setOnlyWrong(e.target.checked)} className="accent-[var(--accent)]" />
-            nur falsche
+            Wrong only
           </label>
         </div>
         <div className="space-y-4">
@@ -725,10 +724,10 @@ function TableReview({
   return (
     <div className="card p-4">
       <p className="eyebrow">
-        {slot ? `${slotLabel({ ...slot, letter: "" })} · ${fmtPoints(got)} / ${fmtPoints(max)} P.` : "Zuordnung"}
+        {slot ? `${slotLabel({ ...slot, letter: "" })} · ${fmtPoints(got)} / ${fmtPoints(max)} pts` : "Matching"}
       </p>
       <p className="mb-4 mt-0.5 font-medium">
-        {ids.filter((id) => record.results[id]).length} von {ids.length} richtig zugeordnet
+        {ids.filter((id) => record.results[id]).length} of {ids.length} assigned correctly
       </p>
       <ChoiceTable
         questions={shown}
@@ -781,8 +780,8 @@ function ReviewItem({
         <span className="flex-1">
           <span className="eyebrow block">
             {slot
-              ? `${slotLabel(slot)} · ${r === null ? "–" : fmtPoints(slot.points * questionCredit(record, q.id))} / ${fmtPoints(slot.points)} P.`
-              : `Frage ${index + 1}`}
+              ? `${slotLabel(slot)} · ${r === null ? "–" : fmtPoints(slot.points * questionCredit(record, q.id))} / ${fmtPoints(slot.points)} pts`
+              : `Question ${index + 1}`}
           </span>
           <span className="font-medium">{q.type === "tf" ? q.statement : q.prompt}</span>
           <MarkNote subjectId={record.subjectId} id={q.id} className="mt-2 flex w-fit" />
@@ -804,7 +803,7 @@ function ReviewItem({
               {q.explanation && <FormulaText text={q.explanation} className="mt-4 block text-sm leading-relaxed text-ink-2" />}
               {q.steps.length > 0 && (
                 <details className="mt-4 rounded-2xl border border-line bg-surface p-4" open>
-                  <summary className="cursor-pointer text-sm font-semibold">Lösungsweg</summary>
+                  <summary className="cursor-pointer text-sm font-semibold">Worked solution</summary>
                   <div className="mt-3">
                     <SolutionSteps steps={q.steps} pitfalls={q.pitfalls} />
                   </div>
@@ -815,11 +814,11 @@ function ReviewItem({
           {q.type === "tf" && (
             <>
               <TFView q={q} value={a?.kind === "tf" ? a.value : null} revealed context={context} />
-              {a?.kind !== "tf" || a.value === null ? <p className="mt-3 text-sm text-bad">Nicht beantwortet.</p> : null}
+              {a?.kind !== "tf" || a.value === null ? <p className="mt-3 text-sm text-bad">Not answered.</p> : null}
               {q.explanation && <FormulaText text={q.explanation} className="mt-4 block text-sm leading-relaxed text-ink-2" />}
               {q.steps.length > 0 && (
                 <details className="mt-4 rounded-2xl border border-line bg-surface p-4" open>
-                  <summary className="cursor-pointer text-sm font-semibold">Lösungsweg</summary>
+                  <summary className="cursor-pointer text-sm font-semibold">Worked solution</summary>
                   <div className="mt-3">
                     <SolutionSteps steps={q.steps} pitfalls={q.pitfalls} />
                   </div>
@@ -831,9 +830,9 @@ function ReviewItem({
             <div className="space-y-4">
               {context && <CaseContext c={context} />}
               <div className="rounded-2xl bg-surface-2 p-4 text-sm">
-                <p className="eyebrow mb-1">Deine Antwort</p>
+                <p className="eyebrow mb-1">Your answer</p>
                 <p className="whitespace-pre-wrap">
-                  {(a?.kind === "short" && answerText(q, a.text).trim()) || (q.results.length ? "Kein Rechenweg notiert." : "—")}
+                  {(a?.kind === "short" && answerText(q, a.text).trim()) || (q.results.length ? "No working noted." : "—")}
                 </p>
               </div>
               <ShortResult

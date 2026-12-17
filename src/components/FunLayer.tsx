@@ -13,7 +13,7 @@ const nextDuck = () => 120_000 + Math.random() * 120_000;
 /** Zwischenrufe alle vier bis acht Minuten. */
 const nextRemark = () => 240_000 + Math.random() * 240_000;
 
-const TAB_TITLES = ["🥺 Komm zurück …", "🦆 Die Ente vermisst dich", "👀 Social Media ist nicht klausurrelevant"];
+const TAB_TITLES = ["🥺 Come back …", "🦆 The duck misses you", "👀 Social media won’t be on the exam"];
 
 /** Alles, was der Spaßmodus über die Seite legt: Sprechblase, Enten, Zwischenrufe, Geheimwörter, Tab-Titel. In Klausuren bleibt es ruhig. */
 export function FunLayer() {

@@ -72,10 +72,10 @@ export function reminderFor(push, user, now) {
   const atRisk = user && user.streak > 0 && user.streakDay === previousDay(local.day);
   const body =
     (done === 0
-      ? `Heute noch nichts gelernt – ${goal} Fragen oder Karten sind dein Ziel.`
-      : `${done} von ${goal} geschafft – noch ${left} bis zum Tagesziel.`) +
-    (atRisk ? ` Deine Serie von ${user.streak} ${user.streak === 1 ? "Tag" : "Tagen"} läuft heute ab.` : "");
-  return { day: local.day, title: done === 0 ? "Zeit fürs Tagesziel" : "Tagesziel noch offen", body, tag: "daily-goal" };
+      ? `Nothing studied yet today. Your goal is ${goal} questions or cards.`
+      : `${done} of ${goal} done, ${left} to go to reach your daily goal.`) +
+    (atRisk ? ` Your ${user.streak}-day streak ends today.` : "");
+  return { day: local.day, title: done === 0 ? "Time for your daily goal" : "Daily goal still open", body, tag: "daily-goal" };
 }
 
 /**
@@ -116,17 +116,17 @@ export function activityFor(push, active, now) {
   let title;
   let body;
   if (others.length === 1) {
-    title = `${a.name} lernt gerade`;
+    title = `${a.name} is studying now`;
     body =
       a.goal > 0 && a.today >= a.goal
-        ? `Tagesziel schon geschafft (${a.today} Antworten heute) – zieh mit!`
-        : `Schon ${a.today} ${a.today === 1 ? "Antwort" : "Antworten"} heute – zieh mit!`;
+        ? `Daily goal already reached (${a.today} answers today). Join in!`
+        : `Already ${a.today} ${a.today === 1 ? "answer" : "answers"} today. Join in!`;
   } else {
     title =
       others.length === 2
-        ? `${a.name} und ${b.name} lernen gerade`
-        : `${a.name}, ${b.name} und ${others.length - 2} weitere lernen gerade`;
-    body = "Zieh mit und halte deinen Platz in der Rangliste.";
+        ? `${a.name} and ${b.name} are studying now`
+        : `${a.name}, ${b.name} and ${others.length - 2} more are studying now`;
+    body = "Join in and keep your place on the leaderboard.";
   }
   return { title, body, tag: "activity", url: "leaderboard/" };
 }

@@ -46,7 +46,7 @@ export const SubjectSchema = z.object({
   /** Zusatzzeile auf der Kachel des Multiple-Choice-Sets, z. B. woran die Fragen orientiert sind */
   mcNote: z.string().optional(),
   /** Titel des Bereichs mit Übungsblatt-Aufgaben (Fragen mit `tutorial: true`), z. B. „Übungsblätter“ */
-  tutorialLabel: z.string().min(1).default("Übungsblätter"),
+  tutorialLabel: z.string().min(1).default("Problem sets"),
   /** Zusatzzeile auf der Kachel der Übungsblätter, z. B. woher die Aufgaben stammen */
   tutorialNote: z.string().optional(),
   lectures: z.array(LectureSchema).min(1),

@@ -25,7 +25,7 @@ export function SessionBar({
     <div className="mb-8 flex items-center gap-3">
       <Link
         href={exitHref}
-        aria-label="Beenden"
+        aria-label="Exit"
         className="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
       >
         <X className="size-5" />

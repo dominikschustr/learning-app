@@ -10,9 +10,9 @@ describe("Lernplan", () => {
     expect(daysUntil("2026-11-24", now)).toBe(23);
     expect(daysUntil("2026-10-30", now)).toBe(-2);
     expect(daysUntil("2027-03-29", new Date(2027, 2, 27, 23).getTime())).toBe(2);
-    expect(countdown(0)).toBe("heute");
-    expect(countdown(1)).toBe("morgen");
-    expect(countdown(23)).toBe("in 23 Tagen");
+    expect(countdown(0)).toBe("today");
+    expect(countdown(1)).toBe("tomorrow");
+    expect(countdown(23)).toBe("in 23 days");
   });
 
   it("verteilt die Lernzeit nach Rückstand pro verbleibendem Tag", () => {
@@ -32,8 +32,8 @@ describe("Lernplan", () => {
     const by = Object.fromEntries(upcoming.map((e) => [e.key, e]));
     expect(by.acc.share + by.cf.share).toBeCloseTo(1, 6);
     expect(by.acc.share).toBeCloseTo(45 / (45 + 23), 6); // gleicher Rückstand, halb so viel Zeit
-    expect(by.acc.priority).toBe("hoch");
-    expect(by.mc.priority).toBe("sicher");
+    expect(by.acc.priority).toBe("high");
+    expect(by.mc.priority).toBe("secure");
     expect(by.mc.share).toBe(0);
     expect(by.hr.priority).toBeNull(); // nicht in der App
     expect(by.acc.perDay).toBeCloseTo(0.85 / 23, 6);

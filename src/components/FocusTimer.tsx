@@ -17,7 +17,7 @@ function useTimerHydrated(): boolean {
 }
 
 const clock = (ms: number) => formatClock(Math.ceil(ms / 1000));
-const time = (ms: number) => new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+const time = (ms: number) => new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 /** Fokus-Timer in der Kopfleiste: 60 Minuten starten, pausieren, beenden; meldet das Ende mit Ton und Hinweis. */
 export function FocusTimer() {
@@ -41,9 +41,9 @@ export function FocusTimer() {
     useToasts.getState().push({
       kind: "focus",
       icon: "timer",
-      eyebrow: "Fokus-Timer",
-      title: late ? `${minutes} Minuten Fokus geschafft` : "Geschafft – Zeit für eine Pause!",
-      body: late ? `Die Session endete um ${time(run.endsAt ?? now)} Uhr.` : `${minutes} Minuten konzentriert gelernt. Kurz aufstehen, Wasser trinken.`,
+      eyebrow: "Focus timer",
+      title: late ? `${minutes} minutes of focus done` : "Done. Time for a break!",
+      body: late ? `The session ended at ${time(run.endsAt ?? now)}.` : `${minutes} minutes of focused study. Stand up for a moment and drink some water.`,
     });
     if (!late) {
       chime();
@@ -77,7 +77,7 @@ export function FocusTimer() {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          title={paused ? "Fokus-Timer pausiert" : `Fokus-Timer läuft bis ${time(run.endsAt!)} Uhr`}
+          title={paused ? "Focus timer paused" : `Focus timer running until ${time(run.endsAt!)}`}
           className={cn(
             "inline-flex h-9 items-center gap-1 rounded-md border px-2 text-sm font-bold tabular-nums transition sm:h-8 min-[400px]:px-2.5",
             paused ? "border-line bg-surface-2 text-muted" : "border-accent/40 bg-accent/10 text-accent",
@@ -91,8 +91,8 @@ export function FocusTimer() {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          aria-label="Fokus-Timer"
-          title="Fokus-Timer (60 Minuten)"
+          aria-label="Focus timer"
+          title="Focus timer (60 minutes)"
           className={cn(
             "grid size-9 place-items-center rounded-md text-ink-2 hover:bg-surface-2 sm:size-8",
             weeklyFocus && "max-[399px]:hidden",
@@ -111,7 +111,7 @@ export function FocusTimer() {
             transition={{ duration: 0.14 }}
             className="card fixed inset-x-3 top-[calc(3.75rem+env(safe-area-inset-top))] z-50 p-5 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80"
           >
-            <p className="eyebrow">Fokus-Timer</p>
+            <p className="eyebrow">Focus timer</p>
             {running || paused ? (
               <>
                 <div className="mt-3 flex items-center gap-4">
@@ -119,14 +119,14 @@ export function FocusTimer() {
                   <div className="min-w-0">
                     <p className="display text-4xl tabular-nums">{clock(view.remaining)}</p>
                     <p className="text-sm text-muted">
-                      {paused ? "pausiert" : `bis ${time(run.endsAt!)} Uhr`} · von {view.minutes} Min
+                      {paused ? "paused" : `until ${time(run.endsAt!)}`} · of {view.minutes} min
                     </p>
                   </div>
                 </div>
                 <div className="mt-5 flex gap-2">
                   {paused ? (
                     <Button className="flex-1" onClick={() => useTimer.getState().resume()}>
-                      <Play className="size-4" /> Weiter
+                      <Play className="size-4" /> Resume
                     </Button>
                   ) : (
                     <Button variant="secondary" className="flex-1" onClick={() => useTimer.getState().pause()}>
@@ -136,22 +136,21 @@ export function FocusTimer() {
                   <Button
                     variant="ghost"
                     onClick={() => {
-                      if (window.confirm("Fokus-Session beenden? Sie zählt dann nicht als geschafft.")) {
+                      if (window.confirm("End the focus session? It won’t count as completed.")) {
                         useTimer.getState().stop();
                         setOpen(false);
                       }
                     }}
                   >
-                    <Square className="size-4" /> Beenden
+                    <Square className="size-4" /> End
                   </Button>
                 </div>
               </>
             ) : (
               <>
-                <h2 className="display mt-1 text-2xl">{TIMER_MIN} Minuten Fokus</h2>
+                <h2 className="display mt-1 text-2xl">{TIMER_MIN} minutes of focus</h2>
                 <p className="mt-1 text-sm text-muted">
-                  Handy weg, ein Thema, keine Ablenkung. Der Timer läuft auch weiter, wenn du die Seite wechselst oder die App
-                  schließt – am Ende gibt es ein Signal.
+                  Phone away, one topic, no distractions. The timer keeps running when you switch pages or close the app, and a signal tells you when it’s over.
                 </p>
                 <Button
                   className="mt-4 w-full"
@@ -160,13 +159,13 @@ export function FocusTimer() {
                     setOpen(false);
                   }}
                 >
-                  <Play className="size-4" /> {TIMER_MIN}-Minuten-Session starten
+                  <Play className="size-4" /> Start {TIMER_MIN}-minute session
                 </Button>
               </>
             )}
             {todayDone > 0 && (
               <p className="mt-3 text-center text-xs text-muted">
-                Heute {todayDone === 1 ? "eine Session" : `${todayDone} Sessions`} geschafft
+                Today {todayDone === 1 ? "one session" : `${todayDone} sessions`} completed
               </p>
             )}
           </motion.div>

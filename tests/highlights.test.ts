@@ -33,7 +33,7 @@ describe("Markierte Fragen der Lerngruppe", () => {
     };
     const idx = markIndex(docs, "me", marks);
     expect(idx.get("q:acc:2")?.map((h) => [h.name, h.me])).toEqual([
-      ["Du", true],
+      ["You", true],
       ["Ben", false],
     ]);
     // schon geteilt → nicht doppelt
@@ -54,11 +54,11 @@ describe("Markierte Fragen der Lerngruppe", () => {
 
   it("formuliert, wer markiert hat", () => {
     const h = (name: string, me = false) => ({ uid: name, name, me });
-    expect(whoSentence([h("Adrian")])).toBe("Adrian hat diese Frage markiert");
-    expect(whoSentence([h("Ich", true)])).toBe("Du hast diese Frage markiert");
-    expect(whoSentence([h("Ich", true), h("Lisa")])).toBe("Du und Lisa haben diese Frage markiert");
-    expect(whoText([h("A"), h("B"), h("C")])).toBe("A, B und C");
-    expect(whoText([h("A"), h("B"), h("C"), h("D")])).toBe("A, B und 2 weitere");
+    expect(whoSentence([h("Adrian")])).toBe("Adrian marked this question");
+    expect(whoSentence([h("Ich", true)])).toBe("You marked this question");
+    expect(whoSentence([h("Ich", true), h("Lisa")])).toBe("You and Lisa marked this question");
+    expect(whoText([h("A"), h("B"), h("C")])).toBe("A, B and C");
+    expect(whoText([h("A"), h("B"), h("C"), h("D")])).toBe("A, B and 2 more");
     expect(whoSentence([])).toBe("");
   });
 });

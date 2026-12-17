@@ -49,7 +49,7 @@ const subject = {
   description: "",
   draft: true,
   lectures: [{ id: "l01", title: "L01 · Erste Vorlesung" }],
-  examFormat: { name: "Klausur", minutes: 60, short: 1, mc: 10, tf: 5 },
+  examFormat: { name: "Exam", minutes: 60, short: 1, mc: 10, tf: 5 },
 };
 
 for (const sub of ["questions", "cards", "texts", "sources"]) fs.mkdirSync(path.join(dir, sub), { recursive: true });

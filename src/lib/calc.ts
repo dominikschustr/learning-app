@@ -85,8 +85,8 @@ export function checkResult(r: CalcResult, raw: string): boolean {
 
 /** Zahl für die Anzeige, deutsch formatiert: Prozent mit zwei, sonst bis zu vier Nachkommastellen (wie in der Klausur). */
 export function fmtResult(r: CalcResult): string {
-  const n = r.value.toLocaleString("de-DE", { maximumFractionDigits: r.unit === "%" ? 2 : 4 });
-  return r.unit === "%" ? `${n} %` : r.unit ? `${n} ${r.unit}` : n;
+  const n = r.value.toLocaleString("en-GB", { maximumFractionDigits: r.unit === "%" ? 2 : 4 });
+  return r.unit === "%" ? `${n}%` : r.unit ? `${n} ${r.unit}` : n;
 }
 
 export function isCalc(q: ShortQuestion): boolean {
@@ -105,10 +105,10 @@ export function gradeCalc(q: ShortQuestion, text: string): ShortGrade {
     missed: q.results.filter((_, i) => !ok[i]).map((r) => r.label),
     feedback:
       right === q.results.length
-        ? "Alle Ergebnisse stimmen."
+        ? "All results are correct."
         : right
-          ? `${right} von ${q.results.length} Ergebnissen stimmen.`
-          : "Noch kein Ergebnis richtig – vergleiche mit dem Lösungsweg.",
+          ? `${right} of ${q.results.length} results are correct.`
+          : "No correct result yet. Compare with the worked solution.",
     source: "auto",
   };
 }

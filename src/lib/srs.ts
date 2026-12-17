@@ -47,9 +47,9 @@ export function nextBox(prev: ItemState | undefined, grade: Grade): number {
 /** Wartezeit bis zur nächsten Wiederholung, kurz: „10 Min“, „1 Tag“, „3 Tage“. */
 export function intervalLabel(box: number): string {
   const ms = BOX_INTERVALS[box];
-  if (ms < DAY) return `${Math.round(ms / MINUTE)} Min`;
+  if (ms < DAY) return `${Math.round(ms / MINUTE)} min`;
   const d = Math.round(ms / DAY);
-  return d === 1 ? "1 Tag" : `${d} Tage`;
+  return d === 1 ? "1 day" : `${d} days`;
 }
 
 export function review(prev: ItemState | undefined, correct: boolean, now: number, grade?: Grade): ItemState {

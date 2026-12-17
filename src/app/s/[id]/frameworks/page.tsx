@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { FrameworkOverview } from "@/components/FrameworkOverview";
 import { getAllContent, getFrameworks, getSubjectContent } from "@/lib/content";
 
-export const metadata = { title: "Framework-Übersicht" };
+export const metadata = { title: "Framework overview" };
 
 export function generateStaticParams() {
   return getAllContent()

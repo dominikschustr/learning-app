@@ -42,9 +42,9 @@ export function highlightIndex(docs: HighlightDoc[], myUid: string | undefined):
   const hit = indexCache.get(docs);
   if (hit && hit.uid === myUid) return hit.idx;
   const idx = new Map<string, Highlighter[]>();
-  const sorted = [...docs].sort((a, b) => (a.uid === myUid ? -1 : b.uid === myUid ? 1 : a.name.localeCompare(b.name, "de")));
+  const sorted = [...docs].sort((a, b) => (a.uid === myUid ? -1 : b.uid === myUid ? 1 : a.name.localeCompare(b.name, "en")));
   for (const d of sorted) {
-    const who = { uid: d.uid, name: d.name || "Jemand", me: d.uid === myUid };
+    const who = { uid: d.uid, name: d.name || "Someone", me: d.uid === myUid };
     for (const key of new Set(d.items)) {
       const list = idx.get(key);
       if (list) list.push(who);
@@ -70,7 +70,7 @@ export function markIndex(
   let idx = base;
   if (local.length) {
     idx = new Map(base);
-    const me: Highlighter = { uid: myUid ?? "me", name: "Du", me: true };
+    const me: Highlighter = { uid: myUid ?? "me", name: "You", me: true };
     for (const k of local) idx.set(k, [me, ...(base.get(k) ?? [])]);
   }
   withLocalCache.set(marks, { base, idx });
@@ -128,24 +128,23 @@ export function splitMarks(byId: Map<string, Highlighter[]>): {
 export function highlightersOf(byId: Map<string, Highlighter[]>, ids: Iterable<string>): Highlighter[] {
   const out = new Map<string, Highlighter>();
   for (const id of ids) for (const h of byId.get(id) ?? []) out.set(h.uid, h);
-  return [...out.values()].sort((a, b) => (a.me ? -1 : b.me ? 1 : a.name.localeCompare(b.name, "de")));
+  return [...out.values()].sort((a, b) => (a.me ? -1 : b.me ? 1 : a.name.localeCompare(b.name, "en")));
 }
 
 /** „Du“, „Lisa“, „Du und Lisa“, „Lisa, Ben und 2 weitere“ */
 export function whoText(list: Highlighter[], max = 2): string {
-  const names = list.map((h) => (h.me ? "Du" : h.name));
+  const names = list.map((h) => (h.me ? "You" : h.name));
   if (names.length <= max + 1) {
-    return names.length > 1 ? `${names.slice(0, -1).join(", ")} und ${names.at(-1)}` : (names[0] ?? "");
+    return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? "");
   }
   const rest = names.length - max;
-  return `${names.slice(0, max).join(", ")} und ${rest} weitere`;
+  return `${names.slice(0, max).join(", ")} and ${rest} more`;
 }
 
 /** Ganzer Satz für die Anzeige über der Frage. */
-export function whoSentence(list: Highlighter[], noun = "diese Frage"): string {
+export function whoSentence(list: Highlighter[], noun = "this question"): string {
   if (!list.length) return "";
-  const verb = list.length === 1 ? (list[0].me ? "hast" : "hat") : "haben";
-  return `${whoText(list)} ${verb} ${noun} markiert`;
+  return `${whoText(list)} marked ${noun}`;
 }
 
 function setMine(uid: string, name: string, keys: string[], on: boolean) {
@@ -188,8 +187,8 @@ export async function toggleQuestionMark(key: string): Promise<void> {
     if (local) useApp.getState().toggleMark(key);
     useToasts.getState().push({
       kind: "info",
-      eyebrow: "Markieren",
-      title: on ? "Markieren hat nicht geklappt" : "Zurücknehmen hat nicht geklappt",
+      eyebrow: "Marking",
+      title: on ? "Marking didn’t work" : "Undoing didn’t work",
       body: (e as Error).message,
       icon: "bookmark",
     });

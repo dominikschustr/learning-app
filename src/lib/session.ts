@@ -6,9 +6,9 @@ export type TaskType = "mc" | "tf" | "calc" | "text";
 /** Einzahl und Mehrzahl, in der Reihenfolge der Anzeige. */
 export const TASK_TYPE: Record<TaskType, [string, string]> = {
   mc: ["Multiple Choice", "Multiple Choice"],
-  tf: ["Wahr/Falsch", "Wahr/Falsch"],
-  calc: ["Rechenaufgabe", "Rechenaufgaben"],
-  text: ["Textaufgabe", "Textaufgaben"],
+  tf: ["True/False", "True/False"],
+  calc: ["Calculation", "Calculations"],
+  text: ["Written question", "Written questions"],
 };
 
 export const taskType = (q: Question): TaskType =>

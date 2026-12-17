@@ -31,14 +31,14 @@ import {
 import type { Question, QuestionType, Subject } from "@/lib/schema";
 import { useApp, useHydrated } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
-import { alpha, cn } from "@/lib/utils";
+import { alpha, cn, count } from "@/lib/utils";
 import { FormulaText } from "./FormulaText";
 import { Bar, ButtonLink, Chip, Skeleton } from "./ui";
 
 /** Höchstzahl an Fragen in einem „Gezielt üben“-Link */
 const PICK_MAX = 25;
 
-const pct = (x: number) => `${Math.round(x * 100)} %`;
+const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 function questionText(q: Question | undefined): string {
   if (!q) return "";
@@ -82,20 +82,20 @@ export function Insights({ subject, questions }: { subject: Subject; questions: 
       </Link>
 
       <header>
-        <p className="eyebrow">Fehleranalyse · {subject.short}</p>
-        <h1 className="display mt-2 text-3xl sm:text-5xl">Deine Fehlermuster</h1>
+        <p className="eyebrow">Mistake analysis · {subject.short}</p>
+        <h1 className="display mt-2 text-3xl sm:text-5xl">Your mistake patterns</h1>
         <p className="mt-3 max-w-2xl text-muted">
-          Nicht nur wie viel falsch ist, sondern wo, wie und wann. Klick auf ein Muster, um genau diese Fragen zu üben.
+          Not just how much goes wrong, but where, how and when. Click a pattern to practise exactly those questions.
         </p>
         <Headline data={data} />
       </header>
 
       {empty ? (
         <div className="card p-6 text-center sm:p-10">
-          <p className="display text-2xl">Noch keine Antworten</p>
-          <p className="mx-auto mt-2 max-w-md text-muted">Beantworte ein paar Fragen – dann zeigt die App hier, wo deine Fehler herkommen.</p>
+          <p className="display text-2xl">No answers yet</p>
+          <p className="mx-auto mt-2 max-w-md text-muted">Answer a few questions and the app will show you here where your mistakes come from.</p>
           <ButtonLink className="mt-5" href={`${base}/practice?mode=smart`}>
-            Empfohlene Session
+            Recommended session
           </ButtonLink>
         </div>
       ) : (
@@ -109,9 +109,8 @@ export function Insights({ subject, questions }: { subject: Subject; questions: 
           <Sticky {...ctx} />
           <Timing {...ctx} />
           <p className="text-xs text-muted">
-            Grundlage: alle Antworten im Lernstand und alle Klausuren und Tests. Details wie gewählte Optionen, eingetippte
-            Werte und Antwortzeiten beim Üben werden erst seit{" "}
-            {data.since ? new Date(data.since).toLocaleDateString("de-DE") : "jetzt"} erfasst ({data.logged} Versuche).
+            Based on all answers in your progress and all exams and tests. Details such as selected options, typed values and answer times in practice have only been recorded since{" "}
+            {data.since ? new Date(data.since).toLocaleDateString("en-GB") : "today"} ({data.logged} attempts).
           </p>
         </>
       )}
@@ -130,18 +129,18 @@ function Headline({ data }: { data: Data }) {
   const delta = week.n >= MIN_SAMPLE && prevWeek.n >= MIN_SAMPLE ? week.rate - prevWeek.rate : null;
   return (
     <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-      <Stat label="Antworten insgesamt" value={total.n.toLocaleString("de-DE")} />
-      <Stat label="Davon falsch" value={total.n ? pct(total.rate) : "–"} />
+      <Stat label="Answers in total" value={total.n.toLocaleString("en-GB")} />
+      <Stat label="Of these wrong" value={total.n ? pct(total.rate) : "–"} />
       <Stat
-        label="Fehlerquote letzte 7 Tage"
+        label="Error rate, last 7 days"
         value={week.n ? pct(week.rate) : "–"}
         note={
           delta === null ? (
-            week.n ? `${week.n} Antworten` : "keine Antworten"
+            week.n ? count(week.n, "answer") : "no answers"
           ) : (
             <span className={cn("inline-flex items-center gap-1", delta <= 0 ? "text-good" : "text-bad")}>
               {delta <= 0 ? <ArrowDownRight className="size-3.5" /> : <ArrowUpRight className="size-3.5" />}
-              {Math.abs(Math.round(delta * 100))} Punkte {delta <= 0 ? "besser" : "schlechter"} als die Woche davor
+              {Math.abs(Math.round(delta * 100))} points {delta <= 0 ? "better" : "worse"} than the week before
             </span>
           )
         }
@@ -195,7 +194,7 @@ function QuestionLine({ q, className }: { q: Question | undefined; className?: s
 function Patterns({ data, base }: Ctx) {
   const list = data.patterns.slice(0, 5);
   return (
-    <Section icon={Lightbulb} title="Was dir die meisten Punkte kostet" sub="Die auffälligsten Muster in deinen Fehlern, das stärkste zuerst.">
+    <Section icon={Lightbulb} title="What costs you the most points" sub="The most striking patterns in your mistakes, strongest first.">
       {list.length ? (
         <ol className="grid gap-3">
           {list.map((p, i) => (
@@ -207,18 +206,18 @@ function Patterns({ data, base }: Ctx) {
               </div>
               {p.ids?.length ? (
                 <ButtonLink variant="secondary" className="shrink-0" href={pickHref(base, p.ids)}>
-                  {Math.min(p.ids.length, PICK_MAX)} Fragen üben <ArrowRight className="size-4" />
+                  {Math.min(p.ids.length, PICK_MAX)} Practise questions <ArrowRight className="size-4" />
                 </ButtonLink>
               ) : p.lecture ? (
                 <ButtonLink variant="secondary" className="shrink-0" href={`${base}/practice?mode=lecture&lecture=${p.lecture}`}>
-                  Kapitel üben <ArrowRight className="size-4" />
+                  Practise chapter <ArrowRight className="size-4" />
                 </ButtonLink>
               ) : null}
             </li>
           ))}
         </ol>
       ) : (
-        <Empty>Noch kein deutliches Muster – entweder läuft es gut, oder es gibt noch zu wenige Antworten. Übe weiter, die Auswertung wird mit jeder Antwort genauer.</Empty>
+        <Empty>No clear pattern yet. Either things are going well, or there aren’t enough answers. Keep practising, the analysis gets sharper with every answer.</Empty>
       )}
     </Section>
   );
@@ -237,14 +236,14 @@ function ErrorMap({ data, base, subject }: Ctx) {
   return (
     <Section
       icon={Grid3x3}
-      title="Fehlerlandkarte"
-      sub="Anteil falscher Antworten je Kapitel und Fragetyp – je kräftiger, desto mehr Fehler. Klick auf ein Feld übt die Fragen, die du dort schon falsch hattest."
+      title="Mistake map"
+      sub="Share of wrong answers by chapter and question type. The stronger the colour, the more mistakes. Click a field to practise the questions you got wrong there."
     >
       <div className="card overflow-x-auto p-3 sm:p-5">
         <table className="w-full border-separate border-spacing-[2px] text-sm">
           <thead>
             <tr>
-              <th className="text-left text-xs font-semibold text-muted">Kapitel</th>
+              <th className="text-left text-xs font-semibold text-muted">Chapter</th>
               {types.map((t) => (
                 <th key={t} className="px-2 text-center text-xs font-semibold text-muted">
                   {TYPE_LABEL[t]}
@@ -264,11 +263,11 @@ function ErrorMap({ data, base, subject }: Ctx) {
                     const c = cell(l.id, t);
                     if (!c) return <td key={t} className="rounded-lg bg-surface-2/60" />;
                     const thin = c.n < MIN_SAMPLE;
-                    const tip = `${l.title} · ${TYPE_LABEL[t]}: ${c.wrong} von ${c.n} Antworten falsch (${pct(c.rate)})`;
+                    const tip = `${l.title} · ${TYPE_LABEL[t]}: ${c.wrong} of ${c.n} answers wrong (${pct(c.rate)})`;
                     const body = (
                       <span className="flex h-12 flex-col items-center justify-center rounded-lg tabular-nums">
                         <span className="font-semibold">{pct(c.rate)}</span>
-                        <span className="text-[11px] text-muted">{c.n} Antw.</span>
+                        <span className="text-[11px] text-muted">{c.n} ans.</span>
                       </span>
                     );
                     return (
@@ -276,7 +275,7 @@ function ErrorMap({ data, base, subject }: Ctx) {
                         key={t}
                         className="min-w-20 rounded-lg p-0 transition hover:ring-2 hover:ring-ink/20"
                         style={{ background: thin ? "var(--surface-2)" : alpha(subject.color, 0.06 + c.rate * 0.6) }}
-                        title={thin ? `${tip} – noch wenige Antworten` : tip}
+                        title={thin ? `${tip}, still few answers` : tip}
                       >
                         {c.ids.length ? (
                           <Link href={pickHref(base, c.ids)} className="block" aria-label={tip}>
@@ -293,7 +292,7 @@ function ErrorMap({ data, base, subject }: Ctx) {
             })}
           </tbody>
         </table>
-        <p className="mt-3 text-xs text-muted">Grau: weniger als {MIN_SAMPLE} Antworten, noch nicht aussagekräftig.</p>
+        <p className="mt-3 text-xs text-muted">Grey: fewer than {MIN_SAMPLE} answers, not meaningful yet.</p>
       </div>
 
       {dims.length > 0 && (
@@ -317,11 +316,11 @@ function RateBars({ rows, color }: { rows: (Rate & { label: string })[]; color: 
       {rows.map((r) => {
         const thin = r.n < MIN_SAMPLE;
         return (
-          <li key={r.label} title={`${r.wrong} von ${r.n} Antworten falsch`}>
+          <li key={r.label} title={`${r.wrong} of ${r.n} answers wrong`}>
             <div className="flex items-baseline justify-between gap-3 text-sm">
               <span className={cn(thin && "text-muted")}>{r.label}</span>
               <span className="tabular-nums text-ink-2">
-                {thin ? <span className="text-xs text-muted">{r.n} Antw. – zu wenige</span> : `${pct(r.rate)} falsch`}
+                {thin ? <span className="text-xs text-muted">{r.n} ans., too few</span> : `${pct(r.rate)} wrong`}
               </span>
             </div>
             <Bar className="mt-1" value={thin ? 0 : r.rate / max} color={color} />
@@ -349,18 +348,18 @@ function MultipleChoice({ data, byId, base }: Ctx) {
   return (
     <Section
       icon={CheckSquare}
-      title="Multiple Choice: welche falschen Optionen dich locken"
-      sub="Wählst du dieselbe falsche Option mehrmals, steckt meist ein Missverständnis dahinter. Die Begründung zeigt, wo der Denkfehler liegt."
+      title="Multiple choice: which wrong options tempt you"
+      sub="If you pick the same wrong option several times, there is usually a misconception behind it. The explanation shows where the error in reasoning lies."
     >
       {multiWrong >= 3 && (
         <div className="card mb-3 p-4">
-          <p className="text-sm font-semibold">Falsche „Select all“-Antworten ({multiWrong})</p>
+          <p className="text-sm font-semibold">Wrong “select all” answers ({multiWrong})</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             {(
               [
-                ["Zu viel angekreuzt", over, "eine falsche Option zusätzlich"],
-                ["Zu wenig angekreuzt", under, "eine richtige Option fehlte"],
-                ["Beides", both, "falsche dabei und richtige fehlte"],
+                ["Ticked too many", over, "one wrong option too many"],
+                ["Ticked too few", under, "a correct option was missing"],
+                ["Both", both, "wrong ones included and correct ones missing"],
               ] as const
             ).map(([label, n, hint]) => (
               <div key={label} className="rounded-xl bg-surface-2 p-3" title={hint}>
@@ -381,7 +380,7 @@ function MultipleChoice({ data, byId, base }: Ctx) {
                 {options.map((d) => (
                   <li key={d.option} className="flex items-start gap-3 text-sm">
                     <div className="min-w-0 flex-1">
-                      <span className="text-muted">Du wählst: </span>
+                      <span className="text-muted">You pick: </span>
                       <FormulaText text={d.text} className="font-semibold text-bad" />
                       {d.why && (
                         <p className="mt-0.5 text-ink-2">
@@ -390,19 +389,19 @@ function MultipleChoice({ data, byId, base }: Ctx) {
                       )}
                     </div>
                     <Chip className={cn("shrink-0", d.count >= 2 && "border-bad/40 text-bad")}>
-                      {d.count}× von {d.attempts}
+                      {d.count}× in {d.attempts}
                     </Chip>
                   </li>
                 ))}
               </ul>
               <Link href={pickHref(base, [qid])} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                Nochmal üben <ArrowRight className="size-3.5" />
+                Practise again <ArrowRight className="size-3.5" />
               </Link>
             </li>
           ))}
         </ul>
       ) : (
-        <Empty>Noch keine falsch gewählten Optionen erfasst. Die App merkt sich ab jetzt beim Üben, welche Option du gewählt hast; Klausuren und Tests zählen schon.</Empty>
+        <Empty>No wrongly selected options recorded yet. From now on the app remembers which option you picked while practising. Exams and tests already count.</Empty>
       )}
     </Section>
   );
@@ -420,13 +419,13 @@ function CalcErrors({ data, byId, base }: Ctx) {
   return (
     <Section
       icon={Calculator}
-      title="Rechenaufgaben: welche Art Fehler"
-      sub="Jedes falsche Ergebnis wird mit der Lösung verglichen: Vorzeichen, Prozent statt Dezimalzahl, Tausender, Rundung – oder ein Zwischenergebnis aus dem Lösungsweg."
+      title="Calculations: what kind of mistake"
+      sub="Every wrong result is compared with the solution: sign, percent instead of decimal, thousands, rounding, or an intermediate result from the worked solution."
     >
       {total ? (
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <div className="card p-4">
-            <p className="text-sm font-semibold">{total} falsche Ergebnisse</p>
+            <p className="text-sm font-semibold">{total} wrong results</p>
             <ul className="mt-3 space-y-3">
               {byKind.map((k) => (
                 <li key={k.kind}>
@@ -441,7 +440,7 @@ function CalcErrors({ data, byId, base }: Ctx) {
             </ul>
           </div>
           <div className="card p-4">
-            <p className="text-sm font-semibold">Zuletzt</p>
+            <p className="text-sm font-semibold">Most recent</p>
             <ul className="mt-2 divide-y divide-line/70">
               {recent.map((e, i) => (
                 <li key={`${e.qid}-${e.label}-${i}`} className="py-2.5">
@@ -454,7 +453,7 @@ function CalcErrors({ data, byId, base }: Ctx) {
                     </p>
                     <p className="mt-0.5 text-xs text-muted">
                       {CALC_KIND_LABEL[e.kind]}
-                      {e.step ? ` · „${e.step}“` : ""}
+                      {e.step ? ` · “${e.step}”` : ""}
                     </p>
                   </Link>
                 </li>
@@ -463,7 +462,7 @@ function CalcErrors({ data, byId, base }: Ctx) {
           </div>
         </div>
       ) : (
-        <Empty>Noch keine falschen Rechenergebnisse erfasst. Die App merkt sich ab jetzt deine eingetippten Werte; Klausuren und Tests zählen schon.</Empty>
+        <Empty>No wrong calculation results recorded yet. From now on the app remembers the values you type. Exams and tests already count.</Empty>
       )}
     </Section>
   );
@@ -478,20 +477,20 @@ function ShortAnswers({ data, byId, base }: Ctx) {
   return (
     <Section
       icon={ListChecks}
-      title="Kurzantworten: welche Kernpunkte fehlen"
-      sub="Aus der KI- oder Selbstbewertung: welche Kernpunkte du am häufigsten auslässt und bei welcher Aufgabenart du die wenigsten Punkte holst."
+      title="Short answers: which key points are missing"
+      sub="From AI grading or self-assessment: which key points you leave out most often and which task type earns you the fewest points."
     >
       {points.length || byVerb.length ? (
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <div className="card p-4">
-            <p className="text-sm font-semibold">Erreichte Kernpunkte nach Aufgabenart</p>
+            <p className="text-sm font-semibold">Key points covered by task type</p>
             <ul className="mt-3 space-y-2.5">
               {byVerb.map((v) => (
                 <li key={v.verb}>
                   <div className="flex items-baseline justify-between gap-3 text-sm">
                     <span>{v.verb}</span>
                     <span className="tabular-nums text-ink-2">
-                      Ø {Math.round(v.avg)} % <span className="text-xs text-muted">· {v.n}×</span>
+                      Ø {Math.round(v.avg)}% <span className="text-xs text-muted">· {v.n}×</span>
                     </span>
                   </div>
                   <Bar className="mt-1" value={v.avg / 100} color="var(--ink-2)" />
@@ -500,7 +499,7 @@ function ShortAnswers({ data, byId, base }: Ctx) {
             </ul>
           </div>
           <div className="card p-4">
-            <p className="text-sm font-semibold">Am häufigsten vergessen</p>
+            <p className="text-sm font-semibold">Most often forgotten</p>
             <ul className="mt-2 divide-y divide-line/70">
               {points.slice(0, 6).map((p) => (
                 <li key={`${p.qid}-${p.point}`} className="py-2.5">
@@ -519,7 +518,7 @@ function ShortAnswers({ data, byId, base }: Ctx) {
           </div>
         </div>
       ) : (
-        <Empty>Noch keine bewerteten Kurzantworten erfasst.</Empty>
+        <Empty>No graded short answers recorded yet.</Empty>
       )}
     </Section>
   );
@@ -534,17 +533,17 @@ function TrueFalse({ data, byId, base }: Ctx) {
   return (
     <Section
       icon={ToggleLeft}
-      title="Wahr/Falsch: deine Tendenz"
-      sub="Fällst du eher auf falsche Aussagen herein, oder verwirfst du wahre? Beides lässt sich gezielt abtrainieren."
+      title="True/false: your tendency"
+      sub="Do you tend to fall for false statements, or do you reject true ones? You can train yourself out of both."
     >
       {n ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="card p-4">
-            <TfRow label="Falsche Aussagen für wahr gehalten" r={falseStatements} />
-            <TfRow label="Wahre Aussagen für falsch gehalten" r={trueStatements} />
+            <TfRow label="False statements taken for true" r={falseStatements} />
+            <TfRow label="True statements taken for false" r={trueStatements} />
           </div>
           <div className="card p-4">
-            <p className="text-sm font-semibold">Fallen, auf die du hereinfällst</p>
+            <p className="text-sm font-semibold">Traps you fall for</p>
             {traps.length ? (
               <ul className="mt-2 divide-y divide-line/70">
                 {traps.slice(0, 4).map((t) => (
@@ -557,12 +556,12 @@ function TrueFalse({ data, byId, base }: Ctx) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm text-muted">Keine – falsche Aussagen erkennst du bisher zuverlässig.</p>
+              <p className="mt-2 text-sm text-muted">None. So far you spot false statements reliably.</p>
             )}
           </div>
         </div>
       ) : (
-        <Empty>Noch keine Wahr/Falsch-Antworten erfasst. Die App merkt sich ab jetzt deine Antworten (auch im Blitz).</Empty>
+        <Empty>No true/false answers recorded yet. From now on the app remembers your answers (in blitz rounds too).</Empty>
       )}
     </Section>
   );
@@ -596,7 +595,7 @@ function Sticky({ data, byId, base }: Ctx) {
             <p className="mt-0.5 text-xs text-muted">{hint}</p>
           </div>
           <ButtonLink variant="secondary" className="h-9 shrink-0 px-4" href={pickHref(base, rows.map((r) => r.qid))}>
-            Üben
+            Practise
           </ButtonLink>
         </div>
         <ul className="mt-2 divide-y divide-line/70">
@@ -610,10 +609,10 @@ function Sticky({ data, byId, base }: Ctx) {
       </div>
     );
   return (
-    <Section icon={Repeat} title="Dauerbrenner und Rückfälle" sub="Fragen, die immer wieder danebengehen – hier hilft Verstehen mehr als Wiederholen.">
+    <Section icon={Repeat} title="Repeat offenders and relapses" sub="Questions that keep going wrong. Understanding helps more than repetition here.">
       <div className="grid gap-3 lg:grid-cols-2">
-        {list("Dauerbrenner", "mindestens dreimal falsch beantwortet", leeches, (r) => `${r.wrong}× falsch`)}
-        {list("Rückfälle", "schon mehrmals gekonnt, zuletzt falsch", relapses, (r) => `${r.correct}× richtig, dann falsch`)}
+        {list("Repeat offenders", "answered wrong at least three times", leeches, (r) => `${r.wrong}× wrong`)}
+        {list("Relapses", "known several times, last answered wrong", relapses, (r) => `${r.correct}× correct, then wrong`)}
       </div>
     </Section>
   );
@@ -627,34 +626,34 @@ function Timing({ data, subject }: Ctx) {
   return (
     <Section
       icon={Clock}
-      title="Wann Fehler passieren"
-      sub="Fehlerquote nach Dauer der Lernsession, Tageszeit, Antworttempo und Klausurphase."
+      title="When mistakes happen"
+      sub="Error rate by length of the study session, time of day, answer speed and phase of the exam."
     >
       {any ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="card p-4">
-            <p className="text-sm font-semibold">Nach Minuten in der Session</p>
+            <p className="text-sm font-semibold">By minutes into the session</p>
             <RateBars rows={fatigue.filter((b) => b.n > 0)} color={subject.color} />
           </div>
           <div className="card p-4">
-            <p className="text-sm font-semibold">Nach Tageszeit</p>
+            <p className="text-sm font-semibold">By time of day</p>
             <RateBars rows={daytime.filter((b) => b.n > 0)} color={subject.color} />
           </div>
           <Compare
-            title="Antworttempo (Multiple Choice, Wahr/Falsch)"
-            a={{ label: "Schneller als üblich", ...fast }}
-            b={{ label: "Normales Tempo", ...normal }}
+            title="Answer speed (multiple choice, true/false)"
+            a={{ label: "Faster than usual", ...fast }}
+            b={{ label: "Normal speed", ...normal }}
             color={subject.color}
           />
           <Compare
-            title="Klausuren und Tests"
-            a={{ label: "Letztes Fünftel der Zeit", ...examEnd }}
-            b={{ label: "Davor", ...examRest }}
+            title="Exams and tests"
+            a={{ label: "Last fifth of the time", ...examEnd }}
+            b={{ label: "Before that", ...examRest }}
             color={subject.color}
           />
         </div>
       ) : (
-        <Empty>Noch keine Zeitdaten. Die App misst ab jetzt beim Üben, wann und wie schnell du antwortest.</Empty>
+        <Empty>No timing data yet. From now on the app measures when and how fast you answer while practising.</Empty>
       )}
     </Section>
   );
@@ -668,7 +667,7 @@ function Compare({ title, a, b, color }: { title: string; a: Bucket; b: Bucket; 
         <RateBars rows={[a, b]} color={color} />
       ) : (
         <p className="mt-3 flex items-center gap-2 text-sm text-muted">
-          <AlertTriangle className="size-4" /> Noch keine Daten
+          <AlertTriangle className="size-4" /> No data yet
         </p>
       )}
     </div>

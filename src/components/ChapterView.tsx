@@ -84,11 +84,11 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
   const slides = subject.look === "slides";
   // Nachschlagen und Lesezeichen: schmale Links über den Übungs-Kacheln
   const links = [
-    { href: taskSetHref(subject.id, "all", chapterId), icon: Table2, label: "Übungs-Tabelle" },
+    { href: taskSetHref(subject.id, "all", chapterId), icon: Table2, label: "Exercise table" },
     ...(hasText
-      ? [{ href: `${base}/c/${chapterId}/text`, icon: ScrollText, label: slides ? "Zusammenfassung" : "Nachlesen" }]
+      ? [{ href: `${base}/c/${chapterId}/text`, icon: ScrollText, label: slides ? "Summary" : "Reading" }]
       : []),
-    ...(summary.formulas.includes(chapterId) ? [{ href: `${base}/formulas#${chapterId}`, icon: Sigma, label: "Formeln" }] : []),
+    ...(summary.formulas.includes(chapterId) ? [{ href: `${base}/formulas#${chapterId}`, icon: Sigma, label: "Formulas" }] : []),
     ...(summary.frameworks.includes(chapterId)
       ? [{ href: `${base}/frameworks#${chapterId}`, icon: LayoutGrid, label: "Frameworks" }]
       : []),
@@ -97,7 +97,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           {
             href: `${base}/practice?mode=marked&lecture=${chapterId}`,
             icon: Bookmark,
-            label: `${markedQ} ${markedQ === 1 ? "Frage" : "Fragen"} von dir markiert`,
+            label: `${markedQ} ${markedQ === 1 ? "question" : "questions"} marked by you`,
           },
         ]
       : []),
@@ -106,7 +106,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           {
             href: `${base}/practice?mode=others&lecture=${chapterId}`,
             icon: Users,
-            label: `${othersQ} von anderen markiert`,
+            label: `${othersQ} marked by others`,
           },
         ]
       : []),
@@ -115,7 +115,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           {
             href: `${base}/cards?marked=1&lecture=${chapterId}`,
             icon: Bookmark,
-            label: `${markedC} ${markedC === 1 ? "markierte Karte" : "markierte Karten"}`,
+            label: `${markedC} ${markedC === 1 ? "marked card" : "marked cards"}`,
           },
         ]
       : []),
@@ -124,22 +124,22 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
     {
       href: `${base}/practice?mode=lecture&lecture=${chapterId}`,
       icon: BookOpen,
-      title: "Üben",
-      meta: `${practiceSeen}/${practicePool.length} gesehen`,
+      title: "Practise",
+      meta: `${practiceSeen}/${practicePool.length} seen`,
     },
     {
       href: `${base}/cards?lecture=${chapterId}`,
       icon: Layers,
-      title: "Karteikarten",
-      meta: `${Math.round(ch.cardMastery * 100)} % sicher`,
+      title: "Flashcards",
+      meta: `${Math.round(ch.cardMastery * 100)}% secure`,
     },
     ...(checkups.length
       ? [
           {
             href: `${base}/practice?mode=checkup&lecture=${chapterId}`,
             icon: ClipboardCheck,
-            title: "Check-up-Fragen",
-            meta: `${checkupStatus.first + checkupStatus.recovered}/${checkups.length} richtig`,
+            title: "Check-up questions",
+            meta: `${checkupStatus.first + checkupStatus.recovered}/${checkups.length} correct`,
           },
         ]
       : []),
@@ -149,7 +149,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
             href: subject.quizTable ? taskSetHref(subject.id, "quiz", chapterId) : `${base}/practice?mode=quiz&lecture=${chapterId}`,
             icon: MessageCircleQuestion,
             title: subject.quizLabel,
-            meta: `${quizStatus.first + quizStatus.recovered}/${quiz.length} richtig`,
+            meta: `${quizStatus.first + quizStatus.recovered}/${quiz.length} correct`,
             note: subject.quizNote,
           },
         ]
@@ -160,7 +160,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
             href: taskSetHref(subject.id, "tutorial", chapterId),
             icon: NotebookPen,
             title: subject.tutorialLabel,
-            meta: `${tutorialStatus.first + tutorialStatus.recovered}/${tutorial.length} richtig`,
+            meta: `${tutorialStatus.first + tutorialStatus.recovered}/${tutorial.length} correct`,
             note: subject.tutorialNote,
           },
         ]
@@ -171,7 +171,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
             href: `${base}/practice?mode=mc&lecture=${chapterId}`,
             icon: ListChecks,
             title: subject.mcLabel,
-            meta: `${mcStatus.first + mcStatus.recovered}/${mcSet.length} richtig`,
+            meta: `${mcStatus.first + mcStatus.recovered}/${mcSet.length} correct`,
             note: subject.mcNote,
           },
         ]
@@ -181,13 +181,13 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           {
             href: `${base}/practice?mode=papers&lecture=${chapterId}&order=random`,
             icon: ScrollText,
-            title: "Klausuraufgaben",
-            meta: `${paperQs.length - paperStatus.new} bearbeitet · ${paperStatus.new} offen`,
+            title: "Exam questions",
+            meta: `${paperQs.length - paperStatus.new} done · ${paperStatus.new} open`,
             // statt direkt loszulegen: zufällig üben oder aus der Tabelle wählen
             onClick: () =>
               setPaperChoice({
                 id: chapterId,
-                label: `Kapitel ${index + 1} · ${code}`,
+                label: `Chapter ${index + 1} · ${code}`,
                 title,
                 total: paperQs.length,
                 open: paperStatus.new,
@@ -198,8 +198,8 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
     {
       href: `${base}/exam?chapter=${chapterId}`,
       icon: FileText,
-      title: "Kapiteltest",
-      meta: ch.testBest ? `Bestwert ${pct(ch.testBest)}` : `${testCount} Fragen · ${fmt.minutes} Min`,
+      title: "Chapter test",
+      meta: ch.testBest ? `Best score ${pct(ch.testBest)}` : `${testCount} questions · ${fmt.minutes} min`,
     },
   ];
 
@@ -215,16 +215,16 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
       <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">
-            Kapitel {index + 1} von {subject.lectures.length} · {code}
+            Chapter {index + 1} of {subject.lectures.length} · {code}
           </p>
           <h1 className="display mt-1 text-3xl sm:mt-2 sm:text-5xl">{title}</h1>
           <p className="mt-2 text-sm text-muted max-sm:hidden">
             {[
-              [byType("mc"), "Multiple Choice"],
-              [byType("tf"), "True/False"],
-              [calcCount, "Rechenaufgaben"],
-              [byType("short") - calcCount, "Kurzantwort"],
-              [ch.cards, "Karten"],
+              [byType("mc"), "multiple choice"],
+              [byType("tf"), "true/false"],
+              [calcCount, calcCount === 1 ? "calculation" : "calculations"],
+              [byType("short") - calcCount, "short answer"],
+              [ch.cards, ch.cards === 1 ? "flashcard" : "flashcards"],
             ]
               .filter(([n]) => n)
               .map(([n, label]) => `${n} ${label}`)
@@ -268,7 +268,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           <LevelBadge ch={ch} color={tint(subject.color)} size={mobile ? 72 : 120} />
         </div>
         <div className="flex flex-col justify-center">
-          <p className="eyebrow">Kapitel-Level {ch.level.level} / 5</p>
+          <p className="eyebrow">Chapter level {ch.level.level} / 5</p>
           <h2 className="display mt-1 text-2xl sm:text-3xl">{ch.level.name}</h2>
           <p className="mt-2 text-sm text-ink-2">{ch.level.hint}</p>
 
@@ -292,12 +292,12 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
 
           <div className="mt-3 grid max-w-md gap-2 text-sm sm:mt-5">
             <div className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 sm:grid-cols-[6.5rem_1fr_2.5rem] sm:gap-3">
-              <span className="text-ink-2">Fragen</span>
+              <span className="text-ink-2">questions</span>
               <Bar value={ch.mastery} color={tint(subject.color)} />
               <span className="text-right tabular-nums text-muted">{Math.round(ch.mastery * 100)}</span>
             </div>
             <div className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 sm:grid-cols-[6.5rem_1fr_2.5rem] sm:gap-3">
-              <span className="text-ink-2">Karteikarten</span>
+              <span className="text-ink-2">flashcards</span>
               <Bar value={ch.cardMastery} color={tint(subject.color)} />
               <span className="text-right tabular-nums text-muted">{Math.round(ch.cardMastery * 100)}</span>
             </div>
@@ -306,32 +306,32 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
       </section>
 
       <section>
-        <h2 className="display mb-3 text-xl sm:text-2xl">Dein Stand</h2>
+        <h2 className="display mb-3 text-xl sm:text-2xl">Where you stand</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <StatusCard
-            title="Übungsfragen"
+            title="Practice questions"
             states={summary.items.filter((i) => i.lecture === chapterId).map((i) => s.items[itemKey(subject.id, i.id)])}
             labels={QUESTION_LABELS}
             color={tint(subject.color)}
             newHref={`${base}/practice?mode=new&lecture=${chapterId}`}
             wrongHref={`${base}/practice?mode=wrong&lecture=${chapterId}`}
-            noun={["Frage", "Fragen"]}
+            noun={["question", "questions"]}
           />
           <StatusCard
-            title="Karteikarten"
+            title="Flashcards"
             states={summary.cards.filter((c) => c.lecture === chapterId).map((c) => s.cards[itemKey(subject.id, c.id)])}
             labels={CARD_LABELS}
             color={tint(subject.color)}
             newHref={`${base}/cards?filter=new&lecture=${chapterId}`}
             wrongHref={`${base}/cards?filter=wrong&lecture=${chapterId}`}
-            noun={["Karte", "Karten"]}
+            noun={["card", "cards"]}
           />
         </div>
       </section>
 
       {tests.length > 0 && (
         <section>
-          <h2 className="display mb-3 text-2xl">Kapiteltests</h2>
+          <h2 className="display mb-3 text-2xl">Chapter tests</h2>
           <div className="card divide-y divide-line">
             {tests.slice(0, 6).map((e) => {
               const sc = examScore(e);
@@ -345,11 +345,11 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
                   </span>
                   <span className="flex-1 text-sm">
                     <span className="block font-semibold">
-                      {sc.correct}/{sc.total} richtig
-                      {sc.score >= 0.8 && <Chip className="ml-2 border-good/40 text-good">bestanden</Chip>}
+                      {sc.correct}/{sc.total} correct
+                      {sc.score >= 0.8 && <Chip className="ml-2 border-good/40 text-good">passed</Chip>}
                     </span>
                     <span className="text-muted">
-                      {new Date(e.finishedAt).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })}
+                      {new Date(e.finishedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
                     </span>
                   </span>
                   <ArrowRight className="size-4 text-muted" />
@@ -363,18 +363,18 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
       <nav className="flex justify-between gap-3 border-t border-line pt-6">
         {prev ? (
           <ButtonLink variant="ghost" href={`${base}/c/${prev.id}`}>
-            <ArrowLeft className="size-4" /> Kapitel {index}
+            <ArrowLeft className="size-4" /> Chapter {index}
           </ButtonLink>
         ) : (
           <span />
         )}
         {next ? (
           <ButtonLink variant="secondary" href={`${base}/c/${next.id}`}>
-            Kapitel {index + 2} <ArrowRight className="size-4" />
+            Chapter {index + 2} <ArrowRight className="size-4" />
           </ButtonLink>
         ) : (
           <ButtonLink href={`${base}/exam`}>
-            Zum Abschlusstest <ArrowRight className="size-4" />
+            Go to the final test <ArrowRight className="size-4" />
           </ButtonLink>
         )}
       </nav>
@@ -383,17 +383,17 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
 }
 
 const QUESTION_LABELS: Record<ItemStatus, string> = {
-  first: "Direkt richtig",
-  recovered: "Nach Fehler richtig",
-  wrong: "Zuletzt falsch",
-  new: "Noch nicht bearbeitet",
+  first: "Correct first time",
+  recovered: "Correct after a mistake",
+  wrong: "Last wrong",
+  new: "Not worked on yet",
 };
 
 const CARD_LABELS: Record<ItemStatus, string> = {
-  first: "Direkt gewusst",
-  recovered: "Später gewusst",
-  wrong: "Zuletzt nicht gewusst",
-  new: "Noch nicht bearbeitet",
+  first: "Known first time",
+  recovered: "Known later",
+  wrong: "Last not known",
+  new: "Not worked on yet",
 };
 
 const STATUS_ORDER: ItemStatus[] = ["first", "recovered", "wrong", "new"];
@@ -432,7 +432,7 @@ function StatusCard({
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="font-semibold sm:text-lg">{title}</h3>
         <span className="text-sm tabular-nums text-muted">
-          {seen} / {total} gesehen
+          {seen} / {total} seen
         </span>
       </div>
 
@@ -461,16 +461,16 @@ function StatusCard({
       <div className="mt-auto flex flex-wrap gap-2 pt-3 sm:pt-4">
         {counts.new > 0 && (
           <ButtonLink variant="secondary" href={newHref}>
-            Nur neue · {n(counts.new)}
+            New only · {n(counts.new)}
           </ButtonLink>
         )}
         {counts.wrong > 0 && (
           <ButtonLink variant="secondary" href={wrongHref}>
-            Falsche wiederholen · {counts.wrong}
+            Redo wrong ones · {counts.wrong}
           </ButtonLink>
         )}
         {!counts.new && !counts.wrong && (
-          <p className="text-sm text-good">Alles bearbeitet und zuletzt richtig.</p>
+          <p className="text-sm text-good">All worked on and last answered correctly.</p>
         )}
       </div>
     </div>

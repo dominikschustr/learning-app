@@ -55,25 +55,25 @@ export function ExtraBadge({ q, className }: { q: Pick<Question, "original" | "b
   const source = q.basis[0]?.source;
   return q.original ? (
     <span
-      title={`Originalaufgabe${source ? ` aus „${source}“` : " aus einer Klausur"} – steht nur in keiner Probeklausur der App`}
+      title={`Original question${source ? ` from “${source}”` : " from an exam"} that isn’t part of any mock exam in the app`}
       className={cn(
         "inline-flex shrink-0 items-center gap-1 rounded bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white dark:bg-amber-400 dark:text-amber-950",
         className,
       )}
     >
       <ScrollText className="size-3 shrink-0" />
-      Weitere Klausuraufgabe
+      Extra exam question
     </span>
   ) : (
     <span
-      title="Selbst erstellte Aufgabe im Klausurstil – steht in keiner Probeklausur"
+      title="Written for this app in exam style, not part of any mock exam"
       className={cn(
         "inline-flex shrink-0 items-center gap-1 rounded bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-indigo-950",
         className,
       )}
     >
       <Sparkles className="size-3 shrink-0" />
-      Zusatzaufgabe
+      Extra question
     </span>
   );
 }
@@ -93,7 +93,7 @@ export function QuestionMeta({
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="eyebrow">{label ?? { mc: "Multiple Choice", tf: "True / False", short: "Kurzantwort" }[kind]}</span>
+        <span className="eyebrow">{label ?? { mc: "Multiple Choice", tf: "True / False", short: "Short answer" }[kind]}</span>
         {q?.extra && <ExtraBadge q={q} />}
         {extra}
       </div>
@@ -129,7 +129,7 @@ export function MCView({
         q={q}
         extra={
           <span className="text-xs text-muted">
-            {q.single ? "· genau eine Antwort" : "· mehrere Antworten können richtig sein"}
+            {q.single ? "· one answer only" : "· several answers can be correct"}
           </span>
         }
       />
@@ -258,7 +258,7 @@ export function ChoiceTable({
                           disabled={!onToggle || revealed}
                           onClick={() => onToggle?.(q, o.id)}
                           aria-pressed={on}
-                          aria-label={`${q.prompt}: ${o.text}${revealed ? (right ? " (richtig)" : on ? " (falsch gewählt)" : "") : ""}`}
+                          aria-label={`${q.prompt}: ${o.text}${revealed ? (right ? " (correct)" : on ? " (wrongly selected)" : "") : ""}`}
                           className="group grid min-h-12 w-full place-items-center px-1 py-2.5"
                         >
                           <span
@@ -285,7 +285,7 @@ export function ChoiceTable({
                 {revealed && (
                   <tr>
                     <td colSpan={q.options.length + 1} className="px-3 pb-3 text-[13px] leading-relaxed text-ink-2 sm:px-4 sm:text-sm">
-                      {!sel.length && <span className="mr-1 font-semibold text-bad">Nicht beantwortet.</span>}
+                      {!sel.length && <span className="mr-1 font-semibold text-bad">Not answered.</span>}
                       <FormulaText text={q.explanation} />
                       {rowExtra?.(q)}
                     </td>
@@ -302,14 +302,14 @@ export function ChoiceTable({
 }
 
 const VERDICT_TAG: Record<Exclude<OptionVerdict, "neutral">, { label: string; cls: string }> = {
-  hit: { label: "richtig", cls: "bg-good text-white" },
-  wrong: { label: "falsch gewählt", cls: "bg-bad text-white" },
-  missed: { label: "richtig, nicht gewählt", cls: "border border-good text-good" },
+  hit: { label: "correct", cls: "bg-good text-white" },
+  wrong: { label: "wrongly selected", cls: "bg-bad text-white" },
+  missed: { label: "correct, not selected", cls: "border border-good text-good" },
 };
 
 function VerdictTag({ v, single }: { v: Exclude<OptionVerdict, "neutral">; single: boolean }) {
   const t = VERDICT_TAG[v];
-  const label = single && v === "missed" ? "richtige Antwort" : t.label;
+  const label = single && v === "missed" ? "correct answer" : t.label;
   return (
     <span className={cn("mt-0.5 shrink-0 whitespace-nowrap rounded px-2 py-0.5 text-xs font-semibold", t.cls)}>
       {label}
@@ -364,7 +364,7 @@ export function TFView({
               </span>
               {revealed && (isRight || isSel) && (
                 <span className="text-xs font-medium opacity-90">
-                  {isRight ? (isSel ? "Deine Antwort · richtig" : "Richtige Antwort") : "Deine Antwort"}
+                  {isRight ? (isSel ? "Your answer · correct" : "Correct answer") : "Your answer"}
                 </span>
               )}
             </button>
@@ -410,10 +410,10 @@ export function ShortInput({
         onChange={(e) => onChange?.(e.target.value)}
         disabled={disabled}
         rows={6}
-        placeholder="Deine Antwort – Englisch oder Deutsch …"
+        placeholder="Your answer …"
         className="mt-6 w-full resize-y rounded-2xl border-2 border-line bg-surface p-4 leading-relaxed outline-none transition placeholder:text-muted focus:border-accent disabled:opacity-70"
       />
-      <p className="mt-1 text-right text-xs text-muted">{words} Wörter</p>
+      <p className="mt-1 text-right text-xs text-muted">{words} words</p>
     </div>
   );
 }
@@ -440,8 +440,8 @@ function CalcInput({
       <QuestionMeta
         kind="short"
         q={q}
-        label="Rechenaufgabe"
-        extra={<span className="text-xs text-muted max-sm:hidden">· Ergebnisse werden automatisch geprüft</span>}
+        label="Calculation"
+        extra={<span className="text-xs text-muted max-sm:hidden">· results are checked automatically</span>}
       />
       <h2 className="mt-2 whitespace-pre-line text-base font-semibold leading-snug sm:mt-3 sm:text-xl">
         <FormulaText text={q.prompt} />
@@ -461,7 +461,7 @@ function CalcInput({
                 value={answer.values[i]}
                 disabled={disabled}
                 onChange={(e) => set({ values: answer.values.map((v, j) => (j === i ? e.target.value : v)) })}
-                placeholder="Ergebnis"
+                placeholder="Result"
                 className="w-28 rounded-xl border border-line bg-surface-2 px-3 py-2 text-right tabular-nums outline-none placeholder:text-muted focus:border-accent disabled:opacity-70 sm:w-36"
               />
               <span className="w-7 shrink-0 text-sm text-muted sm:w-10">{r.unit}</span>
@@ -474,11 +474,11 @@ function CalcInput({
         onChange={(e) => set({ work: e.target.value })}
         disabled={disabled}
         rows={3}
-        placeholder="Rechenweg (optional, nur für dich) …"
+        placeholder="Your working (optional, just for you) …"
         className="mt-3 w-full resize-y rounded-2xl border-2 border-line bg-surface p-4 text-sm leading-relaxed outline-none transition placeholder:text-muted focus:border-accent disabled:opacity-70"
       />
       <p className="mt-1 text-xs text-muted">
-        Prozent als Prozentzahl (13,8) oder Dezimalzahl (0,138). Kleine Rundungsabweichungen zählen als richtig.
+        Enter percentages as a percent figure (13.8) or a decimal (0.138). Small rounding differences count as correct.
       </p>
     </div>
   );
@@ -533,7 +533,7 @@ export function ShortResult({
     <div className="space-y-4">
       {pending && (
         <div className="flex items-center gap-2 rounded-2xl bg-surface-2 p-4 text-sm text-muted">
-          <Loader2 className="size-4 animate-spin" /> Antwort wird bewertet …
+          <Loader2 className="size-4 animate-spin" /> Grading your answer …
         </div>
       )}
 
@@ -552,21 +552,21 @@ export function ShortResult({
               <span className="block font-semibold">
                 {shortPassed(grade)
                   ? calc
-                    ? "Alle Ergebnisse richtig"
-                    : "Gut – zählt als richtig"
+                    ? "All results correct"
+                    : "Good, counts as correct"
                   : calc
-                    ? "Noch nicht alle Ergebnisse richtig"
-                    : "Noch nicht ausreichend"}
+                    ? "Not all results correct yet"
+                    : "Not sufficient yet"}
               </span>
               <span className="flex items-center gap-1 text-muted">
                 {grade.source === "ai" ? (
                   <>
-                    <Sparkles className="size-3" /> KI-Bewertung
+                    <Sparkles className="size-3" /> AI grading
                   </>
                 ) : grade.source === "auto" ? (
-                  "Automatisch geprüft"
+                  "Checked automatically"
                 ) : (
-                  "Selbstbewertung"
+                  "Self-assessment"
                 )}
               </span>
             </span>
@@ -596,9 +596,9 @@ export function ShortResult({
 
       {!grade && !pending && onSelfGrade && (
         <div className="rounded-2xl border border-line bg-surface p-4">
-          <p className="font-semibold">Selbstbewertung</p>
+          <p className="font-semibold">Self-assessment</p>
           <p className="text-sm text-muted">
-            Die KI-Bewertung ist gerade nicht verfügbar. Hake ab, welche Kernpunkte deine Antwort enthält.
+            AI grading isn’t available right now. Tick the key points your answer contains.
           </p>
           <div className="mt-3 grid gap-2">
             {q.keyPoints.map((k) => {
@@ -617,14 +617,14 @@ export function ShortResult({
             })}
           </div>
           <Button className="mt-3" onClick={() => onSelfGrade(checked)}>
-            Bewertung übernehmen
+            Save assessment
           </Button>
         </div>
       )}
 
       <details className="group rounded-2xl border border-line bg-surface p-4" open={!!grade}>
         <summary className="cursor-pointer text-sm font-semibold">
-          {calc || q.steps.length ? "Lösungsweg" : "Musterlösung"}
+          {calc || q.steps.length ? "Worked solution" : "Model answer"}
         </summary>
         {q.steps.length ? (
           <div className="mt-3">
@@ -668,10 +668,10 @@ export function Explanation({
     >
       <p className={cn("flex items-center gap-2 font-semibold", correct ? "text-good" : "text-bad")}>
         {correct ? <CheckCircle2 className="size-5" /> : <X className="size-5" />}
-        {correct ? "Richtig!" : answer ? `Nicht ganz – richtig ist „${answer}“.` : "Nicht ganz."}
+        {correct ? "Correct!" : answer ? `Not quite. The correct answer is “${answer}”.` : "Not quite."}
         {partial !== undefined && !correct && !(q?.type === "mc" && q.single) && (
           <span className="text-sm font-normal text-ink-2">
-            {Math.round(partial * 100)} % der Optionen richtig beurteilt
+            {Math.round(partial * 100)}% of the options judged correctly
           </span>
         )}
       </p>
@@ -682,7 +682,7 @@ export function Explanation({
       )}
       {q && q.steps.length > 0 && (
         <details className="mt-3 rounded-xl bg-surface p-3" open>
-          <summary className="cursor-pointer text-sm font-semibold">Lösungsweg</summary>
+          <summary className="cursor-pointer text-sm font-semibold">Worked solution</summary>
           <div className="mt-3">
             <SolutionSteps steps={q.steps} pitfalls={q.pitfalls} />
           </div>

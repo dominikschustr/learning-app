@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui";
 import { getAllContent, getCardFormulas, getSubjectContent } from "@/lib/content";
 import { renderFormula, type RenderedFormula } from "@/lib/tex";
 
-export const metadata = { title: "Karteikarten" };
+export const metadata = { title: "Flashcards" };
 
 export function generateStaticParams() {
   return getAllContent().map((c) => ({ id: c.subject.id }));

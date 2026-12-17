@@ -7,7 +7,7 @@
 /** Ziel-Readiness bis zum Klausurtag */
 export const READINESS_TARGET = 0.85;
 
-export type Priority = "hoch" | "mittel" | "niedrig" | "sicher";
+export type Priority = "high" | "medium" | "low" | "secure";
 
 export type PlanInput = {
   key: string;
@@ -73,8 +73,8 @@ export function studyPlan(inputs: PlanInput[], now: number): { upcoming: PlanEnt
   const total = upcoming.reduce((s, r) => s + (r.perDay ?? 0), 0);
   const priority = (perDay: number | null, share: number): Priority | null => {
     if (perDay === null) return null;
-    if (perDay === 0) return "sicher";
-    return share >= 0.3 ? "hoch" : share >= 0.15 ? "mittel" : "niedrig";
+    if (perDay === 0) return "secure";
+    return share >= 0.3 ? "high" : share >= 0.15 ? "medium" : "low";
   };
 
   return {
@@ -88,16 +88,16 @@ export function studyPlan(inputs: PlanInput[], now: number): { upcoming: PlanEnt
 
 /** „heute“, „morgen“, „in 23 Tagen“ */
 export function countdown(days: number): string {
-  if (days === 0) return "heute";
-  if (days === 1) return "morgen";
-  if (days < 0) return days === -1 ? "gestern" : `vor ${-days} Tagen`;
-  return `in ${days} Tagen`;
+  if (days === 0) return "today";
+  if (days === 1) return "tomorrow";
+  if (days < 0) return days === -1 ? "yesterday" : `${-days} days ago`;
+  return `in ${days} days`;
 }
 
 /** „Mo, 24. Nov.“ bzw. lang „Montag, 24. November“ */
 export function fmtExamDate(date: string, long = false): string {
   return new Date(localDay(date)).toLocaleDateString(
-    "de-DE",
+    "en-GB",
     long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" },
   );
 }

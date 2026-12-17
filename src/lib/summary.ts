@@ -140,7 +140,7 @@ const BlockSchema = z.discriminatedUnion("type", [
 ]);
 
 /** Sprungmarken, die die Ansicht selbst vergibt */
-const RESERVED = ["auf-einen-blick", "klausur"];
+const RESERVED = ["at-a-glance", "exam"];
 
 export const SummarySchema = z.object({
   lecture: str,

@@ -184,7 +184,7 @@ export function MarkableText({
                 <mark
                   key={k}
                   data-span={mine[g.mark].i}
-                  title="Markierung – antippen zum Entfernen"
+                  title="Highlight, tap to remove"
                   onClick={(e) => onMark(e, mine[g.mark].i)}
                   className={cn(
                     "cursor-pointer rounded-[3px] text-ink [box-decoration-break:clone] [-webkit-box-decoration-break:clone]",
@@ -208,20 +208,20 @@ export function MarkableText({
           <Highlighter className="size-3.5 shrink-0 text-flame" />
           {undo ? (
             <>
-              Markierungen entfernt ·
+              Highlights removed ·
               <button type="button" onClick={() => save(undo)} className="font-semibold text-accent hover:underline">
-                Rückgängig
+                Undo
               </button>
             </>
           ) : spans.length ? (
             <>
-              {spans.length === 1 ? "1 Markierung" : `${spans.length} Markierungen`} ·
+              {spans.length === 1 ? "1 highlight" : `${spans.length} highlights`} ·
               <button type="button" onClick={clearAll} className="font-medium hover:text-ink hover:underline">
-                alle entfernen
+                remove all
               </button>
             </>
           ) : (
-            "Text auswählen, um ihn zu markieren"
+            "Select text to highlight it"
           )}
         </p>
       )}
@@ -233,7 +233,7 @@ export function MarkableText({
           <div
             ref={bar}
             role="toolbar"
-            aria-label="Textmarker"
+            aria-label="Highlighter"
             onPointerDown={() => {
               pressing.current = true;
               setTimeout(() => (pressing.current = false), 1000);
@@ -253,7 +253,7 @@ export function MarkableText({
                 className="flex items-center gap-1.5 rounded-md px-3 py-1.5 hover:bg-bg/15"
               >
                 <Highlighter className="size-4 text-flame" />
-                Markieren
+                Highlight
               </button>
             )}
             {canRemove && (
@@ -265,7 +265,7 @@ export function MarkableText({
                 className="flex items-center gap-1.5 rounded-md px-3 py-1.5 hover:bg-bg/15"
               >
                 <Eraser className="size-4" />
-                Entfernen
+                Remove
               </button>
             )}
           </div>,

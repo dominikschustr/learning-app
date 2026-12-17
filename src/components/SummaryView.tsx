@@ -32,8 +32,8 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
   const next = subject.lectures[chapterIndex + 1];
   const nav = [
     ...summary.sections.map((s, i) => ({ id: s.id, label: `${i + 1} · ${s.heading}` })),
-    { id: "auf-einen-blick", label: "Auf einen Blick" },
-    ...(summary.exam.length || summary.traps.length ? [{ id: "klausur", label: "Klausur" }] : []),
+    { id: "at-a-glance", label: "At a glance" },
+    ...(summary.exam.length || summary.traps.length ? [{ id: "exam", label: "Exam" }] : []),
   ];
 
   return (
@@ -44,16 +44,16 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
 
       <header className="mt-8">
         <p className="eyebrow flex items-center gap-2">
-          <ScrollText className="size-3.5" /> Kapitel {chapterIndex + 1} · Zusammenfassung
+          <ScrollText className="size-3.5" /> Chapter {chapterIndex + 1} · Summary
         </p>
         <h1 className="display mt-2 text-4xl sm:text-5xl">{summary.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-2 sm:text-xl">{summary.tagline}</p>
-        <p className="mt-3 text-sm text-muted">Quelle: {summary.source}</p>
+        <p className="mt-3 text-sm text-muted">Source: {summary.source}</p>
       </header>
 
       <section className="mt-8 rounded-3xl p-5 sm:p-6" style={{ background: alpha(color, 0.07) }}>
         <p className="flex items-center gap-2 text-sm font-semibold" style={{ color: tint(color) }}>
-          <Target className="size-4" /> Nach dieser Lecture kannst du …
+          <Target className="size-4" /> After this lecture you can …
         </p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {summary.goals.map((g, i) => (
@@ -93,12 +93,12 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
           </section>
         ))}
 
-        <section id="auf-einen-blick" className="scroll-mt-32">
+        <section id="at-a-glance" className="scroll-mt-32">
           <div className="card p-5 sm:p-6">
             <p className="flex items-center gap-2 text-sm font-semibold" style={{ color: tint(color) }}>
-              <ListChecks className="size-4" /> Auf einen Blick
+              <ListChecks className="size-4" /> At a glance
             </p>
-            <h2 className="display mt-1 text-2xl">Das musst du sicher können</h2>
+            <h2 className="display mt-1 text-2xl">What you must know for sure</h2>
             <ol className="mt-5 space-y-3">
               {summary.recap.map((r, i) => (
                 <li key={i} className="flex gap-3 leading-relaxed text-ink">
@@ -118,11 +118,11 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
         </section>
 
         {(summary.exam.length > 0 || summary.traps.length > 0) && (
-          <section id="klausur" className="scroll-mt-32 grid gap-4 sm:grid-cols-2">
+          <section id="exam" className="scroll-mt-32 grid gap-4 sm:grid-cols-2">
             {summary.exam.length > 0 && (
               <div className="rounded-2xl border p-5" style={{ borderColor: alpha(color, 0.35), background: alpha(color, 0.05) }}>
                 <p className="flex items-center gap-2 font-semibold" style={{ color: tint(color) }}>
-                  <GraduationCap className="size-4" /> So kommt es in der Klausur
+                  <GraduationCap className="size-4" /> How it comes up in the exam
                 </p>
                 <ul className="mt-3 space-y-2.5 text-[0.95rem] leading-snug text-ink">
                   {summary.exam.map((e, i) => (
@@ -139,7 +139,7 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
             {summary.traps.length > 0 && (
               <div className="rounded-2xl border border-bad/30 bg-bad-soft p-5">
                 <p className="flex items-center gap-2 font-semibold text-bad">
-                  <TriangleAlert className="size-4" /> Typische Fehler
+                  <TriangleAlert className="size-4" /> Common mistakes
                 </p>
                 <ul className="mt-3 space-y-2.5 text-[0.95rem] leading-snug text-ink">
                   {summary.traps.map((t, i) => (
@@ -158,16 +158,16 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
       </div>
 
       <section className="card mt-16 p-6">
-        <p className="eyebrow">Gelesen? Jetzt festigen</p>
+        <p className="eyebrow">Done reading? Make it stick</p>
         <div className="mt-4 grid gap-2 sm:grid-cols-3">
           <ButtonLink variant="secondary" href={`${base}/cards?lecture=${lecture.id}`}>
-            <Layers className="size-4" /> Karteikarten
+            <Layers className="size-4" /> Flashcards
           </ButtonLink>
           <ButtonLink variant="secondary" href={`${base}/practice?mode=lecture&lecture=${lecture.id}`}>
-            <BookOpen className="size-4" /> Üben
+            <BookOpen className="size-4" /> Practise
           </ButtonLink>
           <ButtonLink href={`${base}/exam?chapter=${lecture.id}`}>
-            <FileText className="size-4" /> Kapiteltest
+            <FileText className="size-4" /> Chapter test
           </ButtonLink>
         </div>
       </section>
@@ -178,7 +178,7 @@ export function SummaryView({ subject, summary, chapterIndex }: { subject: Subje
             href={`${base}/c/${next.id}/text`}
             className="inline-flex items-center gap-1 text-sm font-semibold text-ink-2 hover:text-ink"
           >
-            Weiterlesen: {next.title} <ArrowRight className="size-4" />
+            Read next: {next.title} <ArrowRight className="size-4" />
           </Link>
         </div>
       )}
@@ -485,7 +485,7 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
         <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <div className="p-4 sm:p-5">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-warn">
-              <Calculator className="size-3.5" /> Rechenbeispiel
+              <Calculator className="size-3.5" /> Worked example
             </p>
             <p className="mt-1 font-semibold text-ink">{b.title}</p>
             {b.given.length > 0 && (
@@ -508,7 +508,7 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
           </div>
           <details className="group border-t border-line bg-surface-2/60">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-ink-2 hover:text-ink sm:px-5 [&::-webkit-details-marker]:hidden">
-              Lösung Schritt für Schritt
+              Solution step by step
               <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
             </summary>
             <div className="px-4 pb-4 sm:px-5">
@@ -564,10 +564,10 @@ function Block({ b, color }: { b: SummaryBlock; color: string }) {
 
     case "callout": {
       const tones = {
-        exam: { Icon: GraduationCap, fg: color, bg: alpha(color, 0.07), label: "Klausur" },
-        tip: { Icon: Lightbulb, fg: "var(--warn)", bg: "var(--warn-soft)", label: "Merkhilfe" },
-        warn: { Icon: TriangleAlert, fg: "var(--bad)", bg: "var(--bad-soft)", label: "Achtung" },
-        key: { Icon: KeyRound, fg: "var(--good)", bg: "var(--good-soft)", label: "Kernaussage" },
+        exam: { Icon: GraduationCap, fg: color, bg: alpha(color, 0.07), label: "Exam" },
+        tip: { Icon: Lightbulb, fg: "var(--warn)", bg: "var(--warn-soft)", label: "Memory aid" },
+        warn: { Icon: TriangleAlert, fg: "var(--bad)", bg: "var(--bad-soft)", label: "Watch out" },
+        key: { Icon: KeyRound, fg: "var(--good)", bg: "var(--good-soft)", label: "Key message" },
       } as const;
       const t = tones[b.tone];
       return (

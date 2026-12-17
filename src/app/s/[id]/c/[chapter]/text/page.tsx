@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/s/[id]/c/[chapter]/text">): Promise<Metadata> {
   const { id, chapter } = await params;
   const lecture = getSubjectContent(id)?.subject.lectures.find((l) => l.id === chapter);
-  return { title: lecture ? `Nachlesen · ${lecture.title}` : "Nachlesen" };
+  return { title: lecture ? `Reading · ${lecture.title}` : "Reading" };
 }
 
 export default async function TextPage({ params }: PageProps<"/s/[id]/c/[chapter]/text">) {

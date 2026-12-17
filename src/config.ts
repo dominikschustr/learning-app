@@ -28,6 +28,6 @@ export const PUSH = {
  * Paywall: Ohne Zugang (access/{uid} in Firestore) ist je Fach nur das erste Kapitel offen, siehe src/lib/access.ts.
  * Erst einschalten, wenn ein Bezahlsystem access/{uid} schreibt UND die Inhalte nicht mehr öffentlich liegen: Solange
  * Repo und statische Seite öffentlich sind, ist das nur eine Sperre der Oberfläche.
- * Vorschau auf einem Gerät: /settings/?paywall=an (bzw. aus).
+ * Vorschau auf einem Gerät: /settings/?paywall=on (bzw. off).
  */
 export const PAYWALL: { enabled: boolean } = { enabled: false };

@@ -42,6 +42,15 @@ sauber stehen), Trennlinien statt Schatten, Rundung 6–8 px, Symbole ohne farbi
 hebt je Seite höchstens eine Stelle hervor und gehört sonst nur der Fokus-Stunde. Fachfarben für Symbole und Balken immer
 über `tint()`, damit sie im Dunkelmodus lesbar bleiben.
 
+## Sprache
+
+Alles, was Nutzer sehen, ist seit Dezember 2026 **Englisch** (britische Schreibweise, Zahlen und Daten über `en-GB`,
+typografische Anführungszeichen “ ”): Oberfläche, Mitteilungen, KI-Bewertung und alle Lerninhalte samt Erklärungen,
+Quellenangaben (`basis`) und Klausurtiteln. Code-Kommentare, Tests, Entwickler-Fehlermeldungen und diese Dokumentation
+bleiben deutsch; hier genannte deutsche Bezeichnungen meinen die englischen in der App (Probeklausur = mock exam,
+Altklausur = past exam, Karteikarten = flashcards, Rangliste = leaderboard, Fokus-Stunde = Focus Hour). Das Zahlenfeld
+bei Rechenaufgaben versteht weiterhin `13.8` und `13,8`.
+
 ## Inhalte und neue Fächer
 
 Pro Fach ein Ordner unter `content/subjects/<fach>/` mit `subject.json`, Fragen, Karteikarten, Lesetexten und den
@@ -190,9 +199,9 @@ zu den *Klausuraufgaben* ihres Kapitels. In der Aufgaben-Tabelle bilden sie die 
 ## Zugang (Paywall)
 
 Vorbereitet, aber **ausgeschaltet** (`PAYWALL.enabled` in [`src/config.ts`](src/config.ts)). Eingeschaltet ist je Fach
-nur das erste Kapitel offen, alles andere zeigt den Sperrbildschirm (`/zugang`). Vollen Zugang hat ein Konto, für das es
+nur das erste Kapitel offen, alles andere zeigt den Sperrbildschirm (`/access`). Vollen Zugang hat ein Konto, für das es
 `access/{uid}` gibt (optional mit Ablauf `until`); schreiben darf das nur ein Dienstkonto, später also der
-Zahlungsanbieter über einen Server. Vorschau nur auf dem eigenen Gerät: `/settings/?paywall=an`, zurück mit `?paywall=aus`.
+Zahlungsanbieter über einen Server. Vorschau nur auf dem eigenen Gerät: `/settings/?paywall=on`, zurück mit `?paywall=off`.
 
 Vor dem Einschalten nötig, denn bisher ist das nur eine Sperre in der Oberfläche:
 

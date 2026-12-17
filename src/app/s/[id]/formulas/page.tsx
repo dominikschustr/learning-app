@@ -4,7 +4,7 @@ import { FormulaOverview } from "@/components/FormulaOverview";
 import { getAllContent, getFormulas, getSubjectContent } from "@/lib/content";
 import { renderFormula } from "@/lib/tex";
 
-export const metadata = { title: "Formelübersicht" };
+export const metadata = { title: "Formula overview" };
 
 export function generateStaticParams() {
   return getAllContent()

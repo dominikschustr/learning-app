@@ -89,10 +89,10 @@ function summarize(paper: Paper, expected: number, max: number, creditOf: (item:
 }
 
 export function readinessLevel(share: number): ReadinessLevel {
-  if (share >= 0.85) return { label: "Sitzt sicher", tone: "good" };
-  if (share >= 0.7) return { label: "Gut vorbereitet", tone: "good" };
-  if (share >= 0.5) return { label: "Wackelig", tone: "warn" };
-  return { label: "Noch nicht bereit", tone: "bad" };
+  if (share >= 0.85) return { label: "Very secure", tone: "good" };
+  if (share >= 0.7) return { label: "Well prepared", tone: "good" };
+  if (share >= 0.5) return { label: "Shaky", tone: "warn" };
+  return { label: "Not ready yet", tone: "bad" };
 }
 
 /** Trefferchance aus dem Übungsstand einer Aufgabe (null = nie geübt). */

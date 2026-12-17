@@ -4,7 +4,7 @@ import { Blitz } from "@/components/Blitz";
 import { Skeleton } from "@/components/ui";
 import { getAllContent, getSubjectContent, practiceContent } from "@/lib/content";
 
-export const metadata = { title: "Blitzrunde" };
+export const metadata = { title: "Blitz round" };
 
 export function generateStaticParams() {
   return getAllContent().map((c) => ({ id: c.subject.id }));

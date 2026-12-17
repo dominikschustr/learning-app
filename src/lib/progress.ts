@@ -42,7 +42,7 @@ export type ChapterStats = {
   level: ChapterLevel;
 };
 
-export const LEVEL_NAMES = ["Neu", "Entdeckt", "Grundlagen", "Fortgeschritten", "Sicher", "Gemeistert"] as const;
+export const LEVEL_NAMES = ["New", "Discovered", "Basics", "Advanced", "Secure", "Mastered"] as const;
 /** Mindest-Sicherheit je Level; Level 5 braucht zusätzlich einen Kapiteltest ≥ 80 %. */
 export const LEVEL_THRESHOLDS = [0, 0.01, 0.3, 0.5, 0.7, 0.85];
 export const CHAPTER_TEST_PASS = 0.8;
@@ -63,16 +63,16 @@ export function chapterLevel(combined: number, testBest: number): ChapterLevel {
     if (reached) level = l;
     else break;
   }
-  if (level === 5) return { level, name: LEVEL_NAMES[5], progress: 1, hint: "Kapitel gemeistert." };
+  if (level === 5) return { level, name: LEVEL_NAMES[5], progress: 1, hint: "Chapter mastered." };
   const from = LEVEL_THRESHOLDS[level];
   const to = LEVEL_THRESHOLDS[level + 1];
   const masteryDone = combined >= to;
   const progress = masteryDone ? 0.99 : Math.max(0, Math.min(1, (combined - from) / (to - from)));
   let hint: string;
-  if (level === 0) hint = "Beantworte die ersten Fragen, um das Kapitel freizuschalten.";
-  else if (level === 4 && masteryDone) hint = "Bestehe den Kapiteltest mit mindestens 80 %.";
-  else if (level === 4) hint = `Noch ${Math.ceil((to - combined) * 100)} Punkte Sicherheit – dann Kapiteltest ≥ 80 %.`;
-  else hint = `Noch ${Math.ceil((to - combined) * 100)} Punkte Sicherheit bis „${LEVEL_NAMES[level + 1]}“.`;
+  if (level === 0) hint = "Answer the first questions to unlock this chapter.";
+  else if (level === 4 && masteryDone) hint = "Pass the chapter test with at least 80%.";
+  else if (level === 4) hint = `${Math.ceil((to - combined) * 100)} more confidence points, then a chapter test ≥ 80%.`;
+  else hint = `${Math.ceil((to - combined) * 100)} more confidence points to “${LEVEL_NAMES[level + 1]}”.`;
   return { level, name: LEVEL_NAMES[level], progress, hint };
 }
 

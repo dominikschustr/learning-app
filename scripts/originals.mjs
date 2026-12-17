@@ -14,7 +14,9 @@ const CHUNK = 900_000;
 const root = new URL("../", import.meta.url);
 const dir = new URL("Originale/", root);
 
-const order = (label) => (label.startsWith("Klausur") ? 0 : 1);
+/** Bezeichnungen aus den (deutschen) Dateinamen → Anzeige in der App */
+const LABELS = { Klausur: "Exam", "Klausur mit Lösungen": "Exam with solutions", Lösungen: "Solutions", "Folien mit Lösungen": "Slides with solutions" };
+const order = (label) => (label.startsWith("Exam") ? 0 : 1);
 const files = readdirSync(dir)
   .filter((f) => f.toLowerCase().endsWith(".pdf"))
   .map((f) => {
@@ -23,7 +25,7 @@ const files = readdirSync(dir)
     const data = readFileSync(new URL(encodeURIComponent(f), dir));
     const chunks = [];
     for (let i = 0; i < data.length; i += CHUNK) chunks.push(createHash("sha256").update(data.subarray(i, i + CHUNK)).digest("hex"));
-    return { subject: m[1], paper: m[2], label: m[3], size: data.length, chunks };
+    return { subject: m[1], paper: m[2], label: LABELS[m[3]] ?? m[3], size: data.length, chunks };
   })
   .sort(
     (a, b) =>

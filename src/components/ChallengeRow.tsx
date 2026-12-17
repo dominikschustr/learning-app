@@ -47,7 +47,7 @@ export function ChallengeRow({
           <div className="mt-1.5 flex items-center gap-2.5">
             <Bar value={value / target} color={done ? "var(--good)" : "var(--accent)"} className="h-1.5" />
             <span className="shrink-0 text-xs tabular-nums text-muted">
-              {Math.min(value, target).toLocaleString("de-DE")}/{target.toLocaleString("de-DE")}
+              {Math.min(value, target).toLocaleString("en-GB")}/{target.toLocaleString("en-GB")}
             </span>
           </div>
         )}
@@ -60,7 +60,7 @@ export function ChallengeRow({
           onClick={onClaim}
           className="h-9 shrink-0 rounded-md bg-ink px-3.5 text-sm font-semibold text-bg"
         >
-          +{xp} XP holen
+          Claim +{xp} XP
         </button>
       ) : (
         <span className="shrink-0 text-xs font-semibold tabular-nums text-ink-2">
@@ -101,7 +101,7 @@ export function ChallengeBonus({
       </p>
       {ready && (
         <button type="button" onClick={onClaim} className="h-9 shrink-0 rounded-md bg-ink px-3.5 text-sm font-semibold text-bg">
-          Abholen
+          Claim
         </button>
       )}
     </div>

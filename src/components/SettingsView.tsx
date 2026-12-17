@@ -34,44 +34,44 @@ export function SettingsView() {
     a.download = `mockbird-backup-${dayKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setMsg("Backup heruntergeladen.");
+    setMsg("Backup downloaded.");
   };
 
   const upload = async (file: File) => {
     try {
       const data = JSON.parse(await file.text());
-      if (!window.confirm("Aktuellen Fortschritt durch das Backup ersetzen?")) return;
-      setMsg(importData(data) ? "Backup importiert." : `Die Datei ist kein ${APP_NAME}-Backup.`);
+      if (!window.confirm("Replace your current progress with this backup?")) return;
+      setMsg(importData(data) ? "Backup imported." : `This file is not a ${APP_NAME} backup.`);
     } catch {
-      setMsg("Die Datei konnte nicht gelesen werden.");
+      setMsg("The file couldn’t be read.");
     }
   };
 
   return (
     <div className="max-w-2xl space-y-6">
-      <h1 className="display text-4xl sm:text-5xl">Einstellungen</h1>
+      <h1 className="display text-4xl sm:text-5xl">Settings</h1>
 
       <AccountSettings />
 
       <UsageCard />
 
       <section className="card p-6">
-        <h2 className="text-lg font-semibold">Tagesziel</h2>
-        <p className="text-sm text-muted">Fragen und Karten pro Tag</p>
+        <h2 className="text-lg font-semibold">Daily goal</h2>
+        <p className="text-sm text-muted">Questions and cards per day</p>
         <div className="mt-4 flex items-center gap-3">
-          <Button variant="secondary" className="size-11 px-0" onClick={() => setDailyGoal(dailyGoal - 5)} aria-label="weniger">
+          <Button variant="secondary" className="size-11 px-0" onClick={() => setDailyGoal(dailyGoal - 5)} aria-label="less">
             <Minus className="size-4" />
           </Button>
           <span className="display w-20 text-center text-4xl tabular-nums">{dailyGoal}</span>
-          <Button variant="secondary" className="size-11 px-0" onClick={() => setDailyGoal(dailyGoal + 5)} aria-label="mehr">
+          <Button variant="secondary" className="size-11 px-0" onClick={() => setDailyGoal(dailyGoal + 5)} aria-label="more">
             <Plus className="size-4" />
           </Button>
         </div>
       </section>
 
       <section className="card p-6">
-        <h2 className="text-lg font-semibold">Darstellung</h2>
-        <p className="mb-4 text-sm text-muted">Gilt nur auf diesem Gerät</p>
+        <h2 className="text-lg font-semibold">Appearance</h2>
+        <p className="mb-4 text-sm text-muted">Applies to this device only</p>
         <ThemeChoice />
       </section>
 
@@ -86,13 +86,13 @@ export function SettingsView() {
       <section className="card divide-y divide-line">
         <div className="p-6">
           <h2 className="text-lg font-semibold">Backup</h2>
-          <p className="text-sm text-muted">Fortschritt als Datei sichern oder wiederherstellen</p>
+          <p className="text-sm text-muted">Save your progress to a file or restore it</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button onClick={download}>
-              <Download className="size-4" /> Exportieren
+              <Download className="size-4" /> Export
             </Button>
             <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-              <Upload className="size-4" /> Importieren
+              <Upload className="size-4" /> Import
             </Button>
             <input
               ref={fileRef}
@@ -111,20 +111,20 @@ export function SettingsView() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 p-6">
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold">Zurücksetzen</h2>
-            <p className="text-sm text-muted">XP, Streak und Lernstand auf allen Geräten löschen</p>
+            <h2 className="text-lg font-semibold">Reset</h2>
+            <p className="text-sm text-muted">Delete XP, streak and progress on all devices</p>
           </div>
           <Button
             variant="secondary"
             className="text-bad"
             onClick={() => {
-              if (!window.confirm("Wirklich den gesamten Fortschritt löschen – auf allen Geräten? Das lässt sich nicht rückgängig machen.")) return;
+              if (!window.confirm("Really delete all your progress on all devices? This can’t be undone.")) return;
               resetProgress()
-                .then(() => setMsg("Fortschritt zurückgesetzt."))
-                .catch((e: Error) => setMsg(`Zurücksetzen fehlgeschlagen: ${e.message}`));
+                .then(() => setMsg("Progress reset."))
+                .catch((e: Error) => setMsg(`Reset failed: ${e.message}`));
             }}
           >
-            <Trash2 className="size-4" /> Löschen
+            <Trash2 className="size-4" /> Delete
           </Button>
         </div>
       </section>
@@ -138,21 +138,21 @@ function AiSettings() {
 
   return (
     <section className="card p-6">
-      <h2 className="text-lg font-semibold">KI-Bewertung <span className="text-sm font-normal text-muted">· optional</span></h2>
+      <h2 className="text-lg font-semibold">AI grading <span className="text-sm font-normal text-muted">· optional</span></h2>
       <p className="text-sm text-muted">
-        Kurzantworten von Google Gemini bewerten lassen – mit kostenlosem Key aus{" "}
+        Have short answers graded by Google Gemini, with a free key from{" "}
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" className="font-medium text-accent underline">
           Google AI Studio
         </a>
-        . Bleibt nur in diesem Browser.
+        . It stays in this browser only.
       </p>
       {saved ? (
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 text-sm font-medium text-good">
-            <Check className="size-4" /> Aktiv (Key …{saved.slice(-4)})
+            <Check className="size-4" /> Active (key …{saved.slice(-4)})
           </span>
           <Button variant="ghost" onClick={() => setGeminiKey("")}>
-            Entfernen
+            Remove
           </Button>
         </div>
       ) : (
@@ -169,11 +169,11 @@ function AiSettings() {
             onChange={(e) => setInput(e.target.value)}
             type="password"
             autoComplete="off"
-            placeholder="API-Key einfügen"
+            placeholder="Paste API key"
             className="h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-4 text-sm outline-none focus:border-accent"
           />
           <Button type="submit" variant="secondary" disabled={!input.trim()}>
-            <KeyRound className="size-4" /> Speichern
+            <KeyRound className="size-4" /> Save
           </Button>
         </form>
       )}
@@ -186,24 +186,24 @@ function UsageCard() {
   const counters = useApp((s) => s.counters);
   const now = useNow();
   const u = usageStats(counters, now);
-  const since = u.since ? new Date(`${u.since}T12:00:00`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) : null;
+  const since = u.since ? new Date(`${u.since}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : null;
 
   return (
     <section className="card p-6">
       <h2 className="flex items-center gap-2 text-lg font-semibold">
-        <Clock className="size-5 text-muted" /> Lernzeit
+        <Clock className="size-5 text-muted" /> Study time
       </h2>
       <p className="text-sm text-muted">
-        Aktiv in der App verbrachte Zeit, über alle Geräte{since ? ` · gemessen seit ${since}` : ""}
+        Time you were active in the app, across all devices{since ? ` · measured since ${since}` : ""}
       </p>
       <p className="display mt-4 text-4xl tabular-nums sm:text-5xl">{formatDuration(u.total)}</p>
-      <p className="text-sm text-muted">insgesamt</p>
+      <p className="text-sm text-muted">in total</p>
       <div className="mt-5 grid grid-cols-3 gap-3">
         {(
           [
-            ["Heute", u.today],
-            ["Diese Woche", u.week],
-            ["Ø pro Lerntag", u.days ? u.total / u.days : 0],
+            ["Today", u.today],
+            ["This week", u.week],
+            ["Avg. per study day", u.days ? u.total / u.days : 0],
           ] as const
         ).map(([label, sec]) => (
           <div key={label} className="rounded-2xl bg-surface-2 p-3">
@@ -212,7 +212,7 @@ function UsageCard() {
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-muted">Gezählt wird, solange die App offen ist und du etwas tust – nach 5 Minuten ohne Eingabe pausiert die Messung (außer während einer laufenden Klausur oder des Fokus-Timers).</p>
+      <p className="mt-3 text-xs text-muted">Time counts while the app is open and you’re doing something. After 5 minutes without input the clock pauses (except during a running exam or the focus timer).</p>
     </section>
   );
 }

@@ -6,20 +6,20 @@ import { itemKey, shuffle } from "./utils";
 export type PracticeMode = "smart" | "due" | "weak" | "lecture" | "marked" | "new" | "wrong" | "checkup" | "mc" | "quiz" | "tutorial" | "papers" | "others" | "pick";
 
 export const MODE_TITLE: Record<PracticeMode, string> = {
-  smart: "Empfohlene Session",
-  due: "Wiederholung",
-  weak: "Schwächen-Training",
-  lecture: "Vorlesung üben",
-  marked: "Meine markierten Fragen",
-  new: "Neue Fragen",
-  wrong: "Falsche wiederholen",
-  checkup: "Check-up-Fragen",
+  smart: "Recommended session",
+  due: "Review",
+  weak: "Weak spots",
+  lecture: "Lecture practice",
+  marked: "My marked questions",
+  new: "New questions",
+  wrong: "Redo mistakes",
+  checkup: "Check-up questions",
   mc: "Multiple Choice",
   quiz: "Quiz",
-  tutorial: "Übungsblätter",
-  papers: "Klausuraufgaben",
-  others: "Von anderen markiert",
-  pick: "Gezielt üben",
+  tutorial: "Problem sets",
+  papers: "Exam questions",
+  others: "Marked by others",
+  pick: "Targeted practice",
 };
 
 const SESSION_SIZE = 12;

@@ -37,13 +37,13 @@ import { InviteCards, LeagueManager, LeagueTabs, UNI, type LeagueTab } from "./L
 import { Bar, Button, Skeleton } from "./ui";
 
 const SORTS: { id: SortBy; label: string }[] = [
-  { id: "week", label: "Woche" },
+  { id: "week", label: "Week" },
   { id: "xp", label: "Level" },
-  { id: "today", label: "Heute" },
+  { id: "today", label: "Today" },
   { id: "streak", label: "Streak" },
 ];
 
-const UNIT: Record<SortBy, [string, string]> = { xp: ["XP", "XP"], week: ["XP", "XP"], today: ["Antwort", "Antworten"], streak: ["Tag", "Tage"] };
+const UNIT: Record<SortBy, [string, string]> = { xp: ["XP", "XP"], week: ["XP", "XP"], today: ["answer", "answers"], streak: ["day", "days"] };
 const unit = (by: SortBy, n: number) => `${n} ${UNIT[by][n === 1 ? 0 : 1]}`;
 
 /** Plätze beim letzten Besuch je Sortierung (nur auf diesem Gerät), für Auf-/Abstiege und Überhol-Meldungen. */
@@ -156,15 +156,15 @@ function LeaderboardInner() {
     const week = overtakes(prev?.ranks.week ?? null, bySort.week, session.uid);
     const level = overtakes(prev?.ranks.xp ?? null, bySort.xp, session.uid);
     const [o, list, label] =
-      week.passed.length || week.passedBy.length ? [week, bySort.week, "der Wochenliga"] : [level, bySort.xp, "der Level-Rangliste"];
+      week.passed.length || week.passedBy.length ? [week, bySort.week, "in the weekly league"] : [level, bySort.xp, "in the level ranking"];
     const { passed, passedBy } = o;
     if (passed.length) {
       const me = list.find((r) => r.id === session.uid)!;
-      push({ kind: "rank", icon: "rocket", title: `Du hast ${listNames(passed)} überholt!`, body: `Jetzt Platz ${me.rank} ${label}.` });
+      push({ kind: "rank", icon: "rocket", title: `You overtook ${listNames(passed)}!`, body: `You’re now rank ${me.rank} ${label}.` });
       celebrate();
     }
     if (passedBy.length) {
-      push({ kind: "rank", icon: "swords", title: `${listNames(passedBy)} ${passedBy.length === 1 ? "hat" : "haben"} dich überholt`, body: `Hol dir deinen Platz ${label} zurück – jede richtige Antwort bringt 10 XP.` });
+      push({ kind: "rank", icon: "swords", title: `${listNames(passedBy)} overtook you`, body: `Win back your spot ${label}. Every correct answer is worth 10 XP.` });
     }
 
     const unlock: string[] = [];
@@ -186,12 +186,12 @@ function LeaderboardInner() {
     <div className="space-y-6">
       <section className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="display text-4xl sm:text-5xl">Rangliste</h1>
+          <h1 className="display text-4xl sm:text-5xl">Leaderboard</h1>
           {mine && session && (
             <p className="mt-2 text-sm text-muted">
-              <span className="font-semibold text-ink">{session.name}</span> · Platz {mine.rank} von {rows.length} ·{" "}
-              <Link href="/settings/#konto" className="font-medium text-accent hover:underline">
-                Name ändern
+              <span className="font-semibold text-ink">{session.name}</span> · Rank {mine.rank} of {rows.length} ·{" "}
+              <Link href="/settings/#account" className="font-medium text-accent hover:underline">
+                Change name
               </Link>
             </p>
           )}
@@ -199,8 +199,8 @@ function LeaderboardInner() {
         <Button
           variant="ghost"
           className="size-11 px-0"
-          aria-label="Aktualisieren"
-          title="Aktualisieren"
+          aria-label="Refresh"
+          title="Refresh"
           disabled={board.status === "loading"}
           onClick={() => {
             void loadBoard();
@@ -217,7 +217,7 @@ function LeaderboardInner() {
       {tab !== "neu" && (
         <>
 
-      <div role="tablist" aria-label="Sortierung" className="inline-flex rounded-lg border border-line bg-surface p-1">
+      <div role="tablist" aria-label="Sort by" className="inline-flex rounded-lg border border-line bg-surface p-1">
         {SORTS.map((o) => (
           <button
             key={o.id}
@@ -252,8 +252,8 @@ function LeaderboardInner() {
       ) : rows.length === 0 ? (
         <div className="card p-8 text-center">
           <Trophy className="mx-auto size-8 text-muted" />
-          <p className="mt-3 font-semibold">Noch niemand dabei</p>
-          <p className="text-sm text-muted">Teile den Link zur App mit deinen Kommiliton:innen.</p>
+          <p className="mt-3 font-semibold">Nobody here yet</p>
+          <p className="text-sm text-muted">Share the link to the app with your classmates.</p>
         </div>
       ) : (
         <>
@@ -283,22 +283,20 @@ function LeaderboardInner() {
 
       <details className="text-xs leading-relaxed text-muted">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-ink-2">
-          <Info className="size-3.5" /> So wird gezählt
+          <Info className="size-3.5" /> How it’s counted
         </summary>
         <ul className="mt-2 max-w-prose list-disc space-y-1 pl-5">
-          <li>Heute: Fragen und Karten seit Mitternacht · Streak: Lerntage in Folge</li>
-          <li>Woche: XP von Montag bis Sonntag, startet montags neu</li>
+          <li>Today: questions and cards since midnight · Streak: study days in a row</li>
+          <li>Week: XP from Monday to Sunday, resets on Mondays</li>
           <li>
-            Wochenprämie: Platz 1–3 bekommen {PODIUM_PRIZES.join(" / ")} Bonus-XP, abzuholen in der Woche danach (hinter dir muss
-            noch jemand liegen) · Pokal = gewonnene Wochenligen
+            Weekly prize: ranks 1–3 get {PODIUM_PRIZES.join(" / ")} bonus XP, to be claimed the week after (someone has to rank below you) · Trophy = weekly leagues won
           </li>
           <li>
-            Punkt am Profilbild: grün = online (in den letzten 10 Minuten aktiv), rot = heute noch nicht gelernt, ohne Punkt =
-            heute schon gelernt · 2×: gerade in der Fokus-Stunde
+            Dot on the avatar: green = online (active in the last 10 minutes), red = hasn’t studied yet today, no dot = already studied today · 2×: in a Focus Hour right now
           </li>
-          <li>Liga nach Level: Bronze 1, Silber 3, Gold 5, Platin 8, Diamant 12, Legende 17</li>
-          <li>Pfeile: Auf- und Abstiege seit deinem letzten Besuch</li>
-          <li>Uni-Liga: alle Konten, automatisch dabei. Prämien, Pokale und Pfeile gibt es nur dort.</li>
+          <li>League by level: Bronze 1, Silver 3, Gold 5, Platinum 8, Diamond 12, Legend 17</li>
+          <li>Arrows: places gained and lost since your last visit</li>
+          <li>Uni League: every account, joined automatically. Prizes, trophies and arrows only exist there.</li>
         </ul>
       </details>
       </div>
@@ -312,7 +310,7 @@ function LeaderboardInner() {
 function RankBadge({ rank }: { rank: number }) {
   return (
     <span
-      aria-label={`Platz ${rank}`}
+      aria-label={`Rank ${rank}`}
       className={cn(
         "grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold tabular-nums",
         rank === 1 ? "bg-warn-soft text-warn" : rank <= 3 ? "bg-surface-2 text-ink" : "text-muted",
@@ -331,18 +329,18 @@ function presence(row: Row, now: number, me: boolean): { state: Presence; text: 
   if (!me && ago < LIVE_MS) return { state: "online", text: "online" };
   if (row.todayNow === 0) {
     const days = Math.round((new Date(dayKey(now)).getTime() - new Date(dayKey(row.at)).getTime()) / 86_400_000);
-    const last = days <= 0 ? null : days === 1 ? "zuletzt gestern" : `zuletzt vor ${days} Tagen`;
-    return { state: "idle", text: me ? "heute noch nichts gelernt" : (last ?? "heute noch nichts gelernt") };
+    const last = days <= 0 ? null : days === 1 ? "last active yesterday" : `last active ${days} days ago`;
+    return { state: "idle", text: me ? "hasn’t studied today" : (last ?? "hasn’t studied today") };
   }
   if (me) return { state: "today", text: null };
   const min = Math.floor(ago / 60_000);
-  return { state: "today", text: min < 60 ? `vor ${min} Min. aktiv` : `vor ${Math.floor(min / 60)} Std. aktiv` };
+  return { state: "today", text: min < 60 ? `active ${min} min ago` : `active ${Math.floor(min / 60)} h ago` };
 }
 
 const PRESENCE_LABEL: Record<Presence, string> = {
   online: "Online",
-  today: "Heute schon gelernt",
-  idle: "Heute noch nicht gelernt",
+  today: "Already studied today",
+  idle: "Hasn’t studied yet today",
 };
 
 // Gedämpfte Farben für Profilbilder, fest je Person
@@ -407,18 +405,18 @@ function OnlineStrip({ rows, myId, now }: { rows: Row[]; myId: string | null; no
             ))}
           </span>
           <span className="min-w-0 truncate text-ink-2">
-            <span className="font-semibold text-ink">{listNames(online)}</span> {online.length === 1 ? "lernt" : "lernen"} gerade
+            <span className="font-semibold text-ink">{listNames(online)}</span> {online.length === 1 ? "is studying" : "are studying"} now
           </span>
         </span>
       ) : (
         <span className="flex items-center gap-2 text-muted">
-          <span className="size-2 rounded-full bg-line" /> Gerade niemand online
+          <span className="size-2 rounded-full bg-line" /> Nobody online right now
         </span>
       )}
       {idle > 0 && (
         <span className="flex items-center gap-1.5 text-muted">
           <span className="size-2 rounded-full bg-bad" />
-          {idle === 1 ? "1 hat" : `${idle} haben`} heute noch nicht gelernt
+          {idle === 1 ? "1 person hasn’t" : `${idle} people haven’t`} studied yet today
         </span>
       )}
     </div>
@@ -449,9 +447,9 @@ function RowView({ row, by, me, now, moved, prize }: { row: Row; by: SortBy; me:
           <span className="min-w-0 truncate font-semibold" title={row.name}>
             {row.name}
           </span>
-          {me && <span className={cn(pill, "inline-flex border border-accent/30 bg-surface font-semibold text-accent")}>Du</span>}
+          {me && <span className={cn(pill, "inline-flex border border-accent/30 bg-surface font-semibold text-accent")}>You</span>}
           {goalDone && (
-            <span title="Tagesziel geschafft" aria-label="Tagesziel geschafft" className="shrink-0 text-warn">
+            <span title="Daily goal reached" aria-label="Daily goal reached" className="shrink-0 text-warn">
               <Crown className="size-3.5" fill="currentColor" />
             </span>
           )}
@@ -469,26 +467,26 @@ function RowView({ row, by, me, now, moved, prize }: { row: Row; by: SortBy; me:
             </span>
           )}
           {focus && (
-            <span title="In der Fokus-Stunde: doppelte XP" className={cn(pill, "inline-flex font-bold bg-mark text-mark-ink")}>
+            <span title="In a Focus Hour: double XP" className={cn(pill, "inline-flex font-bold bg-mark text-mark-ink")}>
               <Zap className="size-3" fill="currentColor" />2×
             </span>
           )}
           {milestone && (
-            <span title={`${milestone}-Tage-Streak`} className={cn(pill, "inline-flex font-bold bg-flame/10 text-flame")}>
+            <span title={`${milestone}-day streak`} className={cn(pill, "inline-flex font-bold bg-flame/10 text-flame")}>
               <Flame className="size-3" fill="currentColor" />
               {milestone}+
             </span>
           )}
           {row.wins > 0 && (
-            <span title={`${row.wins}× Wochensieger`} className={cn(pill, "inline-flex font-bold bg-warn-soft tabular-nums text-warn")}>
+            <span title={`Won the week ${row.wins} times`} className={cn(pill, "inline-flex font-bold bg-warn-soft tabular-nums text-warn")}>
               <Trophy className="size-3" fill="currentColor" />
               {row.wins > 1 && row.wins}
             </span>
           )}
           {prize > 0 && (
             <span
-              title={`Wochenprämie für Platz ${row.rank}, wenn es bis Sonntag so bleibt`}
-              aria-label={`Wochenprämie +${prize} XP`}
+              title={`Weekly prize for rank ${row.rank} if it stays this way until Sunday`}
+              aria-label={`Weekly prize +${prize} XP`}
               className={cn(pill, "inline-flex border border-line font-semibold tabular-nums text-ink-2")}
             >
               <Gift className="size-3" />+{prize}
@@ -513,13 +511,13 @@ function RowView({ row, by, me, now, moved, prize }: { row: Row; by: SortBy; me:
       </div>
 
       <div className="flex shrink-0 items-center gap-3 text-right sm:gap-4">
-        <Stat label="Woche" active={by === "week"} value={String(row.weekNow)} sub="XP Woche" />
+        <Stat label="Week" active={by === "week"} value={String(row.weekNow)} sub="XP this week" />
         <Stat label="Level" active={by === "xp"} value={`Lv ${row.level}`} sub={`${row.xp} XP`} />
         <Stat
-          label="Heute"
+          label="Today"
           active={by === "today"}
           value={String(row.todayNow)}
-          sub={goalDone ? "Ziel ✓" : `/ ${row.goal}`}
+          sub={goalDone ? "Goal ✓" : `/ ${row.goal}`}
           subClass={goalDone ? "text-good" : undefined}
         />
         <Stat
@@ -531,7 +529,7 @@ function RowView({ row, by, me, now, moved, prize }: { row: Row; by: SortBy; me:
               {row.streakNow}
             </span>
           }
-          sub={row.streakNow === 1 ? "Tag" : "Tage"}
+          sub={row.streakNow === 1 ? "day" : "days"}
         />
       </div>
     </div>
@@ -562,7 +560,7 @@ function Stat({
 
 function listNames(rows: Row[]): string {
   const names = rows.map((r) => r.name);
-  return names.length <= 2 ? names.join(" und ") : `${names.slice(0, 2).join(", ")} und ${names.length - 2} weitere`;
+  return names.length <= 2 ? names.join("and") : `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`;
 }
 
 /** Plätze gewonnen/verloren seit dem letzten Besuch. */
@@ -572,7 +570,7 @@ function Moved({ n }: { n?: number }) {
   return (
     <span
       className={cn("mt-0.5 inline-flex items-center text-[10px] font-bold tabular-nums", up ? "text-good" : "text-bad")}
-      aria-label={up ? `${n} Plätze gewonnen` : `${-n} Plätze verloren`}
+      aria-label={up ? `Up ${n} places` : `Down ${-n} places`}
     >
       {up ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />}
       {Math.abs(n)}
@@ -588,7 +586,7 @@ function Podium({ rows, by, myId }: { rows: Row[]; by: SortBy; myId: string | nu
   const order = [top[1], top[0], top[2]];
   const height = ["h-16", "h-24", "h-12"];
   return (
-    <section className="card px-4 pb-0 pt-5" aria-label="Siegertreppchen">
+    <section className="card px-4 pb-0 pt-5" aria-label="Podium">
       <div className="grid grid-cols-3 items-end gap-2 sm:gap-4">
         {order.map((r, i) => {
           const place = i === 1 ? 0 : i === 0 ? 1 : 2;
@@ -633,44 +631,44 @@ function DuelCard({ rows, myId, by }: { rows: Row[]; myId: string; by: SortBy })
   const xpBased = by === "xp" || by === "week";
   const boost = focus?.status === "active" ? 2 : 1;
   const answers = d.ahead ? Math.ceil(d.ahead.gap / (10 * boost)) : 0;
-  const hint = xpBased && d.ahead ? ` – etwa ${answers} richtige Antwort${answers === 1 ? "" : "en"}${boost > 1 ? " mit 2×" : ""}` : "";
+  const hint = xpBased && d.ahead ? ` (about ${answers} correct answer${answers === 1 ? "" : "s"}${boost > 1 ? " at 2×" : ""})` : "";
   return (
     <section className="card space-y-3 px-5 py-4">
       <p className="eyebrow flex items-center gap-1.5">
-        <Swords className="size-3.5" /> Dein Duell
+        <Swords className="size-3.5" /> Your duel
       </p>
       {d.ahead ? (
         <div>
           <p className="text-sm">
-            Noch <span className="font-bold tabular-nums">{unit(by, d.ahead.gap)}</span>{hint} bis Platz {d.ahead.row.rank}:{" "}
-            überhol <span className="font-semibold">{d.ahead.row.name}</span>.
+            Another <span className="font-bold tabular-nums">{unit(by, d.ahead.gap)}</span>{hint} to reach rank {d.ahead.row.rank}:{" "}
+            overtake <span className="font-semibold">{d.ahead.row.name}</span>.
           </p>
           <Bar value={mine / Math.max(1, mine + d.ahead.gap)} color="var(--accent)" className="mt-2 h-1.5" />
         </div>
       ) : (
         <p className="text-sm">
-          <span className="font-semibold">Du führst!</span>
+          <span className="font-semibold">You’re in the lead!</span>
           {d.behind ? (
             <>
-              {" "}Vorsprung <span className="font-bold tabular-nums">{unit(by, d.behind.gap)}</span> vor {d.behind.row.name}.
+              {" "}You’re <span className="font-bold tabular-nums">{unit(by, d.behind.gap)}</span> ahead of {d.behind.row.name}.
             </>
           ) : null}
         </p>
       )}
       {xpBased && d.ahead && focus?.status === "ready" && d.ahead.gap > 20 && (
         <p className="text-xs text-muted">
-          <Zap className="inline size-3 text-flame" fill="currentColor" /> Mit deiner{" "}
+          <Zap className="inline size-3 text-flame" fill="currentColor" /> With your{" "}
           <Link href="/" className="font-semibold text-ink-2 underline-offset-2 hover:underline">
-            Fokus-Stunde
+            Focus Hour
           </Link>{" "}
-          reichen etwa {Math.ceil(d.ahead.gap / 20)} richtige Antworten.
+          you need about {Math.ceil(d.ahead.gap / 20)} correct answers.
         </p>
       )}
       {d.ahead && d.behind && (
         <p className="text-xs text-muted">
           {d.behind.gap === 0
-            ? `${d.behind.row.name} ist gleichauf mit dir.`
-            : `${d.behind.row.name} ist ${unit(by, d.behind.gap)} hinter dir.`}
+            ? `${d.behind.row.name} is level with you.`
+            : `${d.behind.row.name} is ${unit(by, d.behind.gap)} behind you.`}
         </p>
       )}
     </section>
@@ -685,10 +683,10 @@ function TeamCard({ rows }: { rows: Row[] }) {
     <section className="card px-5 py-4">
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow flex items-center gap-1.5">
-          <Users className="size-3.5" /> Gemeinsam heute
+          <Users className="size-3.5" /> Together today
         </p>
         <p className="text-xs text-muted">
-          {t.done} von {rows.length} mit Tagesziel <Crown className="inline size-3 text-warn" fill="currentColor" />
+          {t.done} of {rows.length} reached their daily goal <Crown className="inline size-3 text-warn" fill="currentColor" />
         </p>
       </div>
       {t.active ? (
@@ -696,13 +694,13 @@ function TeamCard({ rows }: { rows: Row[] }) {
           <p className="mt-2 text-sm">
             <span className="display text-2xl tabular-nums">{t.answers}</span>{" "}
             <span className="text-muted">
-              Antworten von {t.active} {t.active === 1 ? "Person" : "Personen"} · gemeinsames Ziel {t.goal}
+              answers from {t.active} {t.active === 1 ? "person" : "people"} · shared goal {t.goal}
             </span>
           </p>
           <Bar value={t.goal ? t.answers / t.goal : 0} color="var(--good)" className="mt-2 h-2" />
         </>
       ) : (
-        <p className="mt-2 text-sm text-muted">Heute hat noch niemand gelernt – sei die erste Person auf dem Treppchen.</p>
+        <p className="mt-2 text-sm text-muted">Nobody has studied today yet. Be the first on the podium.</p>
       )}
     </section>
   );
@@ -711,7 +709,7 @@ function TeamCard({ rows }: { rows: Row[] }) {
 function countdown(ms: number): string {
   const h = Math.max(0, Math.floor(ms / 3_600_000));
   const d = Math.floor(h / 24);
-  return d > 0 ? `${d} ${d === 1 ? "Tag" : "Tage"} ${h % 24} Std.` : `${h} Std. ${Math.max(0, Math.floor(ms / 60_000) % 60)} Min.`;
+  return d > 0 ? `${d} ${d === 1 ? "day" : "days"} ${h % 24} h` : `${h} h ${Math.max(0, Math.floor(ms / 60_000) % 60)} min`;
 }
 
 /** Wochenliga: Restzeit bis Montag, Zahl der Aktiven, dein Platz in der Woche. */
@@ -723,19 +721,19 @@ function WeekCard({ rows, now, myId, prizes }: { rows: Row[]; now: number; myId:
     <section className="card px-5 py-4">
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow flex items-center gap-1.5">
-          <CalendarClock className="size-3.5" /> Wochenliga
+          <CalendarClock className="size-3.5" /> Weekly league
         </p>
-        <p className="text-xs text-muted">Neustart in {countdown(nextWeekStart(now) - now)}</p>
+        <p className="text-xs text-muted">Resets in {countdown(nextWeekStart(now) - now)}</p>
       </div>
       <p className="mt-2 text-sm">
         {active.length === 0 ? (
-          "Diese Woche hat noch niemand XP gesammelt."
+          "Nobody has earned XP this week yet."
         ) : (
           <>
-            <span className="font-semibold">{active.length}</span> {active.length === 1 ? "Person sammelt" : "Personen sammeln"} diese Woche XP
+            <span className="font-semibold">{active.length}</span> {active.length === 1 ? "person is earning" : "people are earning"} XP this week
             {leader && leader.id !== myId && (
               <>
-                {" "}· vorne liegt <span className="font-semibold">{leader.name}</span> mit {leader.weekNow} XP
+                {" "}· in the lead: <span className="font-semibold">{leader.name}</span> with {leader.weekNow} XP
               </>
             )}
             .
@@ -745,12 +743,12 @@ function WeekCard({ rows, now, myId, prizes }: { rows: Row[]; now: number; myId:
       {me && (
         <p className="mt-1 text-xs text-muted">
           {me.weekNow > 0
-            ? `Du: ${me.weekNow} XP, Platz ${me.rank}`
-            : "Du hast diese Woche noch keine XP."}
+            ? `You: ${me.weekNow} XP, rank ${me.rank}`
+            : "You haven’t earned any XP this week yet."}
         </p>
       )}
       {prizes && <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-muted">Prämie am Sonntag:</span>
+        <span className="text-muted">Prize on Sunday:</span>
         {PODIUM_PRIZES.map((xp, i) => (
           <span
             key={xp}
@@ -778,10 +776,10 @@ function PrizeCard({ rows, myId, now }: { rows: Row[]; myId: string; now: number
     if (!event) return;
     useToasts.getState().push({
       kind: "goal",
-      eyebrow: "Wochenliga",
+      eyebrow: "Weekly league",
       icon: r.place === 1 ? "trophy" : "medal",
-      title: `+${event.xp} Bonus-XP`,
-      body: r.place === 1 ? "Siegerprämie – der Pokal steht jetzt neben deinem Namen." : `Prämie für Platz ${r.place} der letzten Woche.`,
+      title: `+${event.xp} bonus XP`,
+      body: r.place === 1 ? "Winner’s prize. The trophy now sits next to your name." : `Prize for rank ${r.place} last week.`,
     });
     celebrate(r.place === 1);
     announce({ ...event, goalReached: false });
@@ -804,10 +802,10 @@ function PrizeCard({ rows, myId, now }: { rows: Row[]; myId: string; now: number
         <Trophy className="size-6" fill="currentColor" />
       </motion.span>
       <div className="relative min-w-0 flex-1">
-        <p className="eyebrow">Wochenliga letzte Woche</p>
+        <p className="eyebrow">Last week’s league</p>
         <p className="font-semibold">
-          {r.place === 1 ? "Du hast gewonnen!" : `Platz ${r.place} von ${r.active}`}{" "}
-          <span className="font-normal text-muted">· {r.xp.toLocaleString("de-DE")} XP</span>
+          {r.place === 1 ? "You won!" : `Rank ${r.place} of ${r.active}`}{" "}
+          <span className="font-normal text-muted">· {r.xp.toLocaleString("en-GB")} XP</span>
         </p>
       </div>
       <button
@@ -815,7 +813,7 @@ function PrizeCard({ rows, myId, now }: { rows: Row[]; myId: string; now: number
         onClick={claim}
         className="h-10 shrink-0 rounded-md bg-ink px-4 lg:w-full text-sm font-semibold text-bg"
       >
-        +{r.prize} XP holen
+        Claim +{r.prize} XP
       </button>
     </motion.section>
   );

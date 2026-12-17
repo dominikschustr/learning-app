@@ -78,7 +78,7 @@ export function SolutionSteps({ steps, pitfalls = [] }: { steps: Step[]; pitfall
       {pitfalls.length > 0 && (
         <div className="rounded-xl border border-bad/25 bg-bad-soft p-3 sm:p-4">
           <p className="flex items-center gap-2 font-semibold text-bad">
-            <AlertTriangle className="size-4" /> Typische Fehler
+            <AlertTriangle className="size-4" /> Common mistakes
           </p>
           <ul className="mt-1.5 list-disc space-y-1 pl-5 leading-relaxed text-ink-2">
             {pitfalls.map((p) => (
@@ -97,17 +97,17 @@ export function SolutionSteps({ steps, pitfalls = [] }: { steps: Step[]; pitfall
 const BASIS_KIND = {
   slides: {
     Icon: Presentation,
-    label: "Folien",
+    label: "Slides",
     tag: "bg-sky-100 text-sky-900 dark:bg-sky-400/15 dark:text-sky-200",
   },
   exam: {
     Icon: ScrollText,
-    label: "Altklausur",
+    label: "Past exam",
     tag: "bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200",
   },
   case: {
     Icon: BookOpenCheck,
-    label: "Übung",
+    label: "Exercise",
     tag: "bg-violet-100 text-violet-900 dark:bg-violet-400/15 dark:text-violet-200",
   },
   quiz: {
@@ -117,24 +117,24 @@ const BASIS_KIND = {
   },
   video: {
     Icon: MonitorPlay,
-    label: "Theorievideo",
+    label: "Theory video",
     tag: "bg-red-100 text-red-900 dark:bg-red-400/15 dark:text-red-200",
   },
   own: {
     Icon: PenLine,
-    label: "Eigene Aufgabe",
+    label: "Custom question",
     tag: "bg-pink-100 text-pink-900 dark:bg-pink-400/15 dark:text-pink-200",
   },
 } as const;
 /** Niveau gemessen an den Unterlagen: Wissensfrage wie im Folien-Quiz, Einzelfrage wie in der Klausur, ganzer Klausurteil */
-const LEVEL = { 1: "Niveau Folien-Quiz", 2: "Niveau Klausurfrage", 3: "Niveau Klausur-Hauptaufgabe" } as const;
+const LEVEL = { 1: "Slide quiz level", 2: "Exam question level", 3: "Main exam task level" } as const;
 
 /** „Orientiert an“: Altklausur, Folien oder Übungsfall, dazu das Niveau der Aufgabe. */
 export function BasisLine({ basis, difficulty }: { basis: Basis[]; difficulty?: number }) {
   if (!basis.length) return null;
   return (
     <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-      <span>Orientiert an</span>
+      <span>Based on</span>
       {basis.map((b, i) => {
         const k = BASIS_KIND[b.kind];
         // „Folien L3“ → Etikett „Folien“ + „L3“; Quelle gleich Etikett („Eigene Aufgabe“) → nur die Angabe; sonst Quelle vollständig

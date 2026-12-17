@@ -14,7 +14,7 @@ self.addEventListener("push", (event) => {
   const scope = self.registration.scope;
   event.waitUntil(
     self.registration.showNotification(data.title || "Mockbird", {
-      body: data.body || "Dein Tagesziel wartet noch.",
+      body: data.body || "Your daily goal is still waiting.",
       icon: scope + "apple-icon.png",
       badge: scope + "apple-icon.png",
       tag: data.tag || "daily-goal",

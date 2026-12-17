@@ -1,6 +1,6 @@
 "use client";
 
-import { addDays, dayKey } from "@/lib/utils";
+import { addDays, count, dayKey } from "@/lib/utils";
 
 const WEEKS = 18;
 
@@ -29,7 +29,7 @@ export function Heatmap({ activity, goal }: { activity: Record<string, number>; 
             {week.map((day) => (
               <div
                 key={day.key}
-                title={`${day.key}: ${day.count} Antworten`}
+                title={`${day.key}: ${count(day.count, "answer")}`}
                 className="size-3 rounded-[3px] sm:size-3.5"
                 style={{
                   background: day.future
@@ -44,7 +44,7 @@ export function Heatmap({ activity, goal }: { activity: Record<string, number>; 
         ))}
       </div>
       <div className="mt-2 flex items-center gap-1.5 text-xs text-muted">
-        weniger
+        less
         {opacity.map((o, i) => (
           <span
             key={i}
@@ -52,7 +52,7 @@ export function Heatmap({ activity, goal }: { activity: Record<string, number>; 
             style={{ background: i === 0 ? "var(--surface-2)" : `color-mix(in srgb, var(--good) ${o * 100}%, var(--surface-2))` }}
           />
         ))}
-        Tagesziel
+        daily goal
       </div>
     </div>
   );

@@ -59,11 +59,11 @@ export function celebrate(big = false) {
 export function announce(e: AnswerEvent) {
   const { push } = useToasts.getState();
   if (e.levelUp) {
-    push({ kind: "level", title: `Level ${e.levelUp}!`, body: "Weiter so – du steigst auf.", icon: "trending-up" });
+    push({ kind: "level", title: `Level ${e.levelUp}!`, body: "Keep it up, you’re climbing.", icon: "trending-up" });
     celebrate(true);
   }
   if (e.goalReached) {
-    push({ kind: "goal", title: "Tagesziel erreicht", body: "Alles darüber ist Bonus.", icon: "target" });
+    push({ kind: "goal", title: "Daily goal reached", body: "Everything beyond this is a bonus.", icon: "target" });
     if (!e.levelUp) celebrate();
   }
   for (const a of e.achievements) {

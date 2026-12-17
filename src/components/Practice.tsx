@@ -45,18 +45,18 @@ const BLANK: Snap = { selected: [], tf: null, text: "", mc: null, shortGrade: nu
 
 /** Titel und Hinweis, wenn eine Session leer ist */
 const EMPTY: Partial<Record<PracticeMode, [string, string]>> = {
-  due: ["Nichts fällig", "Alles, was du gelernt hast, sitzt gerade. Lerne neue Fragen oder komm später wieder."],
-  weak: ["Keine Schwächen gefunden", "Beantworte erst ein paar Fragen – dann weiß die App, wo du unsicher bist."],
+  due: ["Nothing due", "Everything you’ve studied is fresh right now. Learn new questions or come back later."],
+  weak: ["No weak spots found", "Answer a few questions first, then the app knows where you’re unsure."],
   new: [
-    "Alles schon gesehen",
-    "Du hast jede Frage hier mindestens einmal bearbeitet. Weiter geht es mit Wiederholung und Kapiteltest.",
+    "Already seen everything",
+    "You’ve worked on every question here at least once. Continue with reviews and the chapter test.",
   ],
-  wrong: ["Nichts falsch", "Keine Frage ist gerade als falsch beantwortet markiert – stark!"],
-  checkup: ["Keine Check-up-Fragen", "Für diese Auswahl sind keine Check-up-Fragen aus den Vorlesungen hinterlegt."],
-  mc: ["Keine Multiple-Choice-Fragen", "Für diese Auswahl ist kein Multiple-Choice-Set hinterlegt."],
-  quiz: ["Kein Quiz", "Für diese Auswahl ist kein Quiz hinterlegt."],
-  tutorial: ["Keine Übungsblatt-Aufgaben", "Für diese Auswahl sind keine Aufgaben aus den Übungsblättern hinterlegt."],
-  papers: ["Keine Klausuraufgaben", "In den Probeklausuren gibt es zu diesem Kapitel keine Aufgaben."],
+  wrong: ["Nothing wrong", "You have no questions marked as wrong right now. Great work."],
+  checkup: ["No check-up questions", "There are no check-up questions from the lectures for this selection."],
+  mc: ["No multiple-choice questions", "There is no multiple-choice set for this selection."],
+  quiz: ["No quiz", "There is no quiz for this selection."],
+  tutorial: ["No problem set questions", "There are no problem set questions for this selection."],
+  papers: ["No exam questions", "The mock exams have no questions on this chapter."],
 };
 
 const MODES: PracticeMode[] = ["smart", "due", "weak", "lecture", "marked", "new", "wrong", "checkup", "mc", "quiz", "tutorial", "papers", "others", "pick"];
@@ -451,18 +451,18 @@ function Session({
           ) : (
             <Bookmark className="mx-auto size-12 text-accent" />
           )}
-          <h1 className="display text-4xl sm:text-5xl mt-4">{mode === "others" ? "Noch nichts von anderen" : "Nichts markiert"}</h1>
+          <h1 className="display text-4xl sm:text-5xl mt-4">{mode === "others" ? "Nothing from others yet" : "Nothing marked"}</h1>
           <p className="mt-2 text-muted">
             {mode === "others"
-              ? "Sobald jemand aus deiner Lerngruppe eine Frage markiert, landet sie hier."
-              : "Tippe beim Üben, in der Auswertung oder in der Aufgaben-Tabelle auf „Markieren“ (oder drücke M) – die Frage landet dann hier."}
+              ? "As soon as someone in your study group marks a question, it shows up here."
+              : "Tap “Mark” (or press M) while practising, in the results or in the question table, and the question shows up here."}
           </p>
           <div className="mt-6 flex justify-center gap-2">
             <ButtonLink href={lecture ? `${base}/practice?mode=lecture&lecture=${lecture}` : `${base}/practice?mode=smart`}>
-              Jetzt üben
+              Practise now
             </ButtonLink>
             <ButtonLink variant="secondary" href={home}>
-              Zurück
+              Back
             </ButtonLink>
           </div>
         </div>
@@ -472,17 +472,17 @@ function Session({
       <div className="mx-auto max-w-lg py-16 text-center">
         <PartyPopper className="mx-auto size-12 text-good" />
         <h1 className="display text-4xl sm:text-5xl mt-4">
-          {EMPTY[mode]?.[0] ?? "Keine Fragen"}
+          {EMPTY[mode]?.[0] ?? "No questions"}
         </h1>
         <p className="mt-2 text-muted">
-          {EMPTY[mode]?.[1] ?? "Für diese Auswahl gibt es noch keine Fragen."}
+          {EMPTY[mode]?.[1] ?? "There are no questions for this selection yet."}
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <ButtonLink href={lecture ? `${base}/practice?mode=lecture&lecture=${lecture}` : `${base}/practice?mode=smart`}>
-            {lecture ? "Kapitel üben" : "Empfohlene Session"}
+            {lecture ? "Practise chapter" : "Recommended session"}
           </ButtonLink>
           <ButtonLink variant="secondary" href={home}>
-            Zurück
+            Back
           </ButtonLink>
         </div>
       </div>
@@ -523,7 +523,7 @@ function Session({
       <div className="mb-4 flex items-center justify-between gap-x-3 gap-y-1 text-xs text-muted max-sm:flex-wrap">
         <span className="min-w-0 truncate max-sm:basis-full">
           {only
-            ? "Fehler wiederholen"
+            ? "Redo mistakes"
             : mode === "quiz" || fromSet === "quiz"
               ? subject.quizLabel
               : mode === "tutorial" || fromSet === "tutorial"
@@ -539,8 +539,8 @@ function Session({
               setFormulasOpen(false);
               setOverviewOpen(true);
             }}
-            title="Was in diesem Durchgang noch ansteht"
-            aria-label={`Aufgabe ${index + 1} von ${queue.length} – Übersicht über den Durchgang öffnen`}
+            title="What’s left in this round"
+            aria-label={`Question ${index + 1} of ${queue.length}: open the overview of this round`}
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm font-semibold tabular-nums text-muted transition hover:bg-surface-2 hover:text-ink"
           >
             <ListChecks className="size-4" /> {last > index ? `${index + 1}–${last + 1}` : index + 1} / {queue.length}
@@ -549,10 +549,10 @@ function Session({
             <button
               type="button"
               onClick={() => setFormulasOpen(true)}
-              title="Formelsammlung einblenden"
+              title="Show formula sheet"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1 text-sm font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
             >
-              <Sigma className="size-4" /> Formeln
+              <Sigma className="size-4" /> Formulas
             </button>
           )}
           {!isTable && <MarkButton kind="q" subjectId={subject.id} id={q.id} shortcut="M" />}
@@ -576,7 +576,7 @@ function Session({
         >
           {entry.retry && (
             <span className="mb-3 inline-flex items-center gap-1 rounded bg-warn-soft px-2.5 py-1 text-xs font-semibold text-warn">
-              <RotateCcw className="size-3" /> Zweiter Versuch
+              <RotateCcw className="size-3" /> Second attempt
             </span>
           )}
           {!isTable && <MarkNote subjectId={subject.id} id={q.id} className={cn("mb-3", entry.retry && "ml-2")} />}
@@ -604,7 +604,7 @@ function Session({
                     wasCorrect ? "border-good/30 bg-good-soft text-good" : "border-bad/30 bg-bad-soft text-bad",
                   )}
                 >
-                  {tableRows.filter((x) => gradeMC(x, table[x.id] ?? []).correct).length} von {tableRows.length} richtig zugeordnet
+                  {tableRows.filter((x) => gradeMC(x, table[x.id] ?? []).correct).length} of {tableRows.length} assigned correctly
                 </p>
               )}
             </>
@@ -656,20 +656,20 @@ function Session({
             onClick={back}
             disabled={pending}
             className={cn("text-muted", (revealed || pending) && "mr-auto")}
-            title="Zur vorigen Frage"
-            aria-label="Zur vorigen Frage"
+            title="To the previous question"
+            aria-label="To the previous question"
           >
-            <ArrowLeft className="size-4" /> <span className="max-sm:hidden">Zurück</span>
+            <ArrowLeft className="size-4" /> <span className="max-sm:hidden">Back</span>
           </Button>
         )}
         {!revealed && !pending && (
           <Button variant="ghost" onClick={skip} className="mr-auto text-muted">
-            <SkipForward className="size-4" /> Überspringen <span className="kbd ml-1 hidden sm:inline-flex">S</span>
+            <SkipForward className="size-4" /> Skip <span className="kbd ml-1 hidden sm:inline-flex">S</span>
           </Button>
         )}
         {canContinue ? (
           <Button onClick={next} className="min-w-40 shadow-soft">
-            Weiter <ArrowRight className="size-4" /> <span className="kbd ml-1 hidden border-white/30 bg-transparent text-inherit sm:inline-flex">↵</span>
+            Next <ArrowRight className="size-4" /> <span className="kbd ml-1 hidden border-white/30 bg-transparent text-inherit sm:inline-flex">↵</span>
           </Button>
         ) : q.type === "tf" || (q.type === "short" && revealed) ? null : (
           <Button
@@ -677,7 +677,7 @@ function Session({
             disabled={(isTable ? tableFilled < tableRows.length : q.type === "mc" && !selected.length) || (q.type === "short" && (pending || revealed || !text.trim()))}
             className="min-w-40 shadow-soft"
           >
-            {q.type === "short" && !q.results.length ? "Bewerten" : isTable ? `Prüfen · ${tableFilled}/${tableRows.length}` : "Prüfen"}
+            {q.type === "short" && !q.results.length ? "Grade" : isTable ? `Check · ${tableFilled}/${tableRows.length}` : "Check"}
           </Button>
         )}
       </div>
@@ -735,29 +735,29 @@ function Summary({
 
   return (
     <div className="mx-auto max-w-xl py-6 text-center">
-      <p className="eyebrow">Session abgeschlossen</p>
+      <p className="eyebrow">Session complete</p>
       <h1 className="display text-4xl sm:text-5xl mt-2">
         {!outcomes.length
-          ? "Session beendet"
+          ? "Session ended"
           : acc >= 0.9
-            ? "Hervorragend!"
+            ? "Outstanding!"
             : acc >= 0.7
-              ? "Stark gemacht."
+              ? "Well done."
               : acc >= 0.5
-                ? "Guter Fortschritt."
-                : "Dranbleiben!"}
+                ? "Good progress."
+                : "Keep at it!"}
       </h1>
       {fun && outcomes.length > 0 && <p className="mt-2 text-ink-2">{funVerdict(acc)}</p>}
       {skipped > 0 && (
         <p className="mt-2 text-sm text-muted">
-          {skipped} {skipped === 1 ? "Frage" : "Fragen"} übersprungen – sie kommen in einer späteren Session wieder.
+          {skipped} {skipped === 1 ? "question" : "questions"} skipped. They’ll come back in a later session.
         </p>
       )}
       <div className="mt-8 grid grid-cols-3 gap-3">
         {[
-          ["Treffer", outcomes.length ? pct(acc) : "–"],
+          ["Correct", outcomes.length ? pct(acc) : "–"],
           ["XP", `+${xp}`],
-          ["Beste Combo", String(bestCombo)],
+          ["Best combo", String(bestCombo)],
         ].map(([label, value]) => (
           <div key={label} className="card p-4">
             <p className="display text-3xl tabular-nums">{value}</p>
@@ -768,8 +768,8 @@ function Summary({
 
       {mistakes.length > 0 && (
         <div className="card mt-6 p-5 text-left">
-          <p className="font-semibold">Diese Fragen solltest du dir nochmal ansehen</p>
-          <p className="text-sm text-muted">Markiere sie, um sie später gezielt zu wiederholen.</p>
+          <p className="font-semibold">Take another look at these questions</p>
+          <p className="text-sm text-muted">Mark them to review them later.</p>
           <ul className="mt-3 space-y-2 text-sm text-ink-2">
             {mistakes.map((q) => (
               <li key={q.id} className="flex items-start gap-2">
@@ -785,14 +785,14 @@ function Summary({
       <div className="mt-8 flex flex-wrap justify-center gap-2">
         {mistakes.length > 0 && (
           <Button onClick={() => onRetry(mistakes)}>
-            <RotateCcw className="size-4" /> Fehler wiederholen
+            <RotateCcw className="size-4" /> Redo mistakes
           </Button>
         )}
         <Button variant={mistakes.length ? "secondary" : "primary"} onClick={onRestart}>
-          Neue Session
+          New session
         </Button>
         <ButtonLink variant="ghost" href={base}>
-          Zur Übersicht
+          Back to overview
         </ButtonLink>
       </div>
     </div>

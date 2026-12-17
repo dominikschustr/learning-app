@@ -77,7 +77,7 @@ describe("chapterLevel", () => {
     expect(chapterLevel(0.05, 0).level).toBe(1);
     expect(chapterLevel(0.55, 0).level).toBe(3);
     expect(chapterLevel(0.95, 0.5).level).toBe(4);
-    expect(chapterLevel(0.95, 0.5).hint).toContain("Kapiteltest");
+    expect(chapterLevel(0.95, 0.5).hint).toContain("chapter test");
     expect(chapterLevel(0.95, 0.8).level).toBe(5);
   });
 });

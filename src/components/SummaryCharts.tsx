@@ -82,7 +82,7 @@ export function Scatter({ b, color }: { b: Of<"scatter">; color: string }) {
 
   return (
     <Figure title={b.title} caption={b.caption}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label={b.title ?? "Streudiagramm"}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label={b.title ?? "Scatter plot"}>
         {yt.map((t, i) => (
           <g key={i}>
             <line x1={pad.l} x2={W - pad.r} y1={sy(t)} y2={sy(t)} stroke="var(--line)" />
@@ -303,7 +303,7 @@ export function PositionMap({ b, color }: { b: Of<"map">; color: string }) {
   });
   return (
     <Figure title={b.title} caption={b.caption}>
-      <svg viewBox={`0 0 ${S} ${S}`} className="mx-auto w-full max-w-md" role="img" aria-label={b.title ?? "Karte"}>
+      <svg viewBox={`0 0 ${S} ${S}`} className="mx-auto w-full max-w-md" role="img" aria-label={b.title ?? "Map"}>
         <rect x="0" y="0" width={S} height={S} rx="16" fill="var(--surface-2)" />
         <line x1={m - 10} x2={S - m + 10} y1={S / 2} y2={S / 2} stroke="var(--line-strong)" />
         <line y1={m - 10} y2={S - m + 10} x1={S / 2} x2={S / 2} stroke="var(--line-strong)" />
@@ -399,7 +399,7 @@ export function LineChart({ b, color }: { b: Of<"line">; color: string }) {
   const sy = (v: number) => H - pad.b - (v / max) * (H - pad.t - pad.b);
   return (
     <Figure title={b.title} caption={b.caption}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label={b.title ?? "Liniendiagramm"}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-xl" role="img" aria-label={b.title ?? "Line chart"}>
         {yt.map((t) => (
           <g key={t}>
             <line x1={pad.l} x2={W - pad.r} y1={sy(t)} y2={sy(t)} stroke="var(--line)" />

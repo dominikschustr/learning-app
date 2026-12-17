@@ -105,14 +105,14 @@ function Toaster() {
               <span className="eyebrow block">
                 {t.eyebrow ??
                   (t.kind === "achievement"
-                  ? "Achievement freigeschaltet"
+                  ? "Achievement unlocked"
                   : t.kind === "level"
-                    ? "Level-Up"
+                    ? "Level up"
                     : t.kind === "rank"
-                      ? "Rangliste"
+                      ? "Leaderboard"
                       : t.kind === "focus"
-                        ? "Fokus-Stunde"
-                        : "Geschafft")}
+                        ? "Focus Hour"
+                        : "Done")}
               </span>
               <span className="block font-semibold">{t.title}</span>
               {t.body && <span className="block text-sm text-muted">{t.body}</span>}

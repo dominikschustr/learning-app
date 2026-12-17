@@ -66,24 +66,24 @@ export function SubjectOverview({ summary }: { summary: SubjectSummary }) {
 }
 
 function readinessLabel(r: number) {
-  if (r < 0.25) return "Am Anfang";
-  if (r < 0.5) return "Auf dem Weg";
-  if (r < 0.7) return "Solide";
-  if (r < 0.85) return "Prüfungsreif";
-  return "Sehr sicher";
+  if (r < 0.25) return "Just starting";
+  if (r < 0.5) return "On the way";
+  if (r < 0.7) return "Solid";
+  if (r < 0.85) return "Exam-ready";
+  return "Very secure";
 }
 
-type Tab = "kapitel" | "klausuren" | "training";
-const TABS: Tab[] = ["kapitel", "klausuren", "training"];
+type Tab = "chapters" | "exams" | "training";
+const TABS: Tab[] = ["chapters", "exams", "training"];
 
-/** Gewählter Bereich steht im Hash (#klausuren), damit „Zurück“ aus einer Klausur wieder dort landet. */
+/** Gewählter Bereich steht im Hash (#exams), damit „Zurück“ aus einer Klausur wieder dort landet. */
 function useTab(): [Tab, (t: Tab) => void] {
   const [tab, setTab] = useState<Tab>(() => {
     const h = typeof window === "undefined" ? "" : window.location.hash.slice(1);
-    return TABS.includes(h as Tab) ? (h as Tab) : "kapitel";
+    return TABS.includes(h as Tab) ? (h as Tab) : "chapters";
   });
   useEffect(() => {
-    const url = tab === "kapitel" ? window.location.pathname + window.location.search : `#${tab}`;
+    const url = tab === "chapters" ? window.location.pathname + window.location.search : `#${tab}`;
     window.history.replaceState(window.history.state, "", url);
   }, [tab]);
   return [tab, setTab];
@@ -103,7 +103,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
   return (
     <div className="space-y-6 sm:space-y-8">
       <Link href="/" className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
-        <ArrowLeft className="size-4" /> Übersicht
+        <ArrowLeft className="size-4" /> Overview
       </Link>
 
       {/* Kopf des Fachs: Thema, Klausurtermin und Stand – für jedes Fach gleich aufgebaut */}
@@ -114,31 +114,31 @@ function Inner({ summary }: { summary: SubjectSummary }) {
           <p className="mt-3 max-w-xl text-ink-2 max-sm:text-sm">{subject.description}</p>
           <ExamCountdown subjectId={subject.id} date={examDateFor(s.examDates[subject.id])} readiness={st.readiness} now={now} />
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <ButtonLink href={`${base}/practice?mode=smart`}>Empfohlene Session</ButtonLink>
+            <ButtonLink href={`${base}/practice?mode=smart`}>Recommended session</ButtonLink>
             <Link
               href={`${base}/insights`}
               className="text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink"
             >
-              Fehleranalyse
+              Mistake analysis
             </Link>
           </div>
         </div>
         <div className="border-t border-ink pt-3 lg:self-end">
           <p className="flex items-baseline justify-between gap-3">
-            <span className="font-semibold">Dein Stand</span>
+            <span className="font-semibold">Where you stand</span>
             <span className="text-sm text-muted">{readinessLabel(st.readiness)}</span>
           </p>
-          <p className="display mb-4 mt-2 text-5xl">{Math.round(st.readiness * 100)} %</p>
+          <p className="display mb-4 mt-2 text-5xl">{Math.round(st.readiness * 100)}%</p>
           <StandBreakdown st={st} color={tint(subject.color)} />
         </div>
       </section>
 
       {locked && (
-        <Link href="/zugang" className="card group flex items-center gap-3 p-4 text-sm">
+        <Link href="/access" className="card group flex items-center gap-3 p-4 text-sm">
           <LockKeyhole className="size-4 shrink-0 text-accent" />
           <span className="min-w-0 flex-1">
-            <span className="font-semibold">Kapitel 1 ist kostenlos.</span>{" "}
-            <span className="text-muted">Alles andere öffnest du mit dem vollen Zugang.</span>
+            <span className="font-semibold">Chapter 1 is free.</span>{" "}
+            <span className="text-muted">Full access opens everything else.</span>
           </span>
           <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
         </Link>
@@ -148,7 +148,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
         <div className="flex gap-3 rounded-2xl border border-warn/30 bg-warn-soft p-4 text-sm">
           <Info className="mt-0.5 size-4 shrink-0 text-warn" />
           <p>
-            <strong>Demo-Inhalte</strong> – Platzhalter, bis die Vorlesungsunterlagen da sind.
+            <strong>Demo content</strong> – placeholder until the course material is in.
           </p>
         </div>
       )}
@@ -158,8 +158,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
           href={active.lecture ? `${base}/exam?chapter=${active.lecture}` : `${base}/exam`}
           className="flex items-center gap-3 rounded-2xl border border-accent/30 bg-surface p-4 text-sm font-semibold text-accent"
         >
-          <Play className="size-4" /> Laufende {active.paper ? "Probeklausur" : active.lecture ? "Kapiteltest" : "Abschlusstest"}{" "}
-          fortsetzen
+          <Play className="size-4" /> Resume your {active.paper ? "mock exam" : active.lecture ? "chapter test" : "final test"}
           <ArrowRight className="ml-auto size-4" />
         </Link>
       )}
@@ -167,13 +166,13 @@ function Inner({ summary }: { summary: SubjectSummary }) {
       <div>
         <div
           role="tablist"
-          aria-label="Bereiche"
+          aria-label="Sections"
           className="flex gap-6 border-b border-line sm:gap-8"
         >
           {(
             [
-              ["kapitel", "Kapitel", `${st.lectures.filter((l) => l.level.level === 5).length}/${st.lectures.length}`],
-              ["klausuren", hasPapers ? "Klausuren" : "Abschlusstest", hasPapers ? `${st.papersDone}/${summary.papers.length}` : ""],
+              ["chapters", "Chapters", `${st.lectures.filter((l) => l.level.level === 5).length}/${st.lectures.length}`],
+              ["exams", hasPapers ? "Exams" : "Final test", hasPapers ? `${st.papersDone}/${summary.papers.length}` : ""],
               ["training", "Training", st.due + st.cardsDue ? String(st.due + st.cardsDue) : ""],
             ] as const
           ).map(([t, label, count]) => (
@@ -205,8 +204,8 @@ function Inner({ summary }: { summary: SubjectSummary }) {
         </div>
 
         <div className="mt-5 sm:mt-6" role="tabpanel">
-          {tab === "kapitel" && <ChaptersTab summary={summary} st={st} locked={locked} />}
-          {tab === "klausuren" && <ExamsTab summary={summary} st={st} />}
+          {tab === "chapters" && <ChaptersTab summary={summary} st={st} locked={locked} />}
+          {tab === "exams" && <ExamsTab summary={summary} st={st} />}
           {tab === "training" && <TrainingTab summary={summary} st={st} />}
         </div>
       </div>
@@ -218,18 +217,18 @@ function Inner({ summary }: { summary: SubjectSummary }) {
 function StandBreakdown({ st, color }: { st: SubjectStats; color: string }) {
   const rows = [
     {
-      label: "Übungsfragen",
+      label: "Practice questions",
       value: st.questionReadiness,
-      right: `${Math.round(st.questionReadiness * 100)} %`,
-      hint: "Sicherheit je Fragetyp – Multiple Choice zählt extra; ab 80 % Sicherheit im Schnitt voll",
+      right: `${Math.round(st.questionReadiness * 100)}%`,
+      hint: "Confidence per question type. Multiple choice counts extra, full marks from an average confidence of 80%",
     },
     ...(st.paperWeight
       ? [
           {
-            label: "Probeklausuren",
+            label: "Mock exams",
             value: st.paperProgress,
             right: `${st.papersDone}/${st.papers.length}`,
-            hint: "Anteil bearbeiteter Aufgaben – ganze Klausur oder einzeln; Altklausuren zählen doppelt",
+            hint: "Share of questions worked on, as a full exam or one by one. Past exams count double",
           },
         ]
       : []),
@@ -247,8 +246,7 @@ function StandBreakdown({ st, color }: { st: SubjectStats; color: string }) {
       </div>
       {st.paperWeight > 0 && (
         <p className="mt-2 text-xs text-muted">
-          Gesamt = {Math.round((1 - st.paperWeight) * 100)} % Übungsfragen + {Math.round(st.paperWeight * 100)} %
-          Probeklausuren (Altklausuren doppelt). Karteikarten zählen nicht.
+          Overall = {Math.round((1 - st.paperWeight) * 100)}% practice questions + {Math.round(st.paperWeight * 100)}% mock exams (past exams count double). Flashcards don’t count.
         </p>
       )}
     </div>
@@ -269,8 +267,8 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
         const paperDone = paperQs.filter((p) => items[itemKey(subject.id, p.id)]).length;
         const facts = [
           `Level ${l.level.level} · ${l.level.name}`,
-          `${l.seen}/${l.total} Fragen`,
-          paperQs.length > 0 && `${paperDone}/${paperQs.length} Klausuraufgaben`,
+          `${l.seen}/${l.total} questions`,
+          paperQs.length > 0 && `${paperDone}/${paperQs.length} exam questions`,
           l.testBest > 0 && `Test ${pct(l.testBest)}`,
         ].filter(Boolean);
         return (
@@ -282,20 +280,20 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
               <LevelBadge ch={l} color={tint(subject.color)} size={mobile ? 40 : 46} />
               <span className="min-w-0 flex-1">
                 <span className="eyebrow block">
-                  Kapitel {i + 1} · {code}
+                  Chapter {i + 1} · {code}
                 </span>
                 <span className="block line-clamp-2 font-semibold leading-snug sm:text-lg">{rest.join(" · ") || l.title}</span>
                 <span className="mt-0.5 block truncate text-xs text-muted">{facts.join(" · ")}</span>
               </span>
               <span className="hidden w-28 shrink-0 sm:block">
                 <span className="flex justify-between text-xs text-muted">
-                  <span>Sicherheit</span>
-                  <span className="tabular-nums">{Math.round(l.combined * 100)} %</span>
+                  <span>confidence</span>
+                  <span className="tabular-nums">{Math.round(l.combined * 100)}%</span>
                 </span>
                 <Bar value={l.combined} color={tint(subject.color)} className="mt-1" />
               </span>
               {locked && i > 0 ? (
-                <LockKeyhole className="size-4 shrink-0 text-muted" aria-label="Nur mit vollem Zugang" />
+                <LockKeyhole className="size-4 shrink-0 text-muted" aria-label="Full access only" />
               ) : (
                 <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
               )}
@@ -338,9 +336,9 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
       {shown.length > 0 ? (
         <section>
           <SectionHead
-            title="Probeklausuren"
-            sub={`${st.papersDone} von ${shown.length} vollständig bearbeitet`}
-            link={{ href: `${base}/exam`, icon: FileText, label: "Alle Klausuren" }}
+            title="Mock exams"
+            sub={`${st.papersDone} of ${shown.length} fully worked through`}
+            link={{ href: `${base}/exam`, icon: FileText, label: "All exams" }}
             color={subject.color}
           />
           <div className="card divide-y divide-line">
@@ -360,26 +358,26 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold leading-snug sm:truncate">{p.title}</span>
                     <span className="block text-xs text-muted">
-                      {alt ? "Altklausur" : "Neue Klausur"} · {p.minutes} Min · {fmtPoints(p.points)} P.
+                      {alt ? "Past exam" : "New exam"} · {p.minutes} min · {fmtPoints(p.points)} pts
                     </span>
                   </span>
                   <span className="w-20 shrink-0 text-right text-xs sm:w-32">
                     {best >= 0 ? (
                       <span className="font-semibold tabular-nums" style={{ color: scoreColor(best) }}>
-                        <span className="max-sm:hidden">Bestwert </span>
+                        <span className="max-sm:hidden">Best score </span>
                         {pct(best)}
                       </span>
                     ) : prog >= 1 ? (
                       <span className="inline-flex items-center gap-1 font-semibold text-good">
-                        <CheckCircle2 className="size-3.5 sm:hidden" /> alle Aufgaben bearbeitet
+                        <CheckCircle2 className="size-3.5 sm:hidden" /> all questions done
                       </span>
                     ) : prog > 0 ? (
                       <>
-                        <span className="tabular-nums text-ink-2">{pct(prog)} bearbeitet</span>
+                        <span className="tabular-nums text-ink-2">{pct(prog)} done</span>
                         <Bar value={prog} color={subject.color} className="mt-1" />
                       </>
                     ) : (
-                      <span className="text-muted">offen</span>
+                      <span className="text-muted">open</span>
                     )}
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
@@ -398,11 +396,11 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-medium opacity-60">
-              Abschlusstest · {f.name}
+              Final test · {f.name}
             </span>
-            <span className="block font-semibold sm:text-lg">Fragen aus allen {st.lectures.length} Kapiteln</span>
+            <span className="block font-semibold sm:text-lg">Questions from all {st.lectures.length} chapters</span>
             <span className="mt-0.5 block text-xs opacity-70">
-              {f.short + f.mc + f.tf} Fragen · {f.minutes} Min
+              {f.short + f.mc + f.tf} questions · {f.minutes} min
             </span>
           </span>
           <ArrowRight className="size-4 shrink-0 opacity-70 transition group-hover:translate-x-0.5" />
@@ -412,9 +410,9 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
       {paperChapters.length > 0 && (
         <section>
           <SectionHead
-            title="Klausuraufgaben nach Kapitel"
-            sub="Einzelne Aufgaben aus den Probeklausuren üben – zählt auch für die Klausuren"
-            link={{ href: `${base}/exam?view=tasks`, icon: Table2, label: "Aufgaben-Tabelle" }}
+            title="Exam questions by chapter"
+            sub="Practise single questions from the mock exams. They count towards the exams too"
+            link={{ href: `${base}/exam?view=tasks`, icon: Table2, label: "Question table" }}
             color={subject.color}
           />
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
@@ -423,16 +421,16 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
                 type="button"
                 key={c.id}
                 onClick={() =>
-                  setPaperChoice({ id: c.id, label: `Kapitel ${c.n} · ${c.code}`, title: c.name, total: c.total, open: c.open })
+                  setPaperChoice({ id: c.id, label: `Chapter ${c.n} · ${c.code}`, title: c.name, total: c.total, open: c.open })
                 }
                 className="card group flex flex-col p-3 text-left sm:p-4"
               >
-                <span className="eyebrow">Kapitel {c.n} · {c.code}</span>
+                <span className="eyebrow">Chapter {c.n} · {c.code}</span>
                 <span className="mt-1 line-clamp-2 text-sm font-semibold leading-snug">{c.name}</span>
                 <span className="mt-auto pt-2">
                   <Bar value={c.done / c.total} color={subject.color} />
                   <span className="mt-1 block text-xs text-muted">
-                    <span className="font-semibold text-ink-2">{c.done}</span>/{c.total} bearbeitet
+                    <span className="font-semibold text-ink-2">{c.done}</span>/{c.total} done
                   </span>
                 </span>
               </button>
@@ -452,7 +450,7 @@ function ExamHistory({ exams, summary }: { exams: ExamRecord[]; summary: Subject
   const best = exams.reduce((b, e) => Math.max(b, examScore(e).score), 0);
   return (
     <section>
-      <h2 className="display mb-3 text-xl sm:text-2xl">Verlauf</h2>
+      <h2 className="display mb-3 text-xl sm:text-2xl">History</h2>
       <div className="card divide-y divide-line">
         {exams.slice(0, 6).map((e) => {
           const sc = examScore(e);
@@ -464,13 +462,13 @@ function ExamHistory({ exams, summary }: { exams: ExamRecord[]; summary: Subject
               <span className="min-w-0 flex-1 text-sm">
                 <span className="block truncate font-semibold">
                   {e.paper
-                    ? `${summary.papers.find((p) => p.id === e.paper)?.title ?? "Probeklausur"} · ${fmtPoints(toGrade(sc.score))}/${GRADE_MAX} P.`
-                    : `Abschlusstest · ${sc.correct}/${sc.total} richtig`}
-                  {sc.score === best && <Chip className="ml-2">Bestwert</Chip>}
+                    ? `${summary.papers.find((p) => p.id === e.paper)?.title ?? "Mock exam"} · ${fmtPoints(toGrade(sc.score))}/${GRADE_MAX} pts`
+                    : `Final test · ${sc.correct}/${sc.total} correct`}
+                  {sc.score === best && <Chip className="ml-2">Best score</Chip>}
                 </span>
                 <span className="text-muted">
-                  {new Date(e.finishedAt).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })} ·{" "}
-                  {Math.round(e.durationSec / 60)} Min
+                  {new Date(e.finishedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })} ·{" "}
+                  {Math.round(e.durationSec / 60)} min
                 </span>
               </span>
               <ArrowRight className="size-4 shrink-0 text-muted" />
@@ -500,7 +498,7 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
   const set = (pick: (i: SubjectSummary["items"][number]) => boolean) => {
     const qs = summary.items.filter(pick);
     const c = statusCounts(qs.map((i) => s.items[itemKey(subject.id, i.id)]));
-    return { n: qs.length, meta: `${c.first + c.recovered}/${qs.length} richtig` };
+    return { n: qs.length, meta: `${c.first + c.recovered}/${qs.length} correct` };
   };
   const checkup = set((i) => i.checkup);
   const quiz = set((i) => i.quiz);
@@ -521,18 +519,18 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
     {
       href: `${base}/practice?mode=due`,
       icon: RotateCcw,
-      title: "Fragen wiederholen",
+      title: "Review questions",
       count: st.due,
-      empty: "Gerade ist keine Frage fällig",
+      empty: "No questions are due right now",
     },
     ...(plainCards.length
       ? [
           {
             href: `${base}/cards`,
             icon: Layers,
-            title: "Karteikarten",
+            title: "Flashcards",
             count: dueCards(plainCards),
-            empty: newCards(plainCards) ? `${newCards(plainCards)} neue Karten warten` : "Gerade ist keine Karte fällig",
+            empty: newCards(plainCards) ? `${newCards(plainCards)} new cards waiting` : "No cards are due right now",
           },
         ]
       : []),
@@ -540,13 +538,13 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
 
   const groups: { title: string; rows: Row[] }[] = [
     {
-      title: "Aufgaben",
+      title: "Questions",
       rows: [
         {
           href: taskSetHref(subject.id, "all"),
           icon: Table2,
-          title: "Alle Übungen",
-          note: "Nach Kapitel filtern und auswählen",
+          title: "All exercises",
+          note: "Filter by chapter and pick",
           meta: `${summary.items.filter((i) => s.items[itemKey(subject.id, i.id)]).length}/${summary.items.length}`,
         },
         ...(quiz.n
@@ -565,7 +563,7 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
           ? [{ href: taskSetHref(subject.id, "tutorial"), icon: NotebookPen, title: subject.tutorialLabel, note: subject.tutorialNote, meta: tutorial.meta }]
           : []),
         ...(checkup.n
-          ? [{ href: `${base}/practice?mode=checkup`, icon: ClipboardCheck, title: "Check-up-Fragen", note: "Kurze Fragen zum Kapitelende", meta: checkup.meta }]
+          ? [{ href: `${base}/practice?mode=checkup`, icon: ClipboardCheck, title: "Check-up questions", note: "Short questions at the end of each chapter", meta: checkup.meta }]
           : []),
         ...(mc.n ? [{ href: `${base}/practice?mode=mc`, icon: ListChecks, title: subject.mcLabel, note: subject.mcNote, meta: mc.meta }] : []),
         ...(hasTf
@@ -573,29 +571,29 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
               {
                 href: `${base}/blitz`,
                 icon: Zap,
-                title: "Blitzrunde",
-                note: "60 Sekunden True/False",
-                meta: s.blitzBest[subject.id] ? `Rekord ${s.blitzBest[subject.id]}` : undefined,
+                title: "Blitz round",
+                note: "60 seconds of true/false",
+                meta: s.blitzBest[subject.id] ? `Record ${s.blitzBest[subject.id]}` : undefined,
               },
             ]
           : []),
       ],
     },
     {
-      title: "Gezielt wiederholen",
+      title: "Targeted review",
       rows: [
         {
           href: `${base}/practice?mode=weak`,
           icon: Target,
-          title: "Schwächen",
-          note: st.seen ? "Deine unsichersten Fragen" : "Verfügbar nach ein paar Fragen",
+          title: "Weak spots",
+          note: st.seen ? "The questions you’re least sure about" : "Available after a few questions",
         },
         ...decks.map((d) => {
           const cs = summary.cards.filter((c) => c.deck === d);
-          return { href: `${base}/cards?deck=${encodeURIComponent(d)}`, icon: KeyRound, title: d, note: `${newCards(cs)} neue Karten`, meta: `${dueCards(cs)} fällig` };
+          return { href: `${base}/cards?deck=${encodeURIComponent(d)}`, icon: KeyRound, title: d, note: `${newCards(cs)} new cards`, meta: `${dueCards(cs)} due` };
         }),
         ...(mine.size
-          ? [{ href: `${base}/practice?mode=marked`, icon: Bookmark, title: "Von mir markiert", meta: String(mine.size) }]
+          ? [{ href: `${base}/practice?mode=marked`, icon: Bookmark, title: "Marked by me", meta: String(mine.size) }]
           : []),
         // immer sichtbar, sobald die Lerngruppe verfügbar ist – auch wenn noch niemand etwas markiert hat
         ...(others.size || groupOn
@@ -603,27 +601,27 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
               {
                 href: `${base}/practice?mode=others`,
                 icon: Users,
-                title: "Von anderen markiert",
+                title: "Marked by others",
                 note: others.size
                   ? whoText(otherNames)
                   : groupState === "loading"
-                    ? "Wird geladen …"
+                    ? "Loading …"
                     : groupState === "error"
-                      ? "Gerade nicht erreichbar"
-                      : "Noch keine",
+                      ? "Not available right now"
+                      : "None yet",
                 meta: others.size ? String(others.size) : undefined,
               },
             ]
           : []),
-        ...(markedC ? [{ href: `${base}/cards?marked=1`, icon: Bookmark, title: "Markierte Karten", meta: String(markedC) }] : []),
+        ...(markedC ? [{ href: `${base}/cards?marked=1`, icon: Bookmark, title: "Marked cards", meta: String(markedC) }] : []),
       ],
     },
     {
-      title: "Nachschlagen",
+      title: "Look it up",
       rows: [
-        ...(summary.formulas.length ? [{ href: `${base}/formulas`, icon: Sigma, title: "Formelübersicht" }] : []),
-        ...(summary.frameworks.length ? [{ href: `${base}/frameworks`, icon: LayoutGrid, title: "Framework-Übersicht" }] : []),
-        ...(summary.casebook ? [{ href: `${base}/cases`, icon: Briefcase, title: "Case Studies" }] : []),
+        ...(summary.formulas.length ? [{ href: `${base}/formulas`, icon: Sigma, title: "Formula overview" }] : []),
+        ...(summary.frameworks.length ? [{ href: `${base}/frameworks`, icon: LayoutGrid, title: "Framework overview" }] : []),
+        ...(summary.casebook ? [{ href: `${base}/cases`, icon: Briefcase, title: "Case studies" }] : []),
       ],
     },
   ].filter((g) => g.rows.length);
@@ -632,14 +630,14 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
   return (
     <div className="space-y-6 sm:space-y-8">
       <section>
-        <h2 className="display mb-3 text-xl">Heute dran</h2>
+        <h2 className="display mb-3 text-xl">Due today</h2>
         <div className={cn("grid gap-2 sm:gap-3", today.length > 1 && "sm:grid-cols-2")}>
           {today.map((m) => (
             <Link key={m.href} href={m.href} className="card group flex items-center gap-4 p-4 sm:p-5">
               <m.icon className="size-6 shrink-0" strokeWidth={1.75} style={{ color: tint(subject.color) }} />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold sm:text-lg">{m.title}</span>
-                <span className={cn("block text-sm", m.count ? "font-semibold text-ink" : "text-muted")}>{m.count ? `${m.count} fällig` : m.empty}</span>
+                <span className={cn("block text-sm", m.count ? "font-semibold text-ink" : "text-muted")}>{m.count ? `${m.count} due` : m.empty}</span>
               </span>
               <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
             </Link>
@@ -751,7 +749,7 @@ function ExamCountdown({
         }}
       >
         <label className="inline-flex items-center gap-1.5 font-semibold">
-          <CalendarClock className="size-4" /> Klausur am
+          <CalendarClock className="size-4" /> Exam on
           <input
             type="date"
             value={draft}
@@ -762,10 +760,10 @@ function ExamCountdown({
           />
         </label>
         <button type="submit" className="h-9 rounded-md bg-ink px-4 font-semibold text-bg">
-          Speichern
+          Save
         </button>
         <button type="button" onClick={() => setEditing(false)} className="h-9 rounded-md px-3 font-semibold text-muted hover:text-ink">
-          Abbrechen
+          Cancel
         </button>
         {date && (
           <button
@@ -776,7 +774,7 @@ function ExamCountdown({
             }}
             className="h-9 rounded-md px-3 text-muted underline-offset-2 hover:text-ink hover:underline"
           >
-            Termin entfernen
+            Remove date
           </button>
         )}
       </form>
@@ -791,10 +789,10 @@ function ExamCountdown({
         setEditing(true);
       }}
       className="-mx-1 inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold text-muted transition hover:bg-surface-2 hover:text-ink"
-      aria-label={date ? "Klausurtermin ändern" : "Klausurtermin eintragen"}
+      aria-label={date ? "Change exam date" : "Add exam date"}
     >
       <Pencil className="size-3.5" />
-      {date ? "Termin ändern" : "Klausurtermin eintragen"}
+      {date ? "Change date" : "Add exam date"}
     </button>
   );
 
@@ -804,9 +802,9 @@ function ExamCountdown({
     return (
       <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span className="inline-flex items-center gap-1 rounded bg-good-soft px-2.5 py-1 text-xs font-semibold text-good">
-          <Check className="size-3.5" strokeWidth={3} /> Abgeschlossen
+          <Check className="size-3.5" strokeWidth={3} /> Completed
         </span>
-        <span className="text-muted">Klausur geschrieben · {fmtExamDate(date, true)}</span>
+        <span className="text-muted">Exam taken · {fmtExamDate(date, true)}</span>
         {edit}
       </p>
     );
@@ -816,16 +814,16 @@ function ExamCountdown({
   const need = Math.max(0, READINESS_TARGET - readiness);
   const target = Math.round(READINESS_TARGET * 100);
   let pace: string;
-  if (!need) pace = `Ziel ${target} % erreicht`;
+  if (!need) pace = `${target}% goal reached`;
   else {
-    const perDay = ((need / Math.max(1, days)) * 100).toLocaleString("de-DE", { maximumFractionDigits: 1 });
-    pace = `Für ${target} % Readiness: +${perDay} Punkte pro Tag`;
+    const perDay = ((need / Math.max(1, days)) * 100).toLocaleString("en-GB", { maximumFractionDigits: 1 });
+    pace = `For ${target}% readiness: +${perDay} points per day`;
   }
   return (
     <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <span className={cn("inline-flex items-center gap-1.5 font-semibold", days <= 7 && "text-bad")}>
         <CalendarClock className="size-4" />
-        Klausur {fmtExamDate(date, true)} · {countdown(days)}
+        Exam {fmtExamDate(date, true)} · {countdown(days)}
       </span>
       <span className="text-muted">{pace}</span>
       {edit}

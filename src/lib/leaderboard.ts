@@ -45,7 +45,7 @@ export function writePublished(p: Published | null) {
 
 export async function loadBoard() {
   if (typeof navigator !== "undefined" && !navigator.onLine) {
-    useBoard.setState({ status: "error", error: "Offline – die Rangliste lädt, sobald du wieder online bist." });
+    useBoard.setState({ status: "error", error: "You’re offline. The leaderboard loads as soon as you’re back online." });
     return;
   }
   useBoard.setState({ status: "loading", error: null });

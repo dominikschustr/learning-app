@@ -22,12 +22,12 @@ export type DuckSpec = {
 };
 
 export const DUCKS: Record<DuckKind, DuckSpec> = {
-  normal: { name: "Stockente", emoji: "🦆", hp: 1, seconds: 13, weight: 55, worth: 1 },
-  ninja: { name: "Ninja-Ente", emoji: "🦆", hp: 1, seconds: 4.5, weight: 13, worth: 1, quip: "Ninja-Ente erwischt. Sie hat dich auch nicht kommen sehen." },
-  zombie: { name: "Zombie-Ente", emoji: "🦆", hp: 2, seconds: 16, weight: 12, worth: 1, quip: "Jetzt ist sie wirklich tot. Glauben wir.", hurt: "Die war schon tot. Noch mal!" },
-  gold: { name: "Goldente", emoji: "🦆", hp: 1, seconds: 8, weight: 8, worth: 5, quip: "Eine Goldente! Zählt wie fünf." },
-  goose: { name: "Boss-Gans", emoji: "🪿", hp: 5, seconds: 18, weight: 6, worth: 1, quip: "Die Boss-Gans ist besiegt. Weihnachten ist gerettet.", hurt: "HONK! Jetzt ist sie sauer." },
-  chick: { name: "Küken", emoji: "🐥", hp: 1, seconds: 17, weight: 6, worth: 0, quip: "Das war ein Küken. Bist du jetzt stolz?" },
+  normal: { name: "Mallard", emoji: "🦆", hp: 1, seconds: 13, weight: 55, worth: 1 },
+  ninja: { name: "Ninja duck", emoji: "🦆", hp: 1, seconds: 4.5, weight: 13, worth: 1, quip: "Ninja duck caught. It didn’t see you coming either." },
+  zombie: { name: "Zombie duck", emoji: "🦆", hp: 2, seconds: 16, weight: 12, worth: 1, quip: "Now it’s really dead. We think.", hurt: "It was already dead. Again!" },
+  gold: { name: "Golden duck", emoji: "🦆", hp: 1, seconds: 8, weight: 8, worth: 5, quip: "A golden duck! Counts as five." },
+  goose: { name: "Boss goose", emoji: "🪿", hp: 5, seconds: 18, weight: 6, worth: 1, quip: "The boss goose is defeated. Christmas is saved.", hurt: "HONK! Now it’s angry." },
+  chick: { name: "Duckling", emoji: "🐥", hp: 1, seconds: 17, weight: 6, worth: 0, quip: "That was a duckling. Proud of yourself?" },
 };
 
 export const DUCK_KINDS = Object.keys(DUCKS) as DuckKind[];

@@ -23,9 +23,9 @@ const DECK_SIZE = 20;
 type DeckFilter = "new" | "wrong" | "marked";
 
 const FILTER_TITLE: Record<DeckFilter, string> = {
-  new: "Neue Karten",
-  wrong: "Nicht gewusste Karten",
-  marked: "Markierte Karten",
+  new: "New cards",
+  wrong: "Cards you didn’t know",
+  marked: "Marked cards",
 };
 
 export function Flashcards({
@@ -172,24 +172,24 @@ function Deck({
         {filter === "marked" && <Bookmark className="mx-auto mb-4 size-12 text-accent" />}
         <h1 className="display text-4xl sm:text-5xl">
           {filter === "marked"
-            ? "Keine Karten markiert"
+            ? "No cards marked"
             : filter === "new"
-              ? "Alle Karten schon gesehen"
+              ? "Already seen all cards"
               : filter === "wrong"
-                ? "Keine offenen Karten"
-                : "Keine Karteikarten"}
+                ? "No open cards"
+                : "No flashcards"}
         </h1>
         <p className="mt-2 text-muted">
           {filter === "marked"
-            ? "Tippe bei einer Karteikarte auf das Lesezeichen (oder drücke M) – sie landet dann hier zum Wiederholen."
+            ? "Tap the bookmark on a flashcard (or press M) and it shows up here for review."
             : filter === "new"
-              ? "Du hast jede Karte hier mindestens einmal bearbeitet."
+              ? "You’ve worked on every card here at least once."
               : filter === "wrong"
-                ? "Alle bearbeiteten Karten hast du zuletzt gewusst."
-                : "Für diese Auswahl gibt es noch keine Karten."}
+                ? "You knew every card the last time you saw it."
+                : "There are no cards for this selection yet."}
         </p>
         <ButtonLink className="mt-6" href={base}>
-          Zurück
+          Back
         </ButtonLink>
       </div>
     );
@@ -198,22 +198,22 @@ function Deck({
   if (done) {
     return (
       <div className="mx-auto max-w-lg py-10 text-center">
-        <p className="eyebrow">Stapel durch</p>
+        <p className="eyebrow">Deck finished</p>
         <h1 className="display text-4xl sm:text-5xl mt-2">
-          {knownCount} von {rated} gewusst
+          {knownCount} of {rated} known
         </h1>
-        <p className="mt-3 text-muted">+{xp} XP · Karten, die du nicht wusstest, kommen bald wieder.</p>
+        <p className="mt-3 text-muted">+{xp} XP · Cards you didn’t know will come back soon.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           {unknown.length > 0 && (
             <Button onClick={() => onRestart(unknown)}>
-              <RotateCcw className="size-4" /> {unknown.length} unsichere nochmal
+              <RotateCcw className="size-4" /> {unknown.length} unsure again
             </Button>
           )}
           <Button variant="secondary" onClick={() => onRestart()}>
-            Neuer Stapel
+            New deck
           </Button>
           <ButtonLink variant="ghost" href={home}>
-            Zurück
+            Back
           </ButtonLink>
         </div>
       </div>
@@ -228,7 +228,7 @@ function Deck({
       <SessionBar exitHref={home} progress={index / deck.length} xp={xp} color={subject.color} />
       <div className="mb-4 flex items-center justify-between gap-3 text-xs text-muted">
         <span className="min-w-0">
-          {filter ? FILTER_TITLE[filter] : (deckName ?? "Karteikarten")} · {lectureTitle}
+          {filter ? FILTER_TITLE[filter] : (deckName ?? "Flashcards")} · {lectureTitle}
         </span>
         <span className="flex shrink-0 items-center gap-2">
           <span className="tabular-nums">
@@ -249,15 +249,15 @@ function Deck({
 
       <div className="mt-6 grid grid-cols-2 gap-3">
         <Button variant="secondary" disabled={!flipped} onClick={() => rate(false)} className="h-14 text-base">
-          <Undo2 className="size-4 text-bad" /> Nochmal <span className="kbd hidden sm:inline-flex">1</span>
+          <Undo2 className="size-4 text-bad" /> Again <span className="kbd hidden sm:inline-flex">1</span>
         </Button>
         <Button variant="secondary" disabled={!flipped} onClick={() => rate(true)} className="h-14 text-base">
-          <Check className="size-4 text-good" /> Gewusst <span className="kbd hidden sm:inline-flex">2</span>
+          <Check className="size-4 text-good" /> Knew it <span className="kbd hidden sm:inline-flex">2</span>
         </Button>
       </div>
       <div className="mt-3 flex justify-center">
         <Button variant="ghost" onClick={skip} className="text-muted">
-          <SkipForward className="size-4" /> Überspringen <span className="kbd ml-1 hidden sm:inline-flex">S</span>
+          <SkipForward className="size-4" /> Skip <span className="kbd ml-1 hidden sm:inline-flex">S</span>
         </Button>
       </div>
     </div>
@@ -268,16 +268,16 @@ function Deck({
 type Kind = "new" | "learn" | "review";
 
 const KINDS: { kind: Kind; label: string; cls: string }[] = [
-  { kind: "new", label: "Neu", cls: "text-accent" },
-  { kind: "learn", label: "Lernen", cls: "text-bad" },
-  { kind: "review", label: "Wiederholen", cls: "text-good" },
+  { kind: "new", label: "New", cls: "text-accent" },
+  { kind: "learn", label: "Learning", cls: "text-bad" },
+  { kind: "review", label: "Review", cls: "text-good" },
 ];
 
 const GRADES: { grade: Grade; label: string; key: string; cls: string }[] = [
-  { grade: "again", label: "Nochmal", key: "1", cls: "text-bad" },
-  { grade: "hard", label: "Schwer", key: "2", cls: "text-warn" },
-  { grade: "good", label: "Gut", key: "3", cls: "text-good" },
-  { grade: "easy", label: "Einfach", key: "4", cls: "text-accent" },
+  { grade: "again", label: "Again", key: "1", cls: "text-bad" },
+  { grade: "hard", label: "Hard", key: "2", cls: "text-warn" },
+  { grade: "good", label: "Good", key: "3", cls: "text-good" },
+  { grade: "easy", label: "Easy", key: "4", cls: "text-accent" },
 ];
 
 /** Wie viele Karten später eine Karte in Box 1 (10 Min) in derselben Sitzung wiederkommt. */
@@ -285,11 +285,11 @@ const AGAIN_GAP: Partial<Record<Grade, number>> = { again: 3, hard: 6 };
 
 function untilLabel(ms: number): string {
   const min = Math.max(1, Math.round(ms / 60_000));
-  if (min < 60) return `in ${min} Min`;
+  if (min < 60) return `in ${min} min`;
   const h = Math.round(min / 60);
-  if (h < 24) return `in ${h} Std`;
+  if (h < 24) return `in ${h} h`;
   const d = Math.round(h / 24);
-  return d === 1 ? "morgen" : `in ${d} Tagen`;
+  return d === 1 ? "tomorrow" : `in ${d} days`;
 }
 
 /**
@@ -408,27 +408,27 @@ function AnkiDeck({
       <div className="mx-auto max-w-lg py-10 text-center">
         <p className="eyebrow">{deckName}</p>
         <h1 className="display mt-2 text-4xl sm:text-5xl">
-          {fresh > 0 ? "Sitzung beendet" : rated ? "Für heute geschafft" : "Gerade nichts fällig"}
+          {fresh > 0 ? "Session ended" : rated ? "Done for today" : "Nothing due right now"}
         </h1>
         {rated > 0 && (
           <p className="mt-3 text-muted">
-            {done} {done === 1 ? "Karte" : "Karten"} gelernt · {GRADES.map((g) => `${tally[g.grade]}× ${g.label}`).join(" · ")} · +{xp} XP
+            {done} {done === 1 ? "card" : "cards"} studied · {GRADES.map((g) => `${tally[g.grade]}× ${g.label}`).join(" · ")} · +{xp} XP
           </p>
         )}
         <p className="mt-2 text-muted">
           {fresh > 0
-            ? `${fresh} neue ${fresh === 1 ? "Karte wartet" : "Karten warten"} noch.`
+            ? `${fresh} new ${fresh === 1 ? "card is" : "cards are"} still waiting.`
             : next
-              ? `Nächste Wiederholung ${untilLabel(next - now)}.`
-              : "Alle Karten sind gelernt."}
+              ? `Next review ${untilLabel(next - now)}.`
+              : "All cards are learned."}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
-          {fresh > 0 && <Button onClick={() => onRestart()}>Weiterlernen</Button>}
+          {fresh > 0 && <Button onClick={() => onRestart()}>Keep studying</Button>}
           <Button variant={fresh > 0 ? "secondary" : "primary"} onClick={() => onRestart(pool)}>
-            <RotateCcw className="size-4" /> Alle {pool.length} Karten durchgehen
+            <RotateCcw className="size-4" /> Go through all {pool.length} cards
           </Button>
           <ButtonLink variant="ghost" href={home}>
-            Zurück
+            Back
           </ButtonLink>
         </div>
       </div>
@@ -447,7 +447,7 @@ function AnkiDeck({
           {deckName} · {lectureTitle}
         </span>
         <span className="flex shrink-0 items-center gap-3">
-          <span className="flex gap-2 font-semibold tabular-nums" aria-label="Neu, Lernen, Wiederholen">
+          <span className="flex gap-2 font-semibold tabular-nums" aria-label="New, Learning, Review">
             {KINDS.map(({ kind, label, cls }) => (
               <span
                 key={kind}
@@ -485,13 +485,13 @@ function AnkiDeck({
       ) : (
         <div className="mt-6">
           <Button onClick={() => setFlipped(true)} className="h-16 w-full text-base">
-            Antwort zeigen <span className="kbd ml-1 hidden sm:inline-flex">Leertaste</span>
+            Show answer <span className="kbd ml-1 hidden sm:inline-flex">Space</span>
           </Button>
         </div>
       )}
       <div className="mt-3 flex justify-center">
         <Button variant="ghost" onClick={skip} className="text-muted">
-          <SkipForward className="size-4" /> Zurückstellen <span className="kbd ml-1 hidden sm:inline-flex">S</span>
+          <SkipForward className="size-4" /> Postpone <span className="kbd ml-1 hidden sm:inline-flex">S</span>
         </Button>
       </div>
     </div>
@@ -528,7 +528,7 @@ function CardFlip({
         <button
           type="button"
           onClick={onFlip}
-          aria-label={flipped ? "Vorderseite zeigen" : "Rückseite zeigen"}
+          aria-label={flipped ? "Show front" : "Show back"}
           className={cn(
             "flip-inner relative block w-full text-left",
             formula ? "h-[30rem] sm:h-[32rem]" : "h-[22rem] sm:h-[24rem]",
@@ -540,12 +540,12 @@ function CardFlip({
           ) : (
             <>
           <div className="flip-face card absolute inset-0 flex flex-col p-8">
-            <span className="eyebrow">Begriff</span>
+            <span className="eyebrow">Term</span>
             <p className="display my-auto text-center text-3xl sm:text-4xl">
               <FormulaText text={card.front} />
             </p>
             <span className="text-center text-xs text-muted">
-              Tippen zum Umdrehen <span className="kbd ml-1 hidden sm:inline-flex">Leertaste</span>
+              Tap to flip <span className="kbd ml-1 hidden sm:inline-flex">Space</span>
             </span>
           </div>
           <div
@@ -573,7 +573,7 @@ function FormulaFaces({ f, color }: { f: RenderedFormula; color: string }) {
     <>
       <div className="flip-face card absolute inset-0 flex flex-col p-6 sm:p-8">
         <div className="flex items-start justify-between gap-2">
-          <span className="eyebrow">Formel</span>
+          <span className="eyebrow">Formula</span>
           <SheetBadge sheet={f.sheet} color={color} />
         </div>
         <div className="my-auto text-center">
@@ -581,7 +581,7 @@ function FormulaFaces({ f, color }: { f: RenderedFormula; color: string }) {
           {f.use && <FormulaText text={f.use} className="mx-auto mt-4 block max-w-md leading-relaxed text-ink-2" />}
         </div>
         <span className="text-center text-xs text-muted">
-          Formel aufschreiben, dann umdrehen <span className="kbd ml-1 hidden sm:inline-flex">Leertaste</span>
+          Write the formula down, then flip <span className="kbd ml-1 hidden sm:inline-flex">Space</span>
         </span>
       </div>
       <div className="flip-face flip-back card absolute inset-0 overflow-y-auto p-5 sm:p-6">

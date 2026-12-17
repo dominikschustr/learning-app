@@ -79,8 +79,8 @@ export function WeekWinner() {
   }, [show]);
 
   const me = show?.winners.some((w) => w.id === uid);
-  const names = show?.winners.map((w) => (w.id === uid ? "Du" : w.name)) ?? [];
-  const title = me && names.length === 1 ? "Du bist Wochensieger!" : `${names.join(" & ")} ${names.length > 1 ? "sind" : "ist"} Wochensieger!`;
+  const names = show?.winners.map((w) => (w.id === uid ? "You" : w.name)) ?? [];
+  const title = me && names.length === 1 ? "You won the week!" : `${names.join(" & ")} won the week!`;
 
   return (
     <AnimatePresence>
@@ -89,7 +89,7 @@ export function WeekWinner() {
           key="week-winner"
           role="dialog"
           aria-modal="true"
-          aria-label="Wochensieger"
+          aria-label="Winner of the week"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -120,18 +120,18 @@ export function WeekWinner() {
               </motion.span>
             </motion.div>
             <motion.div initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.45 }}>
-              <p className="eyebrow relative mt-5">Wochenliga · KW {isoWeek(show.week)}</p>
+              <p className="eyebrow relative mt-5">Weekly league · Week {isoWeek(show.week)}</p>
               <h2 className="display relative mt-2 text-2xl leading-tight">{title}</h2>
               <p className="relative mt-2 text-sm text-muted">
-                {show.xp.toLocaleString("de-DE")} XP letzte Woche
-                {me ? " – Glückwunsch!" : " – Glückwunsch! Diese Woche ist alles wieder offen."}
+                {show.xp.toLocaleString("en-GB")} XP last week
+                {me ? ". Congratulations!" : ". Congratulations! This week everything is open again."}
               </p>
               <button
                 type="button"
                 onClick={() => setShow(null)}
                 className="relative mt-5 inline-flex h-10 items-center rounded-md bg-ink px-5 text-sm font-semibold text-bg transition hover:opacity-90"
               >
-                Weiter
+                Continue
               </button>
             </motion.div>
           </motion.div>

@@ -32,14 +32,14 @@ export function MarkButton({
   const shared = kind === "q";
   const on = shared ? who.some((h) => h.me) : cardOn;
   const others = shared ? who.filter((h) => !h.me).length : 0;
-  const text = on ? "Markiert" : "Markieren";
+  const text = on ? "Marked" : "Mark";
   const title = on
-    ? "Markierung entfernen"
+    ? "Remove mark"
     : others
-      ? `${whoText(who)} ${others === 1 ? "hat" : "haben"} das markiert – auch selbst markieren`
+      ? `${whoText(who)} marked this. Mark it too`
       : shared
-        ? "Markieren – zum Wiederholen, deine Lerngruppe sieht es auch"
-        : "Zum späteren Wiederholen markieren";
+        ? "Mark for review. Your study group sees it too"
+        : "Mark to review later";
 
   return (
     <button
@@ -70,7 +70,7 @@ export function MarkButton({
 export function MarkNote({
   subjectId,
   id,
-  noun = "diese Frage",
+  noun = "this question",
   className,
 }: {
   subjectId: string;
@@ -80,7 +80,7 @@ export function MarkNote({
 }) {
   const who = useHighlighters(markKey("q", subjectId, id));
   if (!who.some((h) => !h.me)) return null;
-  const names = who.map((h) => (h.me ? "Du" : h.name)).join(", ");
+  const names = who.map((h) => (h.me ? "You" : h.name)).join(", ");
   return (
     <span
       title={names}

@@ -15,7 +15,7 @@ describe("Einladungen per E-Mail-Adresse", () => {
   it("bereitet eine E-Mail mit Liga und Link vor", () => {
     const url = new URL(inviteMailto(["a@uni.de", "b@uni.de"], "Die & Wir", "https://app.test/leaderboard/"));
     expect(decodeURIComponent(url.pathname)).toBe("a@uni.de,b@uni.de");
-    expect(url.searchParams.get("subject")).toContain("„Die & Wir“");
+    expect(url.searchParams.get("subject")).toContain("“Die & Wir”");
     expect(url.searchParams.get("body")).toContain("https://app.test/leaderboard/");
   });
 });

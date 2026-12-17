@@ -67,10 +67,10 @@ function FreePages({
   if (access === "error") {
     return (
       <div className="card mx-auto max-w-md p-8 text-center">
-        <p className="font-semibold">Dein Zugang ließ sich gerade nicht prüfen</p>
-        <p className="mt-1 text-sm text-muted">Prüfe deine Internetverbindung und versuche es noch einmal.</p>
+        <p className="font-semibold">We couldn’t check your access just now</p>
+        <p className="mt-1 text-sm text-muted">Check your internet connection and try again.</p>
         <Button className="mt-5" onClick={() => void loadAccess()}>
-          <RefreshCw className="size-4" /> Erneut versuchen
+          <RefreshCw className="size-4" /> Try again
         </Button>
       </div>
     );
@@ -79,21 +79,21 @@ function FreePages({
 }
 
 const INCLUDED = [
-  "Alle Kapitel in allen Fächern",
-  "Probeklausuren mit ausführlichen Lösungen",
-  "Alle Übungsaufgaben und Karteikarten",
-  "Fehleranalyse und Wiederholung nach Plan",
+  "Every chapter in every subject",
+  "Mock exams with detailed solutions",
+  "All practice questions and flashcards",
+  "Mistake analysis and scheduled reviews",
 ];
 
 export function PaywallScreen({ subject }: { subject?: { name: string; href: string; free: string } }) {
   return (
     <div className="mx-auto max-w-lg">
       <Link href={subject?.href ?? "/"} className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
-        <ArrowLeft className="size-4" /> {subject?.name ?? "Übersicht"}
+        <ArrowLeft className="size-4" /> {subject?.name ?? "Overview"}
       </Link>
       <section className="card mt-5 p-6 sm:p-8">
-        <h1 className="display text-3xl sm:text-4xl">Voller Zugang</h1>
-        <p className="mt-2 text-ink-2">Das erste Kapitel jedes Fachs ist kostenlos. Für alles andere brauchst du den vollen Zugang.</p>
+        <h1 className="display text-3xl sm:text-4xl">Full access</h1>
+        <p className="mt-2 text-ink-2">The first chapter of every subject is free. For everything else you need full access.</p>
         <ul className="mt-6 grid gap-3">
           {INCLUDED.map((t) => (
             <li key={t} className="flex items-start gap-2.5">
@@ -103,26 +103,26 @@ export function PaywallScreen({ subject }: { subject?: { name: string; href: str
         </ul>
         {/* Hier kommt der Kauf hin, sobald ein Bezahlsystem angebunden ist */}
         <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          <Button disabled>Zugang kaufen</Button>
+          <Button disabled>Buy access</Button>
           {subject && (
             <ButtonLink variant="secondary" href={subject.free}>
-              Kostenloses Kapitel öffnen <ArrowRight className="size-4" />
+              Open the free chapter <ArrowRight className="size-4" />
             </ButtonLink>
           )}
         </div>
-        <p className="mt-3 text-sm text-muted">Der Kauf ist noch nicht möglich.</p>
+        <p className="mt-3 text-sm text-muted">Buying isn’t possible yet.</p>
       </section>
     </div>
   );
 }
 
-/** Lädt den Zugang des Kontos und schaltet über /settings/?paywall=an|aus die Vorschau auf diesem Gerät. */
+/** Lädt den Zugang des Kontos und schaltet über /settings/?paywall=on|off die Vorschau auf diesem Gerät. */
 export function useAccessSync(ready: boolean) {
   const uid = useAuth((s) => s.session?.uid);
   useEffect(() => {
     if (!ready || !uid) return;
     const wish = window.location.pathname.includes("/settings") ? new URLSearchParams(window.location.search).get("paywall") : null;
-    if (wish === "an" || wish === "aus") useAccess.setState({ preview: wish === "an" });
+    if (wish === "on" || wish === "off") useAccess.setState({ preview: wish === "on" });
     void loadAccess();
   }, [ready, uid]);
 }

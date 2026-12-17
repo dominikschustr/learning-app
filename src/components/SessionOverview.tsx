@@ -49,7 +49,7 @@ export function SessionOverview<E extends SessionEntry>({ open, ...props }: Prop
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-label="Übersicht über den Durchgang"
+            aria-label="Overview of this round"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -74,26 +74,26 @@ function Panel<E extends SessionEntry>({ onClose, subject, queue, index, results
   const order = subject.lectures.map((l) => l.id);
   const lectures = [...plan.lectures].sort((a, b) => order.indexOf(a.lecture) - order.indexOf(b.lecture));
   const past = [
-    `${plan.right} richtig`,
-    `${plan.wrong} falsch`,
-    plan.skipped > 0 && `${plan.skipped} übersprungen`,
+    `${plan.right} correct`,
+    `${plan.wrong} wrong`,
+    plan.skipped > 0 && `${plan.skipped} skipped`,
   ].filter(Boolean);
 
   return (
     <>
       <header className="flex items-start justify-between gap-3 border-b border-line px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:px-6">
         <div>
-          <p className="eyebrow">Dieser Durchgang</p>
+          <p className="eyebrow">This round</p>
           <h2 className="display text-2xl">
-            {left ? `Noch ${left} ${left === 1 ? "Aufgabe" : "Aufgaben"}` : "Keine Aufgabe mehr offen"}
+            {left ? `${left} ${left === 1 ? "question" : "questions"} to go` : "No questions left"}
           </h2>
-          <p className="mt-1 text-sm text-muted">Bisher {past.join(" · ")}</p>
+          <p className="mt-1 text-sm text-muted">So far {past.join(" · ")}</p>
         </div>
         <button
           type="button"
           autoFocus
           onClick={onClose}
-          aria-label="Übersicht schließen"
+          aria-label="Close overview"
           className="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
         >
           <X className="size-5" />
@@ -104,25 +104,24 @@ function Panel<E extends SessionEntry>({ onClose, subject, queue, index, results
         {left > 0 && (
           <>
             <Counts
-              title="Aufgabentypen"
+              title="Question types"
               total={left}
               color={subject.color}
               rows={plan.types.map(({ type, n }) => ({ key: type, label: TASK_TYPE[type][n === 1 ? 0 : 1], n }))}
             />
             {lectures.length > 1 && (
               <Counts
-                title="Kapitel"
+                title="Chapters"
                 total={left}
                 color={subject.color}
                 rows={lectures.map(({ lecture, n }) => ({ key: lecture, label: titleOf.get(lecture) ?? lecture, n }))}
               />
             )}
             <section>
-              <h3 className="eyebrow">Reihenfolge</h3>
+              <h3 className="eyebrow">Order</h3>
               {plan.retries > 0 && (
                 <p className="mt-1 text-xs text-muted">
-                  {plan.retries === 1 ? "Eine Aufgabe ist" : `${plan.retries} Aufgaben sind`} ein zweiter Versuch, weil du beim ersten Mal falsch
-                  lagst.
+                  {plan.retries === 1 ? "One question is" : `${plan.retries} questions are`} a second attempt because you got it wrong the first time.
                 </p>
               )}
               <ol className="mt-2 divide-y divide-line/70">
@@ -137,11 +136,11 @@ function Panel<E extends SessionEntry>({ onClose, subject, queue, index, results
                           <FormulaText text={q.type === "tf" ? q.statement : q.prompt} />
                         </span>
                         <span className="mt-0.5 block text-xs text-muted">
-                          {current && <span className="font-semibold text-accent">Aktuell · </span>}
+                          {current && <span className="font-semibold text-accent">Current · </span>}
                           {[TASK_TYPE[taskType(q)][0], code(q.lecture), caseOf(q)?.title].filter(Boolean).join(" · ")}
                           {retry && (
                             <span className="ml-1.5 inline-flex items-center gap-1 font-semibold text-warn">
-                              <RotateCcw className="size-3" /> Zweiter Versuch
+                              <RotateCcw className="size-3" /> Second attempt
                             </span>
                           )}
                         </span>

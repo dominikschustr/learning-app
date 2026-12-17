@@ -78,20 +78,20 @@ export type MapCell = Rate & { lecture: string; type: QuestionType; ids: string[
 
 export type Dimension = { key: string; label: string; rows: (Rate & { label: string; ids: string[] })[] };
 
-export const TYPE_LABEL: Record<QuestionType, string> = { mc: "Multiple Choice", tf: "Wahr/Falsch", short: "Kurzantwort" };
+export const TYPE_LABEL: Record<QuestionType, string> = { mc: "Multiple Choice", tf: "True/False", short: "Short answer" };
 const VERB_LABEL: Record<ShortQuestion["verb"], string> = {
-  define: "Definieren",
-  state: "Aufzählen",
-  explain: "Erklären",
-  calculate: "Rechnen",
+  define: "Define",
+  state: "State",
+  explain: "Explain",
+  calculate: "Calculate",
 };
 const BASIS_LABEL: Record<Basis["kind"], string> = {
-  exam: "Altklausur",
-  slides: "Folien",
-  case: "Übung der Vorlesung",
+  exam: "Past exam",
+  slides: "Slides",
+  case: "Lecture exercise",
   quiz: "Quiz",
-  video: "Theorievideo",
-  own: "Eigene Aufgabe",
+  video: "Theory video",
+  own: "Custom question",
 };
 
 /** Antworten und Fehler je Frage aus dem Lernstand (alle Antworten seit Beginn, ohne Wiederholungen in derselben Session). */
@@ -131,15 +131,15 @@ function errorMap(input: InsightInput, st: (q: Question) => ItemState | undefine
     return { key, label, rows: keys.map((k) => ({ label: k, ...rate(g.get(k)!.n, g.get(k)!.wrong), ids: g.get(k)!.ids })) };
   };
   const dims: Dimension[] = [
-    dim("type", "Fragetyp", (q) => TYPE_LABEL[q.type], Object.values(TYPE_LABEL)),
-    dim("difficulty", "Schwierigkeit", (q) => ["leicht", "mittel", "schwer"][q.difficulty - 1], ["leicht", "mittel", "schwer"]),
+    dim("type", "Question type", (q) => TYPE_LABEL[q.type], Object.values(TYPE_LABEL)),
+    dim("difficulty", "Difficulty", (q) => ["easy", "medium", "hard"][q.difficulty - 1], ["easy", "medium", "hard"]),
     dim(
       "verb",
-      "Aufgabenart (Kurzantworten)",
-      (q) => (q.type === "short" ? (q.results.length ? "Rechnen" : VERB_LABEL[q.verb]) : null),
+      "Task type (short answers)",
+      (q) => (q.type === "short" ? (q.results.length ? "Calculations" : VERB_LABEL[q.verb]) : null),
       Object.values(VERB_LABEL),
     ),
-    dim("basis", "Herkunft", (q) => (q.basis[0] ? BASIS_LABEL[q.basis[0].kind] : null), Object.values(BASIS_LABEL)),
+    dim("basis", "Source", (q) => (q.basis[0] ? BASIS_LABEL[q.basis[0].kind] : null), Object.values(BASIS_LABEL)),
   ].filter((d) => d.rows.length > 1);
 
   return { cells, dims };
@@ -204,23 +204,23 @@ function mcPattern(attempts: Attempt[], byId: Map<string, Question>): MCPattern 
 export type CalcErrorKind = "blank" | "sign" | "percent" | "scale" | "step" | "rounding" | "other";
 
 export const CALC_KIND_LABEL: Record<CalcErrorKind, string> = {
-  blank: "Keine Eingabe",
-  sign: "Vorzeichen vertauscht",
-  percent: "Prozent ↔ Dezimalzahl",
-  scale: "Einheit / Größenordnung (×1.000)",
-  step: "Bei einem Zwischenschritt stehen geblieben",
-  rounding: "Knapp daneben (Rundung)",
-  other: "Anderer Rechenweg / Wert",
+  blank: "No input",
+  sign: "Sign flipped",
+  percent: "Percent ↔ decimal",
+  scale: "Unit / order of magnitude (×1,000)",
+  step: "Stopped at an intermediate step",
+  rounding: "Just off (rounding)",
+  other: "Different method / value",
 };
 
 export const CALC_KIND_TIP: Record<CalcErrorKind, string> = {
-  blank: "Auch ein grober Ansatz bringt in der Klausur oft Teilpunkte – lieber etwas hinschreiben.",
-  sign: "Vor dem Eintragen kurz prüfen: Ist das ein Zufluss oder ein Abfluss, ein Gewinn oder ein Verlust?",
-  percent: "Achte darauf, ob nach Prozent (13,8) oder Dezimalzahl (0,138) gefragt ist – und rechne nicht doppelt um.",
-  scale: "Einheiten der Angaben prüfen (Tsd., Mio.) und im Ergebnis beibehalten.",
-  step: "Der Ansatz stimmt, aber ein letzter Schritt fehlt. Lies am Ende nochmal, was genau gefragt ist.",
-  rounding: "Zwischenergebnisse nicht zu früh runden – mit mehr Nachkommastellen weiterrechnen.",
-  other: "Vergleiche deinen Weg mit dem Lösungsweg Schritt für Schritt.",
+  blank: "Even a rough approach often earns partial credit in an exam, so always write something down.",
+  sign: "Before you enter a value, check: is this an inflow or an outflow, a gain or a loss?",
+  percent: "Check whether the question asks for a percentage (13.8) or a decimal (0.138), and don’t convert twice.",
+  scale: "Check the units of the given figures (thousands, millions) and keep them in the result.",
+  step: "The approach is right, but a last step is missing. Read again what exactly is being asked.",
+  rounding: "Don’t round intermediate results too early. Keep more decimal places as you go.",
+  other: "Compare your working with the worked solution step by step.",
 };
 
 /** Zahlen in einem Text, z. B. „WACC = 8,4 %“ → [8.4]; Indizes wie r_1 oder FCF_{t+1} zählen nicht. */
@@ -401,10 +401,10 @@ function timePattern(practice: Attempt[], exam: Attempt[], byId: Map<string, Que
     minute.push({ a, min: (a.at - start) / 60_000 });
   }
   const fatigueEdges: [string, number, number][] = [
-    ["0–10 Min", 0, 10],
-    ["10–20 Min", 10, 20],
-    ["20–40 Min", 20, 40],
-    ["ab 40 Min", 40, Infinity],
+    ["0–10 min", 0, 10],
+    ["10–20 min", 10, 20],
+    ["20–40 min", 20, 40],
+    ["40+ min", 40, Infinity],
   ];
   const fatigue = fatigueEdges.map(([label, lo, hi]) => ({
     label,
@@ -416,11 +416,11 @@ function timePattern(practice: Attempt[], exam: Attempt[], byId: Map<string, Que
 
   const all = [...practice, ...exam];
   const hourEdges: [string, (h: number) => boolean][] = [
-    ["Morgens (5–11 Uhr)", (h) => h >= 5 && h < 11],
-    ["Mittags (11–14 Uhr)", (h) => h >= 11 && h < 14],
-    ["Nachmittags (14–18 Uhr)", (h) => h >= 14 && h < 18],
-    ["Abends (18–22 Uhr)", (h) => h >= 18 && h < 22],
-    ["Nachts (22–5 Uhr)", (h) => h >= 22 || h < 5],
+    ["Morning (5–11)", (h) => h >= 5 && h < 11],
+    ["Midday (11–14)", (h) => h >= 11 && h < 14],
+    ["Afternoon (14–18)", (h) => h >= 14 && h < 18],
+    ["Evening (18–22)", (h) => h >= 18 && h < 22],
+    ["Night (22–5)", (h) => h >= 22 || h < 5],
   ];
   const daytime = hourEdges.map(([label, f]) => ({ label, ...tally(all.filter((a) => f(new Date(a.at).getHours())), (a) => !a.ok) }));
 
@@ -477,7 +477,7 @@ export type Insights = {
   patterns: Pattern[];
 };
 
-const pctText = (x: number) => `${Math.round(x * 100)} %`;
+const pctText = (x: number) => `${Math.round(x * 100)}%`;
 
 export function computeInsights(input: InsightInput): Insights {
   const byId = new Map(input.questions.map((q) => [q.id, q]));
@@ -537,7 +537,7 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
     out.push({
       id: `cell-${c.lecture}-${c.type}`,
       title: `${title(c.lecture)} · ${TYPE_LABEL[c.type]}`,
-      text: `${pctText(c.rate)} deiner Antworten hier sind falsch – im Schnitt sind es ${pctText(overall)}.`,
+      text: `${pctText(c.rate)} of your answers here are wrong. Your average is ${pctText(overall)}.`,
       weight: (c.rate - overall) * Math.log2(c.n),
       ids: c.ids,
       lecture: c.lecture,
@@ -549,11 +549,11 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (top.length) {
     out.push({
       id: "distractors",
-      title: "Dieselbe falsche Antwort mehrmals",
+      title: "The same wrong answer several times",
       text:
         top.length === 1
-          ? `Eine falsche Option hast du ${top[0].count}× gewählt – das spricht für ein Missverständnis, nicht für Pech.`
-          : `${top.length} falsche Optionen hast du jeweils mehrmals gewählt – das spricht für Missverständnisse, nicht für Pech.`,
+          ? `You picked one wrong option ${top[0].count} times. That points to a misconception, not bad luck.`
+          : `You picked ${top.length} wrong options several times each. That points to misconceptions, not bad luck.`,
       weight: 1.5 + top.reduce((s, d) => s + d.count, 0) * 0.3,
       ids: [...new Set(top.map((d) => d.qid))],
     });
@@ -564,15 +564,15 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (multiWrong >= 5 && over >= under * 2 && over >= 4) {
     out.push({
       id: "over",
-      title: "Zu viel angekreuzt",
-      text: `Bei ${over} von ${multiWrong} falschen „Select all“-Antworten war eine falsche Option dabei, obwohl alle richtigen angekreuzt waren. Streiche zuerst, was sicher nicht stimmt.`,
+      title: "Ticked too many",
+      text: `In ${over} of ${multiWrong} wrong “select all” answers, a wrong option was included even though all the correct ones were ticked. First rule out what is definitely wrong.`,
       weight: 1 + over / multiWrong,
     });
   } else if (multiWrong >= 5 && under >= over * 2 && under >= 4) {
     out.push({
       id: "under",
-      title: "Zu wenig angekreuzt",
-      text: `Bei ${under} von ${multiWrong} falschen „Select all“-Antworten fehlte eine richtige Option. Prüfe jede Option einzeln – oft sind mehrere richtig.`,
+      title: "Ticked too few",
+      text: `In ${under} of ${multiWrong} wrong “select all” answers, a correct option was missing. Check each option on its own. Often several are correct.`,
       weight: 1 + under / multiWrong,
     });
   }
@@ -582,8 +582,8 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (kind && kind.count >= 2) {
     out.push({
       id: `calc-${kind.kind}`,
-      title: `Rechenfehler: ${CALC_KIND_LABEL[kind.kind]}`,
-      text: `${kind.count} deiner falschen Ergebnisse passen zu diesem Muster. ${CALC_KIND_TIP[kind.kind]}`,
+      title: `Calculation error: ${CALC_KIND_LABEL[kind.kind]}`,
+      text: `${kind.count} of your wrong results fit this pattern. ${CALC_KIND_TIP[kind.kind]}`,
       weight: 1.2 + kind.count * 0.3,
       ids: [...new Set(r.calc.errors.filter((e) => e.kind === kind.kind).map((e) => e.qid))],
     });
@@ -594,8 +594,8 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (verb && r.short.byVerb.length > 1 && verb.n >= 4 && verb.avg < 60) {
     out.push({
       id: `verb-${verb.verb}`,
-      title: `Kurzantworten: ${verb.verb}`,
-      text: `Hier erreichst du im Schnitt nur ${Math.round(verb.avg)} % der Kernpunkte.`,
+      title: `Short answers: ${verb.verb}`,
+      text: `On average you only cover ${Math.round(verb.avg)}% of the key points here.`,
       weight: 1 + (60 - verb.avg) / 30,
     });
   }
@@ -605,16 +605,16 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (fs.n >= MIN_SAMPLE && fs.rate >= ts.rate + 0.15 && fs.wrong >= 3) {
     out.push({
       id: "tf-true",
-      title: "Falsche Aussagen wirken auf dich wahr",
-      text: `Falsche Aussagen hältst du in ${pctText(fs.rate)} der Fälle für wahr, wahre Aussagen verwirfst du nur in ${pctText(ts.rate)}. Achte auf einzelne Wörter, die eine Aussage kippen („immer“, „nur“, „steigt“ statt „sinkt“).`,
+      title: "False statements look true to you",
+      text: `You take false statements for true in ${pctText(fs.rate)} of cases, but reject true statements in only ${pctText(ts.rate)}. Watch for single words that flip a statement (“always”, “only”, “rises” instead of “falls”).`,
       weight: 1 + (fs.rate - ts.rate) * 3,
       ids: r.tf.traps.map((t) => t.qid),
     });
   } else if (ts.n >= MIN_SAMPLE && ts.rate >= fs.rate + 0.15 && ts.wrong >= 3) {
     out.push({
       id: "tf-false",
-      title: "Wahre Aussagen verwirfst du zu oft",
-      text: `Wahre Aussagen hältst du in ${pctText(ts.rate)} der Fälle für falsch. Du suchst womöglich zu sehr nach dem Haken.`,
+      title: "You reject true statements too often",
+      text: `You take true statements for false in ${pctText(ts.rate)} of cases. You may be looking too hard for the catch.`,
       weight: 1 + (ts.rate - fs.rate) * 3,
     });
   }
@@ -622,8 +622,8 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (r.leeches.length >= 2) {
     out.push({
       id: "leeches",
-      title: "Dauerbrenner",
-      text: `${r.leeches.length} Fragen hast du schon mindestens dreimal falsch beantwortet. Wiederholen allein hilft hier nicht – lies den Lösungsweg und erkläre ihn dir selbst.`,
+      title: "Repeat offenders",
+      text: `You have answered ${r.leeches.length} questions wrong at least three times. Repeating alone won’t help here. Read the worked solution and explain it to yourself.`,
       weight: 1.3 + r.leeches.length * 0.1,
       ids: r.leeches.map((l) => l.qid),
     });
@@ -631,8 +631,8 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (r.relapses.length >= 3) {
     out.push({
       id: "relapses",
-      title: "Rückfälle",
-      text: `${r.relapses.length} Fragen konntest du schon mehrmals und hast sie zuletzt trotzdem falsch beantwortet – ein Zeichen für Auswendiglernen statt Verstehen.`,
+      title: "Relapses",
+      text: `You had already got ${r.relapses.length} questions right several times, but answered them wrong last time. That is a sign of memorising instead of understanding.`,
       weight: 1 + r.relapses.length * 0.08,
       ids: r.relapses.map((l) => l.qid),
     });
@@ -643,8 +643,8 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (fat.length >= 2 && fat[fat.length - 1].rate - fat[0].rate >= 0.12) {
     out.push({
       id: "fatigue",
-      title: "Konzentration lässt nach",
-      text: `In den ersten Minuten einer Session liegst du bei ${pctText(fat[0].rate)} Fehlern, ${fat[fat.length - 1].label.replace("ab ", "nach ")} bei ${pctText(fat[fat.length - 1].rate)}. Kürzere Sessions mit Pausen bringen mehr.`,
+      title: "Your concentration fades",
+      text: `Your error rate is ${pctText(fat[0].rate)} in the first minutes of a session and ${pctText(fat[fat.length - 1].rate)} at ${fat[fat.length - 1].label}. Shorter sessions with breaks get you further.`,
       weight: 1 + (fat[fat.length - 1].rate - fat[0].rate) * 4,
     });
   }
@@ -654,8 +654,8 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (fast.n >= 6 && normal.n >= MIN_SAMPLE && fast.rate >= normal.rate + 0.15) {
     out.push({
       id: "fast",
-      title: "Zu schnell geantwortet",
-      text: `Wenn du schneller als üblich antwortest, liegst du in ${pctText(fast.rate)} der Fälle falsch – sonst in ${pctText(normal.rate)}. Lies die Frage bis zum Ende.`,
+      title: "Answered too quickly",
+      text: `When you answer faster than usual, you are wrong in ${pctText(fast.rate)} of cases, otherwise in ${pctText(normal.rate)}. Read the question to the end.`,
       weight: 1 + (fast.rate - normal.rate) * 4,
     });
   }
@@ -665,8 +665,8 @@ function patterns(r: Omit<Insights, "patterns">, input: InsightInput): Pattern[]
   if (examEnd.n >= 5 && examRest.n >= MIN_SAMPLE && examEnd.rate >= examRest.rate + 0.15) {
     out.push({
       id: "exam-end",
-      title: "Fehler unter Zeitdruck",
-      text: `Im letzten Fünftel der Klausurzeit sind ${pctText(examEnd.rate)} deiner Antworten falsch, vorher ${pctText(examRest.rate)}. Plane die Zeit pro Aufgabe vorher ein.`,
+      title: "Mistakes under time pressure",
+      text: `In the last fifth of the exam time, ${pctText(examEnd.rate)} of your answers are wrong, before that ${pctText(examRest.rate)}. Plan your time per question in advance.`,
       weight: 1 + (examEnd.rate - examRest.rate) * 4,
     });
   }
