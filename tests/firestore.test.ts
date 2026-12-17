@@ -61,8 +61,8 @@ describe.skipIf(!EMULATOR || !AUTH)("Konten und Firestore-Regeln", () => {
     expect(anna.uid).toBeTruthy();
     const s = await auth.signIn("anna@example.com", "geheim123");
     expect(s).toMatchObject({ uid: anna.uid, name: "Anna", email: "anna@example.com" });
-    await expect(auth.signIn("anna@example.com", "falsch")).rejects.toThrow(/E-Mail-Adresse oder Passwort/);
-    await expect(auth.signUp("Anna 2", "anna@example.com", "geheim123")).rejects.toThrow(/schon ein Konto/);
+    await expect(auth.signIn("anna@example.com", "falsch")).rejects.toThrow(/password is incorrect/);
+    await expect(auth.signUp("Anna 2", "anna@example.com", "geheim123")).rejects.toThrow(/already an account/);
     await expect(auth.signUp("Kurz", "kurz@example.com", "123")).rejects.toThrow(/mindestens 6 Zeichen/);
     await expect(auth.signUp("   ", "leer@example.com", "geheim123")).rejects.toThrow(/Namen/);
   });
@@ -321,6 +321,6 @@ describe.skipIf(!EMULATOR || !AUTH)("Konten und Firestore-Regeln", () => {
     await cloud.highlightDelete(c.uid, token);
     await auth.deleteAuthAccount(token);
     expect((await cloud.userList(anna.token)).map((e) => e.id)).not.toContain(c.uid);
-    await expect(auth.signIn("clara@example.com", "geheim123")).rejects.toThrow(/E-Mail-Adresse oder Passwort/);
+    await expect(auth.signIn("clara@example.com", "geheim123")).rejects.toThrow(/password is incorrect/);
   });
 });
