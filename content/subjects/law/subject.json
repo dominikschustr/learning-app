@@ -1,0 +1,47 @@
+{
+  "id": "law",
+  "name": "Business Law",
+  "short": "LAW",
+  "color": "#8A5A14",
+  "icon": "scale",
+  "description": "Companies and acquisitions, employment, intellectual property, cross-border disputes, agency and distribution.",
+  "demo": false,
+  "lectures": [
+    {
+      "id": "l1",
+      "title": "L1 · Business forms, shareholders & directors"
+    },
+    {
+      "id": "l2",
+      "title": "L2 · Buying a company & joint ventures"
+    },
+    {
+      "id": "l3",
+      "title": "L3 · Employment law"
+    },
+    {
+      "id": "l4",
+      "title": "L4 · Intellectual property"
+    },
+    {
+      "id": "l5",
+      "title": "L5 · Contracts, courts & applicable law"
+    },
+    {
+      "id": "l6",
+      "title": "L6 · Agents, distributors & product liability"
+    }
+  ],
+  "examFormat": {
+    "name": "Final exam",
+    "minutes": 120,
+    "short": 3,
+    "mc": 9,
+    "tf": 6,
+    "order": [
+      "short",
+      "mc",
+      "tf"
+    ]
+  }
+}

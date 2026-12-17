@@ -1,0 +1,404 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l3-01",
+    "lecture": "l3",
+    "topic": "Decoupling",
+    "difficulty": 1,
+    "prompt": "A country’s GDP grows by 3% while its CO₂ emissions grow by 1%. What is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Relative decoupling"
+      },
+      {
+        "id": "b",
+        "text": "Absolute decoupling"
+      },
+      {
+        "id": "c",
+        "text": "Degrowth"
+      },
+      {
+        "id": "d",
+        "text": "No decoupling"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Emissions grow more slowly than the economy, but they still grow. Absolute decoupling would mean that emissions fall while GDP rises. For the climate only the absolute amount counts.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l3-02",
+    "lecture": "l3",
+    "topic": "IPAT",
+    "difficulty": 2,
+    "prompt": "In the IPAT identity, population grows by 10%, affluence by 20%, and technology cuts the impact per unit of GDP by 20%. What happens to the total impact?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It rises by about 6%"
+      },
+      {
+        "id": "b",
+        "text": "It rises by about 50%"
+      },
+      {
+        "id": "c",
+        "text": "It falls by about 10%"
+      },
+      {
+        "id": "d",
+        "text": "It stays the same"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "1.10 × 1.20 × 0.80 = 1.056, so +5.6%. Technology improved a lot and still lost against growth. That is the core of the debate about green growth.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l3-03",
+    "lecture": "l3",
+    "topic": "Kaya identity",
+    "difficulty": 2,
+    "prompt": "Which factor of the Kaya identity does a country improve by replacing coal with nuclear and wind power?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GDP per person"
+      },
+      {
+        "id": "b",
+        "text": "CO₂ per unit of energy"
+      },
+      {
+        "id": "c",
+        "text": "Population"
+      },
+      {
+        "id": "d",
+        "text": "Energy per unit of GDP"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Kaya splits CO₂ into population × GDP per person × energy per GDP × CO₂ per energy. Cleaner sources change the last factor. Insulation and efficient machines change energy per GDP.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l3-04",
+    "lecture": "l3",
+    "topic": "Rebound effect",
+    "difficulty": 2,
+    "prompt": "A family buys a car that uses half as much fuel and then drives much more. What is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An indirect rebound effect"
+      },
+      {
+        "id": "b",
+        "text": "Planned obsolescence"
+      },
+      {
+        "id": "c",
+        "text": "A direct rebound effect"
+      },
+      {
+        "id": "d",
+        "text": "Absolute decoupling"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Driving gets cheaper per kilometre, so more kilometres are driven, and part of the saving is lost. It would be an indirect rebound if the money saved paid for a flight. If the saving is eaten up entirely, it is called backfire or the Jevons paradox.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l3-05",
+    "lecture": "l3",
+    "topic": "Critique of GDP",
+    "difficulty": 2,
+    "prompt": "Why is GDP a poor measure of wellbeing? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It cannot be compared over time"
+      },
+      {
+        "id": "b",
+        "text": "Unpaid care work is not counted"
+      },
+      {
+        "id": "c",
+        "text": "Repairing the damage after an oil spill increases GDP"
+      },
+      {
+        "id": "d",
+        "text": "It leaves out government spending"
+      }
+    ],
+    "correct": [
+      "b",
+      "c"
+    ],
+    "single": false,
+    "explanation": "GDP measures paid production, whether it makes life better or only repairs damage. It ignores unpaid work, inequality and the loss of nature. Government spending is included, and real GDP can very well be compared over time.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l3-06",
+    "lecture": "l3",
+    "topic": "Growth paradigms",
+    "difficulty": 2,
+    "prompt": "Which statement describes degrowth?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The economy shrinks because of a crisis"
+      },
+      {
+        "id": "b",
+        "text": "Growth is irrelevant, so nobody should measure it"
+      },
+      {
+        "id": "c",
+        "text": "Growth continues, driven by green technology"
+      },
+      {
+        "id": "d",
+        "text": "Rich countries deliberately reduce material production and consumption while protecting wellbeing"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Degrowth is planned and fair by design, with less consumption, shorter working hours and better public services. A recession is unplanned and hits the weakest. Relying on technology is green growth. Post-growth or a-growth is neutral about whether GDP rises.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l3-07",
+    "lecture": "l3",
+    "topic": "Weak and strong sustainability",
+    "difficulty": 3,
+    "prompt": "A country sells its rainforest and invests the money in universities. Who would call this sustainable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Supporters of strong sustainability"
+      },
+      {
+        "id": "b",
+        "text": "Both"
+      },
+      {
+        "id": "c",
+        "text": "Neither"
+      },
+      {
+        "id": "d",
+        "text": "Supporters of weak sustainability, because human-made capital can replace natural capital"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Weak sustainability looks at the total of all capital. Strong sustainability says that some natural capital is critical: nothing made by humans can replace a stable climate or a pollinating insect.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l3-01",
+    "lecture": "l3",
+    "topic": "Evidence on decoupling",
+    "statement": "Some countries have managed to cut their CO₂ emissions while their economy grew, even after counting imports.",
+    "answer": true,
+    "explanation": "Several European countries have achieved this. The open question is the speed: the cuts so far are much slower than the Paris goals require.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l3-02",
+    "lecture": "l3",
+    "topic": "Offshoring",
+    "statement": "If a country moves its steel production abroad, its territorial emissions fall, and so does its consumption footprint.",
+    "answer": false,
+    "explanation": "Only the territorial figure falls. The consumption footprint counts the emissions in imported goods, so it stays the same or even rises if the foreign plant is dirtier.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l3-03",
+    "lecture": "l3",
+    "topic": "Jevons paradox",
+    "statement": "More efficient technology automatically reduces total resource use.",
+    "answer": false,
+    "explanation": "Efficiency makes use cheaper, which can increase demand. Jevons observed this with coal and steam engines in 1865. Efficiency needs to be accompanied by caps or prices.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l3-04",
+    "lecture": "l3",
+    "topic": "Easterlin paradox",
+    "statement": "Beyond a certain income, additional GDP per person raises life satisfaction only a little.",
+    "answer": true,
+    "explanation": "The relationship flattens out. Comparison with others and habit play a role. How strong the effect is remains disputed, but one more euro clearly matters more to the poor than to the rich.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l3-01",
+    "lecture": "l3",
+    "topic": "Green growth or degrowth?",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "Compare green growth and degrowth: the central assumption, the instruments and the main criticism. Which position do you find more convincing?",
+    "modelAnswer": "Comparison. Green growth: Assumption: absolute decoupling is possible quickly enough. Instruments: carbon price, innovation, investment in renewables. Criticism: decoupling has been too slow so far, and the rebound effect eats up part of it. Degrowth: Assumption: growth and resource use cannot be separated enough. Instruments: caps on resources, shorter working hours, redistribution, basic public services. Criticism: hardly any political majority, risk for jobs, pensions and public debt, and poor countries still need growth.\n\nCommon ground. GDP is not the goal: Both want wellbeing within ecological limits. The test: Do absolute emissions and resource use fall fast enough?\n\nA convincing middle way is to set binding limits on emissions and resources and let the economy grow or shrink within them. The limit is fixed, the growth rate is a result.",
+    "keyPoints": [
+      "Absolute versus relative decoupling",
+      "Assumption and instruments of each side",
+      "Rebound effect",
+      "Social and political feasibility",
+      "Own reasoned position"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Comparison",
+          "items": [
+            {
+              "label": "Green growth",
+              "points": [
+                "**Assumption:** absolute decoupling is possible quickly enough.",
+                "**Instruments:** carbon price, innovation, investment in renewables.",
+                "**Criticism:** decoupling has been too slow so far, and the **rebound effect** eats up part of it."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Degrowth",
+              "points": [
+                "**Assumption:** growth and resource use cannot be separated enough.",
+                "**Instruments:** caps on resources, shorter working hours, redistribution, basic public services.",
+                "**Criticism:** hardly any political majority, risk for jobs, pensions and public debt, and poor countries **still need growth**."
+              ],
+              "tone": "warn"
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Common ground",
+          "items": [
+            {
+              "label": "GDP is not the goal",
+              "points": [
+                "Both want wellbeing within **ecological limits**."
+              ]
+            },
+            {
+              "label": "The test",
+              "points": [
+                "Do absolute emissions and resource use fall **fast enough**?"
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A convincing middle way is to set binding limits on emissions and resources and let the economy grow or shrink within them. The limit is fixed, the growth rate is a result."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  }
+]

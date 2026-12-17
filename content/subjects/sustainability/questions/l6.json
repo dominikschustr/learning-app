@@ -1,0 +1,433 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l6-01",
+    "lecture": "l6",
+    "topic": "Linear and circular",
+    "difficulty": 1,
+    "prompt": "What is the aim of a circular economy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Recycle everything after a single use"
+      },
+      {
+        "id": "b",
+        "text": "Produce everything locally"
+      },
+      {
+        "id": "c",
+        "text": "Keep products and materials in use at the highest possible value for as long as possible"
+      },
+      {
+        "id": "d",
+        "text": "Burn waste to produce energy"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Waste and pollution are to be avoided by design, products stay in circulation and nature is regenerated. Recycling is only the last of the good options, since it destroys the product and the work put into it. Burning takes the material out of the loop.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-02",
+    "lecture": "l6",
+    "topic": "Short loops first",
+    "difficulty": 2,
+    "prompt": "Which order keeps the most value in a smartphone?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Recycle, refurbish, resell, repair"
+      },
+      {
+        "id": "b",
+        "text": "Recycle, repair, resell, refurbish"
+      },
+      {
+        "id": "c",
+        "text": "Refurbish, recycle, repair, resell"
+      },
+      {
+        "id": "d",
+        "text": "Repair, resell, refurbish, recycle"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "The shorter the loop, the more of the energy, material and work in the product is preserved. Recycling only recovers some metals. That is why a design that makes repair easy matters so much.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-03",
+    "lecture": "l6",
+    "topic": "Product as a service",
+    "difficulty": 2,
+    "prompt": "A company leases carpets by the square metre and takes them back later. Why can this reduce resource use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Leases are tax-free"
+      },
+      {
+        "id": "b",
+        "text": "The company stays the owner and earns more the longer the product lasts"
+      },
+      {
+        "id": "c",
+        "text": "Leased products need no materials"
+      },
+      {
+        "id": "d",
+        "text": "Customers clean leased carpets more often"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "In the classic model a product that breaks means a new sale. With leasing it means a cost. The incentive turns around: durable design, repair and recovery of materials pay off. The condition is that the company really takes back and reuses the products.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-04",
+    "lecture": "l6",
+    "topic": "Car sharing",
+    "difficulty": 2,
+    "prompt": "When does car sharing help the environment most?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When the cars are replaced every year"
+      },
+      {
+        "id": "b",
+        "text": "When users give up a car of their own"
+      },
+      {
+        "id": "c",
+        "text": "When people use it instead of the train"
+      },
+      {
+        "id": "d",
+        "text": "When the fleet is as large as possible"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "If cars are given up, fewer have to be built and people drive less. If sharing replaces public transport or cycling, emissions rise. The effect of a sustainable business model therefore depends on what it replaces.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-05",
+    "lecture": "l6",
+    "topic": "Limits of recycling",
+    "difficulty": 2,
+    "prompt": "Which are limits of recycling? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Recycling is forbidden for metals in the EU"
+      },
+      {
+        "id": "b",
+        "text": "Materials lose quality and end up in lower-grade products"
+      },
+      {
+        "id": "c",
+        "text": "A growing economy needs more material than comes back as waste"
+      },
+      {
+        "id": "d",
+        "text": "Recycled aluminium needs more energy than new aluminium"
+      }
+    ],
+    "correct": [
+      "b",
+      "c"
+    ],
+    "single": false,
+    "explanation": "Downcycling and losses mean that a loop never closes completely. And if demand grows, yesterday’s waste cannot cover it, even at 100% recycling. Aluminium is the good example: recycling saves about 95% of the energy.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-06",
+    "lecture": "l6",
+    "topic": "Lock-in",
+    "difficulty": 3,
+    "prompt": "Critics say carbon capture at coal power plants can cause lock-in. What do they mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The investment keeps the old technology alive and delays the switch"
+      },
+      {
+        "id": "b",
+        "text": "The technology is protected by patents"
+      },
+      {
+        "id": "c",
+        "text": "The power plant can no longer be switched off technically"
+      },
+      {
+        "id": "d",
+        "text": "The CO₂ may escape from the storage site"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Anyone who has spent billions on capture wants to run the plant for decades. Money and attention are then missing for renewables. Capture makes more sense where alternatives are lacking, for instance in cement production.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-07",
+    "lecture": "l6",
+    "topic": "Types of innovation",
+    "difficulty": 2,
+    "prompt": "A company replaces its plastic bottles with slightly thinner ones. How would you classify this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A change of business model"
+      },
+      {
+        "id": "b",
+        "text": "Incremental eco-efficiency"
+      },
+      {
+        "id": "c",
+        "text": "Sufficiency"
+      },
+      {
+        "id": "d",
+        "text": "Radical system innovation"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Less material per bottle improves the existing system by a few per cent. A deposit system with refillable bottles would change the business model, and tap water instead of bottled water would be sufficiency. The larger the change, the larger the effect and the resistance.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-01",
+    "lecture": "l6",
+    "topic": "Bio-based",
+    "statement": "Products made from plants are always more sustainable than products made from oil.",
+    "answer": false,
+    "explanation": "Plants need land, water and fertiliser and can compete with food or forests. Bio-based also does not mean biodegradable. Only a look at the whole life cycle provides an answer.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-02",
+    "lecture": "l6",
+    "topic": "Life cycle assessment",
+    "statement": "A life cycle assessment covers all stages from raw materials to disposal.",
+    "answer": true,
+    "explanation": "That way you notice when a burden is merely shifted, for example from use to production in the case of electric cars. The result depends on assumptions such as service life and the electricity mix.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-03",
+    "lecture": "l6",
+    "topic": "Planned obsolescence",
+    "statement": "In France, deliberately shortening the life of a product to sell more is a criminal offence.",
+    "answer": true,
+    "explanation": "The ban has existed since 2015. France also introduced a repairability index for appliances in 2021, so buyers can compare before they buy.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-04",
+    "lecture": "l6",
+    "topic": "Second hand",
+    "statement": "Every second-hand purchase replaces the purchase of a new product.",
+    "answer": false,
+    "explanation": "Some people buy more because it is cheap and feels good, or use the money from selling for new clothes. This is a rebound effect. How much is replaced is an empirical question.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l6-01",
+    "lecture": "l6",
+    "topic": "From selling to keeping in the loop",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "A maker of washing machines wants to become circular. Suggest a business model, explain how it works and name the risks.",
+    "modelAnswer": "The model: pay per wash. Design: Durable, modular and easy to repair. Lease: The customer pays per wash. The company stays the owner. Maintain: Sensors report wear, technicians repair. Take back: Refurbish and lease again, use parts, recycle what is left.\n\nWhy it works, and where it can fail. Incentive: Long life and low consumption increase the profit instead of reducing sales. Customers: Access to a good machine without a high purchase price, and no repair bills. Financing: Costs come today, income over ten years. The company needs much more capital. Behaviour: People may treat rented machines carelessly, and old customers like to own. Real effect: Only if machines really last longer and are reused. Otherwise it is just leasing.\n\nThe model makes durability profitable. Start with laundrettes and student halls, where machines are used a lot, and measure the service life and the share of refurbished machines.",
+    "keyPoints": [
+      "Principle of the circular economy",
+      "Ownership stays with the producer",
+      "Short loops before recycling",
+      "Risks: capital, behaviour, rebound",
+      "Indicator for the real effect"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "flow",
+          "title": "The model: pay per wash",
+          "items": [
+            {
+              "label": "Design",
+              "points": [
+                "Durable, **modular and easy to repair**."
+              ]
+            },
+            {
+              "label": "Lease",
+              "points": [
+                "The customer pays per wash. The company **stays the owner**."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Maintain",
+              "points": [
+                "Sensors report wear, technicians repair."
+              ]
+            },
+            {
+              "label": "Take back",
+              "points": [
+                "Refurbish and lease again, use parts, recycle what is left."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Why it works, and where it can fail",
+          "items": [
+            {
+              "label": "Incentive",
+              "points": [
+                "Long life and low consumption increase the profit instead of reducing sales."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Customers",
+              "points": [
+                "Access to a good machine without a high purchase price, and no repair bills."
+              ]
+            },
+            {
+              "label": "Financing",
+              "points": [
+                "Costs come today, income over ten years. The company needs **much more capital**."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Behaviour",
+              "points": [
+                "People may treat rented machines carelessly, and old customers like to own."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Real effect",
+              "points": [
+                "Only if machines really **last longer and are reused**. Otherwise it is just leasing."
+              ],
+              "tone": "warn"
+            }
+          ]
+        }
+      ],
+      "conclusion": "The model makes durability profitable. Start with laundrettes and student halls, where machines are used a lot, and measure the service life and the share of refurbished machines."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  }
+]

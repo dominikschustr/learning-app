@@ -1,0 +1,47 @@
+{
+  "id": "sustainability",
+  "name": "Sustainability",
+  "short": "SUS",
+  "color": "#4D7C0F",
+  "icon": "leaf",
+  "description": "Planetary boundaries, climate change, growth and decoupling, corporate governance, reporting and ESG, circular business models.",
+  "demo": false,
+  "lectures": [
+    {
+      "id": "l1",
+      "title": "L1 · Planetary boundaries & the Anthropocene"
+    },
+    {
+      "id": "l2",
+      "title": "L2 · Climate change: mitigation & adaptation"
+    },
+    {
+      "id": "l3",
+      "title": "L3 · Growth, decoupling & the rebound effect"
+    },
+    {
+      "id": "l4",
+      "title": "L4 · Corporate governance & stakeholders"
+    },
+    {
+      "id": "l5",
+      "title": "L5 · Carbon footprint, reporting & ESG"
+    },
+    {
+      "id": "l6",
+      "title": "L6 · Circular economy & sustainable business models"
+    }
+  ],
+  "examFormat": {
+    "name": "Final exam",
+    "minutes": 90,
+    "short": 4,
+    "mc": 10,
+    "tf": 6,
+    "order": [
+      "short",
+      "mc",
+      "tf"
+    ]
+  }
+}

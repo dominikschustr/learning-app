@@ -1,0 +1,421 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l6-01",
+    "lecture": "l6",
+    "topic": "Agent or distributor",
+    "difficulty": 1,
+    "prompt": "What is the key difference between a commercial agent and a distributor?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The agent is an employee, the distributor is self-employed"
+      },
+      {
+        "id": "b",
+        "text": "The agent arranges sales in the principal’s name, the distributor buys and resells on its own account"
+      },
+      {
+        "id": "c",
+        "text": "The agent sells goods, the distributor sells services"
+      },
+      {
+        "id": "d",
+        "text": "The agent works abroad, the distributor at home"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Everything else follows from this. The distributor owns the goods, bears the risk of not selling them and sets the resale price. The agent bears little risk and earns a commission, so the principal keeps control and risk. Both are independent businesses.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-02",
+    "lecture": "l6",
+    "topic": "Choosing for control",
+    "difficulty": 2,
+    "prompt": "A producer knows a market well and wants to set final prices and steer marketing. Which model fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Franchise with free pricing"
+      },
+      {
+        "id": "b",
+        "text": "Selective distribution"
+      },
+      {
+        "id": "c",
+        "text": "Exclusive distribution"
+      },
+      {
+        "id": "d",
+        "text": "Commercial agency"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "With an agent the producer itself sells to the customer and therefore sets the price. A distributor is an independent buyer, and telling it a fixed or minimum resale price is a serious breach of EU competition law.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-03",
+    "lecture": "l6",
+    "topic": "Resale prices",
+    "difficulty": 2,
+    "prompt": "Which instruction to an independent distributor is allowed under EU competition law?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A recommended, non-binding retail price"
+      },
+      {
+        "id": "b",
+        "text": "A bonus paid only if the distributor does not give discounts"
+      },
+      {
+        "id": "c",
+        "text": "A minimum resale price"
+      },
+      {
+        "id": "d",
+        "text": "A fixed resale price"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Fixed and minimum prices are hardcore restrictions, and pressure through bonuses has the same effect. Recommendations and real maximum prices are generally fine. The seller of luxury goods often uses selective distribution instead and controls quality.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-04",
+    "lecture": "l6",
+    "topic": "Parallel trade",
+    "difficulty": 3,
+    "prompt": "An exclusive distributor for Germany complains about sales by the Romanian distributor. What may the supplier forbid the Romanian distributor to do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have a website that can be read in Germany"
+      },
+      {
+        "id": "b",
+        "text": "Actively target customers in Germany"
+      },
+      {
+        "id": "c",
+        "text": "Sell to dealers who travel to Romania"
+      },
+      {
+        "id": "d",
+        "text": "Fill any order that comes from Germany unasked"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Active sales into a territory reserved for someone else may be restricted. Passive sales, i.e. responding to customers who approach the distributor on their own, must remain possible within the EU. Otherwise the single market would be split up along national borders.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-05",
+    "lecture": "l6",
+    "topic": "End of an agency",
+    "difficulty": 2,
+    "prompt": "A successful commercial agent in the EU is terminated after six years. What is the agent entitled to? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A notice period"
+      },
+      {
+        "id": "b",
+        "text": "Lifelong commission on all sales"
+      },
+      {
+        "id": "c",
+        "text": "An indemnity or compensation for the customers they brought in"
+      },
+      {
+        "id": "d",
+        "text": "A share in the principal’s company"
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "single": false,
+    "explanation": "Directive 86/653/EEC protects agents: the notice period grows with the contract, up to at least three months, and the agent receives an indemnity or compensation, because the principal keeps the customers. The parties cannot exclude this in advance to the agent’s detriment.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-06",
+    "lecture": "l6",
+    "topic": "Product liability",
+    "difficulty": 2,
+    "prompt": "A phone battery made in the US overheats and injures a customer in France. Whom can the customer hold liable under EU product liability law without proving fault?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manufacturer and the company that imported the battery into the EU"
+      },
+      {
+        "id": "b",
+        "text": "Nobody, because the manufacturer is based outside the EU"
+      },
+      {
+        "id": "c",
+        "text": "Only the shop assistant"
+      },
+      {
+        "id": "d",
+        "text": "Only the commercial agent who arranged the sale"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "The customer has to prove the defect, the damage and the link between them, but no negligence. If the manufacturer is outside the EU, the importer is liable as well. A distributor becomes liable mainly when it cannot name a responsible company in the EU. A pure agent who never owned or imported the goods is normally out of it.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l6-07",
+    "lecture": "l6",
+    "topic": "Warning signs",
+    "difficulty": 2,
+    "prompt": "A new sales partner in Spain asks for its commission to be paid to a bank account in another country. What should you do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check the partner and the reason before paying or signing anything"
+      },
+      {
+        "id": "b",
+        "text": "Pay, because the money goes to an EU country"
+      },
+      {
+        "id": "c",
+        "text": "Pay half now and half later"
+      },
+      {
+        "id": "d",
+        "text": "Ask for a discount in return"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "A foreign account, unusually high commissions and good contacts in government are classic red flags for bribery or tax evasion. Companies can be liable for bribes paid by their agents, for instance under the UK Bribery Act or the French Sapin II law. A documented check is part of the defence.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-01",
+    "lecture": "l6",
+    "topic": "Unwritten contracts",
+    "statement": "A company that has supplied an exclusive importer for five years without a written contract can stop deliveries from one day to the next.",
+    "answer": false,
+    "explanation": "Behaviour can create a distribution contract. Ending a long relationship calls for reasonable notice, and without it the supplier may owe the profit lost during that period.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-02",
+    "lecture": "l6",
+    "topic": "Commission",
+    "statement": "A commercial agent bears the risk that the goods cannot be sold.",
+    "answer": false,
+    "explanation": "The agent never buys the goods. No sale means no commission, but unsold stock is the principal’s problem.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-03",
+    "lecture": "l6",
+    "topic": "Goodwill",
+    "statement": "A distributor always receives the same statutory compensation at the end of the contract as a commercial agent.",
+    "answer": false,
+    "explanation": "The agency directive does not cover distributors. Some countries help in other ways. German courts, for example, apply the agent’s claim by analogy if the distributor was closely integrated and had to hand over its customers.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l6-04",
+    "lecture": "l6",
+    "topic": "Luxury goods",
+    "statement": "A producer of luxury watches may limit sales to authorised dealers that meet quality standards.",
+    "answer": true,
+    "explanation": "That is selective distribution. It is allowed if the criteria are objective, applied to everyone in the same way and no stricter than needed. In its Coty judgment the Court of Justice accepted that luxury brands may protect their image.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l6-01",
+    "lecture": "l6",
+    "topic": "Agency or distribution",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "Explain how you would decide between a commercial agent and a distributor when entering a new foreign market.",
+    "modelAnswer": "Criteria. Control: Agent: you set prices and choose customers. Distributor: it decides on its own resale price. Risk: Agent: you carry stock, unpaid bills and claims. Distributor: it buys the goods and takes over the market risk. Cost and margin: Agent: a commission, but you need logistics and invoicing abroad. Distributor: you give up a larger margin, but it handles stock and service. Customers: With an agent the customers are yours. A distributor knows them better than you do, and may not tell you who they are. Ending it: Agent: indemnity or compensation by law. Distributor: reasonable notice, details depend on national law.\n\nRule of thumb. Agent: Known market, strong brand, price and image matter, and you can carry the risk. Distributor: Unknown or risky market, small budget, local service needed.\n\nControl and risk go together: whoever wants to set the price has to carry the risk. Decide which of the two matters more in this market.",
+    "keyPoints": [
+      "Who sells in whose name",
+      "Control over prices and customers",
+      "Who bears the risk",
+      "Cost and margin",
+      "Termination",
+      "Link to the situation"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Criteria",
+          "items": [
+            {
+              "label": "Control",
+              "points": [
+                "Agent: you set **prices** and choose customers. Distributor: it decides on its own **resale price**."
+              ]
+            },
+            {
+              "label": "Risk",
+              "points": [
+                "Agent: you carry stock, unpaid bills and claims. Distributor: it buys the goods and **takes over the market risk**."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Cost and margin",
+              "points": [
+                "Agent: a commission, but you need logistics and invoicing abroad. Distributor: you give up a larger margin, but it handles **stock and service**."
+              ]
+            },
+            {
+              "label": "Customers",
+              "points": [
+                "With an agent the customers are **yours**. A distributor knows them better than you do, and may not tell you who they are."
+              ]
+            },
+            {
+              "label": "Ending it",
+              "points": [
+                "Agent: **indemnity or compensation** by law. Distributor: reasonable notice, details depend on national law."
+              ],
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Rule of thumb",
+          "items": [
+            {
+              "label": "Agent",
+              "points": [
+                "Known market, strong brand, price and image matter, and you can carry the risk."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Distributor",
+              "points": [
+                "Unknown or risky market, small budget, local service needed."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Control and risk go together: whoever wants to set the price has to carry the risk. Decide which of the two matters more in this market."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  }
+]

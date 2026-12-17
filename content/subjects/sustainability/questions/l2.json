@@ -1,0 +1,415 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l2-01",
+    "lecture": "l2",
+    "topic": "Mitigation and adaptation",
+    "difficulty": 1,
+    "prompt": "Which measure is adaptation rather than mitigation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Building higher dikes against rising seas"
+      },
+      {
+        "id": "b",
+        "text": "Planting forests to store CO₂"
+      },
+      {
+        "id": "c",
+        "text": "Insulating houses to save gas"
+      },
+      {
+        "id": "d",
+        "text": "Replacing coal with wind power"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Mitigation tackles the cause: fewer emissions or more storage. Adaptation deals with consequences that can no longer be avoided. Both are needed, because some warming is already locked in and unlimited warming cannot be adapted to.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-02",
+    "lecture": "l2",
+    "topic": "Paris Agreement",
+    "difficulty": 2,
+    "prompt": "What did the countries agree in Paris in 2015?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To stop all emissions by 2030"
+      },
+      {
+        "id": "b",
+        "text": "To set the same binding reduction target for every country"
+      },
+      {
+        "id": "c",
+        "text": "To introduce a global carbon tax"
+      },
+      {
+        "id": "d",
+        "text": "To hold warming well below 2 °C and pursue efforts to limit it to 1.5 °C"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "The temperature goal is shared, but each country sets its own contribution (NDC) and is asked to raise it every five years. There is no penalty for missing it. The strength lies in transparency and broad participation.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-03",
+    "lecture": "l2",
+    "topic": "Types of climate risk",
+    "difficulty": 2,
+    "prompt": "A bank holds loans to oil companies that lose value because of new climate laws. What kind of risk is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Biodiversity risk"
+      },
+      {
+        "id": "b",
+        "text": "Physical risk"
+      },
+      {
+        "id": "c",
+        "text": "Transition risk"
+      },
+      {
+        "id": "d",
+        "text": "Liability risk from lawsuits"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Transition risks come from the move to a low-carbon economy: laws, technology, changing demand. Physical risks come from the climate itself, for example floods or heat. The two pull against each other: less action now means fewer transition risks but more physical damage later.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-04",
+    "lecture": "l2",
+    "topic": "Net zero",
+    "difficulty": 2,
+    "prompt": "What does “net zero” mean for a company?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use only renewable electricity"
+      },
+      {
+        "id": "b",
+        "text": "Report zero emissions for its own offices"
+      },
+      {
+        "id": "c",
+        "text": "Cut emissions as deeply as possible and neutralise the small rest by removing CO₂"
+      },
+      {
+        "id": "d",
+        "text": "Buy enough offsets to cover today’s emissions"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "The order matters: reduce first, remove the rest. Standards such as the SBTi ask for cuts of around 90% before any neutralisation. Anyone who simply buys offsets has not changed their business and risks being accused of greenwashing.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-05",
+    "lecture": "l2",
+    "topic": "Greenhouse gases",
+    "difficulty": 2,
+    "prompt": "Methane stays in the atmosphere for only about 12 years. Why is it still a priority?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It destroys the ozone layer"
+      },
+      {
+        "id": "b",
+        "text": "It is the most abundant greenhouse gas"
+      },
+      {
+        "id": "c",
+        "text": "It cannot be measured"
+      },
+      {
+        "id": "d",
+        "text": "It warms far more strongly than CO₂ per tonne, so cuts have a quick effect"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Over 100 years a tonne of methane warms roughly 28 times as much as a tonne of CO₂, over 20 years more than 80 times. Because it breaks down quickly, lower emissions slow the warming within a few decades. Sources are livestock, rice, landfill and gas leaks.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-06",
+    "lecture": "l2",
+    "topic": "Physical risks",
+    "difficulty": 2,
+    "prompt": "Which are physical climate risks for a wine producer? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Late frost and drought reduce the harvest"
+      },
+      {
+        "id": "b",
+        "text": "Rising temperatures change the taste of the grape variety"
+      },
+      {
+        "id": "c",
+        "text": "A carbon price makes glass bottles more expensive"
+      },
+      {
+        "id": "d",
+        "text": "Customers switch to wine with a smaller footprint"
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "single": false,
+    "explanation": "Physical risks can be acute, such as frost and drought, or chronic, such as slowly rising temperatures. Carbon prices and changing tastes are transition risks. A complete risk analysis looks at both.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-07",
+    "lecture": "l2",
+    "topic": "Carbon budget",
+    "difficulty": 3,
+    "prompt": "Why do scientists speak of a carbon budget?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because each person is entitled to a fixed amount by law"
+      },
+      {
+        "id": "b",
+        "text": "Because CO₂ disappears after one year"
+      },
+      {
+        "id": "c",
+        "text": "Because warming depends on the total CO₂ emitted over time"
+      },
+      {
+        "id": "d",
+        "text": "Because the UN distributes money for climate protection"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "CO₂ accumulates over centuries. That gives an almost straight-line relation between total emissions and warming. So it is not enough to reach zero at some point: what we emit on the way there counts, and delay makes the later path steeper.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-01",
+    "lecture": "l2",
+    "topic": "Emissions and concentration",
+    "statement": "If global emissions stop rising, the CO₂ concentration in the atmosphere stops rising as well.",
+    "answer": false,
+    "explanation": "Think of a bathtub: with the tap running at the same rate the water still rises. The concentration only stabilises when emissions reach net zero.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-02",
+    "lecture": "l2",
+    "topic": "Historic responsibility",
+    "statement": "Countries that have contributed least to climate change are often hit hardest.",
+    "answer": true,
+    "explanation": "Many poor countries lie in hot or low regions, depend on farming and have little money for protection. This is the core of climate justice and of the debate about loss and damage.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-03",
+    "lecture": "l2",
+    "topic": "Maladaptation",
+    "statement": "Adaptation can make the problem worse.",
+    "answer": true,
+    "explanation": "Air conditioning powered by coal is a typical case: it helps today and adds to warming tomorrow. Dikes can also encourage building in areas that will flood later. This is called maladaptation.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-04",
+    "lecture": "l2",
+    "topic": "Weather and climate",
+    "statement": "A cold winter disproves global warming.",
+    "answer": false,
+    "explanation": "Weather is what happens over days or a season, climate is the average over about 30 years. A single winter in one place says nothing about the global trend.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l2-01",
+    "lecture": "l2",
+    "topic": "Climate risks of a company",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "A ski resort in the Alps asks for a climate risk analysis. Distinguish the types of risk and suggest measures of mitigation and adaptation.",
+    "modelAnswer": "Risks. Physical: Chronic: less snow, shorter seasons. Acute: storms, landslides, thawing permafrost under the lifts. Transition: Carbon price on flights and fuel, rules on water and snow cannons, guests who travel less by plane, banks that no longer lend.\n\nMeasures. Mitigation: own operation: Renewable electricity for lifts, heat pumps, electric snow groomers. Mitigation: travel: Train packages. Travel is usually the largest part of the footprint. Adaptation: short term: Snow farming, higher slopes. Snow cannons cost water and energy, a risk of maladaptation. Adaptation: long term: Year-round tourism: hiking, cycling, wellness. Independent of snow.\n\nMitigation alone will not save this resort, because its own emissions hardly change the climate. It needs a new business model and should reduce its emissions at the same time.",
+    "keyPoints": [
+      "Physical risks, acute and chronic",
+      "Transition risks",
+      "Mitigation with examples",
+      "Adaptation with examples",
+      "Maladaptation",
+      "Conclusion for the business model"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Risks",
+          "items": [
+            {
+              "label": "Physical",
+              "points": [
+                "**Chronic:** less snow, shorter seasons. **Acute:** storms, landslides, thawing permafrost under the lifts."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Transition",
+              "points": [
+                "Carbon price on flights and fuel, rules on water and snow cannons, guests who travel **less by plane**, banks that no longer lend."
+              ],
+              "tone": "warn"
+            }
+          ]
+        },
+        {
+          "layout": "quad",
+          "title": "Measures",
+          "items": [
+            {
+              "label": "Mitigation: own operation",
+              "points": [
+                "Renewable electricity for lifts, heat pumps, electric snow groomers."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Mitigation: travel",
+              "points": [
+                "Train packages. Travel is usually the **largest part** of the footprint."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Adaptation: short term",
+              "points": [
+                "Snow farming, higher slopes. Snow cannons cost water and energy, a risk of **maladaptation**."
+              ]
+            },
+            {
+              "label": "Adaptation: long term",
+              "points": [
+                "Year-round tourism: hiking, cycling, wellness. Independent of snow."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Mitigation alone will not save this resort, because its own emissions hardly change the climate. It needs a new business model and should reduce its emissions at the same time."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  }
+]

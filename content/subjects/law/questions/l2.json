@@ -1,0 +1,370 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l2-01",
+    "lecture": "l2",
+    "topic": "Share deal or asset deal",
+    "difficulty": 2,
+    "prompt": "You buy 60% of the shares in a company. What happens to its contracts with customers, suppliers and employees?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They end and must be signed again"
+      },
+      {
+        "id": "b",
+        "text": "They continue unchanged, because the company itself stays the contract partner"
+      },
+      {
+        "id": "c",
+        "text": "They continue only if each partner agrees"
+      },
+      {
+        "id": "d",
+        "text": "They pass to you personally"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "In a share deal only the owner of the shares changes. The company keeps its contracts, debts and employees, including the unpleasant ones, and that is why due diligence matters so much. Watch for change-of-control clauses, which let a partner terminate when the owner changes.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-02",
+    "lecture": "l2",
+    "topic": "Due diligence",
+    "difficulty": 1,
+    "prompt": "What is the main purpose of legal due diligence before buying a company?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To transfer the shares to the buyer"
+      },
+      {
+        "id": "b",
+        "text": "To satisfy a duty to publish the seller’s accounts"
+      },
+      {
+        "id": "c",
+        "text": "To find risks before signing, so that price and contract can deal with them"
+      },
+      {
+        "id": "d",
+        "text": "To set the salary of the new directors"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Due diligence uncovers problems such as missing IP rights, pending lawsuits or weak contracts. Each finding has a consequence: a lower price, a warranty, an indemnity, a condition that must be met first, or walking away.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-03",
+    "lecture": "l2",
+    "topic": "Pre-emption right",
+    "difficulty": 2,
+    "prompt": "The articles give existing shareholders a pre-emption right. What does this mean for a buyer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The seller needs a court’s approval"
+      },
+      {
+        "id": "b",
+        "text": "The buyer must also buy all the other shares"
+      },
+      {
+        "id": "c",
+        "text": "The other shareholders may buy the shares first, on the same terms"
+      },
+      {
+        "id": "d",
+        "text": "The buyer gets a discount"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "A pre-emption right keeps strangers out. If it is ignored, the transfer may be invalid or open to challenge. The buyer therefore asks for written waivers from the other shareholders before closing.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-04",
+    "lecture": "l2",
+    "topic": "Warranties and indemnities",
+    "difficulty": 3,
+    "prompt": "Due diligence reveals a tax dispute that may cost €200,000. What protects the buyer best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A verbal promise by the seller"
+      },
+      {
+        "id": "b",
+        "text": "A specific indemnity: the seller pays if the dispute costs money"
+      },
+      {
+        "id": "c",
+        "text": "A general warranty that the accounts are correct"
+      },
+      {
+        "id": "d",
+        "text": "A non-disclosure agreement"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "A warranty covers unknown problems, and the seller is often not liable for what the buyer already knew. For a known risk you need an indemnity, which promises payment euro for euro. Holding part of the price in escrow makes sure the money is there.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-05",
+    "lecture": "l2",
+    "topic": "Documents of the deal",
+    "difficulty": 2,
+    "prompt": "Which documents typically belong to the purchase of a controlling stake with a bank loan? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Commercial agency agreement"
+      },
+      {
+        "id": "b",
+        "text": "Shareholders’ agreement with the remaining owners"
+      },
+      {
+        "id": "c",
+        "text": "Certificate of incorporation for a new company"
+      },
+      {
+        "id": "d",
+        "text": "Loan agreement with a pledge over the shares"
+      },
+      {
+        "id": "e",
+        "text": "Share purchase agreement"
+      }
+    ],
+    "correct": [
+      "b",
+      "d",
+      "e"
+    ],
+    "single": false,
+    "explanation": "The share purchase agreement transfers the shares, the shareholders’ agreement governs life with the remaining owners, and the bank secures its loan with the shares. The company already exists, so nothing has to be founded, and an agency agreement is about selling goods.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l2-06",
+    "lecture": "l2",
+    "topic": "Asset deal and employees",
+    "difficulty": 2,
+    "prompt": "A buyer takes over a factory with its machines and customers, but not the shares. What does EU law say about the workers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They stay with the seller in any case"
+      },
+      {
+        "id": "b",
+        "text": "The buyer may freely choose whom to keep"
+      },
+      {
+        "id": "c",
+        "text": "Their contracts pass to the buyer with the same conditions"
+      },
+      {
+        "id": "d",
+        "text": "They are dismissed automatically with severance pay"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "The directive on transfers of undertakings (2001/23/EC) protects workers when a business changes hands: their contracts move with it, and the transfer itself is not a valid reason for dismissal. In a share deal the question does not arise, because the employer stays the same.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-01",
+    "lecture": "l2",
+    "topic": "Share deal",
+    "statement": "In a share deal the buyer also takes on, indirectly, the company’s hidden debts.",
+    "answer": true,
+    "explanation": "The company keeps all its liabilities, and the buyer now owns the company. Hidden debts reduce the value of the shares. That is why warranties matter.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-02",
+    "lecture": "l2",
+    "topic": "Minority stake",
+    "statement": "Buying a 5% stake normally calls for the same due diligence as buying a controlling stake.",
+    "answer": false,
+    "explanation": "The effort should match the risk. A small investor cannot change much and risks less money, so a lighter check is usual. For control you want to know everything.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-03",
+    "lecture": "l2",
+    "topic": "Letter of intent",
+    "statement": "A letter of intent is usually not binding on the purchase itself, but clauses on confidentiality and exclusivity can be.",
+    "answer": true,
+    "explanation": "The parties show they are serious without having to buy. Confidentiality and exclusivity only make sense if they bind from the start, so they are normally drafted as binding.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l2-04",
+    "lecture": "l2",
+    "topic": "Joint venture",
+    "statement": "A 50:50 joint venture avoids deadlock because both sides have the same power.",
+    "answer": false,
+    "explanation": "Equal power is exactly what causes deadlock. The agreement needs a way out: escalation to the top managers, a casting vote on some topics, mediation, or a buy-sell clause.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l2-01",
+    "lecture": "l2",
+    "topic": "Deadlock in a 50:50 joint venture",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "Two companies plan a joint venture in which each holds 50%. Explain the main risks and the clauses you would put into the agreements.",
+    "modelAnswer": "Risks and clauses. Deadlock: Neither side can outvote the other, so the company may stand still. Agree on escalation, mediation and, as a last resort, a buy-sell clause in which one side names a price and the other decides whether to buy or sell. Unequal contributions: One side brings money, the other know-how. Fix in writing who contributes what and when, and what happens if someone does not deliver. Know-how and IP: Decide who owns existing and new IP. A licence for the time of the venture is safer than a transfer. Competition: A partner could use what it learns against the venture. Add a non-compete and confidentiality clause, limited in time and area so that it holds up under competition law. Exit: Plan the end at the start: pre-emption rights, a ban on selling in the first years, and valuation rules.\n\nA 50:50 venture works only if the contract answers the question the votes cannot: what happens when the partners disagree.",
+    "keyPoints": [
+      "Deadlock as the central risk",
+      "Mechanism to break a deadlock",
+      "Contributions and IP",
+      "Non-compete and confidentiality",
+      "Exit rules"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Risks and clauses",
+          "items": [
+            {
+              "label": "Deadlock",
+              "points": [
+                "Neither side can outvote the other, so the company may stand still.",
+                "Agree on **escalation, mediation** and, as a last resort, a **buy-sell clause** in which one side names a price and the other decides whether to buy or sell."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Unequal contributions",
+              "points": [
+                "One side brings money, the other know-how. Fix in writing **who contributes what and when**, and what happens if someone does not deliver."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Know-how and IP",
+              "points": [
+                "Decide who owns existing and new IP. A **licence for the time of the venture** is safer than a transfer."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Competition",
+              "points": [
+                "A partner could use what it learns against the venture. Add a **non-compete and confidentiality clause**, limited in time and area so that it holds up under competition law."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Exit",
+              "points": [
+                "Plan the end at the start: pre-emption rights, a ban on selling in the first years, and valuation rules."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "A 50:50 venture works only if the contract answers the question the votes cannot: what happens when the partners disagree."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  }
+]

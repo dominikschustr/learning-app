@@ -1,0 +1,400 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l5-01",
+    "lecture": "l5",
+    "topic": "Two separate questions",
+    "difficulty": 1,
+    "prompt": "A contract between a Spanish and a German company says: “This agreement is governed by Spanish law.” What has been settled?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only which law applies, not which court decides"
+      },
+      {
+        "id": "b",
+        "text": "Only that courts in Madrid decide"
+      },
+      {
+        "id": "c",
+        "text": "That disputes go to arbitration"
+      },
+      {
+        "id": "d",
+        "text": "Both the court and the law"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Applicable law and jurisdiction are different things. A German court can apply Spanish law. A good contract has a clause for each: which law applies, and which court or arbitral tribunal decides.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-02",
+    "lecture": "l5",
+    "topic": "No choice of court",
+    "difficulty": 2,
+    "prompt": "A contract has no jurisdiction clause. Where can you always sue a defendant domiciled in an EU country under the Brussels I bis Regulation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In your own country"
+      },
+      {
+        "id": "b",
+        "text": "In the courts of the country where the defendant is domiciled"
+      },
+      {
+        "id": "c",
+        "text": "Only at the Court of Justice in Luxembourg"
+      },
+      {
+        "id": "d",
+        "text": "Wherever the contract was signed"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Article 4 sends you to the defendant’s home, whatever the nationality or domicile of the claimant. For contracts Article 7 offers a second option: the court at the place in the EU where the main obligation was to be performed.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-03",
+    "lecture": "l5",
+    "topic": "No choice of law",
+    "difficulty": 2,
+    "prompt": "A contract for services contains no choice of law. Which law applies under the Rome I Regulation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The law of the country where the trial takes place"
+      },
+      {
+        "id": "b",
+        "text": "The law of the country where the service provider has their habitual residence"
+      },
+      {
+        "id": "c",
+        "text": "The law of the country with the lower costs"
+      },
+      {
+        "id": "d",
+        "text": "The law of the customer’s country"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Article 4 of Rome I looks at the party whose performance is characteristic of the contract. For services that is the provider, for goods the seller, for distribution the distributor. Paying money is not characteristic, because almost every contract has that.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-04",
+    "lecture": "l5",
+    "topic": "Broken clause",
+    "difficulty": 3,
+    "prompt": "A clause says: “This contract is governed by the International Chamber of Commerce or otherwise by neutral legislation, but never by the courts of the parties’ countries.” What is wrong? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It does not name a specific law"
+      },
+      {
+        "id": "b",
+        "text": "It mixes up the applicable law with the settlement of disputes"
+      },
+      {
+        "id": "c",
+        "text": "Parties may never exclude state courts"
+      },
+      {
+        "id": "d",
+        "text": "The ICC is a state court"
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "single": false,
+    "explanation": "The ICC organises arbitration and publishes rules, but it is not a legal system. “Neutral legislation” names no country. Excluding state courts in favour of arbitration is allowed and common, it just has to be said clearly: which institution, how many arbitrators, which seat, which language and which law.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-05",
+    "lecture": "l5",
+    "topic": "Judgments across borders",
+    "difficulty": 2,
+    "prompt": "A Madrid court orders a German company to pay. What does the Spanish creditor need to enforce this in Germany?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The judgment and a certificate from the Madrid court, but no new trial"
+      },
+      {
+        "id": "b",
+        "text": "Permission from the European Commission"
+      },
+      {
+        "id": "c",
+        "text": "A separate arbitration award"
+      },
+      {
+        "id": "d",
+        "text": "A new trial in Germany"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Judgments from one Member State are enforceable in the others without a special procedure. The debtor can ask the court in the country of enforcement to refuse, but only on narrow grounds, for example because the claim was never served in time to prepare a defence.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-06",
+    "lecture": "l5",
+    "topic": "Arbitration",
+    "difficulty": 2,
+    "prompt": "Why do companies from different continents often prefer arbitration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The losing side can appeal as often as it likes"
+      },
+      {
+        "id": "b",
+        "text": "Awards can be enforced in more than 170 countries under the New York Convention"
+      },
+      {
+        "id": "c",
+        "text": "Arbitration is always free"
+      },
+      {
+        "id": "d",
+        "text": "Arbitrators do not have to apply any law"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "A court judgment from outside the EU may be worth little abroad, whereas an arbitral award travels well. Further advantages are a neutral venue, expert arbitrators and confidentiality. The price is high fees and hardly any appeal.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-07",
+    "lecture": "l5",
+    "topic": "Force majeure",
+    "difficulty": 2,
+    "prompt": "A singer cannot perform because her country has banned concerts. When can she rely on force majeure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When the event was outside her control, unforeseeable and made performance impossible"
+      },
+      {
+        "id": "b",
+        "text": "Whenever performing has become more expensive"
+      },
+      {
+        "id": "c",
+        "text": "Only if the word “force majeure” was said when signing"
+      },
+      {
+        "id": "d",
+        "text": "Never in contracts for services"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Three conditions come up in most systems: external, unforeseeable and impossible to overcome. Higher costs are not enough. The details depend on the contract and on the applicable law, and that is why you clarify the applicable law first.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-01",
+    "lecture": "l5",
+    "topic": "Freedom of choice",
+    "statement": "Parties to a commercial contract may choose the law of a country that has nothing to do with the contract.",
+    "answer": true,
+    "explanation": "Article 3 of Rome I allows a free choice. The limits are overriding mandatory rules, and the mandatory rules of a country if everything else about the contract is located there.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-02",
+    "lecture": "l5",
+    "topic": "Enforcing within the EU",
+    "statement": "A defendant who never heard of the proceedings can ask for enforcement of the foreign judgment to be refused.",
+    "answer": true,
+    "explanation": "That is Article 45(1)(b) of the Brussels I bis Regulation. One limit: the defence is lost if the defendant could have challenged the judgment in the country of origin and did not.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-03",
+    "lecture": "l5",
+    "topic": "Silence on jurisdiction",
+    "statement": "Without a jurisdiction clause there is no court that can decide a contract dispute.",
+    "answer": false,
+    "explanation": "The law fills the gap. In the EU the Brussels I bis Regulation provides the answer, otherwise national rules do. A clause gives certainty, but is not required.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-04",
+    "lecture": "l5",
+    "topic": "Oral contracts",
+    "statement": "A contract between companies can be valid even if nothing was signed.",
+    "answer": true,
+    "explanation": "Agreement is what counts. Most contracts need no particular form. Without paper it is just much harder to prove what was agreed. Arbitration and jurisdiction clauses usually do need written evidence.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l5-01",
+    "lecture": "l5",
+    "topic": "Clauses for a cross-border contract",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "A French manufacturer and a Brazilian buyer are negotiating a supply contract. Advise them on how to settle the applicable law and dispute resolution.",
+    "modelAnswer": "What the contract should say. Applicable law: Name one specific law, for instance French law. Without it, each court would apply its own rules to find the law. UN sales law: France and Brazil are both parties to the CISG, so it applies automatically to their sales contracts unless they exclude it. Decide on purpose. Court or arbitration: Brazil is outside the EU rules on judgments. Arbitration is safer, as both countries belong to the New York Convention. Details of arbitration: Institution and rules, number of arbitrators, seat, language. Missing details make a clause hard to use. Earlier steps: Negotiation or mediation first, with a deadline, is cheaper and saves the business relationship.\n\nLaw and forum are two decisions. Make both explicitly and choose the forum by asking where you would have to enforce.",
+    "keyPoints": [
+      "Applicable law and forum are separate",
+      "Specific choice of law",
+      "Arbitration because of enforcement",
+      "Elements of an arbitration clause",
+      "UN sales law"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "What the contract should say",
+          "items": [
+            {
+              "label": "Applicable law",
+              "points": [
+                "Name **one specific law**, for instance French law. Without it, each court would apply its own rules to find the law."
+              ]
+            },
+            {
+              "label": "UN sales law",
+              "points": [
+                "France and Brazil are both parties to the **CISG**, so it applies automatically to their sales contracts unless they exclude it. Decide on purpose."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Court or arbitration",
+              "points": [
+                "Brazil is outside the EU rules on judgments. **Arbitration** is safer, as both countries belong to the New York Convention."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Details of arbitration",
+              "points": [
+                "**Institution** and rules, number of **arbitrators**, **seat**, **language**. Missing details make a clause hard to use."
+              ]
+            },
+            {
+              "label": "Earlier steps",
+              "points": [
+                "Negotiation or **mediation** first, with a deadline, is cheaper and saves the business relationship."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Law and forum are two decisions. Make both explicitly and choose the forum by asking where you would have to enforce."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  }
+]

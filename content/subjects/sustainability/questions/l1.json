@@ -1,0 +1,375 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l1-01",
+    "lecture": "l1",
+    "topic": "Planetary boundaries",
+    "difficulty": 1,
+    "prompt": "What does the planetary boundaries framework describe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The maximum number of people the planet can feed"
+      },
+      {
+        "id": "b",
+        "text": "The natural resources that will run out first"
+      },
+      {
+        "id": "c",
+        "text": "A safe operating space for humanity, defined by nine Earth system processes"
+      },
+      {
+        "id": "d",
+        "text": "The political borders affected by climate change"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "The framework, introduced by Rockström and colleagues in 2009, asks how far we can change key processes before the stable conditions of the Holocene are at risk. It is about the stability of the system, not about stocks of raw materials or population.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-02",
+    "lecture": "l1",
+    "topic": "State of the boundaries",
+    "difficulty": 2,
+    "prompt": "How many of the nine boundaries were assessed as crossed in the 2023 scientific update?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One"
+      },
+      {
+        "id": "b",
+        "text": "Six"
+      },
+      {
+        "id": "c",
+        "text": "All nine"
+      },
+      {
+        "id": "d",
+        "text": "Three"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Crossed in 2023: climate change, biosphere integrity, land-system change, freshwater change, biogeochemical flows, and novel entities. Ocean acidification was close to its limit, and an assessment in 2025 reported it as crossed too. Aerosol loading (globally) and the ozone layer were still inside the safe zone.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-03",
+    "lecture": "l1",
+    "topic": "Nitrogen and phosphorus",
+    "difficulty": 2,
+    "prompt": "Which human activity is the main reason why the boundary for biogeochemical flows is crossed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Burning coal in power stations"
+      },
+      {
+        "id": "b",
+        "text": "Plastic packaging"
+      },
+      {
+        "id": "c",
+        "text": "Use of fertiliser in agriculture"
+      },
+      {
+        "id": "d",
+        "text": "Deep-sea fishing"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Crops take up only part of the nitrogen and phosphorus. The rest washes into rivers and coastal waters, where algae bloom and use up the oxygen. The result is dead zones. Coal mainly hits the climate and aerosol boundaries, plastic belongs to novel entities.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-04",
+    "lecture": "l1",
+    "topic": "Novel entities",
+    "difficulty": 2,
+    "prompt": "Which are examples of novel entities? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Synthetic pesticides"
+      },
+      {
+        "id": "b",
+        "text": "Phosphorus in natural rock"
+      },
+      {
+        "id": "c",
+        "text": "Methane from wetlands"
+      },
+      {
+        "id": "d",
+        "text": "Microplastics"
+      }
+    ],
+    "correct": [
+      "a",
+      "d"
+    ],
+    "single": false,
+    "explanation": "Novel entities are substances and materials that humans created or released in new forms, such as plastics, synthetic chemicals or radioactive waste. The boundary counts as crossed because new ones are produced faster than anyone can test their safety. Natural methane and phosphorus existed long before industry.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-05",
+    "lecture": "l1",
+    "topic": "Core boundaries",
+    "difficulty": 3,
+    "prompt": "Which two boundaries are called core boundaries, because each alone could push the Earth into a new state?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Climate change and biosphere integrity"
+      },
+      {
+        "id": "b",
+        "text": "Ocean acidification and novel entities"
+      },
+      {
+        "id": "c",
+        "text": "Freshwater and land use"
+      },
+      {
+        "id": "d",
+        "text": "Ozone depletion and aerosols"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "All other processes work through these two. The climate sets the energy balance of the planet, the biosphere regulates flows of material and energy. If one of them changes lastingly, the rest of the system follows.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-06",
+    "lecture": "l1",
+    "topic": "Anthropocene",
+    "difficulty": 2,
+    "prompt": "What does the term “Anthropocene” stand for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The idea that humans have become a dominant force shaping the Earth system"
+      },
+      {
+        "id": "b",
+        "text": "A future without fossil fuels"
+      },
+      {
+        "id": "c",
+        "text": "The geological period in which the first humans appeared"
+      },
+      {
+        "id": "d",
+        "text": "The official geological epoch since 1950, approved by geologists"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "The term was made popular by Paul Crutzen. It is widely used in research and in public debate, but in 2024 geologists rejected the proposal to make it a formal epoch. Officially we still live in the Holocene.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-01",
+    "lecture": "l1",
+    "topic": "A boundary is not a tipping point",
+    "statement": "Crossing a planetary boundary means that collapse follows immediately.",
+    "answer": false,
+    "explanation": "The boundary is set with caution at the lower end of the uncertainty zone. Beyond it the risk rises, and with it the chance of hitting a tipping point. There is still time to come back, as the ozone layer shows.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-02",
+    "lecture": "l1",
+    "topic": "Ozone layer",
+    "statement": "The ozone layer shows that international action can bring the planet back towards the safe zone.",
+    "answer": true,
+    "explanation": "The Montreal Protocol of 1987 phased out CFCs, and the ozone layer is recovering. It helped that there were few producers and good substitutes, which is different for CO₂.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-03",
+    "lecture": "l1",
+    "topic": "Interaction",
+    "statement": "The nine planetary boundaries can be dealt with one by one, because they do not influence each other.",
+    "answer": false,
+    "explanation": "They are closely linked. Deforestation releases CO₂, destroys habitats and changes rainfall. Solving one problem can worsen another, for example when energy crops replace forests.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-04",
+    "lecture": "l1",
+    "topic": "Great Acceleration",
+    "statement": "The Great Acceleration describes the steep rise in human activity and environmental pressure since about 1950.",
+    "answer": true,
+    "explanation": "Population, GDP, energy use and fertiliser consumption all shoot up from the middle of the 20th century, and so do CO₂, ocean acidification and the loss of species.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l1-01",
+    "lecture": "l1",
+    "topic": "The concept of planetary boundaries",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "Explain the concept of planetary boundaries and what it means for companies.",
+    "modelAnswer": "The concept. Idea: Nine processes keep the Earth stable, as it was in the Holocene. Each gets a limit. Safe space: Inside the limits humanity can develop with low risk. Beyond: Risk of abrupt and irreversible change rises. Six boundaries were crossed in 2023.\n\nWhat it means for companies. Absolute limits: It is not enough to be better than last year. What matters is whether the total fits within the limits. More than carbon: Water, land, nutrients, chemicals and biodiversity count as well. A focus on CO₂ alone can shift the burden. Dependence: Companies cause pressure, but also depend on stable systems: harvests, water, insurance.\n\nPlanetary boundaries turn “a bit greener” into the question of how much is possible at all. That is their strength, and it makes them difficult to translate to a single company.",
+    "keyPoints": [
+      "Nine processes of the Earth system",
+      "Safe operating space, Holocene",
+      "Crossed boundaries and rising risk",
+      "Interactions",
+      "Meaning for companies"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "cards",
+          "title": "The concept",
+          "items": [
+            {
+              "label": "Idea",
+              "points": [
+                "Nine processes keep the Earth **stable**, as it was in the Holocene. Each gets a limit."
+              ]
+            },
+            {
+              "label": "Safe space",
+              "points": [
+                "Inside the limits humanity can develop with **low risk**."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Beyond",
+              "points": [
+                "Risk of **abrupt and irreversible** change rises. Six boundaries were crossed in 2023."
+              ],
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "What it means for companies",
+          "items": [
+            {
+              "label": "Absolute limits",
+              "points": [
+                "It is not enough to be better than last year. What matters is whether the **total** fits within the limits."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "More than carbon",
+              "points": [
+                "Water, land, nutrients, chemicals and biodiversity count as well. A focus on CO₂ alone can **shift the burden**."
+              ]
+            },
+            {
+              "label": "Dependence",
+              "points": [
+                "Companies cause pressure, but also **depend** on stable systems: harvests, water, insurance."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Planetary boundaries turn “a bit greener” into the question of how much is possible at all. That is their strength, and it makes them difficult to translate to a single company."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  }
+]

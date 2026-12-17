@@ -1,0 +1,427 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l4-01",
+    "lecture": "l4",
+    "topic": "Which right protects what?",
+    "difficulty": 1,
+    "prompt": "A company invents a new machine that shapes fabric in one step. Which right protects how the machine works?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A patent"
+      },
+      {
+        "id": "b",
+        "text": "Copyright"
+      },
+      {
+        "id": "c",
+        "text": "A registered design"
+      },
+      {
+        "id": "d",
+        "text": "A trademark"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "Patents protect technical solutions that are new, inventive and usable in industry. A trademark protects the sign that shows where goods come from, a design protects how something looks, and copyright protects creative works such as texts and software code.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l4-02",
+    "lecture": "l4",
+    "topic": "Terms of protection",
+    "difficulty": 2,
+    "prompt": "Which right can last forever if it is renewed and used?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A registered design"
+      },
+      {
+        "id": "b",
+        "text": "An unregistered design"
+      },
+      {
+        "id": "c",
+        "text": "A trademark"
+      },
+      {
+        "id": "d",
+        "text": "A patent"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Trademarks run for ten years at a time and can be renewed without limit, because customers should always be able to rely on them. A patent ends after 20 years so that everyone can use the invention. A registered EU design lasts up to 25 years, an unregistered one three.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l4-03",
+    "lecture": "l4",
+    "topic": "Functional shapes",
+    "difficulty": 3,
+    "prompt": "A face mask has a shape that keeps glasses from fogging up. The shape has no other purpose. Which protection fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None: shapes can never be protected"
+      },
+      {
+        "id": "b",
+        "text": "A patent, if the solution is new and inventive"
+      },
+      {
+        "id": "c",
+        "text": "A trademark, because the shape is distinctive"
+      },
+      {
+        "id": "d",
+        "text": "A registered design, because the shape is visible"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "EU law refuses design protection for features dictated solely by technical function, and trademark protection for shapes needed to obtain a technical result. Otherwise a technical monopoly could be extended beyond the 20 years of a patent. Purely decorative parts of the mask could still be registered as a design.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l4-04",
+    "lecture": "l4",
+    "topic": "Where to file",
+    "difficulty": 2,
+    "prompt": "Where do you apply for a trademark that covers the whole EU in one step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At the EUIPO in Alicante"
+      },
+      {
+        "id": "b",
+        "text": "Separately in all 27 Member States"
+      },
+      {
+        "id": "c",
+        "text": "At the Court of Justice in Luxembourg"
+      },
+      {
+        "id": "d",
+        "text": "At the European Patent Office in Munich"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "The EUIPO grants EU trademarks and registered EU designs. The European Patent Office handles patents. Since June 2023 a granted European patent can also get unitary effect in the participating Member States, which saves separate national validations.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l4-05",
+    "lecture": "l4",
+    "topic": "Novelty",
+    "difficulty": 2,
+    "prompt": "An inventor shows the invention at a trade fair and wants to file a patent in Europe a month later. What is the problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Patents can only be filed at trade fairs"
+      },
+      {
+        "id": "b",
+        "text": "There is none: inventors have a year’s grace period in Europe"
+      },
+      {
+        "id": "c",
+        "text": "Only the organiser of the fair may file now"
+      },
+      {
+        "id": "d",
+        "text": "The invention is no longer new, because it was made public before filing"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "European patent law asks for absolute novelty: whatever was public before the filing date counts, even if the inventor published it. So file first and talk later, or have every partner sign a non-disclosure agreement.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l4-06",
+    "lecture": "l4",
+    "topic": "Exhaustion",
+    "difficulty": 2,
+    "prompt": "You sell branded jewellery cheaply to a distributor in Romania. A German dealer buys it there and resells it in Germany. Can you stop this with your trademark?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, because jewellery cannot carry a trademark"
+      },
+      {
+        "id": "b",
+        "text": "Yes, if the price in Germany is higher"
+      },
+      {
+        "id": "c",
+        "text": "Yes: you decide in which Member State the goods are sold"
+      },
+      {
+        "id": "d",
+        "text": "No: the right is exhausted once the goods are sold in the EEA with your consent"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "With the first sale in the European Economic Area with your consent, the trademark right in that item is used up. This protects the single market. Goods first sold outside the EEA, for example in Ukraine, are different: there you can object to the import.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l4-07",
+    "lecture": "l4",
+    "topic": "Who owns the trademark?",
+    "difficulty": 2,
+    "prompt": "A company has used a brand for years, but the EU trademark is registered in the name of its late founder. Who can decide about the mark for now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whoever inherited it, until the registration is transferred or cancelled"
+      },
+      {
+        "id": "b",
+        "text": "Nobody: the mark died with the founder"
+      },
+      {
+        "id": "c",
+        "text": "The company, because it uses the brand"
+      },
+      {
+        "id": "d",
+        "text": "The EUIPO"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "A registered trademark is property. It passes to the heirs, even if somebody else built up the brand. The company can negotiate a transfer, or argue that the founder held it on its behalf, but has to act. That is why ownership of IP belongs on every due diligence list.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l4-01",
+    "lecture": "l4",
+    "topic": "Copyright",
+    "statement": "Copyright in software must be registered to exist in the EU.",
+    "answer": false,
+    "explanation": "Copyright arises with the creation. A registration or deposit only helps to prove who wrote what and when.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l4-02",
+    "lecture": "l4",
+    "topic": "Patent term",
+    "statement": "A patent can be renewed after 20 years if it is still being used.",
+    "answer": false,
+    "explanation": "The term is 20 years from filing. Yearly fees keep it alive during that time, but there is no extension because it is still in use. Only medicines and plant protection products can get a supplementary certificate.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l4-03",
+    "lecture": "l4",
+    "topic": "Territory",
+    "statement": "A patent granted in India also protects against copies made and sold in France.",
+    "answer": false,
+    "explanation": "IP rights are territorial. The Indian patent works in India. The Paris Convention helps with timing: within 12 months you can file abroad and keep the date of the first application.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l4-04",
+    "lecture": "l4",
+    "topic": "Unregistered design",
+    "statement": "In the EU the appearance of a product is protected for three years without registration.",
+    "answer": true,
+    "explanation": "The unregistered EU design runs for three years from the day the design was first made public in the EU. It only protects against copying, which is why registration is worth it for long-lived products.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l4-01",
+    "lecture": "l4",
+    "topic": "Protecting a new product",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "You have invented a coffee machine with a new brewing method, a striking look and a catchy name. Which rights do you apply for, where, and in what order?",
+    "modelAnswer": "Right by right. Brewing method (patent): Patent: new, inventive, industrially usable. 20 years. File with the European Patent Office or nationally. Look (design): Registered EU design at the EUIPO: new and with individual character. Five years, renewable up to 25. Name (trademark): EU trademark at the EUIPO: distinctive and not already taken. Ten years, renewable forever. Recipe and data (secrecy): What cannot be seen in the product can stay a trade secret, as long as you really keep it secret.\n\nOrder. Keep quiet: Publish nothing and use non-disclosure agreements. Publication destroys novelty. Search: Check existing patents, designs and marks. File first: Patent first, then design and mark. Use the priority period to file abroad: 12 months for patents, six for designs and marks. Choose countries: File where you produce, where you sell and where competitors produce.\n\nOne product, several rights: technology, look and name each need their own, and the patent has to come before any publication.",
+    "keyPoints": [
+      "Patent for the technology",
+      "Design for the appearance",
+      "Trademark for the name",
+      "Novelty: file before publishing",
+      "Choice of countries and offices"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Right by right",
+          "items": [
+            {
+              "label": "Brewing method",
+              "points": [
+                "**Patent**: new, inventive, industrially usable. 20 years. File with the European Patent Office or nationally."
+              ],
+              "tag": "patent"
+            },
+            {
+              "label": "Look",
+              "points": [
+                "**Registered EU design** at the EUIPO: new and with individual character. Five years, renewable up to 25."
+              ],
+              "tag": "design"
+            },
+            {
+              "label": "Name",
+              "points": [
+                "**EU trademark** at the EUIPO: distinctive and not already taken. Ten years, renewable forever."
+              ],
+              "tag": "trademark"
+            },
+            {
+              "label": "Recipe and data",
+              "points": [
+                "What cannot be seen in the product can stay a **trade secret**, as long as you really keep it secret."
+              ],
+              "tag": "secrecy"
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Order",
+          "items": [
+            {
+              "label": "Keep quiet",
+              "points": [
+                "Publish nothing and use non-disclosure agreements. **Publication destroys novelty.**"
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Search",
+              "points": [
+                "Check existing patents, designs and marks."
+              ]
+            },
+            {
+              "label": "File first",
+              "points": [
+                "Patent first, then design and mark. Use the **priority period** to file abroad: 12 months for patents, six for designs and marks."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Choose countries",
+              "points": [
+                "File where you produce, where you sell and where competitors produce."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "One product, several rights: technology, look and name each need their own, and the patent has to come before any publication."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  }
+]

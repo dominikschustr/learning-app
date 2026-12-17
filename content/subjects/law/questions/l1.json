@@ -1,0 +1,411 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l1-01",
+    "lecture": "l1",
+    "topic": "Limited liability",
+    "difficulty": 1,
+    "prompt": "Two friends run a consultancy as an ordinary partnership. A client wins €300,000 in damages and the business has only €40,000. Who pays the rest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The partners, with their private assets"
+      },
+      {
+        "id": "b",
+        "text": "Nobody: the claim is limited to the assets of the business"
+      },
+      {
+        "id": "c",
+        "text": "The state insolvency fund"
+      },
+      {
+        "id": "d",
+        "text": "Only the partner who advised the client"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "An ordinary partnership does not shield its partners: they answer for its debts with everything they own, usually jointly, so the client can turn to either of them. This is the main reason to move a growing business into a limited company, where the owners risk only what they invested.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-02",
+    "lecture": "l1",
+    "topic": "Choosing a legal form",
+    "difficulty": 2,
+    "prompt": "Which form suits a small software venture with two founders and two business angels who want a separate entity and limited risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An ordinary partnership"
+      },
+      {
+        "id": "b",
+        "text": "A listed public company"
+      },
+      {
+        "id": "c",
+        "text": "A private limited company (SARL, GmbH, S.L., S.r.l., Ltd)"
+      },
+      {
+        "id": "d",
+        "text": "A sole trader with a loan from the angels"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "A private limited company is a legal person of its own, limits everyone’s risk to their contribution and lets the founders control who becomes a shareholder. A partnership exposes everyone privately, a listed company is far too heavy for four people, and a sole trader offers the angels neither shares nor a separate entity.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-03",
+    "lecture": "l1",
+    "topic": "Control in the general meeting",
+    "difficulty": 2,
+    "prompt": "Founders hold 44.9% of the votes, investor A 30.6% and investor B 24.5%. Which statement is correct if decisions need a simple majority?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No decision can ever be passed"
+      },
+      {
+        "id": "b",
+        "text": "The two investors can outvote the founders if they vote together"
+      },
+      {
+        "id": "c",
+        "text": "The founders control the company because they are the largest shareholder"
+      },
+      {
+        "id": "d",
+        "text": "Investor A can block every decision alone"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "30.6% + 24.5% = 55.1%, which is more than half. Being the largest single shareholder is not control. The founders need something extra: a shareholders’ agreement, shares with multiple votes where the law allows them, or a higher majority for key decisions, which gives them a veto.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-04",
+    "lecture": "l1",
+    "topic": "Protecting control",
+    "difficulty": 3,
+    "prompt": "Founders own 45% of the votes. Which clause gives them a veto over strategic decisions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Strategic decisions need 60% of the votes"
+      },
+      {
+        "id": "b",
+        "text": "Dividends are paid in proportion to capital"
+      },
+      {
+        "id": "c",
+        "text": "Strategic decisions need a simple majority"
+      },
+      {
+        "id": "d",
+        "text": "Each shareholder may sell shares freely"
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "single": true,
+    "explanation": "If 60% is required, nobody can reach it without the founders, because the others hold only 55%. Note the limit: a veto stops decisions, it does not let the founders push their own through. For that they also need the right to appoint the directors.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-05",
+    "lecture": "l1",
+    "topic": "Directors’ duties",
+    "difficulty": 2,
+    "prompt": "Which situations are a conflict of interest for a company director? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Voting for a dividend that all shareholders receive equally"
+      },
+      {
+        "id": "b",
+        "text": "Running a competing business on the side without telling the company"
+      },
+      {
+        "id": "c",
+        "text": "Having the company buy a building the director owns privately"
+      },
+      {
+        "id": "d",
+        "text": "Refusing to share trade secrets with a minority shareholder who runs a rival shop"
+      }
+    ],
+    "correct": [
+      "b",
+      "c"
+    ],
+    "single": false,
+    "explanation": "Directors owe the company loyalty: they must put its interest before their own, disclose conflicts and usually get approval. A competing business and a contract with oneself are the two classic cases. An equal dividend benefits everyone, and protecting trade secrets from a rival serves the company.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-06",
+    "lecture": "l1",
+    "topic": "Removing a director",
+    "difficulty": 2,
+    "prompt": "Who can normally remove the managing director of a private limited company?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The company’s bank"
+      },
+      {
+        "id": "b",
+        "text": "Any single shareholder by letter"
+      },
+      {
+        "id": "c",
+        "text": "The employees by petition"
+      },
+      {
+        "id": "d",
+        "text": "The shareholders by majority vote in a general meeting"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Directors get their mandate from the shareholders, and the shareholders can end it, normally by a majority vote. A minority shareholder can ask for a meeting and put the removal on the agenda, but cannot decide alone. Courts step in only for serious cause, such as a grave breach of duty.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l1-07",
+    "lecture": "l1",
+    "topic": "Contributions in kind",
+    "difficulty": 2,
+    "prompt": "A founder contributes software instead of cash. What matters most legally?",
+    "options": [
+      {
+        "id": "a",
+        "text": "That the founder keeps all rights to it"
+      },
+      {
+        "id": "b",
+        "text": "That it is worth exactly as much as the cash contributions"
+      },
+      {
+        "id": "c",
+        "text": "That the software is already profitable"
+      },
+      {
+        "id": "d",
+        "text": "That it is valued properly and the rights to it are transferred to the company"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "An asset can be exchanged for shares, but its value decides how many shares the founder gets, so an independent valuation protects everyone. And the company only owns the software if the copyright is actually assigned to it. Otherwise the investors have bought into an empty shell.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-01",
+    "lecture": "l1",
+    "topic": "Separate legal personality",
+    "statement": "A limited company can own property and be sued in its own name.",
+    "answer": true,
+    "explanation": "It is a legal person separate from its shareholders. That is why creditors of the company cannot normally go after the shareholders.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-02",
+    "lecture": "l1",
+    "topic": "Minority shareholders",
+    "statement": "A minority shareholder has no rights beyond receiving dividends.",
+    "answer": false,
+    "explanation": "Minority shareholders can typically attend and vote in meetings, ask for information, call a meeting above a certain threshold and challenge abusive decisions in court. A shareholders’ agreement can add more, for example veto rights.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-03",
+    "lecture": "l1",
+    "topic": "Shareholders’ agreement",
+    "statement": "A shareholders’ agreement binds only the people who signed it, while the articles of association bind every shareholder.",
+    "answer": true,
+    "explanation": "The agreement is an ordinary contract and usually stays confidential. The articles are the public constitution of the company and apply to everyone who joins later.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-04",
+    "lecture": "l1",
+    "topic": "Lifting the limit",
+    "statement": "A bank that lends to a newly founded limited company often asks the owner for a personal guarantee, which undoes part of the limited liability.",
+    "answer": true,
+    "explanation": "The law limits liability, but the owner can give up the protection by contract. New companies have few assets, so banks want the owner’s private promise on top.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l1-05",
+    "lecture": "l1",
+    "topic": "Business angels",
+    "statement": "A business angel who holds 10% of the shares automatically gets a seat on the board.",
+    "answer": false,
+    "explanation": "A board seat has to be agreed, in the articles or in the shareholders’ agreement. Angels usually negotiate it, or at least information rights, precisely because the law does not give it to them.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l1-01",
+    "lecture": "l1",
+    "topic": "Partnership or limited company",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "Compare an ordinary partnership with a private limited company on liability, setting up, control and raising money. Which would you choose for a start-up that wants outside investors?",
+    "modelAnswer": "Comparison. Liability: In a partnership the partners answer for all debts with their private assets. In a limited company they risk only what they invested. Setting up: A partnership can start without formalities. A limited company needs articles of association, an entry in the public register and yearly accounts. Control: Partners usually manage together and decide unanimously. In a company, shareholders appoint directors and decide by majority, so rights can be fine-tuned. Raising money: Investors want shares they can value, limited risk and a separate entity. A partnership cannot offer that: whoever joins becomes liable.\n\nChoose the private limited company. The extra formalities are a small price for limited liability and for shares that can be issued to investors.",
+    "keyPoints": [
+      "Unlimited versus limited liability",
+      "Formalities and public register",
+      "Management and voting",
+      "Shares make outside investment possible",
+      "Clear recommendation"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Comparison",
+          "items": [
+            {
+              "label": "Liability",
+              "points": [
+                "In a partnership the partners answer for all debts **with their private assets**.",
+                "In a limited company they risk only **what they invested**."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Setting up",
+              "points": [
+                "A partnership can start without formalities. A limited company needs articles of association, an entry in the **public register** and yearly accounts."
+              ]
+            },
+            {
+              "label": "Control",
+              "points": [
+                "Partners usually manage together and decide unanimously. In a company, **shareholders appoint directors** and decide by majority, so rights can be fine-tuned."
+              ]
+            },
+            {
+              "label": "Raising money",
+              "points": [
+                "Investors want **shares** they can value, limited risk and a separate entity. A partnership cannot offer that: whoever joins becomes liable."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Choose the private limited company. The extra formalities are a small price for limited liability and for shares that can be issued to investors."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the past exams"
+      }
+    ]
+  }
+]

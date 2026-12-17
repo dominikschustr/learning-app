@@ -1,0 +1,615 @@
+[
+  {
+    "type": "short",
+    "id": "sa-p2-01",
+    "lecture": "l1",
+    "topic": "Spinning off an app",
+    "difficulty": 3,
+    "verb": "explain",
+    "prompt": "You and two friends run a consultancy on trade rules between the EU and the UK. It is not incorporated, although it turns over €500,000 a year. You wrote an app that prepares customs declarations and guarantee clients that the paperwork will be right. Two business angels would invest, provided the app is run separately from the consultancy in a new entity. Which legal form do you recommend? How do you meet the angels’ demands, and how can you and your partners earn money from the app?",
+    "modelAnswer": "Legal form. Today: Not incorporated means a partnership: all three of you are privately liable. With a guarantee of correct paperwork, that is dangerous. New app company: A private limited company of its own. The angels get shares and limited risk, and a failure of the app does not bring down the consultancy. Consultancy: Should be turned into a limited company too.\n\nMeeting the angels’ demands. Transfer the app: Assign the copyright to the new company. You wrote the code, so clarify whether your partners have a claim. Separate cleanly: Own accounts, staff and bank account, plus a service agreement at market prices between the two firms. Agree on governance: Shareholders’ agreement with board seat, information rights, vetoes, founders’ commitment and exit. Limit the guarantee: Cap liability in the terms and take out insurance.\n\nEarning money. Income: Salary or fees, dividends, licence fees if you only license the app. Capital growth: Shares that rise in value and are sold later. For this you need to keep a stake.\n\nSet up a private limited company, transfer the app to it against shares and regulate the relationship with the consultancy by contract.",
+    "keyPoints": [
+      "Unlimited liability today",
+      "Private limited company with reasons",
+      "Transfer of the IP",
+      "Separation and service agreement",
+      "Rights of the investors",
+      "Income and capital growth"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Legal form",
+          "items": [
+            {
+              "label": "Today",
+              "points": [
+                "Not incorporated means a partnership: all three of you are **privately liable**. With a guarantee of correct paperwork, that is dangerous."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "New app company",
+              "points": [
+                "A **private limited company** of its own. The angels get shares and limited risk, and a failure of the app does not bring down the consultancy."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Consultancy",
+              "points": [
+                "Should be turned into a limited company too."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Meeting the angels’ demands",
+          "items": [
+            {
+              "label": "Transfer the app",
+              "points": [
+                "**Assign** the copyright to the new company. You wrote the code, so clarify whether your partners have a claim."
+              ]
+            },
+            {
+              "label": "Separate cleanly",
+              "points": [
+                "Own accounts, staff and bank account, plus a **service agreement** at market prices between the two firms."
+              ]
+            },
+            {
+              "label": "Agree on governance",
+              "points": [
+                "Shareholders’ agreement with board seat, information rights, vetoes, founders’ commitment and exit."
+              ]
+            },
+            {
+              "label": "Limit the guarantee",
+              "points": [
+                "Cap liability in the terms and take out **insurance**."
+              ],
+              "tone": "warn"
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Earning money",
+          "items": [
+            {
+              "label": "Income",
+              "points": [
+                "Salary or fees, dividends, licence fees if you only license the app."
+              ]
+            },
+            {
+              "label": "Capital growth",
+              "points": [
+                "**Shares** that rise in value and are sold later. For this you need to keep a stake."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Set up a private limited company, transfer the app to it against shares and regulate the relationship with the consultancy by contract."
+    },
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "2022 exam",
+        "ref": "Question 1"
+      }
+    ],
+    "pitfalls": [
+      "Founding the company but forgetting to transfer the app to it."
+    ],
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p2-02",
+    "lecture": "l1",
+    "topic": "Director with a competing shop",
+    "difficulty": 3,
+    "verb": "explain",
+    "prompt": "You are managing director and controlling shareholder of an Italian company that runs wine shops. Your mother-in-law holds a minority stake. Without telling her, you opened a second wine shop in Turin with a friend, close to your company’s largest branch, which sells similar wines. She demands that you leave the partnership or step down as managing director in favour of your wife. Can she force you? How would she have to proceed? Would it be different if she were a director too?",
+    "modelAnswer": "Assessment. Her votes: Directors are removed by a majority of the shareholders. You hold the majority, so she cannot outvote you. Your duties: As a director you owe loyalty to the company. A hidden competing business next door is a conflict of interest, whoever owns the majority. Consequences: The company may claim damages. Even minority shareholders can often sue a director on its behalf or ask a court to remove a director for serious breaches of duty.\n\nHow she would proceed. Read the documents: Do the articles or the shareholders’ agreement contain a non-compete or special rights for her? Ask for information: Use her right to inspect the books. Call a meeting: Put your removal on the agenda. She will probably lose the vote, but your conduct is on record. Go to court: Claim for damages and, for serious breaches, removal by the court.\n\nIf she were a director. More influence: She could raise the matter on the board, demand information and insist that you do not vote on it. Still no power to remove: Appointing and removing directors remains up to the shareholders, unless the articles say otherwise.\n\nShe cannot simply force you out, but your position is weak because of the conflict of interest. Best solution: disclose the second shop, have the shareholders approve it or sell it, and agree on clear limits.",
+    "keyPoints": [
+      "Majority decides on directors",
+      "Duty of loyalty and conflict of interest",
+      "Non-compete in articles or agreement",
+      "Minority rights and court action",
+      "Role as a director",
+      "Practical solution"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Assessment",
+          "items": [
+            {
+              "label": "Her votes",
+              "points": [
+                "Directors are removed by a **majority of the shareholders**. You hold the majority, so she cannot outvote you."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Your duties",
+              "points": [
+                "As a director you owe **loyalty** to the company. A hidden competing business next door is a **conflict of interest**, whoever owns the majority."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Consequences",
+              "points": [
+                "The company may claim **damages**. Even minority shareholders can often sue a director on its behalf or ask a court to remove a director for **serious breaches of duty**."
+              ],
+              "tone": "warn"
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "How she would proceed",
+          "items": [
+            {
+              "label": "Read the documents",
+              "points": [
+                "Do the articles or the shareholders’ agreement contain a **non-compete** or special rights for her?"
+              ]
+            },
+            {
+              "label": "Ask for information",
+              "points": [
+                "Use her right to inspect the books."
+              ]
+            },
+            {
+              "label": "Call a meeting",
+              "points": [
+                "Put your removal on the agenda. She will probably lose the vote, but your conduct is on record."
+              ]
+            },
+            {
+              "label": "Go to court",
+              "points": [
+                "Claim for damages and, for serious breaches, removal by the court."
+              ],
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "If she were a director",
+          "items": [
+            {
+              "label": "More influence",
+              "points": [
+                "She could raise the matter on the board, demand information and insist that you **do not vote** on it."
+              ]
+            },
+            {
+              "label": "Still no power to remove",
+              "points": [
+                "Appointing and removing directors remains up to the **shareholders**, unless the articles say otherwise."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "She cannot simply force you out, but your position is weak because of the conflict of interest. Best solution: disclose the second shop, have the shareholders approve it or sell it, and agree on clear limits."
+    },
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "2022 exam",
+        "ref": "Question 2"
+      }
+    ],
+    "pitfalls": [
+      "Stopping at “I have the majority”. The duty of loyalty is owed to the company, not to the majority."
+    ],
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p2-03",
+    "lecture": "l3",
+    "topic": "Concealed conviction",
+    "difficulty": 3,
+    "verb": "explain",
+    "prompt": "You have worked in finance for five years and for your current employer for 18 months. To become an investment adviser for private clients you had to pass an exam and be “fit and proper”. You passed, but the criminal record check showed a conviction for fraud from about nine years ago, which you had not mentioned when you were hired. The same afternoon HR dismissed you with immediate effect. Do you have a claim against your employer?",
+    "modelAnswer": "Reason. Did you have to tell?: Key question: were you asked? Without a question there is often no duty to volunteer it, and old convictions may be spent and no longer have to be disclosed. If you lied: A false answer to a lawful, job-related question destroys trust. For a job in finance, fraud is clearly relevant. If nobody asked: Your old job worked without the check. Not being fit for the new role does not automatically justify ending the old one.\n\nProcedure. Immediate effect: No hearing, no written reasons, no notice. Only gross misconduct would allow that. Standard in France: Invitation, interview after at least five working days, letter at least two working days later. None of this happened.\n\nWhat you can claim. Faulty procedure: Compensation, even if the reason holds. No valid reason: Notice pay, severance pay and damages for unfair dismissal. In Spain: reinstatement or 33 days’ pay per year. Void dismissal: Only if a fundamental right was violated. There is little sign of that here.\n\nYou have a good claim because of the procedure. Whether the reason also fails depends on what you were asked when you were hired.",
+    "keyPoints": [
+      "Was there a question or a duty to disclose?",
+      "Relevance of fraud to the job",
+      "Spent convictions",
+      "Missing procedure",
+      "Immediate effect only for gross misconduct",
+      "Consequences: unfair or void"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Reason",
+          "items": [
+            {
+              "label": "Did you have to tell?",
+              "points": [
+                "Key question: were you **asked**? Without a question there is often no duty to volunteer it, and old convictions may be **spent** and no longer have to be disclosed."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "If you lied",
+              "points": [
+                "A false answer to a lawful, job-related question destroys trust. For a job in finance, **fraud is clearly relevant**."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "If nobody asked",
+              "points": [
+                "Your old job worked without the check. Not being fit for the **new role** does not automatically justify ending the **old one**."
+              ],
+              "tone": "good"
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Procedure",
+          "items": [
+            {
+              "label": "Immediate effect",
+              "points": [
+                "No hearing, no written reasons, no notice. Only gross misconduct would allow that."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Standard in France",
+              "points": [
+                "Invitation, interview after at least five working days, letter at least two working days later. None of this happened."
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "What you can claim",
+          "items": [
+            {
+              "label": "Faulty procedure",
+              "points": [
+                "**Compensation**, even if the reason holds."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "No valid reason",
+              "points": [
+                "Notice pay, severance pay and damages for **unfair dismissal**. In Spain: reinstatement or 33 days’ pay per year."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Void dismissal",
+              "points": [
+                "Only if a **fundamental right** was violated. There is little sign of that here."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "You have a good claim because of the procedure. Whether the reason also fails depends on what you were asked when you were hired."
+    },
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "2022 exam",
+        "ref": "Question 3"
+      }
+    ],
+    "pitfalls": [
+      "Answering only yes or no. Reason and procedure need to be checked separately."
+    ],
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p2-04",
+    "lecture": "l4",
+    "topic": "Trademark in the wrong name",
+    "difficulty": 3,
+    "verb": "explain",
+    "prompt": "You are majority owner and CEO of a French perfume company that your father founded. Sales in the EU reach about €80 million a year. Your father died six months ago, and you discover that the EU trademarks for your main brand were registered in his name and not the company’s. He left everything except his real estate to his second wife. She now demands royalties of €500,000 a quarter. What are your options, and which do you prefer?",
+    "modelAnswer": "Options. Check the facts: Look at the EUIPO register, the will and old contracts. Is there a licence, a transfer or a resolution? Did the company pay for the registrations? Buy the trademarks: Offer a one-off price for a written assignment and have it entered in the register. Ends the dependence for good. License them: A long-term exclusive licence at a market rate. Keeps the business running, but you remain dependent. Go to court: Argue that your father held the marks on behalf of the company, that there was an implied licence, or that he registered them in bad faith. Uncertain and slow. Change the brand: Independent at last, but you lose the goodwill built up over decades. Only a threat or the last resort.\n\nBargaining position. Hers: On paper she is the owner and could try to stop the use. €2 million a year is 2.5% of sales, which is not absurd for a perfume brand. Yours: Without your company the marks earn nothing, and unused marks can be cancelled after five years. The company used them openly for years with the owner’s knowledge.\n\nPreferred route: negotiate a purchase, with an interim licence so that sales continue, and prepare the legal arguments as leverage. Afterwards check who owns all the other IP.",
+    "keyPoints": [
+      "Trademark is property and can be inherited",
+      "Check licence and ownership",
+      "Purchase or licence",
+      "Court action and its arguments",
+      "Rebranding as a last resort",
+      "Reasoned preference"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Options",
+          "items": [
+            {
+              "label": "Check the facts",
+              "points": [
+                "Look at the EUIPO register, the will and old contracts. Is there a **licence**, a transfer or a resolution? Did the company pay for the registrations?"
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Buy the trademarks",
+              "points": [
+                "Offer a one-off price for a written **assignment** and have it entered in the register. Ends the dependence for good."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "License them",
+              "points": [
+                "A long-term exclusive licence at a market rate. Keeps the business running, but you **remain dependent**."
+              ]
+            },
+            {
+              "label": "Go to court",
+              "points": [
+                "Argue that your father held the marks **on behalf of the company**, that there was an implied licence, or that he registered them in bad faith. Uncertain and slow."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Change the brand",
+              "points": [
+                "Independent at last, but you lose the goodwill built up over decades. Only a threat or the last resort."
+              ],
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "rows",
+          "title": "Bargaining position",
+          "items": [
+            {
+              "label": "Hers",
+              "points": [
+                "On paper she is the owner and could try to **stop the use**. €2 million a year is 2.5% of sales, which is not absurd for a perfume brand."
+              ]
+            },
+            {
+              "label": "Yours",
+              "points": [
+                "Without your company the marks earn nothing, and unused marks can be **cancelled after five years**. The company used them openly for years with the owner’s knowledge."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "Preferred route: negotiate a purchase, with an interim licence so that sales continue, and prepare the legal arguments as leverage. Afterwards check who owns all the other IP.",
+      "note": "€500,000 × 4 = €2 million a year, €2 million ÷ €80 million = 2.5%."
+    },
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "2022 exam",
+        "ref": "Question 4"
+      }
+    ],
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p2-05",
+    "lecture": "l5",
+    "topic": "Enforcing a foreign judgment",
+    "difficulty": 3,
+    "verb": "explain",
+    "prompt": "You run the German distributor of a Spanish maker of garden furniture. Your contract says that Spanish law applies and that the courts of Madrid have jurisdiction. For six months you have not been able to pay for deliveries, and €400,000 is outstanding. Today a German bailiff hands you a judgment of a Madrid court ordering immediate payment. You knew nothing about any proceedings. Can you challenge the judgment, or will it be enforced in Germany?",
+    "modelAnswer": "Assessment. Jurisdiction: The clause in favour of Madrid is valid (Article 25 Brussels I bis). You cannot argue that the wrong court decided. Enforcement: Judgments from EU states are directly enforceable in Germany. German courts do not re-examine the case. Your defence: If the claim was not served in time for you to prepare a defence, enforcement can be refused (Article 45(1)(b)). You have to request this in Germany. The catch: This defence fails if you could have challenged the judgment in Spain and did not. So act there as well.\n\nWhat to do now. Check service: When, how and in which language was the claim sent? Was it perhaps left lying in your office? Act in Madrid: Have a Spanish lawyer ask for the default judgment to be set aside. Deadlines are short. Act in Germany: Apply for refusal or at least suspension of enforcement. Negotiate: The debt itself is undisputed. Offer instalments, since even a successful challenge only buys time.\n\nIn principle the judgment is enforceable. The only promising ground is the lack of service, and it has to be raised at once in Spain and Germany. As the money is owed, an instalment plan is the best solution.",
+    "keyPoints": [
+      "Jurisdiction clause is valid",
+      "Automatic enforcement in the EU",
+      "Lack of service as a ground for refusal",
+      "Challenge in Spain as well",
+      "Short deadlines",
+      "Debt is owed: negotiate"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Assessment",
+          "items": [
+            {
+              "label": "Jurisdiction",
+              "points": [
+                "The clause in favour of Madrid is **valid** (Article 25 Brussels I bis). You cannot argue that the wrong court decided."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Enforcement",
+              "points": [
+                "Judgments from EU states are **directly enforceable** in Germany. German courts do not re-examine the case."
+              ],
+              "tone": "bad"
+            },
+            {
+              "label": "Your defence",
+              "points": [
+                "If the claim was **not served in time** for you to prepare a defence, enforcement can be refused (Article 45(1)(b)). You have to request this in Germany."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "The catch",
+              "points": [
+                "This defence fails if you **could have challenged the judgment in Spain** and did not. So act there as well."
+              ],
+              "tone": "warn"
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "What to do now",
+          "items": [
+            {
+              "label": "Check service",
+              "points": [
+                "When, how and in which language was the claim sent? Was it perhaps left lying in your office?"
+              ]
+            },
+            {
+              "label": "Act in Madrid",
+              "points": [
+                "Have a Spanish lawyer ask for the **default judgment** to be set aside. Deadlines are short."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Act in Germany",
+              "points": [
+                "Apply for refusal or at least suspension of enforcement."
+              ]
+            },
+            {
+              "label": "Negotiate",
+              "points": [
+                "The debt itself is **undisputed**. Offer instalments, since even a successful challenge only buys time."
+              ],
+              "tone": "good"
+            }
+          ]
+        }
+      ],
+      "conclusion": "In principle the judgment is enforceable. The only promising ground is the lack of service, and it has to be raised at once in Spain and Germany. As the money is owed, an instalment plan is the best solution."
+    },
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "2022 exam",
+        "ref": "Question 5"
+      }
+    ],
+    "pitfalls": [
+      "Arguing with the applicable law. Rome I says nothing about whether a judgment can be enforced.",
+      "Claiming that Covid wipes out the debt."
+    ],
+    "paperOnly": true
+  },
+  {
+    "type": "short",
+    "id": "sa-p2-06",
+    "lecture": "l6",
+    "topic": "Ceramic artist goes abroad",
+    "difficulty": 3,
+    "verb": "explain",
+    "prompt": "After ten years as a leading ceramic artist at a famous manufacturer you have started your own business with art pieces that you design and make yourself. You want to expand from northern France to Belgium, the Netherlands and Luxembourg and need a sales partner, partly because of the language. Commercial agent or independent distributor? Give reasons.",
+    "modelAnswer": "Comparison for this case. Price and image: Art pieces live on image and price. With an agent you keep both in your hands. A distributor sets its own resale price. Stock and risk: A distributor buys and bears the risk. But you make few, unique pieces, so there is hardly any stock to pass on. Cash: The agent costs money only when something sells. A distributor pays at once, but asks for a large discount. Customers: Collectors buy from an artist. With an agent you know who your customers are. Termination: An agent is entitled to notice and an indemnity or compensation. In Belgium, exclusive distributors are also well protected, so the difference is small.\n\nClauses that matter. Territory: Start with a trial period and one country or language area. Commission: A percentage, due once the customer has paid. Your designs: IP stays with you. Check what your old employer may still forbid.\n\nI would choose a commercial agent: control over price, image and customers is worth more here than passing on a small stock risk. With mass-produced goods or a very tight budget, the distributor would be the better choice.",
+    "keyPoints": [
+      "Definition of both models",
+      "Control over price and image",
+      "Risk and stock",
+      "Commission versus margin",
+      "Termination and indemnity",
+      "Reasoned decision for this case"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "Comparison for this case",
+          "items": [
+            {
+              "label": "Price and image",
+              "points": [
+                "Art pieces live on **image and price**. With an agent you keep both in your hands. A distributor sets its own resale price."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Stock and risk",
+              "points": [
+                "A distributor buys and bears the risk. But you make **few, unique pieces**, so there is hardly any stock to pass on."
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Cash",
+              "points": [
+                "The agent costs money only when something sells. A distributor pays at once, but asks for a **large discount**."
+              ]
+            },
+            {
+              "label": "Customers",
+              "points": [
+                "Collectors buy from an artist. With an agent you know **who your customers are**."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Termination",
+              "points": [
+                "An agent is entitled to notice and an **indemnity or compensation**. In Belgium, exclusive distributors are also well protected, so the difference is small."
+              ],
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "layout": "cards",
+          "title": "Clauses that matter",
+          "items": [
+            {
+              "label": "Territory",
+              "points": [
+                "Start with a **trial period** and one country or language area."
+              ]
+            },
+            {
+              "label": "Commission",
+              "points": [
+                "A percentage, due once the customer has paid."
+              ]
+            },
+            {
+              "label": "Your designs",
+              "points": [
+                "IP stays with you. Check what your **old employer** may still forbid."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "I would choose a commercial agent: control over price, image and customers is worth more here than passing on a small stock risk. With mass-produced goods or a very tight budget, the distributor would be the better choice.",
+      "note": "The distributor is a defensible answer too, if you argue with the risk for a young business. What counts are the reasons."
+    },
+    "basis": [
+      {
+        "kind": "exam",
+        "source": "2022 exam",
+        "ref": "Question 6"
+      }
+    ],
+    "paperOnly": true
+  }
+]

@@ -1,0 +1,429 @@
+[
+  {
+    "type": "mc",
+    "id": "mc-l5-01",
+    "lecture": "l5",
+    "topic": "Scopes",
+    "difficulty": 1,
+    "prompt": "A car maker’s customers burn petrol while driving. In which scope of the car maker are these emissions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None, because the customers cause them"
+      },
+      {
+        "id": "b",
+        "text": "Scope 3, downstream"
+      },
+      {
+        "id": "c",
+        "text": "Scope 2"
+      },
+      {
+        "id": "d",
+        "text": "Scope 1"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Scope 1 covers own sources, scope 2 bought energy, scope 3 everything else along the value chain. The use of sold products belongs to it, and for car makers it is by far the largest part, often more than three quarters.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-02",
+    "lecture": "l5",
+    "topic": "Scope 2",
+    "difficulty": 1,
+    "prompt": "Which emissions belong to scope 2?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Emissions from business flights"
+      },
+      {
+        "id": "b",
+        "text": "Emissions from waste treatment"
+      },
+      {
+        "id": "c",
+        "text": "Emissions from producing the electricity the company buys"
+      },
+      {
+        "id": "d",
+        "text": "Emissions from the company’s own gas boiler"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Scope 2 is bought energy: electricity, steam, heat and cooling. The own boiler is scope 1. Flights with an airline and waste treated by others are scope 3.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-03",
+    "lecture": "l5",
+    "topic": "Double materiality",
+    "difficulty": 2,
+    "prompt": "A clothing company finds that its dyeing works pollute a river. The pollution has no financial consequences for the company. Must it be considered under double materiality?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, because investors are not affected"
+      },
+      {
+        "id": "b",
+        "text": "Yes, because the impact on the environment counts on its own"
+      },
+      {
+        "id": "c",
+        "text": "Only if the company breaks the law"
+      },
+      {
+        "id": "d",
+        "text": "Only if it happens in the EU"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "Double materiality looks in both directions: how the company affects people and the environment (impact), and how sustainability issues affect the company (financial). One of the two is enough. The international ISSB standards look only at the financial side.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-04",
+    "lecture": "l5",
+    "topic": "CSRD",
+    "difficulty": 2,
+    "prompt": "What does the EU’s Corporate Sustainability Reporting Directive (CSRD) require?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only banks report on their loans"
+      },
+      {
+        "id": "b",
+        "text": "Large companies report on sustainability to common standards, with external assurance"
+      },
+      {
+        "id": "c",
+        "text": "Companies publish a glossy brochure if they want to"
+      },
+      {
+        "id": "d",
+        "text": "All companies become climate neutral by 2030"
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "single": true,
+    "explanation": "The CSRD brings sustainability information into the management report, based on common standards (ESRS) and checked by an auditor. In 2025 the EU started to narrow down who has to report and to postpone deadlines (the Omnibus package). Look up the current thresholds before an exam.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-05",
+    "lecture": "l5",
+    "topic": "Tragedy of the horizon",
+    "difficulty": 2,
+    "prompt": "What did Mark Carney mean by the “tragedy of the horizon”?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The oceans are overfished because nobody owns them"
+      },
+      {
+        "id": "b",
+        "text": "Rising sea levels destroy coastal cities"
+      },
+      {
+        "id": "c",
+        "text": "Investors overestimate the risks of climate change"
+      },
+      {
+        "id": "d",
+        "text": "The worst climate damage lies beyond the time frame in which managers, investors and politicians plan"
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "single": true,
+    "explanation": "Costs will hit future generations, while today’s decision makers think in quarters, mandates and credit terms. Once climate change becomes a problem for financial stability it may be too late. Overfishing is the tragedy of the commons, which is about shared resources rather than time.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-06",
+    "lecture": "l5",
+    "topic": "Limits of ESG investing",
+    "difficulty": 3,
+    "prompt": "Which criticism of ESG ratings is justified? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ratings of the same company differ widely between agencies"
+      },
+      {
+        "id": "b",
+        "text": "Companies with a good ESG rating may not pollute by law"
+      },
+      {
+        "id": "c",
+        "text": "ESG ratings are calculated by the state"
+      },
+      {
+        "id": "d",
+        "text": "Many ratings measure risks for the company rather than its effect on the world"
+      }
+    ],
+    "correct": [
+      "a",
+      "d"
+    ],
+    "single": false,
+    "explanation": "Agencies choose different topics, weights and data, so their results correlate only weakly. And an oil company can have a good rating because it manages its risks well. Critics such as Kenneth Pucker add that decades of reporting have hardly improved the environment.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "mc",
+    "id": "mc-l5-07",
+    "lecture": "l5",
+    "topic": "Carbon tunnel vision",
+    "difficulty": 2,
+    "prompt": "A company replaces diesel with palm oil from cleared rainforest and presents the CO₂ figure of its trucks. What is the mistake called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Double materiality"
+      },
+      {
+        "id": "b",
+        "text": "Absolute decoupling"
+      },
+      {
+        "id": "c",
+        "text": "Carbon tunnel vision"
+      },
+      {
+        "id": "d",
+        "text": "Carbon leakage"
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "single": true,
+    "explanation": "Whoever looks only at CO₂ misses biodiversity, water, soil and human rights. In this case even the carbon figure would be wrong once the cleared forest is counted. Carbon leakage means something else: production moves to countries with weaker climate rules.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-01",
+    "lecture": "l5",
+    "topic": "Reporting and impact",
+    "statement": "A detailed sustainability report proves that a company has reduced its impact.",
+    "answer": false,
+    "explanation": "A report makes impact visible, no more. What counts are targets, investments and absolute results over several years. Without consequences, reporting becomes an end in itself.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-02",
+    "lecture": "l5",
+    "topic": "Intensity targets",
+    "statement": "A company can meet its target for CO₂ per product and still emit more in total.",
+    "answer": true,
+    "explanation": "If it sells more products than it saves per product, the total goes up. This is relative decoupling at company level. So always ask for the absolute figures too.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-03",
+    "lecture": "l5",
+    "topic": "Scope 3",
+    "statement": "For most consumer goods companies, scope 3 is the largest part of their emissions.",
+    "answer": true,
+    "explanation": "Raw materials, suppliers, transport, use and disposal usually add up to far more than the company’s own factories. It is also the part that is hardest to measure.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "tf",
+    "id": "tf-l5-04",
+    "lecture": "l5",
+    "topic": "Exclusion",
+    "statement": "If an ESG fund sells its shares in an oil company, the oil company automatically has less money to invest.",
+    "answer": false,
+    "explanation": "On the stock exchange another investor buys the shares, and the company does not notice the payment. An effect comes only indirectly, through the cost of capital or reputation. Voting and dialogue can achieve more.",
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "id": "sa-l5-01",
+    "lecture": "l5",
+    "topic": "Carbon footprint of a company",
+    "difficulty": 2,
+    "verb": "explain",
+    "prompt": "An online fashion retailer rents its warehouses, owns delivery vans and buys clothes in Asia. Sort its emissions into scopes 1 to 3 and say where it should start.",
+    "modelAnswer": "The scopes. Scope 1 (direct): Own sources: fuel for the delivery vans, gas heating in the warehouses. Scope 2 (energy): Bought electricity for warehouses, offices and servers of its own. Scope 3 upstream (suppliers): Cotton, fabrics, dyeing and sewing, sea and air freight, packaging, cloud services. Scope 3 downstream (customers): Delivery by other carriers, returns, washing at home, disposal.\n\nWhere to start. Measure: Rough estimate first, then real data from the largest suppliers. Focus: Production is the largest block: materials, energy in the factories, number of items sold. Quick wins: Electric vans, green electricity, no air freight, fewer returns. Target: Absolute reduction target, including scope 3.\n\nVans and electricity are easy to change but small. Those who are serious start in the supply chain and with the question of how many clothes are sold at all.",
+    "keyPoints": [
+      "Scope 1 correct",
+      "Scope 2 correct",
+      "Scope 3 upstream and downstream",
+      "Focus on the largest block",
+      "Absolute target"
+    ],
+    "outline": {
+      "blocks": [
+        {
+          "layout": "rows",
+          "title": "The scopes",
+          "items": [
+            {
+              "label": "Scope 1",
+              "points": [
+                "Own sources: fuel for the **delivery vans**, gas heating in the warehouses."
+              ],
+              "tag": "direct"
+            },
+            {
+              "label": "Scope 2",
+              "points": [
+                "Bought **electricity** for warehouses, offices and servers of its own."
+              ],
+              "tag": "energy"
+            },
+            {
+              "label": "Scope 3 upstream",
+              "points": [
+                "**Cotton, fabrics, dyeing and sewing**, sea and air freight, packaging, cloud services."
+              ],
+              "tone": "warn",
+              "tag": "suppliers"
+            },
+            {
+              "label": "Scope 3 downstream",
+              "points": [
+                "Delivery by other carriers, **returns**, washing at home, disposal."
+              ],
+              "tone": "warn",
+              "tag": "customers"
+            }
+          ]
+        },
+        {
+          "layout": "flow",
+          "title": "Where to start",
+          "items": [
+            {
+              "label": "Measure",
+              "points": [
+                "Rough estimate first, then real data from the largest suppliers."
+              ]
+            },
+            {
+              "label": "Focus",
+              "points": [
+                "Production is the largest block: **materials, energy in the factories, number of items sold**."
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Quick wins",
+              "points": [
+                "Electric vans, green electricity, no air freight, fewer returns."
+              ]
+            },
+            {
+              "label": "Target",
+              "points": [
+                "**Absolute** reduction target, including scope 3."
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "Vans and electricity are easy to change but small. Those who are serious start in the supply chain and with the question of how many clothes are sold at all."
+    },
+    "basis": [
+      {
+        "kind": "own",
+        "source": "Custom question",
+        "ref": "on the topics of the course"
+      }
+    ]
+  }
+]
