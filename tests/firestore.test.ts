@@ -63,8 +63,8 @@ describe.skipIf(!EMULATOR || !AUTH)("Konten und Firestore-Regeln", () => {
     expect(s).toMatchObject({ uid: anna.uid, name: "Anna", email: "anna@example.com" });
     await expect(auth.signIn("anna@example.com", "falsch")).rejects.toThrow(/password is incorrect/);
     await expect(auth.signUp("Anna 2", "anna@example.com", "geheim123")).rejects.toThrow(/already an account/);
-    await expect(auth.signUp("Kurz", "kurz@example.com", "123")).rejects.toThrow(/mindestens 6 Zeichen/);
-    await expect(auth.signUp("   ", "leer@example.com", "geheim123")).rejects.toThrow(/Namen/);
+    await expect(auth.signUp("Kurz", "kurz@example.com", "123")).rejects.toThrow(/at least 6 characters/);
+    await expect(auth.signUp("   ", "leer@example.com", "geheim123")).rejects.toThrow(/name/);
   });
 
   it("Lernstand: anlegen, laden, Konflikte erkennen, löschen", async () => {
