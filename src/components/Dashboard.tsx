@@ -7,13 +7,12 @@ import { useState } from "react";
 import { duckProgress } from "@/lib/ducks";
 import { useFun } from "@/lib/fun";
 import { ACHIEVEMENTS, levelInfo, titleFor } from "@/lib/gamification";
-import { READINESS_TARGET, countdown, examDateFor, fmtExamDate, studyPlan, type PlanEntry, type Priority } from "@/lib/plan";
+import { READINESS_TARGET, countdown, examDateFor, fmtExamDate, studyPlan, type PlanEntry } from "@/lib/plan";
 import { subjectStats } from "@/lib/progress";
 import type { CalendarEntry, SubjectSummary } from "@/lib/schema";
 import { achievementProgress, useApp, useHydrated, visibleStreak } from "@/lib/store";
-import { useMobile } from "@/lib/useMobile";
 import { useNow } from "@/lib/useNow";
-import { alpha, cn, dayKey } from "@/lib/utils";
+import { alpha, cn, dayKey, tint } from "@/lib/utils";
 import { FocusCard } from "./FocusHour";
 import { Heatmap } from "./Heatmap";
 import { DailyChallenge } from "./DailyChallenge";
@@ -21,13 +20,6 @@ import { WeeklyChallenge } from "./WeeklyChallenge";
 import { Icon } from "./Icon";
 import { ReminderPrompt } from "./ReminderSettings";
 import { Bar, Chip, ProgressRing, Skeleton } from "./ui";
-
-const PRIORITY: Record<Priority, { label: string; className: string; dot: string }> = {
-  hoch: { label: "Priorität hoch", className: "bg-bad-soft text-bad", dot: "bg-bad" },
-  mittel: { label: "Priorität mittel", className: "bg-warn-soft text-warn", dot: "bg-warn" },
-  niedrig: { label: "Priorität niedrig", className: "bg-surface-2 text-muted", dot: "bg-line-strong" },
-  sicher: { label: "Ziel erreicht", className: "bg-good-soft text-good", dot: "bg-good" },
-};
 
 function greeting(hour: number) {
   if (hour < 5) return "Späte Schicht";
@@ -63,7 +55,7 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
   const plan = studyPlan(
     [
       ...subjects.flatMap(({ summary: { subject }, st }) => {
-        const date = examDateFor(subject.examDate, s.examDates[subject.id]);
+        const date = examDateFor(s.examDates[subject.id]);
         return date
           ? [
               {
@@ -96,7 +88,6 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
     return d === undefined ? 1e5 : doneOf.has(id) ? 1e6 - d : d;
   };
   const sorted = subjects.toSorted((a, b) => order(a.summary.subject.id) - order(b.summary.subject.id));
-  const mobile = useMobile();
   // Aktivität und Achievements sind auf dem Handy eingeklappt
   const [showMore, setShowMore] = useState(false);
 
@@ -183,7 +174,7 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
             ))}
           </ul>
         )}
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {sorted.map(({ summary, st }, i) => (
             <motion.div
               key={summary.subject.id}
@@ -195,11 +186,9 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
               <SubjectTile
                 summary={summary}
                 st={st}
-                days={daysTo.get(summary.subject.id)}
                 entry={planOf.get(summary.subject.id)}
                 done={doneOf.get(summary.subject.id)}
                 focus={summary.subject.id === focusKey}
-                mobile={mobile}
               />
             </motion.div>
           ))}
@@ -255,159 +244,73 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
 type Stats = ReturnType<typeof subjectStats>;
 
 /**
- * Fachkachel mit integriertem Prüfungsplan: Priorität und Anteil der Lernzeit heute.
- * Am Desktop ersetzt die Klausurzeile die Beschreibung, auf dem Handy bleibt es bei Chip, Titel und einer Zeile.
+ * Fachkachel, für jedes Fach gleich aufgebaut: Symbol, Name, Umfang und Stand. Mit eigenem Klausurtermin kommen
+ * Countdown und Anteil der Lernzeit dazu; nach der Klausur bekommt die Kachel einen Haken.
  */
 function SubjectTile({
   summary,
   st,
-  days,
   entry,
   done,
   focus,
-  mobile,
 }: {
   summary: SubjectSummary;
   st: Stats;
-  days?: number;
+  /** gesetzt = Klausur steht an */
   entry?: PlanEntry;
   /** gesetzt = Klausur geschrieben */
   done?: PlanEntry;
   focus: boolean;
-  mobile: boolean;
 }) {
   const { subject } = summary;
-  if (done) return <DoneTile summary={summary} st={st} done={done} mobile={mobile} />;
-  const soon = days !== undefined && days >= 0 && days <= 7;
-  const priority = entry?.priority ? PRIORITY[entry.priority] : null;
+  const soon = !!entry && entry.days <= 7;
   const share = entry && entry.share > 0 ? Math.round(entry.share * 100) : null;
   const due = st.due + st.cardsDue;
+  const ready = Math.round(st.readiness * 100);
 
   return (
     <Link
       href={`/s/${subject.id}`}
-      className="card group relative block overflow-hidden p-4 transition hover:-translate-y-0.5 sm:p-6"
+      className="card group flex h-full flex-col p-4 transition hover:-translate-y-0.5 sm:p-5"
     >
-      <div className="flex items-center gap-4 sm:items-start sm:gap-5">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="rounded-md px-2 py-0.5 text-xs font-bold"
-              style={{ background: alpha(subject.color, 0.12), color: subject.color }}
-            >
-              {subject.short}
-            </span>
-            {subject.demo && <Chip>Demo-Inhalte</Chip>}
-            {days !== undefined && (
-              <Chip className={cn("sm:hidden", soon && "border-bad/40 text-bad")}>
-                <CalendarClock className="size-3" />
-                Klausur {countdown(days)}
-              </Chip>
-            )}
-            {priority && (
-              <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold max-sm:hidden", priority.className)}>
-                {priority.label}
-              </span>
-            )}
-          </div>
-          <h3 className="display mt-2 line-clamp-2 text-xl sm:mt-3 sm:text-2xl">{subject.name}</h3>
-          {/* Desktop: Klausurtermin statt Beschreibung – die steht auf der Fachseite */}
-          {days !== undefined && entry ? (
-            <p className={cn("mt-1 flex items-center gap-1.5 text-sm max-sm:hidden", soon ? "font-semibold text-bad" : "text-muted")}>
-              <CalendarClock className="size-3.5 shrink-0" />
-              Klausur {fmtExamDate(entry.date)} · {countdown(days)}
-            </p>
-          ) : (
-            <p className="mt-1 line-clamp-2 text-sm text-muted max-sm:hidden">{subject.description}</p>
-          )}
-          {/* Handy: Priorität als Punkt und Anteil der Lernzeit in einer Zeile */}
-          {priority && (
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted sm:hidden">
-              <span className={cn("size-2 shrink-0 rounded-full", priority.dot)} title={priority.label} />
-              {share !== null ? `${share} % der Lernzeit heute` : priority.label}
-            </p>
-          )}
-        </div>
-        <ProgressRing value={st.readiness} size={mobile ? 60 : 96} stroke={mobile ? 6 : 8} color={subject.color}>
-          <span>
-            <span className="display block text-base tabular-nums sm:text-xl">
-              {Math.round(st.readiness * 100)}
-              <span className="text-[0.6em] font-semibold text-muted"> %</span>
-            </span>
-            <span className="hidden text-[11px] font-medium text-muted sm:block">Readiness</span>
-          </span>
-        </ProgressRing>
-      </div>
-      <div className="mt-5 hidden items-center justify-between gap-4 sm:flex">
-        <span className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: subject.color }}>
-          {focus ? "Heute zuerst" : "Weiterlernen"}{" "}
-          <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
-          {due > 0 && <span className="ml-1 font-normal text-muted">· {due} fällig</span>}
-        </span>
-        {share !== null && (
-          <span className="flex min-w-0 items-center gap-2 text-xs tabular-nums text-muted" title="Anteil deiner Lernzeit heute">
-            <span className="h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-surface-2 lg:w-24">
-              <span className="block h-full rounded-full" style={{ width: `${share}%`, background: subject.color }} />
-            </span>
-            {share} % Lernzeit
-          </span>
-        )}
-      </div>
-    </Link>
-  );
-}
-
-/**
- * Kachel nach der Klausur: in Graustufen, mit Stempel „Abgeschlossen“ und einem Haken, der sich einmal zeichnet.
- * Bleibt anklickbar – zum Nachschlagen oder für eine Nachholklausur.
- */
-function DoneTile({ summary, st, done, mobile }: { summary: SubjectSummary; st: Stats; done: PlanEntry; mobile: boolean }) {
-  const { subject } = summary;
-  const size = mobile ? 60 : 96;
-  return (
-    <Link
-      href={`/s/${subject.id}`}
-      className="card group relative block overflow-hidden bg-surface-2/50 p-4 transition hover:-translate-y-0.5 sm:p-6"
-    >
-      <div className="flex items-center gap-4 sm:items-start sm:gap-5">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-bold text-muted">{subject.short}</span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-good-soft px-2.5 py-1 text-xs font-semibold text-good">
-              <Check className="size-3.5" strokeWidth={3} /> Abgeschlossen
-            </span>
-          </div>
-          <h3 className="display mt-2 line-clamp-2 text-xl text-ink-2 sm:mt-3 sm:text-2xl">{subject.name}</h3>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-muted max-sm:text-xs">
-            <CalendarClock className="size-3.5 shrink-0 max-sm:hidden" />
-            Klausur geschrieben · {fmtExamDate(done.date)}
-          </p>
-        </div>
-        <div
-          className="relative grid shrink-0 place-items-center rounded-full border-2 border-dashed border-good/40 bg-good-soft"
-          style={{ width: size, height: size }}
-          title={`Endstand ${Math.round(st.readiness * 100)} % Readiness`}
+      <span className="flex items-start justify-between gap-3">
+        <span
+          className="grid size-11 shrink-0 place-items-center rounded-2xl sm:size-12"
+          style={done ? { background: alpha(subject.color, 0.16), color: tint(subject.color) } : { background: subject.color, color: "#fff" }}
         >
-          <svg viewBox="0 0 24 24" className="size-1/2 text-good" fill="none" aria-hidden>
-            <motion.path
-              d="M5 12.5l4.5 4.5L19 7.5"
-              stroke="currentColor"
-              strokeWidth={2.75}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ delay: 0.35, duration: 0.55, ease: "easeOut" }}
-            />
-          </svg>
-        </div>
-      </div>
-      <div className="mt-5 hidden items-center justify-between gap-4 text-sm sm:flex">
-        <span className="inline-flex items-center gap-1 font-semibold text-muted group-hover:text-ink-2">
-          Zum Fach <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+          <Icon name={subject.icon} className="size-5 sm:size-6" />
         </span>
-        <span className="text-xs tabular-nums text-muted">Endstand {Math.round(st.readiness * 100)} % Readiness</span>
-      </div>
+        {done ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-good-soft px-2.5 py-1 text-xs font-semibold text-good">
+            <Check className="size-3.5" strokeWidth={3} /> Geschrieben
+          </span>
+        ) : entry ? (
+          <Chip className={cn(soon && "border-bad/40 text-bad")}>
+            <CalendarClock className="size-3" /> Klausur {countdown(entry.days)}
+          </Chip>
+        ) : (
+          subject.demo && <Chip>Demo-Inhalte</Chip>
+        )}
+      </span>
+
+      <h3 className="mt-4 text-lg font-semibold leading-tight tracking-tight sm:text-xl">{subject.name}</h3>
+      <p className="mt-1 text-sm text-muted">
+        {subject.lectures.length} Kapitel · {summary.items.length} Fragen
+      </p>
+
+      <span className="mt-auto block pt-5">
+        <Bar value={st.readiness} color={subject.color} />
+        <span className="mt-2 flex items-center justify-between gap-3 text-xs text-muted">
+          <span className="tabular-nums">
+            <span className="font-semibold text-ink-2">{ready} %</span> bereit
+            {!done && due > 0 && ` · ${due} fällig`}
+          </span>
+          <span className={cn("inline-flex items-center gap-1 tabular-nums", focus && "font-semibold text-ink")}>
+            {focus ? "Heute zuerst" : !done && share !== null ? `${share} % Lernzeit` : null}
+            <ArrowRight className="size-3.5 shrink-0 transition group-hover:translate-x-0.5" />
+          </span>
+        </span>
+      </span>
     </Link>
   );
 }

@@ -11,6 +11,7 @@ const summary = (papers: SubjectSummary["papers"]): SubjectSummary => ({
     short: "S",
     color: "#000000",
     description: "",
+    icon: "book-open",
     demo: false,
     draft: false,
     look: "default",

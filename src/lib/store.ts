@@ -9,6 +9,7 @@ import { ACHIEVEMENTS, levelInfo, type AchievementDef } from "./gamification";
 import { claimableXp, completedWeeks, weeklyState } from "./weekly";
 import { claimableDailyXp, completedDays, dailyState, type DailyContent } from "./daily";
 import { leagueWins, PODIUM_PRIZES, podiumId } from "./ranking";
+import { keepFormerExamDates } from "./legacy";
 import { mergeSync, totals, type Counter, type ExamDate, type Mark, type SyncData } from "./merge";
 import { review, type Grade, type ItemState } from "./srs";
 import type { CaseMarks, TextSpan } from "./textmarks";
@@ -92,7 +93,7 @@ type Data = {
   blitzBest: Record<string, number>;
   /** Lesezeichen für Fragen (q:…) und Karteikarten (c:…), siehe markKey */
   marks: Record<string, Mark>;
-  /** Eigene Klausurtermine je Fach (überschreiben subject.json); date "" = wieder der Termin aus den Inhalten */
+  /** Selbst eingetragene Klausurtermine je Fach; date "" = entfernt */
   examDates: Record<string, ExamDate>;
   /** Fokus-Stunde je Woche (doppelte XP), siehe focus.ts */
   focus: FocusLog;
@@ -151,7 +152,7 @@ type Actions = {
   toggleMark(key: string): void;
   /** Speichert die Textmarker eines Falls (Schlüssel: itemKey(Fach, Fall-id)); [] entfernt alle. */
   setCaseMarks(key: string, spans: TextSpan[]): void;
-  /** Eigener Klausurtermin (JJJJ-MM-TT); "" setzt auf den Termin aus den Inhalten zurück. */
+  /** Eigener Klausurtermin (JJJJ-MM-TT); "" entfernt ihn. */
   setExamDate(subjectId: string, date: string): void;
   /** Startet die Fokus-Stunde dieser Woche; false, wenn sie schon genutzt wurde. */
   startFocus(): boolean;
@@ -568,14 +569,15 @@ export const useApp = create<AppState>()(
           const d = (data as { state?: unknown }).state ?? data;
           if (!d || typeof d !== "object" || !("items" in d) || !("xp" in d)) return false;
           const { deviceId } = withDevice(get());
-          set(withDevice({ ...initial, ...(d as Partial<Data>), deviceId, activeExam: null }));
+          const next = withDevice({ ...initial, ...(d as Partial<Data>), deviceId, activeExam: null });
+          set({ ...next, examDates: keepFormerExamDates(next.examDates, next.activity) });
           return true;
         },
 
         applySync(data) {
           set({
             ...data,
-            examDates: data.examDates ?? get().examDates,
+            examDates: keepFormerExamDates(data.examDates ?? get().examDates, data.activity),
             focus: data.focus ?? get().focus,
             weekly: data.weekly ?? get().weekly,
             daily: data.daily ?? get().daily,
@@ -592,9 +594,13 @@ export const useApp = create<AppState>()(
     },
     {
       name: "lernwerk-v1",
-      version: 2,
+      version: 3,
       // v1 → v2: Gerätezähler für die Synchronisation anlegen
-      migrate: (persisted) => withDevice({ ...initial, ...(persisted as Partial<Data>) }) as AppState,
+      // v2 → v3: früher vorgegebene Klausurtermine als eigene übernehmen
+      migrate: (persisted) => {
+        const d = withDevice({ ...initial, ...(persisted as Partial<Data>) });
+        return { ...d, examDates: keepFormerExamDates(d.examDates, d.activity) } as AppState;
+      },
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
       partialize: (s) => {

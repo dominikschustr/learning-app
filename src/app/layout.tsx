@@ -8,7 +8,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Lernwerk", template: "%s · Lernwerk" },
-  description: "Prüfungsnah lernen: Karteikarten, Übungsfragen und Prüfungssimulationen für meine Uni-Fächer.",
+  description: "Prüfungsnah lernen: Karteikarten, Übungsfragen und Prüfungssimulationen fürs Studium.",
   // Vom iPhone-Homescreen aus ohne Safari-Leisten starten
   appleWebApp: { capable: true, title: "Lernwerk", statusBarStyle: "default" },
 };

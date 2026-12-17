@@ -53,10 +53,9 @@ describe("Lernplan", () => {
     expect(after.past.map((e) => [e.key, e.days])).toEqual([["acc", 0]]);
   });
 
-  it("nimmt den eigenen Klausurtermin vor dem aus den Inhalten", () => {
-    expect(examDateFor("2026-11-24", { date: "2026-11-27" })).toBe("2026-11-27");
-    expect(examDateFor("2026-11-24", { date: "" })).toBe("2026-11-24");
-    expect(examDateFor(undefined, { date: "2026-11-27" })).toBe("2026-11-27");
+  it("kennt nur selbst eingetragene Klausurtermine", () => {
+    expect(examDateFor({ date: "2026-11-27" })).toBe("2026-11-27");
+    expect(examDateFor({ date: "" })).toBeUndefined();
     expect(examDateFor(undefined)).toBeUndefined();
   });
 });

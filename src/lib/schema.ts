@@ -22,19 +22,20 @@ export const SubjectSchema = z.object({
   name: z.string().min(1),
   short: z.string().min(1).max(4),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  /** Symbol auf Fachkachel und Fachseite (Name aus components/Icon.tsx) */
+  icon: z.string().default("book-open"),
+  /** Ein kurzer Satz mit den Themen – ohne Namen, Kurskürzel oder Hochschule */
   description: z.string().default(""),
   demo: z.boolean().default(false),
   /** Entwurf: wird geprüft, erscheint aber noch nicht in der App (z. B. solange Fragen fehlen). */
   draft: z.boolean().default(false),
-  /** Klausurtermin (JJJJ-MM-TT) für Countdown und Lernplan */
-  examDate: isoDate.optional(),
   /** „slides“: Framework-Übersicht und Zusammenfassungen im Look der Vorlesungsfolien (Rahmen, Titelbox in `accent`) */
   look: z.enum(["default", "slides"]).default("default"),
   /** Zweitfarbe für den Folien-Look, z. B. das ESCP-Gold der Titelboxen */
   accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   /** Zusatzzeile auf der Quiz-Kachel (Fach- und Kapitelseite), z. B. woher die Quizfragen stammen */
   quizNote: z.string().optional(),
-  /** Titel des Quiz-Modus (Kacheln und Übung), z. B. „Kahoot“ */
+  /** Titel des Quiz-Modus (Kacheln und Übung), z. B. „Online-Tests“ */
   quizLabel: z.string().min(1).default("Quiz"),
   /** „subject“: das Quiz nur als eine gemeinsame Übung des Fachs, keine Quiz-Kacheln auf den Kapitelseiten */
   quizScope: z.enum(["chapter", "subject"]).default("chapter"),
@@ -79,7 +80,7 @@ export const PaperSchema = z.object({
   origin: z
     .object({
       kind: z.enum(["altklausur", "neu"]),
-      /** Vorlage, z. B. „Abschlussklausur CM01, 20.11.2023“ (nur bei Altklausuren) */
+      /** Vorlage, z. B. „Abschlussklausur IFRS, 20.11.2023“ (nur bei Altklausuren) */
       exam: z.string().default(""),
       /** true: gleiche Aufgaben wie im Original; false: Aufgaben ersetzt, gekürzt oder zusammengelegt */
       faithful: z.boolean().default(true),

@@ -36,9 +36,9 @@ function localDay(date: string): number {
   return new Date(y, m - 1, d).getTime();
 }
 
-/** Klausurtermin eines Fachs: der eigene, sonst der aus den Inhalten (subject.json). */
-export function examDateFor(fallback: string | undefined, own?: { date: string }): string | undefined {
-  return own?.date || fallback;
+/** Selbst eingetragener Klausurtermin eines Fachs; "" = entfernt. Vorgegebene Termine gibt es nicht. */
+export function examDateFor(own?: { date: string }): string | undefined {
+  return own?.date || undefined;
 }
 
 /** Ab dieser Uhrzeit am Klausurtag gilt die Klausur als geschrieben */

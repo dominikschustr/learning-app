@@ -3,8 +3,8 @@
   "name": "Marketing",
   "short": "MK",
   "color": "#5B2BC4",
-  "description": "Data-driven Marketing (MM03): Analytics & Datenethik, Statistik, Trends, Text Mining, STP & Cluster, VIU & A/B-Tests, Conjoint, CLV, Regression.",
-  "examDate": "2026-12-15",
+  "icon": "megaphone",
+  "description": "Datenanalyse und Statistik, Markttrends, Text Mining, Segmentierung, A/B-Tests, Conjoint-Analyse, Customer Lifetime Value, Regression.",
   "demo": false,
   "lectures": [
     { "id": "s01", "title": "S1 · Data-driven decisions & data ethics" },
@@ -19,5 +19,5 @@
     { "id": "s10", "title": "S10 · Regression in practice & causality" }
   ],
   "examFormat": { "name": "Final Exam", "minutes": 90, "short": 4, "mc": 16, "tf": 10, "order": ["tf", "mc", "short"] },
-  "quizNote": "True/False-Fragen aus den beiden Vorlesungs-Quizzes (Session 1–5 und 6–10)"
+  "quizNote": "True/False-Fragen zu allen Kapiteln"
 }

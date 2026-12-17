@@ -32,7 +32,7 @@ export type Counter = {
 /** Lesezeichen; on: false bleibt stehen, damit das Entfernen auf andere Geräte übertragen wird. */
 export type Mark = { on: boolean; at: number };
 
-/** Eigener Klausurtermin; date "" = zurückgesetzt (bleibt stehen, damit das Zurücksetzen synchronisiert wird). */
+/** Eigener Klausurtermin; date "" = entfernt (bleibt stehen, damit das Entfernen synchronisiert wird). */
 export type ExamDate = { date: string; at: number };
 
 export type ExamLike = { id: string; results: Record<string, boolean | null> };

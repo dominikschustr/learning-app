@@ -18,6 +18,7 @@ import {
   Layers,
   LayoutGrid,
   ListChecks,
+  LockKeyhole,
   MessageCircleQuestion,
   NotebookPen,
   Pencil,
@@ -42,14 +43,16 @@ import { GRADE_MAX, toGrade } from "@/lib/readiness";
 import { highlightedIn, highlightersOf, splitMarks, useHighlightIndex, useHighlights, whoText } from "@/lib/highlights";
 import { chapterBests, examScore, markedIds, useApp, useHydrated, type ExamRecord } from "@/lib/store";
 import { LevelBadge } from "./ChapterView";
+import { useAccessState } from "./Paywall";
 import { PaperChoice, type PaperChoiceTarget } from "./PaperChoice";
 import { fmtPoints } from "./Papers";
 import { useMobile } from "@/lib/useMobile";
 import { useNow } from "@/lib/useNow";
 import { isDue, statusCounts } from "@/lib/srs";
 import { taskSetHref } from "@/lib/tasksets";
-import { alpha, cn, itemKey, pct } from "@/lib/utils";
-import { Bar, ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
+import { alpha, cn, itemKey, pct, tint } from "@/lib/utils";
+import { Icon } from "./Icon";
+import { Bar, ButtonLink, Chip, ProgressRing, Skeleton } from "./ui";
 
 export function SubjectOverview({ summary }: { summary: SubjectSummary }) {
   const hydrated = useHydrated();
@@ -98,16 +101,8 @@ function Inner({ summary }: { summary: SubjectSummary }) {
   const [tab, setTab] = useTab();
   const base = `/s/${subject.id}`;
   const active = s.activeExam?.subjectId === subject.id ? s.activeExam : null;
-  const weakest = [...st.lectures].filter((l) => l.total).sort((a, b) => a.combined - b.combined)[0];
   const hasPapers = summary.papers.length > 0;
-
-  // nächster sinnvoller Schritt neben der empfohlenen Session
-  const second =
-    st.due > 0
-      ? { href: `${base}/practice?mode=due`, label: `Wiederholen · ${st.due} fällig` }
-      : weakest && st.seen > 0
-        ? { href: `${base}/c/${weakest.id}`, label: `Schwächstes Kapitel · ${weakest.title.split(" · ")[0]}` }
-        : null;
+  const locked = useAccessState() === "free";
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -115,23 +110,53 @@ function Inner({ summary }: { summary: SubjectSummary }) {
         <ArrowLeft className="size-4" /> Übersicht
       </Link>
 
-      <header>
-        <span
-          className="rounded-md px-2 py-0.5 text-xs font-bold"
-          style={{ background: alpha(subject.color, 0.12), color: subject.color }}
+      {/* Kopf des Fachs: Symbol, Thema, Klausurtermin und Stand – für jedes Fach gleich aufgebaut */}
+      <section className="card overflow-hidden">
+        <div
+          className="flex items-center gap-4 p-4 sm:gap-8 sm:p-8"
+          style={{ background: `linear-gradient(120deg, ${alpha(subject.color, 0.16)}, ${alpha(subject.color, 0.04)} 70%)` }}
         >
-          {subject.short}
-        </span>
-        <h1 className="display mt-2 text-3xl sm:mt-3 sm:text-5xl">{subject.name}</h1>
-        <p className="mt-2 max-w-2xl text-muted max-sm:hidden">{subject.description}</p>
-        <ExamCountdown
-          subjectId={subject.id}
-          fallback={subject.examDate}
-          own={s.examDates[subject.id]?.date}
-          readiness={st.readiness}
-          now={now}
-        />
-      </header>
+          <div className="min-w-0 flex-1">
+            <span
+              className="grid size-11 place-items-center rounded-2xl text-white sm:size-14"
+              style={{ background: subject.color }}
+            >
+              <Icon name={subject.icon} className="size-5 sm:size-7" />
+            </span>
+            <h1 className="display mt-3 text-2xl sm:mt-5 sm:text-4xl">{subject.name}</h1>
+            <p className="mt-2 max-w-xl text-sm text-ink-2 max-sm:hidden">{subject.description}</p>
+            <ExamCountdown subjectId={subject.id} date={examDateFor(s.examDates[subject.id])} readiness={st.readiness} now={now} />
+          </div>
+          <ProgressRing value={st.readiness} size={mobile ? 84 : 148} stroke={mobile ? 8 : 12} color={subject.color}>
+            <span>
+              <span className="display block text-xl tabular-nums sm:text-4xl">{Math.round(st.readiness * 100)} %</span>
+              <span className="block text-xs font-medium text-muted max-sm:hidden">{readinessLabel(st.readiness)}</span>
+            </span>
+          </ProgressRing>
+        </div>
+        <div className="flex flex-col gap-4 border-t border-line p-4 sm:p-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <StandBreakdown st={st} color={subject.color} />
+          <div className="flex gap-2 max-sm:flex-col sm:flex-wrap lg:shrink-0 lg:justify-end">
+            <ButtonLink href={`${base}/practice?mode=smart`}>
+              <Brain className="size-4" /> Empfohlene Session
+            </ButtonLink>
+            <ButtonLink variant="secondary" href={`${base}/insights`}>
+              <ChartNoAxesColumn className="size-4" /> Fehleranalyse
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {locked && (
+        <Link href="/zugang" className="card group flex items-center gap-3 p-4 text-sm">
+          <LockKeyhole className="size-4 shrink-0 text-accent" />
+          <span className="min-w-0 flex-1">
+            <span className="font-semibold">Kapitel 1 ist kostenlos.</span>{" "}
+            <span className="text-muted">Alles andere öffnest du mit dem vollen Zugang.</span>
+          </span>
+          <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
+        </Link>
+      )}
 
       {subject.demo && (
         <div className="flex gap-3 rounded-2xl border border-warn/30 bg-warn-soft p-4 text-sm">
@@ -152,38 +177,6 @@ function Inner({ summary }: { summary: SubjectSummary }) {
           <ArrowRight className="ml-auto size-4" />
         </Link>
       )}
-
-      {/* Stand des Fachs: woraus sich die Prozent zusammensetzen, und der nächste Schritt */}
-      <section className="card grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 p-4 sm:gap-x-8 sm:p-8">
-        <div className="flex justify-center sm:row-span-2">
-          <ProgressRing value={st.readiness} size={mobile ? 88 : 168} stroke={mobile ? 8 : 12} color={subject.color}>
-            <span>
-              <span className="display block text-2xl tabular-nums sm:text-5xl">{Math.round(st.readiness * 100)}</span>
-              <span className="eyebrow max-sm:hidden">Prozent</span>
-            </span>
-          </ProgressRing>
-        </div>
-        <div className="flex flex-col justify-center sm:self-end">
-          <p className="eyebrow">Dein Stand · {subject.examFormat.name}</p>
-          <h2 className="display mt-1 text-2xl sm:text-3xl">{readinessLabel(st.readiness)}</h2>
-        </div>
-        <div className="col-span-2 sm:col-span-1 sm:col-start-2 sm:self-start">
-          <StandBreakdown st={st} color={subject.color} />
-          <div className="mt-4 flex gap-2 max-sm:flex-col sm:mt-5 sm:flex-wrap">
-            <ButtonLink href={`${base}/practice?mode=smart`}>
-              <Brain className="size-4" /> Empfohlene Session
-            </ButtonLink>
-            {second && (
-              <ButtonLink variant="secondary" href={second.href}>
-                {second.label}
-              </ButtonLink>
-            )}
-            <ButtonLink variant="secondary" href={`${base}/insights`}>
-              <ChartNoAxesColumn className="size-4" /> Fehleranalyse
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
 
       <div>
         <div
@@ -214,6 +207,8 @@ function Inner({ summary }: { summary: SubjectSummary }) {
                 <span
                   className={cn(
                     "rounded-full px-1.5 text-[11px] tabular-nums",
+                    // Auf dem Handy ist nur Platz für die fälligen; die anderen Zahlen stehen schon oben bzw. in der Liste.
+                    t !== "training" && "hidden sm:inline",
                     tab === t ? "bg-bg/15" : "bg-surface-2 text-muted",
                   )}
                 >
@@ -225,7 +220,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
         </div>
 
         <div className="mt-5 sm:mt-6" role="tabpanel">
-          {tab === "kapitel" && <ChaptersTab summary={summary} st={st} />}
+          {tab === "kapitel" && <ChaptersTab summary={summary} st={st} locked={locked} />}
           {tab === "klausuren" && <ExamsTab summary={summary} st={st} />}
           {tab === "training" && <TrainingTab summary={summary} st={st} />}
         </div>
@@ -255,7 +250,7 @@ function StandBreakdown({ st, color }: { st: SubjectStats; color: string }) {
       : []),
   ];
   return (
-    <div className="max-w-md">
+    <div className="w-full max-w-md">
       <div className="grid gap-2.5">
         {rows.map((r) => (
           <div key={r.label} className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-3 text-sm" title={r.hint}>
@@ -276,7 +271,7 @@ function StandBreakdown({ st, color }: { st: SubjectStats; color: string }) {
 }
 
 /** Kapitel als Lernpfad: Level, Stand der Fragen und der Klausuraufgaben je Kapitel. */
-function ChaptersTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }) {
+function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: SubjectStats; locked: boolean }) {
   const { subject } = summary;
   const items = useApp((s) => s.items);
   const mobile = useMobile();
@@ -323,7 +318,11 @@ function ChaptersTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
                 </span>
                 <Bar value={l.combined} color={subject.color} className="mt-1" />
               </span>
-              <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
+              {locked && i > 0 ? (
+                <LockKeyhole className="size-4 shrink-0 text-muted" aria-label="Nur mit vollem Zugang" />
+              ) : (
+                <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
+              )}
             </Link>
           </motion.li>
         );
@@ -384,7 +383,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
                     style={
                       prog >= 1
                         ? { background: "var(--good-soft)", color: "var(--good)" }
-                        : { background: alpha(subject.color, 0.1), color: subject.color }
+                        : { background: alpha(subject.color, 0.14), color: tint(subject.color) }
                     }
                   >
                     {prog >= 1 ? <CheckCircle2 className="size-5" /> : alt ? <History className="size-5" /> : <FileText className="size-5" />}
@@ -514,7 +513,7 @@ function ExamHistory({ exams, summary }: { exams: ExamRecord[]; summary: Subject
   );
 }
 
-/** Übungsmodi über alle Kapitel und Nachschlagen. */
+/** Training: oben, was heute fällig ist, darunter Aufgaben, gezieltes Wiederholen und Nachschlagen als Listen. */
 function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }) {
   const { subject } = summary;
   const s = useApp();
@@ -529,7 +528,6 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
   const otherNames = highlightersOf(others, others.keys());
   const groupOn = useAuth((a) => !!a.session) && cloudConfigured();
   const groupState = useHighlights((h) => (h.loadedAt === null && h.status === "loading" ? "loading" : h.status === "error" && h.loadedAt === null ? "error" : "ok"));
-  const fragen = (n: number) => `${n} ${n === 1 ? "Frage" : "Fragen"}`;
   const set = (pick: (i: SubjectSummary["items"][number]) => boolean) => {
     const qs = summary.items.filter(pick);
     const c = statusCounts(qs.map((i) => s.items[itemKey(subject.id, i.id)]));
@@ -540,62 +538,47 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
   const tutorial = set((i) => i.tutorial);
   const mc = set((i) => i.mcSet);
   const hasTf = summary.items.some((i) => i.type === "tf");
-  // Karten mit eigenem Deck (z. B. „Key Frameworks“) haben im Training eine eigene Kachel
+  // Karten mit eigenem Deck (z. B. „Key Frameworks“) haben im Training eine eigene Zeile
   const now = useNow();
-  const cardMeta = (cs: SubjectSummary["cards"]) => {
-    const states = cs.map((c) => s.cards[itemKey(subject.id, c.id)]);
-    return `${states.filter((x) => isDue(x, now)).length} fällig · ${states.filter((x) => !x).length} neu`;
-  };
+  const dueCards = (cs: SubjectSummary["cards"]) => cs.filter((c) => isDue(s.cards[itemKey(subject.id, c.id)], now)).length;
+  const newCards = (cs: SubjectSummary["cards"]) => cs.filter((c) => !s.cards[itemKey(subject.id, c.id)]).length;
   const decks = [...new Set(summary.cards.flatMap((c) => (c.deck ? [c.deck] : [])))];
   const plainCards = summary.cards.filter((c) => !c.deck);
 
-  const groups: { title: string; modes: { href: string; icon: typeof Layers; title: string; meta: string; note?: string }[] }[] = [
+  type Row = { href: string; icon: typeof Layers; title: string; note?: string; meta?: string };
+
+  // Oben nur, was heute dran ist: fällige Fragen und fällige Karten
+  const today = [
     {
-      title: "Wiederholen",
-      modes: [
-        { href: `${base}/practice?mode=due`, icon: RotateCcw, title: "Wiederholung", meta: st.due ? `${st.due} fällig` : "nichts fällig" },
-        ...(plainCards.length
-          ? [{ href: `${base}/cards`, icon: Layers, title: "Karteikarten", meta: decks.length ? cardMeta(plainCards) : `${st.cardsDue} fällig · ${st.cardsNew} neu` }]
-          : []),
-        ...decks.map((d) => ({
-          href: `${base}/cards?deck=${encodeURIComponent(d)}`,
-          icon: KeyRound,
-          title: d,
-          meta: cardMeta(summary.cards.filter((c) => c.deck === d)),
-        })),
-        { href: `${base}/practice?mode=weak`, icon: Target, title: "Schwächen", meta: st.seen ? "unsicherste Fragen" : "nach ein paar Fragen" },
-        ...(mine.size
-          ? [{ href: `${base}/practice?mode=marked`, icon: Bookmark, title: "Meine markierten", meta: fragen(mine.size) }]
-          : []),
-        // immer sichtbar, sobald die Lerngruppe verfügbar ist – auch wenn noch niemand etwas markiert hat
-        ...(others.size || groupOn
-          ? [
-              {
-                href: `${base}/practice?mode=others`,
-                icon: Users,
-                title: "Von anderen markiert",
-                meta: others.size
-                  ? `${fragen(others.size)} · ${whoText(otherNames)}`
-                  : groupState === "loading"
-                    ? "wird geladen …"
-                    : groupState === "error"
-                      ? "gerade nicht erreichbar"
-                      : "noch keine",
-              },
-            ]
-          : []),
-      ],
+      href: `${base}/practice?mode=due`,
+      icon: RotateCcw,
+      title: "Fragen wiederholen",
+      count: st.due,
+      empty: "Gerade ist keine Frage fällig",
     },
+    ...(plainCards.length
+      ? [
+          {
+            href: `${base}/cards`,
+            icon: Layers,
+            title: "Karteikarten",
+            count: dueCards(plainCards),
+            empty: newCards(plainCards) ? `${newCards(plainCards)} neue Karten warten` : "Gerade ist keine Karte fällig",
+          },
+        ]
+      : []),
+  ];
+
+  const groups: { title: string; rows: Row[] }[] = [
     {
-      title: "Aus der Vorlesung",
-      modes: [
-        // alle Übungen in einer Tabelle – das Gegenstück zur Aufgaben-Tabelle der Klausuren
+      title: "Aufgaben",
+      rows: [
         {
           href: taskSetHref(subject.id, "all"),
           icon: Table2,
           title: "Alle Übungen",
-          meta: `${summary.items.filter((i) => s.items[itemKey(subject.id, i.id)]).length}/${summary.items.length} bearbeitet`,
-          note: "Aufgaben-Tabelle: nach Kapitel filtern und auswählen",
+          note: "Nach Kapitel filtern und auswählen",
+          meta: `${summary.items.filter((i) => s.items[itemKey(subject.id, i.id)]).length}/${summary.items.length}`,
         },
         ...(quiz.n
           ? [
@@ -604,84 +587,143 @@ function TrainingTab({ summary, st }: { summary: SubjectSummary; st: SubjectStat
                 href: subject.quizTable ? taskSetHref(subject.id, "quiz") : `${base}/practice?mode=quiz`,
                 icon: MessageCircleQuestion,
                 title: subject.quizLabel,
-                meta: quiz.meta,
                 note: subject.quizNote,
+                meta: quiz.meta,
               },
             ]
           : []),
         ...(tutorial.n
-          ? [
-              {
-                href: taskSetHref(subject.id, "tutorial"),
-                icon: NotebookPen,
-                title: subject.tutorialLabel,
-                meta: tutorial.meta,
-                note: subject.tutorialNote,
-              },
-            ]
+          ? [{ href: taskSetHref(subject.id, "tutorial"), icon: NotebookPen, title: subject.tutorialLabel, note: subject.tutorialNote, meta: tutorial.meta }]
           : []),
         ...(checkup.n
-          ? [{ href: `${base}/practice?mode=checkup`, icon: ClipboardCheck, title: "Check-up-Fragen", meta: checkup.meta }]
+          ? [{ href: `${base}/practice?mode=checkup`, icon: ClipboardCheck, title: "Check-up-Fragen", note: "Kurze Fragen zum Kapitelende", meta: checkup.meta }]
           : []),
-        ...(mc.n ? [{ href: `${base}/practice?mode=mc`, icon: ListChecks, title: subject.mcLabel, meta: mc.meta, note: subject.mcNote }] : []),
+        ...(mc.n ? [{ href: `${base}/practice?mode=mc`, icon: ListChecks, title: subject.mcLabel, note: subject.mcNote, meta: mc.meta }] : []),
         ...(hasTf
           ? [
               {
                 href: `${base}/blitz`,
                 icon: Zap,
                 title: "Blitzrunde",
-                meta: s.blitzBest[subject.id] ? `Rekord ${s.blitzBest[subject.id]}` : "60 Sek. True/False",
+                note: "60 Sekunden True/False",
+                meta: s.blitzBest[subject.id] ? `Rekord ${s.blitzBest[subject.id]}` : undefined,
               },
             ]
           : []),
       ],
     },
-  ].filter((g) => g.modes.length);
-
-  // Nachschlagen und Lesezeichen
-  const links = [
-    ...(summary.formulas.length ? [{ href: `${base}/formulas`, icon: Sigma, label: "Formelübersicht" }] : []),
-    ...(summary.frameworks.length ? [{ href: `${base}/frameworks`, icon: LayoutGrid, label: "Framework-Übersicht" }] : []),
-    ...(summary.casebook ? [{ href: `${base}/cases`, icon: Briefcase, label: "Case Studies" }] : []),
-    ...(markedC
-      ? [{ href: `${base}/cards?marked=1`, icon: Bookmark, label: `${markedC} ${markedC === 1 ? "markierte Karte" : "markierte Karten"}` }]
-      : []),
-  ];
+    {
+      title: "Gezielt wiederholen",
+      rows: [
+        {
+          href: `${base}/practice?mode=weak`,
+          icon: Target,
+          title: "Schwächen",
+          note: st.seen ? "Deine unsichersten Fragen" : "Verfügbar nach ein paar Fragen",
+        },
+        ...decks.map((d) => {
+          const cs = summary.cards.filter((c) => c.deck === d);
+          return { href: `${base}/cards?deck=${encodeURIComponent(d)}`, icon: KeyRound, title: d, note: `${newCards(cs)} neue Karten`, meta: `${dueCards(cs)} fällig` };
+        }),
+        ...(mine.size
+          ? [{ href: `${base}/practice?mode=marked`, icon: Bookmark, title: "Von mir markiert", meta: String(mine.size) }]
+          : []),
+        // immer sichtbar, sobald die Lerngruppe verfügbar ist – auch wenn noch niemand etwas markiert hat
+        ...(others.size || groupOn
+          ? [
+              {
+                href: `${base}/practice?mode=others`,
+                icon: Users,
+                title: "Von anderen markiert",
+                note: others.size
+                  ? whoText(otherNames)
+                  : groupState === "loading"
+                    ? "Wird geladen …"
+                    : groupState === "error"
+                      ? "Gerade nicht erreichbar"
+                      : "Noch keine",
+                meta: others.size ? String(others.size) : undefined,
+              },
+            ]
+          : []),
+        ...(markedC ? [{ href: `${base}/cards?marked=1`, icon: Bookmark, title: "Markierte Karten", meta: String(markedC) }] : []),
+      ],
+    },
+    {
+      title: "Nachschlagen",
+      rows: [
+        ...(summary.formulas.length ? [{ href: `${base}/formulas`, icon: Sigma, title: "Formelübersicht" }] : []),
+        ...(summary.frameworks.length ? [{ href: `${base}/frameworks`, icon: LayoutGrid, title: "Framework-Übersicht" }] : []),
+        ...(summary.casebook ? [{ href: `${base}/cases`, icon: Briefcase, title: "Case Studies" }] : []),
+      ],
+    },
+  ].filter((g) => g.rows.length);
+  const [tasks, ...side] = groups;
 
   return (
-    <div className="space-y-6">
-      {groups.map((g) => (
-        <section key={g.title}>
-          <h2 className="eyebrow mb-2">{g.title}</h2>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-            {g.modes.map((m, i) => (
-              <motion.div key={m.title} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
-                <Link href={m.href} className="card group flex h-full flex-col p-3 transition hover:-translate-y-0.5 sm:p-4">
-                  <span
-                    className="grid size-9 place-items-center rounded-xl sm:size-10"
-                    style={{ background: alpha(subject.color, 0.1), color: subject.color }}
-                  >
-                    <m.icon className="size-5" />
-                  </span>
-                  <span className="mt-2 font-semibold leading-tight sm:mt-3">{m.title}</span>
-                  {m.note && <span className="mt-0.5 text-xs leading-snug text-muted">{m.note}</span>}
-                  <span className="mt-auto flex items-center justify-between gap-2 pt-1 text-xs text-muted">
-                    {m.meta}
-                    <ArrowRight className="size-3.5 shrink-0 transition group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-      ))}
-      {links.length > 0 && (
-        <section>
-          <h2 className="eyebrow mb-2">Nachschlagen</h2>
-          <LinkRow links={links} color={subject.color} />
-        </section>
-      )}
+    <div className="space-y-6 sm:space-y-8">
+      <section>
+        <h2 className="display mb-3 text-xl">Heute dran</h2>
+        <div className={cn("grid gap-2 sm:gap-3", today.length > 1 && "sm:grid-cols-2")}>
+          {today.map((m) => (
+            <Link key={m.href} href={m.href} className="card group flex items-center gap-4 p-4 transition hover:-translate-y-0.5 sm:p-5">
+              <span
+                className="grid size-11 shrink-0 place-items-center rounded-2xl sm:size-12"
+                style={m.count ? { background: subject.color, color: "#fff" } : { background: alpha(subject.color, 0.14), color: tint(subject.color) }}
+              >
+                <m.icon className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold sm:text-lg">{m.title}</span>
+                <span className="block text-sm text-muted">{m.count ? `${m.count} fällig` : m.empty}</span>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <TrainingList {...tasks} color={subject.color} />
+        <div className="grid gap-6">
+          {side.map((g) => (
+            <TrainingList key={g.title} {...g} color={subject.color} />
+          ))}
+        </div>
+      </div>
     </div>
+  );
+}
+
+/** Übungsmodi als ruhige Liste: Symbol, Titel mit Hinweis, Stand rechts. */
+function TrainingList({
+  title,
+  rows,
+  color,
+}: {
+  title: string;
+  rows: { href: string; icon: typeof Layers; title: string; note?: string; meta?: string }[];
+  color: string;
+}) {
+  return (
+    <section>
+      <h2 className="display mb-3 text-xl">{title}</h2>
+      <ul className="card divide-y divide-line overflow-hidden">
+        {rows.map((r) => (
+          <li key={r.href}>
+            <Link href={r.href} className="group flex min-h-14 items-center gap-3 px-4 py-2.5 hover:bg-surface-2/60">
+              <r.icon className="size-5 shrink-0" style={{ color: tint(color) }} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-snug">{r.title}</span>
+                {r.note && <span className="block text-xs leading-snug text-muted">{r.note}</span>}
+              </span>
+              {r.meta && <span className="shrink-0 text-sm tabular-nums text-muted">{r.meta}</span>}
+              <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -703,7 +745,7 @@ function SectionHead({
         <p className="mt-1 text-sm text-muted">{sub}</p>
       </div>
       <Link href={link.href} className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-ink">
-        <link.icon className="size-4" style={{ color }} /> {link.label}
+        <link.icon className="size-4" style={{ color: tint(color) }} /> {link.label}
       </Link>
     </div>
   );
@@ -711,34 +753,29 @@ function SectionHead({
 
 const scoreColor = (x: number) => (x >= 0.8 ? "var(--good)" : x >= 0.5 ? "var(--ink)" : "var(--bad)");
 
-/** Klausurtermin mit Countdown und dem Tempo, das bis zur Ziel-Readiness nötig ist. */
 /**
- * Klausurtermin mit Countdown und Lerntempo. Der Termin lässt sich hier selbst eintragen oder ändern
- * (gilt für das eigene Konto); ab 12 Uhr am Klausurtag ist die Klausur geschrieben.
+ * Klausurtermin mit Countdown und Lerntempo. Den Termin trägt jede Person selbst ein (gilt für das eigene Konto);
+ * ab 12 Uhr am Klausurtag ist die Klausur geschrieben.
  */
 function ExamCountdown({
   subjectId,
-  fallback,
-  own,
+  date,
   readiness,
   now,
 }: {
   subjectId: string;
-  /** Termin aus subject.json */
-  fallback?: string;
-  /** eigener Termin, "" oder undefined = keiner */
-  own?: string;
+  /** eigener Termin, undefined = keiner */
+  date?: string;
   readiness: number;
   now: number;
 }) {
   const setExamDate = useApp((s) => s.setExamDate);
-  const date = examDateFor(fallback, own ? { date: own } : undefined);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
 
   if (editing) {
     const save = () => {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(draft)) setExamDate(subjectId, draft === fallback ? "" : draft);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(draft)) setExamDate(subjectId, draft);
       setEditing(false);
     };
     return (
@@ -766,7 +803,7 @@ function ExamCountdown({
         <button type="button" onClick={() => setEditing(false)} className="h-9 rounded-full px-3 font-semibold text-muted hover:text-ink">
           Abbrechen
         </button>
-        {own && fallback && own !== fallback && (
+        {date && (
           <button
             type="button"
             onClick={() => {
@@ -775,7 +812,7 @@ function ExamCountdown({
             }}
             className="h-9 rounded-full px-3 text-muted underline-offset-2 hover:text-ink hover:underline"
           >
-            Zurück auf {fmtExamDate(fallback)}
+            Termin entfernen
           </button>
         )}
       </form>

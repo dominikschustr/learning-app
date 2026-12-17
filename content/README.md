@@ -41,6 +41,7 @@ Für die Prüfungssimulation braucht ein sichtbares Fach mindestens so viele Fra
   "name": "Corporate Finance",
   "short": "CF",
   "color": "#16865B",
+  "icon": "trending-up",
   "description": "Klausur: Kapitalkosten, Bewertung, Kapitalstruktur.",
   "draft": false,
   "lectures": [
@@ -51,7 +52,10 @@ Für die Prüfungssimulation braucht ein sichtbares Fach mindestens so viele Fra
 }
 ```
 
-`"examDate": "2026-12-16"` (optional) – Klausurtermin. Daraus entstehen der Countdown auf Fach- und Startseite und der
+`icon` – Symbol des Fachs, ein Name aus `src/components/Icon.tsx`. `description` ist ein neutraler Satz zum Inhalt,
+ohne Termine, Kurscodes oder Namen: Die App nutzen auch andere.
+
+Klausurtermine stehen nicht im Fach; jede Person trägt ihren auf der Fachseite ein. Daraus entstehen der Countdown und der
 **Prüfungsplan**: alle Klausuren nach Datum, mit Priorität und Anteil der Lernzeit heute (was bis 85 % Readiness fehlt,
 geteilt durch die verbleibenden Tage). Prüfungen ohne eigenes Fach in der App stehen in `content/calendar.json`
 (`[{ "name": "Human Resource", "date": "2026-11-26" }]`) und erscheinen nur im Plan.

@@ -57,6 +57,11 @@ export function alpha(hex: string, a: number): string {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
+/** Fachfarbe für Symbole und Schrift: im Dunkelmodus aufgehellt, damit sie sich vom Grund abhebt. */
+export function tint(hex: string): string {
+  return `color-mix(in oklab, ${hex} var(--tint-keep, 100%), white)`;
+}
+
 /** Zufällige id (base64url). Nutzt getRandomValues, das auch ohne HTTPS verfügbar ist. */
 export function randomId(bytes = 16): string {
   const buf = new Uint8Array(bytes);
