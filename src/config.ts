@@ -26,8 +26,8 @@ export const PUSH = {
 
 /**
  * Paywall: Ohne Zugang (access/{uid} in Firestore) ist je Fach nur das erste Kapitel offen, siehe src/lib/access.ts.
- * Erst einschalten, wenn ein Bezahlsystem access/{uid} schreibt UND die Inhalte nicht mehr öffentlich liegen: Solange
- * Repo und statische Seite öffentlich sind, ist das nur eine Sperre der Oberfläche.
- * Vorschau auf einem Gerät: /settings/?paywall=on (bzw. off).
+ * Konten, die es vor `since` schon gab, behalten vollen Zugang: scripts/grant-access.mjs trägt ihn beim Deploy ein.
+ * Kaufen kann man noch nicht. Und solange Repo und statische Seite öffentlich sind, sperrt das nur die Oberfläche, nicht
+ * die Inhalte selbst (README → „Zugang (Paywall)“).
  */
-export const PAYWALL: { enabled: boolean } = { enabled: false };
+export const PAYWALL: { enabled: boolean; since: string } = { enabled: true, since: "2026-12-18T00:00:00Z" };

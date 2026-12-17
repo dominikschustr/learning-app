@@ -111,7 +111,7 @@ export function startAutoSync(): () => void {
     if (s.xp !== prev.xp || s.items !== prev.items || s.cards !== prev.cards || s.exams !== prev.exams ||
       s.achievements !== prev.achievements || s.dailyGoal !== prev.dailyGoal || s.blitzBest !== prev.blitzBest ||
       s.marks !== prev.marks || s.examDates !== prev.examDates || s.focus !== prev.focus || s.weekly !== prev.weekly || s.daily !== prev.daily ||
-      s.caseMarks !== prev.caseMarks) {
+      s.caseMarks !== prev.caseMarks || s.course !== prev.course) {
       schedule(20_000);
     }
   });

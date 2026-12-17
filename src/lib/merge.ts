@@ -1,4 +1,5 @@
 import { mergeAttempts, type Attempt } from "./attempts";
+import type { Course } from "./catalog";
 import { mergeFocus, type FocusLog } from "./focus";
 import type { ItemState } from "./srs";
 import type { CaseMarks } from "./textmarks";
@@ -15,6 +16,7 @@ import { addDays, dayKey, weekKey } from "./utils";
  * - Fokus-Stunde: pro Woche gewinnt der frühere Start, damit sie nur einmal läuft.
  * - Wochen-Challenge und Tageschallenge: abgeholte Aufgaben je Woche bzw. Tag werden vereinigt (nichts doppelt abholbar).
  * - Textmarker in Fallbeschreibungen: pro Fall gewinnt der zuletzt geänderte Stand.
+ * - Gewähltes Semester: die neuere Auswahl gewinnt.
  * - Versuchs-Log: Einträge beider Geräte werden vereinigt (gleiche id nur einmal).
  */
 
@@ -64,6 +66,8 @@ export type SyncData<E extends ExamLike = ExamLike> = {
   caseMarks?: Record<string, CaseMarks>;
   /** Versuchs-Log für die Fehleranalyse; fehlt in älteren Cloud-Ständen */
   attempts?: Attempt[];
+  /** Gewähltes Semester; fehlt in älteren Cloud-Ständen und vor der ersten Auswahl */
+  course?: Course | null;
 };
 
 /** Abgeholte Aufgaben der Wochen-Challenge je Woche vereinigen. */
@@ -141,6 +145,7 @@ export function mergeSync<E extends ExamLike>(local: SyncData<E>, remote: SyncDa
     if (!prev || graded(e) > graded(prev)) exams.set(e.id, e);
   }
 
+  const course = (remote.course?.at ?? 0) > (local.course?.at ?? 0) ? remote.course : local.course;
   const goalFromRemote = (remote.dailyGoalAt ?? 0) > (local.dailyGoalAt ?? 0);
 
   return {
@@ -165,5 +170,6 @@ export function mergeSync<E extends ExamLike>(local: SyncData<E>, remote: SyncDa
     daily: mergeWeekly(local.daily, remote.daily),
     caseMarks: mergeRecord(local.caseMarks ?? {}, remote.caseMarks ?? {}, (x, y) => (y.at > x.at ? y : x)),
     attempts: mergeAttempts(local.attempts, remote.attempts),
+    ...(course ? { course } : {}),
   };
 }

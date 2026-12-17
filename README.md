@@ -199,14 +199,21 @@ zu den *Klausuraufgaben* ihres Kapitels. In der Aufgaben-Tabelle bilden sie die 
 *Zusatzaufgaben* (ohne Punkte), beim Üben trägt die Frage das Etikett „Zusatzaufgabe“. Beispiel:
 `content/subjects/accounting/questions/extra-t1.json` (Single vs. two statements, nature vs. function).
 
+## Hochschulen und Semester
+
+[`content/catalog.json`](content/catalog.json) ordnet Hochschule → Semester → Fächer. Beim ersten Öffnen wählt man sein
+Semester und sieht danach nur dessen Fächer; die Wahl wird synchronisiert. Solange es nur eine Hochschule gibt, fragt die
+App nicht danach.
+
 ## Zugang (Paywall)
 
-Vorbereitet, aber **ausgeschaltet** (`PAYWALL.enabled` in [`src/config.ts`](src/config.ts)). Eingeschaltet ist je Fach
+**Eingeschaltet** (`PAYWALL.enabled` in [`src/config.ts`](src/config.ts)). Konten von vor `PAYWALL.since` behalten vollen
+Zugang: Der Deploy trägt sie mit `scripts/grant-access.mjs` ein. `since` vor dem Livegang auf das Startdatum setzen. Je Fach ist
 nur das erste Kapitel offen, alles andere zeigt den Sperrbildschirm (`/access`). Vollen Zugang hat ein Konto, für das es
 `access/{uid}` gibt (optional mit Ablauf `until`); schreiben darf das nur ein Dienstkonto, später also der
 Zahlungsanbieter über einen Server. Vorschau nur auf dem eigenen Gerät: `/settings/?paywall=on`, zurück mit `?paywall=off`.
 
-Vor dem Einschalten nötig, denn bisher ist das nur eine Sperre in der Oberfläche:
+Noch offen, denn bisher ist das nur eine Sperre in der Oberfläche:
 
 1. Weg von GitHub Pages auf ein Hosting mit Server, Repo auf privat stellen (die Inhalte stehen auch im Git-Verlauf).
 2. Fragen, Karten und Klausuren erst nach Prüfung des Zugangs ausliefern statt als Teil der statischen Seite.

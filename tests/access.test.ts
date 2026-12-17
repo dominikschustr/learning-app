@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { accessOf, grantValid, isFreePage } from "@/lib/access";
+import { PAYWALL } from "@/config";
+import { accessOf, grantValid, isFreePage, isLockedHref } from "@/lib/access";
 
 const NOW = Date.UTC(2027, 0, 10);
 const none = () => false;
@@ -48,11 +49,33 @@ describe("Paywall", () => {
     expect(grantValid(null, NOW)).toBe(false);
   });
 
-  it("ist ausgeschaltet, solange config.ts sie nicht einschaltet", () => {
+  it("gibt ohne eingetragenen Zugang nur das erste Kapitel frei", () => {
     const s = { uid: "a", grant: null, status: "idle" as const, preview: false };
-    expect(accessOf(s, "a", NOW)).toBe("full");
-    expect(accessOf({ ...s, preview: true }, "a", NOW)).toBe("free");
+    expect(PAYWALL.enabled).toBe(true);
+    expect(accessOf(s, "a", NOW)).toBe("free");
+    expect(accessOf({ ...s, grant: { until: null } }, "a", NOW)).toBe("full");
     // Stand eines anderen Kontos auf demselben Gerät zählt nicht
-    expect(accessOf({ ...s, preview: true, grant: { until: null } }, "b", NOW)).toBe("loading");
+    expect(accessOf({ ...s, grant: { until: null } }, "b", NOW)).toBe("loading");
+    expect(accessOf({ ...s, uid: null, status: "error" }, "a", NOW)).toBe("error");
+  });
+
+  it("ist ausgeschaltet ganz offen, bis auf die Vorschau", () => {
+    const s = { uid: "a", grant: null, status: "idle" as const, preview: false };
+    const was = PAYWALL.enabled;
+    PAYWALL.enabled = false;
+    try {
+      expect(accessOf(s, "a", NOW)).toBe("full");
+      expect(accessOf({ ...s, preview: true }, "a", NOW)).toBe("free");
+    } finally {
+      PAYWALL.enabled = was;
+    }
+  });
+
+  it("erkennt Links, die zur Paywall führen", () => {
+    expect(isLockedHref("/s/cf/c/l1", "l1")).toBe(false);
+    expect(isLockedHref("/s/cf/cards?lecture=l1", "l1")).toBe(false);
+    expect(isLockedHref("/s/cf/c/l2", "l1")).toBe(true);
+    expect(isLockedHref("/s/cf/formulas#l1", "l1")).toBe(true);
+    expect(isLockedHref("/s/cf/exam", "l1")).toBe(true);
   });
 });

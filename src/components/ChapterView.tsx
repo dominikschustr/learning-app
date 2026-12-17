@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ClipboardCheck, FileText, Layers, LayoutGrid, ListChecks, MessageCircleQuestion, NotebookPen, ScrollText, Sigma, Table2, Trophy, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ClipboardCheck, FileText, Layers, LayoutGrid, ListChecks, LockKeyhole, MessageCircleQuestion, NotebookPen, ScrollText, Sigma, Table2, Trophy, Users } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { isLockedHref } from "@/lib/access";
 import { chapterFormat } from "@/lib/exam";
 import { LEVEL_NAMES, subjectStats, type ChapterStats } from "@/lib/progress";
 import { inOwnSet, type QuestionType, type SubjectSummary } from "@/lib/schema";
@@ -14,6 +15,7 @@ import { statusCounts, type ItemState, type ItemStatus } from "@/lib/srs";
 import { taskSetHref } from "@/lib/tasksets";
 import { cn, itemKey, pct, tint } from "@/lib/utils";
 import { PaperChoice, type PaperChoiceTarget } from "./PaperChoice";
+import { useAccessState } from "./Paywall";
 import { Bar, ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
 
 export function ChapterView({ summary, chapterId }: { summary: SubjectSummary; chapterId: string }) {
@@ -82,6 +84,9 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
   const paperQs = summary.paperItems.filter((i) => i.lecture === chapterId);
   const paperStatus = statusCounts(paperQs.map((i) => s.items[itemKey(subject.id, i.id)]));
   const slides = subject.look === "slides";
+  // Ohne vollen Zugang: Schloss an allem, was zur Paywall führt
+  const free = useAccessState() === "free";
+  const locked = (href: string) => free && isLockedHref(href, subject.lectures[0].id);
   // Nachschlagen und Lesezeichen: schmale Links über den Übungs-Kacheln
   const links = [
     { href: taskSetHref(subject.id, "all", chapterId), icon: Table2, label: "Exercise table" },
@@ -253,13 +258,17 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
                 {a.note && <span className="mt-0.5 text-xs leading-snug text-muted">{a.note}</span>}
                 <span className="mt-auto flex items-center justify-between pt-1 text-xs text-muted sm:pt-3">
                   {a.meta}
-                  <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+                  {locked(a.href) ? (
+                    <LockKeyhole className="size-4" aria-label="Full access only" />
+                  ) : (
+                    <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+                  )}
                 </span>
               </Link>
             </div>
           ))}
         </div>
-        <LinkRow links={links} color={tint(subject.color)} className="mt-3" />
+        <LinkRow links={links.map((l) => (locked(l.href) ? { ...l, icon: LockKeyhole } : l))} color={tint(subject.color)} className="mt-3" />
         <PaperChoice subjectId={subject.id} target={paperChoice} color={subject.color} onClose={() => setPaperChoice(null)} />
       </section>
 
@@ -370,7 +379,12 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
         )}
         {next ? (
           <ButtonLink variant="secondary" href={`${base}/c/${next.id}`}>
-            Chapter {index + 2} <ArrowRight className="size-4" />
+            Chapter {index + 2}{" "}
+            {locked(`${base}/c/${next.id}`) ? (
+              <LockKeyhole className="size-4" aria-label="Full access only" />
+            ) : (
+              <ArrowRight className="size-4" />
+            )}
           </ButtonLink>
         ) : (
           <ButtonLink href={`${base}/exam`}>

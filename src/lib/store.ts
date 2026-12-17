@@ -5,6 +5,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { addFocusXp, bestFocusXp, focusMultiplier, startFocusRun, type FocusLog } from "./focus";
 import { addAttempt, fitAttempts, type Attempt } from "./attempts";
+import type { Course } from "./catalog";
 import { ACHIEVEMENTS, levelInfo, type AchievementDef } from "./gamification";
 import { claimableXp, completedWeeks, weeklyState } from "./weekly";
 import { claimableDailyXp, completedDays, dailyState, type DailyContent } from "./daily";
@@ -105,6 +106,8 @@ type Data = {
   caseMarks: Record<string, CaseMarks>;
   /** Versuchs-Log beim Üben (Klausuren stehen vollständig in exams), siehe attempts.ts */
   attempts: Attempt[];
+  /** Gewähltes Semester, siehe catalog.ts; null = noch nicht gewählt */
+  course: Course | null;
 };
 
 /** Details eines Versuchs fürs Versuchs-Log (Fach, Frage, Zeitpunkt und Ergebnis ergänzt answer()). */
@@ -154,6 +157,8 @@ type Actions = {
   setCaseMarks(key: string, spans: TextSpan[]): void;
   /** Eigener Klausurtermin (JJJJ-MM-TT); "" entfernt ihn. */
   setExamDate(subjectId: string, date: string): void;
+  /** Wählt das Semester, dessen Fächer die Startseite zeigt. */
+  setCourse(school: string, semester: string): void;
   /** Startet die Fokus-Stunde dieser Woche; false, wenn sie schon genutzt wurde. */
   startFocus(): boolean;
   /** Holt die Bonus-XP einer erledigten Wochenaufgabe (oder den Wochenbonus "all") ab; null = nichts abzuholen. */
@@ -192,6 +197,7 @@ const initial: Data = {
   daily: {},
   caseMarks: {},
   attempts: [],
+  course: null,
 };
 
 function nextStreak(streak: Streak, now: number): Streak {
@@ -304,6 +310,7 @@ export function syncSnapshot(s: Data): SyncData<ExamRecord> {
     daily: s.daily,
     caseMarks: s.caseMarks,
     attempts: s.attempts,
+    ...(s.course ? { course: s.course } : {}),
   };
 }
 
@@ -529,6 +536,10 @@ export const useApp = create<AppState>()(
           set({ examDates: { ...get().examDates, [subjectId]: { date, at: Date.now() } } });
         },
 
+        setCourse(school, semester) {
+          set({ course: { school, semester, at: Date.now() } });
+        },
+
         startFocus() {
           const focus = startFocusRun(get().focus, Date.now());
           if (focus) set({ focus });
@@ -583,6 +594,7 @@ export const useApp = create<AppState>()(
             daily: data.daily ?? get().daily,
             caseMarks: data.caseMarks ?? get().caseMarks,
             attempts: data.attempts ?? get().attempts,
+            course: data.course ?? get().course,
             deviceId: get().deviceId || data.deviceId,
           });
         },

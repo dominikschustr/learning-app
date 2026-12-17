@@ -20,7 +20,7 @@ export function serviceAccount() {
 export function appConfig() {
   const src = readFileSync(new URL("../src/config.ts", import.meta.url), "utf8");
   const pick = (k) => src.match(new RegExp(`${k}:\\s*"([^"]*)"`))?.[1] ?? "";
-  return { projectId: pick("projectId"), vapidPublicKey: pick("vapidPublicKey") };
+  return { projectId: pick("projectId"), vapidPublicKey: pick("vapidPublicKey"), paywallSince: pick("since") };
 }
 
 export async function accessToken(sa, scope = "https://www.googleapis.com/auth/datastore") {
@@ -67,6 +67,32 @@ export function firestore(projectId, token) {
         pageToken = json.nextPageToken ?? "";
       } while (pageToken);
       return out;
+    },
+    /** Zeitpunkt (ms), zu dem jedes Dokument einer Sammlung angelegt wurde: Map id → ms. */
+    async created(collection) {
+      const out = new Map();
+      let pageToken = "";
+      do {
+        // nur die Metadaten: mask auf ein Feld, das es nicht gibt
+        const qs = new URLSearchParams({ pageSize: "300", "mask.fieldPaths": "_", ...(pageToken ? { pageToken } : {}) });
+        const res = await fetch(`${root}/${collection}?${qs}`, { headers });
+        if (!res.ok) throw new Error(`${collection} laden fehlgeschlagen (${res.status}): ${await res.text()}`);
+        const json = await res.json();
+        for (const d of json.documents ?? []) out.set(d.name.split("/").pop(), Date.parse(d.createTime));
+        pageToken = json.nextPageToken ?? "";
+      } while (pageToken);
+      return out;
+    },
+    /** Legt ein leeres Dokument an; false, wenn es schon eins gibt. */
+    async createEmpty(collection, id) {
+      const res = await fetch(`${root}/${collection}?${new URLSearchParams({ documentId: id })}`, {
+        method: "POST",
+        headers: { ...headers, "content-type": "application/json" },
+        body: "{}",
+      });
+      if (res.status === 409) return false;
+      if (!res.ok) throw new Error(`${collection} anlegen fehlgeschlagen (${res.status}): ${await res.text()}`);
+      return true;
     },
     async get(path) {
       const res = await fetch(`${root}/${path}`, { headers });

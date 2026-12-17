@@ -114,7 +114,11 @@ function Inner({ summary }: { summary: SubjectSummary }) {
           <p className="mt-3 max-w-xl text-ink-2 max-sm:text-sm">{subject.description}</p>
           <ExamCountdown subjectId={subject.id} date={examDateFor(s.examDates[subject.id])} readiness={st.readiness} now={now} />
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <ButtonLink href={`${base}/practice?mode=smart`}>Recommended session</ButtonLink>
+            {locked ? (
+              <ButtonLink href={`${base}/c/${subject.lectures[0].id}`}>Start chapter 1</ButtonLink>
+            ) : (
+              <ButtonLink href={`${base}/practice?mode=smart`}>Recommended session</ButtonLink>
+            )}
             <Link
               href={`${base}/insights`}
               className="text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink"

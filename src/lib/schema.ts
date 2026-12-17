@@ -56,6 +56,18 @@ export const SubjectSchema = z.object({
 /** Weitere Prüfung ohne eigenes Fach in der App (content/calendar.json) – erscheint nur im Lernplan. */
 export const CalendarEntrySchema = z.object({ name: z.string().min(1), date: isoDate });
 
+/** Hochschulen mit ihren Semestern und deren Fächern (content/catalog.json). */
+export const CatalogSchema = z
+  .array(
+    z.object({
+      id,
+      name: z.string().min(1),
+      programme: z.string().default(""),
+      semesters: z.array(z.object({ id, name: z.string().min(1), subjects: z.array(id).min(1) })).min(1),
+    }),
+  )
+  .min(1);
+
 /** Fallbeschreibung mit Tabellen, auf die sich mehrere Fragen beziehen (wie in der Prüfung). */
 /** Tabelle wie in der Prüfung (Fallbeschreibung, Lösungsschritt). */
 export const TableSchema = z.object({
@@ -442,6 +454,8 @@ export type Framework = z.infer<typeof FrameworkSchema>;
 export type Formula = z.infer<typeof FormulaSchema>;
 export type Casebook = z.infer<typeof CasebookSchema>;
 export type CalendarEntry = z.infer<typeof CalendarEntrySchema>;
+export type Catalog = z.infer<typeof CatalogSchema>;
+export type Semester = Catalog[number]["semesters"][number];
 export type CalcResult = z.infer<typeof CalcResultSchema>;
 export type Basis = z.infer<typeof BasisSchema>;
 export type Step = z.infer<typeof StepSchema>;

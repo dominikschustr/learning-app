@@ -58,10 +58,24 @@ describe("Tageschallenge", () => {
   });
 
   it("bietet Rechen- und Klausuraufgaben nur an, wenn es solche Inhalte gibt", () => {
-    const none = { hasCalc: false, hasPaper: false };
+    const none = { hasCalc: false, hasPaper: false, hasChapters: true };
     const days = Array.from({ length: 60 }, (_, i) => `2027-01-${String((i % 28) + 1).padStart(2, "0")}-${i}`);
     for (const d of days) expect(dailyChallenges(d, none).map((c) => c.kind)).not.toContain("calc");
     for (const d of days) expect(dailyChallenges(d, none).map((c) => c.kind)).not.toContain("paper");
+  });
+
+  it("richtet sich nach dem, was im gewählten Semester und ohne Zugang offen ist, zählt aber weiter alles", () => {
+    const list = [
+      summary("cf", [q("q1", "l1"), q("q2", "l2", true), q("q3", "l3")], [{ id: "p1", lecture: "l2" }]),
+      summary("law", [q("w1", "l1"), q("w2", "l2")]),
+    ];
+    const all = dailyContent(list);
+    expect([all.hasCalc, all.hasPaper, all.hasChapters]).toEqual([true, true, true]);
+    const free = dailyContent(list, (_, lecture) => lecture === "l1");
+    expect([free.hasCalc, free.hasPaper, free.hasChapters]).toEqual([false, false, false]);
+    expect(free.meta).toEqual(all.meta);
+    const days = Array.from({ length: 28 }, (_, i) => `2027-01-${String(i + 1).padStart(2, "0")}`);
+    expect(new Set(days.map((d) => dailyChallenges(d, free)[1].kind))).toEqual(new Set(["new"]));
   });
 
   it("leitet den Fortschritt aus den heute bearbeiteten Fragen ab", () => {

@@ -3,11 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import { z } from "zod";
+import { checkCatalog } from "./catalog";
 import {
   CalendarEntrySchema,
   CardSchema,
   CasebookSchema,
   CaseSchema,
+  CatalogSchema,
   FormulaSchema,
   FrameworkSchema,
   PaperSchema,
@@ -18,6 +20,7 @@ import {
   paperItems,
   type CalendarEntry,
   type Casebook,
+  type Catalog,
   type Formula,
   type Framework,
   type LectureText,
@@ -191,6 +194,23 @@ export const getCalendar = cache((): CalendarEntry[] => {
   const result = z.array(CalendarEntrySchema).safeParse(readJson(file));
   if (!result.success) throw new Error(`Content: content/calendar.json\n${z.prettifyError(result.error)}`);
   return result.data;
+});
+
+/** Hochschulen und Semester (content/catalog.json), ohne Entwürfe und ohne leere Semester. */
+export const getCatalog = cache((): Catalog => {
+  const result = CatalogSchema.safeParse(readJson(path.join(process.cwd(), "content", "catalog.json")));
+  if (!result.success) throw new Error(`Content: content/catalog.json\n${z.prettifyError(result.error)}`);
+  const errors = checkCatalog(result.data, loadAllContent().map((c) => c.subject));
+  if (errors.length) throw new Error(`Content: content/catalog.json\n- ${errors.join("\n- ")}`);
+  const visible = new Set(getAllContent().map((c) => c.subject.id));
+  return result.data
+    .map((school) => ({
+      ...school,
+      semesters: school.semesters
+        .map((s) => ({ ...s, subjects: s.subjects.filter((id) => visible.has(id)) }))
+        .filter((s) => s.subjects.length > 0),
+    }))
+    .filter((school) => school.semesters.length > 0);
 });
 
 /** Fragen zum Üben, für Kapiteltests und den zufälligen Abschlusstest: ohne die nur für Probeklausuren. */

@@ -81,9 +81,15 @@ export type DailyContent = {
   meta: Record<string, { lecture: string; calc: boolean; paper: boolean }>;
   hasCalc: boolean;
   hasPaper: boolean;
+  /** genug offene Kapitel für „in drei verschiedenen Kapiteln lernen“? */
+  hasChapters: boolean;
 };
 
-export function dailyContent(summaries: SubjectSummary[]): DailyContent {
+/**
+ * open: Was die Person gerade üben kann (gewähltes Semester, Zugang). Danach richtet sich nur, welche Aufgaben zur Wahl
+ * stehen; gezählt wird Geübtes aus allen Fächern.
+ */
+export function dailyContent(summaries: SubjectSummary[], open: (subject: string, lecture: string) => boolean = () => true): DailyContent {
   const meta: DailyContent["meta"] = {};
   for (const { subject, items, paperItems } of summaries) {
     for (const i of items) meta[itemKey(subject.id, i.id)] = { lecture: `${subject.id}:${i.lecture}`, calc: i.calc, paper: false };
@@ -92,8 +98,16 @@ export function dailyContent(summaries: SubjectSummary[]): DailyContent {
       meta[key] = { lecture: meta[key]?.lecture ?? `${subject.id}:${p.lecture}`, calc: meta[key]?.calc ?? false, paper: true };
     }
   }
-  const all = Object.values(meta);
-  return { meta, hasCalc: all.some((m) => m.calc), hasPaper: all.some((m) => m.paper) };
+  const all = Object.values(meta).filter((m) => {
+    const [subject, lecture] = m.lecture.split(":");
+    return open(subject, lecture);
+  });
+  return {
+    meta,
+    hasCalc: all.some((m) => m.calc),
+    hasPaper: all.some((m) => m.paper),
+    hasChapters: new Set(all.map((m) => m.lecture)).size >= 3,
+  };
 }
 
 function hash(s: string): number {
@@ -103,10 +117,15 @@ function hash(s: string): number {
 }
 
 /** Die drei Aufgaben des Tages (Schlüssel JJJJ-MM-TT). Rechen-/Klausuraufgaben nur, wenn es welche gibt. */
-export function dailyChallenges(day: string, content: Pick<DailyContent, "hasCalc" | "hasPaper">): DailyChallenge[] {
+export function dailyChallenges(day: string, content: Pick<DailyContent, "hasCalc" | "hasPaper" | "hasChapters">): DailyChallenge[] {
   const h = hash(`daily:${day}`);
   return POOLS.map((pool, i) => {
-    const options = pool.filter((ch) => (ch.kind !== "calc" || content.hasCalc) && (ch.kind !== "paper" || content.hasPaper));
+    const options = pool.filter(
+      (ch) =>
+        (ch.kind !== "calc" || content.hasCalc) &&
+        (ch.kind !== "paper" || content.hasPaper) &&
+        (ch.kind !== "chapters" || content.hasChapters),
+    );
     return options[(h >>> (i * 7)) % options.length];
   });
 }

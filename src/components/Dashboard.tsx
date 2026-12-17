@@ -9,7 +9,8 @@ import { useFun } from "@/lib/fun";
 import { ACHIEVEMENTS, levelInfo, titleFor } from "@/lib/gamification";
 import { READINESS_TARGET, countdown, examDateFor, fmtExamDate, studyPlan, type PlanEntry } from "@/lib/plan";
 import { subjectStats } from "@/lib/progress";
-import type { CalendarEntry, SubjectSummary } from "@/lib/schema";
+import { findSemester } from "@/lib/catalog";
+import type { CalendarEntry, Catalog, Semester, SubjectSummary } from "@/lib/schema";
 import { achievementProgress, useApp, useHydrated, visibleStreak } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
 import { cn, count, dayKey, tint } from "@/lib/utils";
@@ -18,7 +19,9 @@ import { Heatmap } from "./Heatmap";
 import { DailyChallenge } from "./DailyChallenge";
 import { WeeklyChallenge } from "./WeeklyChallenge";
 import { Icon } from "./Icon";
+import { useAccessState } from "./Paywall";
 import { ReminderPrompt } from "./ReminderSettings";
+import { SemesterPicker, SemesterSwitch, useCoursePending } from "./SemesterPicker";
 import { Bar, Chip, ProgressRing, Skeleton } from "./ui";
 
 function greeting(hour: number) {
@@ -29,9 +32,13 @@ function greeting(hour: number) {
   return "Late shift";
 }
 
-export function Dashboard({ summaries, calendar }: { summaries: SubjectSummary[]; calendar: CalendarEntry[] }) {
+type Props = { summaries: SubjectSummary[]; calendar: CalendarEntry[]; catalog: Catalog };
+
+export function Dashboard(props: Props) {
   const hydrated = useHydrated();
-  if (!hydrated) {
+  const semester = findSemester(props.catalog, useApp((s) => s.course));
+  const pending = useCoursePending();
+  if (!hydrated || (!semester && pending)) {
     return (
       <div className="space-y-6">
         <Skeleton className="h-10 w-72" />
@@ -40,10 +47,14 @@ export function Dashboard({ summaries, calendar }: { summaries: SubjectSummary[]
       </div>
     );
   }
-  return <DashboardInner summaries={summaries} calendar={calendar} />;
+  if (!semester) return <SemesterPicker catalog={props.catalog} summaries={props.summaries} />;
+  return <DashboardInner {...props} semester={semester} />;
 }
 
-function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; calendar: CalendarEntry[] }) {
+function DashboardInner({ summaries: all, calendar, catalog, semester }: Props & { semester: Semester }) {
+  // Nur die Fächer des gewählten Semesters; die Tages-Challenge zählt weiter über alle
+  const summaries = all.filter((x) => semester.subjects.includes(x.subject.id));
+  const free = useAccessState() === "free";
   const s = useApp();
   const now = useNow();
   const today = s.activity[dayKey(now)] ?? 0;
@@ -154,14 +165,17 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
 
       <FocusCard href={focusKey ? planOf.get(focusKey)?.href : undefined} />
 
-      <DailyChallenge summaries={summaries} />
+      <DailyChallenge summaries={all} subjects={semester.subjects} />
 
       <WeeklyChallenge />
 
       <section>
-        <div className="mb-3 flex items-baseline justify-between gap-3 sm:mb-4">
-          <h2 className="display text-2xl">Your subjects</h2>
-          {plan.upcoming.length > 0 && <span className="text-xs text-muted">by exam date</span>}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
+          <h2 className="display text-2xl">
+            Your subjects
+            {plan.upcoming.length > 0 && <span className="ml-3 font-sans text-xs font-normal tracking-normal text-muted">by exam date</span>}
+          </h2>
+          <SemesterSwitch catalog={catalog} />
         </div>
         {external.length > 0 && (
           <ul className="mb-3 space-y-2 sm:mb-4">
@@ -179,6 +193,7 @@ function DashboardInner({ summaries, calendar }: { summaries: SubjectSummary[]; 
               entry={planOf.get(summary.subject.id)}
               done={doneOf.has(summary.subject.id)}
               focus={summary.subject.id === focusKey}
+              free={free}
             />
           ))}
         </div>
@@ -241,6 +256,7 @@ function SubjectTile({
   entry,
   done,
   focus,
+  free,
 }: {
   summary: SubjectSummary;
   st: Stats;
@@ -248,6 +264,8 @@ function SubjectTile({
   entry?: PlanEntry;
   done: boolean;
   focus: boolean;
+  /** kein voller Zugang: nur das erste Kapitel ist offen */
+  free: boolean;
 }) {
   const { subject } = summary;
   const share = entry && entry.share > 0 ? Math.round(entry.share * 100) : null;
@@ -265,6 +283,8 @@ function SubjectTile({
           <Chip className={cn(entry.days <= 7 && "border-bad/40 text-bad")}>
             <CalendarClock className="size-3" /> Exam {countdown(entry.days)}
           </Chip>
+        ) : free ? (
+          <Chip>Chapter 1 free</Chip>
         ) : (
           subject.demo && <Chip>Demo content</Chip>
         )}

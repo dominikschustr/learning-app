@@ -67,3 +67,7 @@ jobs:
       - run: node scripts/deploy-rules.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      # Konten von vor der Paywall behalten vollen Zugang (src/config.ts → PAYWALL.since)
+      - run: node scripts/grant-access.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

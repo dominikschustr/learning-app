@@ -9,6 +9,7 @@ import { announce, celebrate, useToasts } from "@/lib/toast";
 import { refreshNow, useNow } from "@/lib/useNow";
 import { cn } from "@/lib/utils";
 import { Icon } from "./Icon";
+import { useAccessState } from "./Paywall";
 import { ProgressRing } from "./ui";
 
 function claim(id: string, title: string, content: DailyContent) {
@@ -31,10 +32,15 @@ function claim(id: string, title: string, content: DailyContent) {
  * Drei Aufgaben des Tages, die gezielt wirksames Lernen belohnen, dazu ein Tagesbonus für alle drei.
  * Bewusst anders als die Wochen-Challenge (Liste mit Balken): drei Kacheln mit Fortschrittsringen und Begründung.
  */
-export function DailyChallenge({ summaries }: { summaries: SubjectSummary[] }) {
+export function DailyChallenge({ summaries, subjects }: { summaries: SubjectSummary[]; subjects: string[] }) {
   const now = useNow();
   const s = useApp();
-  const content = useMemo(() => dailyContent(summaries), [summaries]);
+  const free = useAccessState() === "free";
+  // Zur Wahl stehen nur Aufgaben, die im gewählten Semester und mit dem eigenen Zugang zu schaffen sind
+  const content = useMemo(() => {
+    const first = new Map(summaries.map((x) => [x.subject.id, x.subject.lectures[0].id]));
+    return dailyContent(summaries, (subject, lecture) => subjects.includes(subject) && (!free || first.get(subject) === lecture));
+  }, [summaries, subjects, free]);
   if (!now) return null;
   const d = dailyState(s, content, s.daily, now);
   const hours = Math.max(1, Math.ceil((d.endsAt - now) / 3_600_000));

@@ -64,6 +64,13 @@ export async function loadAccess(): Promise<void> {
 /** Übungsmodi, die sich an das Kapitel im Link halten („smart“, „due“ usw. ebenso; „pick“ wählt Fragen frei aus). */
 const FREE_MODES = new Set(["lecture", "new", "wrong", "marked", "others", "checkup", "mc", "quiz", "tutorial", "papers"]);
 
+/** Führt dieser Link innerhalb eines Fachs ohne Zugang zur Paywall? href wie in der App, ohne Basispfad. */
+export function isLockedHref(href: string, firstLecture: string): boolean {
+  const url = new URL(href, "https://app.invalid");
+  const path = url.pathname.split("/").filter(Boolean).slice(2);
+  return !isFreePage(path, url.searchParams, firstLecture, (id) => id !== "");
+}
+
 /**
  * Ist eine Seite eines Fachs ohne Zugang offen? Frei sind die Fachübersicht und alles, was sich nur auf das erste
  * Kapitel bezieht. path = Teile hinter /s/<fach>, z. B. ["c", "l1"]. hasRecord: gibt es diese geschriebene Klausur schon?

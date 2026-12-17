@@ -13,7 +13,8 @@ content/subjects/<id>/
 
 ## Neues Fach in 5 Schritten
 
-1. **Anlegen:** `npm run new-subject -- corporate-finance "Corporate Finance" CF`
+1. **Anlegen:** `npm run new-subject -- corporate-finance "Corporate Finance" CF` und die ID in
+   `content/catalog.json` beim passenden Semester eintragen (sonst schlägt der Build fehl)
    (id nur `a-z`, `0-9`, `-`; Kürzel höchstens 4 Zeichen). Das Fach startet als **Entwurf**
    (`"draft": true`): Es wird geprüft, erscheint aber noch nicht in der App.
 2. **Dokumente ablegen:** Vorlesungsdokumente nach `sources/`. Am einfachsten beginnt der Dateiname mit
