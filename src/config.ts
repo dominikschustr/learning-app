@@ -30,4 +30,4 @@ export const PUSH = {
  * Kaufen kann man noch nicht. Und solange Repo und statische Seite öffentlich sind, sperrt das nur die Oberfläche, nicht
  * die Inhalte selbst (README → „Zugang (Paywall)“).
  */
-export const PAYWALL: { enabled: boolean; since: string } = { enabled: true, since: "2026-12-18T00:00:00Z" };
+export const PAYWALL: { enabled: boolean; since: string } = { enabled: true, since: "2026-12-19T13:10:00Z" };

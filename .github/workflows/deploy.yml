@@ -40,7 +40,8 @@ jobs:
           path: out
 
   deploy:
-    needs: build
+    # erst nach den Regeln und dem Eintragen der bestehenden Konten, sonst sehen sie kurz die Paywall
+    needs: [build, rules]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
