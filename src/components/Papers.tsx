@@ -206,7 +206,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
       <p className="mt-3 text-muted">
         {view === "tasks"
           ? "Every question from the mock exams on its own: which topic it covers, whether you’ve already worked on it, and targeted practice."
-          : `${papers.length} complete exams with points. Feedback and solutions come after you submit.`}
+          : `${papers.length} complete ${papers.length === 1 ? "exam" : "exams"} with points. Feedback and solutions come after you submit.`}
       </p>
 
       <div role="tablist" className="mt-6 flex rounded-lg border border-line bg-surface p-1 sm:inline-flex">
