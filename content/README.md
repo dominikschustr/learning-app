@@ -135,9 +135,10 @@ True/False und Multiple Choice ganz oder gar nicht, Kurzantworten anteilig nach 
 }]
 ```
 
-**Titel** (für alle Fächer gleich, ein Test prüft es): Echte Klausuren heißen nach dem Jahr, `2024 mock exam` oder
-`2024/25 mock exam`, Varianten mit Zusatz: `2025 mock exam (midterm)`, `… (resit)`. Selbst erstellte heißen fortlaufend
-`Concept mock exam 1`, `2`, `3`. Die Reihenfolge in der App ergibt sich aus dem Titel (neueste zuerst, dann die eigenen).
+**Titel** (für alle Fächer gleich, ein Test prüft es): Echte Klausuren heißen nach dem Jahr, `2024 exam` oder
+`2024/25 exam`, Varianten mit Zusatz: `2025 exam (midterm)`, `… (resit)`. Offizielle Probeklausuren des Kurses (Mock,
+Practice oder Sample Exam der Lehrenden) heißen `2025/26 mock exam`, ebenfalls mit Zusatz, wo nötig. Selbst erstellte
+heißen fortlaufend `Concept mock exam 1`, `2`, `3`. Die Reihenfolge in der App ergibt sich aus dem Titel (neueste zuerst, dann die eigenen).
 
 Aufgaben mit mehreren Fragen werden a), b), … nummeriert, Aussagen ohne Aufgabentitel 1), 2), ….
 

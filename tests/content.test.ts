@@ -4,11 +4,11 @@ import { buildQueue } from "@/lib/queue";
 import { tableRun } from "@/lib/tables";
 
 describe("Content", () => {
-  it("Probeklausuren heißen überall gleich: „<Jahr> mock exam“ oder „Concept mock exam <Nr.>“", () => {
+  it("Klausuren heißen überall gleich: „<Jahr> exam“, offizielle Probeklausuren „<Jahr> mock exam“, eigene „Concept mock exam <Nr.>“", () => {
     for (const { subject, papers } of loadAllContent()) {
       const past = papers.filter((p) => p.origin.kind === "altklausur").map((p) => p.title);
       const own = papers.filter((p) => p.origin.kind === "neu").map((p) => p.title);
-      for (const t of past) expect(t, subject.id).toMatch(/^20\d{2}(\/\d{2})? mock exam( \([^)]+\))?$/);
+      for (const t of past) expect(t, subject.id).toMatch(/^20\d{2}(\/\d{2})? (mock )?exam( \([^)]+\))?$/);
       expect(own, subject.id).toEqual(own.map((_, i) => `Concept mock exam ${i + 1}`));
       expect(new Set(past).size, subject.id).toBe(past.length);
       // erst die echten, die jüngsten oben, danach die selbst erstellten
