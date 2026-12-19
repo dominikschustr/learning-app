@@ -165,9 +165,11 @@ function DashboardInner({ summaries: all, calendar, catalog, semester }: Props &
 
       <FocusCard href={focusKey ? planOf.get(focusKey)?.href : undefined} />
 
-      <DailyChallenge summaries={all} subjects={semester.subjects} />
-
-      <WeeklyChallenge />
+      {/* Tages- und Wochen-Challenge nebeneinander statt zwei voller Blöcke übereinander */}
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-4">
+        <DailyChallenge summaries={all} subjects={semester.subjects} />
+        <WeeklyChallenge />
+      </div>
 
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 sm:mb-4">

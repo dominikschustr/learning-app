@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, CheckCircle2, ChevronDown, Clock, FileText, Flag, Gauge, History, Info, LayoutList, Play, Table2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, FileText, Flag, Gauge, History, Info, LayoutList, Play, Table2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -105,17 +105,8 @@ function ReadinessRow({ r, paper, subjectId }: { r: Readiness; paper: Paper; sub
       </Link>
     </p>
   );
-  if (!r.level) {
-    return (
-      <div className="mt-4 flex items-start gap-2 text-sm text-muted">
-        <Gauge className="mt-0.5 size-4 shrink-0" />
-        <div>
-          Estimate: none yet. Work on a few questions or take the exam.
-          {pending}
-        </div>
-      </div>
-    );
-  }
+  // Noch keine Einschätzung: keine Zeile (stünde sonst gleichlautend unter jeder Klausur)
+  if (!r.level) return pending ? <div className="mt-3">{pending}</div> : null;
   const tone = TONE[r.level.tone];
   const gapTitle = r.gap ? paper.parts[r.gap.part].title.split(/\s[–:-]\s/)[0] : "";
   const notes = [
@@ -291,36 +282,15 @@ export function PaperList({ content }: { content: SubjectContent }) {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="text-lg font-semibold leading-snug">{p.title}</h2>
-                  {p.origin.exam && (
-                    <p className="mt-1 text-sm font-medium text-ink-2">Based on: {p.origin.exam}</p>
-                  )}
-                  {p.subtitle && <p className="mt-1 text-sm text-muted">{p.subtitle}</p>}
+                  <p className="mt-0.5 text-sm text-muted">
+                    {p.minutes} min · {fmtPoints(max)} points · {ids.length} {ids.length === 1 ? "question" : "questions"}
+                    {done.length > 0 && ` · taken ${done.length}×`}
+                  </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <OriginChip paper={p} />
                   {done.length > 0 && <Chip>Best score {fmtPoints(toGrade(best))} / {GRADE_MAX} pts · {pct(best)}</Chip>}
                 </div>
-              </div>
-              <div className="mt-4 grid gap-1.5 text-sm">
-                {parts.map((x, pi) => (
-                  // Handy: Titel in eigener Zeile, darunter Punkte (dürfen umbrechen) und Fragenzahl – 20 Punkte passen nicht neben den Titel
-                  <div key={x.title} className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-ink-2 sm:flex-nowrap">
-                    <span className="min-w-0 basis-full truncate sm:basis-auto">{x.title}</span>
-                    <span className="flex min-w-0 flex-wrap gap-1 sm:ml-auto sm:shrink-0 sm:flex-nowrap" aria-hidden>
-                      {partRows(pi).map((q) => (
-                        <span
-                          key={q.id}
-                          title={`${q.topic || q.id}: ${STATUS[st(q)].label}`}
-                          className="size-2 rounded-full"
-                          style={{ background: STATUS[st(q)].color }}
-                        />
-                      ))}
-                    </span>
-                    <span className="ml-auto shrink-0 tabular-nums text-muted sm:ml-0">
-                      {x.count} {x.count === 1 ? "question" : "questions"} · {fmtPoints(x.points)} pts
-                    </span>
-                  </div>
-                ))}
               </div>
               <ReadinessRow r={readiness} paper={p} subjectId={subject.id} />
               {/* Aufgaben der Klausur: Stand, Auswahl, einzeln üben */}
@@ -333,7 +303,7 @@ export function PaperList({ content }: { content: SubjectContent }) {
                 >
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline gap-x-2 text-sm">
-                      <span className="font-semibold">Questions</span>
+                      <span className="font-semibold">Details and questions</span>
                       <span className="text-muted">
                         <span className={cn(doneQs > 0 && "font-semibold text-ink-2")}>
                           {doneQs}/{ids.length} done
@@ -355,7 +325,32 @@ export function PaperList({ content }: { content: SubjectContent }) {
                 </button>
                 {open && (
                   <div className="border-t border-line">
-                    <div className="flex items-center justify-between gap-3 px-3 py-2 text-xs text-muted sm:px-4">
+                    <div className="space-y-3 px-3 py-3 sm:px-4">
+                      {p.origin.exam && <p className="text-sm font-medium text-ink-2">Based on: {p.origin.exam}</p>}
+                      {p.subtitle && <p className="text-sm text-muted">{p.subtitle}</p>}
+                      <div className="grid gap-1.5 text-sm">
+                {parts.map((x, pi) => (
+                  // Handy: Titel in eigener Zeile, darunter Punkte (dürfen umbrechen) und Fragenzahl – 20 Punkte passen nicht neben den Titel
+                  <div key={x.title} className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-ink-2 sm:flex-nowrap">
+                    <span className="min-w-0 basis-full truncate sm:basis-auto">{x.title}</span>
+                    <span className="flex min-w-0 flex-wrap gap-1 sm:ml-auto sm:shrink-0 sm:flex-nowrap" aria-hidden>
+                      {partRows(pi).map((q) => (
+                        <span
+                          key={q.id}
+                          title={`${q.topic || q.id}: ${STATUS[st(q)].label}`}
+                          className="size-2 rounded-full"
+                          style={{ background: STATUS[st(q)].color }}
+                        />
+                      ))}
+                    </span>
+                    <span className="ml-auto shrink-0 tabular-nums text-muted sm:ml-0">
+                      {x.count} {x.count === 1 ? "question" : "questions"} · {fmtPoints(x.points)} pts
+                    </span>
+                  </div>
+                ))}
+              </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 border-t border-line px-3 py-2 text-xs text-muted sm:px-4">
                       <span>Tap questions to select them, or start one directly with ▶.</span>
                       <button
                         type="button"
@@ -384,10 +379,6 @@ export function PaperList({ content }: { content: SubjectContent }) {
                 <Button onClick={() => startExam(createPaperExam(subject.id, p, Date.now(), content.questions))}>
                   <Play className="size-4" /> {done.length ? "Take it again" : "Start exam"}
                 </Button>
-                <span className="inline-flex items-center gap-1.5 text-sm text-muted">
-                  <Clock className="size-4" /> {p.minutes} min · {fmtPoints(max)} points
-                  {done.length > 0 && ` · taken ${done.length}×`}
-                </span>
               </div>
               <OriginalDownloads subject={subject} paper={p} />
             </div>

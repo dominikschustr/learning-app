@@ -36,14 +36,20 @@ npm run dev
 
 ## Gestaltung
 
-Weißes Papier, Tinte, Kugelschreiber-Blau (`--accent`) und ein Textmarker (`--mark`); alles in
-[`src/app/globals.css`](src/app/globals.css). Regeln: eine Schrift (Hanken Grotesk, weil dort Dezimalzahlen in Tabellen
-sauber stehen), Trennlinien statt Schatten, Rundung 6–8 px, Symbole ohne farbige Kästchen, keine Verläufe. Der Textmarker
-hebt je Seite höchstens eine Stelle hervor und gehört sonst nur der Fokus-Stunde. Fachfarben für Symbole und Balken immer
-über `tint()`, damit sie im Dunkelmodus lesbar bleiben.
+Name und Logo sind Mockbird, Schrift und Farben kommen aus dem früheren Lernwerk-Design (Dezember 2026 auf Wunsch
+zurückgeholt, weil es übersichtlicher war): warmes Papier (`--bg`), weiße Karten mit weichem Schatten und 16 px Rundung
+(`.card`), Blau (`--accent`) als einziger Akzent, eine Schrift (Inter, Ziffern mit `tabular-nums`); alles in
+[`src/app/globals.css`](src/app/globals.css). Keine Verläufe, Symbole ohne farbige Kästchen. Ein hervorgehobenes Wort
+in einer Überschrift (`.marker`) steht in Blau; `--mark` (Fokus-Stunde, Wochensieger) ist dasselbe Blau. Fachfarben für
+Symbole und Balken immer über `tint()`, damit sie im Dunkelmodus lesbar bleiben.
 
-Aufbau der Startseite (so gewollt, nicht umbauen): Tagesziel, Streak und Level nebeneinander, dann Fokus-Stunde,
-Tages-Challenge (drei Kacheln), Wochen-Challenge, Fächer als Kacheln, zuletzt Aktivität und Achievements nebeneinander.
+Weniger ist mehr: Was zusammengehört, steht in einer Karte. Erklärtexte, die man einmal gelesen hat (Berechnung des
+Stands, Beschreibung einer Klausur), stehen aufgeklappt oder als Tooltip statt dauerhaft auf der Seite. Dieselbe Zahl
+erscheint auf einer Seite nur einmal.
+
+Aufbau der Startseite (so gewollt, nicht umbauen): Tagesziel, Streak und Level nebeneinander, dann Fokus-Stunde als
+schmale Zeile, Tages- und Wochen-Challenge nebeneinander (gleicher Aufbau), Fächer als Kacheln, zuletzt Aktivität und
+Achievements nebeneinander.
 
 ## Sprache
 

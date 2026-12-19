@@ -124,15 +124,12 @@ export function FocusCard({ href }: { href?: string }) {
   }
 
   return (
-    <section className="card p-5 sm:p-6">
-      <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-        <Zap className="size-7 shrink-0 max-sm:hidden" strokeWidth={1.75} />
+    <section className="card p-4 sm:px-6">
+      <div className="flex flex-wrap items-center gap-4">
+        <Zap className="size-5 shrink-0 text-accent max-sm:hidden" />
         <div className="min-w-[12rem] flex-1">
-          <p className="eyebrow">Focus Hour · once a week</p>
-          <h2 className="display mt-0.5 text-xl sm:text-2xl">60 minutes of double XP</h2>
-          <p className="mt-1 text-sm text-muted max-sm:hidden">
-            Questions, cards, blitz rounds and tests count double, in the weekly league too.
-          </p>
+          <h2 className="font-semibold">Focus Hour: 60 minutes of double XP</h2>
+          <p className="text-sm text-muted">Once a week. Everything you study counts double, in the weekly league too.</p>
         </div>
         {!confirm && (
           <Button onClick={() => setConfirm(true)} variant="mark" className="w-full sm:w-auto">

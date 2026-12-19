@@ -93,79 +93,70 @@ export function SolutionSteps({ steps, pitfalls = [] }: { steps: Step[]; pitfall
   );
 }
 
-/** Art der Quelle: Symbol, Bezeichnung und Farbe (Folien blau, Altklausur orange, Übung violett, Quiz grün, Theorievideo rot, eigene Aufgabe rosa). */
+/** Art der Quelle: Symbol und Bezeichnung. */
 const BASIS_KIND = {
   slides: {
     Icon: Presentation,
     label: "Slides",
-    tag: "bg-sky-100 text-sky-900 dark:bg-sky-400/15 dark:text-sky-200",
   },
   exam: {
     Icon: ScrollText,
     label: "Past exam",
-    tag: "bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200",
   },
   case: {
     Icon: BookOpenCheck,
     label: "Exercise",
-    tag: "bg-violet-100 text-violet-900 dark:bg-violet-400/15 dark:text-violet-200",
   },
   quiz: {
     Icon: ListChecks,
     label: "Quiz",
-    tag: "bg-emerald-100 text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200",
   },
   video: {
     Icon: MonitorPlay,
     label: "Theory video",
-    tag: "bg-red-100 text-red-900 dark:bg-red-400/15 dark:text-red-200",
   },
   own: {
     Icon: PenLine,
     label: "Custom question",
-    tag: "bg-pink-100 text-pink-900 dark:bg-pink-400/15 dark:text-pink-200",
   },
 } as const;
 /** Niveau gemessen an den Unterlagen: Wissensfrage wie im Folien-Quiz, Einzelfrage wie in der Klausur, ganzer Klausurteil */
 const LEVEL = { 1: "Slide quiz level", 2: "Exam question level", 3: "Main exam task level" } as const;
 
-/** „Orientiert an“: Altklausur, Folien oder Übungsfall, dazu das Niveau der Aufgabe. */
+/**
+ * „Orientiert an“: Altklausur, Folien oder Übungsfall, dazu das Niveau der Aufgabe – als ruhige Zeile neben der
+ * Fragenart, ohne farbige Etiketten (die Frage selbst soll das Auffälligste sein).
+ */
 export function BasisLine({ basis, difficulty }: { basis: Basis[]; difficulty?: number }) {
-  if (!basis.length) return null;
+  if (!basis.length && difficulty === undefined) return null;
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-      <span>Based on</span>
+    <>
       {basis.map((b, i) => {
         const k = BASIS_KIND[b.kind];
-        // „Folien L3“ → Etikett „Folien“ + „L3“; Quelle gleich Etikett („Eigene Aufgabe“) → nur die Angabe; sonst Quelle vollständig
+        // „Folien L3“ → „Folien“ + „L3“; Quelle gleich Bezeichnung („Eigene Aufgabe“) → nur die Angabe; sonst Quelle vollständig
         const rest =
           b.source === k.label ? "" : b.source.startsWith(`${k.label} `) ? b.source.slice(k.label.length + 1) : b.source;
         return (
-          <span
-            key={i}
-            className="inline-flex max-w-full items-center gap-1.5 rounded border border-line py-0.5 pr-2 pl-0.5 text-ink-2"
-          >
-            <span className={cn("inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 font-semibold", k.tag)}>
-              <k.Icon className="size-3 shrink-0" />
-              {k.label}
-            </span>
+          <span key={i} className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs text-muted">
+            <k.Icon className="size-3.5 shrink-0" />
             <span className="min-w-0">
-              {rest && <span className="font-medium">{rest}</span>}
-              {b.ref && <span className={rest ? "opacity-75" : ""}>{rest ? ` · ${b.ref}` : b.ref}</span>}
+              <span className="font-medium text-ink-2">{k.label}</span>
+              {rest && ` · ${rest}`}
+              {b.ref && ` · ${b.ref}`}
             </span>
           </span>
         );
       })}
       {difficulty !== undefined && (
-        <span className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-0.5">
+        <span className="inline-flex items-center gap-1.5 text-xs text-muted" title={LEVEL[difficulty as 1 | 2 | 3]}>
           <span className="flex gap-0.5" aria-hidden>
             {[1, 2, 3].map((d) => (
-              <span key={d} className={cn("size-1.5 rounded-full", d <= difficulty ? "bg-accent" : "bg-line")} />
+              <span key={d} className={cn("size-1.5 rounded-full", d <= difficulty ? "bg-accent" : "bg-line-strong")} />
             ))}
           </span>
           {LEVEL[difficulty as 1 | 2 | 3]}
         </span>
       )}
-    </div>
+    </>
   );
 }

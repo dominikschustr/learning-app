@@ -92,12 +92,13 @@ export function QuestionMeta({
 }) {
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Fragenart, Grundlage und Niveau in einer Zeile */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className="eyebrow">{label ?? { mc: "Multiple Choice", tf: "True / False", short: "Short answer" }[kind]}</span>
         {q?.extra && <ExtraBadge q={q} />}
         {extra}
+        {q && <BasisLine basis={q.basis} difficulty={q.difficulty} />}
       </div>
-      {q && <BasisLine basis={q.basis} difficulty={q.difficulty} />}
       {q?.instruction && (
         <p className="mt-4 whitespace-pre-line text-base font-bold leading-snug sm:mt-5 sm:text-lg">{q.instruction}</p>
       )}

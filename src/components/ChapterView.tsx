@@ -16,7 +16,7 @@ import { taskSetHref } from "@/lib/tasksets";
 import { cn, itemKey, pct, tint } from "@/lib/utils";
 import { PaperChoice, type PaperChoiceTarget } from "./PaperChoice";
 import { useAccessState } from "./Paywall";
-import { Bar, ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
+import { ButtonLink, Chip, LinkRow, ProgressRing, Skeleton } from "./ui";
 
 export function ChapterView({ summary, chapterId }: { summary: SubjectSummary; chapterId: string }) {
   const hydrated = useHydrated();
@@ -251,11 +251,11 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
                     a.onClick?.();
                   })
                 }
+                title={a.note}
                 className="card group flex h-full flex-col p-3 sm:p-5"
               >
                 <a.icon className="size-6" strokeWidth={1.75} style={{ color: tint(subject.color) }} />
-                <span className="mt-2 font-semibold sm:mt-4 sm:text-lg">{a.title}</span>
-                {a.note && <span className="mt-0.5 text-xs leading-snug text-muted">{a.note}</span>}
+                <span className="mt-2 font-semibold leading-snug sm:mt-4 sm:text-lg">{a.title}</span>
                 <span className="mt-auto flex items-center justify-between pt-1 text-xs text-muted sm:pt-3">
                   {a.meta}
                   {locked(a.href) ? (
@@ -272,51 +272,32 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
         <PaperChoice subjectId={subject.id} target={paperChoice} color={subject.color} onClose={() => setPaperChoice(null)} />
       </section>
 
-      <section className="card grid grid-cols-[auto_1fr] items-center gap-4 p-4 sm:gap-6 sm:p-8">
-        <div className="flex justify-center">
-          <LevelBadge ch={ch} color={tint(subject.color)} size={mobile ? 72 : 120} />
-        </div>
-        <div className="flex flex-col justify-center">
-          <p className="eyebrow">Chapter level {ch.level.level} / 5</p>
-          <h2 className="display mt-1 text-2xl sm:text-3xl">{ch.level.name}</h2>
-          <p className="mt-2 text-sm text-ink-2">{ch.level.hint}</p>
-
-          <div className="mt-5 flex gap-1.5 max-sm:hidden">
-            {LEVEL_NAMES.slice(1).map((name, i) => {
-              const lvl = i + 1;
-              const reached = ch.level.level >= lvl;
-              return (
-                <div key={name} className="flex-1">
-                  <div
-                    className="h-1.5 rounded-full"
-                    style={{ background: reached ? (lvl === 5 ? "var(--good)" : subject.color) : "var(--line)" }}
-                  />
-                  <p className={cn("mt-1.5 hidden text-[11px] sm:block", reached ? "font-semibold text-ink" : "text-muted")}>
-                    {name}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-3 grid max-w-md gap-2 text-sm sm:mt-5">
-            <div className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 sm:grid-cols-[6.5rem_1fr_2.5rem] sm:gap-3">
-              <span className="text-ink-2">questions</span>
-              <Bar value={ch.mastery} color={tint(subject.color)} />
-              <span className="text-right tabular-nums text-muted">{Math.round(ch.mastery * 100)}</span>
-            </div>
-            <div className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 sm:grid-cols-[6.5rem_1fr_2.5rem] sm:gap-3">
-              <span className="text-ink-2">flashcards</span>
-              <Bar value={ch.cardMastery} color={tint(subject.color)} />
-              <span className="text-right tabular-nums text-muted">{Math.round(ch.cardMastery * 100)}</span>
+      {/* Ein Block für den Stand: Level des Kapitels, darunter Fragen und Karten nach Bearbeitungsstand */}
+      <section className="card p-4 sm:p-6">
+        <div className="flex items-center gap-4 sm:gap-6">
+          <LevelBadge ch={ch} color={tint(subject.color)} size={mobile ? 64 : 88} />
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow">Chapter level {ch.level.level} / 5</p>
+            <h2 className="display mt-0.5 text-2xl">{ch.level.name}</h2>
+            <p className="mt-1 text-sm text-ink-2">{ch.level.hint}</p>
+            <div className="mt-3 flex gap-1.5 max-sm:hidden">
+              {LEVEL_NAMES.slice(1).map((name, i) => {
+                const lvl = i + 1;
+                const reached = ch.level.level >= lvl;
+                return (
+                  <div key={name} className="flex-1">
+                    <div
+                      className="h-1.5 rounded-full"
+                      style={{ background: reached ? (lvl === 5 ? "var(--good)" : subject.color) : "var(--line)" }}
+                    />
+                    <p className={cn("mt-1.5 text-[11px]", reached ? "font-semibold text-ink" : "text-muted")}>{name}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
-      </section>
-
-      <section>
-        <h2 className="display mb-3 text-xl sm:text-2xl">Where you stand</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid gap-5 border-t border-line pt-5 sm:grid-cols-2 sm:gap-8">
           <StatusCard
             title="Practice questions"
             states={summary.items.filter((i) => i.lecture === chapterId).map((i) => s.items[itemKey(subject.id, i.id)])}
@@ -442,15 +423,15 @@ function StatusCard({
   const n = (k: number) => `${k} ${k === 1 ? noun[0] : noun[1]}`;
 
   return (
-    <div className="card flex flex-col p-4 sm:p-5">
+    <div className="flex flex-col">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="font-semibold sm:text-lg">{title}</h3>
+        <h3 className="font-semibold">{title}</h3>
         <span className="text-sm tabular-nums text-muted">
           {seen} / {total} seen
         </span>
       </div>
 
-      <div className="mt-3 flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+      <div className="mt-2.5 flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
         {STATUS_ORDER.map((k) =>
           counts[k] ? (
             <div
@@ -462,17 +443,16 @@ function StatusCard({
         )}
       </div>
 
-      <ul className="mt-4 grid gap-x-4 gap-y-2 text-sm max-sm:hidden lg:grid-cols-2">
+      <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         {STATUS_ORDER.map((k) => (
-          <li key={k} className="flex items-center gap-2">
-            <span className="size-2.5 shrink-0 rounded-full" style={{ background: colors[k] }} />
-            <span className="min-w-0 flex-1 truncate text-ink-2">{labels[k]}</span>
-            <span className="font-semibold tabular-nums">{counts[k]}</span>
+          <li key={k} className="flex items-center gap-1.5">
+            <span className="size-2 shrink-0 rounded-full" style={{ background: colors[k] }} />
+            {labels[k]} <span className="font-semibold tabular-nums text-ink-2">{counts[k]}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-auto flex flex-wrap gap-2 pt-3 sm:pt-4">
+      <div className="mt-auto flex flex-wrap gap-2 pt-3">
         {counts.new > 0 && (
           <ButtonLink variant="secondary" href={newHref}>
             New only · {n(counts.new)}

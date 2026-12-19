@@ -127,7 +127,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
             </Link>
           </div>
         </div>
-        <div className="border-t border-ink pt-3 lg:self-end">
+        <div className="card p-5 lg:self-end">
           <p className="flex items-baseline justify-between gap-3">
             <span className="font-semibold">Where you stand</span>
             <span className="text-sm text-muted">{readinessLabel(st.readiness)}</span>
@@ -249,9 +249,15 @@ function StandBreakdown({ st, color }: { st: SubjectStats; color: string }) {
         ))}
       </div>
       {st.paperWeight > 0 && (
-        <p className="mt-2 text-xs text-muted">
-          Overall = {Math.round((1 - st.paperWeight) * 100)}% practice questions + {Math.round(st.paperWeight * 100)}% mock exams (past exams count double). Flashcards don’t count.
-        </p>
+        <details className="mt-3 text-xs text-muted">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1 font-medium hover:text-ink">
+            <Info className="size-3.5" /> How is this calculated?
+          </summary>
+          <p className="mt-1.5">
+            {Math.round((1 - st.paperWeight) * 100)}% practice questions + {Math.round(st.paperWeight * 100)}% mock exams (past exams count double).
+            Flashcards don’t count.
+          </p>
+        </details>
       )}
     </div>
   );
@@ -264,13 +270,13 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
   const mobile = useMobile();
   const base = `/s/${subject.id}`;
   return (
-    <ol className="divide-y divide-line border-b border-line">
+    <ol className="card divide-y divide-line px-2 sm:px-3">
       {st.lectures.map((l, i) => {
         const [code, ...rest] = l.title.split(" · ");
         const paperQs = summary.paperItems.filter((p) => p.lecture === l.id);
         const paperDone = paperQs.filter((p) => items[itemKey(subject.id, p.id)]).length;
+        // Das Level zeigt schon das Abzeichen links
         const facts = [
-          `Level ${l.level.level} · ${l.level.name}`,
           `${l.seen}/${l.total} questions`,
           paperQs.length > 0 && `${paperDone}/${paperQs.length} exam questions`,
           l.testBest > 0 && `Test ${pct(l.testBest)}`,
@@ -279,7 +285,7 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
           <li key={l.id}>
             <Link
               href={`${base}/c/${l.id}`}
-              className="group -mx-3 flex items-center gap-3 rounded-md px-3 py-3.5 transition-colors hover:bg-surface-2 sm:gap-5"
+              className="group flex items-center gap-3 rounded-lg px-2 py-3.5 transition-colors hover:bg-surface-2 sm:gap-5 sm:px-3"
             >
               <LevelBadge ch={l} color={tint(subject.color)} size={mobile ? 40 : 46} />
               <span className="min-w-0 flex-1">
