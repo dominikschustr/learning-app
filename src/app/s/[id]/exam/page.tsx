@@ -4,7 +4,7 @@ import { Exam } from "@/components/Exam";
 import { Skeleton } from "@/components/ui";
 import { getAllContent, getSubjectContent } from "@/lib/content";
 
-export const metadata = { title: "Mock exam" };
+export const metadata = { title: "Exam" };
 
 export function generateStaticParams() {
   return getAllContent().map((c) => ({ id: c.subject.id }));

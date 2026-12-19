@@ -192,11 +192,11 @@ export function PaperList({ content }: { content: SubjectContent }) {
       <Link href={`/s/${subject.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink">
         <ArrowLeft className="size-4" /> {subject.name}
       </Link>
-      <p className="eyebrow mt-8">Mock exams · {subject.examFormat.name}</p>
+      <p className="eyebrow mt-8">Exams · {subject.examFormat.name}</p>
       <h1 className="display text-4xl sm:text-5xl mt-2">Take an exam</h1>
       <p className="mt-3 text-muted">
         {view === "tasks"
-          ? "Every question from the mock exams on its own: which topic it covers, whether you’ve already worked on it, and targeted practice."
+          ? "Every question from the exams on its own: which topic it covers, whether you’ve already worked on it, and targeted practice."
           : `${papers.length} complete ${papers.length === 1 ? "exam" : "exams"} with points. Feedback and solutions come after you submit.`}
       </p>
 

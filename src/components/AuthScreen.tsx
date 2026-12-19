@@ -208,7 +208,7 @@ function Pitch() {
           Take the exam <span className="marker">before</span> it counts.
         </h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-2">
-          Mock exams in the format of your real one, with a worked solution for every question. Whatever you get wrong comes back.
+          Past exams and mock exams in the format of your real one, with a worked solution for every question. Whatever you get wrong comes back.
         </p>
       </div>
       <div className="max-w-xl rounded-lg border border-line-strong bg-surface p-6">

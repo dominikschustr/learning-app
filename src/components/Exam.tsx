@@ -655,7 +655,7 @@ function Result({ content, record }: { content: SubjectContent; record: ExamReco
         <div className="mt-6 flex flex-wrap gap-2">
           <ButtonLink href={`${base}/practice?mode=weak`}>Train weak spots</ButtonLink>
           <ButtonLink variant="secondary" href={`${base}/exam`}>
-            {paper ? "Another mock exam" : "New final test"}
+            {paper ? "Another exam" : "New final test"}
           </ButtonLink>
         </div>
       </section>

@@ -55,7 +55,7 @@ export function ExtraBadge({ q, className }: { q: Pick<Question, "original" | "b
   const source = q.basis[0]?.source;
   return q.original ? (
     <span
-      title={`Original question${source ? ` from “${source}”` : " from an exam"} that isn’t part of any mock exam in the app`}
+      title={`Original question${source ? ` from “${source}”` : " from an exam"} that isn’t part of any exam in the app`}
       className={cn(
         "inline-flex shrink-0 items-center gap-1 rounded bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white dark:bg-amber-400 dark:text-amber-950",
         className,
@@ -66,7 +66,7 @@ export function ExtraBadge({ q, className }: { q: Pick<Question, "original" | "b
     </span>
   ) : (
     <span
-      title="Written for this app in exam style, not part of any mock exam"
+      title="Written for this app in exam style, not part of any exam"
       className={cn(
         "inline-flex shrink-0 items-center gap-1 rounded bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-indigo-950",
         className,

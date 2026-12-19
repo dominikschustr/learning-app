@@ -56,7 +56,7 @@ const EMPTY: Partial<Record<PracticeMode, [string, string]>> = {
   mc: ["No multiple-choice questions", "There is no multiple-choice set for this selection."],
   quiz: ["No quiz", "There is no quiz for this selection."],
   tutorial: ["No problem set questions", "There are no problem set questions for this selection."],
-  papers: ["No exam questions", "The mock exams have no questions on this chapter."],
+  papers: ["No exam questions", "The exams have no questions on this chapter."],
 };
 
 const MODES: PracticeMode[] = ["smart", "due", "weak", "lecture", "marked", "new", "wrong", "checkup", "mc", "quiz", "tutorial", "papers", "others", "pick"];

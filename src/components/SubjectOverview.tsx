@@ -162,7 +162,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
           href={active.lecture ? `${base}/exam?chapter=${active.lecture}` : `${base}/exam`}
           className="flex items-center gap-3 rounded-2xl border border-accent/30 bg-surface p-4 text-sm font-semibold text-accent"
         >
-          <Play className="size-4" /> Resume your {active.paper ? "mock exam" : active.lecture ? "chapter test" : "final test"}
+          <Play className="size-4" /> Resume your {active.paper ? "exam" : active.lecture ? "chapter test" : "final test"}
           <ArrowRight className="ml-auto size-4" />
         </Link>
       )}
@@ -229,7 +229,7 @@ function StandBreakdown({ st, color }: { st: SubjectStats; color: string }) {
     ...(st.paperWeight
       ? [
           {
-            label: "Mock exams",
+            label: "Exams",
             value: st.paperProgress,
             right: `${st.papersDone}/${st.papers.length}`,
             hint: "Share of questions worked on, as a full exam or one by one. Past exams count double",
@@ -254,7 +254,7 @@ function StandBreakdown({ st, color }: { st: SubjectStats; color: string }) {
             <Info className="size-3.5" /> How is this calculated?
           </summary>
           <p className="mt-1.5">
-            {Math.round((1 - st.paperWeight) * 100)}% practice questions + {Math.round(st.paperWeight * 100)}% mock exams (past exams count double).
+            {Math.round((1 - st.paperWeight) * 100)}% practice questions + {Math.round(st.paperWeight * 100)}% exams (past exams count double).
             Flashcards don’t count.
           </p>
         </details>
@@ -341,7 +341,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
       {shown.length > 0 ? (
         <section>
           <SectionHead
-            title="Mock exams"
+            title="Exams"
             sub={`${st.papersDone} of ${shown.length} fully worked through`}
             link={{ href: `${base}/exam`, icon: FileText, label: "All exams" }}
             color={subject.color}
@@ -416,7 +416,7 @@ function ExamsTab({ summary, st }: { summary: SubjectSummary; st: SubjectStats }
         <section>
           <SectionHead
             title="Exam questions by chapter"
-            sub="Practise single questions from the mock exams. They count towards the exams too"
+            sub="Practise single questions from the exams. They count towards the exams too"
             link={{ href: `${base}/exam?view=tasks`, icon: Table2, label: "Question table" }}
             color={subject.color}
           />
@@ -467,7 +467,7 @@ function ExamHistory({ exams, summary }: { exams: ExamRecord[]; summary: Subject
               <span className="min-w-0 flex-1 text-sm">
                 <span className="block truncate font-semibold">
                   {e.paper
-                    ? `${summary.papers.find((p) => p.id === e.paper)?.title ?? "Mock exam"} · ${fmtPoints(toGrade(sc.score))}/${GRADE_MAX} pts`
+                    ? `${summary.papers.find((p) => p.id === e.paper)?.title ?? "Exam"} · ${fmtPoints(toGrade(sc.score))}/${GRADE_MAX} pts`
                     : `Final test · ${sc.correct}/${sc.total} correct`}
                   {sc.score === best && <Chip className="ml-2">Best score</Chip>}
                 </span>

@@ -9,7 +9,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] 
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
-  description: "Study the way you’ll be tested: flashcards, practice questions and mock exams for university.",
+  description: "Study the way you’ll be tested: flashcards, practice questions and past exams for university.",
   // Vom iPhone-Homescreen aus ohne Safari-Leisten starten
   appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
 };

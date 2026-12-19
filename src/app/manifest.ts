@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: APP_NAME,
     short_name: APP_NAME,
-    description: "Study the way you’ll be tested: flashcards, practice questions and mock exams.",
+    description: "Study the way you’ll be tested: flashcards, practice questions and past exams.",
     start_url: `${base}/`,
     scope: `${base}/`,
     display: "standalone",

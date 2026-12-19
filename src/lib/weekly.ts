@@ -47,7 +47,7 @@ const POOLS: Challenge[][] = [
   ],
   [
     c("chapterTest", 2, 80, "Complete 2 chapter tests", "file-check"),
-    c("exam", 1, 100, "Take a final test or a mock exam", "trophy"),
+    c("exam", 1, 100, "Take a final test or an exam", "trophy"),
     c("focus", 1, 60, "Use your Focus Hour", "zap"),
   ],
 ];

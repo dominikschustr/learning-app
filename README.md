@@ -56,7 +56,7 @@ Achievements nebeneinander.
 Alles, was Nutzer sehen, ist seit Dezember 2026 **Englisch** (britische Schreibweise, Zahlen und Daten über `en-GB`,
 typografische Anführungszeichen “ ”): Oberfläche, Mitteilungen, KI-Bewertung und alle Lerninhalte samt Erklärungen,
 Quellenangaben (`basis`) und Klausurtiteln. Code-Kommentare, Tests, Entwickler-Fehlermeldungen und diese Dokumentation
-bleiben deutsch; hier genannte deutsche Bezeichnungen meinen die englischen in der App (Probeklausur = mock exam,
+bleiben deutsch; hier genannte deutsche Bezeichnungen meinen die englischen in der App (Klausur = exam, Probeklausur = mock exam,
 Altklausur = past exam, Karteikarten = flashcards, Rangliste = leaderboard, Fokus-Stunde = Focus Hour). Das Zahlenfeld
 bei Rechenaufgaben versteht weiterhin `13.8` und `13,8`.
 

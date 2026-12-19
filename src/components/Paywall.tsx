@@ -80,7 +80,7 @@ function FreePages({
 
 const INCLUDED = [
   "Every chapter in every subject",
-  "Mock exams with detailed solutions",
+  "Past exams and mock exams with detailed solutions",
   "All practice questions and flashcards",
   "Mistake analysis and scheduled reviews",
 ];
