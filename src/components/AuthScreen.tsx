@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Eye, EyeOff, Loader2, X } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { APP_NAME } from "@/config";
 import { sendPasswordReset, signIn, signUp } from "@/lib/auth";
@@ -9,14 +10,18 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { Button } from "./ui";
 
-type Mode = "login" | "register" | "reset";
+export type AuthMode = "login" | "register" | "reset";
+type Mode = AuthMode;
 
 const field =
   "h-12 w-full rounded-md border border-line-strong bg-surface px-4 text-[15px] outline-none transition focus:border-accent";
 
-/** Anmelden, Registrieren oder Passwort zurücksetzen – vor der App, solange niemand angemeldet ist. */
-export function AuthScreen() {
-  const [mode, setMode] = useState<Mode>("login");
+/**
+ * Anmelden, Registrieren oder Passwort zurücksetzen – vor der App, solange niemand angemeldet ist.
+ * context: steht über der Überschrift, z. B. das auf der Website gewählte Semester.
+ */
+export function AuthScreen({ initialMode = "login", context }: { initialMode?: Mode; context?: React.ReactNode } = {}) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -59,7 +64,8 @@ export function AuthScreen() {
       <div className="flex justify-center px-5 py-8 sm:items-center sm:py-10">
         <div className="w-full max-w-sm">
           <Wordmark className="lg:hidden" />
-          <h1 className="display mt-10 text-3xl lg:mt-0">{title}</h1>
+          {context && <div className="mt-10 lg:mt-0">{context}</div>}
+          <h1 className={cn("display text-3xl", context ? "mt-6" : "mt-10 lg:mt-0")}>{title}</h1>
           <p className="mt-2 text-sm text-muted">
             {mode === "register"
               ? "With an account, your progress is the same on every device and you join the Uni League automatically."
@@ -181,12 +187,13 @@ export function AuthScreen() {
   );
 }
 
+/** Name und Logo; führt zur öffentlichen Startseite. */
 function Wordmark({ className }: { className?: string }) {
   return (
-    <p className={cn("flex items-center gap-2.5", className)}>
+    <Link href="/" className={cn("flex w-fit items-center gap-2.5", className)}>
       <Logo className="size-9" />
       <span className="display text-2xl">{APP_NAME}</span>
-    </p>
+    </Link>
   );
 }
 
@@ -198,8 +205,6 @@ const SAMPLE = [
 
 /** Linke Hälfte der Anmeldung: wofür die App da ist, gezeigt an einer echten Aufgabe zum Ausprobieren. */
 function Pitch() {
-  const [pick, setPick] = useState<string | null>(null);
-  const chosen = SAMPLE.find((o) => o.id === pick);
   return (
     <section className="hidden flex-col justify-between gap-12 border-r border-line bg-surface-2 p-12 lg:flex xl:p-16">
       <Wordmark />
@@ -211,7 +216,17 @@ function Pitch() {
           Past exams and mock exams in the format of your real one, with a worked solution for every question. Whatever you get wrong comes back.
         </p>
       </div>
-      <div className="max-w-xl rounded-lg border border-line-strong bg-surface p-6">
+      <SampleQuestion className="max-w-xl" />
+    </section>
+  );
+}
+
+/** Beispielaufgabe zum Ausprobieren (Anmeldung und Website). */
+export function SampleQuestion({ className }: { className?: string }) {
+  const [pick, setPick] = useState<string | null>(null);
+  const chosen = SAMPLE.find((o) => o.id === pick);
+  return (
+      <div className={cn("rounded-lg border border-line-strong bg-surface p-6", className)}>
         <p className="flex justify-between gap-4 border-b border-line pb-3 text-sm text-muted">
           <span>Corporate Finance, question 4</span>
           <span>2 points</span>
@@ -229,7 +244,7 @@ function Pitch() {
                   onClick={() => setPick(o.id)}
                   aria-pressed={pick === o.id}
                   className={cn(
-                    "flex h-11 w-full items-center gap-2 rounded-md border px-3 text-sm tabular-nums transition-colors",
+                    "flex h-11 w-full items-center gap-1.5 rounded-md border px-2.5 text-sm tabular-nums transition-colors sm:gap-2 sm:px-3",
                     pick && right
                       ? "border-good bg-good-soft font-semibold text-good"
                       : pick === o.id
@@ -238,7 +253,7 @@ function Pitch() {
                   )}
                 >
                   <span className="font-semibold">{o.id}</span>
-                  <span className="flex-1 text-left">{o.text}</span>
+                  <span className="flex-1 whitespace-nowrap text-left">{o.text}</span>
                   {pick && right && <Check className="size-4 shrink-0" strokeWidth={3} />}
                   {pick === o.id && !right && <X className="size-4 shrink-0" strokeWidth={3} />}
                 </button>
@@ -250,6 +265,5 @@ function Pitch() {
           {chosen ? chosen.why : "Try it: tap an answer."}
         </p>
       </div>
-    </section>
   );
 }

@@ -419,14 +419,22 @@ export function inviteAccept(token: string, i: InviteDoc, uid: string): Promise<
 
 // ---------- Zugang (Paywall) ----------
 
-/** Zugang des Kontos: until = Ablauf in ms, null = unbefristet. Gibt null zurück, wenn nichts freigeschaltet ist. */
-export async function accessGet(uid: string, token: string): Promise<{ until: number | null } | null> {
+/**
+ * Zugang des Kontos: until = Ablauf in ms, null = unbefristet. semesters = gekaufte Semester („escp/s1“); fehlt das Feld,
+ * gilt der Zugang für alles (so sind die Einträge der Konten von vor der Paywall). null = nichts freigeschaltet.
+ */
+export async function accessGet(uid: string, token: string): Promise<Grant | null> {
   const res = await call(token, "GET", doc(`access/${uid}`));
   if (res.status === 404) return null;
   if (!res.ok) return fail(res, "Loading");
   const f = ((await res.json()) as { fields?: Fields }).fields ?? {};
-  return { until: f.until?.timestampValue ? Date.parse(f.until.timestampValue) : null };
+  const until = f.until?.timestampValue ? Date.parse(f.until.timestampValue) : null;
+  if (!f.semesters) return { until };
+  const semesters = (f.semesters.arrayValue?.values ?? []).flatMap((v) => (v.stringValue ? [v.stringValue] : []));
+  return { until, semesters };
 }
+
+export type Grant = { until: number | null; semesters?: string[] };
 
 // ---------- Original-Klausuren ----------
 

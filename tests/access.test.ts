@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PAYWALL } from "@/config";
-import { accessOf, grantValid, isFreePage, isLockedHref } from "@/lib/access";
+import { accessOf, grantValid, isFreePage, isLockedHref, semesterOffer, semestersOf } from "@/lib/access";
 
 const NOW = Date.UTC(2027, 0, 10);
 const none = () => false;
@@ -31,6 +31,8 @@ describe("Paywall", () => {
       // frei gewählte Fragen halten sich nicht an das Kapitel im Link
       "/s/cf/practice/?mode=pick&lecture=l1&q=a,b",
       "/s/cf/practice/?mode=papers&lecture=l1&q=a,b",
+      // Klausuraufgaben gehören zum vollen Zugang, auch im ersten Kapitel
+      "/s/cf/practice/?mode=papers&lecture=l1",
       "/s/cf/cards/",
       "/s/cf/exam/",
       "/s/cf/exam/?review=x",
@@ -57,6 +59,25 @@ describe("Paywall", () => {
     // Stand eines anderen Kontos auf demselben Gerät zählt nicht
     expect(accessOf({ ...s, grant: { until: null } }, "b", NOW)).toBe("loading");
     expect(accessOf({ ...s, uid: null, status: "error" }, "a", NOW)).toBe("error");
+  });
+
+  it("gilt beim Kauf nur für die gekauften Semester", () => {
+    const s = { uid: "a", grant: { until: null, semesters: ["escp/s1"] }, status: "idle" as const, preview: false };
+    expect(accessOf(s, "a", NOW, ["escp/s1"])).toBe("full");
+    expect(accessOf(s, "a", NOW, ["escp/s2"])).toBe("free");
+    expect(accessOf(s, "a", NOW, ["escp/s2", "escp/s1"])).toBe("full");
+    expect(accessOf(s, "a", NOW)).toBe("free");
+    // abgelaufen
+    expect(accessOf({ ...s, grant: { until: NOW - 1, semesters: ["escp/s1"] } }, "a", NOW, ["escp/s1"])).toBe("free");
+    // Einträge ohne Semester (Konten von vor der Paywall) gelten für alles
+    expect(accessOf({ ...s, grant: { until: null } }, "a", NOW, ["escp/s2"])).toBe("full");
+  });
+
+  it("kennt die Semester jedes Fachs", () => {
+    expect(semestersOf("corporate-finance").map((o) => o.key)).toEqual(["escp/s1"]);
+    expect(semestersOf("law")[0]).toMatchObject({ key: "escp/s2", label: "ESCP · Semester 2" });
+    expect(semestersOf("gibt-es-nicht")).toEqual([]);
+    expect(semesterOffer("escp", "s9")).toBeUndefined();
   });
 
   it("ist ausgeschaltet ganz offen, bis auf die Vorschau", () => {

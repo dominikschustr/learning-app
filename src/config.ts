@@ -27,7 +27,14 @@ export const PUSH = {
 /**
  * Paywall: Ohne Zugang (access/{uid} in Firestore) ist je Fach nur das erste Kapitel offen, siehe src/lib/access.ts.
  * Konten, die es vor `since` schon gab, behalten vollen Zugang: scripts/grant-access.mjs trägt ihn beim Deploy ein.
- * Kaufen kann man noch nicht. Und solange Repo und statische Seite öffentlich sind, sperrt das nur die Oberfläche, nicht
- * die Inhalte selbst (README → „Zugang (Paywall)“).
+ * Gekauft wird je Semester zum Preis `price` (Euro). `checkoutUrl`: Bezahlseite des Zahlungsanbieters (z. B. ein Stripe
+ * Payment Link); die App hängt `client_reference_id=<uid>__<hochschule>-<semester>` an. Leer = Kaufen geht noch nicht.
+ * Solange Repo und statische Seite öffentlich sind, sperrt das nur die Oberfläche, nicht die Inhalte selbst
+ * (README → „Zugang (Paywall)“).
  */
-export const PAYWALL: { enabled: boolean; since: string } = { enabled: true, since: "2026-12-19T13:10:00Z" };
+export const PAYWALL: { enabled: boolean; since: string; price: number; checkoutUrl: string } = {
+  enabled: true,
+  since: "2026-12-19T13:10:00Z",
+  price: 25,
+  checkoutUrl: "",
+};

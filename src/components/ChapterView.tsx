@@ -85,7 +85,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
   const paperStatus = statusCounts(paperQs.map((i) => s.items[itemKey(subject.id, i.id)]));
   const slides = subject.look === "slides";
   // Ohne vollen Zugang: Schloss an allem, was zur Paywall führt
-  const free = useAccessState() === "free";
+  const free = useAccessState(subject.id) === "free";
   const locked = (href: string) => free && isLockedHref(href, subject.lectures[0].id);
   // Nachschlagen und Lesezeichen: schmale Links über den Übungs-Kacheln
   const links = [
@@ -259,7 +259,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
                 <span className="mt-auto flex items-center justify-between pt-1 text-xs text-muted sm:pt-3">
                   {a.meta}
                   {locked(a.href) ? (
-                    <LockKeyhole className="size-4" aria-label="Full access only" />
+                    <LockKeyhole className="size-4" aria-label="Included with the full semester" />
                   ) : (
                     <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
                   )}
@@ -362,7 +362,7 @@ function Inner({ summary, chapterId }: { summary: SubjectSummary; chapterId: str
           <ButtonLink variant="secondary" href={`${base}/c/${next.id}`}>
             Chapter {index + 2}{" "}
             {locked(`${base}/c/${next.id}`) ? (
-              <LockKeyhole className="size-4" aria-label="Full access only" />
+              <LockKeyhole className="size-4" aria-label="Included with the full semester" />
             ) : (
               <ArrowRight className="size-4" />
             )}

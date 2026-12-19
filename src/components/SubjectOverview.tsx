@@ -30,6 +30,7 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
+import { PAYWALL } from "@/config";
 import { useEffect, useState } from "react";
 import { READINESS_TARGET, countdown, daysUntil, examDateFor, examOver, fmtExamDate } from "@/lib/plan";
 import { subjectStats, type SubjectStats } from "@/lib/progress";
@@ -98,7 +99,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
   const base = `/s/${subject.id}`;
   const active = s.activeExam?.subjectId === subject.id ? s.activeExam : null;
   const hasPapers = summary.papers.length > 0;
-  const locked = useAccessState() === "free";
+  const locked = useAccessState(subject.id) === "free";
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -142,7 +143,7 @@ function Inner({ summary }: { summary: SubjectSummary }) {
           <LockKeyhole className="size-4 shrink-0 text-accent" />
           <span className="min-w-0 flex-1">
             <span className="font-semibold">Chapter 1 is free.</span>{" "}
-            <span className="text-muted">Full access opens everything else.</span>
+            <span className="text-muted">Unlock the semester for €{PAYWALL.price} to open everything else.</span>
           </span>
           <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
         </Link>
@@ -303,7 +304,7 @@ function ChaptersTab({ summary, st, locked }: { summary: SubjectSummary; st: Sub
                 <Bar value={l.combined} color={tint(subject.color)} className="mt-1" />
               </span>
               {locked && i > 0 ? (
-                <LockKeyhole className="size-4 shrink-0 text-muted" aria-label="Full access only" />
+                <LockKeyhole className="size-4 shrink-0 text-muted" aria-label="Included with the full semester" />
               ) : (
                 <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5" />
               )}

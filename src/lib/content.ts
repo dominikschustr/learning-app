@@ -27,6 +27,7 @@ import {
   type Paper,
   type Question,
   type SubjectContent,
+  type SiteSubject,
   type SubjectSummary,
 } from "./schema";
 
@@ -196,22 +197,40 @@ export const getCalendar = cache((): CalendarEntry[] => {
   return result.data;
 });
 
-/** Hochschulen und Semester (content/catalog.json), ohne Entwürfe und ohne leere Semester. */
-export const getCatalog = cache((): Catalog => {
+/**
+ * Alle Hochschulen aus content/catalog.json, ohne Entwürfe und ohne leere Semester. Hochschulen ohne Semester bleiben
+ * drin: Die Website zeigt sie als „Coming soon“.
+ */
+export const getSchools = cache((): Catalog => {
   const result = CatalogSchema.safeParse(readJson(path.join(process.cwd(), "content", "catalog.json")));
   if (!result.success) throw new Error(`Content: content/catalog.json\n${z.prettifyError(result.error)}`);
   const errors = checkCatalog(result.data, loadAllContent().map((c) => c.subject));
   if (errors.length) throw new Error(`Content: content/catalog.json\n- ${errors.join("\n- ")}`);
   const visible = new Set(getAllContent().map((c) => c.subject.id));
-  return result.data
-    .map((school) => ({
-      ...school,
-      semesters: school.semesters
-        .map((s) => ({ ...s, subjects: s.subjects.filter((id) => visible.has(id)) }))
-        .filter((s) => s.subjects.length > 0),
-    }))
-    .filter((school) => school.semesters.length > 0);
+  return result.data.map((school) => ({
+    ...school,
+    semesters: school.semesters
+      .map((s) => ({ ...s, subjects: s.subjects.filter((id) => visible.has(id)) }))
+      .filter((s) => s.subjects.length > 0),
+  }));
 });
+
+/** Hochschulen und Semester für die App: nur Hochschulen, für die es schon Fächer gibt. */
+export const getCatalog = cache((): Catalog => getSchools().filter((school) => school.semesters.length > 0));
+
+/** Kennzahlen je Fach für die öffentliche Website (klein, damit sie jede Seite mitbringen kann). */
+export const getSiteSubjects = cache((): SiteSubject[] =>
+  getAllContent().map(({ subject, questions, cards, papers }) => ({
+    id: subject.id,
+    name: subject.name,
+    icon: subject.icon,
+    color: subject.color,
+    chapters: subject.lectures.length,
+    questions: questions.length,
+    cards: cards.length,
+    exams: papers.length,
+  })),
+);
 
 /** Fragen zum Üben, für Kapiteltests und den zufälligen Abschlusstest: ohne die nur für Probeklausuren. */
 export function practiceContent(content: SubjectContent): SubjectContent {

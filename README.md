@@ -205,26 +205,47 @@ zu den *Klausuraufgaben* ihres Kapitels. In der Aufgaben-Tabelle bilden sie die 
 *Zusatzaufgaben* (ohne Punkte), beim Üben trägt die Frage das Etikett „Zusatzaufgabe“. Beispiel:
 `content/subjects/accounting/questions/extra-t1.json` (Single vs. two statements, nature vs. function).
 
+## Website (vor der Anmeldung)
+
+Wer nicht angemeldet ist, sieht unter `/` die öffentliche Website (Aufbau angelehnt an ecoreps.de): Einstieg mit
+Hochschulwahl, „Why Mockbird?“, „What you get“ (Reiter Material/Practice/Platform), Kurse je Hochschule mit echten Zahlen
+aus den Inhalten, Preise, FAQ. Angemeldete sehen unter `/` weiter die Übersicht. Bewertungen/Rezensionen gibt es bewusst
+keine, solange keine echten vorliegen.
+
+- `/start/?school=…&semester=…`: Hochschule → Semester → Konto anlegen. Angemeldet übernimmt dieselbe Seite die Wahl
+  und führt zur Übersicht.
+- `/login/`: Anmeldung. Jeder andere Link in die App zeigt ohne Anmeldung ebenfalls die Anmeldung.
+- Code: [`src/components/site/`](src/components/site/); `Providers` zeigt `Site` statt der App, solange niemand
+  angemeldet ist. Die Daten (Hochschulen, Fächerumfang) gibt das Layout mit (`getSchools`, `getSiteSubjects`).
+
 ## Hochschulen und Semester
 
-[`content/catalog.json`](content/catalog.json) ordnet Hochschule → Semester → Fächer. Beim ersten Öffnen wählt man sein
-Semester und sieht danach nur dessen Fächer; die Wahl wird synchronisiert. Solange es nur eine Hochschule gibt, fragt die
-App nicht danach.
+[`content/catalog.json`](content/catalog.json) ordnet Hochschule → Semester → Fächer. Eine Hochschule ohne Semester
+(derzeit EDHEC, HEC Paris, Dauphine) steht auf der Website als „Coming soon“ und erscheint in der App nicht. Sobald es
+Fächer gibt, dort eintragen. Wer sich über die Website anmeldet, hat sein Semester schon gewählt; sonst fragt die App beim
+ersten Öffnen danach. Die Wahl wird synchronisiert.
 
 ## Zugang (Paywall)
 
 **Eingeschaltet** (`PAYWALL.enabled` in [`src/config.ts`](src/config.ts)). Konten von vor `PAYWALL.since` behalten vollen
-Zugang: Der Deploy trägt sie mit `scripts/grant-access.mjs` ein. `since` vor dem Livegang auf das Startdatum setzen. Je Fach ist
-nur das erste Kapitel offen, alles andere zeigt den Sperrbildschirm (`/access`). Vollen Zugang hat ein Konto, für das es
-`access/{uid}` gibt (optional mit Ablauf `until`); schreiben darf das nur ein Dienstkonto, später also der
-Zahlungsanbieter über einen Server. Vorschau nur auf dem eigenen Gerät: `/settings/?paywall=on`, zurück mit `?paywall=off`.
+Zugang: Der Deploy trägt sie mit `scripts/grant-access.mjs` ein. Je Fach ist nur das erste Kapitel offen (ohne dessen
+Klausuraufgaben); Klausuren, Original-PDFs und alles andere zeigen den Sperrbildschirm.
+
+Gekauft wird **je Semester** für `PAYWALL.price` (25 €). `access/{uid}` mit Feld `semesters` (Liste wie `["escp/s1"]`,
+optional Ablauf `until`) schaltet genau diese Semester frei; ein Eintrag **ohne** `semesters` (so legt ihn
+`grant-access.mjs` für bestehende Konten an) gilt für alles. Schreiben darf `access` nur ein Dienstkonto, also später der
+Zahlungsanbieter über einen Server. Der Knopf „Unlock for €25“ führt zu `PAYWALL.checkoutUrl` (z. B. Stripe Payment Link)
+mit `client_reference_id=<uid>__<hochschule>-<semester>`; solange die Adresse leer ist, steht dort „Buying isn’t possible
+yet“. Vorschau nur auf dem eigenen Gerät: `/settings/?paywall=on`, zurück mit `?paywall=off`.
 
 Noch offen, denn bisher ist das nur eine Sperre in der Oberfläche:
 
 1. Weg von GitHub Pages auf ein Hosting mit Server, Repo auf privat stellen (die Inhalte stehen auch im Git-Verlauf).
 2. Fragen, Karten und Klausuren erst nach Prüfung des Zugangs ausliefern statt als Teil der statischen Seite.
 3. Rechte an fremdem Material klären (Verlagsaufgaben, Vorlesungsfolien, Altklausuren).
-4. Zahlungsanbieter anbinden, der nach dem Kauf `access/{uid}` anlegt.
+4. Zahlungsanbieter anbinden: `PAYWALL.checkoutUrl` eintragen und nach dem Kauf `access/{uid}.semesters` ergänzen
+   (Webhook auf einem Server oder ein Abgleich im Workflow, der die Käufe beim Anbieter abfragt).
+5. Impressum und Datenschutzerklärung für die Website, AGB/Widerrufsbelehrung für den Kauf.
 
 ## Spaßmodus
 

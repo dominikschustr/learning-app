@@ -2,14 +2,17 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
+import { Site } from "@/components/site/Site";
 import { APP_NAME } from "@/config";
+import { getSchools, getSiteSubjects } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
-  description: "Study the way you’ll be tested: flashcards, practice questions and past exams for university.",
+  description:
+    "Exam prep for EDHEC, ESCP, HEC Paris and Dauphine: summaries, flashcards and past exams with worked solutions, matched to your programme.",
   // Vom iPhone-Homescreen aus ohne Safari-Leisten starten
   appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
 };
@@ -33,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
-        <Providers>
+        <Providers site={<Site schools={getSchools()} subjects={getSiteSubjects()} />}>
           <Header />
           <main className="safe-x mx-auto w-full max-w-5xl flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5 sm:pt-12">{children}</main>
         </Providers>

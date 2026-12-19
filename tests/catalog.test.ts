@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { checkCatalog, findSemester } from "@/lib/catalog";
-import { getAllContent, getCatalog } from "@/lib/content";
+import { getAllContent, getCatalog, getSchools } from "@/lib/content";
 import { mergeSync } from "@/lib/merge";
 import { syncSnapshot, useApp } from "@/lib/store";
 import { accountsToGrant } from "../scripts/grant-access.mjs";
@@ -22,6 +22,11 @@ describe("Hochschulen und Semester", () => {
     expect(errors).toHaveLength(2);
     expect(errors.join()).toContain('"typo"');
     expect(errors.join()).toContain('"b"');
+  });
+
+  it("zeigt Hochschulen ohne Fächer nur auf der Website", () => {
+    expect(getSchools().map((s) => s.id)).toEqual(["edhec", "escp", "hec", "dauphine"]);
+    expect(getCatalog().map((s) => s.id)).toEqual(["escp"]);
   });
 
   it("findet nichts ohne Auswahl oder wenn es das Semester nicht mehr gibt", () => {

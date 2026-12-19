@@ -14,13 +14,13 @@ import { startAutoSync } from "@/lib/sync";
 import { useTimer } from "@/lib/timer";
 import { useToasts } from "@/lib/toast";
 import { startUsageTracking } from "@/lib/usage";
-import { AuthScreen } from "./AuthScreen";
 import { FunLayer } from "./FunLayer";
 import { Icon } from "./Icon";
 import { useAccessSync } from "./Paywall";
 import { WeekWinner } from "./WeekWinner";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+/** site: die öffentliche Website, die alle ohne Anmeldung sehen (Startseite, Auswahl, Anmeldung). */
+export function Providers({ children, site }: { children: React.ReactNode; site: React.ReactNode }) {
   const hydrated = useHydrated();
   const authHydrated = useAuthHydrated();
   const signedIn = useAuth((s) => !!s.session);
@@ -52,9 +52,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     if (hydrated && uid) refreshReminder().catch(() => undefined);
   }, [hydrated, uid]);
 
-  // Die App gibt es nur mit Konto: bis die Sitzung geladen ist nichts zeigen, ohne Sitzung die Anmeldung
+  // Die App gibt es nur mit Konto: bis die Sitzung geladen ist nichts zeigen, ohne Sitzung die Website
   if (!authHydrated) return <div className="min-h-dvh" />;
-  if (!signedIn) return <AuthScreen />;
+  if (!signedIn) return site;
 
   return (
     <>

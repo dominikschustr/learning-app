@@ -1,7 +1,14 @@
 [
   {
+    "id": "edhec",
+    "name": "EDHEC",
+    "fullName": "EDHEC Business School",
+    "semesters": []
+  },
+  {
     "id": "escp",
     "name": "ESCP",
+    "fullName": "ESCP Business School",
     "programme": "Master in Management",
     "semesters": [
       {
@@ -11,5 +18,17 @@
       },
       { "id": "s2", "name": "Semester 2", "subjects": ["sustainability", "law"] }
     ]
+  },
+  {
+    "id": "hec",
+    "name": "HEC Paris",
+    "fullName": "HEC Paris",
+    "semesters": []
+  },
+  {
+    "id": "dauphine",
+    "name": "Dauphine",
+    "fullName": "Université Paris Dauphine-PSL",
+    "semesters": []
   }
 ]

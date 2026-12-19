@@ -56,14 +56,20 @@ export const SubjectSchema = z.object({
 /** Weitere Prüfung ohne eigenes Fach in der App (content/calendar.json) – erscheint nur im Lernplan. */
 export const CalendarEntrySchema = z.object({ name: z.string().min(1), date: isoDate });
 
-/** Hochschulen mit ihren Semestern und deren Fächern (content/catalog.json). */
+/**
+ * Hochschulen mit ihren Semestern und deren Fächern (content/catalog.json). Eine Hochschule ohne Semester steht auf der
+ * Website als „Coming soon“, in der App erscheint sie nicht.
+ */
 export const CatalogSchema = z
   .array(
     z.object({
       id,
+      /** Kurzname, z. B. „ESCP“ */
       name: z.string().min(1),
+      /** Voller Name für die Website, z. B. „ESCP Business School“ */
+      fullName: z.string().min(1).optional(),
       programme: z.string().default(""),
-      semesters: z.array(z.object({ id, name: z.string().min(1), subjects: z.array(id).min(1) })).min(1),
+      semesters: z.array(z.object({ id, name: z.string().min(1), subjects: z.array(id).min(1) })).default([]),
     }),
   )
   .min(1);
@@ -473,6 +479,9 @@ export type SubjectContent = {
 };
 
 /** Leichte Übersicht für Dashboard/Readiness, ohne Fragetexte. */
+/** Ein Fach, wie es die öffentliche Website zeigt (Name und Umfang). */
+export type SiteSubject = { id: string; name: string; icon: string; color: string; chapters: number; questions: number; cards: number; exams: number };
+
 export type SubjectSummary = {
   subject: Subject;
   /** ohne paperOnly-Fragen; calc = Rechenaufgabe mit automatisch geprüften Ergebnissen; checkup = Check-up-Fragen vom Ende der Vorlesung; mcSet = Multiple-Choice-Set des Kapitels; quiz = Quiz des Kapitels; tutorial = Übungsblatt-Aufgabe */

@@ -1,17 +1,32 @@
 "use client";
 
-import { Download, FileDown, Loader2, Upload } from "lucide-react";
+import { Download, FileDown, Loader2, Lock, Upload } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { formatSize, loadOriginal, missingOriginals, originalFilename, originalsFor, ORIGINALS, uploadOriginals, type Original } from "@/lib/originals";
 import type { Paper, SubjectContent } from "@/lib/schema";
+import { useAccessState } from "./Paywall";
 import { Button } from "./ui";
 
-/** Knöpfe zum Herunterladen der Original-Klausur (nur bei Klausuren, zu denen das Original vorliegt). */
+/**
+ * Knöpfe zum Herunterladen der Original-Klausur (nur bei Klausuren, zu denen das Original vorliegt). Ohne Zugang zum
+ * Semester steht dort ein Hinweis auf die Freischaltung.
+ */
 export function OriginalDownloads({ subject, paper }: { subject: SubjectContent["subject"]; paper: Paper }) {
   const files = originalsFor(subject.id, paper.id);
+  const access = useAccessState(subject.id);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   if (!files.length) return null;
+  if (access !== "full") {
+    return (
+      <div className="mt-5 border-t border-line pt-4">
+        <Link href="/access" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
+          <Lock className="size-4" /> Original exam paper (PDF) with the full semester
+        </Link>
+      </div>
+    );
+  }
 
   const download = async (o: Original) => {
     setBusy(o.label);
