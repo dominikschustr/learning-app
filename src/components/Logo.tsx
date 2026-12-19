@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 66 64" aria-hidden className={cn("shrink-0", className)}>
       <path d={BIRD} fill="currentColor" />
-      <circle cx="46" cy="18.5" r="3.4" fill="var(--mark)" />
+      <circle cx="46" cy="18.5" r="3.4" fill="#ffd83d" />
     </svg>
   );
 }

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
 import { APP_NAME } from "@/config";
 import "./globals.css";
 
-const text = Hanken_Grotesk({ variable: "--font-text", subsets: ["latin", "latin-ext"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
@@ -18,8 +18,8 @@ export const viewport: Viewport = {
   // Bis an den Rand (Notch, Home-Indikator); die Abstände kommen über env(safe-area-inset-*)
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#101418" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
   ],
 };
 
@@ -28,14 +28,14 @@ const themeScript = `(function(){try{var t=localStorage.getItem("lernwerk-theme"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${text.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <Providers>
           <Header />
-          <main className="safe-x mx-auto w-full max-w-6xl flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5 sm:pt-12">{children}</main>
+          <main className="safe-x mx-auto w-full max-w-5xl flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5 sm:pt-12">{children}</main>
         </Providers>
       </body>
     </html>
